@@ -6,7 +6,8 @@ use arrow_schema::{DataType, Field};
 use numpy::{PyReadonlyArray1, PyReadonlyArray2};
 use pyo3::exceptions::PyValueError;
 use pyo3::prelude::*;
-use pyo3_arrow::{PyRecordBatch, PySchema};
+use pyo3_arrow::PyRecordBatch;
+use recording_lance_core::timeseries_schema;
 
 /// One row of values per timestamp, flattened.
 struct ValueRows {
@@ -48,26 +49,22 @@ impl ValueRows {
     }
 }
 
-/// Build one signal's timeseries rows as a pyarrow RecordBatch with the given schema.
+/// Build one signal's timeseries rows as a pyarrow RecordBatch.
 ///
 /// `values` is a float64 matrix (one row per timestamp), a float64 vector, or a list of rows
 /// that may differ in length.
-// Mirrors a Python keyword signature
-#[allow(clippy::too_many_arguments)]
 #[pyfunction]
-#[pyo3(signature = (schema, session_id, episode_id, signal, timestamp_ns, values, source_frame_index=None))]
+#[pyo3(signature = (session_id, episode_id, signal, relative_time_ns, values))]
 pub fn build_timeseries_batch<'py>(
     py: Python<'py>,
-    schema: PySchema,
     session_id: &str,
     episode_id: &str,
     signal: &str,
-    timestamp_ns: PyReadonlyArray1<'py, i64>,
+    relative_time_ns: PyReadonlyArray1<'py, i64>,
     values: &Bound<'py, PyAny>,
-    source_frame_index: Option<PyReadonlyArray1<'py, i64>>,
 ) -> PyResult<Bound<'py, PyAny>> {
-    let timestamps = timestamp_ns.as_array().to_vec();
-    let num_rows = timestamps.len();
+    let times = relative_time_ns.as_array().to_vec();
+    let num_rows = times.len();
     let rows = ValueRows::extract(values)?;
     if rows.lengths.len() != num_rows {
         return Err(PyValueError::new_err(format!(
@@ -75,28 +72,14 @@ pub fn build_timeseries_batch<'py>(
             rows.lengths.len()
         )));
     }
-    let frame_index_array = match source_frame_index {
-        Some(source_frame_index) => {
-            let source_frame_index = source_frame_index.as_array().to_vec();
-            if source_frame_index.len() != num_rows {
-                return Err(PyValueError::new_err(format!(
-                    "Signal {signal:?} has {num_rows} timestamps but {} source frame indexes",
-                    source_frame_index.len()
-                )));
-            }
-            Int64Array::from(source_frame_index)
-        }
-        None => Int64Array::new_null(num_rows),
-    };
     let columns: Vec<ArrayRef> = vec![
         Arc::new(StringArray::from(vec![session_id; num_rows])),
         Arc::new(StringArray::from(vec![episode_id; num_rows])),
         Arc::new(StringArray::from(vec![signal; num_rows])),
-        Arc::new(Int64Array::from(timestamps)),
-        Arc::new(frame_index_array),
+        Arc::new(Int64Array::from(times)),
         Arc::new(rows.into_list_array()),
     ];
-    let batch = RecordBatch::try_new(schema.into_inner(), columns)
+    let batch = RecordBatch::try_new(Arc::new(timeseries_schema()), columns)
         .map_err(|error| PyValueError::new_err(error.to_string()))?;
     PyRecordBatch::new(batch).into_pyarrow(py)
 }

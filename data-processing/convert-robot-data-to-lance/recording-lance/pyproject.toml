@@ -23,7 +23,9 @@ requires = ["maturin>=1.16.0,<2.0.0"]
 build-backend = "maturin"
 
 [tool.maturin]
-# Python package in src/recording_lance, Rust core (rust/) built as recording_lance._core
+# Python package in src/recording_lance; the Rust extension (rust/python, on the schemas in
+# rust/core) built as recording_lance._core
+manifest-path = "rust/python/Cargo.toml"
 python-source = "src"
 module-name = "recording_lance._core"
 
@@ -34,11 +36,12 @@ cache-keys = [
   { file = "pyproject.toml" },
   { file = "Cargo.toml" },
   { file = "Cargo.lock" },
+  { file = "rust/**/Cargo.toml" },
   { file = "rust/**/*.rs" },
 ]
 
 [tool.poe.tasks]
 test = "pytest --verbose --verbose"
 # Run through uv so PyO3 links against the project Python
-test-rust = "cargo test --locked"
+test-rust = "cargo test --locked --workspace --all-features"
 test-coverage = "pytest --cov=. --cov-report=xml"

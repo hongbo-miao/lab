@@ -50,7 +50,7 @@ def to_plain(value: Any) -> Any:  # noqa: ANN401, PLR0911
     return None
 
 
-def _as_bytes(value: Any) -> bytes | None:  # noqa: ANN401
+def as_bytes(value: Any) -> bytes | None:  # noqa: ANN401
     if isinstance(value, bytes):
         return value
     if isinstance(value, str):
@@ -66,7 +66,7 @@ def _as_bytes(value: Any) -> bytes | None:  # noqa: ANN401
 
 def find_image(message: Mapping[str, Any]) -> ImageMessage | None:
     """Detect ROS sensor_msgs and Foxglove image, compressed image and compressed video messages."""
-    data = _as_bytes(message.get("data"))
+    data = as_bytes(message.get("data"))
     if data is None:
         return None
     image_format = message.get("format")

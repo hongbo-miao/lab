@@ -287,6 +287,8 @@ lint-ruby-fix:
     bundle exec rubocop --autocorrect-all
 
 lint-rust-rustfmt:
+    cd agent/agentic-physical-ai-analytics/mcp-server && just lint-rust-rustfmt
+    cd agent/agentic-physical-ai-analytics/rerun-exporter && just lint-rust-rustfmt
     cd agent/model-context-protocol && just lint-rust-rustfmt
     cd agent/real-time-ai-agent/agent && just lint-rust-rustfmt
     cd api/api-rust && just lint-rust-rustfmt
@@ -556,6 +558,8 @@ static-type-check-python:
     uv run poe static-type-check-python --project=aerospace/hm-openaerostruct
     uv run poe static-type-check-python --project=aerospace/x-plane/rest-api
     uv run poe static-type-check-python --project=aerospace/x-plane/udp
+    uv run poe static-type-check-python --project=agent/agentic-physical-ai-analytics/dagster-workflows/store-build
+    uv run poe static-type-check-python --project=agent/agentic-physical-ai-analytics/dagster-workflows/store-maintenance
     uv run poe static-type-check-python --project=agent/robot-use-agent/fast-rua
     uv run poe static-type-check-python --project=agent/robot-use-agent/hm-uni-robot-agent
     uv run poe static-type-check-python --project=api/api-python

@@ -14,8 +14,13 @@ import pyarrow.compute as pc
 
 from recording_lance._core import build_timeseries_batch
 from recording_lance.schemas import (
+    BLOB_COLUMNS,
     EPISODES_TABLE,
+    LOG_LEVELS,
+    LOGS_TABLE,
     ORIGINS,
+    POINT_CLOUDS_TABLE,
+    POINT_FIELD_TYPES,
     SCHEMA_VERSION,
     SESSIONS_TABLE,
     SIGNALS_TABLE,
@@ -73,6 +78,57 @@ class Signal:
     signal: str
     source_message_type: str | None = None
     value_names: list[str] | None = None
+
+
+@dataclass(frozen=True)
+class LogLine:
+    """One log line the robot recorded."""
+
+    timestamp_ns: int
+    source: str
+    message: str
+    level: str | None = None
+    logger: str | None = None
+    fields: dict[str, Any] | None = None
+
+    def __post_init__(self) -> None:
+        if self.level is not None and self.level not in LOG_LEVELS:
+            msg = f"level must be one of {sorted(LOG_LEVELS)}, got {self.level!r}"
+            raise ValueError(msg)
+
+
+@dataclass(frozen=True)
+class PointField:
+    name: str
+    offset: int
+    type: str
+    count: int = 1
+
+    def __post_init__(self) -> None:
+        if self.type not in POINT_FIELD_TYPES:
+            msg = f"type must be one of {sorted(POINT_FIELD_TYPES)}, got {self.type!r}"
+            raise ValueError(msg)
+
+
+@dataclass(frozen=True)
+class PointCloud:
+    """One point cloud: point_count points of point_step bytes each, little-endian, unpadded."""
+
+    timestamp_ns: int
+    source: str
+    point_step: int
+    fields: list[PointField]
+    points: bytes
+    frame_id: str | None = None
+
+    @property
+    def point_count(self) -> int:
+        return len(self.points) // self.point_step
+
+    def __post_init__(self) -> None:
+        if self.point_step <= 0 or len(self.points) % self.point_step:
+            msg = f"points must be whole points of {self.point_step} bytes, got {len(self.points)} bytes"
+            raise ValueError(msg)
 
 
 class VideoWriter:
@@ -241,7 +297,6 @@ class RecordingLanceWriter:
         if len(timestamps) == 0:
             return
         batch = build_timeseries_batch(
-            TABLE_SCHEMAS[TIMESERIES_TABLE],
             session_id,
             episode_id,
             signal,
@@ -252,6 +307,57 @@ class RecordingLanceWriter:
             else np.asarray(source_frame_index, dtype=np.int64),
         )
         self._append_batch(TIMESERIES_TABLE, batch)
+
+    def write_logs(
+        self,
+        session_id: str,
+        episode_id: str,
+        lines: Sequence[LogLine],
+    ) -> None:
+        self._append_rows(
+            LOGS_TABLE,
+            [
+                {
+                    "session_id": session_id,
+                    "episode_id": episode_id,
+                    "timestamp_ns": line.timestamp_ns,
+                    "source": line.source,
+                    "level": line.level,
+                    "logger": line.logger,
+                    "message": line.message,
+                    "fields_json": json.dumps(line.fields, default=str)
+                    if line.fields
+                    else None,
+                }
+                for line in lines
+            ],
+        )
+
+    def write_point_clouds(
+        self,
+        session_id: str,
+        episode_id: str,
+        clouds: Sequence[PointCloud],
+    ) -> None:
+        self._append_rows(
+            POINT_CLOUDS_TABLE,
+            [
+                {
+                    "session_id": session_id,
+                    "episode_id": episode_id,
+                    "timestamp_ns": cloud.timestamp_ns,
+                    "source": cloud.source,
+                    "frame_id": cloud.frame_id,
+                    "point_count": cloud.point_count,
+                    "point_step": cloud.point_step,
+                    "point_fields_json": json.dumps(
+                        [vars(point_field) for point_field in cloud.fields],
+                    ),
+                    "points": cloud.points,
+                }
+                for cloud in clouds
+            ],
+        )
 
     def open_video(self, session_id: str, episode_id: str, camera: str) -> VideoWriter:
         return VideoWriter(self, session_id, episode_id, camera)
@@ -289,7 +395,6 @@ class RecordingLanceWriter:
         self._append_batch(
             VIDEO_FRAMES_TABLE,
             segment.frames.to_video_frames_batch(
-                TABLE_SCHEMAS[VIDEO_FRAMES_TABLE],
                 session_id,
                 episode_id,
                 camera,
@@ -307,7 +412,7 @@ class RecordingLanceWriter:
         tables = [table for table in TABLE_SCHEMAS if table != SESSIONS_TABLE]
         for table in [*tables, SESSIONS_TABLE]:
             self._flush_table(table)
-        # Recordings without cameras or signals still get every table, so readers always find all six
+        # Recordings without cameras or signals still get every table, so readers always find all of them
         if Path(self.table_uri(SESSIONS_TABLE)).exists():
             for table in tables:
                 self._create_empty_table(table)
@@ -331,21 +436,14 @@ class RecordingLanceWriter:
         if not rows:
             return
         schema = TABLE_SCHEMAS[table]
-        if table == VIDEO_SEGMENTS_TABLE:
-            columns = {
-                name: [row[name] for row in rows]
-                for name in schema.names
-                if name != "clip"
-            }
-            arrays = [
-                lance.blob_array([row["clip"] for row in rows])
-                if name == "clip"
-                else pa.array(columns[name], type=schema.field(name).type)
-                for name in schema.names
-            ]
-            batch = pa.record_batch(arrays, schema=schema)
-        else:
-            batch = pa.RecordBatch.from_pylist(rows, schema=schema)
+        arrays = [
+            lance.blob_array([row[name] for row in rows])
+            if name in BLOB_COLUMNS
+            # Columns a row leaves out are null
+            else pa.array([row.get(name) for row in rows], type=schema.field(name).type)
+            for name in schema.names
+        ]
+        batch = pa.record_batch(arrays, schema=schema)
         self._append_batch(table, batch)
 
     def _append_batch(self, table: str, batch: pa.RecordBatch) -> None:

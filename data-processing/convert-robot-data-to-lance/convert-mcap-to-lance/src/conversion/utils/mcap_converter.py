@@ -8,18 +8,22 @@ from typing import Any
 
 import av
 import numpy as np
+from conversion.utils.log_messages import is_log_schema, to_log_line
 from conversion.utils.message_flattening import (
     ImageMessage,
     find_image,
     flatten_numeric,
     to_plain,
 )
+from conversion.utils.point_clouds import is_point_cloud_schema, to_point_cloud
 from mcap.reader import make_reader
 from mcap.records import Channel, Schema
 from mcap_protobuf.decoder import DecoderFactory as ProtobufDecoderFactory
 from mcap_ros2.decoder import DecoderFactory as Ros2DecoderFactory
 from recording_lance import (
     SINGLE_EPISODE_INDEX,
+    LogLine,
+    PointCloud,
     RecordingLanceWriter,
     SessionContext,
     SessionDetails,
@@ -33,6 +37,8 @@ logger = logging.getLogger(__name__)
 
 SOURCE_FORMAT = "mcap"
 MAX_BUFFERED_ROWS_PER_SIGNAL = 50_000
+# Point cloud bytes held before they are written
+MAX_BUFFERED_POINT_BYTES = 64 * 1024 * 1024
 
 Decoder = Callable[[bytes], Any]
 
@@ -130,7 +136,7 @@ def _image_to_rgb(image: ImageMessage) -> np.ndarray | None:
 
 
 class _MessageCollector:
-    """Turn one MCAP file's messages into signals and camera videos of a single episode."""
+    """Turn one MCAP file's messages into signals, videos, log lines and point clouds of one episode."""
 
     def __init__(self, context: SessionContext) -> None:
         self._context = context
@@ -139,6 +145,9 @@ class _MessageCollector:
         self._value_names: dict[str, list[str] | None] = {}
         self._video_writers: dict[str, VideoWriter] = {}
         self._video_decoders: dict[str, _CompressedVideoDecoder] = {}
+        self._log_lines: list[LogLine] = []
+        self._point_clouds: list[PointCloud] = []
+        self._point_bytes = 0
         self.message_counts: dict[str, int] = defaultdict(int)
         self.start_timestamp_ns: int | None = None
         self.end_timestamp_ns: int | None = None
@@ -161,6 +170,17 @@ class _MessageCollector:
             else max(self.end_timestamp_ns, timestamp_ns)
         )
         self.message_counts[channel.topic] += 1
+        schema_name = schema.name if schema is not None else None
+        if schema_name is not None and is_log_schema(schema_name):
+            self._log_lines.append(
+                to_log_line(schema_name, channel.topic, timestamp_ns, message),
+            )
+            if len(self._log_lines) >= MAX_BUFFERED_ROWS_PER_SIGNAL:
+                self._flush_logs()
+            return
+        if schema_name is not None and is_point_cloud_schema(schema_name):
+            self._add_point_cloud(schema_name, channel.topic, timestamp_ns, message)
+            return
         image = find_image(message)
         if image is not None:
             self._add_image(channel.topic, timestamp_ns, image)
@@ -217,11 +237,37 @@ class _MessageCollector:
             video_writer.close()
         for signal, buffer in self._signal_buffers.items():
             self._flush_signal(signal, buffer)
+        self._flush_logs()
+        self._flush_point_clouds()
         self._context.write_episode(
             SINGLE_EPISODE_INDEX,
             start_timestamp_ns=self.start_timestamp_ns,
             end_timestamp_ns=self.end_timestamp_ns,
         )
+
+    def _add_point_cloud(
+        self,
+        schema_name: str,
+        topic: str,
+        timestamp_ns: int,
+        message: dict[str, Any],
+    ) -> None:
+        cloud = to_point_cloud(schema_name, topic, timestamp_ns, message)
+        if cloud is None:
+            return
+        self._point_clouds.append(cloud)
+        self._point_bytes += len(cloud.points)
+        if self._point_bytes >= MAX_BUFFERED_POINT_BYTES:
+            self._flush_point_clouds()
+
+    def _flush_point_clouds(self) -> None:
+        self._context.write_point_clouds(SINGLE_EPISODE_INDEX, self._point_clouds)
+        self._point_clouds = []
+        self._point_bytes = 0
+
+    def _flush_logs(self) -> None:
+        self._context.write_logs(SINGLE_EPISODE_INDEX, self._log_lines)
+        self._log_lines = []
 
     def _flush_signal(self, signal: str, buffer: _SignalBuffer) -> None:
         if not buffer.timestamp_ns:
