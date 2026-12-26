@@ -4,7 +4,7 @@ set -e
 LAKEKEEPER_HOST="lakekeeper"
 LAKEKEEPER_PORT="8181"
 WAREHOUSE_NAME="iot-warehouse"
-S3_BUCKET_NAME="iceberg-bucket"
+S3_BUCKET_NAME="iceberg"
 S3_ENDPOINT="http://rustfs:9000"
 S3_ACCESS_KEY="rustfs_admin"
 S3_SECRET_KEY="rustfs_passw0rd"

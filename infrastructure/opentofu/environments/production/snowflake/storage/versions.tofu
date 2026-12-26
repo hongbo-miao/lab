@@ -1,7 +1,7 @@
 terraform {
   backend "s3" {
     region = "us-west-2"
-    bucket = "production-hm-opentofu-bucket"
+    bucket = "production-hm-opentofu-state"
     key    = "production/snowflake/storage/terraform.tfstate"
   }
   required_providers {

@@ -3,7 +3,7 @@ configs:
   provider: "s3v2"
   accessKeyId: "rustfs_admin"
   secretAccessKey: "rustfs_passw0rd"
-  bucket: "telemetry-bucket"
+  bucket: "telemetry"
   region: "us-west-2"
   endpoint: "http://rustfs:9000"
   formatType: "parquet"

@@ -29,7 +29,7 @@ services:
       AWS_DEFAULT_REGION: us-west-2
     entrypoint: >
       /bin/sh -c "
-      aws --endpoint-url http://rustfs:9000 s3 mb s3://telemetry-bucket || true;
+      aws --endpoint-url http://rustfs:9000 s3 mb s3://telemetry || true;
       exit 0;
       "
     restart: "no"

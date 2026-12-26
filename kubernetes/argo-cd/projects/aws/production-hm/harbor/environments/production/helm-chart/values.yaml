@@ -82,7 +82,7 @@ persistence:
     type: s3
     s3:
       region: us-west-2
-      bucket: production-hm-harbor-bucket
+      bucket: production-hm-harbor
       existingSecret: hm-harbor-secret
 database:
   type: external
