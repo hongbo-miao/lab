@@ -59,7 +59,7 @@ jobs:
             hm-alpine:
               - '.github/workflows/.build-docker-image.yaml'
               - '.github/workflows/build.yaml'
-              - 'kubernetes/hm-alpine/**'
+              - 'kubernetes/alpine/**'
             hm-confluent-schema-registry:
               - '.github/workflows/.build-docker-image.yaml'
               - '.github/workflows/build.yaml'
@@ -85,7 +85,7 @@ jobs:
             hm-pgbackrest:
               - '.github/workflows/.build-docker-image.yaml'
               - '.github/workflows/build.yaml'
-              - 'data-storage/hm-pgbackrest/**'
+              - 'data-storage/pgbackrest/**'
             hm-prefect-calculate:
               - '.github/workflows/.build-docker-image.yaml'
               - '.github/workflows/build.yaml'
@@ -117,7 +117,7 @@ jobs:
             hm-traefik:
               - '.github/workflows/.build-docker-image.yaml'
               - '.github/workflows/build.yaml'
-              - 'kubernetes/hm-traefik/**'
+              - 'kubernetes/traefik/**'
             web:
               - '.github/workflows/.build-docker-image.yaml'
               - '.github/workflows/build.yaml'
@@ -385,8 +385,8 @@ jobs:
     uses: ./.github/workflows/.build-docker-image.yaml
     with:
       image: hm-traefik
-      context: ./kubernetes/hm-traefik
-      file: ./kubernetes/hm-traefik/Dockerfile
+      context: ./kubernetes/traefik
+      file: ./kubernetes/traefik/Dockerfile
       push: true
 
   build-hm-alpine:
@@ -396,8 +396,8 @@ jobs:
     uses: ./.github/workflows/.build-docker-image.yaml
     with:
       image: hm-alpine
-      context: ./kubernetes/hm-alpine
-      file: ./kubernetes/hm-alpine/Dockerfile
+      context: ./kubernetes/alpine
+      file: ./kubernetes/alpine/Dockerfile
       push: true
 
   upload-pgbackrest:
@@ -412,7 +412,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Build pgbackrest
         run: |
-          docker build --tag=ghcr.io/hongbo-miao/hm-pgbackrest:latest data-storage/hm-pgbackrest
+          docker build --tag=ghcr.io/hongbo-miao/hm-pgbackrest:latest data-storage/pgbackrest
       - name: Extract pgbackrest
         run: |
           docker create --name=hm-pgbackrest ghcr.io/hongbo-miao/hm-pgbackrest:latest
