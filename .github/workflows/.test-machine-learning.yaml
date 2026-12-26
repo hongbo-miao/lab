@@ -237,6 +237,11 @@ name: . Test Machine Learning
       vision-language-action-train:
         required: true
         type: boolean
+    secrets:
+      CODECOV_TOKEN:
+        required: true
+      WANDB_API_KEY:
+        required: true
 
 jobs:
   amazon-sagemaker-triton-resnet-50-deploy-test:

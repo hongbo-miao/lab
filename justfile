@@ -205,6 +205,9 @@ lint-dotenv-fix:
 lint-editorconfig:
     uv run poe lint-editorconfig
 
+lint-github-actions:
+    uv run poe lint-github-actions
+
 lint-html:
     npm run lint-html
 

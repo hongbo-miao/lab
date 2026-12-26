@@ -1,0 +1,7 @@
+# https://docs.zizmor.sh/configuration/
+---
+rules:
+  artipacked:
+    disable: true
+  self-repository:
+    disable: true

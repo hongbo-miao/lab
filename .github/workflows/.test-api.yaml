@@ -42,6 +42,9 @@ name: . Test API
       k6:
         required: true
         type: boolean
+    secrets:
+      CODECOV_TOKEN:
+        required: true
 
 jobs:
   api-go-config-loader-test:

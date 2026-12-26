@@ -18,6 +18,15 @@ name: . Test Web
       web-server:
         required: true
         type: boolean
+    secrets:
+      CHROMATIC_PROJECT_TOKEN:
+        required: true
+      CODECOV_TOKEN:
+        required: true
+      LHCI_GITHUB_APP_TOKEN:
+        required: true
+      STRYKER_DASHBOARD_API_KEY:
+        required: true
 
 jobs:
   web-app-test:

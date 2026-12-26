@@ -18,6 +18,9 @@ name: . Test Mobile
       mobile-react-native:
         required: true
         type: boolean
+    secrets:
+      CODECOV_TOKEN:
+        required: true
 
 jobs:
   mobile-android-lint:
