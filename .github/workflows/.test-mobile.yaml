@@ -20,7 +20,7 @@ name: . Test Mobile
         type: boolean
     secrets:
       CODECOV_TOKEN:
-        required: false
+        required: true
 
 jobs:
   mobile-android-lint:

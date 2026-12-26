@@ -32,7 +32,7 @@ name: . Test Embedded System
         type: boolean
     secrets:
       CODECOV_TOKEN:
-        required: false
+        required: true
 
 jobs:
   decode-can-blf-data-test:

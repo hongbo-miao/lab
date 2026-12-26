@@ -20,7 +20,7 @@ name: . Test Hardware-in-the-Loop
         type: boolean
     secrets:
       CODECOV_TOKEN:
-        required: false
+        required: true
 
 jobs:
   national-instruments-hm-pyvisa-test:

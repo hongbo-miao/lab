@@ -239,9 +239,9 @@ name: . Test Machine Learning
         type: boolean
     secrets:
       CODECOV_TOKEN:
-        required: false
+        required: true
       WANDB_API_KEY:
-        required: false
+        required: true
 
 jobs:
   amazon-sagemaker-triton-resnet-50-deploy-test:

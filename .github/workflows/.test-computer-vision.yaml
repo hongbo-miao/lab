@@ -32,7 +32,7 @@ name: . Test Computer Vision
         type: boolean
     secrets:
       CODECOV_TOKEN:
-        required: false
+        required: true
 
 jobs:
   supervision-detect-objects-test:

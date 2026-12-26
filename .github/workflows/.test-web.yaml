@@ -20,13 +20,13 @@ name: . Test Web
         type: boolean
     secrets:
       CHROMATIC_PROJECT_TOKEN:
-        required: false
+        required: true
       CODECOV_TOKEN:
-        required: false
+        required: true
       LHCI_GITHUB_APP_TOKEN:
-        required: false
+        required: true
       STRYKER_DASHBOARD_API_KEY:
-        required: false
+        required: true
 
 jobs:
   web-app-test:

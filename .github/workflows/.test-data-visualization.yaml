@@ -47,7 +47,7 @@ name: . Test Data Visualization
         type: boolean
     secrets:
       CODECOV_TOKEN:
-        required: false
+        required: true
 
 jobs:
   grafana-hm-dashboard-test:

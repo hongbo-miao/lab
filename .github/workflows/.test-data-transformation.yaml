@@ -14,7 +14,7 @@ name: . Test Data Transformation
         type: boolean
     secrets:
       CODECOV_TOKEN:
-        required: false
+        required: true
 
 jobs:
   dbt-hm-postgres-test:

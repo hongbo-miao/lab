@@ -38,7 +38,7 @@ name: . Test Network
         type: boolean
     secrets:
       CODECOV_TOKEN:
-        required: false
+        required: true
 
 jobs:
   udp-receiver-test:

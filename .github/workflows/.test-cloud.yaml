@@ -29,7 +29,7 @@ name: . Test Cloud
         type: boolean
     secrets:
       CODECOV_TOKEN:
-        required: false
+        required: true
 
 jobs:
   # Cloud Platform

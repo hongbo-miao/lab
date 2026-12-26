@@ -44,7 +44,7 @@ name: . Test Robotics and Autonomy
         type: boolean
     secrets:
       CODECOV_TOKEN:
-        required: false
+        required: true
 
 jobs:
   genesis-test:

@@ -29,7 +29,7 @@ name: . Test Aerospace
         type: boolean
     secrets:
       CODECOV_TOKEN:
-        required: false
+        required: true
 
 jobs:
   flightradar24-test:

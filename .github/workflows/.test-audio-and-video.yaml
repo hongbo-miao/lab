@@ -56,7 +56,7 @@ name: . Test Audio and Video
         type: boolean
     secrets:
       CODECOV_TOKEN:
-        required: false
+        required: true
 
 jobs:
   webrtc-vad-test:
