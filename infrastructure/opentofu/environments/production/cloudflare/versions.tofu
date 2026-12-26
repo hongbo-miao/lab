@@ -1,7 +1,7 @@
 terraform {
   backend "s3" {
-    bucket  = "hm-opentofu-state"
-    key     = "production/cloudflare/terraform.tfstate"
+    bucket  = "production-hm-opentofu-state"
+    key     = "cloudflare/terraform.tfstate"
     region  = "auto"
     profile = "cloudflare-r2"
     endpoints = {
