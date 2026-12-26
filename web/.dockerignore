@@ -1,13 +1,18 @@
 # https://docs.docker.com/build/concepts/context/#dockerignore-files
 
 **/.DS_Store
-.env.*.local
-.lighthouseci
-coverage
-dist
-Dockerfile
-node_modules
+**/.env.*.local
+**/coverage
+**/dist
+**/node_modules
+app/.lighthouseci
+app/Dockerfile
+app/public/sitemap.xml
+app/storybook-static
+app/tmp
 playwright
-public/sitemap.xml
-storybook-static
-tmp
+server/.stryker-tmp
+server/build
+server/Dockerfile*
+server/public
+server/reports

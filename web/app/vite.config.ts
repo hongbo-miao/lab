@@ -18,7 +18,6 @@ export default defineConfig({
     port: 62470,
   },
   test: {
-    dir: 'src',
     globals: true,
     environment: 'jsdom',
     coverage: {

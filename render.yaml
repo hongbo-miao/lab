@@ -9,8 +9,8 @@ services:
     region: oregon
     autoDeploy: false
     runtime: docker
-    dockerContext: .
-    dockerfilePath: api/api-node/Dockerfile
+    dockerContext: web
+    dockerfilePath: web/server/Dockerfile
     healthCheckPath: /health
     domains:
       - hongbomiao.com

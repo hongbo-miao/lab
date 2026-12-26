@@ -113,8 +113,6 @@ jobs:
             dockerfile:
               - '**/Dockerfile*'
               - '.hadolint.yaml'
-            dockerignore:
-              - '.dockerignore'
             dotenv:
               - '**/*.env*'
             editorconfig:
@@ -350,8 +348,6 @@ jobs:
               - 'api/api-go/graphql-server/**'
             api-go-grpc-server:
               - 'api/api-go/grpc-server/**'
-            api-node:
-              - 'api/api-node/**'
             api-python:
               - 'api/api-python/**'
             api-rust:
@@ -912,10 +908,13 @@ jobs:
               - 'multimodal-model/vision-language-action-model/vision-language-action/infer/**'
             vision-language-action-train:
               - 'multimodal-model/vision-language-action-model/vision-language-action/train/**'
+            web-app:
+              - 'web/app/**'
             web-playwright:
               - 'web/playwright/**'
-            web:
-              - 'web/**'
+            web-server:
+              - 'web/.dockerignore'
+              - 'web/server/**'
             webrtc-vad:
               - 'audio/voice-activity-detection/webrtc-vad/**'
             windows-calculator:
@@ -959,7 +958,6 @@ jobs:
       css: ${{ steps.filter.outputs.css }}
       docker-compose: ${{ steps.filter.outputs.docker-compose }}
       dockerfile: ${{ steps.filter.outputs.dockerfile }}
-      dockerignore: ${{ steps.filter.outputs.dockerignore }}
       dotenv: ${{ steps.filter.outputs.dotenv }}
       editorconfig: ${{ steps.filter.outputs.editorconfig }}
       html: ${{ steps.filter.outputs.html }}
@@ -1015,7 +1013,6 @@ jobs:
       api-go-decision-logger: ${{ steps.filter.outputs.api-go-decision-logger }}
       api-go-graphql-server: ${{ steps.filter.outputs.api-go-graphql-server }}
       api-go-grpc-server: ${{ steps.filter.outputs.api-go-grpc-server }}
-      api-node: ${{ steps.filter.outputs.api-node }}
       api-python: ${{ steps.filter.outputs.api-python }}
       api-rust-scripts: ${{ steps.filter.outputs.api-rust-scripts }}
       api-rust: ${{ steps.filter.outputs.api-rust }}
@@ -1289,8 +1286,9 @@ jobs:
       vision-based-driving: ${{ steps.filter.outputs.vision-based-driving }}
       vision-language-action-infer: ${{ steps.filter.outputs.vision-language-action-infer }}
       vision-language-action-train: ${{ steps.filter.outputs.vision-language-action-train }}
+      web-app: ${{ steps.filter.outputs.web-app }}
       web-playwright: ${{ steps.filter.outputs.web-playwright }}
-      web: ${{ steps.filter.outputs.web }}
+      web-server: ${{ steps.filter.outputs.web-server }}
       webrtc-vad: ${{ steps.filter.outputs.webrtc-vad }}
       windows-calculator: ${{ steps.filter.outputs.windows-calculator }}
       x-plane-rest-api: ${{ steps.filter.outputs.x-plane-rest-api }}
@@ -1339,7 +1337,6 @@ jobs:
       api-go-decision-logger: ${{ needs.detect-changes.outputs.api-go-decision-logger == 'true' }}
       api-go-graphql-server: ${{ needs.detect-changes.outputs.api-go-graphql-server == 'true' }}
       api-go-grpc-server: ${{ needs.detect-changes.outputs.api-go-grpc-server == 'true' }}
-      api-node: ${{ needs.detect-changes.outputs.api-node == 'true' }}
       api-rust: ${{ needs.detect-changes.outputs.api-rust == 'true' }}
       bazel: ${{ needs.detect-changes.outputs.bazel == 'true' }}
       camera-radar-lidar-fusion: ${{ needs.detect-changes.outputs.camera-radar-lidar-fusion == 'true' }}
@@ -1371,8 +1368,9 @@ jobs:
       temporal-api-server: ${{ needs.detect-changes.outputs.temporal-api-server == 'true' }}
       udp-receiver: ${{ needs.detect-changes.outputs.udp-receiver == 'true' }}
       udp-sender: ${{ needs.detect-changes.outputs.udp-sender == 'true' }}
+      web-app: ${{ needs.detect-changes.outputs.web-app == 'true' }}
       web-playwright: ${{ needs.detect-changes.outputs.web-playwright == 'true' }}
-      web: ${{ needs.detect-changes.outputs.web == 'true' }}
+      web-server: ${{ needs.detect-changes.outputs.web-server == 'true' }}
       windows-calculator: ${{ needs.detect-changes.outputs.windows-calculator == 'true' }}
       zeromq-iads-bridge: ${{ needs.detect-changes.outputs.zeromq-iads-bridge == 'true' }}
 
@@ -1408,13 +1406,13 @@ jobs:
       opentofu-production-trino-gateway: ${{ needs.detect-changes.outputs.opentofu-production-trino-gateway == 'true' }}
       opentofu-production-zitadel: ${{ needs.detect-changes.outputs.opentofu-production-zitadel == 'true' }}
       # Applications
-      api-node: ${{ needs.detect-changes.outputs.api-node == 'true' }}
       ethereum: ${{ needs.detect-changes.outputs.ethereum == 'true' }}
       grafana-panel-plugin: ${{ needs.detect-changes.outputs.grafana-panel-plugin == 'true' }}
       mobile-android: ${{ needs.detect-changes.outputs.mobile-android == 'true' }}
       mobile-react-native: ${{ needs.detect-changes.outputs.mobile-react-native == 'true' }}
+      web-app: ${{ needs.detect-changes.outputs.web-app == 'true' }}
       web-playwright: ${{ needs.detect-changes.outputs.web-playwright == 'true' }}
-      web: ${{ needs.detect-changes.outputs.web == 'true' }}
+      web-server: ${{ needs.detect-changes.outputs.web-server == 'true' }}
 
   test-mobile:
     name: Test Mobile
@@ -1438,9 +1436,9 @@ jobs:
       # Workflows
       workflow: ${{ needs.detect-changes.outputs.workflow-test-web == 'true' }}
       # Applications
-      api-node: ${{ needs.detect-changes.outputs.api-node == 'true' }}
+      web-app: ${{ needs.detect-changes.outputs.web-app == 'true' }}
       web-playwright: ${{ needs.detect-changes.outputs.web-playwright == 'true' }}
-      web: ${{ needs.detect-changes.outputs.web == 'true' }}
+      web-server: ${{ needs.detect-changes.outputs.web-server == 'true' }}
 
   test-api:
     name: Test API
@@ -1455,7 +1453,6 @@ jobs:
       api-go-decision-logger: ${{ needs.detect-changes.outputs.api-go-decision-logger == 'true' }}
       api-go-graphql-server: ${{ needs.detect-changes.outputs.api-go-graphql-server == 'true' }}
       api-go-grpc-server: ${{ needs.detect-changes.outputs.api-go-grpc-server == 'true' }}
-      api-node: ${{ needs.detect-changes.outputs.api-node == 'true' }}
       api-python: ${{ needs.detect-changes.outputs.api-python == 'true' }}
       api-rust: ${{ needs.detect-changes.outputs.api-rust == 'true' }}
       api-rust-scripts: ${{ needs.detect-changes.outputs.api-rust-scripts == 'true' }}
@@ -1931,14 +1928,12 @@ jobs:
       # Workflows
       workflow: ${{ needs.detect-changes.outputs.workflow-test-docker-image == 'true' }}
       # Languages
-      dockerignore: ${{ needs.detect-changes.outputs.dockerignore == 'true' }}
       # Applications
       alpine: ${{ needs.detect-changes.outputs.alpine == 'true' }}
       api-go-config-loader: ${{ needs.detect-changes.outputs.api-go-config-loader == 'true' }}
       api-go-decision-logger: ${{ needs.detect-changes.outputs.api-go-decision-logger == 'true' }}
       api-go-graphql-server: ${{ needs.detect-changes.outputs.api-go-graphql-server == 'true' }}
       api-go-grpc-server: ${{ needs.detect-changes.outputs.api-go-grpc-server == 'true' }}
-      api-node: ${{ needs.detect-changes.outputs.api-node == 'true' }}
       api-python: ${{ needs.detect-changes.outputs.api-python == 'true' }}
       api-rust: ${{ needs.detect-changes.outputs.api-rust == 'true' }}
       dash-parquet-visualizer: ${{ needs.detect-changes.outputs.dash-parquet-visualizer == 'true' }}
@@ -1956,7 +1951,8 @@ jobs:
       spark-find-retired-people-scala: ${{ needs.detect-changes.outputs.spark-find-retired-people-scala == 'true' }}
       spark-ingest-from-s3-to-kafka: ${{ needs.detect-changes.outputs.spark-ingest-from-s3-to-kafka == 'true' }}
       traefik: ${{ needs.detect-changes.outputs.traefik == 'true' }}
-      web: ${{ needs.detect-changes.outputs.web == 'true' }}
+      web-app: ${{ needs.detect-changes.outputs.web-app == 'true' }}
+      web-server: ${{ needs.detect-changes.outputs.web-server == 'true' }}
 
   result:
     name: Result
