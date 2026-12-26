@@ -17,7 +17,8 @@ ENV PATH="/venv/bin:$PATH"
 # Home folder is for downloaded models
 RUN useradd --create-home --uid=65532 nonroot
 COPY --from=builder /venv/ /venv/
-COPY . .
+COPY [".env.development", ".env.production", "docker-entrypoint.sh", "./"]
+COPY src/ src/
 EXPOSE 35903
 USER 65532
 ENTRYPOINT ["./docker-entrypoint.sh"]

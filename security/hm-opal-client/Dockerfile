@@ -5,5 +5,5 @@ WORKDIR /opal
 COPY ["requirements.txt", "./"]
 RUN pip install --no-cache-dir --requirement=requirements.txt
 
-COPY . .
+COPY opal_fetcher_postgres/ opal_fetcher_postgres/
 USER opal
