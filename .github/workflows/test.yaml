@@ -1358,6 +1358,7 @@ jobs:
       mobile-android: ${{ needs.detect-changes.outputs.mobile-android == 'true' }}
       mobile-ios: ${{ needs.detect-changes.outputs.mobile-ios == 'true' }}
       mobile-react-native: ${{ needs.detect-changes.outputs.mobile-react-native == 'true' }}
+      model-context-protocol: ${{ needs.detect-changes.outputs.model-context-protocol == 'true' }}
       multimedia-publisher: ${{ needs.detect-changes.outputs.multimedia-publisher == 'true' }}
       national-instruments-veristand-zeromq-bridge: ${{ needs.detect-changes.outputs.national-instruments-veristand-zeromq-bridge == 'true' }}
       pulsar-audio-stream-grpc-server: ${{ needs.detect-changes.outputs.pulsar-audio-stream-grpc-server == 'true' }}

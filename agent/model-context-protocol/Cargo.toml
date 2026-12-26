@@ -1,0 +1,18 @@
+[package]
+name = "model-context-protocol"
+version = "1.0.0"
+edition = "2024"
+
+[dependencies]
+anyhow = "=1.0.105"
+rmcp = { version = "=3.17.0", features = ["transport-io"] }
+schemars = "=1.2.3"
+serde = { version = "=1.0.230", features = ["derive"] }
+tokio = { version = "=1.54.2", features = ["full"] }
+
+[dev-dependencies]
+rmcp = { version = "=3.17.0", features = ["client"] }
+serde_json = "=1.0.157"
+
+[profile.release]
+strip = true

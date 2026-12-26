@@ -160,6 +160,9 @@ name: . Lint
       mobile-react-native:
         required: true
         type: boolean
+      model-context-protocol:
+        required: true
+        type: boolean
       multimedia-publisher:
         required: true
         type: boolean
@@ -1308,6 +1311,29 @@ jobs:
           cargo fmt --all  -- --check
       - name: Lint Rust (Clippy)
         working-directory: data-processing/kafka/kafka-client/kafka-rust/zeromq-kafka-bridge
+        run: |
+          cargo clippy --locked
+
+  lint-rust-model-context-protocol:
+    name: Rust (model-context-protocol)
+    if: ${{ inputs.workflow || inputs.model-context-protocol }}
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Set up Rust
+        uses: actions-rust-lang/setup-rust-toolchain@3f76200202540b8520e0c156f4476e06c333d410 # v2.0.2
+        with:
+          cache: true
+          cache-save-if: ${{ github.ref == 'refs/heads/main' }}
+          rust-src-dir: agent/model-context-protocol
+      - name: Lint Rust (rustfmt)
+        working-directory: agent/model-context-protocol
+        run: |
+          cargo fmt --all  -- --check
+      - name: Lint Rust (Clippy)
+        working-directory: agent/model-context-protocol
         run: |
           cargo clippy --locked
 

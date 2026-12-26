@@ -284,6 +284,7 @@ lint-ruby-fix:
     bundle exec rubocop --autocorrect-all
 
 lint-rust-rustfmt:
+    cd agent/model-context-protocol && just lint-rust-rustfmt
     cd agent/real-time-ai-agent/agent && just lint-rust-rustfmt
     cd api/api-rust && just lint-rust-rustfmt
     cd api/foreign-function-interface/ffi-rust-calculator && just lint-rust-rustfmt
@@ -318,6 +319,7 @@ lint-rust-rustfmt:
     cd wireless/software-defined-radio/radio-streamer && just lint-rust-rustfmt
 
 lint-rust-rustfmt-fix:
+    cd agent/model-context-protocol && just lint-rust-rustfmt-fix
     cd api/api-rust && just lint-rust-rustfmt-fix
     cd api/foreign-function-interface/ffi-rust-calculator && just lint-rust-rustfmt-fix
     cd audio/inverse-text-normalization/hm-text-processing-rs && just lint-rust-rustfmt-fix
@@ -348,6 +350,7 @@ lint-rust-rustfmt-fix:
     cd wireless/software-defined-radio/radio-streamer && just lint-rust-rustfmt-fix
 
 lint-rust-clippy:
+    cd agent/model-context-protocol && just lint-rust-clippy
     cd api/api-rust && just lint-rust-clippy
     cd api/foreign-function-interface/ffi-rust-calculator && just lint-rust-clippy
     cd audio/inverse-text-normalization/hm-text-processing-rs && just lint-rust-clippy
@@ -378,6 +381,7 @@ lint-rust-clippy:
     cd wireless/software-defined-radio/radio-streamer && just lint-rust-clippy
 
 lint-rust-clippy-fix:
+    cd agent/model-context-protocol && just lint-rust-clippy-fix
     cd api/api-rust && just lint-rust-clippy-fix
     cd api/foreign-function-interface/ffi-rust-calculator && just lint-rust-clippy-fix
     cd audio/inverse-text-normalization/hm-text-processing-rs && just lint-rust-clippy-fix
@@ -537,7 +541,6 @@ static-type-check-python:
     uv run poe static-type-check-python --project=aerospace/hm-openaerostruct
     uv run poe static-type-check-python --project=aerospace/x-plane/rest-api
     uv run poe static-type-check-python --project=aerospace/x-plane/udp
-    uv run poe static-type-check-python --project=agent/model-context-protocol
     uv run poe static-type-check-python --project=agent/robot-use-agent/fast-rua
     uv run poe static-type-check-python --project=agent/robot-use-agent/hm-uni-robot-agent
     uv run poe static-type-check-python --project=api/api-python
