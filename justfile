@@ -537,7 +537,6 @@ static-type-check-python:
     uv run poe static-type-check-python --project=aerospace/hm-openaerostruct
     uv run poe static-type-check-python --project=aerospace/x-plane/rest-api
     uv run poe static-type-check-python --project=aerospace/x-plane/udp
-    uv run poe static-type-check-python --project=agent/model-context-protocol
     uv run poe static-type-check-python --project=agent/robot-use-agent/fast-rua
     uv run poe static-type-check-python --project=agent/robot-use-agent/hm-uni-robot-agent
     uv run poe static-type-check-python --project=api/api-python
