@@ -1,7 +1,2 @@
-common_tags = [
-  "hm_environment:production",
-  "hm_team:hongbomiao",
-  "hm_managed_by:opentofu"
-]
-cloudflare_domain  = "hongbomiao.com"
-cloudflare_zone_id = "a3e5a1f08eb72e1fdc7c6872cca39033"
+cloudflare_account_id = "de4af66874ab531bd70d853ea54341ce"
+cloudflare_domain     = "hongbomiao.com"

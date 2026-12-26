@@ -1,17 +1,100 @@
+module "cloudflare_zone" {
+  source     = "../../../modules/cloudflare/zone"
+  account_id = var.cloudflare_account_id
+  name       = var.cloudflare_domain
+}
+
+# DNS
+module "cloudflare_dns_record_apex" {
+  source   = "../../../modules/cloudflare/dns_record"
+  for_each = var.cloudflare_apex_ipv4_addresses
+  zone_id  = module.cloudflare_zone.id
+  name     = var.cloudflare_domain
+  type     = "A"
+  content  = each.value
+  proxied  = true
+}
+
+module "cloudflare_dns_record_www" {
+  source  = "../../../modules/cloudflare/dns_record"
+  zone_id = module.cloudflare_zone.id
+  name    = "www.${var.cloudflare_domain}"
+  type    = "CNAME"
+  content = "hongbomiao-com.onrender.com"
+  proxied = true
+}
+
 module "cloudflare_dns_record_dmarc" {
   source  = "../../../modules/cloudflare/dns_record"
-  zone_id = var.cloudflare_zone_id
+  zone_id = module.cloudflare_zone.id
   name    = "_dmarc.${var.cloudflare_domain}"
   type    = "TXT"
   content = "\"v=DMARC1; p=reject; rua=mailto:9ccc0584efb340fea2b93f69bad0ae4f@dmarc-reports.cloudflare.net\""
-  tags    = var.common_tags
 }
 
 module "cloudflare_dns_record_spf" {
   source  = "../../../modules/cloudflare/dns_record"
-  zone_id = var.cloudflare_zone_id
+  zone_id = module.cloudflare_zone.id
   name    = var.cloudflare_domain
   type    = "TXT"
   content = "\"v=spf1 -all\""
-  tags    = var.common_tags
+}
+
+module "cloudflare_dns_record_site_verification" {
+  source = "../../../modules/cloudflare/dns_record"
+  for_each = {
+    brave     = "brave-ledger-verification=abee34beaa336616a0e8c5770a2513a97357148b125446fe59ccd54eb7240a3b"
+    keybase   = "keybase-site-verification=ujYfj5Z0WpLmSatQ7g1wV9BM2TXIfN-iEzzbLqK_E5o"
+    pinterest = "pinterest-site-verification=3dffcc67db8327b54bc5977b41934d82"
+  }
+  zone_id = module.cloudflare_zone.id
+  name    = var.cloudflare_domain
+  type    = "TXT"
+  content = "\"${each.value}\""
+}
+
+# Settings that have been set explicitly; the rest keep Cloudflare's defaults
+module "cloudflare_zone_setting" {
+  source = "../../../modules/cloudflare/zone_setting"
+  for_each = {
+    always_online      = "on"
+    always_use_https   = "on"
+    browser_cache_ttl  = 0
+    hotlink_protection = "on"
+    http3              = "on"
+    ipv6               = "on"
+    rocket_loader      = "off"
+    security_header = {
+      strict_transport_security = {
+        enabled            = true
+        include_subdomains = true
+        max_age            = 31536000
+        nosniff            = true
+        preload            = true
+      }
+    }
+    ssl             = "full"
+    tls_client_auth = "on"
+  }
+  zone_id    = module.cloudflare_zone.id
+  setting_id = each.key
+  value      = each.value
+}
+
+module "cloudflare_page_rule_apex_to_www" {
+  source  = "../../../modules/cloudflare/page_rule"
+  zone_id = module.cloudflare_zone.id
+  target  = "https://${var.cloudflare_domain}/*"
+  actions = {
+    forwarding_url = {
+      url         = "https://www.${var.cloudflare_domain}/$1"
+      status_code = 301
+    }
+  }
+}
+
+module "cloudflare_tunnel_hm" {
+  source     = "../../../modules/cloudflare/zero_trust_tunnel_cloudflared"
+  account_id = var.cloudflare_account_id
+  name       = "hm-tunnel"
 }

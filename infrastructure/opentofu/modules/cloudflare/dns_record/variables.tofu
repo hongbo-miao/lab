@@ -17,6 +17,7 @@ variable "content" {
   type    = string
   default = null
 }
-variable "tags" {
-  type = list(string)
+variable "proxied" {
+  type    = bool
+  default = false
 }
