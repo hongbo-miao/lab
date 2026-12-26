@@ -8,7 +8,26 @@ A small Model Context Protocol (MCP) server in Rust that lets an AI assistant ke
 | Resource | `note://{id}`                           | Data the app can read                  |
 | Prompt   | `summarize_notes`                       | A ready-made request the user can pick |
 
-Notes stay in memory until the server stops.
+```mermaid
+flowchart LR
+    User([You]) --> App["MCP client<br/>Claude Code or MCP Inspector"]
+
+    subgraph Server ["Rust server"]
+        Tools["Tools<br/>add_note, list_notes, delete_note"]
+        Resource["Resource<br/>note://{id}"]
+        Prompt["Prompt<br/>summarize_notes"]
+        Notes[(Notes in memory)]
+    end
+
+    App -->|"the model acts"| Tools
+    App -->|"the app reads"| Resource
+    App -->|"you pick"| Prompt
+    Tools -->|"change and list"| Notes
+    Resource -->|"read"| Notes
+    Prompt -->|"read"| Notes
+```
+
+The client starts the server and talks to it over standard input and output. Notes stay in memory until the server stops.
 
 ## Try it in the browser
 
