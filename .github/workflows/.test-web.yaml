@@ -9,20 +9,20 @@ name: . Test Web
         required: true
         type: boolean
       # Applications
-      api-node:
+      web-app:
         required: true
         type: boolean
       web-playwright:
         required: true
         type: boolean
-      web:
+      web-server:
         required: true
         type: boolean
 
 jobs:
-  web-test:
-    name: Web | Test
-    if: ${{ inputs.workflow || inputs.web }}
+  web-app-test:
+    name: Web App | Test
+    if: ${{ inputs.workflow || inputs.web-app }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -31,15 +31,15 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version-file: web/.node-version
+          node-version-file: web/app/.node-version
           cache: npm
-          cache-dependency-path: web/package-lock.json
+          cache-dependency-path: web/app/package-lock.json
       - name: Install dependencies
-        working-directory: web
+        working-directory: web/app
         run: |
           npm ci
       - name: Test
-        working-directory: web
+        working-directory: web/app
         run: |
           npm run test-coverage
       - name: Upload coverage to Codecov
@@ -47,12 +47,12 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: web
+          directory: web/app
           flags: ${{ github.job }}
 
   web-end-to-end-test:
     name: Web | End-to-End Test
-    if: ${{ inputs.workflow || inputs.api-node || inputs.web || inputs.web-playwright }}
+    if: ${{ inputs.workflow || inputs.web-app || inputs.web-playwright || inputs.web-server }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -69,11 +69,11 @@ jobs:
         run: |
           npm ci
       - name: Pull Docker images
-        working-directory: api/api-node
+        working-directory: web/server
         run: |
           docker compose --file=docker-compose.playwright.yaml pull
       - name: Start Docker Compose
-        working-directory: api/api-node
+        working-directory: web/server
         run: |
           docker compose --file=docker-compose.playwright.yaml up --detach
       - name: Install Playwright browser
@@ -92,13 +92,13 @@ jobs:
           path: web/playwright/playwright-report/
           retention-days: 1
       - name: Stop Docker Compose
-        working-directory: api/api-node
+        working-directory: web/server
         run: |
           docker compose --file=docker-compose.playwright.yaml down
 
-  web-lighthouse:
-    name: Web | Lighthouse
-    if: ${{ inputs.workflow || inputs.web }}
+  web-app-lighthouse:
+    name: Web App | Lighthouse
+    if: ${{ inputs.workflow || inputs.web-app }}
     runs-on: ubuntu-26.04
     timeout-minutes: 30
     steps:
@@ -107,28 +107,28 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version-file: web/.node-version
+          node-version-file: web/app/.node-version
           cache: npm
-          cache-dependency-path: web/package-lock.json
+          cache-dependency-path: web/app/package-lock.json
       - name: Install dependencies
-        working-directory: web
+        working-directory: web/app
         run: |
           npm ci
       - name: Build
-        working-directory: web
+        working-directory: web/app
         run: |
           npm run build
       - name: Lighthouse
-        working-directory: web
+        working-directory: web/app
         env:
           LHCI_GITHUB_APP_TOKEN: ${{ secrets.LHCI_GITHUB_APP_TOKEN }}
         run: |
           npm run lighthouse
 
   # https://www.chromatic.com/docs/github-actions
-  web-visual-test:
-    name: Web | Visual Test
-    if: ${{ inputs.workflow || inputs.web }}
+  web-app-visual-test:
+    name: Web App | Visual Test
+    if: ${{ inputs.workflow || inputs.web-app }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -140,19 +140,74 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version-file: web/.node-version
+          node-version-file: web/app/.node-version
           cache: npm
-          cache-dependency-path: web/package-lock.json
+          cache-dependency-path: web/app/package-lock.json
       - name: Install dependencies
-        working-directory: web
+        working-directory: web/app
         run: |
           npm ci
       - name: Build
-        working-directory: web
+        working-directory: web/app
         run: |
           npm run build
           npm run storybook-build
       - name: Visual Test
-        working-directory: web
+        working-directory: web/app
         run: |
           npm run storybook-publish -- --project-token=${{ secrets.CHROMATIC_PROJECT_TOKEN }} --exit-zero-on-changes
+
+  web-server-test:
+    name: Web Server | Test
+    if: ${{ inputs.workflow || inputs.web-server }}
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Set up Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: web/server/.node-version
+          cache: npm
+          cache-dependency-path: web/server/package-lock.json
+      - name: Install dependencies
+        working-directory: web/server
+        run: |
+          npm ci
+      - name: Test
+        working-directory: web/server
+        run: |
+          npm run test-coverage
+      - name: Upload coverage to Codecov
+        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
+        with:
+          token: ${{ secrets.CODECOV_TOKEN }}
+          slug: hongbo-miao/lab
+          directory: web/server
+          flags: ${{ github.job }}
+
+  web-server-mutation-test:
+    name: Web Server | Mutation Test
+    if: ${{ inputs.workflow || inputs.web-server }}
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Set up Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: web/server/.node-version
+          cache: npm
+          cache-dependency-path: web/server/package-lock.json
+      - name: Install dependencies
+        working-directory: web/server
+        run: |
+          npm ci
+      - name: Mutation Test
+        working-directory: web/server
+        env:
+          STRYKER_DASHBOARD_API_KEY: ${{ secrets.STRYKER_DASHBOARD_API_KEY }}
+        run: |
+          npm run test-stryker

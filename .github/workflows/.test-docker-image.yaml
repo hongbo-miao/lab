@@ -8,10 +8,6 @@ name: . Test Docker Image
       workflow:
         required: true
         type: boolean
-      # Languages
-      dockerignore:
-        required: true
-        type: boolean
       # Applications
       alpine:
         required: true
@@ -26,9 +22,6 @@ name: . Test Docker Image
         required: true
         type: boolean
       api-go-grpc-server:
-        required: true
-        type: boolean
-      api-node:
         required: true
         type: boolean
       api-python:
@@ -82,7 +75,10 @@ name: . Test Docker Image
       traefik:
         required: true
         type: boolean
-      web:
+      web-app:
+        required: true
+        type: boolean
+      web-server:
         required: true
         type: boolean
 
@@ -102,13 +98,14 @@ jobs:
 
   hm-api-node-build:
     name: hm-api-node | Build
-    if: ${{ inputs.dockerignore || inputs.api-node || inputs.web }}
+    if: ${{ inputs.web-app || inputs.web-server }}
     permissions:
       contents: read
     uses: ./.github/workflows/.build-docker-image.yaml
     with:
       image: hm-api-node
-      file: ./api/api-node/Dockerfile
+      context: ./web
+      file: ./web/server/Dockerfile
       push: false
 
   hm-api-python-build:
@@ -317,14 +314,14 @@ jobs:
 
   hm-web-build:
     name: hm-web | Build
-    if: ${{ inputs.web }}
+    if: ${{ inputs.web-app }}
     permissions:
       contents: read
     uses: ./.github/workflows/.build-docker-image.yaml
     with:
       image: hm-web
-      context: ./web
-      file: ./web/Dockerfile
+      context: ./web/app
+      file: ./web/app/Dockerfile
       push: false
 
   prefect-calculate-build:

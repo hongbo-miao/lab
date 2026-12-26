@@ -81,7 +81,6 @@ export default [
       // eslint.config.mjs specific
       '.lighthouseci/**/*',
       'dist/**/*',
-      'playwright/**',
       'src/components/ui/**/*',
       'storybook-static/**/*',
       'tmp/**/*',

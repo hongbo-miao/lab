@@ -73,9 +73,6 @@ name: . Static Type Check
         required: true
         type: boolean
       # Applications
-      api-node:
-        required: true
-        type: boolean
       ethereum:
         required: true
         type: boolean
@@ -88,10 +85,13 @@ name: . Static Type Check
       mobile-react-native:
         required: true
         type: boolean
+      web-app:
+        required: true
+        type: boolean
       web-playwright:
         required: true
         type: boolean
-      web:
+      web-server:
         required: true
         type: boolean
 
@@ -722,29 +722,6 @@ jobs:
         run: |
           tofu validate
 
-  static-type-check-typescript-api-node:
-    name: TypeScript (api-node)
-    if: ${{ inputs.workflow || inputs.api-node }}
-    runs-on: ubuntu-26.04-arm
-    timeout-minutes: 30
-    steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Set up Node.js
-        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
-        with:
-          node-version-file: api/api-node/.node-version
-          cache: npm
-          cache-dependency-path: api/api-node/package-lock.json
-      - name: Install dependencies
-        working-directory: api/api-node
-        run: |
-          npm ci
-      - name: Static type check TypeScript
-        working-directory: api/api-node
-        run: |
-          npm run static-type-check-typescript
-
   static-type-check-typescript-ethereum:
     name: TypeScript (ethereum)
     if: ${{ inputs.workflow || inputs.ethereum }}
@@ -814,9 +791,9 @@ jobs:
         run: |
           npm run static-type-check-typescript
 
-  static-type-check-typescript-web:
-    name: TypeScript (web)
-    if: ${{ inputs.workflow || inputs.web }}
+  static-type-check-typescript-web-app:
+    name: TypeScript (web-app)
+    if: ${{ inputs.workflow || inputs.web-app }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -825,15 +802,15 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version-file: web/.node-version
+          node-version-file: web/app/.node-version
           cache: npm
-          cache-dependency-path: web/package-lock.json
+          cache-dependency-path: web/app/package-lock.json
       - name: Install dependencies
-        working-directory: web
+        working-directory: web/app
         run: |
           npm ci
       - name: Static type check TypeScript
-        working-directory: web
+        working-directory: web/app
         run: |
           npm run static-type-check-typescript
 
@@ -857,5 +834,28 @@ jobs:
           npm ci
       - name: Static type check TypeScript
         working-directory: web/playwright
+        run: |
+          npm run static-type-check-typescript
+
+  static-type-check-typescript-web-server:
+    name: TypeScript (web-server)
+    if: ${{ inputs.workflow || inputs.web-server }}
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Set up Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: web/server/.node-version
+          cache: npm
+          cache-dependency-path: web/server/package-lock.json
+      - name: Install dependencies
+        working-directory: web/server
+        run: |
+          npm ci
+      - name: Static type check TypeScript
+        working-directory: web/server
         run: |
           npm run static-type-check-typescript

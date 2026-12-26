@@ -1,6 +1,6 @@
 <div align="center">
   <p>
-    <a href="https://www.hongbomiao.com"><img width="100" src="web/public/favicon.png" alt="Jellyfish" /></a>
+    <a href="https://www.hongbomiao.com"><img width="100" src="web/app/public/favicon.png" alt="Jellyfish" /></a>
   </p>
   <h2>lab</h2>
   <p>research &amp; development</p>

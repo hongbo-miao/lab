@@ -23,41 +23,37 @@ static-type-check-typescript:
     npm run static-type-check-typescript
 
 docker-build-development:
-    cd ../.. && \
     docker build \
-        --file=api/api-node/Dockerfile.development \
+        --file=Dockerfile.development \
         --tag="{{ DEVELOPMENT_DOCKER_IMAGE_TAG }}" \
-        .
+        ..
 
 docker-push-development:
     docker push "{{ DEVELOPMENT_DOCKER_IMAGE_TAG }}"
 
 docker-run-development:
-    cd ../.. && \
     docker run \
         --rm \
         --name=hm-api-node \
         --publish=0.0.0.0:58136:58136 \
-        --env-file=api/api-node/.env.development.local.example.docker \
+        --env-file=.env.development.local.example.docker \
         "{{ DEVELOPMENT_DOCKER_IMAGE_TAG }}"
 
 docker-build-production:
-    cd ../.. && \
     docker build \
-        --file=api/api-node/Dockerfile \
+        --file=Dockerfile \
         --tag="{{ PRODUCTION_DOCKER_IMAGE_TAG }}" \
-        .
+        ..
 
 docker-push-production:
     docker push "{{ PRODUCTION_DOCKER_IMAGE_TAG }}"
 
 docker-run-production:
-    cd ../.. && \
     docker run \
         --rm \
         --name=hm-api-node \
         --publish=0.0.0.0:58136:58136 \
-        --env-file=api/api-node/.env.production.local.example \
+        --env-file=.env.production.local.example \
         "{{ PRODUCTION_DOCKER_IMAGE_TAG }}"
 
 # Docker Compose

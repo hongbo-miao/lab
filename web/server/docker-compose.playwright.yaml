@@ -1,18 +1,17 @@
 # https://docs.docker.com/reference/compose-file/
 ---
-name: api-node-development
+name: api-node-playwright
 services:
   api-node:
     build:
-      context: ../..
-      dockerfile: api/api-node/Dockerfile.development
+      context: ..
+      dockerfile: server/Dockerfile.development
     container_name: hm_api_node
     depends_on:
-      - postgres
-      - redis
-    volumes:
-      - ./:/usr/src/app/api/api-node/
-      - /usr/src/app/api/api-node/node_modules/
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_started
     env_file:
       - .env.development.local.example.docker
     ports:
@@ -29,6 +28,11 @@ services:
       - ./postgres/.env.development.local.example
     ports:
       - '127.0.0.1:5432:5432'
+    healthcheck:
+      test: ['CMD', 'pg_isready', '--host=127.0.0.1', '--username=admin', '--dbname=postgres']
+      interval: 1s
+      timeout: 5s
+      retries: 60
     restart: unless-stopped
 
   redis:
