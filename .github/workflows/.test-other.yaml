@@ -24,6 +24,9 @@ name: . Test Other
       windows-calculator:
         required: true
         type: boolean
+    secrets:
+      CODECOV_TOKEN:
+        required: false
 
 jobs:
   bazel-test:

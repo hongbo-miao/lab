@@ -42,6 +42,9 @@ name: . Test Data Analytics
       polars-analyze-transactions-gpu:
         required: true
         type: boolean
+    secrets:
+      CODECOV_TOKEN:
+        required: false
 
 jobs:
   cupy-test:

@@ -27,6 +27,9 @@ name: . Test Cloud
       hm-prowler:
         required: true
         type: boolean
+    secrets:
+      CODECOV_TOKEN:
+        required: false
 
 jobs:
   # Cloud Platform

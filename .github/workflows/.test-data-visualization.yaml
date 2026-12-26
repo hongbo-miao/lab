@@ -45,6 +45,9 @@ name: . Test Data Visualization
       zeromq-iads-bridge:
         required: true
         type: boolean
+    secrets:
+      CODECOV_TOKEN:
+        required: false
 
 jobs:
   grafana-hm-dashboard-test:

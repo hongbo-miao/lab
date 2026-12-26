@@ -18,6 +18,9 @@ name: . Test Hardware-in-the-Loop
       national-instruments-veristand:
         required: true
         type: boolean
+    secrets:
+      CODECOV_TOKEN:
+        required: false
 
 jobs:
   national-instruments-hm-pyvisa-test:

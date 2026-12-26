@@ -153,6 +153,9 @@ name: . Test Data Processing
       swim-consumer:
         required: true
         type: boolean
+    secrets:
+      CODECOV_TOKEN:
+        required: false
 
 jobs:
   ingest-flac-to-parquet-test:

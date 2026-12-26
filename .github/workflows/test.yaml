@@ -119,6 +119,12 @@ jobs:
               - '**/*'
               - '.editorconfig'
               - '.editorconfig-checker.json'
+            github-actions:
+              - '.github/workflows/*.yaml'
+              - '.github/zizmor.yaml'
+              - '.python-version'
+              - 'pyproject.toml'
+              - 'uv.lock'
             html:
               - '**/*.html'
               - '.node-version'
@@ -960,6 +966,7 @@ jobs:
       dockerfile: ${{ steps.filter.outputs.dockerfile }}
       dotenv: ${{ steps.filter.outputs.dotenv }}
       editorconfig: ${{ steps.filter.outputs.editorconfig }}
+      github-actions: ${{ steps.filter.outputs.github-actions }}
       html: ${{ steps.filter.outputs.html }}
       json: ${{ steps.filter.outputs.json }}
       justfile: ${{ steps.filter.outputs.justfile }}
@@ -1298,7 +1305,6 @@ jobs:
   lint:
     name: Lint
     uses: ./.github/workflows/.lint.yaml
-    secrets: inherit
     needs: detect-changes
     with:
       # Workflows
@@ -1312,6 +1318,7 @@ jobs:
       dockerfile: ${{ needs.detect-changes.outputs.dockerfile == 'true' }}
       dotenv: ${{ needs.detect-changes.outputs.dotenv == 'true' }}
       editorconfig: ${{ needs.detect-changes.outputs.editorconfig == 'true' }}
+      github-actions: ${{ needs.detect-changes.outputs.github-actions == 'true' }}
       html: ${{ needs.detect-changes.outputs.html == 'true' }}
       json: ${{ needs.detect-changes.outputs.json == 'true' }}
       justfile: ${{ needs.detect-changes.outputs.justfile == 'true' }}
@@ -1378,7 +1385,6 @@ jobs:
   static-type-check:
     name: Static Type Check
     uses: ./.github/workflows/.static-type-check.yaml
-    secrets: inherit
     needs: detect-changes
     with:
       # Workflows
@@ -1418,7 +1424,8 @@ jobs:
   test-mobile:
     name: Test Mobile
     uses: ./.github/workflows/.test-mobile.yaml
-    secrets: inherit
+    secrets:
+      CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
     needs: detect-changes
     with:
       # Workflows
@@ -1431,7 +1438,11 @@ jobs:
   test-web:
     name: Test Web
     uses: ./.github/workflows/.test-web.yaml
-    secrets: inherit
+    secrets:
+      CHROMATIC_PROJECT_TOKEN: ${{ secrets.CHROMATIC_PROJECT_TOKEN }}
+      CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
+      LHCI_GITHUB_APP_TOKEN: ${{ secrets.LHCI_GITHUB_APP_TOKEN }}
+      STRYKER_DASHBOARD_API_KEY: ${{ secrets.STRYKER_DASHBOARD_API_KEY }}
     needs: detect-changes
     with:
       # Workflows
@@ -1444,7 +1455,8 @@ jobs:
   test-api:
     name: Test API
     uses: ./.github/workflows/.test-api.yaml
-    secrets: inherit
+    secrets:
+      CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
     needs: detect-changes
     with:
       # Workflows
@@ -1465,7 +1477,8 @@ jobs:
   test-data-orchestration:
     name: Test Data Orchestration
     uses: ./.github/workflows/.test-data-orchestration.yaml
-    secrets: inherit
+    secrets:
+      CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
     needs: detect-changes
     with:
       # Workflows
@@ -1482,7 +1495,8 @@ jobs:
   test-data-processing:
     name: Test Data Processing
     uses: ./.github/workflows/.test-data-processing.yaml
-    secrets: inherit
+    secrets:
+      CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
     needs: detect-changes
     with:
       # Workflows
@@ -1540,7 +1554,8 @@ jobs:
   test-data-transformation:
     name: Test Data Transformation
     uses: ./.github/workflows/.test-data-transformation.yaml
-    secrets: inherit
+    secrets:
+      CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
     needs: detect-changes
     with:
       # Workflows
@@ -1551,7 +1566,8 @@ jobs:
   test-data-storage:
     name: Test Data Storage
     uses: ./.github/workflows/.test-data-storage.yaml
-    secrets: inherit
+    secrets:
+      CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
     needs: detect-changes
     with:
       # Workflows
@@ -1585,7 +1601,8 @@ jobs:
   test-data-analytics:
     name: Test Data Analytics
     uses: ./.github/workflows/.test-data-analytics.yaml
-    secrets: inherit
+    secrets:
+      CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
     needs: detect-changes
     with:
       # Workflows
@@ -1606,7 +1623,8 @@ jobs:
   test-data-visualization:
     name: Test Data Visualization
     uses: ./.github/workflows/.test-data-visualization.yaml
-    secrets: inherit
+    secrets:
+      CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
     needs: detect-changes
     with:
       # Workflows
@@ -1628,7 +1646,8 @@ jobs:
   test-computing:
     name: Test Computing
     uses: ./.github/workflows/.test-computing.yaml
-    secrets: inherit
+    secrets:
+      CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
     needs: detect-changes
     with:
       # Workflows
@@ -1657,7 +1676,8 @@ jobs:
   test-cloud:
     name: Test Cloud
     uses: ./.github/workflows/.test-cloud.yaml
-    secrets: inherit
+    secrets:
+      CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
     needs: detect-changes
     with:
       # Workflows
@@ -1675,7 +1695,8 @@ jobs:
   test-agent:
     name: Test Agent
     uses: ./.github/workflows/.test-agent.yaml
-    secrets: inherit
+    secrets:
+      CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
     needs: detect-changes
     with:
       # Workflows
@@ -1692,7 +1713,9 @@ jobs:
   test-machine-learning:
     name: Test Machine Learning
     uses: ./.github/workflows/.test-machine-learning.yaml
-    secrets: inherit
+    secrets:
+      CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
+      WANDB_API_KEY: ${{ secrets.WANDB_API_KEY }}
     needs: detect-changes
     with:
       # Workflows
@@ -1778,7 +1801,8 @@ jobs:
   test-audio-and-video:
     name: Test Audio and Video
     uses: ./.github/workflows/.test-audio-and-video.yaml
-    secrets: inherit
+    secrets:
+      CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
     needs: detect-changes
     with:
       # Workflows
@@ -1803,7 +1827,8 @@ jobs:
   test-computer-vision:
     name: Test Computer Vision
     uses: ./.github/workflows/.test-computer-vision.yaml
-    secrets: inherit
+    secrets:
+      CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
     needs: detect-changes
     with:
       # Workflows
@@ -1820,7 +1845,8 @@ jobs:
   test-network:
     name: Test Network
     uses: ./.github/workflows/.test-network.yaml
-    secrets: inherit
+    secrets:
+      CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
     needs: detect-changes
     with:
       # Workflows
@@ -1839,7 +1865,8 @@ jobs:
   test-other:
     name: Test Other
     uses: ./.github/workflows/.test-other.yaml
-    secrets: inherit
+    secrets:
+      CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
     needs: detect-changes
     with:
       # Workflows
@@ -1854,7 +1881,8 @@ jobs:
   test-embedded-system:
     name: Test Embedded System
     uses: ./.github/workflows/.test-embedded-system.yaml
-    secrets: inherit
+    secrets:
+      CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
     needs: detect-changes
     with:
       # Workflows
@@ -1871,7 +1899,8 @@ jobs:
   test-hardware-in-the-loop:
     name: Test Hardware-in-the-Loop
     uses: ./.github/workflows/.test-hardware-in-the-loop.yaml
-    secrets: inherit
+    secrets:
+      CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
     needs: detect-changes
     with:
       # Workflows
@@ -1884,7 +1913,8 @@ jobs:
   test-robotics-and-autonomy:
     name: Test Robotics and Autonomy
     uses: ./.github/workflows/.test-robotics-and-autonomy.yaml
-    secrets: inherit
+    secrets:
+      CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
     needs: detect-changes
     with:
       # Workflows
@@ -1905,7 +1935,8 @@ jobs:
   test-aerospace:
     name: Test Aerospace
     uses: ./.github/workflows/.test-aerospace.yaml
-    secrets: inherit
+    secrets:
+      CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
     needs: detect-changes
     with:
       # Workflows

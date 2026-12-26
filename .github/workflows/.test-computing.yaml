@@ -55,6 +55,9 @@ name: . Test Computing
       ray-process-flight-data:
         required: true
         type: boolean
+    secrets:
+      CODECOV_TOKEN:
+        required: false
 
 jobs:
   # Evolutionary Algorithm

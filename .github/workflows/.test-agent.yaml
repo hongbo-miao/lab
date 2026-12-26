@@ -30,6 +30,9 @@ name: . Test Agent
       streaming-computer-use:
         required: true
         type: boolean
+    secrets:
+      CODECOV_TOKEN:
+        required: false
 
 jobs:
   agentic-reinforcement-learning-test:

@@ -30,6 +30,9 @@ name: . Test Embedded System
       pack-unpack-data:
         required: true
         type: boolean
+    secrets:
+      CODECOV_TOKEN:
+        required: false
 
 jobs:
   decode-can-blf-data-test:

@@ -1192,6 +1192,7 @@ Some experiments go beyond what's practical in production. Take what works for y
 - **hadolint** - Dockerfile linter
 - **dotenv-linter** - dotenv linter
 - **editorconfig-checker** - EditorConfig linter
+- **zizmor** - GitHub Actions linter
 - **gofmt** - Go formatter
 - **golangci-lint** - Go linter
 - **@html-eslint** - HTML linter

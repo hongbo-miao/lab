@@ -81,6 +81,9 @@ name: . Test Data Storage
       turso:
         required: true
         type: boolean
+    secrets:
+      CODECOV_TOKEN:
+        required: false
 
 jobs:
   turso-test:

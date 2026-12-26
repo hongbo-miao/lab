@@ -42,6 +42,9 @@ name: . Test Robotics and Autonomy
       vision-based-driving:
         required: true
         type: boolean
+    secrets:
+      CODECOV_TOKEN:
+        required: false
 
 jobs:
   genesis-test:
