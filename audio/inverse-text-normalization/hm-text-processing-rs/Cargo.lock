@@ -17,9 +17,9 @@ checksum = "20870f649af7073d53e38067b2a84312175d56ea15217e1b15bc83506ec50afb"
 
 [[package]]
 name = "text-processing-rs"
-version = "0.3.5"
+version = "0.3.6"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "06b8dced01a50838e7331629e9c7427af50f052c4117f447ef4f784fd7b2b77d"
+checksum = "edc6b8670081b74d3878722e4001f07f2d19b5229bd250d3cec4d303e188f0c8"
 dependencies = [
  "lazy_static",
 ]
