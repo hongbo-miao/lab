@@ -8,6 +8,14 @@
   transition: opacity 0.3s ease;
 }
 
+.dark .hm-logo {
+  border-radius: 50%;
+  box-shadow:
+    0 0 6px var(--neon-violet),
+    0 0 18px var(--neon-violet);
+  filter: brightness(1.6);
+}
+
 .hm-logo:hover,
 .hm-logo:focus {
   opacity: 0.7;

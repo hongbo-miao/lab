@@ -28,6 +28,35 @@
   text-transform: uppercase;
 }
 
+.dark .hm-name {
+  color: #fff0f8;
+  text-shadow:
+    0 0 4px var(--neon-pink),
+    0 0 12px var(--neon-pink),
+    0 0 28px var(--neon-pink),
+    0 0 56px var(--neon-pink);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .dark .hm-name {
+    animation: hm-neon-turn-on 1200ms linear;
+  }
+}
+
+@keyframes hm-neon-turn-on {
+  0%,
+  45% {
+    opacity: 0.35;
+  }
+
+  20%,
+  35%,
+  65%,
+  100% {
+    opacity: 1;
+  }
+}
+
 .hm-audio-player-wrapper {
   position: relative;
 }
@@ -51,6 +80,13 @@
   margin: 0 10px;
   color: var(--black);
   transition: opacity 0.3s ease;
+}
+
+.dark .hm-bio {
+  text-shadow:
+    0 0 3px var(--neon-cyan),
+    0 0 10px var(--neon-cyan),
+    0 0 24px var(--neon-cyan);
 }
 
 .hm-bio:hover,
