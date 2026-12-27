@@ -12,6 +12,7 @@ use crate::video::NewestFrame;
 use crate::vision_model::VisionModel;
 
 const STOP_CHECK_INTERVAL: Duration = Duration::from_millis(100);
+
 /// The model side: stop the mouse and ask the model whenever the screen has changed.
 pub fn watch(
     model: &mut VisionModel,
