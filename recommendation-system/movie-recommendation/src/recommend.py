@@ -12,7 +12,7 @@ RECOMMENDER_PATH = Path("output/recommender.pt")
 
 
 def main(titles: list[str], diversity: float) -> None:
-    state = torch.load(RECOMMENDER_PATH, map_location="cpu")
+    state = torch.load(RECOMMENDER_PATH, map_location="cpu", weights_only=True)
     movies = [Movie(**movie) for movie in state["movies"]]
     recommender = Recommender(movies)
     recommender.load_state_dict(state["recommender"])
