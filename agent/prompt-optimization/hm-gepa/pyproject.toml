@@ -1,7 +1,7 @@
 [project]
 name = "hm-gepa"
 version = "1.0.0"
-requires-python = "==3.14.11"
+requires-python = "==3.15.3"
 dependencies = [
   "gepa==0.1.4",
   "openai==3.76.1",
