@@ -247,7 +247,9 @@ struct Vision {
 impl Vision {
     fn load(directory: &Path) -> Result<Self> {
         let config = Qwen3_5MultimodalConfig::from_model_dir(directory)?;
-        let processor = QwenVlProcessor::from_model_dir(directory)?;
+        let mut processor = QwenVlProcessor::from_model_dir(directory)?;
+        // The pictures already have the right size, and it would enlarge small ones to 256 x 256
+        processor.image.do_resize = false;
 
         let mut weights = load_visual_tensors(directory)?;
         for (name, weight) in &mut weights {

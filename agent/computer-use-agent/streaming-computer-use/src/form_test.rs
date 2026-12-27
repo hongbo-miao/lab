@@ -1,9 +1,11 @@
+use std::sync::Arc;
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::mpsc::{Receiver, RecvTimeoutError, Sender};
 use std::thread;
 use std::time::{Duration, Instant};
 
 use anyhow::{Context, Result, anyhow, bail};
+use image::RgbImage;
 use serde_json::Value;
 
 use crate::board::{MOUSE_TRAVEL, Position, SCREEN_PICTURE};
@@ -17,6 +19,7 @@ use crate::peer::Outgoing;
 use crate::question::Question;
 use crate::video::NewestFrame;
 use crate::vision_model::VisionModel;
+use crate::waiting::sleep_until;
 
 pub const INSTRUCTIONS: &str = "<|im_start|>user\n";
 const MAX_LOOK_COUNT: usize = 8;
@@ -168,7 +171,7 @@ fn fill_in(
         let after_picture = ask_for(&left_steps[..step_count], &form.labels, options);
         let guessed_steps = guess_steps(&left_steps[..step_count], &form.labels);
         let guess = |text: &str| guess_rest(&guessed_steps, &format!("{answer_start}{text}"));
-        let screen = Area::all_of(&frame);
+        let screen = Area::all_of(&frame.picture);
         if options.move_at_once
             && let Some((x, y)) = parse_steps(&guessed_steps[0], screen)
                 .first()
@@ -185,7 +188,7 @@ fn fill_in(
         };
         let mut read_count = 0;
         let mut sent_count = 0;
-        let picture = take_picture(&frame, screen, SCREEN_PICTURE);
+        let picture = take_picture(&frame.picture, screen, SCREEN_PICTURE);
         model.answer(&picture, &question, |text| {
             // Only a closing bracket can complete a step
             if !text.ends_with(['}', ']', ',']) {
@@ -209,7 +212,7 @@ fn fill_in(
                     left_steps.remove(index);
                 }
                 outgoing.send(Outgoing::Text(if is_button {
-                    format!("click {x:.0} {y:.0}")
+                    format!("click {x:.0} {y:.0} {}", frame.time)
                 } else {
                     format!("fill {x:.0} {y:.0} {}", step.text)
                 }))?;
@@ -235,28 +238,33 @@ fn fill_in(
 /// The computer side: do one action after the other, until the model side is finished.
 fn act(
     form: &Form,
-    commands: &Receiver<Command>,
+    commands: &Receiver<(Instant, Command)>,
     outgoing: &Sender<Outgoing>,
     is_stopped: &AtomicBool,
 ) -> Result<()> {
     let mut moving_since = None;
+    let mut free_at = Instant::now();
     while !is_stopped.load(Ordering::Relaxed) {
-        let command = match commands.recv_timeout(STOP_CHECK_INTERVAL) {
-            Ok(command) => command,
+        let (received_at, command) = match commands.recv_timeout(STOP_CHECK_INTERVAL) {
+            Ok(message) => message,
             Err(RecvTimeoutError::Timeout) => continue,
             Err(RecvTimeoutError::Disconnected) => break,
         };
         if matches!(command, Command::Move(_)) {
-            moving_since = Some(Instant::now());
+            moving_since = Some(received_at);
             continue;
         }
         // A mouse that is already on its way only changes its direction
-        let started_at = moving_since.take().unwrap_or_else(Instant::now);
-        thread::sleep(MOUSE_TRAVEL.saturating_sub(started_at.elapsed()));
+        let started_at = moving_since.take().unwrap_or(received_at);
+        // The next move starts when this one should end, so that small delays do not add up
+        free_at = started_at.max(free_at) + MOUSE_TRAVEL;
+        sleep_until(free_at);
         match command {
-            Command::Click(position) => form.act(position, ""),
+            Command::Click(position, _) => form.act(position, ""),
             Command::Fill(position, text) => form.act(position, &text),
-            Command::Move(_) | Command::Stop => bail!("the form cannot stop the mouse"),
+            Command::Move(_) | Command::Stop | Command::Notice(..) => {
+                bail!("the form cannot stop the mouse")
+            }
         }
         outgoing.send(Outgoing::Text("done".to_owned()))?;
     }
@@ -266,7 +274,8 @@ fn act(
 /// Fill in one form over the simulated network.
 pub fn run(model: &mut VisionModel, options: FormOptions, seed: u64) -> Result<FormResult> {
     let form = &Form::new(seed)?;
-    let (elapsed, look_count) = with_session(form, |session| {
+    let no_reflex = |_: &Arc<RgbImage>, _| None;
+    let (elapsed, look_count) = with_session(form, no_reflex, |session| {
         let Session {
             newest_frame,
             is_stopped,

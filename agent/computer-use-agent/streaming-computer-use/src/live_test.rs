@@ -1,14 +1,16 @@
+use std::sync::Arc;
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::mpsc::{Receiver, Sender, channel};
 use std::thread;
 use std::time::{Duration, Instant};
 
 use anyhow::{Context, Result, anyhow};
+use image::RgbImage;
 
 use crate::board::{Board, is_target_visible};
 use crate::click::square_instructions;
 pub use crate::computer::StepResult;
-use crate::computer::{Command, parse_command, run_step, start_next_step};
+use crate::computer::{Command, Reflex, parse_command, run_step, start_next_step};
 use crate::evaluation::{EVERYTHING, Options};
 use crate::peer::{Incoming, Outgoing, Peer};
 use crate::video::{FRAME_INTERVAL, NewestFrame, Screen, VideoDecoder, film};
@@ -29,12 +31,18 @@ pub struct Session<'a> {
     pub is_stopped: &'a AtomicBool,
     pub to_model: Sender<Outgoing>,
     pub to_computer: Sender<Outgoing>,
-    pub commands: Receiver<Command>,
+    /// Each with the time when it arrived
+    pub commands: Receiver<(Instant, Command)>,
     pub done_messages: Receiver<()>,
 }
 
 /// Connect both sides, film the screen, and run the test until it returns.
-pub fn with_session<T>(screen: &impl Screen, test: impl FnOnce(Session) -> Result<T>) -> Result<T> {
+/// `on_capture` gets every picture on the computer side, and may answer with a command.
+pub fn with_session<T>(
+    screen: &impl Screen,
+    mut on_capture: impl FnMut(&Arc<RgbImage>, u64) -> Option<Command> + Send,
+    test: impl FnOnce(Session) -> Result<T>,
+) -> Result<T> {
     str0m::crypto::from_feature_flags().install_process_default();
     let newest_frame = NewestFrame::default();
     let is_stopped = AtomicBool::new(false);
@@ -47,6 +55,7 @@ pub fn with_session<T>(screen: &impl Screen, test: impl FnOnce(Session) -> Resul
     let (open_sender, open) = channel();
 
     thread::scope(|scope| {
+        let own_command_sender = command_sender.clone();
         let needs_keyframe = &needs_keyframe;
         let newest_frame = &newest_frame;
         let computer_thread = scope.spawn(move || {
@@ -56,10 +65,10 @@ pub fn with_session<T>(screen: &impl Screen, test: impl FnOnce(Session) -> Resul
                     Incoming::Text(text) => {
                         let command = parse_command(&text).context("unknown command")?;
                         // The test may already be over
-                        let _ = command_sender.send(command);
+                        let _ = command_sender.send((Instant::now(), command));
                     }
                     Incoming::KeyframeRequest => needs_keyframe.store(true, Ordering::Relaxed),
-                    Incoming::Video(_) => {}
+                    Incoming::Video(..) => {}
                 }
                 Ok(())
             })
@@ -68,9 +77,9 @@ pub fn with_session<T>(screen: &impl Screen, test: impl FnOnce(Session) -> Resul
             let mut decoder = VideoDecoder::new()?;
             model_peer.run(&model_outgoing, |incoming| {
                 match incoming {
-                    Incoming::Video(data) => {
+                    Incoming::Video(data, time) => {
                         if let Some(frame) = decoder.decode(&data)? {
-                            newest_frame.set(frame);
+                            newest_frame.set(frame, time);
                         }
                     }
                     Incoming::Text(_) => {
@@ -88,8 +97,19 @@ pub fn with_session<T>(screen: &impl Screen, test: impl FnOnce(Session) -> Resul
             .and_then(|()| {
                 let video_outgoing = to_model.clone();
                 let is_stopped = &is_stopped;
-                let film_thread =
-                    scope.spawn(move || film(screen, needs_keyframe, is_stopped, &video_outgoing));
+                let film_thread = scope.spawn(move || {
+                    film(
+                        screen,
+                        needs_keyframe,
+                        is_stopped,
+                        &video_outgoing,
+                        |picture, time| {
+                            if let Some(command) = on_capture(picture, time) {
+                                let _ = own_command_sender.send((Instant::now(), command));
+                            }
+                        },
+                    )
+                });
                 let result = test(Session {
                     newest_frame,
                     is_stopped,
@@ -118,7 +138,8 @@ pub fn with_session<T>(screen: &impl Screen, test: impl FnOnce(Session) -> Resul
 /// Measure how long a change on the screen takes to reach the model side.
 pub fn measure_video_delay() -> Result<Vec<Duration>> {
     let board = Board::new(SEED);
-    with_session(&board, |session| {
+    let no_reflex = |_: &Arc<RgbImage>, _| None;
+    with_session(&board, no_reflex, |session| {
         let wait_for_target = || {
             let target = board.target();
             session
@@ -147,7 +168,9 @@ fn click_moving_targets(
     board: &Board,
     mut on_step: impl FnMut(StepResult) -> bool + Send,
 ) -> Result<()> {
-    with_session(board, |session| {
+    let mut reflex = options.reflex.then(|| Reflex::new(board));
+    let on_capture = |screen: &Arc<RgbImage>, time| reflex.as_mut()?.look(screen, time);
+    with_session(board, on_capture, |session| {
         let Session {
             newest_frame,
             is_stopped,

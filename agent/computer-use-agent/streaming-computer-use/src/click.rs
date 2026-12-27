@@ -1,3 +1,5 @@
+use std::collections::HashMap;
+use std::iter;
 use std::sync::Arc;
 use std::time::Duration;
 
@@ -13,7 +15,7 @@ use crate::vision_model::VisionModel;
 const SYSTEM_PROMPT: &str = include_str!("computer_use_system.md");
 pub const COORDINATE_RANGE: f64 = 1000.0;
 /// How much of the screen around a change the model gets to see
-const SURROUNDINGS: f64 = 2.5;
+const SURROUNDINGS: f64 = 1.7;
 
 pub fn square_instructions() -> String {
     format!("<|im_start|>system\n{SYSTEM_PROMPT}<|im_end|>\n<|im_start|>user\n")
@@ -31,6 +33,8 @@ pub struct SquareFinder {
     last_look: Option<(Arc<RgbImage>, Position)>,
     /// For the whole screen, and for a part of it
     past_answers: [Vec<String>; 2],
+    /// The newest answer for a change at the same place in the picture
+    answers_by_place: HashMap<(u32, u32, u32), String>,
 }
 
 impl SquareFinder {
@@ -39,6 +43,7 @@ impl SquareFinder {
             options,
             last_look: None,
             past_answers: [vec![], vec![]],
+            answers_by_place: HashMap::new(),
         }
     }
 
@@ -60,83 +65,121 @@ impl SquareFinder {
             .look_at_change
             .then(|| self.changed_area(screen))
             .flatten()
-            .and_then(|area| {
-                let size = (f64::from(area.width.max(area.height)) * SURROUNDINGS) as u32;
-                (size <= screen.height() / 2).then(|| area.surroundings(size, screen))
+            .and_then(|change| {
+                let size = (f64::from(change.width.max(change.height)) * SURROUNDINGS) as u32;
+                (size <= screen.height() / 2).then(|| (change, change.surroundings(size, screen)))
             });
-        let (area, picture_size) = match part {
-            Some(part) => (part, PART_PICTURE),
-            None => (Area::all_of(screen), SCREEN_PICTURE),
+        // Qwen writes a box around something on the whole screen, and the click for a small part of it
+        let (area, picture_size, after_picture, answer_start, number_count) = match part {
+            Some((_, part)) => (
+                part,
+                PART_PICTURE,
+                "Click the center of the blue square.",
+                r#"{"action": "left_click", "coordinate": ["#,
+                2,
+            ),
+            None => (
+                Area::all_of(screen),
+                SCREEN_PICTURE,
+                "Locate the blue square, output its bbox coordinates using JSON format.",
+                "```json\n[\n\t{\"bbox_2d\": [",
+                4,
+            ),
         };
 
         let past_answers = &mut self.past_answers[usize::from(part.is_some())];
-        let guess = |text: &str| guess_rest(past_answers, text);
+        let place = part.map(|(change, part)| {
+            let offset = (change.left - part.left, change.top - part.top);
+            (offset.0, offset.1, part.width)
+        });
+        let first_guess = match part {
+            Some((change, part)) => place
+                .and_then(|place| self.answers_by_place.get(&place).cloned())
+                .unwrap_or_else(|| write_middle(change, part)),
+            None => past_answers.last().cloned().unwrap_or_default(),
+        };
+        let guess = |text: &str| guess_rest(&first_guess, past_answers, text);
+        let certain: fn(&str) -> &'static str = match part {
+            Some(_) => |text| certain_text(text, 2),
+            None => |text| certain_text(text, 4),
+        };
         let question = Question {
-            // Qwen's own way to ask for a box and to write it
-            after_picture: "Locate the blue square, output its bbox coordinates using JSON format.",
-            answer_start: "```json\n[\n\t{\"bbox_2d\": [",
+            after_picture,
+            answer_start,
             max_answer_tokens: 30,
-            certain_text: self.options.skip_certain_text.then_some(certain_text),
+            certain_text: self.options.skip_certain_text.then_some(certain),
             guess: self.options.guess_answer.then_some(&guess),
         };
         let mut has_corner = false;
         let picture = take_picture(screen, area, picture_size);
         let answer = model.answer(&picture, &question, |text| {
-            if !has_corner && let Some(corner) = parse_corner(text) {
+            if !has_corner
+                && part.is_none()
+                && let Some(corner) = parse_corner(text)
+            {
                 has_corner = true;
                 on_corner(to_screen(corner, area))?;
             }
             let can_stop_early = self.options.skip_certain_text || self.options.guess_answer;
-            Ok(text.contains(']') || (can_stop_early && is_box_complete(text)))
+            Ok(text.contains(']') || (can_stop_early && is_complete(text, number_count)))
         })?;
-        let click = parse_box(&answer.text).map(|sides| box_middle(sides, area));
+        let click = parse_click(&answer.text, number_count).map(|click| to_screen(click, area));
         if let Some(click) = click {
             let numbers = answer.text.split(']').next().unwrap_or_default();
             past_answers.push(numbers.to_owned());
+            if let Some(place) = place {
+                self.answers_by_place.insert(place, numbers.to_owned());
+            }
             self.last_look = Some((Arc::clone(screen), click));
         }
         Ok((answer, click))
     }
 }
 
-/// Guess the rest from the newest past answer that starts the same way. Without one, keep the end of
-/// the newest answer.
-fn guess_rest(past_answers: &[String], text: &str) -> String {
-    let same_start = past_answers
-        .iter()
-        .rev()
+/// The middle of the change, the way the model writes a place.
+fn write_middle(change: Area, part: Area) -> String {
+    let (x, y) = change.middle();
+    let write = |position: f64, start: u32| {
+        (position - f64::from(start)) / f64::from(part.width) * COORDINATE_RANGE
+    };
+    format!("{:.0}, {:.0}", write(x, part.left), write(y, part.top))
+}
+
+/// Guess the rest from the first guess, or from the newest past answer that starts the same way.
+/// Without one, keep the end of the first guess.
+fn guess_rest(first_guess: &str, past_answers: &[String], text: &str) -> String {
+    let same_start = iter::once(first_guess)
+        .chain(past_answers.iter().rev().map(String::as_str))
         .find_map(|answer| answer.strip_prefix(text));
     if let Some(rest) = same_start {
         return rest.to_owned();
     }
     let number_index = text.matches(", ").count();
     let digit_count = text.rsplit(", ").next().unwrap_or_default().len();
-    past_answers
-        .last()
-        .and_then(|answer| {
-            let start = answer
-                .split(", ")
-                .take(number_index)
-                .map(|number| number.len() + 2)
-                .sum::<usize>();
-            let number_length = answer.get(start..)?.split(", ").next()?.len();
-            answer.get(start + digit_count.min(number_length)..)
-        })
-        .unwrap_or_default()
-        .to_owned()
+    let start = first_guess
+        .split(", ")
+        .take(number_index)
+        .map(|number| number.len() + 2)
+        .sum::<usize>();
+    let rest = first_guess.get(start..).unwrap_or_default();
+    let number_length = rest.split(", ").next().unwrap_or_default().len();
+    rest[digit_count.min(number_length)..].to_owned()
 }
 
-/// Read the "left, top, right, bottom]" that the model wrote, on its 0 to 1000 scale.
-fn parse_box(text: &str) -> Option<[f64; 4]> {
-    let mut numbers = text
+/// Read the "x, y]" or "left, top, right, bottom]" that the model wrote, on its 0 to 1000 scale.
+fn parse_click(text: &str, number_count: usize) -> Option<Position> {
+    let numbers: Vec<_> = text
         .split(|character: char| !character.is_ascii_digit())
-        .filter_map(|part| part.parse::<f64>().ok());
-    Some([
-        numbers.next()?,
-        numbers.next()?,
-        numbers.next()?,
-        numbers.next()?,
-    ])
+        .filter_map(|part| part.parse::<f64>().ok())
+        .take(number_count)
+        .collect();
+    match numbers[..] {
+        [x, y] if number_count == 2 => Some((x, y)),
+        [left, top, right, bottom] => {
+            Some((f64::midpoint(left, right), f64::midpoint(top, bottom)))
+        }
+        _ => None,
+    }
 }
 
 /// Turn a place on the model's 0 to 1000 scale into screen pixels.
@@ -161,9 +204,9 @@ fn is_number_complete(number: &str) -> bool {
 }
 
 /// What has to follow the unfinished answer, or nothing if the model has to decide.
-fn certain_text(text: &str) -> &'static str {
+fn certain_text(text: &str, number_count: usize) -> &'static str {
     let last_part = text.rsplit(' ').next().unwrap_or_default();
-    if is_box_complete(text) {
+    if is_complete(text, number_count) {
         ""
     } else if last_part.ends_with(',') {
         " "
@@ -174,8 +217,12 @@ fn certain_text(text: &str) -> &'static str {
     }
 }
 
-fn is_box_complete(text: &str) -> bool {
-    text.contains(']') || text.split(", ").nth(3).is_some_and(is_number_complete)
+fn is_complete(text: &str, number_count: usize) -> bool {
+    let mut numbers = text.split(", ");
+    text.contains(']')
+        || numbers
+            .nth(number_count - 1)
+            .is_some_and(is_number_complete)
 }
 
 /// The left top corner of the box, as soon as the unfinished answer has it.
@@ -208,16 +255,18 @@ mod tests {
             ("41, ", ""),
             ("41, 16, 149, 158", ""),
         ] {
-            assert_eq!(certain_text(text), expected, "{text}");
+            assert_eq!(certain_text(text, 4), expected, "{text}");
         }
     }
 
     #[test]
-    fn knows_when_the_box_is_complete() {
-        assert!(is_box_complete("41, 16, 149, 158"));
-        assert!(is_box_complete("0, 0, 100, 100],"));
-        assert!(!is_box_complete("0, 0, 100, 100"));
-        assert!(!is_box_complete("41, 16, 149, "));
+    fn knows_when_the_answer_is_complete() {
+        assert!(is_complete("41, 16, 149, 158", 4));
+        assert!(is_complete("0, 0, 100, 100],", 4));
+        assert!(!is_complete("0, 0, 100, 100", 4));
+        assert!(!is_complete("41, 16, 149, ", 4));
+        assert!(is_complete("500, 499", 2));
+        assert!(!is_complete("500, 49", 2));
     }
 
     #[test]
@@ -227,25 +276,39 @@ mod tests {
     }
 
     #[test]
-    fn clicks_the_middle_of_the_box() {
+    fn clicks_the_point_or_the_middle_of_the_box() {
         let area = Area {
             left: 100,
             top: 0,
             width: 200,
             height: 200,
         };
-        let sides = parse_box("400, 400, 600, 600]").unwrap();
-        assert_eq!(box_middle(sides, area), (200.0, 100.0));
-        assert_eq!(parse_box("400, 400"), None);
+        for (text, number_count) in [("400, 400, 600, 600]", 4), ("500, 500", 2)] {
+            let click = parse_click(text, number_count).unwrap();
+            assert_eq!(to_screen(click, area), (200.0, 100.0));
+        }
+        assert_eq!(parse_click("400, 400", 4), None);
     }
 
     #[test]
     fn guesses_from_past_answers() {
         let past = ["270, 340, 600, 660", "284, 300, 680, 680"].map(str::to_owned);
-        assert_eq!(guess_rest(&past, ""), "284, 300, 680, 680");
-        assert_eq!(guess_rest(&past, "27"), "0, 340, 600, 660");
-        assert_eq!(guess_rest(&past, "9"), "84, 300, 680, 680");
-        assert_eq!(guess_rest(&past, "284, 30, 7"), "80, 680");
-        assert_eq!(guess_rest(&[], "9"), "");
+        let newest = past[1].as_str();
+        assert_eq!(guess_rest(newest, &past, ""), newest);
+        assert_eq!(guess_rest(newest, &past, "27"), "0, 340, 600, 660");
+        assert_eq!(guess_rest(newest, &past, "9"), "84, 300, 680, 680");
+        assert_eq!(guess_rest(newest, &past, "284, 30, 7"), "80, 680");
+        assert_eq!(guess_rest("", &[], "9"), "");
+    }
+
+    #[test]
+    fn guesses_the_middle_of_the_change() {
+        let area = |left, top, size| Area {
+            left,
+            top,
+            width: size,
+            height: size,
+        };
+        assert_eq!(write_middle(area(0, 60, 80), area(0, 0, 200)), "200, 500");
     }
 }

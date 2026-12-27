@@ -9,7 +9,7 @@ use rand::rngs::StdRng;
 use rand::seq::{IndexedRandom, SliceRandom};
 
 use crate::board::{Position, SCREEN_HEIGHT, SCREEN_WIDTH};
-use crate::video::Screen;
+use crate::video::{ChangeSignal, Screen};
 
 #[cfg(target_os = "macos")]
 const FONT_PATH: &str = "/System/Library/Fonts/Helvetica.ttc";
@@ -57,6 +57,7 @@ pub struct Form {
     pub wanted: Vec<(&'static str, &'static str)>,
     font: FontVec,
     state: Mutex<FormState>,
+    changes: ChangeSignal,
 }
 
 impl Form {
@@ -86,6 +87,7 @@ impl Form {
                 submit_count: 0,
                 picture: RgbImage::new(0, 0),
             }),
+            changes: ChangeSignal::default(),
         };
         let picture = form.paint(&Default::default());
         form.state.get_mut().unwrap().picture = picture;
@@ -116,6 +118,7 @@ impl Form {
             Some(field) if !text.is_empty() => {
                 text.clone_into(&mut state.values[field]);
                 state.picture = self.paint(&state.values);
+                self.changes.notify();
             }
             _ => {}
         }
@@ -194,6 +197,10 @@ impl Form {
 impl Screen for Form {
     fn draw(&self) -> RgbImage {
         self.state.lock().unwrap().picture.clone()
+    }
+
+    fn changes(&self) -> &ChangeSignal {
+        &self.changes
     }
 }
 

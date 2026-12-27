@@ -5,16 +5,16 @@ use image::{Rgb, RgbImage};
 use rand::rngs::StdRng;
 use rand::{RngExt, SeedableRng};
 
-use crate::video::Screen;
+use crate::video::{ChangeSignal, Screen};
 
 pub const SCREEN_WIDTH: u32 = 1280;
 pub const SCREEN_HEIGHT: u32 = 720;
 // The model needs multiples of 32, and would shrink others again
 /// About half the size of the screen
 pub const SCREEN_PICTURE: (u32, u32) = (640, 352);
-/// For a small part of the screen. The model does not take smaller ones.
-pub const PART_PICTURE: (u32, u32) = (256, 256);
-const CELL_SIZE: u32 = 80;
+/// For a small part of the screen
+pub const PART_PICTURE: (u32, u32) = (128, 128);
+pub const CELL_SIZE: u32 = 80;
 const COLUMN_COUNT: u32 = SCREEN_WIDTH / CELL_SIZE;
 const ROW_COUNT: u32 = SCREEN_HEIGHT / CELL_SIZE;
 const WHITE: Rgb<u8> = Rgb([255, 255, 255]);
@@ -31,10 +31,19 @@ pub fn all_cells() -> impl Iterator<Item = Cell> {
     (0..ROW_COUNT).flat_map(|row| (0..COLUMN_COUNT).map(move |column| (column, row)))
 }
 
+pub fn corner(cell: Cell) -> (u32, u32) {
+    (cell.0 * CELL_SIZE, cell.1 * CELL_SIZE)
+}
+
 /// Draw the pretend screen: a grid with one blue square.
 pub fn draw(target: Cell) -> RgbImage {
+    draw_square(corner(target))
+}
+
+/// Draw the square anywhere, by its left top corner.
+pub fn draw_square((left, top): (u32, u32)) -> RgbImage {
     RgbImage::from_fn(SCREEN_WIDTH, SCREEN_HEIGHT, |x, y| {
-        if (x / CELL_SIZE, y / CELL_SIZE) == target {
+        if (left..left + CELL_SIZE).contains(&x) && (top..top + CELL_SIZE).contains(&y) {
             BLUE
         } else if x % CELL_SIZE == 0 || y % CELL_SIZE == 0 {
             LIGHT_GRAY
@@ -52,6 +61,7 @@ pub fn is_hit(cell: Cell, (x, y): Position) -> bool {
     is_inside(x, cell.0) && is_inside(y, cell.1)
 }
 
+#[cfg(test)]
 pub fn middle(cell: Cell) -> Position {
     let middle_of = |index: u32| f64::from(index * CELL_SIZE + CELL_SIZE / 2);
     (middle_of(cell.0), middle_of(cell.1))
@@ -69,6 +79,10 @@ pub fn is_target_visible(target: Cell, screen: &RgbImage) -> bool {
 impl Screen for Board {
     fn draw(&self) -> RgbImage {
         draw(self.target())
+    }
+
+    fn changes(&self) -> &ChangeSignal {
+        &self.changes
     }
 }
 
@@ -106,6 +120,7 @@ struct BoardState {
 /// The pretend screen and its mouse. The video films the square, and the window shows everything.
 pub struct Board {
     state: Mutex<BoardState>,
+    changes: ChangeSignal,
 }
 
 impl Board {
@@ -126,6 +141,7 @@ impl Board {
                 clicked_position: None,
                 random: StdRng::seed_from_u64(seed),
             }),
+            changes: ChangeSignal::default(),
         }
     }
 
@@ -135,6 +151,11 @@ impl Board {
 
     pub fn mouse_position(&self) -> Position {
         self.state.lock().unwrap().mouse_move.position()
+    }
+
+    /// Where the mouse is going, or where it stands.
+    pub fn mouse_goal(&self) -> Position {
+        self.state.lock().unwrap().mouse_move.to
     }
 
     pub fn clicked_position(&self) -> Option<Position> {
@@ -151,6 +172,8 @@ impl Board {
             );
         }
         state.clicked_position = None;
+        drop(state);
+        self.changes.notify();
     }
 
     /// Move the mouse from where it is now, so that it arrives at the given time.
