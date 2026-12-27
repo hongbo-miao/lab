@@ -1462,6 +1462,9 @@ jobs:
       - name: Install dependencies
         working-directory: data-processing/pulsar/audio-stream/audio-stream-transcriber
         run: |
+          # The Rust cache keeps the sherpa-onnx folder but drops its libraries
+          rm -rf target/sherpa-onnx-prebuilt
+          cargo clean --package=sherpa-onnx-sys
           cargo build --locked
       - name: Test
         working-directory: data-processing/pulsar/audio-stream/audio-stream-transcriber
