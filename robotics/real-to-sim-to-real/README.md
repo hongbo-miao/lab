@@ -6,39 +6,30 @@ A robot arm pushes a puck so that it stops on a target that the arm can't reach.
 
 ```mermaid
 flowchart LR
-    A[Film a sliding puck] -->|real to sim| B[Measure the friction in MuJoCo]
-    B --> C[Practice 100,000 pushes in MuJoCo]
+    A[Film a sliding puck] -->|real to sim| B[Measure the friction in Isaac Lab]
+    B --> C[Practice 400,000 pushes in Isaac Lab]
     C -->|sim to real| D[Push on the real table]
 ```
 
-There is no real robot here. A second simulator, [Drake](https://drake.mit.edu), plays the real world. It has its own way to calculate contacts, a friction that the training never gets to read, weaker motors, and a camera that is slightly wrong and slightly late. Testing in a second simulator is called sim-to-sim, and robotics teams often do it before they use a real robot.
+There is no real robot here. The robot practices in [Isaac Lab](https://isaac-sim.github.io/IsaacLab), and a second simulator, [MuJoCo](https://mujoco.org), plays the real world. MuJoCo has its own way to calculate contacts, a friction that the training never gets to read, weaker motors, and a camera that is slightly wrong and slightly late. Testing in a second simulator is called sim-to-sim, and robotics teams often do it before they use a real robot.
 
 ```sh
 just dev
 ```
 
-On Linux without a display, use `xvfb-run --auto-servernum just dev`. It runs on macOS (Apple silicon) and Linux, without a GPU.
+It needs Linux and an NVIDIA GPU, because Isaac Lab practices on 4,096 tables at once. Without a display, use `xvfb-run --auto-servernum just dev`. The tests and `just measure` only use MuJoCo, so they also run on a Mac.
 
 `just dev` films five slides, measures the friction, trains four policies and tests each one with 100 pushes in the "real" world. The slide videos, the policies and a video of each policy are saved in `output`.
 
 ## Results
 
-The friction measured from the five videos was 0.172, and the hidden one is 0.17. A puck counts as on target when its center stops within 5 cm of the target's center:
-
-| Friction in training | Pucks on target in the "real" world | Typical miss (median) |
-| --- | --- | --- |
-| Guessed (0.35) | 0 of 100 | 34.4 cm |
-| Randomized over a wide range (0.1 to 0.5) | 0 of 100 | 17.5 cm |
-| Measured | 6 of 100 | 12.7 cm |
-| Measured, and everything else randomized | 98 of 100 | 2.3 cm |
-
-Each row is one training with one random seed. A training took about 6 minutes on 4 CPU cores.
+The Isaac Lab run is in progress.
 
 ## How It Works
 
 ### 1. Real to Sim: Measure the Friction
 
-`track_object` finds the blue puck in every video frame. The puck is 7 cm wide, so its size in the image tells how large a pixel is. `measure_friction` then slides a puck in MuJoCo, compares it with the video, and changes the friction until both move the same way.
+`track_object` finds the blue puck in every video frame. The puck is 7 cm wide, so its size in the image tells how large a pixel is. `measure_friction` then slides thousands of pucks in the simulator at once, each with another friction and start speed, and keeps the one that moves most like the puck in the video. It looks closer around the best one two more times.
 
 For one sliding object there is also a formula. A puck that starts at speed $v$ and has the friction $\mu$ stops after
 
@@ -50,13 +41,13 @@ This is why a wrong guess hurts so much: a robot that believes in twice the fric
 
 ### 2. Practice in Sim
 
-The policy is a small network. It sees where the puck, the hand and the target are, and 25 times per second it decides how to speed up the hand. It learns with PPO, a reinforcement learning method: try 1,024 pushes, make the good ones more likely, repeat 100 times. The only reward comes when the puck has stopped, and it is higher the closer the puck is to the target.
+The policy is a small network. It sees where the puck, the hand and the target are, and 25 times per second it decides how to speed up the hand. It learns with PPO, a reinforcement learning method, from the [RSL-RL](https://github.com/leggedrobotics/rsl_rl) library: try 4,096 pushes, make the good ones more likely, repeat 100 times. The only reward comes when the puck has stopped, and it is higher the closer the puck is to the target.
 
 ### 3. Domain Randomization
 
 Friction is only one difference between the two worlds. The real camera is 0.04 seconds late, and at 1.5 m/s the puck has moved 6 cm by then. A policy that has only practiced with a perfect camera lets go at the wrong moment.
 
-Randomization is the answer for everything that was not measured. Each of the 1,024 tables gets a different puck weight, motor strength, camera error and camera delay, so the policy learns to push in a way that works for all of them.
+Randomization is the answer for everything that was not measured. Each of the 4,096 tables gets a different puck weight, motor strength, camera error and camera delay, so the policy learns to push in a way that works for all of them.
 
 It does not replace the measurement. The arm can't feel the friction before it lets go, so a policy that has practiced on every kind of table can only push for an average one.
 
@@ -68,17 +59,17 @@ You can do the first step with a real object. Put a round object with a strong c
 just measure slide_1.mov slide_2.mov --diameter-cm 3 --hue 220
 ```
 
-`--hue` is the color of the object: 0 is red, 60 yellow, 120 green, 220 blue. Then set `friction` in `REAL_PHYSICS` in `main.py` to your value and run `just dev` again, so that the "real" world slides like your table.
+`--hue` is the color of the object: 0 is red, 60 yellow, 120 green, 220 blue. Then set `friction` in `create_real_conditions` in `main.py` to your value and run `just dev` again, so that the "real" world slides like your table.
 
 ### What It Leaves Out
 
-- Drake is cleaner than reality: its table is perfectly flat, and the friction is the same everywhere and at every speed
+- MuJoCo is cleaner than reality: its table is perfectly flat, and the friction is the same everywhere and at every speed
 - The robot gets the position of the puck, not a camera image
 - The loop runs once. With a real robot, you would film the pushes that miss, improve the simulator and train again
 
 ### Things to Try
 
-- Make the real world harder: change `delay_steps` in `REAL_CAMERA` to 3, more than in training
+- Make the real world harder: change `camera_delay_steps` in `create_real_conditions` to 3, more than in training
 - Train with a wrong `MEASUREMENT_ERROR`, or with fewer slides
 - Give the robot a second push from where the puck stopped, so that it can learn from its first miss
 
@@ -87,5 +78,5 @@ just measure slide_1.mov slide_2.mov --diameter-cm 3 --hue 220
 1. `src/main.py`: the whole loop
 2. `src/measurement/utils/measure_friction.py`: real to sim
 3. `src/task/push_task.py`: what the robot sees and does
-4. `src/policy/utils/train_policy.py`: PPO
-5. `src/world/mujoco_world.py` and `src/world/drake_world.py`: the two simulators
+4. `src/practice/train_policy.py`: PPO
+5. `src/world/isaac_world.py` and `src/world/mujoco_world.py`: the two simulators

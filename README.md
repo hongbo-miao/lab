@@ -346,7 +346,6 @@ Some experiments go beyond what's practical in production. Take what works for y
 - **ROS** - Robot operating system
 - **CoppeliaSim** - Multi-engine robotics simulator for prototyping
 - **Domain Randomization** - Training technique that varies simulator settings so a policy transfers to the real world
-- **Drake** - Toolbox for modeling, simulating, and controlling robots
 - **Genesis World** - GPU multiphysics simulator for robotics and physical AI
 - **Imitation Learning** - Robot learning technique that trains a policy to reproduce demonstrated behavior
 - **MetaDrive** - Driving simulator with procedurally generated roads and traffic
