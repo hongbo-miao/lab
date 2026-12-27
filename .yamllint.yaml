@@ -160,6 +160,7 @@ ignore: |
   web/app/tmp/**/*
   web/playwright/playwright-report/**/*
   web/playwright/test-results/**/*
+  web/server/public/**/*
 
   # .yamllint.yaml specific
   api/hasura-graphql-engine/metadata/**/*

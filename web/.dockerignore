@@ -11,8 +11,6 @@ app/public/sitemap.xml
 app/storybook-static
 app/tmp
 playwright
-server/.stryker-tmp
-server/build
-server/Dockerfile*
+server/Dockerfile
 server/public
-server/reports
+server/target

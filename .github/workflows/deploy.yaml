@@ -9,8 +9,8 @@ permissions:
   contents: read
 
 jobs:
-  deploy-hm-api-node:
-    name: Deploy hm-api-node
+  deploy-hm-web-server:
+    name: Deploy hm-web-server
     runs-on: ubuntu-26.04-arm
     environment:
       name: production

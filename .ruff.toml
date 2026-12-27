@@ -158,6 +158,7 @@ exclude = [
   "web/app/tmp/**/*",
   "web/playwright/playwright-report/**/*",
   "web/playwright/test-results/**/*",
+  "web/server/public/**/*",
 
   # .ruff.toml specific
   "**/*_pb2.pyi",

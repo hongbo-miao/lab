@@ -81,6 +81,9 @@ name: . Test Docker Image
       web-app:
         required: true
         type: boolean
+      web-server:
+        required: true
+        type: boolean
 
 jobs:
   hm-alpine-build:
@@ -370,4 +373,16 @@ jobs:
       image: prefect-ingest-parquet-to-iceberg
       context: ./data-orchestration/hm-prefect/workflows/ingest-parquet-to-iceberg
       file: ./data-orchestration/hm-prefect/workflows/ingest-parquet-to-iceberg/Dockerfile
+      push: false
+
+  hm-web-server-build:
+    name: hm-web-server | Build
+    if: ${{ inputs.web-app || inputs.web-server }}
+    permissions:
+      contents: read
+    uses: ./.github/workflows/.build-docker-image.yaml
+    with:
+      image: hm-web-server
+      context: ./web
+      file: ./web/server/Dockerfile
       push: false

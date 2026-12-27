@@ -7,7 +7,6 @@ import hatPng from '@/Home/images/hat.png';
 import magicAvif from '@/Home/images/magic.avif';
 import magicPng from '@/Home/images/magic.png';
 import config from '@/config';
-import useHealthSubscription from '@/health/hooks/useHealthSubscription';
 import HmAudioPlayer from '@/shared/components/AudioPlayer';
 import HmImage from '@/shared/components/Image';
 import HmSparkles from '@/shared/components/Sparkles';
@@ -15,8 +14,6 @@ import analytics from '@/shared/utils/analytics';
 import '@/Home/components/Home.css';
 
 function Home() {
-  useHealthSubscription();
-
   React.useEffect(() => {
     analytics.page();
   }, []);

@@ -120,6 +120,11 @@ jobs:
               - '.github/workflows/.build-docker-image.yaml'
               - '.github/workflows/docker-build.yaml'
               - 'web/app/**'
+            web-server:
+              - '.github/workflows/.build-docker-image.yaml'
+              - '.github/workflows/docker-build.yaml'
+              - 'web/.dockerignore'
+              - 'web/server/**'
     outputs:
       api-go-config-loader: ${{ steps.filter.outputs.api-go-config-loader }}
       api-go-decision-logger: ${{ steps.filter.outputs.api-go-decision-logger }}
@@ -145,6 +150,7 @@ jobs:
       hm-spark-ingest-from-s3-to-kafka: ${{ steps.filter.outputs.hm-spark-ingest-from-s3-to-kafka }}
       hm-traefik: ${{ steps.filter.outputs.hm-traefik }}
       web-app: ${{ steps.filter.outputs.web-app }}
+      web-server: ${{ steps.filter.outputs.web-server }}
 
   build-hm-web:
     name: Build hm-web
@@ -158,6 +164,20 @@ jobs:
       image: hm-web
       context: ./web/app
       file: ./web/app/Dockerfile
+      push: true
+
+  build-hm-web-server:
+    name: Build hm-web-server
+    needs: detect-changes
+    if: ${{ needs.detect-changes.outputs.web-app == 'true' || needs.detect-changes.outputs.web-server == 'true' }}
+    permissions:
+      contents: read
+      packages: write
+    uses: ./.github/workflows/.build-docker-image.yaml
+    with:
+      image: hm-web-server
+      context: ./web
+      file: ./web/server/Dockerfile
       push: true
 
   build-hm-api-node:

@@ -1,0 +1,10 @@
+# https://docs.docker.com/reference/compose-file/
+---
+name: web-server-playwright
+services:
+  web-server:
+    build:
+      context: ..
+      dockerfile: server/Dockerfile
+    ports:
+      - '127.0.0.1:58136:58136'

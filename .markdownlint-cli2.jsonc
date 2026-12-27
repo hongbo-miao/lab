@@ -167,6 +167,7 @@
     "web/app/storybook-static/**/*",
     "web/app/tmp/**/*",
     "web/playwright/playwright-report/**/*",
-    "web/playwright/test-results/**/*"
+    "web/playwright/test-results/**/*",
+    "web/server/public/**/*"
   ]
 }

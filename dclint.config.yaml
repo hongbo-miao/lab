@@ -156,3 +156,4 @@ exclude:
   - 'web/app/tmp'
   - 'web/playwright/playwright-report'
   - 'web/playwright/test-results'
+  - 'web/server/public'
