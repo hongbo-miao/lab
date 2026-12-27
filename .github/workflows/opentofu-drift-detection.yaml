@@ -215,7 +215,7 @@ jobs:
       - name: Detect drift
         id: plan
         env:
-          TF_VAR_posthog_service_account_api_key: ${{ secrets.POSTHOG_READ_SERVICE_ACCOUNT_API_KEY }}
+          TF_VAR_posthog_api_key: ${{ secrets.POSTHOG_READ_SERVICE_ACCOUNT_API_KEY }}
         run: |
           tofu init -input=false
           # Exit code 2 means the live settings differ from the code

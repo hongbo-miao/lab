@@ -204,7 +204,7 @@ jobs:
           (umask 077; printf '[cloudflare-r2]\naws_access_key_id = %s\naws_secret_access_key = %s\n' "$R2_ACCESS_KEY_ID" "$R2_SECRET_ACCESS_KEY" > ~/.aws/credentials)
       - name: Apply
         env:
-          TF_VAR_posthog_service_account_api_key: ${{ secrets.POSTHOG_EDIT_SERVICE_ACCOUNT_API_KEY }}
+          TF_VAR_posthog_api_key: ${{ secrets.POSTHOG_EDIT_PERSONAL_API_KEY }}
         run: |
           tofu init -input=false
           tofu apply -input=false -auto-approve
