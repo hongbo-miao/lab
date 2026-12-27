@@ -1,20 +1,33 @@
-.hm-musical-note {
-  display: flex;
-  flex-direction: column;
+.hm-play-button {
+  padding: 4px;
+  margin: 0 -8px 0 -2px;
+  color: var(--black);
+  cursor: pointer;
+  transition: opacity 0.3s ease;
 }
 
-.hm-play-button {
-  cursor: pointer;
-  border-color: transparent;
-  box-shadow: none;
+.dark .hm-play-button {
+  color: #fff0f8;
+  filter: drop-shadow(0 0 2px var(--neon-pink)) drop-shadow(0 0 8px var(--neon-pink));
 }
 
 .hm-play-button:hover,
 .hm-play-button:focus {
-  border-color: transparent;
-  box-shadow: none !important;
+  opacity: 0.7;
 }
 
-.dark .hm-musical-note {
-  filter: invert(1);
+@media (prefers-reduced-motion: no-preference) {
+  .hm-musical-note-playing {
+    animation: hm-note-sway 900ms ease-in-out infinite alternate;
+  }
+}
+
+@keyframes hm-note-sway {
+  from {
+    transform: rotate(-12deg);
+  }
+
+  to {
+    transform: translateY(-3px) rotate(12deg);
+  }
 }

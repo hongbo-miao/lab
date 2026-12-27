@@ -89,16 +89,6 @@
     0 0 24px var(--neon-cyan);
 }
 
-.hm-bio-icon {
-  flex-shrink: 0;
-  align-self: center;
-}
-
-.dark .hm-bio-icon {
-  color: #fff6d6;
-  filter: drop-shadow(0 0 2px var(--neon-amber)) drop-shadow(0 0 8px var(--neon-amber));
-}
-
 .hm-bio:hover,
 .hm-bio:focus {
   opacity: 0.7;

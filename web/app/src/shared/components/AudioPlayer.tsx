@@ -1,6 +1,5 @@
+import { Music2 } from 'lucide-react';
 import { useAudio } from 'react-use';
-import flashingMusicalNoteGIF from '@/shared/images/musical-note-flashing.gif';
-import playingMusicalNoteGIF from '@/shared/images/musical-note-playing.gif';
 import '@/shared/components/AudioPlayer.css';
 
 interface Props {
@@ -22,13 +21,21 @@ function AudioPlayer(props: Props) {
     }
   };
 
-  const musicalNoteGIF = audioState.paused ? flashingMusicalNoteGIF : playingMusicalNoteGIF;
-
   return (
     <>
       {audioElement}
-      <button className="button hm-play-button" type="button" onClick={onTogglePlay}>
-        <img className="hm-musical-note" width="20" height="20" src={musicalNoteGIF} alt="Music" />
+      <button
+        className="hm-play-button"
+        type="button"
+        onClick={onTogglePlay}
+        aria-label={audioState.paused ? 'Play music' : 'Pause music'}
+      >
+        <Music2
+          className={audioState.paused ? 'hm-musical-note' : 'hm-musical-note hm-musical-note-playing'}
+          size={22}
+          strokeWidth={2}
+          aria-hidden="true"
+        />
       </button>
     </>
   );
