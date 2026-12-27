@@ -16,7 +16,7 @@ global:
     config:
       s3:
         region: us-west-2
-        bucket: production-hm-label-studio-bucket
+        bucket: production-hm-label-studio
 postgresql:
   enabled: false
 app:

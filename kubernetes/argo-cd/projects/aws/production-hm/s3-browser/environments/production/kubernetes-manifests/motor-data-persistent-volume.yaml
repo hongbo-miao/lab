@@ -21,4 +21,4 @@ spec:
     driver: s3.csi.aws.com
     volumeHandle: motor-data-volume-handle
     volumeAttributes:
-      bucketName: iot-data-bucket
+      bucketName: production-hm-iot-data

@@ -31,7 +31,7 @@ func Upload(s3Client *s3.Client) gin.HandlerFunc {
 		}
 
 		ctx := context.Background()
-		bucketName := "production-hm-bucket"
+		bucketName := "production-hm"
 
 		_, err = s3Client.CreateBucket(ctx, &s3.CreateBucketInput{
 			Bucket: aws.String(bucketName),

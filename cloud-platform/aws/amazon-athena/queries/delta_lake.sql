@@ -1,5 +1,5 @@
 create external table awsdatacatalog.production_hm_iot_db.motor
-location 's3://hm-production-bucket/delta-tables/motor_data/'
+location 's3://production-hm/delta-tables/motor_data/'
 tblproperties (
     'table_type' = 'delta'
 );
