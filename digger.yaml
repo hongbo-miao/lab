@@ -13,6 +13,15 @@ projects:
     workflow: plan-only
     workflow_file: opentofu-plan.yaml
     drift_detection: true
+  - name: production-github
+    dir: infrastructure/opentofu/environments/production/github
+    include_patterns:
+      - infrastructure/opentofu/modules/github/**
+    opentofu: true
+    workflow: plan-only-from-state
+    workflow_file: opentofu-plan.yaml
+    # Reading every setting needs the admin token, so opentofu-drift-detection.yaml does it outside OpenTaco
+    drift_detection: false
 workflows:
   plan-only:
     plan:
@@ -22,3 +31,12 @@ workflows:
             # The R2 key is read-only, so it cannot write a lock file
             extra_args:
               - -lock=false
+  # GitHub shows merge settings only to tokens that can change them, so compare the code with the state instead
+  plan-only-from-state:
+    plan:
+      steps:
+        - init
+        - plan:
+            extra_args:
+              - -lock=false
+              - -refresh=false
