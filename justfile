@@ -731,6 +731,7 @@ static-type-check-python:
     uv run poe static-type-check-python --project=parallel-computing/hm-triton
     uv run poe static-type-check-python --project=parallel-computing/taichi/fluid-solver
     uv run poe static-type-check-python --project=quantum-computing
+    uv run poe static-type-check-python --project=recommendation-system/movie-recommendation
     uv run poe static-type-check-python --project=reinforcement-learning/q-learning
     uv run poe static-type-check-python --project=reinforcement-learning/super-mario-bros
     uv run poe static-type-check-python --project=robotics/simulation/hm-genesis

@@ -234,6 +234,12 @@ Some experiments go beyond what's practical in production. Take what works for y
 - **Q-Learning** - Model-free reinforcement learning algorithm for learning optimal actions
 - **Actor-Critic Algorithm** - Policy gradient method combining actor (policy) and critic (value) networks
 
+### recommendation systems
+
+- **SASRec** - Transformer that reads a person's history like a sentence and predicts the next item
+- **Matrix Factorization** - Collaborative filtering technique that learns a vector for each person and each item
+- **Maximal Marginal Relevance (MMR)** - Re-ranking technique that balances relevance and variety
+
 ### convolutional neural networks (CNNs)
 
 - **Convolutional Neural Network (CNN)** - A deep learning architecture that uses learnable convolutional filters to automatically detect spatial hierarchies and local patterns in data, primarily used for image recognition, computer vision, and spatial data processing

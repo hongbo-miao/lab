@@ -779,6 +779,8 @@ jobs:
               - 'data-processing/nats/telemetry-stream/telemetry-stream-publisher/**'
             nats-telemetry-stream-subscriber:
               - 'data-processing/nats/telemetry-stream/telemetry-stream-subscriber/**'
+            movie-recommendation:
+              - 'recommendation-system/movie-recommendation/**'
             neo-bert:
               - 'large-language-model-pre-training/training-paradigm/masked-language-model/neo-bert/**'
             neural-forecasting-forecast-air-passenger-number:
@@ -1239,6 +1241,7 @@ jobs:
       multi-cloud-data-pipeline-flink: ${{ steps.filter.outputs.multi-cloud-data-pipeline-flink }}
       nats-telemetry-stream-publisher: ${{ steps.filter.outputs.nats-telemetry-stream-publisher }}
       nats-telemetry-stream-subscriber: ${{ steps.filter.outputs.nats-telemetry-stream-subscriber }}
+      movie-recommendation: ${{ steps.filter.outputs.movie-recommendation }}
       neo-bert: ${{ steps.filter.outputs.neo-bert }}
       neural-forecasting-forecast-air-passenger-number: ${{ steps.filter.outputs.neural-forecasting-forecast-air-passenger-number }}
       neural-ordinary-differential-equation: ${{ steps.filter.outputs.neural-ordinary-differential-equation }}
@@ -1795,6 +1798,7 @@ jobs:
       mamba2: ${{ needs.detect-changes.outputs.mamba2 == 'true' }}
       mixture-of-experts: ${{ needs.detect-changes.outputs.mixture-of-experts == 'true' }}
       modern-bert: ${{ needs.detect-changes.outputs.modern-bert == 'true' }}
+      movie-recommendation: ${{ needs.detect-changes.outputs.movie-recommendation == 'true' }}
       neo-bert: ${{ needs.detect-changes.outputs.neo-bert == 'true' }}
       neural-forecasting-forecast-air-passenger-number: ${{ needs.detect-changes.outputs.neural-forecasting-forecast-air-passenger-number == 'true' }}
       neural-ordinary-differential-equation: ${{ needs.detect-changes.outputs.neural-ordinary-differential-equation == 'true' }}
