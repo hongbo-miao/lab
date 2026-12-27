@@ -78,7 +78,7 @@
     "@stryker-mutator/core": "10.2.0",
     "@stryker-mutator/jest-runner": "10.2.0",
     "@swc/cli": "0.8.2",
-    "@swc/core": "1.16.31",
+    "@swc/core": "1.16.32",
     "@swc/jest": "0.2.39",
     "@types/bcrypt": "6.0.0",
     "@types/connect-timeout": "1.9.0",
