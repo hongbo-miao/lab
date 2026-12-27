@@ -13,6 +13,9 @@ HIDDEN_SIZE = 512
 class PolicyNetwork(nn.Module):
     """Turn a camera image and the state of the gripper into the next commands."""
 
+    command_mean: torch.Tensor
+    command_scale: torch.Tensor
+
     def __init__(self, kind: PolicyKind) -> None:
         super().__init__()
         self.kind = kind

@@ -901,6 +901,8 @@ jobs:
               - 'data-orchestration/temporal/api-server/**'
             torchaudio-squim:
               - 'audio/speech-quality-assessment/torchaudio-squim/**'
+            towel-folding:
+              - 'robotics/towel-folding/**'
             traefik:
               - 'kubernetes/traefik/**'
             turso:
@@ -1289,6 +1291,7 @@ jobs:
       taichi-fluid-solver: ${{ steps.filter.outputs.taichi-fluid-solver }}
       temporal-api-server: ${{ steps.filter.outputs.temporal-api-server }}
       torchaudio-squim: ${{ steps.filter.outputs.torchaudio-squim }}
+      towel-folding: ${{ steps.filter.outputs.towel-folding }}
       traefik: ${{ steps.filter.outputs.traefik }}
       turso: ${{ steps.filter.outputs.turso }}
       udp-receiver: ${{ steps.filter.outputs.udp-receiver }}
@@ -1935,6 +1938,7 @@ jobs:
       robot-simulators-newton: ${{ needs.detect-changes.outputs.robot-simulators-newton == 'true' }}
       robot-simulators-report: ${{ needs.detect-changes.outputs.robot-simulators-report == 'true' }}
       robot-simulators-rerun-server: ${{ needs.detect-changes.outputs.robot-simulators-rerun-server == 'true' }}
+      towel-folding: ${{ needs.detect-changes.outputs.towel-folding == 'true' }}
       vision-based-driving: ${{ needs.detect-changes.outputs.vision-based-driving == 'true' }}
 
   test-aerospace:
