@@ -3,7 +3,7 @@
 version: "1"
 services:
   - type: web
-    name: hongbomiao.com
+    name: website
     repo: https://github.com/hongbo-miao/lab
     plan: free
     region: oregon
