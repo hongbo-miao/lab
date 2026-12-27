@@ -5,7 +5,7 @@
   font-family: NeoSansPro;
   font-style: normal;
   font-weight: 400;
-  src: url('./shared/fonts/NeoSansProRegular.otf') format('opentype');
+  src: url('./shared/fonts/NeoSansProRegular.woff2') format('woff2');
   font-display: swap;
 }
 
@@ -13,7 +13,7 @@
   font-family: NeoSansPro;
   font-style: normal;
   font-weight: 700;
-  src: url('./shared/fonts/NeoSansProBold.otf') format('opentype');
+  src: url('./shared/fonts/NeoSansProBold.woff2') format('woff2');
   font-display: swap;
 }
 
