@@ -66,6 +66,9 @@ name: . Static Type Check
       opentofu-production-posthog:
         required: true
         type: boolean
+      opentofu-production-sentry:
+        required: true
+        type: boolean
       opentofu-production-snowflake-account:
         required: true
         type: boolean
@@ -692,6 +695,25 @@ jobs:
           tofu init -backend=false
       - name: Static type check OpenTofu
         working-directory: infrastructure/opentofu/environments/production/posthog
+        run: |
+          tofu validate
+
+  static-type-check-opentofu-production-sentry:
+    name: OpenTofu (production/sentry)
+    if: ${{ inputs.workflow || inputs.opentofu-production-sentry }}
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Set up OpenTofu
+        uses: opentofu/setup-opentofu@a1320f892987e89d278cc92dc5adc984fb93aca4 # v2.0.2
+      - name: Initialize OpenTofu
+        working-directory: infrastructure/opentofu/environments/production/sentry
+        run: |
+          tofu init -backend=false
+      - name: Static type check OpenTofu
+        working-directory: infrastructure/opentofu/environments/production/sentry
         run: |
           tofu validate
 
