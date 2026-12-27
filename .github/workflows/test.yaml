@@ -869,6 +869,8 @@ jobs:
               - 'agent/real-time-ai-agent/**'
             recording-lance:
               - 'data-processing/convert-robot-data-to-lance/**'
+            real-to-sim-to-real:
+              - 'robotics/real-to-sim-to-real/**'
             relate:
               - 'data-storage/relate/**'
             rnnoise-vad:
@@ -1297,6 +1299,7 @@ jobs:
       radio-streamer: ${{ steps.filter.outputs.radio-streamer }}
       real-time-ai-agent: ${{ steps.filter.outputs.real-time-ai-agent }}
       recording-lance: ${{ steps.filter.outputs.recording-lance }}
+      real-to-sim-to-real: ${{ steps.filter.outputs.real-to-sim-to-real }}
       relate: ${{ steps.filter.outputs.relate }}
       rnnoise-vad: ${{ steps.filter.outputs.rnnoise-vad }}
       robot-operating-system: ${{ steps.filter.outputs.robot-operating-system }}
@@ -1973,6 +1976,7 @@ jobs:
       camera-radar-lidar-fusion: ${{ needs.detect-changes.outputs.camera-radar-lidar-fusion == 'true' }}
       hm-genesis: ${{ needs.detect-changes.outputs.hm-genesis == 'true' }}
       mujoco-unreal: ${{ needs.detect-changes.outputs.mujoco-unreal == 'true' }}
+      real-to-sim-to-real: ${{ needs.detect-changes.outputs.real-to-sim-to-real == 'true' }}
       robot-operating-system: ${{ needs.detect-changes.outputs.robot-operating-system == 'true' }}
       robot-simulators-genesis-world: ${{ needs.detect-changes.outputs.robot-simulators-genesis-world == 'true' }}
       robot-simulators-mujoco: ${{ needs.detect-changes.outputs.robot-simulators-mujoco == 'true' }}

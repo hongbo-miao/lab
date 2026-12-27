@@ -1,0 +1,18 @@
+update-lock-file:
+    uv lock
+
+install-dependencies:
+    uv sync --dev
+
+dev:
+    uv run --group=isaac poe dev
+
+[positional-arguments]
+measure *arguments:
+    uv run poe measure "$@"
+
+test:
+    uv run poe test
+
+test-coverage:
+    uv run poe test-coverage

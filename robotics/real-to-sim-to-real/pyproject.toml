@@ -1,0 +1,29 @@
+[project]
+name = "real-to-sim-to-real"
+version = "1.0.0"
+requires-python = "==3.12.16"
+dependencies = [
+  "imageio-ffmpeg==0.8.2",
+  "mujoco==4.1.0",
+  "numpy==2.5.5",
+  "torch==2.11.0",
+]
+
+[dependency-groups]
+dev = [
+  "poethepoet==0.49.0",
+  "pytest-cov==7.1.0",
+  "pytest>=9,<9.2",
+]
+# Needs an NVIDIA GPU
+isaac = ["isaaclab[ovphysx,rsl-rl]==3.1.0"]
+
+[tool.uv]
+package = false
+required-version = ">=0.11.0"
+
+[tool.poe.tasks]
+dev = "python src/main.py"
+measure = "python src/measure.py"
+test = "pytest --verbose --verbose"
+test-coverage = "pytest --cov=. --cov-report=xml"
