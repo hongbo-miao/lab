@@ -1,9 +1,8 @@
 module "github_repository_lab" {
-  source       = "../../../modules/github/repository"
-  name         = "lab"
-  description  = "research & development"
-  homepage_url = "https://www.hongbomiao.com"
-  visibility   = "public"
+  source      = "../../../modules/github/repository"
+  name        = "lab"
+  description = "research & development"
+  visibility  = "public"
   topics = [
     "aerospace",
     "ai-agents",
