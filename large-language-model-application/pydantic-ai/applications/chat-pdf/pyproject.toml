@@ -6,7 +6,7 @@ dependencies = [
   "docling==2.159.1",
   "faiss-cpu==1.16.1",
   "openai==3.74.1",
-  "pydantic-ai-slim[openai]==2.82.0",
+  "pydantic-ai-slim[openai]==2.83.0",
   "pydantic-settings==2.16.4",
   "sentence-transformers==6.3.0",
 ]
