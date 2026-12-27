@@ -16,6 +16,8 @@ use tokio::net::TcpListener;
 use tokio::signal::unix::{SignalKind, signal};
 use tracing::info;
 
+use crate::metrics::RequestMetrics;
+
 #[tokio::main]
 async fn main() -> Result<()> {
     tracing_subscriber::fmt().init();
@@ -24,8 +26,9 @@ async fn main() -> Result<()> {
         Err(_) => 58136,
     };
     let meter_provider = metrics::create_meter_provider()?;
-    let request_duration = metrics::create_request_duration(&meter_provider);
-    let app = app::create_app(Path::new("public"), request_duration)?;
+    metrics::observe_process(&meter_provider);
+    let request_metrics = RequestMetrics::new(&meter_provider);
+    let app = app::create_app(Path::new("public"), request_metrics)?;
 
     let listener = TcpListener::bind(("0.0.0.0", port)).await?;
     info!("Listening on {}", listener.local_addr()?);

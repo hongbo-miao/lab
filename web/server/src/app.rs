@@ -7,10 +7,9 @@ use axum::http::{HeaderValue, header};
 use axum::response::{Html, IntoResponse, Redirect, Response};
 use axum::routing::get;
 use axum::{Router, middleware};
-use opentelemetry::metrics::Histogram;
 use tower_http::services::ServeDir;
 
-use crate::metrics::record_request;
+use crate::metrics::{RequestMetrics, record_request};
 use crate::security_headers::{CspNonce, add_security_headers};
 
 const ONE_DAY: HeaderValue = HeaderValue::from_static("public, max-age=86400");
@@ -35,7 +34,7 @@ fn cache(max_age: HeaderValue) -> impl Fn(Response) -> std::future::Ready<Respon
     }
 }
 
-pub fn create_app(public_path: &Path, request_duration: Histogram<f64>) -> Result<Router> {
+pub fn create_app(public_path: &Path, request_metrics: RequestMetrics) -> Result<Router> {
     let index_path = public_path.join("index.html");
     let index_html = std::fs::read_to_string(&index_path)
         .with_context(|| format!("Failed to read {}", index_path.display()))?;
@@ -56,7 +55,7 @@ pub fn create_app(public_path: &Path, request_duration: Histogram<f64>) -> Resul
                 .layer(middleware::map_response(cache(ONE_DAY))),
         )
         .layer(middleware::from_fn_with_state(
-            request_duration,
+            request_metrics,
             record_request,
         ))
         // Added after the metrics layer, so health checks are not counted
