@@ -1,8 +1,8 @@
+import { IconComet } from '@tabler/icons-react';
 import springWaltzMp3 from '@/Home/audio/spring-waltz.mp3';
 import HmFooter from '@/Home/components/Footer';
 import { ThemeToggleButton } from '@/Home/components/ThemeToggleButton';
-import hatPng from '@/Home/images/hat.png';
-import magicPng from '@/Home/images/magic.png';
+import HmTopHatIcon from '@/Home/components/TopHatIcon';
 import config from '@/config';
 import HmAudioPlayer from '@/shared/components/AudioPlayer';
 import HmSparkles from '@/shared/components/Sparkles';
@@ -26,9 +26,9 @@ function Home() {
           </div>
           <HmSparkles>
             <a className="hm-bio-container" href={config.githubUrl} target="_blank" rel="noopener noreferrer">
-              <img className="self-start" src={hatPng} height="26" width="26" alt="Magical Hat" />
+              <HmTopHatIcon className="hm-bio-icon" size={28} stroke={1.75} />
               <div className="hm-bio">{bio}</div>
-              <img className="self-start" src={magicPng} height="26" width="26" alt="Magic" />
+              <IconComet className="hm-bio-icon -scale-x-100" size={28} stroke={1.75} aria-hidden="true" />
             </a>
           </HmSparkles>
         </div>

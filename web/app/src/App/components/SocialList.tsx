@@ -10,11 +10,11 @@ function SocialList(props: Props) {
   return (
     <>
       {websites.map((website) => {
-        const { name, src, url } = website;
+        const { name, icon: Icon, url } = website;
         return (
           <div key={name} className="inline-flex items-center">
-            <a href={url} target="_blank" rel="noopener noreferrer">
-              <img className="hm-logo" src={src} height="32" width="32" alt={name} />
+            <a className="hm-logo" href={url} target="_blank" rel="noopener noreferrer" aria-label={name}>
+              <Icon size={28} stroke={1.75} aria-hidden="true" />
             </a>
           </div>
         );

@@ -5,15 +5,15 @@
 }
 
 .hm-logo {
+  display: block;
+  padding: 4px;
+  color: var(--black);
   transition: opacity 0.3s ease;
 }
 
 .dark .hm-logo {
-  border-radius: 50%;
-  box-shadow:
-    0 0 6px var(--neon-violet),
-    0 0 18px var(--neon-violet);
-  filter: brightness(1.6);
+  color: #f6edff;
+  filter: drop-shadow(0 0 2px var(--neon-violet)) drop-shadow(0 0 8px var(--neon-violet));
 }
 
 .hm-logo:hover,
