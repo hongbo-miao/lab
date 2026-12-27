@@ -17,6 +17,14 @@ concurrency:
   group: opentofu-apply-production-cloudflare
   cancel-in-progress: false
 
+env:
+  # Leaves out unchanged resources and zone permissions, which differ between the read and edit tokens
+  CHANGES_FILTER: >-
+    [
+      [.resource_changes[]? | select(.change.actions != ["no-op"]) | del(.change.before.permissions, .change.after.permissions)],
+      .output_changes
+    ]
+
 defaults:
   run:
     shell: bash
@@ -66,7 +74,7 @@ jobs:
             tofu show -no-color "$RUNNER_TEMP/plan"
             echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
-          changes_hash=$(tofu show -json "$RUNNER_TEMP/plan" | jq --compact-output --sort-keys '[.resource_changes, .output_changes]' | sha256sum | cut -d ' ' -f 1)
+          changes_hash=$(tofu show -json "$RUNNER_TEMP/plan" | jq --compact-output --sort-keys "$CHANGES_FILTER" | sha256sum | cut -d ' ' -f 1)
           {
             echo "has-changes=$([[ "$exit_code" == 2 ]] && echo true || echo false)"
             echo "changes-hash=$changes_hash"
@@ -105,7 +113,7 @@ jobs:
           tofu init -input=false
           # Plan again instead of sharing the plan file, which would hold the API token
           tofu plan -input=false -out="$RUNNER_TEMP/plan"
-          changes_hash=$(tofu show -json "$RUNNER_TEMP/plan" | jq --compact-output --sort-keys '[.resource_changes, .output_changes]' | sha256sum | cut -d ' ' -f 1)
+          changes_hash=$(tofu show -json "$RUNNER_TEMP/plan" | jq --compact-output --sort-keys "$CHANGES_FILTER" | sha256sum | cut -d ' ' -f 1)
           if [[ "$changes_hash" != "$APPROVED_CHANGES_HASH" ]]; then
             echo "::error::The changes are not the ones that were approved. Run the workflow again to review them."
             exit 1
