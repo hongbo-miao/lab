@@ -307,7 +307,7 @@ module "hm_sedona_cluster_studio" {
   providers              = { aws = aws.production }
   source                 = "../../../../modules/aws/amazon_emr_studio"
   amazon_emr_studio_name = "hm-sedona-emr-studio"
-  s3_uri                 = "s3://hm-production/amazon-emr/studio/hm-sedona-emr-studio"
+  s3_uri                 = "s3://production-hm/amazon-emr/studio/hm-sedona-emr-studio"
   iam_role_arn           = module.hm_sedona_cluster_studio_iam.arn
   common_tags            = var.common_tags
 }
@@ -430,7 +430,7 @@ module "hm_glue_job_write_parquet_to_delta_table_motor_data" {
   source                  = "../../../../modules/aws/aws_glue_job"
   aws_glue_job_name       = "hm_write_parquet_to_delta_lake_motor_data"
   aws_glue_version        = "5.0"
-  spark_script_s3_uri     = "s3://hm-production/aws-glue/spark-scripts/hm_write_parquet_to_delta_lake_motor_data.py"
+  spark_script_s3_uri     = "s3://production-hm/aws-glue/spark-scripts/hm_write_parquet_to_delta_lake_motor_data.py"
   spark_worker_type       = "G.1X"
   spark_worker_max_number = 20
   spark_conf              = "--conf spark.sql.sources.partitionOverwriteMode=dynamic --conf spark.sql.parquet.compression.codec=zstd --conf spark.sql.extensions=io.delta.sql.DeltaSparkSessionExtension --conf spark.sql.catalog.spark_catalog=org.apache.spark.sql.delta.catalog.DeltaCatalog --conf spark.delta.logStore.class=org.apache.spark.sql.delta.storage.S3SingleDriverLogStore"
@@ -442,7 +442,7 @@ module "hm_glue_crawler_motor_data" {
   providers                     = { aws = aws.production }
   source                        = "../../../../modules/aws/aws_glue_crawler"
   aws_glue_crawler_name         = "hm-delta-lake-crawler-iot"
-  aws_glue_crawler_delta_tables = ["s3://hm-production/delta-tables/motor_data/"]
+  aws_glue_crawler_delta_tables = ["s3://production-hm/delta-tables/motor_data/"]
   aws_glue_database             = "production_motor_db"
   schedule                      = "cron(40 9 * * ? *)" # Every day at 9:40 UTC https://crontab.cronhub.io/
   iam_role_arn                  = "arn:aws:iam::272394222652:role/service-role/AWSGlueServiceRole-hm"

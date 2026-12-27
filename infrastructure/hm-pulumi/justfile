@@ -12,7 +12,7 @@ test-coverage:
 
 # Pulumi
 sign-in:
-    pulumi login s3://hongbomiao-pulumi
+    pulumi login s3://production-hm-pulumi-state
 
 initialize:
     pulumi new aws-python
