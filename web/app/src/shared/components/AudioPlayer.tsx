@@ -1,6 +1,5 @@
+import { TbHeartFilled, TbMusic } from 'react-icons/tb';
 import { useAudio } from 'react-use';
-import flashingMusicalNoteGIF from '@/shared/images/musical-note-flashing.gif';
-import playingMusicalNoteGIF from '@/shared/images/musical-note-playing.gif';
 import '@/shared/components/AudioPlayer.css';
 
 interface Props {
@@ -22,13 +21,19 @@ function AudioPlayer(props: Props) {
     }
   };
 
-  const musicalNoteGIF = audioState.paused ? flashingMusicalNoteGIF : playingMusicalNoteGIF;
-
   return (
     <>
       {audioElement}
-      <button className="button hm-play-button" type="button" onClick={onTogglePlay}>
-        <img className="hm-musical-note" width="20" height="20" src={musicalNoteGIF} alt="Music" />
+      <button
+        className={audioState.paused ? 'hm-play-button' : 'hm-play-button hm-playing'}
+        type="button"
+        onClick={onTogglePlay}
+        aria-label={audioState.paused ? 'Play music' : 'Pause music'}
+      >
+        <TbMusic className="hm-musical-note" aria-hidden="true" />
+        <TbHeartFilled className="hm-heart" aria-hidden="true" />
+        <TbHeartFilled className="hm-heart" aria-hidden="true" />
+        <TbHeartFilled className="hm-heart" aria-hidden="true" />
       </button>
     </>
   );

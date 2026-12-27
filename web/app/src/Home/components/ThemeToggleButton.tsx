@@ -1,5 +1,5 @@
-import { Sun, Moon } from 'lucide-react';
 import { useEffect, useState } from 'react';
+import { TbMoon, TbSun } from 'react-icons/tb';
 import useThemeStore from '@/stores/hooks/useThemeStore';
 
 export function ThemeToggleButton() {
@@ -41,9 +41,9 @@ export function ThemeToggleButton() {
       title={`Switch to ${isDark ? 'light' : 'dark'} mode`}
     >
       {isDark ? (
-        <Sun className="w-6 h-6 text-amber-200 drop-shadow-[0_0_6px_#ffb300]" />
+        <TbSun className="w-6 h-6 text-amber-200 drop-shadow-[0_0_6px_#ffb300]" />
       ) : (
-        <Moon className="w-6 h-6 text-gray-700 dark:text-gray-300" />
+        <TbMoon className="w-6 h-6 text-gray-700 dark:text-gray-300" />
       )}
     </button>
   );

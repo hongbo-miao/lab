@@ -1,5 +1,7 @@
+import type { IconType } from 'react-icons';
+
 export type Website = {
   name: string;
-  src: string;
+  icon: IconType;
   url: string;
 };
