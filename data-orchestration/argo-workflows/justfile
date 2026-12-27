@@ -10,9 +10,11 @@ install:
     kubectl --context={{ context }} apply --server-side --kustomize=kubernetes/argo-workflows
     kubectl --context={{ context }} --namespace=argo rollout status deployment --timeout=10m
 
-build-image:
-    docker build --tag=hm-digit-classifier:local digit-classifier
-    kind load docker-image hm-digit-classifier:local --name=hm-argo-workflows
+build-images: (build-image "digit-classifier") (build-image "cycle-counter") (build-image "flight-inspector")
+
+build-image name:
+    docker build --tag=hm-{{ name }}:local {{ name }}
+    kind load docker-image hm-{{ name }}:local --name=hm-argo-workflows
 
 ui:
     @echo "Open https://localhost:2746"
@@ -30,6 +32,16 @@ corrupt-recording recording="recording-5":
 
 repair-recording:
     kubectl --context={{ context }} --namespace=argo delete configmap corrupted-recording
+
+inspect-flights:
+    argo --context={{ context }} --namespace=argo submit workflows/inspect-flights.yaml --watch
+
+# Counts the cycles of the same recording with Rust and with Python
+compare-languages:
+    cargo build --release --manifest-path=cycle-counter/Cargo.toml
+    cycle-counter/target/release/cycle-counter record 1 /tmp/recording.bin
+    cycle-counter/target/release/cycle-counter count 1 /tmp/recording.bin /tmp/cycles.csv
+    cd flight-inspector && uv run python src/count_cycles.py /tmp/recording.bin
 
 # Runs only the failed steps of the latest workflow, and the steps after them
 retry:

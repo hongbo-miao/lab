@@ -1,0 +1,20 @@
+update:
+    cargo update
+
+check:
+    cargo check
+
+test:
+    cargo test
+
+lint-rust-clippy:
+    cargo clippy
+
+lint-rust-clippy-fix:
+    cargo clippy --fix --allow-dirty --allow-staged
+
+lint-rust-rustfmt:
+    cargo fmt --all -- --check
+
+lint-rust-rustfmt-fix:
+    cargo fmt --all

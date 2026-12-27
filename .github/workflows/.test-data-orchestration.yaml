@@ -9,7 +9,13 @@ name: . Test Data Orchestration
         required: true
         type: boolean
       # Applications
+      argo-workflows-cycle-counter:
+        required: true
+        type: boolean
       argo-workflows-digit-classifier:
+        required: true
+        type: boolean
+      argo-workflows-flight-inspector:
         required: true
         type: boolean
       hm-airflow:
@@ -71,6 +77,29 @@ jobs:
           directory: data-orchestration/hm-airflow
           flags: ${{ github.job }}
 
+  argo-workflows-cycle-counter-test:
+    name: Argo Workflows (cycle-counter) | Test
+    if: ${{ inputs.workflow || inputs.argo-workflows-cycle-counter }}
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Set up Rust
+        uses: actions-rust-lang/setup-rust-toolchain@3f76200202540b8520e0c156f4476e06c333d410 # v2.0.2
+        with:
+          cache: true
+          cache-save-if: ${{ github.ref == 'refs/heads/main' }}
+          rust-src-dir: data-orchestration/argo-workflows/cycle-counter
+      - name: Install dependencies
+        working-directory: data-orchestration/argo-workflows/cycle-counter
+        run: |
+          cargo build --locked
+      - name: Test
+        working-directory: data-orchestration/argo-workflows/cycle-counter
+        run: |
+          cargo test --all-features
+
   argo-workflows-digit-classifier-test:
     name: Argo Workflows (digit-classifier) | Test
     if: ${{ inputs.workflow || inputs.argo-workflows-digit-classifier }}
@@ -102,6 +131,39 @@ jobs:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
           directory: data-orchestration/argo-workflows/digit-classifier
+          flags: ${{ github.job }}
+
+  argo-workflows-flight-inspector-test:
+    name: Argo Workflows (flight-inspector) | Test
+    if: ${{ inputs.workflow || inputs.argo-workflows-flight-inspector }}
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Install uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: 0.14.0
+          enable-cache: false
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version-file: data-orchestration/argo-workflows/flight-inspector/.python-version
+      - name: Install dependencies
+        working-directory: data-orchestration/argo-workflows/flight-inspector
+        run: |
+          uv sync --locked --dev
+      - name: Test
+        working-directory: data-orchestration/argo-workflows/flight-inspector
+        run: |
+          uv run --locked poe test-coverage
+      - name: Upload coverage to Codecov
+        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
+        with:
+          token: ${{ secrets.CODECOV_TOKEN }}
+          slug: hongbo-miao/lab
+          directory: data-orchestration/argo-workflows/flight-inspector
           flags: ${{ github.job }}
 
   dbos-test:

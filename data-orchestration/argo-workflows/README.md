@@ -9,7 +9,7 @@ Argo Workflows runs jobs that have several steps and then end. Each step is a co
 | Argo CD | Does the cluster match Git? | Forever |
 | Argo Workflows | Did all steps of this job finish, in the right order? | Until the job is done |
 
-This folder has two jobs, which are good reasons to use Argo Workflows and have nothing to do with deployment.
+This folder has three jobs, which are good reasons to use Argo Workflows and have nothing to do with deployment.
 
 ## Setup
 
@@ -17,7 +17,7 @@ This folder has two jobs, which are good reasons to use Argo Workflows and have 
 brew install argo kind
 just kind-up
 just install
-just build-image
+just build-images
 just ui
 ```
 
@@ -127,6 +127,49 @@ Eight recordings, one run each on a 4-core machine:
 | Four pods at a time | 73 s |
 | Retry after one broken recording | 30 s |
 
+## Example 3: Rust and Python in One Job
+
+```mermaid
+flowchart LR
+    A1[record aircraft 1] --> B1[count-cycles<br>Rust]
+    A2[record aircraft 2] --> B2[count-cycles<br>Rust]
+    A3[record ...] --> B3[count-cycles<br>Rust]
+    B1 & B2 & B3 --> C[find-unusual-flights<br>Python]
+```
+
+A wing bends a little with every gust, and each bend wears out the metal. This job reads the stress that sensors measured on four aircraft, 72 million samples in total, and lists the flights after which the wing should be inspected first.
+
+```sh
+just inspect-flights
+just logs
+```
+
+```text
+Rust: 18000000 samples in 0.32 s
+Inspect these 8 of 200 flights first:
+  aircraft 1, flight 16: largest stress range 168 MPa, damage 11.7x the usual
+  aircraft 4, flight 49: largest stress range 161 MPa, damage 9.4x the usual
+  ...
+```
+
+The recordings are simulated, with one storm and one hard landing per aircraft. The job finds all eight.
+
+Each language does what it is good at:
+
+- **Rust counts the stress cycles.** The [rainflow method](https://en.wikipedia.org/wiki/Rainflow-counting_algorithm) looks at every sample, and each step depends on the one before, so NumPy cannot do it all at once
+- **Python finds the unusual flights.** It has only 200 rows left to read, and scikit-learn and Matplotlib do the work in a few lines
+
+`just compare-languages` counts one aircraft, 18 million samples, with the same algorithm in both:
+
+| Language | Time |
+| --- | --- |
+| Rust | 0.34 s |
+| Python | 5.4 s |
+
+The Rust image is 44 MB, and the Python image is 693 MB. Neither needs the other language, and the steps only share CSV files.
+
+At this size, starting the pods takes longer than counting in either language. Rust pays off with more data: for 10,000 hours of flight, the counting would take about 1 minute instead of 18.
+
 ## When to Use It
 
 | Job | Use |
@@ -163,3 +206,4 @@ Argo CD can deploy the files in `workflows/`, and Argo Workflows runs them.
 1. `workflows/train-model.yaml`: order, parallel steps, passing files, a condition
 2. `workflows/process-recordings.yaml`: a list only known at run time, retries, a limit, a final step
 3. `workflows/process-recordings-nightly.yaml`: a schedule
+4. `workflows/inspect-flights.yaml`: two languages, a workflow inside a workflow, a folder of files from parallel steps

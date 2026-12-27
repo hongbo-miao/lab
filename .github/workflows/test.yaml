@@ -502,8 +502,12 @@ jobs:
               - 'data-storage/hdf5/**'
             hm-aerosandbox:
               - 'aerospace/hm-aerosandbox/**'
+            argo-workflows-cycle-counter:
+              - 'data-orchestration/argo-workflows/cycle-counter/**'
             argo-workflows-digit-classifier:
               - 'data-orchestration/argo-workflows/digit-classifier/**'
+            argo-workflows-flight-inspector:
+              - 'data-orchestration/argo-workflows/flight-inspector/**'
             hm-airflow:
               - 'data-orchestration/hm-airflow/**'
             hm-autogluon:
@@ -1110,7 +1114,9 @@ jobs:
       group-relative-policy-optimization-low-rank-adaptation: ${{ steps.filter.outputs.group-relative-policy-optimization-low-rank-adaptation }}
       hdf5: ${{ steps.filter.outputs.hdf5 }}
       hm-aerosandbox: ${{ steps.filter.outputs.hm-aerosandbox }}
+      argo-workflows-cycle-counter: ${{ steps.filter.outputs.argo-workflows-cycle-counter }}
       argo-workflows-digit-classifier: ${{ steps.filter.outputs.argo-workflows-digit-classifier }}
+      argo-workflows-flight-inspector: ${{ steps.filter.outputs.argo-workflows-flight-inspector }}
       hm-airflow: ${{ steps.filter.outputs.hm-airflow }}
       hm-autogluon: ${{ steps.filter.outputs.hm-autogluon }}
       hm-aws-parallelcluster: ${{ steps.filter.outputs.hm-aws-parallelcluster }}
@@ -1391,6 +1397,7 @@ jobs:
       mobile-android: ${{ needs.detect-changes.outputs.mobile-android == 'true' }}
       mobile-ios: ${{ needs.detect-changes.outputs.mobile-ios == 'true' }}
       mobile-react-native: ${{ needs.detect-changes.outputs.mobile-react-native == 'true' }}
+      argo-workflows-cycle-counter: ${{ needs.detect-changes.outputs.argo-workflows-cycle-counter == 'true' }}
       model-context-protocol: ${{ needs.detect-changes.outputs.model-context-protocol == 'true' }}
       multimedia-publisher: ${{ needs.detect-changes.outputs.multimedia-publisher == 'true' }}
       national-instruments-veristand-zeromq-bridge: ${{ needs.detect-changes.outputs.national-instruments-veristand-zeromq-bridge == 'true' }}
@@ -1518,7 +1525,9 @@ jobs:
       # Workflows
       workflow: ${{ needs.detect-changes.outputs.workflow-test-data-orchestration == 'true' }}
       # Applications
+      argo-workflows-cycle-counter: ${{ needs.detect-changes.outputs.argo-workflows-cycle-counter == 'true' }}
       argo-workflows-digit-classifier: ${{ needs.detect-changes.outputs.argo-workflows-digit-classifier == 'true' }}
+      argo-workflows-flight-inspector: ${{ needs.detect-changes.outputs.argo-workflows-flight-inspector == 'true' }}
       hm-airflow: ${{ needs.detect-changes.outputs.hm-airflow == 'true' }}
       hm-dbos: ${{ needs.detect-changes.outputs.hm-dbos == 'true' }}
       hm-prefect-calculate: ${{ needs.detect-changes.outputs.hm-prefect-calculate == 'true' }}
