@@ -53,6 +53,11 @@ module "cloudflare_dns_record_site_verification" {
   content = "\"${each.value}\""
 }
 
+module "cloudflare_zone_dnssec" {
+  source  = "../../../modules/cloudflare/zone_dnssec"
+  zone_id = module.cloudflare_zone.id
+}
+
 # Settings that have been set explicitly; the rest keep Cloudflare's defaults
 module "cloudflare_zone_setting" {
   source = "../../../modules/cloudflare/zone_setting"
@@ -63,6 +68,7 @@ module "cloudflare_zone_setting" {
     hotlink_protection = "on"
     http3              = "on"
     ipv6               = "on"
+    min_tls_version    = "1.2"
     rocket_loader      = "off"
     security_header = {
       strict_transport_security = {
@@ -73,7 +79,7 @@ module "cloudflare_zone_setting" {
         preload            = true
       }
     }
-    ssl             = "full"
+    ssl             = "strict"
     tls_client_auth = "on"
   }
   zone_id    = module.cloudflare_zone.id
