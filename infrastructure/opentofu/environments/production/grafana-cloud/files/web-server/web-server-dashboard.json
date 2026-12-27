@@ -1,6 +1,6 @@
 {
   "uid": "web-server",
-  "title": "hongbomiao.com",
+  "title": "Web Server",
   "tags": [],
   "timezone": "browser",
   "schemaVersion": 41,
@@ -22,7 +22,7 @@
       "id": 1,
       "type": "stat",
       "title": "Page views",
-      "description": "Successful loads of the home page",
+      "description": "Home page loads by people",
       "datasource": {
         "type": "prometheus",
         "uid": "grafanacloud-prom"
@@ -30,7 +30,7 @@
       "gridPos": {
         "x": 0,
         "y": 0,
-        "w": 6,
+        "w": 4,
         "h": 4
       },
       "targets": [
@@ -40,7 +40,7 @@
             "uid": "grafanacloud-prom"
           },
           "refId": "A",
-          "expr": "sum(increase(http_server_request_duration_seconds_count{job=\"web-server\", http_route=\"/\", http_request_method=\"GET\", http_response_status_code=\"200\"}[$__range]))",
+          "expr": "sum(max_over_time(page_views_total{job=\"hongbomiao-com-web-server\", visitor_type=\"human\"}[$__range]) - (page_views_total{job=\"hongbomiao-com-web-server\", visitor_type=\"human\"} offset $__range or 0 * max_over_time(page_views_total{job=\"hongbomiao-com-web-server\", visitor_type=\"human\"}[$__range])))",
           "legendFormat": "",
           "instant": true,
           "range": false
@@ -73,16 +73,16 @@
     {
       "id": 2,
       "type": "stat",
-      "title": "Requests",
-      "description": "All requests except health checks",
+      "title": "Bot page views",
+      "description": "Home page loads by crawlers, scripts and monitors",
       "datasource": {
         "type": "prometheus",
         "uid": "grafanacloud-prom"
       },
       "gridPos": {
-        "x": 6,
+        "x": 4,
         "y": 0,
-        "w": 6,
+        "w": 4,
         "h": 4
       },
       "targets": [
@@ -92,7 +92,7 @@
             "uid": "grafanacloud-prom"
           },
           "refId": "A",
-          "expr": "sum(increase(http_server_request_duration_seconds_count{job=\"web-server\"}[$__range]))",
+          "expr": "sum(max_over_time(page_views_total{job=\"hongbomiao-com-web-server\", visitor_type=\"bot\"}[$__range]) - (page_views_total{job=\"hongbomiao-com-web-server\", visitor_type=\"bot\"} offset $__range or 0 * max_over_time(page_views_total{job=\"hongbomiao-com-web-server\", visitor_type=\"bot\"}[$__range])))",
           "legendFormat": "",
           "instant": true,
           "range": false
@@ -125,16 +125,16 @@
     {
       "id": 3,
       "type": "stat",
-      "title": "Server error rate",
-      "description": "Share of requests answered with a 5xx status",
+      "title": "Requests",
+      "description": "All requests except health checks",
       "datasource": {
         "type": "prometheus",
         "uid": "grafanacloud-prom"
       },
       "gridPos": {
-        "x": 12,
+        "x": 8,
         "y": 0,
-        "w": 6,
+        "w": 4,
         "h": 4
       },
       "targets": [
@@ -144,7 +144,110 @@
             "uid": "grafanacloud-prom"
           },
           "refId": "A",
-          "expr": "(sum(increase(http_server_request_duration_seconds_count{job=\"web-server\", http_response_status_code=~\"5..\"}[$__range])) or vector(0)) / sum(increase(http_server_request_duration_seconds_count{job=\"web-server\"}[$__range]))",
+          "expr": "sum(max_over_time(http_server_request_duration_seconds_count{job=\"hongbomiao-com-web-server\"}[$__range]) - (http_server_request_duration_seconds_count{job=\"hongbomiao-com-web-server\"} offset $__range or 0 * max_over_time(http_server_request_duration_seconds_count{job=\"hongbomiao-com-web-server\"}[$__range])))",
+          "legendFormat": "",
+          "instant": true,
+          "range": false
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "locale",
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "blue"
+          },
+          "decimals": 0,
+          "noValue": "0"
+        },
+        "overrides": []
+      },
+      "options": {
+        "colorMode": "value",
+        "graphMode": "none",
+        "justifyMode": "auto",
+        "textMode": "value",
+        "reduceOptions": {
+          "calcs": ["lastNotNull"],
+          "fields": "",
+          "values": false
+        }
+      }
+    },
+    {
+      "id": 4,
+      "type": "stat",
+      "title": "Data sent",
+      "description": "Response bodies sent by the server. The free plan of Render allows 5 GB a month",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "grafanacloud-prom"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 0,
+        "w": 4,
+        "h": 4
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "grafanacloud-prom"
+          },
+          "refId": "A",
+          "expr": "sum(max_over_time(http_server_response_body_size_bytes_sum{job=\"hongbomiao-com-web-server\"}[$__range]) - (http_server_response_body_size_bytes_sum{job=\"hongbomiao-com-web-server\"} offset $__range or 0 * max_over_time(http_server_response_body_size_bytes_sum{job=\"hongbomiao-com-web-server\"}[$__range])))",
+          "legendFormat": "",
+          "instant": true,
+          "range": false
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "bytes",
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "blue"
+          },
+          "noValue": "0"
+        },
+        "overrides": []
+      },
+      "options": {
+        "colorMode": "value",
+        "graphMode": "none",
+        "justifyMode": "auto",
+        "textMode": "value",
+        "reduceOptions": {
+          "calcs": ["lastNotNull"],
+          "fields": "",
+          "values": false
+        }
+      }
+    },
+    {
+      "id": 5,
+      "type": "stat",
+      "title": "Server error rate",
+      "description": "Share of requests answered with a 5xx status",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "grafanacloud-prom"
+      },
+      "gridPos": {
+        "x": 16,
+        "y": 0,
+        "w": 4,
+        "h": 4
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "grafanacloud-prom"
+          },
+          "refId": "A",
+          "expr": "(sum(max_over_time(http_server_request_duration_seconds_count{job=\"hongbomiao-com-web-server\", http_response_status_code=~\"5..\"}[$__range]) - (http_server_request_duration_seconds_count{job=\"hongbomiao-com-web-server\", http_response_status_code=~\"5..\"} offset $__range or 0 * max_over_time(http_server_request_duration_seconds_count{job=\"hongbomiao-com-web-server\", http_response_status_code=~\"5..\"}[$__range]))) or vector(0)) / sum(max_over_time(http_server_request_duration_seconds_count{job=\"hongbomiao-com-web-server\"}[$__range]) - (http_server_request_duration_seconds_count{job=\"hongbomiao-com-web-server\"} offset $__range or 0 * max_over_time(http_server_request_duration_seconds_count{job=\"hongbomiao-com-web-server\"}[$__range])))",
           "legendFormat": "",
           "instant": true,
           "range": false
@@ -190,7 +293,7 @@
       }
     },
     {
-      "id": 4,
+      "id": 6,
       "type": "stat",
       "title": "p95 response time",
       "description": "95% of requests are answered faster than this",
@@ -199,9 +302,9 @@
         "uid": "grafanacloud-prom"
       },
       "gridPos": {
-        "x": 18,
+        "x": 20,
         "y": 0,
-        "w": 6,
+        "w": 4,
         "h": 4
       },
       "targets": [
@@ -211,7 +314,7 @@
             "uid": "grafanacloud-prom"
           },
           "refId": "A",
-          "expr": "histogram_quantile(0.95, sum by (le) (increase(http_server_request_duration_seconds_bucket{job=\"web-server\"}[$__range])))",
+          "expr": "histogram_quantile(0.95, sum by (le) (increase(http_server_request_duration_seconds_bucket{job=\"hongbomiao-com-web-server\"}[$__range])))",
           "legendFormat": "",
           "instant": true,
           "range": false
@@ -256,10 +359,10 @@
       }
     },
     {
-      "id": 5,
-      "type": "timeseries",
-      "title": "Requests by status",
-      "description": "3xx are unknown paths redirected to the home page, mostly bots",
+      "id": 7,
+      "type": "geomap",
+      "title": "Visitor map",
+      "description": "Home page loads by people, by country",
       "datasource": {
         "type": "prometheus",
         "uid": "grafanacloud-prom"
@@ -267,7 +370,173 @@
       "gridPos": {
         "x": 0,
         "y": 4,
-        "w": 24,
+        "w": 16,
+        "h": 10
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "grafanacloud-prom"
+          },
+          "refId": "A",
+          "expr": "sum by (geo_country_iso_code) (max_over_time(page_views_total{job=\"hongbomiao-com-web-server\", visitor_type=\"human\"}[$__range]) - (page_views_total{job=\"hongbomiao-com-web-server\", visitor_type=\"human\"} offset $__range or 0 * max_over_time(page_views_total{job=\"hongbomiao-com-web-server\", visitor_type=\"human\"}[$__range]))) > 0",
+          "legendFormat": "",
+          "instant": true,
+          "range": false,
+          "format": "table"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "locale",
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "blue"
+          },
+          "decimals": 0
+        },
+        "overrides": []
+      },
+      "options": {
+        "view": {
+          "id": "coords",
+          "lat": 30,
+          "lon": 10,
+          "zoom": 1.3,
+          "allLayers": true
+        },
+        "basemap": {
+          "type": "default",
+          "name": "Layer 0",
+          "config": {}
+        },
+        "controls": {
+          "showZoom": true,
+          "mouseWheelZoom": false,
+          "showAttribution": true,
+          "showScale": false,
+          "showMeasure": false,
+          "showDebug": false
+        },
+        "tooltip": {
+          "mode": "details"
+        },
+        "layers": [
+          {
+            "type": "markers",
+            "name": "Page views",
+            "tooltip": true,
+            "location": {
+              "mode": "lookup",
+              "lookup": "geo_country_iso_code",
+              "gazetteer": "public/gazetteer/countries.json"
+            },
+            "config": {
+              "showLegend": false,
+              "style": {
+                "color": {
+                  "fixed": "blue"
+                },
+                "opacity": 0.6,
+                "size": {
+                  "field": "Value",
+                  "fixed": 8,
+                  "min": 6,
+                  "max": 30
+                },
+                "symbol": {
+                  "mode": "fixed",
+                  "fixed": "img/icons/marker/circle.svg"
+                },
+                "text": {
+                  "mode": "field",
+                  "field": "Value",
+                  "fixed": ""
+                },
+                "textConfig": {
+                  "fontSize": 12,
+                  "offsetX": 0,
+                  "offsetY": 0,
+                  "textAlign": "center",
+                  "textBaseline": "middle"
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": 8,
+      "type": "bargauge",
+      "title": "Page views by country",
+      "description": "Top 10 countries of people. XX is unknown",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "grafanacloud-prom"
+      },
+      "gridPos": {
+        "x": 16,
+        "y": 4,
+        "w": 8,
+        "h": 10
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "grafanacloud-prom"
+          },
+          "refId": "A",
+          "expr": "sort_desc(topk(10, sum by (geo_country_iso_code) (max_over_time(page_views_total{job=\"hongbomiao-com-web-server\", visitor_type=\"human\"}[$__range]) - (page_views_total{job=\"hongbomiao-com-web-server\", visitor_type=\"human\"} offset $__range or 0 * max_over_time(page_views_total{job=\"hongbomiao-com-web-server\", visitor_type=\"human\"}[$__range]))) > 0))",
+          "legendFormat": "{{geo_country_iso_code}}",
+          "instant": true,
+          "range": false
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "locale",
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "blue"
+          },
+          "decimals": 0,
+          "min": 0
+        },
+        "overrides": []
+      },
+      "options": {
+        "displayMode": "basic",
+        "orientation": "horizontal",
+        "showUnfilled": false,
+        "valueMode": "color",
+        "namePlacement": "left",
+        "reduceOptions": {
+          "calcs": ["lastNotNull"],
+          "fields": "",
+          "values": false
+        },
+        "text": {
+          "titleSize": 14,
+          "valueSize": 16
+        }
+      }
+    },
+    {
+      "id": 9,
+      "type": "timeseries",
+      "title": "Page views by visitor",
+      "description": "Home page loads by people and by bots",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "grafanacloud-prom"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 14,
+        "w": 12,
         "h": 8
       },
       "targets": [
@@ -277,7 +546,224 @@
             "uid": "grafanacloud-prom"
           },
           "refId": "A",
-          "expr": "sum(increase(http_server_request_duration_seconds_count{job=\"web-server\", http_response_status_code=~\"2..\"}[$__interval]))",
+          "expr": "sum(max_over_time(page_views_total{job=\"hongbomiao-com-web-server\", visitor_type=\"human\"}[$__interval]) - (page_views_total{job=\"hongbomiao-com-web-server\", visitor_type=\"human\"} offset $__interval or 0 * max_over_time(page_views_total{job=\"hongbomiao-com-web-server\", visitor_type=\"human\"}[$__interval])))",
+          "legendFormat": "People",
+          "instant": false,
+          "range": true
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "grafanacloud-prom"
+          },
+          "refId": "B",
+          "expr": "sum(max_over_time(page_views_total{job=\"hongbomiao-com-web-server\", visitor_type=\"bot\"}[$__interval]) - (page_views_total{job=\"hongbomiao-com-web-server\", visitor_type=\"bot\"} offset $__interval or 0 * max_over_time(page_views_total{job=\"hongbomiao-com-web-server\", visitor_type=\"bot\"}[$__interval])))",
+          "legendFormat": "Bots",
+          "instant": false,
+          "range": true
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "locale",
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "blue"
+          },
+          "custom": {
+            "drawStyle": "bars",
+            "fillOpacity": 80,
+            "lineWidth": 0,
+            "stacking": {
+              "mode": "normal"
+            }
+          },
+          "min": 0,
+          "decimals": 0
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "People"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "blue"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Bots"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "orange"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      },
+      "interval": "5m"
+    },
+    {
+      "id": 10,
+      "type": "bargauge",
+      "title": "Page views by device",
+      "description": "Devices of people. An iPad can show up as a Mac",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "grafanacloud-prom"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 14,
+        "w": 6,
+        "h": 8
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "grafanacloud-prom"
+          },
+          "refId": "A",
+          "expr": "sort_desc(topk(10, sum by (visitor_device) (max_over_time(page_views_total{job=\"hongbomiao-com-web-server\", visitor_type=\"human\"}[$__range]) - (page_views_total{job=\"hongbomiao-com-web-server\", visitor_type=\"human\"} offset $__range or 0 * max_over_time(page_views_total{job=\"hongbomiao-com-web-server\", visitor_type=\"human\"}[$__range]))) > 0))",
+          "legendFormat": "{{visitor_device}}",
+          "instant": true,
+          "range": false
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "locale",
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "blue"
+          },
+          "decimals": 0,
+          "min": 0
+        },
+        "overrides": []
+      },
+      "options": {
+        "displayMode": "basic",
+        "orientation": "horizontal",
+        "showUnfilled": false,
+        "valueMode": "color",
+        "namePlacement": "left",
+        "reduceOptions": {
+          "calcs": ["lastNotNull"],
+          "fields": "",
+          "values": false
+        },
+        "text": {
+          "titleSize": 14,
+          "valueSize": 16
+        }
+      }
+    },
+    {
+      "id": 11,
+      "type": "bargauge",
+      "title": "Page views by browser",
+      "description": "Browsers of people",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "grafanacloud-prom"
+      },
+      "gridPos": {
+        "x": 18,
+        "y": 14,
+        "w": 6,
+        "h": 8
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "grafanacloud-prom"
+          },
+          "refId": "A",
+          "expr": "sort_desc(topk(10, sum by (visitor_browser) (max_over_time(page_views_total{job=\"hongbomiao-com-web-server\", visitor_type=\"human\"}[$__range]) - (page_views_total{job=\"hongbomiao-com-web-server\", visitor_type=\"human\"} offset $__range or 0 * max_over_time(page_views_total{job=\"hongbomiao-com-web-server\", visitor_type=\"human\"}[$__range]))) > 0))",
+          "legendFormat": "{{visitor_browser}}",
+          "instant": true,
+          "range": false
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "locale",
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "blue"
+          },
+          "decimals": 0,
+          "min": 0
+        },
+        "overrides": []
+      },
+      "options": {
+        "displayMode": "basic",
+        "orientation": "horizontal",
+        "showUnfilled": false,
+        "valueMode": "color",
+        "namePlacement": "left",
+        "reduceOptions": {
+          "calcs": ["lastNotNull"],
+          "fields": "",
+          "values": false
+        },
+        "text": {
+          "titleSize": 14,
+          "valueSize": 16
+        }
+      }
+    },
+    {
+      "id": 12,
+      "type": "timeseries",
+      "title": "Requests by status",
+      "description": "3xx are unknown paths redirected to the home page, mostly bots",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "grafanacloud-prom"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 22,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "grafanacloud-prom"
+          },
+          "refId": "A",
+          "expr": "sum(max_over_time(http_server_request_duration_seconds_count{job=\"hongbomiao-com-web-server\", http_response_status_code=~\"2..\"}[$__interval]) - (http_server_request_duration_seconds_count{job=\"hongbomiao-com-web-server\", http_response_status_code=~\"2..\"} offset $__interval or 0 * max_over_time(http_server_request_duration_seconds_count{job=\"hongbomiao-com-web-server\", http_response_status_code=~\"2..\"}[$__interval])))",
           "legendFormat": "2xx",
           "instant": false,
           "range": true
@@ -288,7 +774,7 @@
             "uid": "grafanacloud-prom"
           },
           "refId": "B",
-          "expr": "sum(increase(http_server_request_duration_seconds_count{job=\"web-server\", http_response_status_code=~\"3..\"}[$__interval]))",
+          "expr": "sum(max_over_time(http_server_request_duration_seconds_count{job=\"hongbomiao-com-web-server\", http_response_status_code=~\"3..\"}[$__interval]) - (http_server_request_duration_seconds_count{job=\"hongbomiao-com-web-server\", http_response_status_code=~\"3..\"} offset $__interval or 0 * max_over_time(http_server_request_duration_seconds_count{job=\"hongbomiao-com-web-server\", http_response_status_code=~\"3..\"}[$__interval])))",
           "legendFormat": "3xx",
           "instant": false,
           "range": true
@@ -299,7 +785,7 @@
             "uid": "grafanacloud-prom"
           },
           "refId": "C",
-          "expr": "sum(increase(http_server_request_duration_seconds_count{job=\"web-server\", http_response_status_code=~\"4..\"}[$__interval]))",
+          "expr": "sum(max_over_time(http_server_request_duration_seconds_count{job=\"hongbomiao-com-web-server\", http_response_status_code=~\"4..\"}[$__interval]) - (http_server_request_duration_seconds_count{job=\"hongbomiao-com-web-server\", http_response_status_code=~\"4..\"} offset $__interval or 0 * max_over_time(http_server_request_duration_seconds_count{job=\"hongbomiao-com-web-server\", http_response_status_code=~\"4..\"}[$__interval])))",
           "legendFormat": "4xx",
           "instant": false,
           "range": true
@@ -310,7 +796,7 @@
             "uid": "grafanacloud-prom"
           },
           "refId": "D",
-          "expr": "sum(increase(http_server_request_duration_seconds_count{job=\"web-server\", http_response_status_code=~\"5..\"}[$__interval]))",
+          "expr": "sum(max_over_time(http_server_request_duration_seconds_count{job=\"hongbomiao-com-web-server\", http_response_status_code=~\"5..\"}[$__interval]) - (http_server_request_duration_seconds_count{job=\"hongbomiao-com-web-server\", http_response_status_code=~\"5..\"} offset $__interval or 0 * max_over_time(http_server_request_duration_seconds_count{job=\"hongbomiao-com-web-server\", http_response_status_code=~\"5..\"}[$__interval])))",
           "legendFormat": "5xx",
           "instant": false,
           "range": true
@@ -411,7 +897,7 @@
       "interval": "5m"
     },
     {
-      "id": 6,
+      "id": 13,
       "type": "timeseries",
       "title": "Requests by route",
       "description": "\"other\" is every path without its own route, such as /robots.txt and unknown paths",
@@ -420,8 +906,8 @@
         "uid": "grafanacloud-prom"
       },
       "gridPos": {
-        "x": 0,
-        "y": 12,
+        "x": 12,
+        "y": 22,
         "w": 12,
         "h": 8
       },
@@ -432,7 +918,7 @@
             "uid": "grafanacloud-prom"
           },
           "refId": "A",
-          "expr": "sum by (http_route) (increase(http_server_request_duration_seconds_count{job=\"web-server\"}[$__interval]))",
+          "expr": "sum by (http_route) (max_over_time(http_server_request_duration_seconds_count{job=\"hongbomiao-com-web-server\"}[$__interval]) - (http_server_request_duration_seconds_count{job=\"hongbomiao-com-web-server\"} offset $__interval or 0 * max_over_time(http_server_request_duration_seconds_count{job=\"hongbomiao-com-web-server\"}[$__interval])))",
           "legendFormat": "{{http_route}}",
           "instant": false,
           "range": true
@@ -518,7 +1004,7 @@
       "interval": "5m"
     },
     {
-      "id": 7,
+      "id": 14,
       "type": "timeseries",
       "title": "Response time",
       "description": "Time the server takes to answer, without the network",
@@ -527,8 +1013,8 @@
         "uid": "grafanacloud-prom"
       },
       "gridPos": {
-        "x": 12,
-        "y": 12,
+        "x": 0,
+        "y": 30,
         "w": 12,
         "h": 8
       },
@@ -539,7 +1025,7 @@
             "uid": "grafanacloud-prom"
           },
           "refId": "A",
-          "expr": "histogram_quantile(0.5, sum by (le) (rate(http_server_request_duration_seconds_bucket{job=\"web-server\"}[$__rate_interval])))",
+          "expr": "histogram_quantile(0.5, sum by (le) (rate(http_server_request_duration_seconds_bucket{job=\"hongbomiao-com-web-server\"}[$__rate_interval])))",
           "legendFormat": "p50",
           "instant": false,
           "range": true
@@ -550,7 +1036,7 @@
             "uid": "grafanacloud-prom"
           },
           "refId": "B",
-          "expr": "histogram_quantile(0.95, sum by (le) (rate(http_server_request_duration_seconds_bucket{job=\"web-server\"}[$__rate_interval])))",
+          "expr": "histogram_quantile(0.95, sum by (le) (rate(http_server_request_duration_seconds_bucket{job=\"hongbomiao-com-web-server\"}[$__rate_interval])))",
           "legendFormat": "p95",
           "instant": false,
           "range": true
@@ -561,7 +1047,7 @@
             "uid": "grafanacloud-prom"
           },
           "refId": "C",
-          "expr": "histogram_quantile(0.99, sum by (le) (rate(http_server_request_duration_seconds_bucket{job=\"web-server\"}[$__rate_interval])))",
+          "expr": "histogram_quantile(0.99, sum by (le) (rate(http_server_request_duration_seconds_bucket{job=\"hongbomiao-com-web-server\"}[$__rate_interval])))",
           "legendFormat": "p99",
           "instant": false,
           "range": true
@@ -628,6 +1114,177 @@
             ]
           }
         ]
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      },
+      "interval": "5m"
+    },
+    {
+      "id": 15,
+      "type": "timeseries",
+      "title": "Memory",
+      "description": "The free plan of Render allows 512 MB",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "grafanacloud-prom"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 30,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "grafanacloud-prom"
+          },
+          "refId": "A",
+          "expr": "max(process_memory_usage_bytes{job=\"hongbomiao-com-web-server\"})",
+          "legendFormat": "Memory",
+          "instant": false,
+          "range": true
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "bytes",
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "blue"
+          },
+          "custom": {
+            "lineWidth": 2,
+            "fillOpacity": 0,
+            "showPoints": "never"
+          },
+          "min": 0
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      },
+      "interval": "5m"
+    },
+    {
+      "id": 16,
+      "type": "timeseries",
+      "title": "CPU",
+      "description": "Share of one CPU core. The free plan of Render allows 10%",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "grafanacloud-prom"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 38,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "grafanacloud-prom"
+          },
+          "refId": "A",
+          "expr": "sum(rate(process_cpu_time_seconds_total{job=\"hongbomiao-com-web-server\"}[$__rate_interval]))",
+          "legendFormat": "CPU",
+          "instant": false,
+          "range": true
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percentunit",
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "blue"
+          },
+          "custom": {
+            "lineWidth": 2,
+            "fillOpacity": 0,
+            "showPoints": "never"
+          },
+          "min": 0
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      },
+      "interval": "5m"
+    },
+    {
+      "id": 17,
+      "type": "timeseries",
+      "title": "Uptime",
+      "description": "Drops to zero when the server restarts, at least once a day for the deploy",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "grafanacloud-prom"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 38,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "grafanacloud-prom"
+          },
+          "refId": "A",
+          "expr": "min(process_uptime_seconds{job=\"hongbomiao-com-web-server\"})",
+          "legendFormat": "Uptime",
+          "instant": false,
+          "range": true
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "s",
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "blue"
+          },
+          "custom": {
+            "lineWidth": 2,
+            "fillOpacity": 0,
+            "showPoints": "never"
+          },
+          "min": 0
+        },
+        "overrides": []
       },
       "options": {
         "legend": {

@@ -26,10 +26,10 @@ module "grafana_oncall_integration_ticket_email" {
 }
 
 # Dashboard
-# Dashboard - Website
+# Dashboard - hongbomiao.com
 module "grafana_folder_website" {
   source = "../../../modules/grafana/grafana_folder"
-  title  = "Website"
+  title  = "hongbomiao.com"
 }
 module "grafana_dashboard_web_server" {
   source      = "../../../modules/grafana/grafana_dashboard"
