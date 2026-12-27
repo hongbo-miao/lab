@@ -23,7 +23,6 @@ def fold_towel(
     on_step: Callable[[TowelSimulation], None] | None = None,
 ) -> FoldScore:
     """Let a trained policy fold one towel: look, plan 1.6 seconds, do 0.8 seconds, repeat."""
-    torch.set_num_threads(1)
     policy = load_policy(kind, policy_path)
     noise_generator = torch.Generator().manual_seed(seed)
     simulation = TowelSimulation(TowelPlacement.sample(np.random.default_rng(seed)))
