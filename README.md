@@ -1074,7 +1074,6 @@ Some experiments go beyond what's practical in production. Take what works for y
 - **Lighthouse CI** - Performance, accessibility, search engine optimization (SEO), progressive web app (PWA) analysis
 - **Sentry** - Error tracking
 - **Report URI** - Security reporting
-- **Google Analytics** - Web analytics
 - **PostHog** - Web analytics, session replay, heatmaps
 - **Namecheap** - Domain
 - **Cloudflare** - DNS, DDoS protection, CDN

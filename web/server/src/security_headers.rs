@@ -44,13 +44,13 @@ const SECURITY_HEADERS: [(HeaderName, &str); 11] = [
 fn content_security_policy(nonce: &str) -> String {
     [
         "base-uri 'none'",
-        // Google Analytics, PostHog and Sentry
-        "connect-src 'self' https://*.google-analytics.com https://*.google.com https://o379185.ingest.sentry.io https://stats.g.doubleclick.net https://us-assets.i.posthog.com https://us.i.posthog.com https://www.googletagmanager.com",
+        // PostHog and Sentry
+        "connect-src 'self' https://o379185.ingest.sentry.io https://us-assets.i.posthog.com https://us.i.posthog.com",
         "default-src 'none'",
         "font-src 'self' data:",
         "form-action 'none'",
         "frame-ancestors 'none'",
-        "img-src 'self' data: https://*.google-analytics.com https://hongbomiao.com https://www.googletagmanager.com",
+        "img-src 'self' data: https://hongbomiao.com",
         "manifest-src 'self'",
         "media-src 'self'",
         "object-src 'none'",

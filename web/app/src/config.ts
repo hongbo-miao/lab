@@ -14,9 +14,6 @@ type Config = {
   nodeEnv: 'development' | 'production' | 'test';
   githubUrl: string;
   serverWebSocketBaseUrl: string;
-  googleAnalyticsOptions: {
-    measurementId: string;
-  };
   postHogOptions: {
     projectToken: string;
     config: Partial<PostHogConfig>;
@@ -28,9 +25,6 @@ const config: Config = {
   nodeEnv: MODE,
   githubUrl: 'https://github.com/hongbo-miao/lab',
   serverWebSocketBaseUrl: `${VITE_SERVER_WEB_SOCKET_PROTOCOL}://${window.location.host}`,
-  googleAnalyticsOptions: {
-    measurementId: 'G-R8L0BGVJ04',
-  },
   postHogOptions: {
     projectToken: 'phc_ugwZe232VAhXBu8jxW5WcNJSpVDyXNvRXZCTrmWCVGu2',
     config: {

@@ -27,48 +27,16 @@ const helmetMiddleware = (
             // Sentry
             'https://o379185.ingest.sentry.io',
 
-            // Google Analytics 4
-            'https://analytics.google.com',
-
-            // Universal Analytics (Google Analytics)
-            'https://stats.g.doubleclick.net',
-            'https://www.google-analytics.com',
-
             ...cspConnectSrc,
           ]),
           defaultSrc: ["'none'"],
-          fontSrc: lodashUniq([
-            "'self'",
-            'data:',
-
-            // Google Tag Manager's Preview Mode
-            'https://fonts.gstatic.com',
-          ]),
-          frameSrc: lodashUniq([
-            // Google Ads remarketing
-            'https://bid.g.doubleclick.net',
-          ]),
+          fontSrc: lodashUniq(["'self'", 'data:']),
           imgSrc: lodashUniq([
             "'self'",
             'data:',
 
             // Favicon on bare domain
             'https://hongbomiao.com',
-
-            // Google Ads conversions
-            'https://googleads.g.doubleclick.net',
-            'https://www.google.com',
-
-            // Google Ads remarketing
-            'https://www.google.com',
-
-            // Google Tag Manager's Preview Mode
-            'https://ssl.gstatic.com',
-            'https://www.googletagmanager.com',
-
-            // Universal Analytics (Google Analytics)
-            'https://stats.g.doubleclick.net',
-            'https://www.google-analytics.com',
           ]),
           manifestSrc: ["'self'"],
           mediaSrc: ["'self'"],
@@ -86,33 +54,8 @@ const helmetMiddleware = (
 
             // Workbox
             'https://storage.googleapis.com',
-
-            // Google Ads conversions
-            'https://www.google.com',
-            'https://www.googleadservices.com',
-
-            // Google Ads remarketing
-            'https://googleads.g.doubleclick.net',
-            'https://www.google.com',
-            'https://www.googleadservices.com',
-
-            // Google Tag Manager
-            'https://www.googletagmanager.com',
-
-            // Google Tag Manager's Preview Mode
-            'https://tagmanager.google.com',
-
-            // Universal Analytics (Google Analytics)
-            'https://ssl.google-analytics.com',
-            'https://www.google-analytics.com',
           ]),
-          styleSrc: lodashUniq([
-            "'self'",
-
-            // Google Tag Manager's Preview Mode
-            'https://fonts.googleapis.com',
-            'https://tagmanager.google.com',
-          ]),
+          styleSrc: ["'self'"],
 
           /* Document directives */
           baseUri: ["'none'"],
