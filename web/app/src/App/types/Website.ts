@@ -1,7 +1,7 @@
-import type { IconType } from 'react-icons';
+import type { TablerIcon } from '@tabler/icons-react';
 
 export type Website = {
   name: string;
-  icon: IconType;
+  icon: TablerIcon;
   url: string;
 };

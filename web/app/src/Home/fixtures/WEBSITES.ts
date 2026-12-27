@@ -1,25 +1,25 @@
-import { TbBrandGithub, TbBrandLinkedin, TbBrandPinterest, TbBrandX } from 'react-icons/tb';
+import { IconBrandGithub, IconBrandLinkedin, IconBrandPinterest, IconBrandX } from '@tabler/icons-react';
 import type { Website } from '@/App/types/Website';
 
 const WEBSITES: ReadonlyArray<Website> = [
   {
     name: 'Pinterest',
-    icon: TbBrandPinterest,
+    icon: IconBrandPinterest,
     url: 'https://www.pinterest.com/hongbo_miao',
   },
   {
     name: 'GitHub',
-    icon: TbBrandGithub,
+    icon: IconBrandGithub,
     url: 'https://github.com/hongbo-miao',
   },
   {
     name: 'X',
-    icon: TbBrandX,
+    icon: IconBrandX,
     url: 'https://x.com/hongbo_miao',
   },
   {
     name: 'LinkedIn',
-    icon: TbBrandLinkedin,
+    icon: IconBrandLinkedin,
     url: 'https://www.linkedin.com/in/hongbomiao',
   },
 ];

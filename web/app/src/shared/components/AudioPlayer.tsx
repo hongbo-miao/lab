@@ -1,5 +1,5 @@
-import { TbHeartFilled, TbMusic } from 'react-icons/tb';
 import { useAudio } from 'react-use';
+import HmMusicalNote from '@/shared/components/MusicalNote';
 import '@/shared/components/AudioPlayer.css';
 
 interface Props {
@@ -30,10 +30,7 @@ function AudioPlayer(props: Props) {
         onClick={onTogglePlay}
         aria-label={audioState.paused ? 'Play music' : 'Pause music'}
       >
-        <TbMusic className="hm-musical-note" aria-hidden="true" />
-        <TbHeartFilled className="hm-heart" aria-hidden="true" />
-        <TbHeartFilled className="hm-heart" aria-hidden="true" />
-        <TbHeartFilled className="hm-heart" aria-hidden="true" />
+        <HmMusicalNote />
       </button>
     </>
   );
