@@ -45,7 +45,7 @@ module "cloudflare_dns_record_site_verification" {
   for_each = {
     brave     = "brave-ledger-verification=abee34beaa336616a0e8c5770a2513a97357148b125446fe59ccd54eb7240a3b"
     keybase   = "keybase-site-verification=ujYfj5Z0WpLmSatQ7g1wV9BM2TXIfN-iEzzbLqK_E5o"
-    pinterest = "pinterest-site-verification=3dffcc67db8327b54bc5977b41934d82"
+    pinterest = "pinterest-site-verification=3dffcc67db8327b54bc5977b41934d82-lock-test-b"
   }
   zone_id = module.cloudflare_zone.id
   name    = var.cloudflare_domain

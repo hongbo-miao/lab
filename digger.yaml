@@ -1,6 +1,7 @@
 ---
 # https://docs.opentaco.dev/ce/reference/digger.yml
 telemetry: false
+allow_draft_prs: true
 # Plan only
 disable_digger_apply_comment: true
 disable_digger_apply_status_check: true
