@@ -111,15 +111,3 @@ module "cloudflare_ruleset_redirect" {
     }
   ]
 }
-
-module "cloudflare_page_rule_apex_to_www" {
-  source  = "../../../modules/cloudflare/page_rule"
-  zone_id = module.cloudflare_zone.id
-  target  = "https://${var.cloudflare_domain}/*"
-  actions = {
-    forwarding_url = {
-      url         = "https://www.${var.cloudflare_domain}/$1"
-      status_code = 301
-    }
-  }
-}
