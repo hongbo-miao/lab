@@ -1,5 +1,7 @@
+import type { TablerIcon } from '@tabler/icons-react';
+
 export type Website = {
   name: string;
-  src: string;
+  icon: TablerIcon;
   url: string;
 };

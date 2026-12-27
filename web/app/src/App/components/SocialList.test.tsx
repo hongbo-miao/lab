@@ -1,4 +1,4 @@
-import { render } from '@testing-library/react';
+import { render, screen } from '@testing-library/react';
 import HmSocialList from '@/App/components/SocialList';
 import WEBSITES from '@/Home/fixtures/WEBSITES';
 
@@ -9,9 +9,9 @@ describe('SocialList', () => {
     render(component);
   });
 
-  test('render .level-item', () => {
-    const { container } = render(component);
-    // eslint-disable-next-line testing-library/no-container,testing-library/no-node-access
-    expect(container.getElementsByTagName('img')).toHaveLength(WEBSITES.length);
+  test('render a link for each website', () => {
+    render(component);
+    const links = screen.getAllByRole<HTMLAnchorElement>('link');
+    expect(links.map((link) => link.href)).toEqual(WEBSITES.map((website) => website.url));
   });
 });

@@ -1,28 +1,25 @@
-import githubLogo from '@/App/images/github.svg';
-import linkedinLogo from '@/App/images/linkedin.svg';
-import pinterestLogo from '@/App/images/pinterest.svg';
-import xLogo from '@/App/images/x.svg';
+import { IconBrandGithub, IconBrandLinkedin, IconBrandPinterest, IconBrandX } from '@tabler/icons-react';
 import type { Website } from '@/App/types/Website';
 
 const WEBSITES: ReadonlyArray<Website> = [
   {
     name: 'Pinterest',
-    src: pinterestLogo,
+    icon: IconBrandPinterest,
     url: 'https://www.pinterest.com/hongbo_miao',
   },
   {
     name: 'GitHub',
-    src: githubLogo,
+    icon: IconBrandGithub,
     url: 'https://github.com/hongbo-miao',
   },
   {
     name: 'X',
-    src: xLogo,
+    icon: IconBrandX,
     url: 'https://x.com/hongbo_miao',
   },
   {
     name: 'LinkedIn',
-    src: linkedinLogo,
+    icon: IconBrandLinkedin,
     url: 'https://www.linkedin.com/in/hongbomiao',
   },
 ];

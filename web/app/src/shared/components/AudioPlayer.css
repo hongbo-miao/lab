@@ -1,20 +1,95 @@
-.hm-musical-note {
-  display: flex;
-  flex-direction: column;
+.hm-play-button {
+  color: #000;
+  cursor: pointer;
+  transition: color 0.3s ease;
 }
 
-.hm-play-button {
-  cursor: pointer;
-  border-color: transparent;
-  box-shadow: none;
+.dark .hm-play-button {
+  color: #f6edff;
 }
 
 .hm-play-button:hover,
 .hm-play-button:focus {
-  border-color: transparent;
-  box-shadow: none !important;
+  color: var(--gray);
+}
+
+.hm-musical-note {
+  width: 20px;
+  height: 20px;
+  overflow: visible;
+  fill: currentcolor;
 }
 
 .dark .hm-musical-note {
-  filter: invert(1);
+  filter: drop-shadow(0 0 2px var(--neon-violet)) drop-shadow(0 0 6px var(--neon-violet));
+}
+
+.hm-heart {
+  opacity: 0;
+}
+
+.dark .hm-heart {
+  fill: #ff9fd0;
+}
+
+.hm-playing .hm-heart {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hm-heart {
+    animation: hm-heart-blink 2s step-end infinite;
+  }
+
+  .hm-playing .hm-heart {
+    animation: hm-heart-first 4s step-end infinite;
+  }
+
+  .hm-playing .hm-heart-second {
+    animation-name: hm-heart-second;
+  }
+
+  .hm-playing .hm-heart-third {
+    animation-name: hm-heart-third;
+  }
+}
+
+@keyframes hm-heart-blink {
+  0% {
+    opacity: 0;
+  }
+
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes hm-heart-first {
+  0% {
+    opacity: 0;
+  }
+
+  25% {
+    opacity: 1;
+  }
+}
+
+@keyframes hm-heart-second {
+  0% {
+    opacity: 0;
+  }
+
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes hm-heart-third {
+  0% {
+    opacity: 0;
+  }
+
+  75% {
+    opacity: 1;
+  }
 }
