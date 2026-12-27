@@ -135,8 +135,9 @@ module "github_repository_environment_production" {
 }
 
 # Labels that bots create, such as released and size:S, stay out because the bots manage them
-locals {
-  issue_label_colors = {
+module "github_issue_label" {
+  source = "../../../modules/github/issue_label"
+  for_each = {
     "bug"             = "d73a4a"
     "duplicate"       = "cfd3d7"
     "enhancement"     = "a2eeef"
@@ -146,17 +147,6 @@ locals {
     "security"        = "49e3ff"
     "stale"           = "ffffff"
   }
-}
-
-import {
-  for_each = local.issue_label_colors
-  to       = module.github_issue_label[each.key].github_issue_label.main
-  id       = "lab:${each.key}"
-}
-
-module "github_issue_label" {
-  source     = "../../../modules/github/issue_label"
-  for_each   = local.issue_label_colors
   repository = module.github_repository_lab.name
   name       = each.key
   color      = each.value
