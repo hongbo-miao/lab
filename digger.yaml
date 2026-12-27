@@ -1,0 +1,24 @@
+---
+# https://docs.opentaco.dev/ce/reference/digger.yml
+telemetry: false
+# Plan only
+disable_digger_apply_comment: true
+disable_digger_apply_status_check: true
+projects:
+  - name: production-cloudflare
+    dir: infrastructure/opentofu/environments/production/cloudflare
+    include_patterns:
+      - infrastructure/opentofu/modules/cloudflare/**
+    opentofu: true
+    workflow: plan-only
+    workflow_file: opentaco.yaml
+    drift_detection: false
+workflows:
+  plan-only:
+    plan:
+      steps:
+        - init
+        - plan:
+            # The R2 key is read-only, so it cannot write a lock file
+            extra_args:
+              - -lock=false
