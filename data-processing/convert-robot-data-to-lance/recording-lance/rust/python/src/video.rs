@@ -6,7 +6,8 @@ use numpy::ndarray::{Array3, s};
 use numpy::{IntoPyArray, PyArray3, PyReadonlyArray3};
 use pyo3::exceptions::PyValueError;
 use pyo3::prelude::*;
-use pyo3_arrow::{PyRecordBatch, PySchema};
+use pyo3_arrow::PyRecordBatch;
+use recording_lance_core::video_frames_schema;
 
 const NANOSECONDS_PER_MICROSECOND: i64 = 1_000;
 
@@ -113,14 +114,11 @@ impl SegmentFrames {
         self.timestamp_ns.len()
     }
 
-    /// Build this clip's video_frames rows as a pyarrow RecordBatch with the given schema.
-    // Mirrors a Python keyword signature
-    #[allow(clippy::too_many_arguments)]
-    #[pyo3(signature = (schema, session_id, episode_id, camera, segment_id, first_frame_index))]
+    /// Build this clip's video_frames rows as a pyarrow RecordBatch.
+    #[pyo3(signature = (session_id, episode_id, camera, segment_id, first_frame_index))]
     fn to_video_frames_batch<'py>(
         &self,
         py: Python<'py>,
-        schema: PySchema,
         session_id: &str,
         episode_id: &str,
         camera: &str,
@@ -144,7 +142,7 @@ impl SegmentFrames {
             Arc::new(Int64Array::from(self.presentation_timestamp_us.clone())),
             Arc::new(BooleanArray::from(self.keyframe_flags())),
         ];
-        let batch = RecordBatch::try_new(schema.into_inner(), columns)
+        let batch = RecordBatch::try_new(Arc::new(video_frames_schema()), columns)
             .map_err(|error| PyValueError::new_err(error.to_string()))?;
         PyRecordBatch::new(batch).into_pyarrow(py)
     }

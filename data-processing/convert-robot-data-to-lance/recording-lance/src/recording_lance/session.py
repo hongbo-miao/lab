@@ -17,6 +17,8 @@ import numpy as np
 from recording_lance.schemas import make_episode_id
 from recording_lance.writer import (
     Episode,
+    LogLine,
+    PointCloud,
     RecordingLanceWriter,
     Session,
     Signal,
@@ -118,6 +120,20 @@ class SessionContext:
             timestamp_ns,
             values,
             source_frame_index=source_frame_index,
+        )
+
+    def write_logs(self, episode_index: int, lines: Sequence[LogLine]) -> None:
+        self._writer.write_logs(self.session_id, self.episode_id(episode_index), lines)
+
+    def write_point_clouds(
+        self,
+        episode_index: int,
+        clouds: Sequence[PointCloud],
+    ) -> None:
+        self._writer.write_point_clouds(
+            self.session_id,
+            self.episode_id(episode_index),
+            clouds,
         )
 
     def open_video(self, episode_index: int, camera: str) -> VideoWriter:

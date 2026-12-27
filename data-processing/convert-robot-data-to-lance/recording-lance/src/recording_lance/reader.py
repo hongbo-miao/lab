@@ -4,7 +4,7 @@ import lance
 import pyarrow as pa
 import pyarrow.compute as pc
 
-from recording_lance.schemas import TABLE_SCHEMAS, VIDEO_SEGMENTS_TABLE
+from recording_lance.schemas import BLOB_COLUMNS, TABLE_SCHEMAS, VIDEO_SEGMENTS_TABLE
 
 
 def open_table(output_dir: Path | str, table: str) -> lance.LanceDataset:
@@ -49,6 +49,9 @@ def validate_tables(output_dir: Path | str) -> None:
         for expected_field in expected:
             actual_type = actual.field(expected_field.name).type
             # Lance reports blob columns as its own extension type
-            if expected_field.name != "clip" and actual_type != expected_field.type:
+            if (
+                expected_field.name not in BLOB_COLUMNS
+                and actual_type != expected_field.type
+            ):
                 msg = f"Table {table} column {expected_field.name} is {actual_type}, expected {expected_field.type}"
                 raise ValueError(msg)

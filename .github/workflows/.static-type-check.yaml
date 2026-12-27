@@ -154,6 +154,9 @@ jobs:
           uv run --locked poe static-type-check-python --project=aerospace/hm-openaerostruct
           uv run --locked poe static-type-check-python --project=aerospace/x-plane/rest-api
           uv run --locked poe static-type-check-python --project=aerospace/x-plane/udp
+          uv run --locked poe static-type-check-python --project=agent/agentic-physical-ai-analytics/dagster-workflows/store-build
+          uv run --locked poe static-type-check-python --project=agent/agentic-physical-ai-analytics/dagster-workflows/store-maintenance
+          uv run --locked poe static-type-check-python --project=agent/agentic-physical-ai-analytics/recording-lance
           uv run --locked poe static-type-check-python --project=agent/agentic-reinforcement-learning
           uv run --locked poe static-type-check-python --project=agent/prompt-optimization/hm-gepa
           uv run --locked poe static-type-check-python --project=agent/robot-use-agent/fast-rua

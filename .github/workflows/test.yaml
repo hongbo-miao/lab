@@ -344,6 +344,8 @@ jobs:
             # Applications
             actor-critic-algorithm:
               - 'reinforcement-learning/actor-critic-algorithm/**'
+            agentic-physical-ai-analytics:
+              - 'agent/agentic-physical-ai-analytics/**'
             agentic-reinforcement-learning:
               - 'agent/agentic-reinforcement-learning/**'
             alpamayo-1:
@@ -866,7 +868,7 @@ jobs:
             real-time-ai-agent:
               - 'agent/real-time-ai-agent/**'
             recording-lance:
-              - 'data-processing/convert-robot-data-to-lance/recording-lance/**'
+              - 'data-processing/convert-robot-data-to-lance/**'
             real-to-sim-to-real:
               - 'robotics/real-to-sim-to-real/**'
             relate:
@@ -1039,6 +1041,7 @@ jobs:
       yaml: ${{ steps.filter.outputs.yaml }}
       # Applications
       actor-critic-algorithm: ${{ steps.filter.outputs.actor-critic-algorithm }}
+      agentic-physical-ai-analytics: ${{ steps.filter.outputs.agentic-physical-ai-analytics }}
       agentic-reinforcement-learning: ${{ steps.filter.outputs.agentic-reinforcement-learning }}
       alpamayo-1: ${{ steps.filter.outputs.alpamayo-1 }}
       alpine: ${{ steps.filter.outputs.alpine }}
@@ -1377,6 +1380,7 @@ jobs:
       xml: ${{ needs.detect-changes.outputs.xml == 'true' }}
       yaml: ${{ needs.detect-changes.outputs.yaml == 'true' }}
       # Applications
+      agentic-physical-ai-analytics: ${{ needs.detect-changes.outputs.agentic-physical-ai-analytics == 'true' }}
       api-go-config-loader: ${{ needs.detect-changes.outputs.api-go-config-loader == 'true' }}
       api-go-decision-logger: ${{ needs.detect-changes.outputs.api-go-decision-logger == 'true' }}
       api-go-graphql-server: ${{ needs.detect-changes.outputs.api-go-graphql-server == 'true' }}
@@ -1748,6 +1752,7 @@ jobs:
       # Workflows
       workflow: ${{ needs.detect-changes.outputs.workflow-test-agent == 'true' }}
       # Applications
+      agentic-physical-ai-analytics: ${{ needs.detect-changes.outputs.agentic-physical-ai-analytics == 'true' }}
       agentic-reinforcement-learning: ${{ needs.detect-changes.outputs.agentic-reinforcement-learning == 'true' }}
       hm-gepa: ${{ needs.detect-changes.outputs.hm-gepa == 'true' }}
       model-context-protocol: ${{ needs.detect-changes.outputs.model-context-protocol == 'true' }}

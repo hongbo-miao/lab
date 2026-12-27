@@ -1,0 +1,45 @@
+[package]
+name = "agentic-physical-ai-analytics-rerun-exporter"
+version = "1.0.0"
+edition = "2024"
+
+[dependencies]
+anyhow = "=1.0.105"
+axum = "=0.8.9"
+duckdb = { version = "=1.20001.0", features = ["bundled", "json"] }
+ffmpeg-sidecar = { version = "=2.7.1", default-features = false }
+futures = "=0.3.34"
+hex = "=0.4.3"
+object_store = { version = "=0.14.3", features = ["aws"] }
+# The Recording layer's reader, from this project's own recording-lance
+recording-lance-core = { path = "../recording-lance/rust/core", features = [
+  "aws",
+] }
+rerun = { version = "=0.47.0", default-features = false, features = [
+  "sdk",
+  "video",
+] }
+serde = { version = "=1.0.230", features = ["derive"] }
+serde_json = "=1.0.157"
+sha2 = "=0.11.3"
+tempfile = "=3.27.0"
+tokio = { version = "=1.54.2", features = [
+  "macros",
+  "rt-multi-thread",
+  "signal",
+] }
+tracing = "=0.1.45"
+tracing-subscriber = { version = "=0.3.24", features = ["env-filter"] }
+url = "=2.5.9"
+
+[dev-dependencies]
+http-body-util = "=0.1.5"
+# Writes the test store's Recording tables, with blob columns DuckDB cannot write
+lance = { version = "=15.0.0", default-features = false }
+tower = { version = "=0.5.3", features = ["util"] }
+
+# The bundled DuckDB turns on its debug assertions when built with debug info, and those abort on
+# the release-built lance extension; build it as in release in tests too, which is also faster
+[profile.dev.package.libduckdb-sys]
+debug = false
+opt-level = 3

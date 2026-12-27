@@ -1,0 +1,5 @@
+# For the store-build image, which copies this folder in
+.venv/
+**/__pycache__/
+target/
+**/*.so

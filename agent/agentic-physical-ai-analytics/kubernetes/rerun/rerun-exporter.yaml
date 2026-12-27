@@ -1,0 +1,67 @@
+---
+# Rerun exporter: builds Rerun recordings from the Lance tables on demand, caches them under
+# derived/recordings/ in the store, and serves them to the Rerun web viewer
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: rerun-exporter
+  namespace: rerun
+  labels:
+    app.kubernetes.io/name: rerun-exporter
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: rerun-exporter
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: rerun-exporter
+    spec:
+      containers:
+        - name: rerun-exporter
+          image: agentic-physical-ai-analytics-rerun-exporter
+          ports:
+            - name: http
+              containerPort: 8090
+          envFrom:
+            - secretRef:
+                name: rustfs-credentials
+          env:
+            - name: AWS_ENDPOINT_URL
+              value: http://rustfs-svc.rustfs.svc.cluster.local:9000
+            - name: AWS_REGION
+              value: us-west-2
+            - name: STORE_URI
+              value: s3://sim-real-store
+            # Addresses the browser uses, through Tilt's port-forwards
+            - name: RERUN_EXPORTER_URL
+              value: http://localhost:8090
+            - name: RERUN_VIEWER_URL
+              value: http://localhost:9090
+            # Cached recordings written longer ago than this are deleted, and rebuilt when opened
+            - name: RECORDING_CACHE_DAYS
+              value: "30"
+          readinessProbe:
+            httpGet:
+              path: /healthz
+              port: http
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+            limits:
+              memory: 2Gi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: rerun-exporter
+  namespace: rerun
+spec:
+  selector:
+    app.kubernetes.io/name: rerun-exporter
+  ports:
+    - name: http
+      port: 8090
+      targetPort: http

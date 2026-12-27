@@ -9,7 +9,13 @@ import pytest
 from recording_lance.reader import read_clip, read_table, validate_tables
 from recording_lance.schemas import TABLE_SCHEMAS, make_episode_id
 from recording_lance.session import SessionContext, SessionDetails, convert_session
-from recording_lance.writer import Episode, RecordingLanceWriter, Session, Signal
+from recording_lance.writer import (
+    Episode,
+    LogLine,
+    RecordingLanceWriter,
+    Session,
+    Signal,
+)
 
 
 def _frame(index: int, width_px: int = 64, height_px: int = 48) -> np.ndarray:
@@ -45,6 +51,20 @@ def _write_sample(output_dir: Path) -> None:
             timestamp_ns=[0, 100_000_000, 200_000_000],
             values=np.array([[0.0, 1.0], [0.5, 1.5], [1.0, 2.0]]),
             source_frame_index=[0, 1, 2],
+        )
+        writer.write_logs(
+            session_id,
+            episode_id,
+            [
+                LogLine(
+                    timestamp_ns=100_000_000,
+                    source="/rosout",
+                    message="gripper slipped",
+                    level="warn",
+                    logger="gripper",
+                    fields={"line": 7},
+                ),
+            ],
         )
         with writer.open_video(session_id, episode_id, "front") as video:
             for index in range(25):
@@ -111,6 +131,27 @@ def test_video_is_split_into_decodable_keyframe_aligned_segments(
             frames = list(container.decode(video=0))
         assert len(frames) == segment["frame_count"]
         assert frames[0].width == 64
+
+
+def test_log_lines_round_trip(tmp_path: Path) -> None:
+    _write_sample(tmp_path)
+    assert read_table(tmp_path, "logs").to_pylist() == [
+        {
+            "session_id": "session-a",
+            "episode_id": make_episode_id("session-a", 0),
+            "timestamp_ns": 100_000_000,
+            "source": "/rosout",
+            "level": "warn",
+            "logger": "gripper",
+            "message": "gripper slipped",
+            "fields_json": '{"line": 7}',
+        },
+    ]
+
+
+def test_rejects_unknown_log_level() -> None:
+    with pytest.raises(ValueError, match="level"):
+        LogLine(timestamp_ns=0, source="/rosout", message="x", level="loud")
 
 
 def test_has_session(tmp_path: Path) -> None:

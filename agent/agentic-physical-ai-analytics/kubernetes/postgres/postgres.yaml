@@ -1,0 +1,164 @@
+# Postgres for metadata that people and the app edit: experiments and annotations (tags,
+# descriptions, review status), and when episodes were recorded. Everything else from the
+# recordings stays in Lance; Doris joins the two on experiment, session and episode ids.
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: postgres
+  namespace: postgres
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 2Gi
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: postgres
+  namespace: postgres
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: postgres
+  template:
+    metadata:
+      labels:
+        app: postgres
+    spec:
+      containers:
+        - name: postgres
+          image: docker.io/postgres:19.0-trixie
+          env:
+            - name: POSTGRES_DB
+              value: metadata
+            - name: POSTGRES_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: postgres-credentials
+                  key: POSTGRES_PASSWORD
+            - name: PGDATA
+              value: /var/lib/postgresql/data/pgdata
+          ports:
+            - name: postgres
+              containerPort: 5432
+          readinessProbe:
+            exec:
+              command: ["pg_isready", "--username=postgres", "--dbname=metadata"]
+            periodSeconds: 5
+          resources:
+            requests:
+              cpu: 100m
+              memory: 256Mi
+            limits:
+              memory: 1Gi
+          volumeMounts:
+            - name: data
+              mountPath: /var/lib/postgresql/data
+      volumes:
+        - name: data
+          persistentVolumeClaim:
+            claimName: postgres
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: postgres
+  namespace: postgres
+spec:
+  selector:
+    app: postgres
+  ports:
+    - name: postgres
+      port: 5432
+---
+# Tables and users; safe to run again. Experiment configs are seeded by the Tiltfile's
+# experiments-seed resource.
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: postgres-schema-initialize
+  namespace: postgres
+spec:
+  backoffLimit: 30
+  template:
+    spec:
+      restartPolicy: OnFailure
+      containers:
+        - name: postgres-schema-initialize
+          image: docker.io/postgres:19.0-trixie
+          env:
+            - name: PGHOST
+              value: postgres
+            - name: PGUSER
+              value: postgres
+            - name: PGDATABASE
+              value: metadata
+            - name: PGPASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: postgres-credentials
+                  key: POSTGRES_PASSWORD
+            - name: WRITER_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: postgres-credentials
+                  key: METADATA_WRITER_PASSWORD
+            - name: READER_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: postgres-credentials
+                  key: METADATA_READER_PASSWORD
+          command:
+            - bash
+            - -c
+            - |
+              set -euo pipefail
+              until pg_isready; do sleep 2; done
+              psql --set=ON_ERROR_STOP=1 \
+                --set=writer_password="$WRITER_PASSWORD" \
+                --set=reader_password="$READER_PASSWORD" <<'SQL'
+              -- The config is everything in experiments.Experiment except id, name and description
+              CREATE TABLE IF NOT EXISTS experiments (
+                experiment_id uuid PRIMARY KEY,
+                name text NOT NULL UNIQUE,
+                description text NOT NULL,
+                config jsonb NOT NULL,
+                created_at timestamptz NOT NULL DEFAULT now(),
+                updated_at timestamptz NOT NULL DEFAULT now()
+              );
+              -- One row per annotated experiment, session or episode; the id is the one in Lance
+              CREATE TABLE IF NOT EXISTS annotations (
+                target_kind text NOT NULL CHECK (target_kind IN ('experiment', 'session', 'episode')),
+                target_id text NOT NULL,
+                tags text[] NOT NULL DEFAULT '{}',
+                description text,
+                status text,
+                updated_by text,
+                updated_at timestamptz NOT NULL DEFAULT now(),
+                PRIMARY KEY (target_kind, target_id)
+              );
+              CREATE INDEX IF NOT EXISTS annotations_tags ON annotations USING gin (tags);
+              -- When an episode of the Recording layer started, in nanoseconds since 1970 UTC; no row
+              -- when unknown, as for LeRobot. Lance times are relative to it
+              CREATE TABLE IF NOT EXISTS recording_episodes (
+                recording_episode_id text PRIMARY KEY,
+                start_time_ns bigint NOT NULL,
+                updated_by text,
+                updated_at timestamptz NOT NULL DEFAULT now()
+              );
+
+              SELECT format('CREATE ROLE metadata_writer LOGIN PASSWORD %L', :'writer_password')
+              WHERE NOT EXISTS (SELECT FROM pg_roles WHERE rolname = 'metadata_writer') \gexec
+              SELECT format('ALTER ROLE metadata_writer PASSWORD %L', :'writer_password') \gexec
+              SELECT format('CREATE ROLE metadata_reader LOGIN PASSWORD %L', :'reader_password')
+              WHERE NOT EXISTS (SELECT FROM pg_roles WHERE rolname = 'metadata_reader') \gexec
+              SELECT format('ALTER ROLE metadata_reader PASSWORD %L', :'reader_password') \gexec
+              GRANT SELECT, INSERT, UPDATE, DELETE ON experiments, annotations, recording_episodes TO metadata_writer;
+              GRANT SELECT ON experiments, annotations, recording_episodes TO metadata_reader;
+              SQL

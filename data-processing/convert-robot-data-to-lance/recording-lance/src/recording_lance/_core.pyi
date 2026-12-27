@@ -2,6 +2,24 @@ import numpy as np
 import pyarrow as pa
 from numpy.typing import NDArray
 
+SCHEMA_VERSION: str
+SESSIONS_TABLE: str
+EPISODES_TABLE: str
+SIGNALS_TABLE: str
+TIMESERIES_TABLE: str
+VIDEO_SEGMENTS_TABLE: str
+VIDEO_FRAMES_TABLE: str
+LOGS_TABLE: str
+POINT_CLOUDS_TABLE: str
+BLOB_COLUMNS: list[str]
+SOURCE_FORMATS: list[str]
+ORIGINS: list[str]
+TIME_REFERENCES: list[str]
+SIGNAL_ROLES: list[str]
+LOG_LEVELS: list[str]
+POINT_FIELD_TYPES: list[str]
+
+def table_schemas() -> dict[str, pa.Schema]: ...
 def decode_encoded_image(data: bytes) -> NDArray[np.uint8]: ...
 def raw_image_to_rgb(
     data: bytes,
@@ -12,7 +30,6 @@ def raw_image_to_rgb(
 ) -> NDArray[np.uint8]: ...
 def pad_to_even(image: NDArray[np.uint8]) -> NDArray[np.uint8]: ...
 def build_timeseries_batch(
-    schema: pa.Schema,
     session_id: str,
     episode_id: str,
     signal: str,
@@ -36,7 +53,6 @@ class SegmentFrames:
     def __len__(self) -> int: ...
     def to_video_frames_batch(
         self,
-        schema: pa.Schema,
         session_id: str,
         episode_id: str,
         camera: str,

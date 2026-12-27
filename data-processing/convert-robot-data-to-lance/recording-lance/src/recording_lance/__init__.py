@@ -10,6 +10,9 @@ from recording_lance.session import (
 )
 from recording_lance.writer import (
     Episode,
+    LogLine,
+    PointCloud,
+    PointField,
     RecordingLanceWriter,
     Session,
     Signal,
@@ -21,6 +24,9 @@ __all__ = [
     "SINGLE_EPISODE_INDEX",
     "TABLE_SCHEMAS",
     "Episode",
+    "LogLine",
+    "PointCloud",
+    "PointField",
     "RecordingLanceWriter",
     "Session",
     "SessionContext",

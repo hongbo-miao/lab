@@ -1,0 +1,70 @@
+---
+dagster-user-deployments:
+  enabled: true
+  enableSubchart: true
+  deployments:
+    - name: store-build
+      image:
+        # Built and loaded into kind by the store-build-image resource in the Tiltfile
+        repository: agentic-physical-ai-analytics-store-build
+        tag: local
+        pullPolicy: IfNotPresent
+      # The modules import each other from src, so it is the working directory
+      dagsterApiGrpcArgs:
+        - --python-file
+        - /opt/store-build/src/definitions.py
+        - --working-directory
+        - /opt/store-build/src
+      port: 3030
+      # Runs launched by the K8sRunLauncher get the same environment
+      includeConfigInLaunchedRuns:
+        enabled: true
+      envSecrets:
+        - name: rustfs-credentials
+        # RAY_AUTH_TOKEN, to submit Ray jobs and read their logs
+        - name: ray-auth-token
+        # METADATA_DATABASE_URL: experiment configs live in Postgres
+        - name: metadata-database
+      env:
+        - name: AWS_ENDPOINT_URL
+          value: http://rustfs-svc.rustfs.svc.cluster.local:9000
+        - name: AWS_REGION
+          value: us-west-2
+        - name: STORE_URI
+          value: s3://sim-real-store
+        # Heavy steps run as KubeRay RayJobs (dagster-workflows/store-build/src/compute.py)
+        - name: COMPUTE_BACKEND
+          value: kuberay
+        # Image for the Ray head and worker pods; the same one, loaded into kind by Tilt
+        - name: STORE_BUILD_IMAGE
+          value: agentic-physical-ai-analytics-store-build:local
+    # Daily store upkeep, a code location of its own: it shares only the store with store-build
+    - name: store-maintenance
+      image:
+        # Built and loaded into kind by the store-maintenance-image resource in the Tiltfile
+        repository: agentic-physical-ai-analytics-store-maintenance
+        tag: local
+        pullPolicy: IfNotPresent
+      dagsterApiGrpcArgs:
+        - --python-file
+        - /opt/store-maintenance/src/definitions.py
+        - --working-directory
+        - /opt/store-maintenance/src
+      port: 3030
+      includeConfigInLaunchedRuns:
+        enabled: true
+      # The store-build store user: upkeep rewrites tables and deletes raw data across the store
+      envSecrets:
+        - name: rustfs-credentials
+      env:
+        - name: AWS_ENDPOINT_URL
+          value: http://rustfs-svc.rustfs.svc.cluster.local:9000
+        - name: AWS_REGION
+          value: us-west-2
+        - name: STORE_URI
+          value: s3://sim-real-store
+postgresql:
+  enabled: true
+  postgresqlUsername: dagster_admin
+  postgresqlPassword: passw0rd
+  postgresqlDatabase: dagster
