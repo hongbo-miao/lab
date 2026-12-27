@@ -4,26 +4,26 @@ module "github_repository_lab" {
   description = "research & development"
   visibility  = "public"
   topics = [
-    "aerospace",
+    "agentic-ai",
+    "ai",
     "ai-agents",
-    "autonomy",
-    "cloud-native",
-    "computational-fluid-dynamics",
     "computer-vision",
-    "embedded",
-    "graphql",
-    "high-performance-computing",
-    "infrastructure-as-code",
+    "deep-learning",
+    "docker",
+    "generative-ai",
     "kubernetes",
     "llm",
     "machine-learning",
-    "matlab",
-    "mlops",
-    "neural-network",
+    "mcp",
+    "nlp",
+    "python",
+    "pytorch",
+    "react",
     "reinforcement-learning",
     "robotics",
     "rust",
-    "transformer",
+    "simulation",
+    "typescript",
   ]
   has_issues                      = true
   has_discussions                 = true
