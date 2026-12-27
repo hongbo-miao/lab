@@ -140,11 +140,23 @@ Eight recordings, one run each on a 4-core machine:
 | Deploy what is in Git | Argo CD |
 | Many steps of less than a second | One script. Starting a pod takes a few seconds |
 | Business process inside an app, such as an order | [Temporal](../temporal) |
-| Data pipelines written in Python, without Kubernetes | [Prefect](../hm-prefect) or [Airflow](../hm-airflow) |
+| Data pipelines written in Python | [Prefect](../hm-prefect), Dagster or [Airflow](../hm-airflow) |
 
 A quick test: if the job **ends**, has **several steps**, and each step can be **a container**, Argo Workflows fits.
 
-They also work together: Argo CD can deploy the files in `workflows/`, and Argo Workflows runs them.
+### Compared to Prefect and Dagster
+
+| Tool | A step is | Best for |
+| --- | --- | --- |
+| Prefect | A Python function | Python pipelines that also run on a laptop |
+| Dagster | Code that produces a data asset, such as a table | Knowing which data is fresh and where it came from |
+| Argo Workflows | Any container | Heavy or mixed-language steps on Kubernetes |
+
+Argo Workflows needs no Python, and each step has its own image, CPU and memory. The price is more YAML, a Kubernetes cluster even for testing, and no knowledge of the data, only of whether each container finished.
+
+### Together with Argo CD
+
+Argo CD can deploy the files in `workflows/`, and Argo Workflows runs them.
 
 ## Where to Start Reading
 
