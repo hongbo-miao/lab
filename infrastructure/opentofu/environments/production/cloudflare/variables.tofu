@@ -4,3 +4,7 @@ variable "cloudflare_account_id" {
 variable "cloudflare_domain" {
   type = string
 }
+variable "cloudflare_api_token" {
+  type      = string
+  sensitive = true
+}
