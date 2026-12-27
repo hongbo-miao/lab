@@ -31,7 +31,7 @@ list-files:
     rclone lsl hm-ubuntu:/tmp/rclone-backup
 
 list-files-s3:
-    rclone lsl hm-s3:production-hm/rclone-backup
+    rclone lsl hm-s3:production-hm-backup/rclone-backup
 
 list-files-min-age:
     rclone lsl hm-ubuntu:/tmp/rclone-backup --min-age=1w
@@ -51,17 +51,17 @@ list-directories:
 # Copy
 copy:
     rclone copy --progress /tmp/rclone-backup hm-ubuntu:/tmp/rclone-backup
-    rclone copy --progress /tmp/rclone-backup hm-s3:production-hm/rclone-backup
+    rclone copy --progress /tmp/rclone-backup hm-s3:production-hm-backup/rclone-backup
     rclone copy --progress hm-ubuntu:/tmp/rclone-backup /tmp/rclone-backup
     rclone copy --progress hm-ubuntu:/tmp/rclone-backup hm-ubuntu:/tmp/rclone-backup-big
-    rclone copy --progress hm-ubuntu:/tmp/rclone-backup hm-s3:production-hm/rclone-backup
+    rclone copy --progress hm-ubuntu:/tmp/rclone-backup hm-s3:production-hm-backup/rclone-backup
 
 sync:
     rclone sync --progress hm-ubuntu:/tmp/rclone-backup /tmp/rclone-backup
 
 # Mount
 mount:
-    rclone mount hm-s3:production-hm/rclone-backup /tmp/rclone-backup
+    rclone mount hm-s3:production-hm-backup/rclone-backup /tmp/rclone-backup
 
 # Server
 rcd:

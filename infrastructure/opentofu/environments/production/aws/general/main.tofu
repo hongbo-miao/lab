@@ -109,7 +109,7 @@ module "hm_trino_emr" {
         "Classification": "trino-exchange-manager",
         "Properties": {
           "exchange-manager.name": "filesystem",
-          "exchange.base-directories": "s3://${data.terraform_remote_state.production_aws_data_terraform_remote_state.outputs.hm_production_bucket_name}/amazon-emr/clusters/${local.trino_cluster_name}/exchange-spooling",
+          "exchange.base-directories": "s3://${data.terraform_remote_state.production_aws_data_terraform_remote_state.outputs.data_lake_s3_bucket_name}/amazon-emr/clusters/${local.trino_cluster_name}/exchange-spooling",
           "exchange.s3.region": "us-west-2"
         }
       },
@@ -203,7 +203,7 @@ module "hm_route_53_record" {
 module "s3_object_hm_sedona_set_up_script" {
   providers       = { aws = aws.production }
   source          = "../../../../modules/aws/amazon_s3_object"
-  s3_bucket_name  = data.terraform_remote_state.production_aws_data_terraform_remote_state.outputs.hm_production_bucket_name
+  s3_bucket_name  = data.terraform_remote_state.production_aws_data_terraform_remote_state.outputs.data_lake_s3_bucket_name
   s3_key          = "amazon-emr/clusters/hm-amazon-emr-cluster-sedona/bootstrap-actions/set_up.sh"
   local_file_path = "files/amazon-emr/hm-amazon-emr-cluster-sedona/bootstrap-actions/set_up.sh"
 }
@@ -300,14 +300,14 @@ module "hm_sedona_cluster_studio_iam" {
   providers              = { aws = aws.production }
   source                 = "../../../../modules/aws/amazon_emr_studio_iam_role"
   amazon_emr_studio_name = "hm-sedona-emr-studio"
-  s3_bucket_name         = data.terraform_remote_state.production_aws_data_terraform_remote_state.outputs.hm_production_bucket_name
+  s3_bucket_name         = data.terraform_remote_state.production_aws_data_terraform_remote_state.outputs.data_lake_s3_bucket_name
   common_tags            = var.common_tags
 }
 module "hm_sedona_cluster_studio" {
   providers              = { aws = aws.production }
   source                 = "../../../../modules/aws/amazon_emr_studio"
   amazon_emr_studio_name = "hm-sedona-emr-studio"
-  s3_uri                 = "s3://production-hm/amazon-emr/studio/hm-sedona-emr-studio"
+  s3_uri                 = "s3://production-hm-data-lake/amazon-emr/studio/hm-sedona-emr-studio"
   iam_role_arn           = module.hm_sedona_cluster_studio_iam.arn
   common_tags            = var.common_tags
 }
@@ -318,8 +318,8 @@ module "hm_glue_databrew_recipe_job_write_adsb_2x_flight_trace_csv_to_parquet_ia
   providers                      = { aws = aws.production }
   source                         = "../../../../modules/aws/aws_glue_databrew_iam_role"
   aws_glue_databrew_job_nickname = "write-adsb-csv-to-parquet"
-  input_s3_bucket_name           = data.terraform_remote_state.production_aws_data_terraform_remote_state.outputs.hm_production_bucket_name
-  output_s3_bucket_name          = data.terraform_remote_state.production_aws_data_terraform_remote_state.outputs.hm_production_bucket_name
+  input_s3_bucket_name           = data.terraform_remote_state.production_aws_data_terraform_remote_state.outputs.data_lake_s3_bucket_name
+  output_s3_bucket_name          = data.terraform_remote_state.production_aws_data_terraform_remote_state.outputs.data_lake_s3_bucket_name
   common_tags                    = var.common_tags
 }
 module "hm_glue_databrew_recipe_job_write_adsb_2x_flight_trace_csv_to_parquet_dataset" {
@@ -327,7 +327,7 @@ module "hm_glue_databrew_recipe_job_write_adsb_2x_flight_trace_csv_to_parquet_da
   source                         = "../../../../modules/aws/aws_glue_databrew_dataset_adsb_raw_data"
   for_each                       = toset(var.adsb_2x_flight_trace_raw_data_dates)
   aws_glue_databrew_dataset_name = "adsb-2x-flight-trace-dataset-raw-data-${replace(each.value, "/", "-")}"
-  input_s3_bucket_name           = data.terraform_remote_state.production_aws_data_terraform_remote_state.outputs.hm_production_bucket_name
+  input_s3_bucket_name           = data.terraform_remote_state.production_aws_data_terraform_remote_state.outputs.data_lake_s3_bucket_name
   input_s3_key                   = "data/raw/adsb_2x_flight_trace_data/${each.value}/"
   common_tags                    = var.common_tags
 }
@@ -341,7 +341,7 @@ module "hm_glue_databrew_recipe_job_write_adsb_2x_flight_trace_csv_to_parquet" {
   recipe_version                    = "1.0"
   spark_worker_max_number           = 24
   timeout_min                       = 1440
-  output_s3_bucket_name             = data.terraform_remote_state.production_aws_data_terraform_remote_state.outputs.hm_production_bucket_name
+  output_s3_bucket_name             = data.terraform_remote_state.production_aws_data_terraform_remote_state.outputs.data_lake_s3_bucket_name
   output_s3_key                     = "data/raw-parquet/adsb_2x_flight_trace_data/${each.value}/"
   output_max_file_number            = 24
   iam_role_arn                      = module.hm_glue_databrew_recipe_job_write_adsb_2x_flight_trace_csv_to_parquet_iam.arn
@@ -356,8 +356,8 @@ module "hm_glue_databrew_profile_job_profile_adsb_2x_flight_trace_raw_parquet_ia
   providers                      = { aws = aws.production }
   source                         = "../../../../modules/aws/aws_glue_databrew_iam_role"
   aws_glue_databrew_job_nickname = "profile-adsb-raw-parquet"
-  input_s3_bucket_name           = data.terraform_remote_state.production_aws_data_terraform_remote_state.outputs.hm_production_bucket_name
-  output_s3_bucket_name          = data.terraform_remote_state.production_aws_data_terraform_remote_state.outputs.hm_production_bucket_name
+  input_s3_bucket_name           = data.terraform_remote_state.production_aws_data_terraform_remote_state.outputs.data_lake_s3_bucket_name
+  output_s3_bucket_name          = data.terraform_remote_state.production_aws_data_terraform_remote_state.outputs.data_lake_s3_bucket_name
   common_tags                    = var.common_tags
 }
 module "hm_glue_databrew_profile_job_profile_adsb_2x_flight_trace_raw_parquet_dataset" {
@@ -365,7 +365,7 @@ module "hm_glue_databrew_profile_job_profile_adsb_2x_flight_trace_raw_parquet_da
   source                         = "../../../../modules/aws/aws_glue_databrew_dataset_adsb_raw_parquet"
   for_each                       = toset(var.adsb_2x_flight_trace_raw_parquet_dates)
   aws_glue_databrew_dataset_name = "adsb-2x-flight-trace-dataset-raw-parquet-${replace(each.value, "/", "-")}"
-  input_s3_bucket_name           = data.terraform_remote_state.production_aws_data_terraform_remote_state.outputs.hm_production_bucket_name
+  input_s3_bucket_name           = data.terraform_remote_state.production_aws_data_terraform_remote_state.outputs.data_lake_s3_bucket_name
   input_s3_key                   = "data/raw-parquet/adsb_2x_flight_trace_data/${each.value}/"
   common_tags                    = var.common_tags
 }
@@ -377,7 +377,7 @@ module "hm_glue_databrew_profile_job_profile_adsb_2x_flight_trace_raw_parquet" {
   aws_glue_databrew_dataset_name     = "adsb-2x-flight-trace-dataset-raw-parquet-${replace(each.value, "/", "-")}"
   spark_worker_max_number            = 24
   timeout_min                        = 1440
-  output_s3_bucket_name              = data.terraform_remote_state.production_aws_data_terraform_remote_state.outputs.hm_production_bucket_name
+  output_s3_bucket_name              = data.terraform_remote_state.production_aws_data_terraform_remote_state.outputs.data_lake_s3_bucket_name
   output_s3_key                      = "aws-glue-databrew/profile-results/"
   iam_role_arn                       = module.hm_glue_databrew_profile_job_profile_adsb_2x_flight_trace_raw_parquet_iam.arn
   common_tags                        = var.common_tags
@@ -392,14 +392,14 @@ module "hm_glue_job_write_parquet_to_delta_table_adsb_2x_flight_trace_data_scrip
   providers             = { aws = aws.production }
   source                = "../../../../modules/aws/aws_glue_iam_role"
   aws_glue_job_nickname = "write-adsb-parquet-to-delta-table"
-  input_s3_bucket_name  = data.terraform_remote_state.production_aws_data_terraform_remote_state.outputs.hm_production_bucket_name
-  output_s3_bucket_name = data.terraform_remote_state.production_aws_data_terraform_remote_state.outputs.hm_production_bucket_name
+  input_s3_bucket_name  = data.terraform_remote_state.production_aws_data_terraform_remote_state.outputs.data_lake_s3_bucket_name
+  output_s3_bucket_name = data.terraform_remote_state.production_aws_data_terraform_remote_state.outputs.data_lake_s3_bucket_name
   common_tags           = var.common_tags
 }
 module "hm_glue_job_write_parquet_to_delta_table_adsb_2x_flight_trace_data_script" {
   providers       = { aws = aws.production }
   source          = "../../../../modules/aws/amazon_s3_object"
-  s3_bucket_name  = data.terraform_remote_state.production_aws_data_terraform_remote_state.outputs.hm_production_bucket_name
+  s3_bucket_name  = data.terraform_remote_state.production_aws_data_terraform_remote_state.outputs.data_lake_s3_bucket_name
   s3_key          = "aws-glue/spark-scripts/hm_write_parquet_to_delta_table_adsb_2x_flight_trace_data.py"
   local_file_path = "files/aws-glue/spark-scripts/src/hm_write_parquet_to_delta_table_adsb_2x_flight_trace_data.py"
 }
@@ -421,7 +421,7 @@ module "hm_glue_job_write_parquet_to_delta_table_adsb_2x_flight_trace_data" {
 module "hm_glue_job_write_parquet_to_delta_table_motor_data_script" {
   providers       = { aws = aws.production }
   source          = "../../../../modules/aws/amazon_s3_object"
-  s3_bucket_name  = data.terraform_remote_state.production_aws_data_terraform_remote_state.outputs.hm_production_bucket_name
+  s3_bucket_name  = data.terraform_remote_state.production_aws_data_terraform_remote_state.outputs.data_lake_s3_bucket_name
   s3_key          = "aws-glue/spark-scripts/hm_write_parquet_to_delta_table_motor_data.py"
   local_file_path = "files/aws-glue/spark-scripts/src/hm_write_parquet_to_delta_table_motor_data.py"
 }
@@ -430,7 +430,7 @@ module "hm_glue_job_write_parquet_to_delta_table_motor_data" {
   source                  = "../../../../modules/aws/aws_glue_job"
   aws_glue_job_name       = "hm_write_parquet_to_delta_lake_motor_data"
   aws_glue_version        = "5.0"
-  spark_script_s3_uri     = "s3://production-hm/aws-glue/spark-scripts/hm_write_parquet_to_delta_lake_motor_data.py"
+  spark_script_s3_uri     = "s3://production-hm-data-lake/aws-glue/spark-scripts/hm_write_parquet_to_delta_lake_motor_data.py"
   spark_worker_type       = "G.1X"
   spark_worker_max_number = 20
   spark_conf              = "--conf spark.sql.sources.partitionOverwriteMode=dynamic --conf spark.sql.parquet.compression.codec=zstd --conf spark.sql.extensions=io.delta.sql.DeltaSparkSessionExtension --conf spark.sql.catalog.spark_catalog=org.apache.spark.sql.delta.catalog.DeltaCatalog --conf spark.delta.logStore.class=org.apache.spark.sql.delta.storage.S3SingleDriverLogStore"
@@ -442,7 +442,7 @@ module "hm_glue_crawler_motor_data" {
   providers                     = { aws = aws.production }
   source                        = "../../../../modules/aws/aws_glue_crawler"
   aws_glue_crawler_name         = "hm-delta-lake-crawler-iot"
-  aws_glue_crawler_delta_tables = ["s3://production-hm/delta-tables/motor_data/"]
+  aws_glue_crawler_delta_tables = ["s3://production-hm-data-lake/delta-tables/motor_data/"]
   aws_glue_database             = "production_motor_db"
   schedule                      = "cron(40 9 * * ? *)" # Every day at 9:40 UTC https://crontab.cronhub.io/
   iam_role_arn                  = "arn:aws:iam::272394222652:role/service-role/AWSGlueServiceRole-hm"
@@ -468,7 +468,7 @@ module "hm_aws_batch_compute_environment" {
   source                             = "../../../../modules/aws/aws_batch_compute_environment"
   aws_batch_compute_environment_name = "hm-aws-batch-compute-environment"
   amazon_ec2_security_group_ids      = [module.hm_aws_batch_security_group.id]
-  amazon_vpc_subnet_ids              = data.terraform_remote_state.production_aws_data_terraform_remote_state.outputs.hm_production_bucket_name
+  amazon_vpc_subnet_ids              = data.terraform_remote_state.production_aws_data_terraform_remote_state.outputs.data_lake_s3_bucket_name
   iam_role_arn                       = module.hm_aws_batch_compute_environment_iam.arn
   common_tags                        = var.common_tags
   depends_on = [

@@ -33,7 +33,7 @@ hadoop-hdfs-ls:
     hdfs dfs -ls /user
     hdfs dfs -ls hdfs:///
     hdfs dfs -ls hdfs:///user
-    hdfs dfs -ls s3://production-hm/
+    hdfs dfs -ls s3://production-hm-data-lake/
 
 hadoop-hdfs-show-disk-free:
     hdfs dfs -df
