@@ -12,7 +12,7 @@ fn create_server(meter_provider: &SdkMeterProvider) -> TestServer {
     std::fs::create_dir_all(public_path.join("assets")).unwrap();
     std::fs::write(
         public_path.join("index.html"),
-        r#"<script src="/assets/index.js"></script>"#,
+        r#"<script src="/assets/index.js"></script><link rel="modulepreload" href="/assets/a.js">"#,
     )
     .unwrap();
     std::fs::write(public_path.join("robots.txt"), "User-agent: *").unwrap();
@@ -35,7 +35,7 @@ async fn test_index_has_nonce_of_content_security_policy() {
         .unwrap()
         .0;
     response.assert_text(format!(
-        r#"<script nonce="{nonce}" src="/assets/index.js"></script>"#
+        r#"<script nonce="{nonce}" src="/assets/index.js"></script><link nonce="{nonce}" rel="modulepreload" href="/assets/a.js">"#
     ));
     assert!(policy.contains("default-src 'none'"));
     assert!(!policy.contains("unsafe-"));
