@@ -13,5 +13,5 @@ resource "cloudflare_dns_record" "main" {
   ttl     = var.ttl
   type    = var.type
   content = var.content
-  tags    = var.tags
+  proxied = var.proxied
 }

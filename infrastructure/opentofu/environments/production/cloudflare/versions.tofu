@@ -1,13 +1,14 @@
 terraform {
   backend "s3" {
-    bucket  = "production-hm-opentofu-bucket"
-    key     = "production/cloudflare/terraform.tfstate"
-    region  = "us-central1"
-    profile = "nebius"
+    bucket  = "production-hm-opentofu-state"
+    key     = "cloudflare/terraform.tfstate"
+    region  = "auto"
+    profile = "cloudflare-r2"
     endpoints = {
-      "s3" = "https://storage.us-central1.nebius.cloud"
+      "s3" = "https://de4af66874ab531bd70d853ea54341ce.r2.cloudflarestorage.com"
     }
-    # Skip AWS-specific validations as Nebius provides different settings
+    use_lockfile = true
+    # Skip AWS-specific validations as Cloudflare R2 provides different settings
     skip_credentials_validation = true
     skip_region_validation      = true
     skip_requesting_account_id  = true

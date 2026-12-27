@@ -1,9 +1,10 @@
+variable "cloudflare_account_id" {
+  type = string
+}
 variable "cloudflare_domain" {
   type = string
 }
-variable "cloudflare_zone_id" {
-  type = string
-}
-variable "common_tags" {
-  type = list(string)
+# Kept out of the repository because Cloudflare's proxy hides these addresses
+variable "cloudflare_apex_ipv4_addresses" {
+  type = map(string)
 }
