@@ -27,7 +27,7 @@ just recommend "Toy Story" "The Matrix"
 just recommend --diversity 0.5 "Alien" "The Terminator"
 ```
 
-```
+```text
 You like:
   The Matrix (1999) - Action, Sci-Fi, Thriller
   Toy Story (1995) - Animation, Children's, Comedy
