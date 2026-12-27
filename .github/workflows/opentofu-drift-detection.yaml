@@ -10,12 +10,12 @@ permissions:
   contents: read
 
 concurrency:
-  group: opentaco-drift-detection
+  group: opentofu-drift-detection
   cancel-in-progress: false
 
 jobs:
-  detect-drift:
-    name: Detect Drift
+  detect-drift-cloudflare:
+    name: Detect Drift (production-cloudflare)
     # Only main describes what should be live
     if: ${{ github.ref == 'refs/heads/main' }}
     runs-on: ubuntu-26.04
@@ -55,7 +55,7 @@ jobs:
           tofu show -json hongbo-miao-lab-production-cloudflare.tfplan | jq --exit-status '.errored == false'
 
   # Runs without OpenTaco to keep the admin token away from it
-  detect-github-drift:
+  detect-drift-github:
     name: Detect Drift (production-github)
     # Only main describes what should be live
     if: ${{ github.ref == 'refs/heads/main' }}
