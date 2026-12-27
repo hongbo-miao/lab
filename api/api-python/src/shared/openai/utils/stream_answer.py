@@ -4,10 +4,13 @@ from collections.abc import AsyncGenerator
 
 import httpx
 from agent.types.chat_dependencies import ChatAgentDependencies
+from agent.types.chat_response import ChatResponse
 from agent.utils.chat_agent import chat_agent
 from mem0 import Memory
+from posthog import Posthog
 from shared.lance_db.types.document_lance_db_context import DocumentLanceDbContext
 from shared.openai.utils.build_prompt import build_prompt
+from shared.posthog_logs.posthog_logs import posthog_logger
 
 logger = logging.getLogger(__name__)
 
@@ -18,6 +21,7 @@ async def stream_answer(
     httpx_client: httpx.AsyncClient,
     question: str,
     user_id: str | None,
+    posthog_client: Posthog | None,
 ) -> AsyncGenerator[str]:
     try:
         async with chat_agent.run_stream(
@@ -28,7 +32,9 @@ async def stream_answer(
             ),
         ) as response:
             prev_text = ""
+            last_item = ChatResponse()
             async for item in response.stream(debounce_by=0.01):
+                last_item = item
                 current_text = item.answer
                 if not current_text:
                     continue
@@ -47,6 +53,30 @@ async def stream_answer(
                 yield delta_text
                 # Flush
                 await asyncio.sleep(0)
-    except Exception:
+    except Exception as error:
         logger.exception("Error in stream_answer")
+        posthog_logger.error(
+            "chat completion failed",
+            extra={"is_streaming": True, "error_type": type(error).__name__},
+        )
+        if posthog_client:
+            posthog_client.capture(
+                "chat_completion_failed",
+                properties={
+                    "is_streaming": True,
+                    "error_type": type(error).__name__,
+                },
+            )
         yield "I encountered an error while streaming the answer. Please try again."
+    else:
+        if posthog_client:
+            posthog_client.capture(
+                "chat_completion_generated",
+                properties={
+                    "is_streaming": True,
+                    "question_length": len(question),
+                    "answer_length": len(prev_text),
+                    "retrieved_chunk_count": len(last_item.relevant_chunks),
+                    "source_document_count": len(last_item.source_pdf_set),
+                },
+            )

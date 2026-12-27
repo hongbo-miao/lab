@@ -3,6 +3,8 @@ from collections.abc import AsyncGenerator
 
 import httpx
 from mem0 import Memory
+from posthog import Posthog
+from shared.ai_observability.ai_observability import trace_streaming_turn
 from shared.lance_db.types.document_lance_db_context import DocumentLanceDbContext
 from shared.memory.utils.add_conversation_to_memory import add_conversation_to_memory
 from shared.openai.types.chat_completion_request import ChatCompletionRequest
@@ -14,12 +16,14 @@ from shared.openai.utils.generate_completion_meta import generate_completion_met
 from shared.openai.utils.stream_answer import stream_answer
 
 
+@trace_streaming_turn
 async def create_streaming_completion(
     memory_client: Memory,
     request: ChatCompletionRequest,
     question: str,
     document_context: DocumentLanceDbContext | None,
     httpx_client: httpx.AsyncClient,
+    posthog_client: Posthog | None,
 ) -> AsyncGenerator[str]:
     completion_id, created, _ = generate_completion_meta(request)
     full_answer = ""
@@ -29,6 +33,7 @@ async def create_streaming_completion(
         httpx_client=httpx_client,
         question=question,
         user_id=request.user_id,
+        posthog_client=posthog_client,
     ):
         if not delta_text:
             continue

@@ -33,6 +33,8 @@ class Config(BaseSettings):
     OPENAI_API_BASE_URL: str
     OPENAI_API_KEY: str | None = None
     KAFKA_BOOTSTRAP_SERVERS: str
+    POSTHOG_PROJECT_TOKEN: str | None = None
+    POSTHOG_HOST: str | None = None
 
     model_config = SettingsConfigDict(env_file=get_environment_files())
 

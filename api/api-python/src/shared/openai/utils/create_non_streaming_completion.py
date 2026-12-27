@@ -1,5 +1,7 @@
 import httpx
 from mem0 import Memory
+from posthog import Posthog
+from shared.ai_observability.ai_observability import trace_turn
 from shared.lance_db.types.document_lance_db_context import DocumentLanceDbContext
 from shared.memory.utils.add_conversation_to_memory import add_conversation_to_memory
 from shared.openai.types.chat_completion_choice import ChatCompletionChoice
@@ -13,12 +15,14 @@ from shared.openai.utils.generate_completion_meta import generate_completion_met
 from shared.openai.utils.get_answer import get_answer
 
 
+@trace_turn
 async def create_non_streaming_completion(
     memory_client: Memory,
     request: ChatCompletionRequest,
     question: str,
     document_context: DocumentLanceDbContext | None,
     httpx_client: httpx.AsyncClient,
+    posthog_client: Posthog | None,
 ) -> ChatCompletionResponse:
     response = await get_answer(
         memory_client,
@@ -26,6 +30,7 @@ async def create_non_streaming_completion(
         httpx_client,
         question,
         request.user_id,
+        posthog_client,
     )
     assistant_message = ChatMessage(
         role=Role.ASSISTANT,

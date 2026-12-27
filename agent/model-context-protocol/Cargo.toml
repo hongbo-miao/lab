@@ -5,6 +5,7 @@ edition = "2024"
 
 [dependencies]
 anyhow = "=1.0.105"
+posthog = { version = "^1", features = ["mcp"] }
 rmcp = { version = "=3.17.0", features = ["transport-io"] }
 schemars = "=1.2.3"
 serde = { version = "=1.0.230", features = ["derive"] }
