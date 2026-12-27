@@ -928,6 +928,9 @@ jobs:
               - 'web/app/**'
             web-playwright:
               - 'web/playwright/**'
+            web-server:
+              - 'web/.dockerignore'
+              - 'web/server/**'
             webrtc-vad:
               - 'audio/voice-activity-detection/webrtc-vad/**'
             windows-calculator:
@@ -1306,6 +1309,7 @@ jobs:
       vision-language-action-train: ${{ steps.filter.outputs.vision-language-action-train }}
       web-app: ${{ steps.filter.outputs.web-app }}
       web-playwright: ${{ steps.filter.outputs.web-playwright }}
+      web-server: ${{ steps.filter.outputs.web-server }}
       webrtc-vad: ${{ steps.filter.outputs.webrtc-vad }}
       windows-calculator: ${{ steps.filter.outputs.windows-calculator }}
       x-plane-rest-api: ${{ steps.filter.outputs.x-plane-rest-api }}
@@ -1389,6 +1393,7 @@ jobs:
       udp-sender: ${{ needs.detect-changes.outputs.udp-sender == 'true' }}
       web-app: ${{ needs.detect-changes.outputs.web-app == 'true' }}
       web-playwright: ${{ needs.detect-changes.outputs.web-playwright == 'true' }}
+      web-server: ${{ needs.detect-changes.outputs.web-server == 'true' }}
       windows-calculator: ${{ needs.detect-changes.outputs.windows-calculator == 'true' }}
       zeromq-iads-bridge: ${{ needs.detect-changes.outputs.zeromq-iads-bridge == 'true' }}
 
@@ -1459,9 +1464,9 @@ jobs:
       # Workflows
       workflow: ${{ needs.detect-changes.outputs.workflow-test-web == 'true' }}
       # Applications
-      api-node: ${{ needs.detect-changes.outputs.api-node == 'true' }}
       web-app: ${{ needs.detect-changes.outputs.web-app == 'true' }}
       web-playwright: ${{ needs.detect-changes.outputs.web-playwright == 'true' }}
+      web-server: ${{ needs.detect-changes.outputs.web-server == 'true' }}
 
   test-api:
     name: Test API
@@ -1999,6 +2004,7 @@ jobs:
       spark-ingest-from-s3-to-kafka: ${{ needs.detect-changes.outputs.spark-ingest-from-s3-to-kafka == 'true' }}
       traefik: ${{ needs.detect-changes.outputs.traefik == 'true' }}
       web-app: ${{ needs.detect-changes.outputs.web-app == 'true' }}
+      web-server: ${{ needs.detect-changes.outputs.web-server == 'true' }}
 
   result:
     name: Result

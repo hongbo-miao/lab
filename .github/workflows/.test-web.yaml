@@ -9,13 +9,13 @@ name: . Test Web
         required: true
         type: boolean
       # Applications
-      api-node:
-        required: true
-        type: boolean
       web-app:
         required: true
         type: boolean
       web-playwright:
+        required: true
+        type: boolean
+      web-server:
         required: true
         type: boolean
     secrets:
@@ -59,7 +59,7 @@ jobs:
 
   web-end-to-end-test:
     name: Web | End-to-End Test
-    if: ${{ inputs.workflow || inputs.api-node || inputs.web-app || inputs.web-playwright }}
+    if: ${{ inputs.workflow || inputs.web-app || inputs.web-playwright || inputs.web-server }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -75,12 +75,8 @@ jobs:
         working-directory: web/playwright
         run: |
           npm ci
-      - name: Pull Docker images
-        working-directory: api/api-node
-        run: |
-          docker compose --file=docker-compose.playwright.yaml pull
       - name: Start Docker Compose
-        working-directory: api/api-node
+        working-directory: web/server
         run: |
           docker compose --file=docker-compose.playwright.yaml up --detach
       - name: Install Playwright browser
@@ -99,7 +95,7 @@ jobs:
           path: web/playwright/playwright-report/
           retention-days: 1
       - name: Stop Docker Compose
-        working-directory: api/api-node
+        working-directory: web/server
         run: |
           docker compose --file=docker-compose.playwright.yaml down
 
@@ -163,3 +159,26 @@ jobs:
         working-directory: web/app
         run: |
           npm run storybook-publish -- --project-token=${{ secrets.CHROMATIC_PROJECT_TOKEN }} --exit-zero-on-changes
+
+  web-server-test:
+    name: Web Server | Test
+    if: ${{ inputs.workflow || inputs.web-server }}
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Set up Rust
+        uses: actions-rust-lang/setup-rust-toolchain@3f76200202540b8520e0c156f4476e06c333d410 # v2.0.2
+        with:
+          cache: true
+          cache-save-if: ${{ github.ref == 'refs/heads/main' }}
+          rust-src-dir: web/server
+      - name: Install dependencies
+        working-directory: web/server
+        run: |
+          cargo build --locked
+      - name: Test
+        working-directory: web/server
+        run: |
+          cargo test --all-features

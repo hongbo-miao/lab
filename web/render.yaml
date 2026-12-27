@@ -9,48 +9,16 @@ services:
     region: oregon
     autoDeploy: false
     runtime: docker
-    dockerContext: .
-    dockerfilePath: api/api-node/Dockerfile
+    dockerContext: web
+    dockerfilePath: web/server/Dockerfile
     healthCheckPath: /health
     domains:
       - hongbomiao.com
       - www.hongbomiao.com
     envVars:
-      - key: HOST
+      - key: OTEL_EXPORTER_OTLP_ENDPOINT
         sync: false
-      - key: HTTP_PROTOCOL
-        sync: false
-      - key: JWT_SECRET
-        sync: false
-      - key: NPM_CONFIG_PRODUCTION
+      - key: OTEL_EXPORTER_OTLP_HEADERS
         sync: false
       - key: PORT
-        sync: false
-      - key: POSTGRES_DB
-        sync: false
-      - key: POSTGRES_HOST
-        sync: false
-      - key: POSTGRES_PASSWORD
-        sync: false
-      - key: POSTGRES_PORT
-        sync: false
-      - key: POSTGRES_USER
-        sync: false
-      - key: REDIS_HOST
-        sync: false
-      - key: REDIS_PASSWORD
-        sync: false
-      - key: REDIS_PORT
-        sync: false
-      - key: SEED_USER_BIO
-        sync: false
-      - key: SEED_USER_EMAIL
-        sync: false
-      - key: SEED_USER_FIRST_NAME
-        sync: false
-      - key: SEED_USER_LAST_NAME
-        sync: false
-      - key: SEED_USER_PASSWORD
-        sync: false
-      - key: WEB_SOCKET_PROTOCOL
         sync: false

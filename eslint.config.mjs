@@ -167,6 +167,7 @@ export default [
       'web/app/tmp/**/*',
       'web/playwright/playwright-report/**/*',
       'web/playwright/test-results/**/*',
+      'web/server/public/**/*',
 
       // eslint.config.mjs specific
       '**/*.mjs',

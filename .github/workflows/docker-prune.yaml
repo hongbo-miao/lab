@@ -35,6 +35,7 @@ jobs:
           hm-spark-ingest-from-s3-to-kafka,
           hm-traefik,
           hm-web,
+          hm-web-server,
           prefect-calculate,
           prefect-daft-analysis,
           prefect-greet,

@@ -12,7 +12,6 @@ if (VITE_SERVER_WEB_SOCKET_PROTOCOL == null || VITE_SERVER_WEB_SOCKET_PROTOCOL =
 type Config = {
   nodeEnv: 'development' | 'production' | 'test';
   githubUrl: string;
-  serverApiBaseUrl: string;
   serverWebSocketBaseUrl: string;
   googleTagManagerOptions: {
     containerId: string;
@@ -23,7 +22,6 @@ type Config = {
 const config: Config = {
   nodeEnv: MODE,
   githubUrl: 'https://github.com/hongbo-miao/lab',
-  serverApiBaseUrl: MODE === 'development' ? 'http://localhost:58136' : '',
   serverWebSocketBaseUrl: `${VITE_SERVER_WEB_SOCKET_PROTOCOL}://${window.location.host}`,
   googleTagManagerOptions: {
     containerId: 'GTM-MKMQ55P',
