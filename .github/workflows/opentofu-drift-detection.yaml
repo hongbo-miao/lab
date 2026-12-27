@@ -48,7 +48,6 @@ jobs:
           INPUT_DRIFT_GITHUB_ISSUES: 'true'
           TF_VAR_cloudflare_api_token: ${{ secrets.CLOUDFLARE_READ_API_TOKEN }}
           TF_VAR_grafana_cloud_service_account_token: ${{ secrets.GRAFANA_CLOUD_READ_SERVICE_ACCOUNT_TOKEN }}
-          TF_VAR_grafana_cloud_username: ${{ secrets.GRAFANA_CLOUD_USERNAME }}
       # OpenTaco also succeeds when the plan fails, for example with an expired token
       - name: Check that the plans succeeded
         working-directory: infrastructure/opentofu/environments/production

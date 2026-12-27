@@ -160,7 +160,6 @@ jobs:
       - name: Apply
         env:
           TF_VAR_grafana_cloud_service_account_token: ${{ secrets.GRAFANA_CLOUD_EDIT_SERVICE_ACCOUNT_TOKEN }}
-          TF_VAR_grafana_cloud_username: ${{ secrets.GRAFANA_CLOUD_USERNAME }}
         run: |
           tofu init -input=false
           tofu apply -input=false -auto-approve
