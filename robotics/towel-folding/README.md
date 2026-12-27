@@ -93,7 +93,7 @@ To act, the policy draws new noise and follows $v$ in 10 small steps. Some noise
 ### Things to Try
 
 - Change `STEPS_PER_PLAN` in `fold_towel.py` to 1 or 16, and run `just fold` again
-- Train with fewer demonstrations by changing `TRAINING_SEEDS` in `main.py`
+- Train with fewer demonstrations: change `TRAINING_SEEDS` in `main.py`, delete `output/demonstrations.npz` and run `just dev`
 - Turn the towel further than in training by changing `MAX_YAW_RAD` in `towel_placement.py`, and run `just fold` without training again
 
 ### Where to Start Reading

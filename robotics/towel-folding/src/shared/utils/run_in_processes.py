@@ -3,6 +3,8 @@ import os
 from collections.abc import Callable, Iterator
 from concurrent.futures import ProcessPoolExecutor, as_completed
 
+import torch
+
 
 def run_in_processes[Result](
     function: Callable[..., Result],
@@ -12,6 +14,8 @@ def run_in_processes[Result](
     with ProcessPoolExecutor(
         max_workers=os.cpu_count(),
         mp_context=multiprocessing.get_context("spawn"),
+        initializer=torch.set_num_threads,
+        initargs=(1,),
     ) as executor:
         futures = {
             executor.submit(function, *arguments): index
