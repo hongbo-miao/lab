@@ -19,11 +19,20 @@ def track_object(
 
     Return the times and the (frame, 2) positions.
     """
+    metadata_reader = imageio_ffmpeg.read_frames(str(path))
+    frames_per_second = next(metadata_reader)["fps"]
+    metadata_reader.close()
+    # Phones film with a changing frame rate, so ask for evenly spaced frames
     reader = imageio_ffmpeg.read_frames(
         str(path),
-        output_params=["-vf", f"scale={FRAME_WIDTH_PX}:-2"],
+        output_params=[
+            "-vf",
+            f"scale={FRAME_WIDTH_PX}:-2",
+            "-r",
+            str(frames_per_second),
+        ],
     )
-    metadata = next(reader)
+    next(reader)
     centers, areas, frame_indexes = [], [], []
     for frame_index, buffer in enumerate(reader):
         frame = np.frombuffer(buffer, np.uint8).reshape(-1, FRAME_WIDTH_PX, 3)
@@ -38,7 +47,7 @@ def track_object(
     # The known size of the object tells how large a pixel is
     diameter_px = 2 * np.sqrt(np.median(areas) / np.pi)
     return (
-        np.array(frame_indexes) / metadata["fps"],
+        np.array(frame_indexes) / frames_per_second,
         np.array(centers) * diameter_m / diameter_px,
     )
 

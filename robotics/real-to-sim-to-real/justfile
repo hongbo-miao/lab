@@ -7,8 +7,9 @@ install-dependencies:
 dev:
     uv run --group=isaac poe dev
 
+[positional-arguments]
 measure *arguments:
-    uv run poe measure {{ arguments }}
+    uv run poe measure "$@"
 
 test:
     uv run poe test

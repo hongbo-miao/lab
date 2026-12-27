@@ -34,4 +34,6 @@ def calculate_joint_speeds(
         calculate_hand_positions(joint_positions) + hand_velocities * duration_s,
         hand_yaws_rad,
     )
-    return (targets - joint_positions) / duration_s
+    # Take the short way around when an angle jumps from 180 to -180 degrees
+    differences = torch.remainder(targets - joint_positions + torch.pi, 2 * torch.pi)
+    return (differences - torch.pi) / duration_s

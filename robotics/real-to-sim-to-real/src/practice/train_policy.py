@@ -47,18 +47,14 @@ TRAINING_CONFIG = {
 }
 
 
-def train_policy(
-    task: PushTask,
-    path: Path,
-    iteration_count: int = ITERATION_COUNT,
-) -> None:
+def train_policy(task: PushTask, path: Path) -> None:
     """Practice with PPO, and save the policy."""
     env = PushEnv(task)
     runner = OnPolicyRunner(env, TRAINING_CONFIG, log_dir=None, device=env.device)
-    for iteration in range(ITERATIONS_PER_LOG, iteration_count + 1, ITERATIONS_PER_LOG):
+    for iteration in range(ITERATIONS_PER_LOG, ITERATION_COUNT + 1, ITERATIONS_PER_LOG):
         runner.learn(ITERATIONS_PER_LOG)
         logger.info(
-            f"Iteration {iteration}/{iteration_count}: "
+            f"Iteration {iteration}/{ITERATION_COUNT}: "
             f"stops {torch.median(env.distances_m) * 100:.1f} cm from the target",
         )
     runner.export_policy_to_jit(str(path.parent), path.name)
