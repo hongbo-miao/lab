@@ -7,9 +7,8 @@ import HmApp from '@/App/components/App';
 import queryClient from '@/shared/utils/queryClient';
 
 if (import.meta.env.DEV) {
-  import('@/shared/utils/initTracer');
+  await import('@/shared/utils/initTracer');
 }
-import('@/shared/utils/initSentry').then(({ default: initSentry }) => initSentry());
 
 const container = document.getElementById('root');
 
@@ -21,3 +20,6 @@ root.render(
     <ReactQueryDevtools initialIsOpen={false} />
   </QueryClientProvider>,
 );
+
+const { default: initSentry } = await import('@/shared/utils/initSentry');
+initSentry();
