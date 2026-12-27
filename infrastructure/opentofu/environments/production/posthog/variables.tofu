@@ -4,7 +4,7 @@ variable "posthog_host" {
 variable "posthog_project_id" {
   type = string
 }
-variable "posthog_service_account_api_key" {
+variable "posthog_api_key" {
   type      = string
   sensitive = true
 }
