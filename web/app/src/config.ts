@@ -14,8 +14,8 @@ type Config = {
   nodeEnv: 'development' | 'production' | 'test';
   githubUrl: string;
   serverWebSocketBaseUrl: string;
-  googleTagManagerOptions: {
-    containerId: string;
+  googleAnalyticsOptions: {
+    measurementId: string;
   };
   postHogOptions: {
     projectToken: string;
@@ -28,8 +28,8 @@ const config: Config = {
   nodeEnv: MODE,
   githubUrl: 'https://github.com/hongbo-miao/lab',
   serverWebSocketBaseUrl: `${VITE_SERVER_WEB_SOCKET_PROTOCOL}://${window.location.host}`,
-  googleTagManagerOptions: {
-    containerId: 'GTM-MKMQ55P',
+  googleAnalyticsOptions: {
+    measurementId: 'G-R8L0BGVJ04',
   },
   postHogOptions: {
     projectToken: 'phc_ugwZe232VAhXBu8jxW5WcNJSpVDyXNvRXZCTrmWCVGu2',

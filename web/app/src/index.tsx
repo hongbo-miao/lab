@@ -26,6 +26,9 @@ const { default: initSentry } = await import('@/shared/utils/initSentry');
 initSentry();
 
 if (isProduction()) {
+  const { default: initGoogleAnalytics } = await import('@/shared/utils/initGoogleAnalytics');
+  initGoogleAnalytics();
+
   const { default: initPostHog } = await import('@/shared/utils/initPostHog');
   initPostHog();
 }
