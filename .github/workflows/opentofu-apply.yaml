@@ -10,9 +10,11 @@ name: OpenTofu | Apply
       - infrastructure/opentofu/environments/production/cloudflare/**
       - infrastructure/opentofu/environments/production/github/**
       - infrastructure/opentofu/environments/production/grafana-cloud/**
+      - infrastructure/opentofu/environments/production/posthog/**
       - infrastructure/opentofu/modules/cloudflare/**
       - infrastructure/opentofu/modules/github/**
       - infrastructure/opentofu/modules/grafana/**
+      - infrastructure/opentofu/modules/posthog/**
 
 permissions:
   contents: read
@@ -26,6 +28,7 @@ jobs:
       production-cloudflare: ${{ steps.filter.outputs.production-cloudflare }}
       production-github: ${{ steps.filter.outputs.production-github }}
       production-grafana-cloud: ${{ steps.filter.outputs.production-grafana-cloud }}
+      production-posthog: ${{ steps.filter.outputs.production-posthog }}
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -48,6 +51,10 @@ jobs:
               - '.github/workflows/opentofu-apply.yaml'
               - 'infrastructure/opentofu/environments/production/grafana-cloud/**'
               - 'infrastructure/opentofu/modules/grafana/**'
+            production-posthog:
+              - '.github/workflows/opentofu-apply.yaml'
+              - 'infrastructure/opentofu/environments/production/posthog/**'
+              - 'infrastructure/opentofu/modules/posthog/**'
 
   # OpenTaco shows the plan in the pull request, and merging it is the approval
   apply-cloudflare:
@@ -160,6 +167,44 @@ jobs:
       - name: Apply
         env:
           TF_VAR_grafana_cloud_service_account_token: ${{ secrets.GRAFANA_CLOUD_EDIT_SERVICE_ACCOUNT_TOKEN }}
+        run: |
+          tofu init -input=false
+          tofu apply -input=false -auto-approve
+
+  apply-posthog:
+    name: Apply (production-posthog)
+    needs: detect-changes
+    if: ${{ needs.detect-changes.outputs.production-posthog == 'true' }}
+    runs-on: ubuntu-26.04-arm
+    environment: opentofu-apply
+    timeout-minutes: 30
+    concurrency:
+      group: opentofu-apply-production-posthog
+      cancel-in-progress: false
+    defaults:
+      run:
+        shell: bash
+        working-directory: infrastructure/opentofu/environments/production/posthog
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Set up OpenTofu
+        uses: opentofu/setup-opentofu@a1320f892987e89d278cc92dc5adc984fb93aca4 # v2.0.2
+        with:
+          tofu_version: 1.13.13
+          tofu_wrapper: false
+      - name: Set up R2 credentials
+        env:
+          R2_ACCESS_KEY_ID: ${{ secrets.OPENTOFU_STATE_READ_WRITE_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.OPENTOFU_STATE_READ_WRITE_SECRET_ACCESS_KEY }}
+        run: |
+          mkdir -p ~/.aws
+          (umask 077; printf '[cloudflare-r2]\naws_access_key_id = %s\naws_secret_access_key = %s\n' "$R2_ACCESS_KEY_ID" "$R2_SECRET_ACCESS_KEY" > ~/.aws/credentials)
+      - name: Apply
+        env:
+          TF_VAR_posthog_service_account_api_key: ${{ secrets.POSTHOG_EDIT_SERVICE_ACCOUNT_API_KEY }}
         run: |
           tofu init -input=false
           tofu apply -input=false -auto-approve
