@@ -1,5 +1,6 @@
 variable "org_id" {
-  type = string
+  type    = string
+  default = null
 }
 variable "folder_uid" {
   type = string

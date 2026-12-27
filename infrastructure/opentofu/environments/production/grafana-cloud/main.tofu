@@ -24,3 +24,17 @@ module "grafana_oncall_integration_ticket_email" {
   type                = "inbound_email"
   escalation_chain_id = module.grafana_oncall_escalation_chain_ticket.id
 }
+
+# Dashboard
+# Dashboard - Website
+module "grafana_folder_website" {
+  source = "../../../modules/grafana/grafana_folder"
+  title  = "Website"
+}
+module "grafana_dashboard_web_server" {
+  source      = "../../../modules/grafana/grafana_dashboard"
+  folder_uid  = module.grafana_folder_website.uid
+  config_json = file("${path.module}/files/web-server/web-server-dashboard.json")
+  uid_prefix  = var.grafana_dashboard_uid_prefix
+  tags        = [var.managed_tag]
+}
