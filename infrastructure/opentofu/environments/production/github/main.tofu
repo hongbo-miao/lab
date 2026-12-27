@@ -142,15 +142,6 @@ module "github_repository_environment_release" {
   deployment_branches = ["main"]
 }
 
-# Holds the Render deploy hook and the badge token
-module "github_repository_environment_production" {
-  source              = "../../../modules/github/repository_environment"
-  repository          = module.github_repository_lab.name
-  name                = "production"
-  can_admins_bypass   = false
-  deployment_branches = ["main"]
-}
-
 # Labels that bots create, such as released and size:S, stay out because the bots manage them
 module "github_issue_label" {
   source = "../../../modules/github/issue_label"
