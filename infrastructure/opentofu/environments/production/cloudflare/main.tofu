@@ -38,6 +38,7 @@ module "cloudflare_dns_record_spf" {
   name    = var.cloudflare_domain
   type    = "TXT"
   content = "\"v=spf1 -all\""
+  comment = "This domain sends no email"
 }
 
 module "cloudflare_dns_record_site_verification" {
