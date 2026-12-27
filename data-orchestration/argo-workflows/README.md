@@ -150,9 +150,9 @@ A quick test: if the job **ends**, has **several steps**, and each step can be *
 | --- | --- | --- |
 | Prefect | A Python function | Python pipelines that also run on a laptop |
 | Dagster | Code that produces a data asset, such as a table | Knowing which data is fresh and where it came from |
-| Argo Workflows | Any container | Heavy or mixed-language steps on Kubernetes |
+| Argo Workflows | A container | Jobs on Kubernetes, with nothing else to run |
 
-Argo Workflows needs no Python, and each step has its own image, CPU and memory. The price is more YAML, a Kubernetes cluster even for testing, and no knowledge of the data, only of whether each container finished.
+All three can run steps in other languages. Dagster does it with [Pipes](https://docs.dagster.io/guides/dagster-pipes), which can start a Kubernetes pod too, but the pipeline around it is Python. In Argo Workflows, the pipeline is a Kubernetes resource, so there is no Python code to deploy. The price is more YAML, a Kubernetes cluster even for testing, and no knowledge of the data, only of whether each container finished.
 
 ### Together with Argo CD
 
