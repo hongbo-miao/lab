@@ -598,6 +598,7 @@ static-type-check-python:
     uv run poe static-type-check-python --project=data-extraction/hm-docling
     uv run poe static-type-check-python --project=data-extraction/hm-mineru
     uv run poe static-type-check-python --project=data-extraction/hm-olmocr
+    uv run poe static-type-check-python --project=data-orchestration/argo-workflows/digit-classifier
     uv run poe static-type-check-python --project=data-orchestration/hm-airflow
     uv run poe static-type-check-python --project=data-orchestration/hm-dbos
     uv run poe static-type-check-python --project=data-orchestration/hm-prefect/workflows/calculate

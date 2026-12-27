@@ -1,0 +1,14 @@
+---
+apiVersion: argoproj.io/v1alpha1
+kind: CronWorkflow
+metadata:
+  name: process-recordings-nightly
+spec:
+  schedules:
+    - "0 2 * * *"
+  timezone: America/Los_Angeles
+  # Skip tonight if last night is still running
+  concurrencyPolicy: Forbid
+  workflowSpec:
+    workflowTemplateRef:
+      name: process-recordings

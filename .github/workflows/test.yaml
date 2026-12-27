@@ -502,6 +502,8 @@ jobs:
               - 'data-storage/hdf5/**'
             hm-aerosandbox:
               - 'aerospace/hm-aerosandbox/**'
+            argo-workflows-digit-classifier:
+              - 'data-orchestration/argo-workflows/digit-classifier/**'
             hm-airflow:
               - 'data-orchestration/hm-airflow/**'
             hm-autogluon:
@@ -1108,6 +1110,7 @@ jobs:
       group-relative-policy-optimization-low-rank-adaptation: ${{ steps.filter.outputs.group-relative-policy-optimization-low-rank-adaptation }}
       hdf5: ${{ steps.filter.outputs.hdf5 }}
       hm-aerosandbox: ${{ steps.filter.outputs.hm-aerosandbox }}
+      argo-workflows-digit-classifier: ${{ steps.filter.outputs.argo-workflows-digit-classifier }}
       hm-airflow: ${{ steps.filter.outputs.hm-airflow }}
       hm-autogluon: ${{ steps.filter.outputs.hm-autogluon }}
       hm-aws-parallelcluster: ${{ steps.filter.outputs.hm-aws-parallelcluster }}
@@ -1515,6 +1518,7 @@ jobs:
       # Workflows
       workflow: ${{ needs.detect-changes.outputs.workflow-test-data-orchestration == 'true' }}
       # Applications
+      argo-workflows-digit-classifier: ${{ needs.detect-changes.outputs.argo-workflows-digit-classifier == 'true' }}
       hm-airflow: ${{ needs.detect-changes.outputs.hm-airflow == 'true' }}
       hm-dbos: ${{ needs.detect-changes.outputs.hm-dbos == 'true' }}
       hm-prefect-calculate: ${{ needs.detect-changes.outputs.hm-prefect-calculate == 'true' }}

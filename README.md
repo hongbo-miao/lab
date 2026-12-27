@@ -589,6 +589,7 @@ Some experiments go beyond what's practical in production. Take what works for y
 - **DBOS** - Database-backed durable execution framework
 - **Temporal** - Durable execution platform for stateful workflows
 - **Apache Airflow** - DAG-based workflow orchestration platform
+- **Argo Workflows** - Kubernetes-native workflow engine that runs each step in its own container
 
 ### data processing
 

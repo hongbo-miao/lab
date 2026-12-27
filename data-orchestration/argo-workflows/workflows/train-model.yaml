@@ -1,0 +1,126 @@
+---
+apiVersion: argoproj.io/v1alpha1
+kind: Workflow
+metadata:
+  generateName: train-model-
+spec:
+  entrypoint: main
+  arguments:
+    parameters:
+      - name: minimum-accuracy
+        value: "0.95"
+  securityContext:
+    runAsNonRoot: true
+    runAsUser: 65532
+    seccompProfile:
+      type: RuntimeDefault
+  templates:
+    - name: main
+      dag:
+        tasks:
+          - name: prepare-data
+            template: prepare-data
+          # Runs once per gamma, all at the same time
+          - name: try-gamma
+            template: try-gamma
+            depends: prepare-data
+            arguments:
+              parameters:
+                - name: gamma
+                  value: "{{item}}"
+              artifacts:
+                - name: digits
+                  from: "{{tasks.prepare-data.outputs.artifacts.digits}}"
+            withItems: ["0.0001", "0.001", "0.01", "0.1"]
+          - name: train-best
+            template: train-best
+            depends: try-gamma
+            arguments:
+              parameters:
+                - name: results
+                  value: "{{tasks.try-gamma.outputs.parameters.result}}"
+              artifacts:
+                - name: digits
+                  from: "{{tasks.prepare-data.outputs.artifacts.digits}}"
+          # Skipped when the model is not good enough
+          - name: publish
+            template: publish
+            depends: train-best
+            when: "{{tasks.train-best.outputs.parameters.accuracy}} >= {{workflow.parameters.minimum-accuracy}}"
+            arguments:
+              artifacts:
+                - name: model
+                  from: "{{tasks.train-best.outputs.artifacts.model}}"
+
+    - name: prepare-data
+      container:
+        image: hm-digit-classifier:local
+        command: [python, src/prepare_data.py, --digits-path=/tmp/digits.npz]
+      outputs:
+        artifacts:
+          - name: digits
+            path: /tmp/digits.npz
+
+    - name: try-gamma
+      inputs:
+        parameters:
+          - name: gamma
+        artifacts:
+          - name: digits
+            path: /tmp/digits.npz
+      container:
+        image: hm-digit-classifier:local
+        command:
+          - python
+          - src/try_gamma.py
+          - --digits-path=/tmp/digits.npz
+          - --gamma={{inputs.parameters.gamma}}
+          - --result-path=/tmp/result.json
+      outputs:
+        parameters:
+          - name: result
+            valueFrom:
+              path: /tmp/result.json
+
+    - name: train-best
+      inputs:
+        parameters:
+          - name: results
+        artifacts:
+          - name: digits
+            path: /tmp/digits.npz
+      container:
+        image: hm-digit-classifier:local
+        command:
+          - python
+          - src/train_best.py
+          - --digits-path=/tmp/digits.npz
+          - --results={{inputs.parameters.results}}
+          - --model-path=/tmp/model.joblib
+          - --accuracy-path=/tmp/accuracy.txt
+      outputs:
+        parameters:
+          - name: accuracy
+            valueFrom:
+              path: /tmp/accuracy.txt
+        artifacts:
+          - name: model
+            path: /tmp/model.joblib
+
+    # Stands in for a model registry
+    - name: publish
+      inputs:
+        artifacts:
+          - name: model
+            path: /tmp/model.joblib
+      container:
+        image: hm-digit-classifier:local
+        command: [cp, /tmp/model.joblib, /tmp/published-model.joblib]
+      outputs:
+        artifacts:
+          - name: published-model
+            path: /tmp/published-model.joblib
+            s3:
+              key: published/digit-classifier.joblib
+            archive:
+              none: {}

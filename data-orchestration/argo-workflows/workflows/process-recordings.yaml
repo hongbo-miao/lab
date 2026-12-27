@@ -1,0 +1,124 @@
+---
+apiVersion: argoproj.io/v1alpha1
+kind: WorkflowTemplate
+metadata:
+  name: process-recordings
+spec:
+  entrypoint: main
+  onExit: notify
+  # At most 4 pods at once, even with 1,000 recordings
+  parallelism: 4
+  arguments:
+    parameters:
+      - name: recording-count
+        value: "8"
+  securityContext:
+    runAsNonRoot: true
+    runAsUser: 65532
+    seccompProfile:
+      type: RuntimeDefault
+  templates:
+    - name: main
+      dag:
+        # When one recording fails, still finish the others
+        failFast: false
+        tasks:
+          - name: list-recordings
+            template: list-recordings
+          # The number of pods is only known once the list exists
+          - name: compress
+            template: compress
+            depends: list-recordings
+            arguments:
+              parameters:
+                - name: recording
+                  value: "{{item}}"
+            withParam: "{{tasks.list-recordings.outputs.result}}"
+          - name: report
+            template: report
+            depends: compress
+            arguments:
+              parameters:
+                - name: sizes
+                  value: "{{tasks.compress.outputs.parameters.size}}"
+
+    - name: list-recordings
+      script:
+        image: docker.io/python:3.15.3-alpine
+        command: [python]
+        env:
+          - name: RECORDING_COUNT
+            value: "{{workflow.parameters.recording-count}}"
+        source: |
+          import json
+          import os
+
+          count = int(os.environ["RECORDING_COUNT"])
+          print(json.dumps([f"recording-{number}" for number in range(1, count + 1)]))
+
+    - name: compress
+      inputs:
+        parameters:
+          - name: recording
+      retryStrategy:
+        limit: 2
+        backoff:
+          duration: 2s
+          factor: 2
+      script:
+        image: docker.io/linuxserver/ffmpeg:9.1-cli-ls96
+        command: [bash]
+        env:
+          - name: RECORDING
+            value: "{{inputs.parameters.recording}}"
+          - name: CORRUPTED_RECORDING
+            valueFrom:
+              configMapKeyRef:
+                name: corrupted-recording
+                key: recording
+                optional: true
+        resources:
+          requests:
+            cpu: 500m
+        # A test pattern stands in for the video of a real camera
+        source: |
+          set -e
+          if [ "$RECORDING" = "$CORRUPTED_RECORDING" ]; then
+            echo "$RECORDING is corrupted" >&2
+            exit 1
+          fi
+          ffmpeg -loglevel error -f lavfi -i testsrc2=size=1280x720:rate=30:duration=20 -c:v libx264 -pix_fmt yuv420p /tmp/video.mp4
+          stat --format=%s /tmp/video.mp4 > /tmp/size.txt
+      outputs:
+        parameters:
+          - name: size
+            valueFrom:
+              path: /tmp/size.txt
+        artifacts:
+          - name: video
+            path: /tmp/video.mp4
+            archive:
+              none: {}
+
+    - name: report
+      inputs:
+        parameters:
+          - name: sizes
+      script:
+        image: docker.io/python:3.15.3-alpine
+        command: [python]
+        env:
+          - name: SIZES
+            value: "{{inputs.parameters.sizes}}"
+        source: |
+          import json
+          import os
+
+          sizes = [int(size) for size in json.loads(os.environ["SIZES"])]
+          print(f"{len(sizes)} recordings, {sum(sizes) / 1e6:.1f} MB")
+
+    # Stands in for a Slack message or an email
+    - name: notify
+      container:
+        image: docker.io/python:3.15.3-alpine
+        command: [echo, "{{workflow.name}}: {{workflow.status}}"]
