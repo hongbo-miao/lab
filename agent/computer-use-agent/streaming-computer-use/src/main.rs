@@ -1,4 +1,5 @@
 mod board;
+mod change;
 mod click;
 mod computer;
 mod evaluation;

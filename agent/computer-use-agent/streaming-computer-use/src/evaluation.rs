@@ -17,18 +17,32 @@ pub struct Options {
     pub skip_certain_text: bool,
     /// Start moving to the corner of the box while the model writes the rest
     pub move_early: bool,
+    /// Start moving to the place that changed, before the model looks
+    pub move_at_once: bool,
+    /// Only show the model the part of the screen that changed
+    pub look_at_change: bool,
+    /// Guess the answer from past answers, so that the model only has to check it
+    pub guess_answer: bool,
 }
 
 pub const EVERYTHING: Options = Options {
     watch_while_moving: true,
-    skip_certain_text: true,
-    move_early: true,
+    // Checking a guess already skips it
+    skip_certain_text: false,
+    // The mouse is already moving
+    move_early: false,
+    move_at_once: true,
+    look_at_change: true,
+    guess_answer: true,
 };
 
 const WATCH: Options = Options {
     watch_while_moving: true,
     skip_certain_text: false,
     move_early: false,
+    move_at_once: false,
+    look_at_change: false,
+    guess_answer: false,
 };
 
 /// The speedups for filling in a form.
@@ -38,10 +52,21 @@ pub struct FormOptions {
     pub several_actions: bool,
     /// Tell the model what is on the screen, so that it answers with a number instead of a place
     pub control_list: bool,
+    /// Guess all the steps from the task and the list, so that the model only has to check them
+    pub guess_answer: bool,
+    /// Start moving to the first guessed place, before the model looks
+    pub move_at_once: bool,
 }
 
+const FORM_BASELINE: FormOptions = FormOptions {
+    several_actions: false,
+    control_list: false,
+    guess_answer: false,
+    move_at_once: false,
+};
+
 /// To try an idea, add an option above and a line here. The others are compared with the first one.
-const SQUARE_EXPERIMENTS: [(&str, Options); 5] = [
+const SQUARE_EXPERIMENTS: [(&str, Options); 8] = [
     ("watch", WATCH),
     (
         "wait",
@@ -64,29 +89,45 @@ const SQUARE_EXPERIMENTS: [(&str, Options); 5] = [
             ..WATCH
         },
     ),
-    ("everything", EVERYTHING),
-];
-
-const FORM_EXPERIMENTS: [(&str, FormOptions); 4] = [
     (
-        "one-action",
-        FormOptions {
-            several_actions: false,
-            control_list: false,
+        "move-at-once",
+        Options {
+            move_at_once: true,
+            ..WATCH
         },
     ),
     (
+        "look-at-change",
+        Options {
+            look_at_change: true,
+            ..WATCH
+        },
+    ),
+    (
+        "guess-answer",
+        Options {
+            look_at_change: true,
+            guess_answer: true,
+            ..WATCH
+        },
+    ),
+    ("everything", EVERYTHING),
+];
+
+const FORM_EXPERIMENTS: [(&str, FormOptions); 6] = [
+    ("one-action", FORM_BASELINE),
+    (
         "control-list",
         FormOptions {
-            several_actions: false,
             control_list: true,
+            ..FORM_BASELINE
         },
     ),
     (
         "several-actions",
         FormOptions {
             several_actions: true,
-            control_list: false,
+            ..FORM_BASELINE
         },
     ),
     (
@@ -94,6 +135,25 @@ const FORM_EXPERIMENTS: [(&str, FormOptions); 4] = [
         FormOptions {
             several_actions: true,
             control_list: true,
+            ..FORM_BASELINE
+        },
+    ),
+    (
+        "guess-steps",
+        FormOptions {
+            several_actions: true,
+            control_list: true,
+            guess_answer: true,
+            ..FORM_BASELINE
+        },
+    ),
+    (
+        "every-form-trick",
+        FormOptions {
+            several_actions: true,
+            control_list: true,
+            guess_answer: true,
+            move_at_once: true,
         },
     ),
 ];
@@ -186,10 +246,15 @@ fn evaluate_model(model: &mut VisionModel, experiments: &[(&str, Options)]) -> R
     let mut tested_options = vec![];
     for (name, options) in experiments {
         // The other options do not change what the model does
-        if tested_options.contains(&options.skip_certain_text) {
+        let model_options = (
+            options.skip_certain_text,
+            options.look_at_change,
+            options.guess_answer,
+        );
+        if tested_options.contains(&model_options) {
             continue;
         }
-        tested_options.push(options.skip_certain_text);
+        tested_options.push(model_options);
         let ModelResult {
             looks,
             reads,
@@ -197,7 +262,7 @@ fn evaluate_model(model: &mut VisionModel, experiments: &[(&str, Options)]) -> R
             totals,
             mut distances,
             hit_count,
-        } = model_test::run(model, *options)?;
+        } = model_test::run(model, *options, 0)?;
         distances.sort_by(f64::total_cmp);
         println!(
             "| {name} | {:.0} ms | {:.0} ms | {:.0} ms | {:.0} ms | {hit_count}/{} | {:.1} px |",

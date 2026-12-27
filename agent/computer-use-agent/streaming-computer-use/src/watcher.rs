@@ -3,36 +3,15 @@ use std::sync::mpsc::{Receiver, RecvTimeoutError, Sender};
 use std::time::Duration;
 
 use anyhow::Result;
-use image::RgbImage;
 
-use crate::click::{find_square, parse_click, parse_corner};
+use crate::change::is_changed;
+use crate::click::SquareFinder;
 use crate::evaluation::Options;
 use crate::peer::Outgoing;
 use crate::video::NewestFrame;
 use crate::vision_model::VisionModel;
 
 const STOP_CHECK_INTERVAL: Duration = Duration::from_millis(100);
-const SAMPLE_STEP: usize = 4;
-const MIN_COLOR_CHANGE: u8 = 100;
-const MIN_CHANGED_SAMPLES: usize = 50;
-
-/// Compare a few pixels, and ignore the small differences that video compression makes.
-fn is_changed(before: &RgbImage, after: &RgbImage) -> bool {
-    let red_values = |image: &RgbImage| {
-        image
-            .rows()
-            .step_by(SAMPLE_STEP)
-            .flat_map(|row| row.step_by(SAMPLE_STEP).map(|pixel| pixel[0]))
-            .collect::<Vec<_>>()
-    };
-    red_values(before)
-        .into_iter()
-        .zip(red_values(after))
-        .filter(|(old, new)| old.abs_diff(*new) > MIN_COLOR_CHANGE)
-        .count()
-        > MIN_CHANGED_SAMPLES
-}
-
 /// The model side: stop the mouse and ask the model whenever the screen has changed.
 pub fn watch(
     model: &mut VisionModel,
@@ -42,6 +21,7 @@ pub fn watch(
     outgoing: &Sender<Outgoing>,
     is_stopped: &AtomicBool,
 ) -> Result<()> {
+    let mut finder = SquareFinder::new(options);
     let mut last_frame = None;
     let mut may_look = true;
     while !is_stopped.load(Ordering::Relaxed) {
@@ -64,19 +44,20 @@ pub fn watch(
             // Thinking takes time, and the mouse may still be on its way to the old place
             outgoing.send(Outgoing::Text("stop".to_owned()))?;
         }
-        let mut is_moving = false;
-        let answer = find_square(model, &frame, options, |text| {
-            if options.move_early
-                && !is_moving
-                && let Some((x, y)) = parse_corner(text)
-            {
+        if options.move_at_once
+            && let Some(area) = finder.changed_area(&frame)
+        {
+            let (x, y) = area.middle();
+            outgoing.send(Outgoing::Text(format!("move {x:.0} {y:.0}")))?;
+        }
+        let (_, click) = finder.find(model, &frame, |(x, y)| {
+            if options.move_early {
                 outgoing.send(Outgoing::Text(format!("move {x:.0} {y:.0}")))?;
-                is_moving = true;
             }
             Ok(())
         })?;
         // A click outside the screen counts as a miss
-        let (x, y) = parse_click(&answer.text).unwrap_or((-1.0, -1.0));
+        let (x, y) = click.unwrap_or((-1.0, -1.0));
         outgoing.send(Outgoing::Text(format!("click {x:.0} {y:.0}")))?;
         last_frame = Some(frame);
         may_look = false;
