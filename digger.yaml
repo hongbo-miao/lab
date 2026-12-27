@@ -31,6 +31,15 @@ projects:
     workflow_file: opentofu-plan.yaml
     # OpenTaco checks every project in one job, so opentofu-drift-detection.yaml does it separately
     drift_detection: false
+  - name: production-sentry
+    dir: infrastructure/opentofu/environments/production/sentry
+    include_patterns:
+      - infrastructure/opentofu/modules/sentry/**
+    opentofu: true
+    workflow: plan-only
+    workflow_file: opentofu-plan.yaml
+    # OpenTaco checks every project in one job, so opentofu-drift-detection.yaml does it separately
+    drift_detection: false
   - name: production-github
     dir: infrastructure/opentofu/environments/production/github
     include_patterns:
