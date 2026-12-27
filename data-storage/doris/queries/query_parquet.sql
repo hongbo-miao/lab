@@ -6,7 +6,7 @@ desc function s3 (
     "s3.secret_key" = "xxx",
     "use_path_style" = "true",
     "format" = "parquet",
-    "uri" = "s3://production-hm-iot-data/motor.parquet"
+    "uri" = "s3://iot-data-bucket/motor.parquet"
 );
 
 -- Query data
@@ -16,5 +16,5 @@ select * from s3 (
     "s3.access_key" = "xxx",
     "s3.secret_key" = "xxx",
     "format" = "parquet",
-    "uri" = "s3://production-hm-iot-data/motor.parquet"
+    "uri" = "s3://iot-data-bucket/motor.parquet"
 );

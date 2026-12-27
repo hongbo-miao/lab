@@ -124,7 +124,7 @@ services:
       AWS_DEFAULT_REGION: us-west-2
     entrypoint: >
       /bin/sh -c "
-      aws --endpoint-url http://rustfs:9000 s3 mb s3://iceberg || true;
+      aws --endpoint-url http://rustfs:9000 s3 mb s3://iceberg-bucket || true;
       exit 0;
       "
     restart: "no"

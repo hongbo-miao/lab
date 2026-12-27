@@ -14,7 +14,7 @@ resource "aws_emr_cluster" "main" {
   termination_protection            = false
   unhealthy_node_replacement        = true
   keep_job_flow_alive_when_no_steps = true
-  log_uri                           = "s3://production-hm/amazon-emr/logs/"
+  log_uri                           = "s3://hm-production-bucket/amazon-emr/logs/"
   ec2_attributes {
     instance_profile                  = "arn:aws:iam::272394222652:instance-profile/hm-emr-profile"
     subnet_id                         = "subnet-xxxxxxxxxxxxxxxxx"

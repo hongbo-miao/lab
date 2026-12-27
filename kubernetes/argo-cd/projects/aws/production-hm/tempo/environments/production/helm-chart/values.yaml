@@ -82,13 +82,13 @@ storage:
     s3:
       endpoint: s3.amazonaws.com
       region: us-west-2
-      bucket: production-hm-tempo-admin
+      bucket: production-hm-tempo-admin-bucket
   trace:
     backend: s3
     s3:
       endpoint: s3.amazonaws.com
       region: us-west-2
-      bucket: production-hm-tempo-trace
+      bucket: production-hm-tempo-trace-bucket
     # https://grafana.com/docs/tempo/latest/configuration/compression/
     block:
       v2_encoding: zstd

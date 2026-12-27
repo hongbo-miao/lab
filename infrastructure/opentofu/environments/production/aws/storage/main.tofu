@@ -2,17 +2,17 @@ data "terraform_remote_state" "production_aws_network_terraform_remote_state" {
   backend = "s3"
   config = {
     region = "us-west-2"
-    bucket = "production-hm-opentofu-state"
+    bucket = "production-hm-opentofu-bucket"
     key    = "production/aws/network/terraform.tfstate"
   }
 }
 data "aws_region" "current" {}
 
-# Amazon S3 bucket - production-hm
+# Amazon S3 bucket - hm-production-bucket
 module "hm_production_bucket" {
   providers      = { aws = aws.production }
   source         = "../../../../modules/aws/amazon_s3_bucket"
-  s3_bucket_name = "production-hm"
+  s3_bucket_name = "hm-production-bucket"
   common_tags    = var.common_tags
 }
 
@@ -25,13 +25,13 @@ module "kafka_kms_key" {
 
 # IoT data
 locals {
-  iot_data_name = "${var.environment}-hm-iot-data"
+  iot_data_name = "${var.environment}-iot-data"
 }
 # IoT data - S3 bucket
 module "s3_bucket_iot_data" {
   providers      = { aws = aws.production }
   source         = "../../../../modules/aws/amazon_s3_bucket"
-  s3_bucket_name = local.iot_data_name
+  s3_bucket_name = "${local.iot_data_name}-bucket"
   common_tags    = var.common_tags
 }
 # IoT Kafka
@@ -43,7 +43,7 @@ locals {
 module "s3_bucket_iot_kafka" {
   providers      = { aws = aws.production }
   source         = "../../../../modules/aws/amazon_s3_bucket"
-  s3_bucket_name = local.iot_kafka_name
+  s3_bucket_name = "${local.iot_kafka_name}-bucket"
   common_tags    = var.common_tags
 }
 # IoT Kafka - security group
@@ -235,7 +235,7 @@ locals {
 module "tracker_kafka_s3_bucket" {
   providers      = { aws = aws.production }
   source         = "../../../../modules/aws/amazon_s3_bucket"
-  s3_bucket_name = local.tracker_kafka_name
+  s3_bucket_name = "${local.tracker_kafka_name}-bucket"
   common_tags    = var.common_tags
 }
 # Tracker Kafka - security group

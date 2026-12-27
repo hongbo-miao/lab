@@ -2,7 +2,7 @@ data "terraform_remote_state" "production_aws_network_terraform_remote_state" {
   backend = "s3"
   config = {
     region = "us-west-2"
-    bucket = "production-hm-opentofu-state"
+    bucket = "production-hm-opentofu-bucket"
     key    = "production/aws/network/terraform.tfstate"
   }
 }
@@ -50,7 +50,7 @@ module "amazon_s3_csi_driver_mountpoint_iam_role" {
   amazon_eks_cluster_oidc_provider     = module.amazon_eks_cluster.oidc_provider
   amazon_eks_cluster_oidc_provider_arn = module.amazon_eks_cluster.oidc_provider_arn
   eks_cluster_s3_bucket_name           = module.s3_bucket_eks_cluster_mount.name
-  iot_data_s3_bucket_name              = "production-hm-iot-data"
+  iot_data_s3_bucket_name              = "iot-data-bucket"
   common_tags                          = var.common_tags
 }
 # Amazon EKS cluster
@@ -284,7 +284,7 @@ module "cert_manager_iam_role" {
 module "s3_bucket_hm_velero" {
   providers      = { aws = aws.production }
   source         = "../../../../modules/aws/amazon_s3_bucket"
-  s3_bucket_name = "${var.environment}-hm-velero"
+  s3_bucket_name = "${var.environment}-hm-velero-bucket"
   common_tags    = var.common_tags
 }
 # Velero - IAM role
@@ -304,7 +304,7 @@ module "velero_iam_role" {
 module "amazon_s3_bucket_hm_label_studio" {
   providers      = { aws = aws.production }
   source         = "../../../../modules/aws/amazon_s3_bucket"
-  s3_bucket_name = "${var.environment}-hm-label-studio"
+  s3_bucket_name = "${var.environment}-hm-label-studio-bucket"
   common_tags    = var.common_tags
 }
 # Label Studio - IAM role
@@ -461,7 +461,7 @@ module "ray_cluster_iam_role" {
   amazon_eks_cluster_oidc_provider     = module.amazon_eks_cluster.oidc_provider
   amazon_eks_cluster_oidc_provider_arn = module.amazon_eks_cluster.oidc_provider_arn
   mlflow_s3_bucket_name                = module.s3_bucket_hm_mlflow.name
-  iot_data_s3_bucket_name              = "production-hm-iot-data"
+  iot_data_s3_bucket_name              = "iot-data-bucket"
   aws_glue_database_names = [
     "${var.environment}_battery_db",
     "${var.environment}_motor_db"
@@ -722,7 +722,7 @@ module "prefect_worker_iam_role" {
   prefect_worker_namespace             = "${var.environment}-hm-prefect-worker"
   amazon_eks_cluster_oidc_provider     = module.amazon_eks_cluster.oidc_provider
   amazon_eks_cluster_oidc_provider_arn = module.amazon_eks_cluster.oidc_provider_arn
-  iot_data_s3_bucket_name              = "production-hm-iot-data"
+  iot_data_s3_bucket_name              = "iot-data-bucket"
   aws_glue_database_names = [
     "${var.environment}_battery_db",
     "${var.environment}_motor_db"
@@ -739,7 +739,7 @@ module "starrocks_iam_role" {
   starrocks_namespace                  = "${var.environment}-hm-starrocks"
   amazon_eks_cluster_oidc_provider     = module.amazon_eks_cluster.oidc_provider
   amazon_eks_cluster_oidc_provider_arn = module.amazon_eks_cluster.oidc_provider_arn
-  iot_data_s3_bucket_name              = "production-hm-iot-data"
+  iot_data_s3_bucket_name              = "iot-data-bucket"
   common_tags                          = var.common_tags
 }
 
@@ -798,7 +798,7 @@ module "litellm_iam_role" {
 module "s3_bucket_hm_harbor" {
   providers      = { aws = aws.production }
   source         = "../../../../modules/aws/amazon_s3_bucket"
-  s3_bucket_name = "${var.environment}-hm-harbor"
+  s3_bucket_name = "${var.environment}-hm-harbor-bucket"
   common_tags    = var.common_tags
 }
 # Harbor - IAM user
@@ -866,7 +866,7 @@ module "harbor_postgres_instance" {
 module "s3_bucket_hm_airbyte" {
   providers      = { aws = aws.production }
   source         = "../../../../modules/aws/amazon_s3_bucket"
-  s3_bucket_name = "${var.environment}-hm-airbyte"
+  s3_bucket_name = "${var.environment}-hm-airbyte-bucket"
   common_tags    = var.common_tags
 }
 # Airbyte - IAM user
@@ -939,7 +939,7 @@ module "trino_iam_role" {
   trino_namespace                      = "${var.environment}-hm-trino"
   amazon_eks_cluster_oidc_provider     = module.amazon_eks_cluster.oidc_provider
   amazon_eks_cluster_oidc_provider_arn = module.amazon_eks_cluster.oidc_provider_arn
-  iot_data_s3_bucket_name              = "production-hm-iot-data"
+  iot_data_s3_bucket_name              = "iot-data-bucket"
   aws_glue_database_names = [
     "${var.environment}_battery_db",
     "${var.environment}_motor_db"

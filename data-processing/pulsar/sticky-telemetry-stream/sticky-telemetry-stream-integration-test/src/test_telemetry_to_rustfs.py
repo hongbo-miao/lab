@@ -19,9 +19,9 @@ class TestTelemetryToRustfs:
             reraise=True,
         )
         def _assert_parquet_files_in_rustfs(s3_client: BaseClient) -> None:
-            response = s3_client.list_objects_v2(Bucket="telemetry")
+            response = s3_client.list_objects_v2(Bucket="telemetry-bucket")
             assert response.get("KeyCount", 0) >= 1, (
-                "Expected at least 1 object in telemetry"
+                "Expected at least 1 object in telemetry-bucket"
             )
             keys = [obj["Key"] for obj in response.get("Contents", [])]
             parquet_keys = [key for key in keys if key.endswith(".parquet")]

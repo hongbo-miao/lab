@@ -21,7 +21,7 @@ configuration:
     - name: aws-backup-storage
       default: true
       provider: aws
-      bucket: production-hm-velero
+      bucket: production-hm-velero-bucket
       prefix: hm-eks-cluster-backups
       accessMode: ReadWrite
       config:

@@ -1,6 +1,6 @@
 terraform {
   backend "s3" {
-    bucket  = "production-hm-opentofu-state"
+    bucket  = "production-hm-opentofu-bucket"
     key     = "production/harbor/terraform.tfstate"
     region  = "us-central1"
     profile = "nebius"

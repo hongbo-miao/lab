@@ -26,7 +26,7 @@ with DAG(
         path.rename(path.parent.joinpath(new_file_name))
 
     file_name = download_from_s3(
-        bucket="production-hm",
+        bucket="hm-production-bucket",
         key="hm-airflow/taxi.csv",
         local_path="/tmp/",  # noqa: S108
     )
