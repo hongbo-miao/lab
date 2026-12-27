@@ -13,9 +13,7 @@
 
 .dark .hm-logo {
   color: #f6edff;
-  filter:
-    drop-shadow(0 0 2px var(--neon-violet))
-    drop-shadow(0 0 8px var(--neon-violet));
+  filter: drop-shadow(0 0 2px var(--neon-violet)) drop-shadow(0 0 8px var(--neon-violet));
 }
 
 .hm-logo:hover,

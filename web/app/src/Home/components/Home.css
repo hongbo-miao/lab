@@ -96,9 +96,7 @@
 
 .dark .hm-bio-icon {
   color: #fff6d6;
-  filter:
-    drop-shadow(0 0 2px var(--neon-amber))
-    drop-shadow(0 0 8px var(--neon-amber));
+  filter: drop-shadow(0 0 2px var(--neon-amber)) drop-shadow(0 0 8px var(--neon-amber));
 }
 
 .hm-bio:hover,
