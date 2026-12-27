@@ -1,4 +1,5 @@
 import type * as Sentry from '@sentry/react';
+import type { PostHogConfig } from 'posthog-js';
 
 const { MODE, VITE_SERVER_WEB_SOCKET_PROTOCOL } = import.meta.env;
 
@@ -16,6 +17,10 @@ type Config = {
   googleTagManagerOptions: {
     containerId: string;
   };
+  postHogOptions: {
+    projectToken: string;
+    config: Partial<PostHogConfig>;
+  };
   sentryOptions: Sentry.BrowserOptions;
 };
 
@@ -25,6 +30,13 @@ const config: Config = {
   serverWebSocketBaseUrl: `${VITE_SERVER_WEB_SOCKET_PROTOCOL}://${window.location.host}`,
   googleTagManagerOptions: {
     containerId: 'GTM-MKMQ55P',
+  },
+  postHogOptions: {
+    projectToken: 'phc_ugwZe232VAhXBu8jxW5WcNJSpVDyXNvRXZCTrmWCVGu2',
+    config: {
+      api_host: 'https://us.i.posthog.com',
+      defaults: '2026-08-30',
+    },
   },
   sentryOptions: {
     dsn: 'https://a0ff55d9ee00403ca144425a33c318eb@o379185.ingest.sentry.io/4504195581018112',

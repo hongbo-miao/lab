@@ -1070,7 +1070,7 @@ Some experiments go beyond what's practical in production. Take what works for y
 - **Report URI** - Security reporting
 - **Google Tag Manager** - Tag management
 - **Google Analytics** - Web analytics
-- **FullStory** - Experience analytics, session replay, heatmaps
+- **PostHog** - Web analytics, session replay, heatmaps
 - **Namecheap** - Domain
 - **Cloudflare** - DNS, DDoS protection, CDN
 - **[HTTP/3 Check](https://www.http3check.net/?host=www.hongbomiao.com)** - HTTP/3 checking
