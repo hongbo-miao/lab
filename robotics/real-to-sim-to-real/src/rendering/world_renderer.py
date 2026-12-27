@@ -1,7 +1,7 @@
 import mujoco
 import numpy as np
+import torch
 from world.constants.scene import PUCK_CENTER_HEIGHT_M, TARGET_RADIUS_M
-from world.types.physics import Physics
 from world.types.world import World
 from world.utils.create_scene_xml import create_scene_xml
 
@@ -11,7 +11,7 @@ class WorldRenderer:
 
     def __init__(self, width: int, height: int) -> None:
         self.model = mujoco.MjModel.from_xml_string(
-            create_scene_xml(Physics(friction=0)),
+            create_scene_xml(),
         )
         self.data = mujoco.MjData(self.model)
         self.renderer = mujoco.Renderer(self.model, height, width)
@@ -21,7 +21,7 @@ class WorldRenderer:
         world: World,
         index: int,
         camera: str,
-        target: np.ndarray | None = None,
+        target: torch.Tensor | None = None,
     ) -> np.ndarray:
         self.data.qpos[:3] = world.joint_positions[index]
         self.data.qpos[3:6] = [*world.puck_positions[index], PUCK_CENTER_HEIGHT_M]

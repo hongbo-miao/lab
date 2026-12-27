@@ -1,7 +1,7 @@
 from pathlib import Path
 
 import imageio_ffmpeg
-import numpy as np
+import torch
 from rendering.world_renderer import WorldRenderer
 from world.constants.scene import COMMANDS_PER_SECOND
 from world.types.world import World
@@ -11,15 +11,14 @@ FRAME_COUNT = 45
 ARM_OUT_OF_THE_WAY_RAD = (2.4, 0.8, 0.0)
 
 
-def record_slides(world: World, directory: Path, seed: int) -> list[Path]:
+def record_slides(world: World, directory: Path) -> list[Path]:
     """Film the puck from above while it slides, once per table."""
-    random_generator = np.random.default_rng(seed)
-    speeds = random_generator.uniform(1.0, 1.6, world.count)
-    angles = random_generator.uniform(-0.3, 0.3, world.count)
+    speeds = torch.empty(world.count).uniform_(1.0, 1.6)
+    angles = torch.empty(world.count).uniform_(-0.3, 0.3)
     world.reset(
-        np.tile(ARM_OUT_OF_THE_WAY_RAD, (world.count, 1)),
-        np.tile([0.2, 0.0], (world.count, 1)),
-        speeds[:, None] * np.stack([np.cos(angles), np.sin(angles)], axis=1),
+        torch.tensor(ARM_OUT_OF_THE_WAY_RAD).repeat(world.count, 1),
+        torch.tensor([0.2, 0.0]).repeat(world.count, 1),
+        speeds[:, None] * torch.stack([angles.cos(), angles.sin()], dim=1),
     )
     paths = [directory / f"slide_{index + 1}.mp4" for index in range(world.count)]
     writers = [
@@ -32,7 +31,7 @@ def record_slides(world: World, directory: Path, seed: int) -> list[Path]:
     for _ in range(FRAME_COUNT):
         for index, writer in enumerate(writers):
             writer.send(renderer.render(world, index, "overhead").tobytes())
-        world.step(np.zeros((world.count, 3)))
+        world.step(torch.zeros((world.count, 3)))
     for writer in writers:
         writer.close()
     renderer.close()

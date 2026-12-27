@@ -3,8 +3,11 @@ import logging
 from pathlib import Path
 
 from measurement.utils.measure_videos import measure_videos
+from world.mujoco_world import MujocoWorld
 
 logger = logging.getLogger(__name__)
+
+TABLE_COUNT = 1024
 
 
 def main() -> None:
@@ -23,6 +26,7 @@ def main() -> None:
         arguments.videos,
         arguments.hue,
         arguments.diameter_cm / 100,
+        MujocoWorld(TABLE_COUNT),
     )
     logger.info(f"Friction: {friction:.3f}")
 

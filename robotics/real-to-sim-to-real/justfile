@@ -5,7 +5,7 @@ install-dependencies:
     uv sync --dev
 
 dev:
-    uv run poe dev
+    uv run --group=isaac poe dev
 
 measure *arguments:
     uv run poe measure {{ arguments }}
