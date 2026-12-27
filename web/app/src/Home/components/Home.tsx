@@ -1,4 +1,3 @@
-import React from 'react';
 import springWaltzMp3 from '@/Home/audio/spring-waltz.mp3';
 import HmFooter from '@/Home/components/Footer';
 import { ThemeToggleButton } from '@/Home/components/ThemeToggleButton';
@@ -7,14 +6,9 @@ import magicPng from '@/Home/images/magic.png';
 import config from '@/config';
 import HmAudioPlayer from '@/shared/components/AudioPlayer';
 import HmSparkles from '@/shared/components/Sparkles';
-import analytics from '@/shared/utils/analytics';
 import '@/Home/components/Home.css';
 
 function Home() {
-  React.useEffect(() => {
-    analytics.page();
-  }, []);
-
   // Static content instead of auth-based data
   const name = 'Hongbo Miao';
   const bio = 'Making magic happen';
