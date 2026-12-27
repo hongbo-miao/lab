@@ -1,7 +1,7 @@
 import githubLogo from '@/App/images/github.svg';
 import linkedinLogo from '@/App/images/linkedin.svg';
 import pinterestLogo from '@/App/images/pinterest.svg';
-import twitterLogo from '@/App/images/twitter.svg';
+import xLogo from '@/App/images/x.svg';
 import type { Website } from '@/App/types/Website';
 
 const WEBSITES: ReadonlyArray<Website> = [
@@ -16,9 +16,9 @@ const WEBSITES: ReadonlyArray<Website> = [
     url: 'https://github.com/hongbo-miao',
   },
   {
-    name: 'Twitter',
-    src: twitterLogo,
-    url: 'https://twitter.com/hongbo_miao',
+    name: 'X',
+    src: xLogo,
+    url: 'https://x.com/hongbo_miao',
   },
   {
     name: 'LinkedIn',

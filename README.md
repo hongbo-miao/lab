@@ -30,7 +30,7 @@
     <a href="https://github.com/hongbo-miao/lab/blob/main/LICENSE"><img alt="License" src="https://img.shields.io/github/license/hongbo-miao/lab" /></a>
   </p>
   <p>
-    <a href="https://twitter.com/hongbo_miao"><img alt="X follow" src="https://img.shields.io/badge/follow-x-blue" /></a>
+    <a href="https://x.com/hongbo_miao"><img alt="X follow" src="https://img.shields.io/badge/follow-x-blue" /></a>
     <a href="https://github.com/hongbo-miao"><img alt="GitHub follow" src="https://img.shields.io/badge/follow-github-blue" /></a>
   </p>
   <p>
