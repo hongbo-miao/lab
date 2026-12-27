@@ -14,10 +14,10 @@ test-rust:
     uv run poe test-rust
 
 lint-rust-clippy:
-    cargo clippy --all-targets -- --deny warnings
+    cargo clippy --workspace --all-targets --all-features -- --deny warnings
 
 lint-rust-clippy-fix:
-    cargo clippy --fix --allow-dirty --allow-staged
+    cargo clippy --workspace --all-targets --all-features --fix --allow-dirty --allow-staged
 
 lint-rust-rustfmt:
     cargo fmt --all -- --check

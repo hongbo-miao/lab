@@ -69,6 +69,14 @@ def test_scalars_and_points_become_signals(tables_dir: Path) -> None:
     assert points[1]["values"] == pytest.approx([0.01, 0.0, 0.5])
 
 
+def test_text_logs_become_log_lines(tables_dir: Path) -> None:
+    logs = read_table(tables_dir, "logs").to_pylist()
+    assert [row["message"] for row in logs] == ["step 0", "step 10", "step 20"]
+    assert {row["level"] for row in logs} == {"warn"}
+    assert {row["source"] for row in logs} == {"/robot/log"}
+    assert logs[1]["timestamp_ns"] == START_NS + 10 * 100_000_000
+
+
 def test_encoded_and_raw_images_become_video(tables_dir: Path) -> None:
     segments = read_table(
         tables_dir,

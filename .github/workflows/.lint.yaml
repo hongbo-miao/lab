@@ -97,6 +97,9 @@ name: . Lint
         required: true
         type: boolean
       # Applications
+      agentic-physical-ai-analytics:
+        required: true
+        type: boolean
       api-go-config-loader:
         required: true
         type: boolean
@@ -991,6 +994,45 @@ jobs:
         run: |
           bundle exec rubocop
 
+  lint-rust-agentic-physical-ai-analytics:
+    name: Rust (agentic-physical-ai-analytics)
+    if: ${{ inputs.workflow || inputs.agentic-physical-ai-analytics }}
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Set up Rust
+        uses: actions-rust-lang/setup-rust-toolchain@3f76200202540b8520e0c156f4476e06c333d410 # v2.0.2
+        with:
+          cache: true
+          cache-save-if: ${{ github.ref == 'refs/heads/main' }}
+          rust-src-dir: agent/agentic-physical-ai-analytics/mcp-server
+      - name: Lint Rust (rustfmt)
+        working-directory: agent/agentic-physical-ai-analytics/mcp-server
+        run: |
+          cargo fmt --all -- --check
+      - name: Lint Rust (Clippy)
+        working-directory: agent/agentic-physical-ai-analytics/mcp-server
+        run: |
+          cargo clippy --locked
+      - name: Lint Rust (rustfmt, Rerun exporter)
+        working-directory: agent/agentic-physical-ai-analytics/rerun-exporter
+        run: |
+          cargo fmt --all -- --check
+      - name: Lint Rust (Clippy, Rerun exporter)
+        working-directory: agent/agentic-physical-ai-analytics/rerun-exporter
+        run: |
+          cargo clippy --locked
+      - name: Lint Rust (rustfmt, recording-lance)
+        working-directory: agent/agentic-physical-ai-analytics/recording-lance
+        run: |
+          cargo fmt --all -- --check
+      - name: Lint Rust (Clippy, recording-lance)
+        working-directory: agent/agentic-physical-ai-analytics/recording-lance
+        run: |
+          cargo clippy --locked --workspace --all-targets --all-features
+
   lint-rust-api-rust:
     name: Rust (api-rust)
     if: ${{ inputs.workflow || inputs.api-rust }}
@@ -1197,7 +1239,7 @@ jobs:
       - name: Lint Rust (Clippy)
         working-directory: data-processing/convert-robot-data-to-lance/recording-lance
         run: |
-          cargo clippy --locked --all-targets -- --deny warnings
+          cargo clippy --locked --workspace --all-targets --all-features -- --deny warnings
 
   lint-rust-zeromq-iads-bridge:
     name: Rust (zeromq-iads-bridge)

@@ -1,0 +1,30 @@
+[package]
+name = "recording-lance-python"
+description = "The recording_lance._core Python extension: schemas from the core, and per-pixel and per-row work"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[lib]
+name = "_core"
+crate-type = ["cdylib"]
+
+[dependencies]
+arrow-array = { workspace = true }
+arrow-buffer = { workspace = true }
+arrow-schema = { workspace = true }
+fast_image_resize = "=6.2.0"
+image = { version = "=0.25.10", default-features = false, features = [
+  "bmp",
+  "gif",
+  "jpeg",
+  "png",
+  "tiff",
+  "webp",
+] }
+numpy = "=0.30.0"
+pyo3 = "=0.30.1"
+# 0.20 is the release on the workspace's Arrow version
+pyo3-arrow = "=0.20.0"
+rayon = "=1.12.0"
+recording-lance-core = { path = "../core" }

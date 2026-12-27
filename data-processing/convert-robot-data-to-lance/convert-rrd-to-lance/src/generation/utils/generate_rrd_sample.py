@@ -23,7 +23,7 @@ def write_sample_rrd(
     frame_count: int = 30,
     frame_rate_hz: int = 10,
 ) -> None:
-    """Write a small RRD with joint positions, a 3D point, a JPEG camera and a raw RGB camera."""
+    """Write a small RRD with joint positions, a 3D point, a JPEG camera, a raw RGB camera and text logs."""
     path.parent.mkdir(parents=True, exist_ok=True)
     period_ns = 1_000_000_000 // frame_rate_hz
     recording = rr.RecordingStream("robot-sample", recording_id="sample-recording")
@@ -48,5 +48,10 @@ def write_sample_rrd(
             rr.EncodedImage(contents=buffer.getvalue(), media_type="image/jpeg"),
         )
         recording.log("camera/wrist", rr.Image(_image(index)))
+        if index % 10 == 0:
+            recording.log(
+                "robot/log",
+                rr.TextLog(f"step {index}", level=rr.TextLogLevel.WARN),
+            )
     recording.flush()
     recording.disconnect()

@@ -9,6 +9,7 @@ import numpy as np
 import pyarrow as pa
 from recording_lance import (
     SINGLE_EPISODE_INDEX,
+    LogLine,
     RecordingLanceWriter,
     SessionContext,
     SessionDetails,
@@ -48,6 +49,17 @@ VALUE_NAME_COMPONENTS = ("SeriesLines:names", "SeriesPoints:names")
 ENCODED_IMAGE_COMPONENT = "EncodedImage:blob"
 RAW_IMAGE_BUFFER_COMPONENT = "Image:buffer"
 RAW_IMAGE_FORMAT_COMPONENT = "Image:format"
+TEXT_LOG_TEXT_COMPONENT = "TextLog:text"
+TEXT_LOG_LEVEL_COMPONENT = "TextLog:level"
+# rerun TextLogLevel names; other levels are kept as written in fields_json
+TEXT_LOG_LEVELS = {
+    "TRACE": "trace",
+    "DEBUG": "debug",
+    "INFO": "info",
+    "WARN": "warn",
+    "ERROR": "error",
+    "CRITICAL": "fatal",
+}
 
 # rerun ColorModel enum values
 COLOR_MODEL_CHANNELS = {
@@ -238,21 +250,12 @@ class RrdConverter:
         # Chunks are streamed one at a time, and every buffer below is bounded
         for chunk in reader.stream(store=recording):
             batch = chunk.to_record_batch()
-            entity = chunk.entity_path
             if chunk.is_static:
-                self._read_static(entity, batch)
-                continue
-            if self._timeline not in batch.schema.names:
+                self._read_static(chunk.entity_path, batch)
+            elif self._timeline not in batch.schema.names:
                 chunks_without_timeline += 1
-                continue
-            timestamp_ns = _index_to_ns(batch.column(self._timeline), self._timeline)
-            if ENCODED_IMAGE_COMPONENT in batch.schema.names:
-                self._read_encoded_images(entity, batch, timestamp_ns)
-                continue
-            if RAW_IMAGE_BUFFER_COMPONENT in batch.schema.names:
-                self._read_raw_images(entity, batch, timestamp_ns)
-                continue
-            self._read_numeric(entity, batch, timestamp_ns)
+            else:
+                self._read_timed(chunk.entity_path, batch)
 
         if chunks_without_timeline:
             logger.info(
@@ -282,6 +285,18 @@ class RrdConverter:
             },
         )
 
+    def _read_timed(self, entity: str, batch: pa.RecordBatch) -> None:
+        timestamp_ns = _index_to_ns(batch.column(self._timeline), self._timeline)
+        names = batch.schema.names
+        if ENCODED_IMAGE_COMPONENT in names:
+            self._read_encoded_images(entity, batch, timestamp_ns)
+        elif RAW_IMAGE_BUFFER_COMPONENT in names:
+            self._read_raw_images(entity, batch, timestamp_ns)
+        elif TEXT_LOG_TEXT_COMPONENT in names:
+            self._read_text_logs(entity, batch, timestamp_ns)
+        else:
+            self._read_numeric(entity, batch, timestamp_ns)
+
     def _extend_time_range(self, timestamp_ns: int | None) -> None:
         if timestamp_ns is None:
             return
@@ -296,6 +311,41 @@ class RrdConverter:
                 names = batch.column(component)[0].as_py()
                 if names:
                     self._value_names[entity] = [str(name) for name in names]
+
+    def _read_text_logs(
+        self,
+        entity: str,
+        batch: pa.RecordBatch,
+        timestamp_ns: np.ndarray,
+    ) -> None:
+        levels = (
+            batch.column(TEXT_LOG_LEVEL_COMPONENT).to_pylist()
+            if TEXT_LOG_LEVEL_COMPONENT in batch.schema.names
+            else [None] * batch.num_rows
+        )
+        lines = []
+        for row_timestamp_ns, texts, level in zip(
+            timestamp_ns.tolist(),
+            batch.column(TEXT_LOG_TEXT_COMPONENT).to_pylist(),
+            levels,
+            strict=True,
+        ):
+            # Components are lists, one entry per instance
+            level_name = level[0] if level else None
+            for text in texts or []:
+                self._extend_time_range(row_timestamp_ns)
+                lines.append(
+                    LogLine(
+                        timestamp_ns=row_timestamp_ns,
+                        source=entity,
+                        message=text,
+                        level=TEXT_LOG_LEVELS.get(level_name or ""),
+                        fields={"level": level_name}
+                        if level_name and level_name not in TEXT_LOG_LEVELS
+                        else None,
+                    ),
+                )
+        self._context.write_logs(SINGLE_EPISODE_INDEX, lines)
 
     def _read_numeric(
         self,

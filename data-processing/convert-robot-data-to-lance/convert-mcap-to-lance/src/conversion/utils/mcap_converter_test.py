@@ -1,7 +1,10 @@
+import json
 from pathlib import Path
 
+import numpy as np
 import pytest
 from conversion.utils.mcap_converter import McapConverter, _align_to_names
+from conversion.utils.point_clouds import to_point_cloud
 from generation.utils.generate_mcap_sample import (
     JOINT_NAMES,
     START_NS,
@@ -9,6 +12,7 @@ from generation.utils.generate_mcap_sample import (
 )
 from recording_lance import (
     RecordingLanceWriter,
+    open_table,
     read_table,
     validate_tables,
 )
@@ -56,6 +60,66 @@ def test_joint_states_become_named_signals(tables_dir: Path) -> None:
     assert len(positions) == 30
     assert positions[2]["values"] == pytest.approx([0.2, 0.4, 0.6])
     assert positions[2]["timestamp_ns"] == START_NS + 2 * 500_000_000
+
+
+def test_rosout_becomes_log_lines(tables_dir: Path) -> None:
+    logs = read_table(tables_dir, "logs").to_pylist()
+    assert [row["message"] for row in logs] == ["step 0", "step 10", "step 20"]
+    assert [row["level"] for row in logs] == ["info", "warn", "warn"]
+    assert logs[0]["logger"] == "arm_controller"
+    assert logs[0]["source"] == "/rosout"
+    assert json.loads(logs[0]["fields_json"]) == {
+        "file": "controller.cpp",
+        "function": "update",
+        "line": 42,
+    }
+    signals = {row["signal"] for row in read_table(tables_dir, "signals").to_pylist()}
+    assert not any(signal.startswith("/rosout") for signal in signals)
+
+
+def test_lidar_becomes_point_clouds(tables_dir: Path) -> None:
+    clouds = read_table(tables_dir, "point_clouds").to_pylist()
+    assert len(clouds) == 6
+    cloud = clouds[1]
+    assert cloud["source"] == "/lidar/points"
+    assert cloud["frame_id"] == "lidar"
+    assert cloud["point_count"] == 100
+    assert cloud["point_step"] == 16
+    assert [field["name"] for field in json.loads(cloud["point_fields_json"])] == [
+        "x",
+        "y",
+        "z",
+        "intensity",
+    ]
+    blob = open_table(tables_dir, "point_clouds").take_blobs("points", indices=[1])[0]
+    with blob:
+        points = np.frombuffer(blob.read(), dtype="<f4").reshape(-1, 4)
+    assert points[0].tolist() == pytest.approx([1.0, 0.0, 0.5, 0.0])
+    signals = {row["signal"] for row in read_table(tables_dir, "signals").to_pylist()}
+    assert not any(signal.startswith("/lidar") for signal in signals)
+
+
+def test_big_endian_points_are_stored_little_endian() -> None:
+    values = np.array([[1.5, -2.0]], dtype=">f4")
+    cloud = to_point_cloud(
+        "sensor_msgs/msg/PointCloud2",
+        "/lidar",
+        0,
+        {
+            "height": 1,
+            "width": 1,
+            "fields": [
+                {"name": "x", "offset": 0, "datatype": 7, "count": 1},
+                {"name": "y", "offset": 4, "datatype": 7, "count": 1},
+            ],
+            "is_bigendian": True,
+            "point_step": 8,
+            "row_step": 8,
+            "data": values.tobytes(),
+        },
+    )
+    assert cloud is not None
+    assert np.frombuffer(cloud.points, dtype="<f4").tolist() == [1.5, -2.0]
 
 
 def test_camera_becomes_video_segments(tables_dir: Path) -> None:

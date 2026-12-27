@@ -1,0 +1,20 @@
+[workspace]
+members = ["rust/core", "rust/python"]
+resolver = "3"
+
+[workspace.package]
+version = "1.0.0"
+edition = "2024"
+publish = false
+
+# One Arrow version across the stack: the one the lance crate uses, so the core's schemas are the
+# types lance reads and writes
+[workspace.dependencies]
+arrow-array = "=59.3.3"
+arrow-buffer = "=59.3.3"
+arrow-schema = "=59.3.3"
+lance = { version = "=15.0.0", default-features = false }
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
