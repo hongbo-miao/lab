@@ -123,9 +123,3 @@ module "cloudflare_page_rule_apex_to_www" {
     }
   }
 }
-
-module "cloudflare_tunnel_hm" {
-  source     = "../../../modules/cloudflare/zero_trust_tunnel_cloudflared"
-  account_id = var.cloudflare_account_id
-  name       = "hm-tunnel"
-}
