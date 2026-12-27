@@ -531,6 +531,7 @@ static-type-check-opentofu:
     cd infrastructure/opentofu/environments/production/aws/storage && just static-type-check-opentofu
     cd infrastructure/opentofu/environments/production/cloudflare && just static-type-check-opentofu
     cd infrastructure/opentofu/environments/production/github && just static-type-check-opentofu
+    cd infrastructure/opentofu/environments/production/google-analytics && just static-type-check-opentofu
     cd infrastructure/opentofu/environments/production/grafana && just static-type-check-opentofu
     cd infrastructure/opentofu/environments/production/grafana-cloud && just static-type-check-opentofu
     cd infrastructure/opentofu/environments/production/harbor && just static-type-check-opentofu

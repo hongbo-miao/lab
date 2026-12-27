@@ -68,4 +68,5 @@ jobs:
           GITHUB_CONTEXT: ${{ toJson(github) }}
           GITHUB_TOKEN: ${{ github.token }}
           TF_VAR_cloudflare_api_token: ${{ secrets.CLOUDFLARE_READ_API_TOKEN }}
+          TF_VAR_google_credentials: ${{ secrets.GOOGLE_ANALYTICS_READ_CREDENTIALS }}
           TF_VAR_grafana_cloud_service_account_token: ${{ secrets.GRAFANA_CLOUD_READ_SERVICE_ACCOUNT_TOKEN }}

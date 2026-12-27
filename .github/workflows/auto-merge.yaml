@@ -30,7 +30,7 @@ jobs:
           permission-contents: write
           permission-pull-requests: write
           permission-workflows: write
-      # Merging Cloudflare and GitHub changes deploys them, so a person merges after reading the plan
+      # Merging Cloudflare, GitHub and Google Analytics changes deploys them, so a person merges after reading the plan
       - name: Check for OpenTofu changes
         id: opentofu
         env:
@@ -38,7 +38,7 @@ jobs:
           PULL_REQUEST_NUMBER: ${{ github.event.pull_request.number }}
         run: |
           files=$(gh api --paginate "repos/$GITHUB_REPOSITORY/pulls/$PULL_REQUEST_NUMBER/files" --jq '.[] | .filename, (.previous_filename // empty)')
-          if grep --quiet --extended-regexp '^infrastructure/opentofu/(environments/production/(cloudflare|github)|modules/(cloudflare|github))/' <<< "$files"; then
+          if grep --quiet --extended-regexp '^infrastructure/opentofu/(environments/production/(cloudflare|github|google-analytics)|modules/(cloudflare|github|google-analytics))/' <<< "$files"; then
             echo "changed=true" >> "$GITHUB_OUTPUT"
           else
             echo "changed=false" >> "$GITHUB_OUTPUT"

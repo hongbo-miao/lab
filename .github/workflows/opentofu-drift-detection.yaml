@@ -118,6 +118,69 @@ jobs:
           fi
 
   # Runs without OpenTaco, which cannot check one project per job
+  detect-drift-google-analytics:
+    name: Detect Drift (production-google-analytics)
+    # Only main describes what should be live
+    if: ${{ github.ref == 'refs/heads/main' }}
+    runs-on: ubuntu-26.04-arm
+    environment: opentofu-plan
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      issues: write
+    defaults:
+      run:
+        shell: bash
+        working-directory: infrastructure/opentofu/environments/production/google-analytics
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Set up OpenTofu
+        uses: opentofu/setup-opentofu@a1320f892987e89d278cc92dc5adc984fb93aca4 # v2.0.2
+        with:
+          tofu_version: 1.13.13
+          tofu_wrapper: false
+      - name: Set up R2 credentials
+        env:
+          R2_ACCESS_KEY_ID: ${{ secrets.OPENTOFU_STATE_READ_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.OPENTOFU_STATE_READ_SECRET_ACCESS_KEY }}
+        run: |
+          mkdir -p ~/.aws
+          (umask 077; printf '[cloudflare-r2]\naws_access_key_id = %s\naws_secret_access_key = %s\n' "$R2_ACCESS_KEY_ID" "$R2_SECRET_ACCESS_KEY" > ~/.aws/credentials)
+      - name: Detect drift
+        id: plan
+        env:
+          TF_VAR_google_credentials: ${{ secrets.GOOGLE_ANALYTICS_READ_CREDENTIALS }}
+        run: |
+          tofu init -input=false
+          # Exit code 2 means the live settings differ from the code
+          exit_code=0
+          tofu plan -input=false -lock=false -detailed-exitcode -out=drift.tfplan || exit_code=$?
+          echo "exit_code=$exit_code" >> "$GITHUB_OUTPUT"
+          [[ $exit_code == 0 || $exit_code == 2 ]]
+      - name: Update the drift issue
+        env:
+          EXIT_CODE: ${{ steps.plan.outputs.exit_code }}
+          GH_TOKEN: ${{ github.token }}
+          TITLE: 'Drift detected in project: production-google-analytics'
+        run: |
+          issue_number=$(gh issue list --state open --limit 1000 --json number,title --jq 'map(select(.title == env.TITLE)) | .[0].number // empty')
+          if [[ $EXIT_CODE == 0 ]]; then
+            if [[ -n $issue_number ]]; then
+              gh issue close "$issue_number" --comment 'The live settings match the code again.'
+            fi
+            exit 0
+          fi
+          (echo '```'; tofu show -no-color drift.tfplan; echo '```') > drift.md
+          if [[ -n $issue_number ]]; then
+            gh issue edit "$issue_number" --body-file drift.md
+          else
+            gh issue create --title "$TITLE" --body-file drift.md
+          fi
+
+  # Runs without OpenTaco, which cannot check one project per job
   detect-drift-grafana-cloud:
     name: Detect Drift (production-grafana-cloud)
     # Only main describes what should be live

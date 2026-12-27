@@ -13,6 +13,15 @@ projects:
     workflow: plan-only
     workflow_file: opentofu-plan.yaml
     drift_detection: true
+  - name: production-google-analytics
+    dir: infrastructure/opentofu/environments/production/google-analytics
+    include_patterns:
+      - infrastructure/opentofu/modules/google-analytics/**
+    opentofu: true
+    workflow: plan-only
+    workflow_file: opentofu-plan.yaml
+    # OpenTaco checks every project in one job, so opentofu-drift-detection.yaml does it separately
+    drift_detection: false
   - name: production-grafana-cloud
     dir: infrastructure/opentofu/environments/production/grafana-cloud
     include_patterns:
