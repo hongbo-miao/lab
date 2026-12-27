@@ -9,6 +9,8 @@ pub struct Question<'a> {
     pub max_answer_tokens: usize,
     /// Returns what has to follow the unfinished answer, so that the model does not have to write it
     pub certain_text: Option<fn(&str) -> &'static str>,
+    /// Guesses what follows the unfinished answer, and the model checks the whole guess at once
+    pub guess: Option<&'a dyn Fn(&str) -> String>,
 }
 
 pub struct Answer {

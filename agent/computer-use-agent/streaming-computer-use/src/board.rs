@@ -1,7 +1,7 @@
 use std::sync::Mutex;
 use std::time::{Duration, Instant};
 
-use image::{Rgb, RgbImage, imageops};
+use image::{Rgb, RgbImage};
 use rand::rngs::StdRng;
 use rand::{RngExt, SeedableRng};
 
@@ -9,9 +9,11 @@ use crate::video::Screen;
 
 pub const SCREEN_WIDTH: u32 = 1280;
 pub const SCREEN_HEIGHT: u32 = 720;
-// About half the size of the screen. The model needs multiples of 32, and would shrink others again.
-pub const PICTURE_WIDTH: u32 = 640;
-pub const PICTURE_HEIGHT: u32 = 352;
+// The model needs multiples of 32, and would shrink others again
+/// About half the size of the screen
+pub const SCREEN_PICTURE: (u32, u32) = (640, 352);
+/// For a small part of the screen. The model does not take smaller ones.
+pub const PART_PICTURE: (u32, u32) = (256, 256);
 const CELL_SIZE: u32 = 80;
 const COLUMN_COUNT: u32 = SCREEN_WIDTH / CELL_SIZE;
 const ROW_COUNT: u32 = SCREEN_HEIGHT / CELL_SIZE;
@@ -40,15 +42,6 @@ pub fn draw(target: Cell) -> RgbImage {
             WHITE
         }
     })
-}
-
-pub fn to_half_size(screen: &RgbImage) -> RgbImage {
-    imageops::resize(
-        screen,
-        PICTURE_WIDTH,
-        PICTURE_HEIGHT,
-        imageops::FilterType::CatmullRom,
-    )
 }
 
 pub fn is_hit(cell: Cell, (x, y): Position) -> bool {

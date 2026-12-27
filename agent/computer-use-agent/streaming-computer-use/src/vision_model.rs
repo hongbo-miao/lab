@@ -1,5 +1,7 @@
+use std::collections::HashMap;
 use std::iter;
 use std::path::Path;
+use std::rc::Rc;
 use std::time::Instant;
 
 use anyhow::{Context, Result, ensure};
@@ -17,7 +19,7 @@ use pmetal_models::dispatcher::DynamicModelLoadOptions;
 use pmetal_runtime::CompiledFn;
 use pmetal_runtime::compat::{Array, ops};
 
-use crate::board::{PICTURE_HEIGHT, PICTURE_WIDTH};
+use crate::board::{PART_PICTURE, SCREEN_PICTURE};
 use crate::question::{Answer, Question};
 
 const CONTEXT_SIZE: usize = 4096;
@@ -82,7 +84,11 @@ impl VisionModel {
             "{}<|vision_start|><|image_pad|><|vision_end|>{}<|im_end|>\n<|im_start|>assistant\n{}",
             self.instructions, question.after_picture, question.answer_start
         );
-        let tokens = self
+        let mut guess_tokens = match question.guess {
+            Some(guess) => self.tokenizer.encode(&guess(""))?,
+            None => vec![],
+        };
+        let mut tokens = self
             .tokenizer
             .encode(&prompt)?
             .into_iter()
@@ -96,6 +102,7 @@ impl VisionModel {
             tokens.starts_with(&self.instruction_tokens),
             "the prompt does not start with the instructions"
         );
+        tokens.extend(&guess_tokens);
         let encoded = self.vision.look(&tokens, &picture)?;
         let look = look_started_at.elapsed();
 
@@ -111,33 +118,83 @@ impl VisionModel {
         let text_embeddings = model.embed_tokens(&to_token_array(new_tokens)?)?;
         let picture_details =
             encoded.scatter_deepstack(new_tokens, &self.vision.config, text_embeddings.dtype())?;
-        let logits = model.forward_embeddings_last(
+        let picked = pick_tokens(
+            model,
             &encoded.merge(&text_embeddings, new_tokens, &self.vision.config)?,
-            Some(&positions_from(&encoded.positions, instruction_count)?),
-            Some(&mut self.cache),
+            &positions_from(&encoded.positions, instruction_count)?,
+            &mut self.cache,
             picture_details
                 .as_ref()
                 .map(|(mask, features)| (mask, features.as_slice())),
+            1 + guess_tokens.len(),
         )?;
-        let mut token = pick_token(&logits);
-        token.try_eval()?;
+        picked.try_eval()?;
         let read = read_started_at.elapsed();
 
         let write_started_at = Instant::now();
         let mut text = String::new();
         let mut token_count = 0;
         let mut position = encoded.positions.next_position;
+        if let Some(guess) = question.guess {
+            let mut picked_tokens = to_tokens(&picked)?;
+            'writing: loop {
+                let right_count = guess_tokens
+                    .iter()
+                    .zip(&picked_tokens)
+                    .take_while(|(guessed, picked)| guessed == picked)
+                    .count();
+                // The check also gives the token that follows the right part of the guess
+                for token in &picked_tokens[..=right_count] {
+                    text += &self.tokenizer.decode(&[*token])?;
+                    token_count += 1;
+                    if is_finished(&text)? || token_count >= question.max_answer_tokens {
+                        break 'writing;
+                    }
+                }
+                let wrong_count = guess_tokens.len() - right_count;
+                ensure!(
+                    self.cache.rollback(wrong_count) == wrong_count,
+                    "the wrong part of the guess cannot be forgotten"
+                );
+                position -= i32::try_from(wrong_count)?;
+
+                guess_tokens = self.tokenizer.encode(&guess(&text))?;
+                let mut new_tokens = vec![picked_tokens[right_count]];
+                new_tokens.extend(&guess_tokens);
+                let next_position = position + i32::try_from(new_tokens.len())?;
+                let positions: Vec<_> = (position..next_position).collect();
+                position = next_position;
+                let embeddings = model.embed_tokens(&to_token_array(&new_tokens)?)?;
+                picked_tokens = to_tokens(&pick_tokens(
+                    model,
+                    &embeddings,
+                    &Array::from_i32_slice(&positions),
+                    &mut self.cache,
+                    None,
+                    new_tokens.len(),
+                )?)?;
+            }
+            return Ok(Answer {
+                text,
+                look,
+                read,
+                write: write_started_at.elapsed(),
+            });
+        }
+        let mut token = picked;
         let mut read_next = |tokens: &Array| -> Result<Array> {
             let next_position = position + tokens.dim(1);
             let positions: Vec<_> = (position..next_position).collect();
             position = next_position;
             let embeddings = model.embed_tokens(tokens)?;
-            let next_token = pick_token(&model.forward_embeddings_last(
+            let next_token = pick_tokens(
+                model,
                 &embeddings,
-                Some(&Array::from_i32_slice(&positions)),
-                Some(&mut self.cache),
+                &Array::from_i32_slice(&positions),
+                &mut self.cache,
                 None,
-            )?);
+                1,
+            )?;
             ops::async_eval([&next_token]);
             Ok(next_token)
         };
@@ -183,18 +240,14 @@ fn to_qwen3(model: &mut DynamicModel) -> Result<&mut Qwen3ForCausalLM> {
 struct Vision {
     config: Qwen3_5MultimodalConfig,
     processor: QwenVlProcessor,
-    /// How many patches a picture has in time, height and width
-    grid: [usize; 3],
-    merged_tower: CompiledFn,
+    /// One for every size of picture, by its number of patches in time, height and width
+    merged_towers: HashMap<[usize; 3], CompiledFn>,
 }
 
 impl Vision {
     fn load(directory: &Path) -> Result<Self> {
         let config = Qwen3_5MultimodalConfig::from_model_dir(directory)?;
         let processor = QwenVlProcessor::from_model_dir(directory)?;
-        let grid = processor
-            .preprocess_image(&RgbImage::new(PICTURE_WIDTH, PICTURE_HEIGHT))?
-            .grid_thw;
 
         let mut weights = load_visual_tensors(directory)?;
         for (name, weight) in &mut weights {
@@ -209,26 +262,34 @@ impl Vision {
         tower.load_weights(weights)?;
 
         // PMetal runs the many small GPU steps one by one. Merging them makes looking much faster.
+        let tower = Rc::new(tower);
         let output_count = 1 + config.vision.deepstack_visual_indexes.len();
-        let merged_tower = CompiledFn::new(output_count, false, move |inputs| {
-            let (features, details) = tower
-                .forward_with_deepstack(&inputs[0], &[grid])
-                .expect("the picture has the size that the tower was prepared for");
-            iter::once(features).chain(details).collect()
-        })?;
+        let mut merged_towers = HashMap::new();
+        for (width, height) in [SCREEN_PICTURE, PART_PICTURE] {
+            let grid = processor
+                .preprocess_image(&RgbImage::new(width, height))?
+                .grid_thw;
+            let tower = Rc::clone(&tower);
+            let merged_tower = CompiledFn::new(output_count, false, move |inputs| {
+                let (features, details) = tower
+                    .forward_with_deepstack(&inputs[0], &[grid])
+                    .expect("the picture has the size that the tower was prepared for");
+                iter::once(features).chain(details).collect()
+            })?;
+            merged_towers.insert(grid, merged_tower);
+        }
         Ok(Self {
             config,
             processor,
-            grid,
-            merged_tower,
+            merged_towers,
         })
     }
 
     fn look(&mut self, tokens: &[u32], picture: &ProcessedMedia) -> Result<EncodedMedia> {
-        ensure!(
-            picture.grid_thw == self.grid,
-            "the picture does not have the size that the tower was prepared for"
-        );
+        let merged_tower = self
+            .merged_towers
+            .get_mut(&picture.grid_thw)
+            .context("the tower was not prepared for this size of picture")?;
         let patches = Array::from_f32_slice(
             &picture.pixel_values,
             &[
@@ -236,7 +297,7 @@ impl Vision {
                 self.config.vision.patch_dim().try_into()?,
             ],
         );
-        let mut outputs = self.merged_tower.call(&[&patches])?.into_iter();
+        let mut outputs = merged_tower.call(&[&patches])?.into_iter();
         let features = outputs.next().context("the tower returned nothing")?;
         // This runs the whole tower
         features.try_eval()?;
@@ -246,7 +307,7 @@ impl Vision {
             deepstack_features: outputs.map(|details| vec![details]).collect(),
             positions: rope_index(
                 tokens,
-                &[self.grid],
+                &[picture.grid_thw],
                 &[],
                 self.config.vision.spatial_merge_size,
                 self.config.image_token_id,
@@ -277,6 +338,32 @@ fn positions_from(positions: &MropePositions, start: usize) -> Result<Array> {
     Ok(Array::from_i32_slice_shaped(&values, &shape))
 }
 
-fn pick_token(logits: &Array) -> Array {
-    ops::argmax_axis(logits, -1).reshape(&[1, 1])
+/// What the model writes after each of the last `count` tokens.
+fn pick_tokens(
+    model: &mut Qwen3ForCausalLM,
+    embeddings: &Array,
+    positions: &Array,
+    cache: &mut KVCache,
+    picture_details: Option<(&Array, &[Array])>,
+    count: usize,
+) -> Result<Array> {
+    let hidden = model.model.forward_embeddings_with_capture(
+        embeddings.clone(),
+        None,
+        Some(cache),
+        Some(positions),
+        None,
+        picture_details,
+    )?;
+    let count = i32::try_from(count)?;
+    let end = hidden.dim(1);
+    let last = hidden.slice(&[0, end - count, 0], &[1, end, hidden.dim(2)]);
+    // The model writes with the same table that it reads with
+    let logits = model.model.embed_tokens.as_linear(&last);
+    Ok(ops::argmax_axis(&logits, -1).reshape(&[1, count]))
+}
+
+fn to_tokens(picked: &Array) -> Result<Vec<u32>> {
+    picked.try_eval()?;
+    Ok(picked.as_slice::<u32>().to_vec())
 }
