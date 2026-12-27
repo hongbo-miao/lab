@@ -1,5 +1,5 @@
 .hm-play-button {
-  color: var(--black);
+  color: #000;
   cursor: pointer;
   transition: opacity 0.3s ease;
 }
