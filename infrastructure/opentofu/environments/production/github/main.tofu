@@ -101,6 +101,14 @@ module "github_actions_repository_permissions" {
   ]
 }
 
+# Workflows that need to write declare it themselves
+module "github_workflow_repository_permissions" {
+  source                           = "../../../modules/github/workflow_repository_permissions"
+  repository                       = module.github_repository_lab.name
+  default_workflow_permissions     = "read"
+  can_approve_pull_request_reviews = true
+}
+
 # Pull requests plan with read-only secrets
 module "github_repository_environment_opentofu_plan" {
   source     = "../../../modules/github/repository_environment"
@@ -124,4 +132,32 @@ module "github_repository_environment_production" {
   name                = "production"
   can_admins_bypass   = false
   deployment_branches = ["main"]
+}
+
+# Labels that bots create, such as released and size:S, stay out because the bots manage them
+locals {
+  issue_label_colors = {
+    "bug"             = "d73a4a"
+    "duplicate"       = "cfd3d7"
+    "enhancement"     = "a2eeef"
+    "feature request" = "89ef45"
+    "need triage"     = "5319e7"
+    "performance"     = "b3bef2"
+    "security"        = "49e3ff"
+    "stale"           = "ffffff"
+  }
+}
+
+import {
+  for_each = local.issue_label_colors
+  to       = module.github_issue_label[each.key].github_issue_label.main
+  id       = "lab:${each.key}"
+}
+
+module "github_issue_label" {
+  source     = "../../../modules/github/issue_label"
+  for_each   = local.issue_label_colors
+  repository = module.github_repository_lab.name
+  name       = each.key
+  color      = each.value
 }
