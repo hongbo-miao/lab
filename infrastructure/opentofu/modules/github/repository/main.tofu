@@ -10,6 +10,7 @@ terraform {
 resource "github_repository" "main" {
   name                   = var.name
   description            = var.description
+  homepage_url           = var.homepage_url
   visibility             = var.visibility
   topics                 = var.topics
   has_issues             = var.has_issues

@@ -4,6 +4,9 @@ variable "name" {
 variable "description" {
   type = string
 }
+variable "homepage_url" {
+  type = string
+}
 variable "visibility" {
   type = string
 }
