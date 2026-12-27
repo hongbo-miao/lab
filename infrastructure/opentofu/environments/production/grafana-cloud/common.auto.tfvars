@@ -1,1 +1,1 @@
-grafana_cloud_url = "https://xxxxxx.grafana.net"
+grafana_cloud_url = "https://hongbomiao.grafana.net"
