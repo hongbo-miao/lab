@@ -1,0 +1,113 @@
+---
+name: OpenTofu Apply
+
+'on':
+  push:
+    branches:
+      - main
+    paths:
+      - .github/workflows/opentofu-apply.yaml
+      - infrastructure/opentofu/environments/production/cloudflare/**
+      - infrastructure/opentofu/modules/cloudflare/**
+
+permissions:
+  contents: read
+
+concurrency:
+  group: opentofu-apply-production-cloudflare
+  cancel-in-progress: false
+
+defaults:
+  run:
+    shell: bash
+    working-directory: infrastructure/opentofu/environments/production/cloudflare
+
+jobs:
+  plan:
+    name: Plan (production-cloudflare)
+    runs-on: ubuntu-26.04-arm
+    environment: opentofu-plan
+    timeout-minutes: 30
+    outputs:
+      has-changes: ${{ steps.plan.outputs.has-changes }}
+      changes-hash: ${{ steps.plan.outputs.changes-hash }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Set up OpenTofu
+        uses: opentofu/setup-opentofu@a1320f892987e89d278cc92dc5adc984fb93aca4 # v2.0.2
+        with:
+          tofu_version: 1.13.13
+          tofu_wrapper: false
+      - name: Set up R2 credentials
+        env:
+          R2_ACCESS_KEY_ID: ${{ secrets.OPENTOFU_STATE_READ_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.OPENTOFU_STATE_READ_SECRET_ACCESS_KEY }}
+        run: |
+          mkdir -p ~/.aws
+          (umask 077; printf '[cloudflare-r2]\naws_access_key_id = %s\naws_secret_access_key = %s\n' "$R2_ACCESS_KEY_ID" "$R2_SECRET_ACCESS_KEY" > ~/.aws/credentials)
+      - name: Plan
+        id: plan
+        env:
+          TF_VAR_cloudflare_api_token: ${{ secrets.CLOUDFLARE_READ_API_TOKEN }}
+        run: |
+          tofu init -input=false
+          # The R2 key is read-only, so it cannot write a lock file
+          exit_code=0
+          tofu plan -input=false -lock=false -detailed-exitcode -out="$RUNNER_TEMP/plan" || exit_code=$?
+          # 0 is no changes and 2 is changes
+          if [[ "$exit_code" != 0 && "$exit_code" != 2 ]]; then
+            exit "$exit_code"
+          fi
+          {
+            echo '```'
+            tofu show -no-color "$RUNNER_TEMP/plan"
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+          changes_hash=$(tofu show -json "$RUNNER_TEMP/plan" | jq --compact-output --sort-keys '[.resource_changes, .output_changes]' | sha256sum | cut -d ' ' -f 1)
+          {
+            echo "has-changes=$([[ "$exit_code" == 2 ]] && echo true || echo false)"
+            echo "changes-hash=$changes_hash"
+          } >> "$GITHUB_OUTPUT"
+
+  apply:
+    name: Apply (production-cloudflare)
+    needs: plan
+    if: ${{ needs.plan.outputs.has-changes == 'true' }}
+    runs-on: ubuntu-26.04-arm
+    # Waits for approval
+    environment: opentofu-apply
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Set up OpenTofu
+        uses: opentofu/setup-opentofu@a1320f892987e89d278cc92dc5adc984fb93aca4 # v2.0.2
+        with:
+          tofu_version: 1.13.13
+          tofu_wrapper: false
+      - name: Set up R2 credentials
+        env:
+          R2_ACCESS_KEY_ID: ${{ secrets.OPENTOFU_STATE_READ_WRITE_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.OPENTOFU_STATE_READ_WRITE_SECRET_ACCESS_KEY }}
+        run: |
+          mkdir -p ~/.aws
+          (umask 077; printf '[cloudflare-r2]\naws_access_key_id = %s\naws_secret_access_key = %s\n' "$R2_ACCESS_KEY_ID" "$R2_SECRET_ACCESS_KEY" > ~/.aws/credentials)
+      - name: Apply
+        env:
+          TF_VAR_cloudflare_api_token: ${{ secrets.CLOUDFLARE_EDIT_API_TOKEN }}
+          APPROVED_CHANGES_HASH: ${{ needs.plan.outputs.changes-hash }}
+        run: |
+          tofu init -input=false
+          # Plan again instead of sharing the plan file, which would hold the API token
+          tofu plan -input=false -out="$RUNNER_TEMP/plan"
+          changes_hash=$(tofu show -json "$RUNNER_TEMP/plan" | jq --compact-output --sort-keys '[.resource_changes, .output_changes]' | sha256sum | cut -d ' ' -f 1)
+          if [[ "$changes_hash" != "$APPROVED_CHANGES_HASH" ]]; then
+            echo "::error::The changes are not the ones that were approved. Run the workflow again to review them."
+            exit 1
+          fi
+          tofu apply -input=false "$RUNNER_TEMP/plan"
