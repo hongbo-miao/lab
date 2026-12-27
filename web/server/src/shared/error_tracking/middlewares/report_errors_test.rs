@@ -4,7 +4,7 @@ use axum::{Router, middleware};
 use axum_test::TestServer;
 use sentry::test::with_captured_events;
 
-use crate::error_tracking::report_errors;
+use crate::shared::error_tracking::middlewares::report_errors::report_errors;
 
 #[test]
 fn test_only_server_errors_are_reported() {

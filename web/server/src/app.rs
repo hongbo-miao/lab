@@ -2,27 +2,21 @@ use std::path::Path;
 use std::sync::Arc;
 
 use anyhow::{Context, Result};
-use axum::extract::{Extension, State};
 use axum::http::{HeaderValue, header};
-use axum::response::{Html, IntoResponse, Redirect, Response};
+use axum::response::{Redirect, Response};
 use axum::routing::get;
 use axum::{Router, middleware};
 use tower_http::services::ServeDir;
 
-use crate::error_tracking::report_errors;
-use crate::metrics::{RequestMetrics, record_request};
-use crate::security_headers::{CspNonce, add_security_headers};
+use crate::handlers::get_health::get_health;
+use crate::handlers::get_index::get_index;
+use crate::shared::error_tracking::middlewares::report_errors::report_errors;
+use crate::shared::metrics::middlewares::record_request::record_request;
+use crate::shared::metrics::types::request_metrics::RequestMetrics;
+use crate::shared::security::middlewares::add_security_headers::add_security_headers;
 
 const ONE_DAY: HeaderValue = HeaderValue::from_static("public, max-age=86400");
 const ONE_YEAR: HeaderValue = HeaderValue::from_static("public, max-age=31536000, immutable");
-
-async fn get_index(
-    State(index_html): State<Arc<str>>,
-    Extension(CspNonce(nonce)): Extension<CspNonce>,
-) -> impl IntoResponse {
-    let html = index_html.replace("<script", &format!(r#"<script nonce="{nonce}""#));
-    ([(header::CACHE_CONTROL, "no-cache")], Html(html))
-}
 
 fn cache(max_age: HeaderValue) -> impl Fn(Response) -> std::future::Ready<Response> + Clone {
     move |mut response| {
@@ -60,9 +54,13 @@ pub fn create_app(public_path: &Path, request_metrics: RequestMetrics) -> Result
             record_request,
         ))
         // Added after the metrics layer, so health checks are not counted
-        .route("/health", get(|| async { "ok" }))
+        .route("/health", get(get_health))
         .layer(middleware::from_fn(add_security_headers))
         .layer(middleware::from_fn(report_errors))
         .with_state(Arc::from(index_html));
     Ok(app)
 }
+
+#[cfg(test)]
+#[path = "app_test.rs"]
+mod tests;

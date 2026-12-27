@@ -5,7 +5,7 @@ use opentelemetry_sdk::metrics::data::{AggregatedMetrics, MetricData, ResourceMe
 use opentelemetry_sdk::metrics::{InMemoryMetricExporter, SdkMeterProvider};
 
 use crate::app::create_app;
-use crate::metrics::RequestMetrics;
+use crate::shared::metrics::types::request_metrics::RequestMetrics;
 
 fn create_server(meter_provider: &SdkMeterProvider) -> TestServer {
     let public_path = std::env::temp_dir().join(format!("web-server-{:x}", rand::random::<u64>()));
