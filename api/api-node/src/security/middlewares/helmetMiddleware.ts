@@ -24,9 +24,6 @@ const helmetMiddleware = (
           connectSrc: lodashUniq([
             "'self'",
 
-            // FullStory
-            'https://rs.fullstory.com',
-
             // Sentry
             'https://o379185.ingest.sentry.io',
 
@@ -58,9 +55,6 @@ const helmetMiddleware = (
             // Favicon on bare domain
             'https://hongbomiao.com',
 
-            // FullStory
-            'https://rs.fullstory.com',
-
             // Google Ads conversions
             'https://googleads.g.doubleclick.net',
             'https://www.google.com',
@@ -89,11 +83,6 @@ const helmetMiddleware = (
 
             // Cloudflare Browser Insights
             'https://static.cloudflareinsights.com',
-
-            // FullStory
-            'https://edge.fullstory.com',
-            'https://www.fullstory.com',
-            'https://fullstory.com',
 
             // Workbox
             'https://storage.googleapis.com',

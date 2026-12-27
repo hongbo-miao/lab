@@ -44,14 +44,14 @@ const SECURITY_HEADERS: [(HeaderName, &str); 11] = [
 fn content_security_policy(nonce: &str) -> String {
     [
         "base-uri 'none'",
-        // Google Analytics, FullStory and Sentry
-        "connect-src 'self' https://analytics.google.com https://o379185.ingest.sentry.io https://rs.fullstory.com https://stats.g.doubleclick.net https://www.google-analytics.com",
+        // Google Analytics, PostHog and Sentry
+        "connect-src 'self' https://analytics.google.com https://o379185.ingest.sentry.io https://stats.g.doubleclick.net https://us-assets.i.posthog.com https://us.i.posthog.com https://www.google-analytics.com",
         "default-src 'none'",
         "font-src 'self' data: https://fonts.gstatic.com",
         "form-action 'none'",
         "frame-ancestors 'none'",
         "frame-src https://bid.g.doubleclick.net",
-        "img-src 'self' data: https://googleads.g.doubleclick.net https://hongbomiao.com https://rs.fullstory.com https://ssl.gstatic.com https://stats.g.doubleclick.net https://www.google-analytics.com https://www.google.com https://www.googletagmanager.com",
+        "img-src 'self' data: https://googleads.g.doubleclick.net https://hongbomiao.com https://ssl.gstatic.com https://stats.g.doubleclick.net https://www.google-analytics.com https://www.google.com https://www.googletagmanager.com",
         "manifest-src 'self'",
         "media-src 'self'",
         "object-src 'none'",
@@ -60,6 +60,8 @@ fn content_security_policy(nonce: &str) -> String {
         &format!("script-src 'nonce-{nonce}' 'strict-dynamic'"),
         "style-src 'self' https://fonts.googleapis.com https://tagmanager.google.com",
         "upgrade-insecure-requests",
+        // PostHog session replay
+        "worker-src blob:",
     ]
     .join("; ")
 }
