@@ -33,7 +33,7 @@ jobs:
           - architecture: arm64
             runner: ubuntu-26.04-arm
     runs-on: ${{ matrix.runner }}
-    environment: ${{ inputs.push && 'production' || '' }}
+    environment: ${{ inputs.push && 'docker-publish' || '' }}
     timeout-minutes: 60
     steps:
       - name: Checkout
@@ -62,7 +62,7 @@ jobs:
     needs: build
     if: ${{ inputs.push }}
     runs-on: ubuntu-26.04-arm
-    environment: production
+    environment: docker-publish
     timeout-minutes: 30
     steps:
       - name: Log in GitHub Container Registry
