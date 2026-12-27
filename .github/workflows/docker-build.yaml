@@ -28,97 +28,97 @@ jobs:
           filters: |
             api-go-config-loader:
               - '.github/workflows/.build-docker-image.yaml'
-              - '.github/workflows/build.yaml'
+              - '.github/workflows/docker-build.yaml'
               - 'api/api-go/config-loader/**'
             api-go-decision-logger:
               - '.github/workflows/.build-docker-image.yaml'
-              - '.github/workflows/build.yaml'
+              - '.github/workflows/docker-build.yaml'
               - 'api/api-go/decision-logger/**'
             api-go-graphql-server:
               - '.github/workflows/.build-docker-image.yaml'
-              - '.github/workflows/build.yaml'
+              - '.github/workflows/docker-build.yaml'
               - 'api/api-go/graphql-server/**'
             api-go-grpc-server:
               - '.github/workflows/.build-docker-image.yaml'
-              - '.github/workflows/build.yaml'
+              - '.github/workflows/docker-build.yaml'
               - 'api/api-go/grpc-server/**'
             api-python:
               - '.github/workflows/.build-docker-image.yaml'
-              - '.github/workflows/build.yaml'
+              - '.github/workflows/docker-build.yaml'
               - 'api/api-python/**'
             api-rust:
               - '.github/workflows/.build-docker-image.yaml'
-              - '.github/workflows/build.yaml'
+              - '.github/workflows/docker-build.yaml'
               - 'api/api-rust/**'
             hm-alpine:
               - '.github/workflows/.build-docker-image.yaml'
-              - '.github/workflows/build.yaml'
+              - '.github/workflows/docker-build.yaml'
               - 'kubernetes/alpine/**'
             hm-confluent-schema-registry:
               - '.github/workflows/.build-docker-image.yaml'
-              - '.github/workflows/build.yaml'
+              - '.github/workflows/docker-build.yaml'
               - 'kubernetes/argo-cd/projects/aws/production-hm/confluent-schema-registry/environments/production/image/**'
             hm-dash-parquet-visualizer:
               - 'data-visualization/dash/parquet-visualizer/**'
             hm-kafka-iot-kafka-connect:
               - '.github/workflows/.build-docker-image.yaml'
-              - '.github/workflows/build.yaml'
+              - '.github/workflows/docker-build.yaml'
               - 'data-processing/kafka/kafka-connect-cluster/iot-kafka-connect/**'
             hm-kafka-logging-kafka-connect:
               - '.github/workflows/.build-docker-image.yaml'
-              - '.github/workflows/build.yaml'
+              - '.github/workflows/docker-build.yaml'
               - 'data-processing/kafka/kafka-connect-cluster/logging-kafka-connect/**'
             hm-kafka-opa-kafka-connect:
               - '.github/workflows/.build-docker-image.yaml'
-              - '.github/workflows/build.yaml'
+              - '.github/workflows/docker-build.yaml'
               - 'data-processing/kafka/kafka-connect-cluster/opa-kafka-connect/**'
             hm-opal-client:
               - '.github/workflows/.build-docker-image.yaml'
-              - '.github/workflows/build.yaml'
+              - '.github/workflows/docker-build.yaml'
               - 'security/hm-opal-client/**'
             hm-pgbackrest:
               - '.github/workflows/.build-docker-image.yaml'
-              - '.github/workflows/build.yaml'
+              - '.github/workflows/docker-build.yaml'
               - 'data-storage/pgbackrest/**'
             hm-prefect-calculate:
               - '.github/workflows/.build-docker-image.yaml'
-              - '.github/workflows/build.yaml'
+              - '.github/workflows/docker-build.yaml'
               - 'data-orchestration/hm-prefect/workflows/calculate/**'
             hm-prefect-daft-analysis:
               - '.github/workflows/.build-docker-image.yaml'
-              - '.github/workflows/build.yaml'
+              - '.github/workflows/docker-build.yaml'
               - 'data-orchestration/hm-prefect/workflows/daft-analysis/**'
             hm-prefect-greet:
               - '.github/workflows/.build-docker-image.yaml'
-              - '.github/workflows/build.yaml'
+              - '.github/workflows/docker-build.yaml'
               - 'data-orchestration/hm-prefect/workflows/greet/**'
             hm-prefect-ingest-parquet-to-iceberg:
               - '.github/workflows/.build-docker-image.yaml'
-              - '.github/workflows/build.yaml'
+              - '.github/workflows/docker-build.yaml'
               - 'data-orchestration/hm-prefect/workflows/ingest-parquet-to-iceberg/**'
             hm-spark-find-retired-people-python:
               - '.github/workflows/.build-docker-image.yaml'
-              - '.github/workflows/build.yaml'
+              - '.github/workflows/docker-build.yaml'
               - 'data-processing/spark/applications/find-retired-people-python/**'
             hm-spark-find-retired-people-scala:
               - '.github/workflows/.build-docker-image.yaml'
-              - '.github/workflows/build.yaml'
+              - '.github/workflows/docker-build.yaml'
               - 'data-processing/spark/applications/find-retired-people-scala/**'
             hm-spark-ingest-from-s3-to-kafka:
               - '.github/workflows/.build-docker-image.yaml'
-              - '.github/workflows/build.yaml'
+              - '.github/workflows/docker-build.yaml'
               - 'data-processing/spark/applications/ingest-from-s3-to-kafka/**'
             hm-traefik:
               - '.github/workflows/.build-docker-image.yaml'
-              - '.github/workflows/build.yaml'
+              - '.github/workflows/docker-build.yaml'
               - 'kubernetes/traefik/**'
             web-app:
               - '.github/workflows/.build-docker-image.yaml'
-              - '.github/workflows/build.yaml'
+              - '.github/workflows/docker-build.yaml'
               - 'web/app/**'
             web-server:
               - '.github/workflows/.build-docker-image.yaml'
-              - '.github/workflows/build.yaml'
+              - '.github/workflows/docker-build.yaml'
               - 'web/.dockerignore'
               - 'web/server/**'
     outputs:
