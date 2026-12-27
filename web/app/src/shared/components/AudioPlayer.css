@@ -14,3 +14,7 @@
   border-color: transparent;
   box-shadow: none !important;
 }
+
+.dark .hm-musical-note {
+  filter: invert(1);
+}
