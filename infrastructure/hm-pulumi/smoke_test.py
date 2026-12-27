@@ -27,6 +27,6 @@ class TestSmoke:
         bucket = runpy.run_path("__main__.py")["bucket"]
 
         def check_id(bucket_id: str) -> None:
-            assert bucket_id == "hm-production-bucket-id"
+            assert bucket_id == "hm-production-id"
 
         return bucket.id.apply(check_id)

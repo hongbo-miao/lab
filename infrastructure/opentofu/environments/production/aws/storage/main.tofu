@@ -8,11 +8,11 @@ data "terraform_remote_state" "production_aws_network_terraform_remote_state" {
 }
 data "aws_region" "current" {}
 
-# Amazon S3 bucket - hm-production-bucket
+# Amazon S3 bucket - hm-production
 module "hm_production_bucket" {
   providers      = { aws = aws.production }
   source         = "../../../../modules/aws/amazon_s3_bucket"
-  s3_bucket_name = "hm-production-bucket"
+  s3_bucket_name = "hm-production"
   common_tags    = var.common_tags
 }
 
