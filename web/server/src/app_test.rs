@@ -1,11 +1,11 @@
 use std::path::Path;
 
 use axum_test::TestServer;
-use opentelemetry_sdk::metrics::data::{AggregatedMetrics, MetricData};
+use opentelemetry_sdk::metrics::data::{AggregatedMetrics, MetricData, ResourceMetrics};
 use opentelemetry_sdk::metrics::{InMemoryMetricExporter, SdkMeterProvider};
 
 use crate::app::create_app;
-use crate::metrics::create_request_duration;
+use crate::metrics::RequestMetrics;
 
 fn create_server(meter_provider: &SdkMeterProvider) -> TestServer {
     let public_path = std::env::temp_dir().join(format!("web-server-{:x}", rand::random::<u64>()));
@@ -17,8 +17,8 @@ fn create_server(meter_provider: &SdkMeterProvider) -> TestServer {
     .unwrap();
     std::fs::write(public_path.join("robots.txt"), "User-agent: *").unwrap();
     std::fs::write(public_path.join("assets/index.js"), "").unwrap();
-    let request_duration = create_request_duration(meter_provider);
-    TestServer::new(create_app(Path::new(&public_path), request_duration).unwrap())
+    let request_metrics = RequestMetrics::new(meter_provider);
+    TestServer::new(create_app(Path::new(&public_path), request_metrics).unwrap())
 }
 
 #[tokio::test]
@@ -73,13 +73,26 @@ async fn test_unknown_path_redirects_to_index() {
     }
 }
 
-#[tokio::test]
-async fn test_requests_are_counted_by_route() {
+fn create_metric_server() -> (TestServer, SdkMeterProvider, InMemoryMetricExporter) {
     let exporter = InMemoryMetricExporter::default();
     let meter_provider = SdkMeterProvider::builder()
         .with_periodic_exporter(exporter.clone())
         .build();
-    let server = create_server(&meter_provider);
+    (create_server(&meter_provider), meter_provider, exporter)
+}
+
+fn get_metric<'a>(metrics: &'a [ResourceMetrics], name: &str) -> &'a AggregatedMetrics {
+    metrics[0]
+        .scope_metrics()
+        .flat_map(|scope| scope.metrics())
+        .find(|metric| metric.name() == name)
+        .unwrap()
+        .data()
+}
+
+#[tokio::test]
+async fn test_requests_are_counted_by_route() {
+    let (server, meter_provider, exporter) = create_metric_server();
 
     for path in ["/", "/assets/index.js", "/unknown", "/health"] {
         server.get(path).await;
@@ -87,14 +100,9 @@ async fn test_requests_are_counted_by_route() {
 
     meter_provider.force_flush().unwrap();
     let metrics = exporter.get_finished_metrics().unwrap();
-    let metric = metrics[0]
-        .scope_metrics()
-        .next()
-        .unwrap()
-        .metrics()
-        .next()
-        .unwrap();
-    let AggregatedMetrics::F64(MetricData::Histogram(histogram)) = metric.data() else {
+    let AggregatedMetrics::F64(MetricData::Histogram(histogram)) =
+        get_metric(&metrics, "http.server.request.duration")
+    else {
         panic!("Expected a histogram");
     };
     let mut routes: Vec<String> = histogram
@@ -105,4 +113,50 @@ async fn test_requests_are_counted_by_route() {
         .collect();
     routes.sort();
     assert_eq!(routes, ["/", "/assets/{*path}", "other"]);
+}
+
+#[tokio::test]
+async fn test_page_views_are_counted_by_country_and_visitor_type() {
+    let (server, meter_provider, exporter) = create_metric_server();
+
+    let browser = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) Chrome/150.0.0.0 Safari/537.36";
+    let bot = "Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)";
+    for (path, country, user_agent) in [
+        ("/", "US", browser),
+        ("/", "US", bot),
+        ("/", "not a country", "curl/8.0.0"),
+        ("/robots.txt", "US", browser),
+    ] {
+        server
+            .get(path)
+            .add_header("cf-ipcountry", country)
+            .add_header("user-agent", user_agent)
+            .await;
+    }
+
+    meter_provider.force_flush().unwrap();
+    let metrics = exporter.get_finished_metrics().unwrap();
+    let AggregatedMetrics::U64(MetricData::Sum(sum)) = get_metric(&metrics, "page.views") else {
+        panic!("Expected a sum");
+    };
+    let mut page_views: Vec<(String, u64)> = sum
+        .data_points()
+        .map(|point| {
+            let mut values: Vec<String> = point
+                .attributes()
+                .map(|attribute| attribute.value.to_string())
+                .collect();
+            values.sort();
+            (values.join(" "), point.value())
+        })
+        .collect();
+    page_views.sort();
+    assert_eq!(
+        page_views,
+        [
+            ("US bot".to_owned(), 1),
+            ("US human".to_owned(), 1),
+            ("XX bot".to_owned(), 1),
+        ]
+    );
 }
