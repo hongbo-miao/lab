@@ -1,12 +1,16 @@
 .hm-play-button {
   color: #000;
   cursor: pointer;
-  transition: opacity 0.3s ease;
+  transition: color 0.3s ease;
+}
+
+.dark .hm-play-button {
+  color: #f6edff;
 }
 
 .hm-play-button:hover,
 .hm-play-button:focus {
-  opacity: 0.7;
+  color: var(--gray);
 }
 
 .hm-musical-note {
@@ -17,7 +21,6 @@
 }
 
 .dark .hm-musical-note {
-  color: #f6edff;
   filter: drop-shadow(0 0 2px var(--neon-violet)) drop-shadow(0 0 6px var(--neon-violet));
 }
 
