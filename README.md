@@ -6,7 +6,7 @@
   <p>research &amp; development</p>
   <p>
     <a href="https://github.com/hongbo-miao/lab/actions"><img alt="GitHub Actions" src="https://img.shields.io/github/actions/workflow/status/hongbo-miao/lab/docker-publish.yaml?branch=main" /></a>
-    <a href="https://depfu.com/github/hongbo-miao/lab"><img alt="Depfu" src="https://img.shields.io/depfu/dependencies/github/hongbo-miao%2Flab" /></a>
+    <a href="https://github.com/hongbo-miao/lab/pulls?q=is%3Aopen%20is%3Apr%20author%3Aapp%2Fhongbo-miao-renovate"><img alt="Pending dependency updates" src="https://img.shields.io/github/issues-search/hongbo-miao/lab?query=is%3Aopen%20is%3Apr%20author%3Aapp%2Fhongbo-miao-renovate&label=pending%20dependency%20updates" /></a>
     <a href="https://stats.uptimerobot.com/RoOoGTvyWN"><img alt="Uptime Robot status" src="https://img.shields.io/uptimerobot/status/m783305207-c7842815153e530df85633fe" /></a>
     <a href="https://www.http3check.net/?host=hongbomiao.com"><img alt="HTTP/3" src="https://img.shields.io/badge/http%2F3-supported-brightgreen" /></a>
     <a href="https://hstspreload.org/?domain=www.hongbomiao.com"><img alt="Chromium HSTS preload" src="https://img.shields.io/hsts/preload/www.hongbomiao.com" /></a>
