@@ -87,6 +87,31 @@ module "cloudflare_zone_setting" {
   value      = each.value
 }
 
+module "cloudflare_ruleset_redirect" {
+  source  = "../../../modules/cloudflare/ruleset"
+  zone_id = module.cloudflare_zone.id
+  name    = "default"
+  phase   = "http_request_dynamic_redirect"
+  rules = [
+    {
+      ref         = "apex_to_www"
+      description = "Redirect the apex domain to www"
+      # Browsers need plain HTTP to go to HTTPS on the same host first, for HSTS preload
+      expression = "(ssl and http.host eq \"${var.cloudflare_domain}\")"
+      action     = "redirect"
+      action_parameters = {
+        from_value = {
+          status_code           = 301
+          preserve_query_string = true
+          target_url = {
+            expression = "concat(\"https://www.${var.cloudflare_domain}\", http.request.uri.path)"
+          }
+        }
+      }
+    }
+  ]
+}
+
 module "cloudflare_page_rule_apex_to_www" {
   source  = "../../../modules/cloudflare/page_rule"
   zone_id = module.cloudflare_zone.id
