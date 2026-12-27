@@ -1,12 +1,12 @@
 ---
-name: OpenTofu
+name: OpenTofu | Apply
 
 'on':
   push:
     branches:
       - main
     paths:
-      - .github/workflows/opentofu.yaml
+      - .github/workflows/opentofu-apply.yaml
       - infrastructure/opentofu/environments/production/cloudflare/**
       - infrastructure/opentofu/modules/cloudflare/**
 
