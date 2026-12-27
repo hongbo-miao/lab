@@ -1,4 +1,4 @@
-FROM docker.io/rust:1.100.0-trixie AS builder
+FROM docker.io/rust:1.100.1-trixie AS builder
 WORKDIR /usr/src/app
 COPY Cargo.toml Cargo.lock ./
 COPY src/ src/
