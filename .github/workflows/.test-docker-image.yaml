@@ -24,6 +24,9 @@ name: . Test Docker Image
       api-go-grpc-server:
         required: true
         type: boolean
+      api-node:
+        required: true
+        type: boolean
       api-python:
         required: true
         type: boolean
@@ -78,9 +81,6 @@ name: . Test Docker Image
       web-app:
         required: true
         type: boolean
-      web-server:
-        required: true
-        type: boolean
 
 jobs:
   hm-alpine-build:
@@ -98,14 +98,14 @@ jobs:
 
   hm-api-node-build:
     name: hm-api-node | Build
-    if: ${{ inputs.web-app || inputs.web-server }}
+    if: ${{ inputs.api-node || inputs.web-app }}
     permissions:
       contents: read
     uses: ./.github/workflows/.build-docker-image.yaml
     with:
       image: hm-api-node
-      context: ./web
-      file: ./web/server/Dockerfile
+      context: .
+      file: ./api/api-node/Dockerfile
       push: false
 
   hm-api-python-build:

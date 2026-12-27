@@ -1,0 +1,18 @@
+# https://docs.docker.com/build/concepts/context/#dockerignore-files
+
+**/.DS_Store
+**/.env.*.local
+**/coverage
+**/dist
+**/node_modules
+api/api-node/.stryker-tmp
+api/api-node/build
+api/api-node/Dockerfile*
+api/api-node/public
+api/api-node/reports
+web/app/.lighthouseci
+web/app/Dockerfile
+web/playwright
+web/app/public/sitemap.xml
+web/app/storybook-static
+web/app/tmp

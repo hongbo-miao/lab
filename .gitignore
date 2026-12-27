@@ -73,6 +73,9 @@ api/api-go/config-loader/config/opal_auth_public_key.pem
 api/api-go/config-loader/config/server.crt
 api/api-go/config-loader/config/server.key
 api/api-go/*/coverage.txt
+api/api-node/.stryker-tmp/**/*
+api/api-node/public/**/*
+api/api-node/reports/**/*
 cloud-platform/aws/aws-secrets-manager/secrets/*-credentials.json
 computational-fluid-dynamics/openfoam/simulations/*/0.*/**/*
 computational-fluid-dynamics/openfoam/simulations/*/constant/polyMesh/**/*
@@ -153,9 +156,6 @@ web/app/storybook-static/**/*
 web/app/tmp/**/*
 web/playwright/playwright-report/**/*
 web/playwright/test-results/**/*
-web/server/.stryker-tmp/**/*
-web/server/public/**/*
-web/server/reports/**/*
 
 # .gitignore specific
 !**/.gitkeep
