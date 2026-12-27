@@ -1,0 +1,49 @@
+context := "kind-hm-argo-workflows"
+
+kind-up:
+    kind create cluster --config=kubernetes/kind/kind-cluster.yaml
+
+kind-down:
+    kind delete cluster --name=hm-argo-workflows
+
+install:
+    kubectl --context={{ context }} apply --server-side --kustomize=kubernetes/argo-workflows
+    kubectl --context={{ context }} --namespace=argo rollout status deployment --timeout=10m
+
+build-image:
+    docker build --tag=hm-digit-classifier:local digit-classifier
+    kind load docker-image hm-digit-classifier:local --name=hm-argo-workflows
+
+ui:
+    @echo "Open https://localhost:2746"
+    kubectl --context={{ context }} --namespace=argo port-forward service/argo-server 2746:2746
+
+train-model minimum-accuracy="0.95":
+    argo --context={{ context }} --namespace=argo submit workflows/train-model.yaml --parameter=minimum-accuracy={{ minimum-accuracy }} --watch
+
+process-recordings recording-count="8":
+    kubectl --context={{ context }} --namespace=argo apply --filename=workflows/process-recordings.yaml
+    argo --context={{ context }} --namespace=argo submit --from=workflowtemplate/process-recordings --parameter=recording-count={{ recording-count }} --watch
+
+corrupt-recording recording="recording-5":
+    kubectl --context={{ context }} --namespace=argo create configmap corrupted-recording --from-literal=recording={{ recording }}
+
+repair-recording:
+    kubectl --context={{ context }} --namespace=argo delete configmap corrupted-recording
+
+# Runs only the failed steps of the latest workflow, and the steps after them
+retry:
+    argo --context={{ context }} --namespace=argo retry @latest --watch
+
+logs:
+    argo --context={{ context }} --namespace=argo logs @latest
+
+schedule-nightly:
+    kubectl --context={{ context }} --namespace=argo apply --filename=workflows/process-recordings.yaml --filename=workflows/process-recordings-nightly.yaml
+
+# Runs the nightly workflow now instead of at 2 AM
+run-nightly:
+    argo --context={{ context }} --namespace=argo submit --from=cronworkflow/process-recordings-nightly --watch
+
+unschedule-nightly:
+    kubectl --context={{ context }} --namespace=argo delete --filename=workflows/process-recordings-nightly.yaml
