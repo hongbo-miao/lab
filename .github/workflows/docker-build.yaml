@@ -15,7 +15,6 @@ jobs:
   detect-changes:
     name: Detect Changes
     runs-on: ubuntu-26.04-arm
-    environment: production
     timeout-minutes: 30
     permissions:
       pull-requests: read

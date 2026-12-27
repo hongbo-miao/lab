@@ -19,7 +19,9 @@ jobs:
     # Only main describes what should be live
     if: ${{ github.ref == 'refs/heads/main' }}
     runs-on: ubuntu-26.04
-    environment: opentofu-plan
+    environment:
+      name: opentofu-plan
+      deployment: false
     timeout-minutes: 30
     permissions:
       contents: read
@@ -60,7 +62,9 @@ jobs:
     # Only main describes what should be live
     if: ${{ github.ref == 'refs/heads/main' }}
     runs-on: ubuntu-26.04-arm
-    environment: opentofu-apply
+    environment:
+      name: opentofu-apply
+      deployment: false
     timeout-minutes: 30
     permissions:
       contents: read
@@ -123,7 +127,9 @@ jobs:
     # Only main describes what should be live
     if: ${{ github.ref == 'refs/heads/main' }}
     runs-on: ubuntu-26.04-arm
-    environment: opentofu-plan
+    environment:
+      name: opentofu-plan
+      deployment: false
     timeout-minutes: 30
     permissions:
       contents: read
@@ -186,7 +192,9 @@ jobs:
     # Only main describes what should be live
     if: ${{ github.ref == 'refs/heads/main' }}
     runs-on: ubuntu-26.04-arm
-    environment: opentofu-plan
+    environment:
+      name: opentofu-plan
+      deployment: false
     timeout-minutes: 30
     permissions:
       contents: read
@@ -249,7 +257,9 @@ jobs:
     # Only main describes what should be live
     if: ${{ github.ref == 'refs/heads/main' }}
     runs-on: ubuntu-26.04-arm
-    environment: opentofu-plan
+    environment:
+      name: opentofu-plan
+      deployment: false
     timeout-minutes: 30
     permissions:
       contents: read
