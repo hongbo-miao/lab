@@ -31,7 +31,7 @@ jobs:
           permission-pull-requests: write
           permission-workflows: write
       # Merging these changes deploys them, so a person merges after reading the plan
-      - name: Check for Cloudflare and GitHub settings changes
+      - name: Check for OpenTofu changes
         id: opentofu
         env:
           GH_TOKEN: ${{ steps.app-token.outputs.token }}
