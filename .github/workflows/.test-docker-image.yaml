@@ -101,13 +101,13 @@ jobs:
 
   hm-api-node-build:
     name: hm-api-node | Build
-    if: ${{ inputs.api-node || inputs.web-app }}
+    if: ${{ inputs.api-node }}
     permissions:
       contents: read
     uses: ./.github/workflows/.build-docker-image.yaml
     with:
       image: hm-api-node
-      context: .
+      context: ./api/api-node
       file: ./api/api-node/Dockerfile
       push: false
 

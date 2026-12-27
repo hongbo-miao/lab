@@ -4,15 +4,15 @@ name: api-node-development
 services:
   api-node:
     build:
-      context: ../..
-      dockerfile: api/api-node/Dockerfile.development
+      context: .
+      dockerfile: Dockerfile.development
     container_name: hm_api_node
     depends_on:
       - postgres
       - redis
     volumes:
-      - ./:/usr/src/app/server/
-      - /usr/src/app/server/node_modules/
+      - ./:/usr/src/app/
+      - /usr/src/app/node_modules/
     env_file:
       - .env.development.local.example.docker
     ports:

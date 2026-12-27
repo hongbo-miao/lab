@@ -183,14 +183,14 @@ jobs:
   build-hm-api-node:
     name: Build hm-api-node
     needs: detect-changes
-    if: ${{ needs.detect-changes.outputs.api-node == 'true' || needs.detect-changes.outputs.web-app == 'true' }}
+    if: ${{ needs.detect-changes.outputs.api-node == 'true' }}
     permissions:
       contents: read
       packages: write
     uses: ./.github/workflows/.build-docker-image.yaml
     with:
       image: hm-api-node
-      context: .
+      context: ./api/api-node
       file: ./api/api-node/Dockerfile
       push: true
 
