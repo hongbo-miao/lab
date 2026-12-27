@@ -36,28 +36,28 @@ influx-bucket-create:
     INFLUX_TOKEN=xxx \
     influx bucket create \
         --org=primary \
-        --name=production-hm-bucket
+        --name=production-hm-sensor-data
 
 influx-delete:
     INFLUX_TOKEN=xxx \
     influx delete \
         --org=primary \
-        --bucket=production-hm-bucket \
+        --bucket=production-hm-sensor-data \
         --start=2010-01-01T00:00:00Z \
         --stop=2030-01-01T00:00:00Z
 
-# hm-grinding-wheel-station-bucket
+# hm-grinding-wheel-station
 influx-query-generate-grinding-wheel-station-data:
     INFLUX_TOKEN=xxx \
     influx query \
         --org=primary \
-        --file=queries/hm-grinding-wheel-station-bucket/000001_generate_grinding_wheel_station_data.flux
+        --file=queries/hm-grinding-wheel-station/000001_generate_grinding_wheel_station_data.flux
 
 influx-query-query-machinery:
     INFLUX_TOKEN=xxx \
     influx query \
         --org=primary \
-        --file=queries/hm-grinding-wheel-station-bucket/000002_query_machinery.flux
+        --file=queries/hm-grinding-wheel-station/000002_query_machinery.flux
 
 # Chronograf
 chronograf:

@@ -16,10 +16,10 @@ logging.basicConfig(
 logger = logging.getLogger(__name__)
 
 raw_parquet_paths = [
-    "s3://hm-production-bucket/data/raw-parquet/adsb_2x_flight_trace_data/",
+    "s3://production-hm-data-lake/data/raw-parquet/adsb_2x_flight_trace_data/",
 ]
 delta_table_path = (
-    "s3://hm-production-bucket/data/delta-tables/adsb_2x_flight_trace_data/"
+    "s3://production-hm-data-lake/data/delta-tables/adsb_2x_flight_trace_data/"
 )
 partitions = ["_date"]
 

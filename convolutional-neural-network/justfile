@@ -45,7 +45,7 @@ dvc-dag:
     uv run dvc dag
 
 dvc-remote-add:
-    uv run dvc remote add --default hm-remote s3://hm-production-bucket/hm-cnn-dvc-store
+    uv run dvc remote add --default hm-remote s3://production-hm-dvc-store/hm-cnn-dvc-store
 
 dvc-push:
     uv run dvc push
@@ -54,7 +54,7 @@ dvc-pull:
     uv run dvc pull
 
 aws-create-s3:
-    aws s3 mb s3://hm-production-bucket/hm-cnn-dvc-store --region us-west-2
+    aws s3 mb s3://production-hm-dvc-store/hm-cnn-dvc-store --region us-west-2
 
 aws-ls:
-    aws s3 ls s3://hm-production-bucket/hm-cnn-dvc-store
+    aws s3 ls s3://production-hm-dvc-store/hm-cnn-dvc-store

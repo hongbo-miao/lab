@@ -10,4 +10,4 @@ amazon-athena-list-table-metadata:
 amazon-athena-query:
     aws athena start-query-execution \
         --query-string='select * from hm_iot_delta_db.motor limit 10;' \
-        --result-configuration='OutputLocation=s3://hm-production-bucket/amazon-athena/query-results/aws-cli/query-result/'
+        --result-configuration='OutputLocation=s3://production-hm-data-lake/amazon-athena/query-results/aws-cli/query-result/'

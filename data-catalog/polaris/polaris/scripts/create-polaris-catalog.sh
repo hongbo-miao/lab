@@ -6,7 +6,7 @@ POLARIS_PORT="8181"
 CLIENT_ID="root"
 CLIENT_SECRET="polaris_passw0rd"
 CATALOG_NAME="iot-catalog"
-S3_BUCKET_NAME="iceberg-bucket"
+S3_BUCKET_NAME="iceberg"
 S3_ENDPOINT="http://rustfs:9000"
 
 echo "Waiting for Polaris to be ready..."

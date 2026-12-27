@@ -8,25 +8,25 @@ list:
     AWS_SECRET_ACCESS_KEY={{ AWS_SECRET_ACCESS_KEY }} \
     AWS_REGION={{ AWS_REGION }} \
     S3_ENDPOINT_URL={{ S3_ENDPOINT_URL }} \
-    s5cmd ls s3://production-hm-bucket/
+    s5cmd ls s3://production-hm-data-lake/
 
 upload:
     AWS_ACCESS_KEY_ID={{ AWS_ACCESS_KEY_ID }} \
     AWS_SECRET_ACCESS_KEY={{ AWS_SECRET_ACCESS_KEY }} \
     AWS_REGION={{ AWS_REGION }} \
     S3_ENDPOINT_URL={{ S3_ENDPOINT_URL }} \
-    s5cmd cp --show-progress /tmp/folder/ s3://production-hm-bucket/folder/
+    s5cmd cp --show-progress /tmp/folder/ s3://production-hm-data-lake/folder/
 
 download:
     AWS_ACCESS_KEY_ID={{ AWS_ACCESS_KEY_ID }} \
     AWS_SECRET_ACCESS_KEY={{ AWS_SECRET_ACCESS_KEY }} \
     AWS_REGION={{ AWS_REGION }} \
     S3_ENDPOINT_URL={{ S3_ENDPOINT_URL }} \
-    s5cmd cp --show-progress "s3://production-hm-bucket/folder/**" /tmp/folder/
+    s5cmd cp --show-progress "s3://production-hm-data-lake/folder/**" /tmp/folder/
 
 delete:
     AWS_ACCESS_KEY_ID={{ AWS_ACCESS_KEY_ID }} \
     AWS_SECRET_ACCESS_KEY={{ AWS_SECRET_ACCESS_KEY }} \
     AWS_REGION={{ AWS_REGION }} \
     S3_ENDPOINT_URL={{ S3_ENDPOINT_URL }} \
-    s5cmd rm "s3://production-hm-bucket/folder/*"
+    s5cmd rm "s3://production-hm-data-lake/folder/*"
