@@ -360,6 +360,8 @@ jobs:
               - 'api/api-go/graphql-server/**'
             api-go-grpc-server:
               - 'api/api-go/grpc-server/**'
+            api-node:
+              - 'api/api-node/**'
             api-python:
               - 'api/api-python/**'
             api-rust:
@@ -926,9 +928,6 @@ jobs:
               - 'web/app/**'
             web-playwright:
               - 'web/playwright/**'
-            web-server:
-              - 'web/.dockerignore'
-              - 'web/server/**'
             webrtc-vad:
               - 'audio/voice-activity-detection/webrtc-vad/**'
             windows-calculator:
@@ -1030,6 +1029,7 @@ jobs:
       api-go-decision-logger: ${{ steps.filter.outputs.api-go-decision-logger }}
       api-go-graphql-server: ${{ steps.filter.outputs.api-go-graphql-server }}
       api-go-grpc-server: ${{ steps.filter.outputs.api-go-grpc-server }}
+      api-node: ${{ steps.filter.outputs.api-node }}
       api-python: ${{ steps.filter.outputs.api-python }}
       api-rust-scripts: ${{ steps.filter.outputs.api-rust-scripts }}
       api-rust: ${{ steps.filter.outputs.api-rust }}
@@ -1306,7 +1306,6 @@ jobs:
       vision-language-action-train: ${{ steps.filter.outputs.vision-language-action-train }}
       web-app: ${{ steps.filter.outputs.web-app }}
       web-playwright: ${{ steps.filter.outputs.web-playwright }}
-      web-server: ${{ steps.filter.outputs.web-server }}
       webrtc-vad: ${{ steps.filter.outputs.webrtc-vad }}
       windows-calculator: ${{ steps.filter.outputs.windows-calculator }}
       x-plane-rest-api: ${{ steps.filter.outputs.x-plane-rest-api }}
@@ -1355,6 +1354,7 @@ jobs:
       api-go-decision-logger: ${{ needs.detect-changes.outputs.api-go-decision-logger == 'true' }}
       api-go-graphql-server: ${{ needs.detect-changes.outputs.api-go-graphql-server == 'true' }}
       api-go-grpc-server: ${{ needs.detect-changes.outputs.api-go-grpc-server == 'true' }}
+      api-node: ${{ needs.detect-changes.outputs.api-node == 'true' }}
       api-rust: ${{ needs.detect-changes.outputs.api-rust == 'true' }}
       bazel: ${{ needs.detect-changes.outputs.bazel == 'true' }}
       camera-radar-lidar-fusion: ${{ needs.detect-changes.outputs.camera-radar-lidar-fusion == 'true' }}
@@ -1389,7 +1389,6 @@ jobs:
       udp-sender: ${{ needs.detect-changes.outputs.udp-sender == 'true' }}
       web-app: ${{ needs.detect-changes.outputs.web-app == 'true' }}
       web-playwright: ${{ needs.detect-changes.outputs.web-playwright == 'true' }}
-      web-server: ${{ needs.detect-changes.outputs.web-server == 'true' }}
       windows-calculator: ${{ needs.detect-changes.outputs.windows-calculator == 'true' }}
       zeromq-iads-bridge: ${{ needs.detect-changes.outputs.zeromq-iads-bridge == 'true' }}
 
@@ -1426,13 +1425,13 @@ jobs:
       opentofu-production-trino-gateway: ${{ needs.detect-changes.outputs.opentofu-production-trino-gateway == 'true' }}
       opentofu-production-zitadel: ${{ needs.detect-changes.outputs.opentofu-production-zitadel == 'true' }}
       # Applications
+      api-node: ${{ needs.detect-changes.outputs.api-node == 'true' }}
       ethereum: ${{ needs.detect-changes.outputs.ethereum == 'true' }}
       grafana-panel-plugin: ${{ needs.detect-changes.outputs.grafana-panel-plugin == 'true' }}
       mobile-android: ${{ needs.detect-changes.outputs.mobile-android == 'true' }}
       mobile-react-native: ${{ needs.detect-changes.outputs.mobile-react-native == 'true' }}
       web-app: ${{ needs.detect-changes.outputs.web-app == 'true' }}
       web-playwright: ${{ needs.detect-changes.outputs.web-playwright == 'true' }}
-      web-server: ${{ needs.detect-changes.outputs.web-server == 'true' }}
 
   test-mobile:
     name: Test Mobile
@@ -1455,21 +1454,21 @@ jobs:
       CHROMATIC_PROJECT_TOKEN: ${{ secrets.CHROMATIC_PROJECT_TOKEN }}
       CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
       LHCI_GITHUB_APP_TOKEN: ${{ secrets.LHCI_GITHUB_APP_TOKEN }}
-      STRYKER_DASHBOARD_API_KEY: ${{ secrets.STRYKER_DASHBOARD_API_KEY }}
     needs: detect-changes
     with:
       # Workflows
       workflow: ${{ needs.detect-changes.outputs.workflow-test-web == 'true' }}
       # Applications
+      api-node: ${{ needs.detect-changes.outputs.api-node == 'true' }}
       web-app: ${{ needs.detect-changes.outputs.web-app == 'true' }}
       web-playwright: ${{ needs.detect-changes.outputs.web-playwright == 'true' }}
-      web-server: ${{ needs.detect-changes.outputs.web-server == 'true' }}
 
   test-api:
     name: Test API
     uses: ./.github/workflows/.test-api.yaml
     secrets:
       CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
+      STRYKER_DASHBOARD_API_KEY: ${{ secrets.STRYKER_DASHBOARD_API_KEY }}
     needs: detect-changes
     with:
       # Workflows
@@ -1479,6 +1478,7 @@ jobs:
       api-go-decision-logger: ${{ needs.detect-changes.outputs.api-go-decision-logger == 'true' }}
       api-go-graphql-server: ${{ needs.detect-changes.outputs.api-go-graphql-server == 'true' }}
       api-go-grpc-server: ${{ needs.detect-changes.outputs.api-go-grpc-server == 'true' }}
+      api-node: ${{ needs.detect-changes.outputs.api-node == 'true' }}
       api-python: ${{ needs.detect-changes.outputs.api-python == 'true' }}
       api-rust: ${{ needs.detect-changes.outputs.api-rust == 'true' }}
       api-rust-scripts: ${{ needs.detect-changes.outputs.api-rust-scripts == 'true' }}
@@ -1980,6 +1980,7 @@ jobs:
       api-go-decision-logger: ${{ needs.detect-changes.outputs.api-go-decision-logger == 'true' }}
       api-go-graphql-server: ${{ needs.detect-changes.outputs.api-go-graphql-server == 'true' }}
       api-go-grpc-server: ${{ needs.detect-changes.outputs.api-go-grpc-server == 'true' }}
+      api-node: ${{ needs.detect-changes.outputs.api-node == 'true' }}
       api-python: ${{ needs.detect-changes.outputs.api-python == 'true' }}
       api-rust: ${{ needs.detect-changes.outputs.api-rust == 'true' }}
       dash-parquet-visualizer: ${{ needs.detect-changes.outputs.dash-parquet-visualizer == 'true' }}
@@ -1998,7 +1999,6 @@ jobs:
       spark-ingest-from-s3-to-kafka: ${{ needs.detect-changes.outputs.spark-ingest-from-s3-to-kafka == 'true' }}
       traefik: ${{ needs.detect-changes.outputs.traefik == 'true' }}
       web-app: ${{ needs.detect-changes.outputs.web-app == 'true' }}
-      web-server: ${{ needs.detect-changes.outputs.web-server == 'true' }}
 
   result:
     name: Result

@@ -1,0 +1,19 @@
+FROM docker.io/node:26.15.1-trixie-slim AS base
+WORKDIR /usr/src/app
+
+FROM base AS web-builder
+COPY ["web/app/package.json", "web/app/package-lock.json", "web/app/.npmrc", "./"]
+RUN npm ci
+# "vite build" runs in production mode, so .env.production.local sets VITE_SERVER_WEB_SOCKET_PROTOCOL=ws for development
+COPY web/app/.env.production.local.example ./.env.production.local
+COPY web/app ./
+RUN rm -f ./.eslintrc.js \
+  && npm run build
+
+FROM base AS api-node-builder
+COPY ["api/api-node/package.json", "api/api-node/package-lock.json", "api/api-node/.npmrc", "./"]
+RUN npm ci
+COPY --from=web-builder /usr/src/app/dist ./public
+COPY api/api-node ./
+EXPOSE 58136
+CMD ["npm", "run", "dev"]

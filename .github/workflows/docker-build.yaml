@@ -42,6 +42,10 @@ jobs:
               - '.github/workflows/.build-docker-image.yaml'
               - '.github/workflows/docker-build.yaml'
               - 'api/api-go/grpc-server/**'
+            api-node:
+              - '.github/workflows/.build-docker-image.yaml'
+              - '.github/workflows/docker-build.yaml'
+              - 'api/api-node/**'
             api-python:
               - '.github/workflows/.build-docker-image.yaml'
               - '.github/workflows/docker-build.yaml'
@@ -116,16 +120,12 @@ jobs:
               - '.github/workflows/.build-docker-image.yaml'
               - '.github/workflows/docker-build.yaml'
               - 'web/app/**'
-            web-server:
-              - '.github/workflows/.build-docker-image.yaml'
-              - '.github/workflows/docker-build.yaml'
-              - 'web/.dockerignore'
-              - 'web/server/**'
     outputs:
       api-go-config-loader: ${{ steps.filter.outputs.api-go-config-loader }}
       api-go-decision-logger: ${{ steps.filter.outputs.api-go-decision-logger }}
       api-go-graphql-server: ${{ steps.filter.outputs.api-go-graphql-server }}
       api-go-grpc-server: ${{ steps.filter.outputs.api-go-grpc-server }}
+      api-node: ${{ steps.filter.outputs.api-node }}
       api-python: ${{ steps.filter.outputs.api-python }}
       api-rust: ${{ steps.filter.outputs.api-rust }}
       hm-alpine: ${{ steps.filter.outputs.hm-alpine }}
@@ -145,7 +145,6 @@ jobs:
       hm-spark-ingest-from-s3-to-kafka: ${{ steps.filter.outputs.hm-spark-ingest-from-s3-to-kafka }}
       hm-traefik: ${{ steps.filter.outputs.hm-traefik }}
       web-app: ${{ steps.filter.outputs.web-app }}
-      web-server: ${{ steps.filter.outputs.web-server }}
 
   build-hm-web:
     name: Build hm-web
@@ -164,15 +163,15 @@ jobs:
   build-hm-api-node:
     name: Build hm-api-node
     needs: detect-changes
-    if: ${{ needs.detect-changes.outputs.web-app == 'true' || needs.detect-changes.outputs.web-server == 'true' }}
+    if: ${{ needs.detect-changes.outputs.api-node == 'true' || needs.detect-changes.outputs.web-app == 'true' }}
     permissions:
       contents: read
       packages: write
     uses: ./.github/workflows/.build-docker-image.yaml
     with:
       image: hm-api-node
-      context: ./web
-      file: ./web/server/Dockerfile
+      context: .
+      file: ./api/api-node/Dockerfile
       push: true
 
   build-hm-api-python:

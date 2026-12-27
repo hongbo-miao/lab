@@ -746,9 +746,9 @@ static-type-check-python:
     uv run poe static-type-check-python --project=world-foundation-model/nvidia-cosmos
 
 static-type-check-typescript:
+    cd api/api-node && just static-type-check-typescript
     cd ethereum && just static-type-check-typescript
     cd data-visualization/grafana/panel-plugin && just static-type-check-typescript
     cd mobile/mobile-react-native && just static-type-check-typescript
     cd web/app && just static-type-check-typescript
     cd web/playwright && just static-type-check-typescript
-    cd web/server && just static-type-check-typescript
