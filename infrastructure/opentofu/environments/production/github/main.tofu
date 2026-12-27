@@ -38,6 +38,7 @@ module "github_repository_lab" {
   secret_scanning_push_protection = "enabled"
 }
 
+# The provider does not support require_extra_approval_for_unattributed_changes, which is enabled on GitHub
 module "github_repository_ruleset_main" {
   source        = "../../../modules/github/repository_ruleset"
   repository    = module.github_repository_lab.name
