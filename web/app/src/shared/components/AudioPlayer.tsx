@@ -11,6 +11,7 @@ function AudioPlayer(props: Props) {
   const { audioSrc } = props;
   const [audioElement, audioState, audioControls] = useAudio({
     src: audioSrc,
+    preload: 'none',
   });
 
   const onTogglePlay = () => {

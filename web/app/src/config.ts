@@ -1,4 +1,4 @@
-import * as Sentry from '@sentry/react';
+import type * as Sentry from '@sentry/react';
 
 const { MODE, VITE_SERVER_WEB_SOCKET_PROTOCOL } = import.meta.env;
 
@@ -29,7 +29,6 @@ const config: Config = {
   sentryOptions: {
     dsn: 'https://a0ff55d9ee00403ca144425a33c318eb@o379185.ingest.sentry.io/4504195581018112',
     environment: MODE,
-    integrations: [Sentry.browserTracingIntegration()],
     tracesSampleRate: 1.0,
   },
 };

@@ -22,7 +22,7 @@ function Home() {
   return (
     <div className="hm-home">
       <ThemeToggleButton />
-      <div className="hm-body">
+      <main className="hm-body">
         <div className="mx-auto hm-home-container">
           <div className="hm-name-container">
             <h1 className="hm-name">{name}</h1>
@@ -38,7 +38,7 @@ function Home() {
             </a>
           </HmSparkles>
         </div>
-      </div>
+      </main>
       <HmFooter />
     </div>
   );
