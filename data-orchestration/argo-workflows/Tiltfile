@@ -1,0 +1,25 @@
+# The CRDs are too large for k8s_yaml ("Request entity too large")
+local_resource(
+    "argo-workflows",
+    cmd="kubectl apply --server-side --kustomize=kubernetes/argo-workflows && kubectl --namespace=argo rollout status deployment --timeout=10m",
+    deps=["kubernetes/argo-workflows"],
+    labels=["argo-workflows"],
+)
+local_resource(
+    "argo-server",
+    serve_cmd="kubectl --namespace=argo port-forward service/argo-server 2746:2746",
+    links=["https://localhost:2746"],
+    labels=["argo-workflows"],
+    resource_deps=["argo-workflows"],
+)
+
+# Used by the workflows, which `just` submits, so docker_build cannot inject them
+for image in ["digit-classifier", "cycle-counter", "flight-inspector"]:
+    local_resource(
+        image,
+        cmd="docker build --tag=hm-{image}:local {image} && kind load docker-image hm-{image}:local --name=hm-argo-workflows".format(image=image),
+        deps=[image],
+        ignore=["**/.venv", "**/target", "**/__pycache__", "**/.pytest_cache"],
+        labels=["images"],
+        allow_parallel=True,
+    )
