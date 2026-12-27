@@ -1,18 +1,4 @@
-const initializeTheme = () => {
-  try {
-    const themeStorageString = localStorage.getItem('theme-storage');
-    if (themeStorageString) {
-      const themeStorage = JSON.parse(themeStorageString);
-      if (themeStorage.state?.theme) {
-        return themeStorage.state.theme;
-      }
-    }
-  } catch (error) {
-    console.error('Failed to initialize theme from localStorage:', error);
-  }
-  return 'light';
-};
-
-const initialTheme = initializeTheme();
+// Set by the script in index.html before the first paint
+const initialTheme = document.documentElement.classList.contains('dark') ? 'dark' : 'light';
 
 export default initialTheme;
