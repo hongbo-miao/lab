@@ -6,6 +6,9 @@
 mod app;
 #[cfg(test)]
 mod app_test;
+mod error_tracking;
+#[cfg(test)]
+mod error_tracking_test;
 mod metrics;
 mod security_headers;
 
@@ -21,6 +24,13 @@ use crate::metrics::RequestMetrics;
 #[tokio::main]
 async fn main() -> Result<()> {
     tracing_subscriber::fmt().init();
+    let _sentry = error_tracking::init();
+    run().await.inspect_err(|error| {
+        sentry::integrations::anyhow::capture_anyhow(error);
+    })
+}
+
+async fn run() -> Result<()> {
     let port: u16 = match std::env::var("PORT") {
         Ok(port) => port.parse().context("PORT must be a valid port number")?,
         Err(_) => 58136,

@@ -9,6 +9,7 @@ use axum::routing::get;
 use axum::{Router, middleware};
 use tower_http::services::ServeDir;
 
+use crate::error_tracking::report_errors;
 use crate::metrics::{RequestMetrics, record_request};
 use crate::security_headers::{CspNonce, add_security_headers};
 
@@ -61,6 +62,7 @@ pub fn create_app(public_path: &Path, request_metrics: RequestMetrics) -> Result
         // Added after the metrics layer, so health checks are not counted
         .route("/health", get(|| async { "ok" }))
         .layer(middleware::from_fn(add_security_headers))
+        .layer(middleware::from_fn(report_errors))
         .with_state(Arc::from(index_html));
     Ok(app)
 }
