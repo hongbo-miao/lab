@@ -100,5 +100,5 @@ module "cloudflare_tunnel_hm" {
 }
 
 output "plan_check_test" {
-  value = local.does_not_exist
+  value = "test"
 }
