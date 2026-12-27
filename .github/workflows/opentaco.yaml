@@ -1,0 +1,70 @@
+---
+name: OpenTaco
+run-name: ${{ inputs.run_name }}
+
+'on':
+  workflow_dispatch:
+    inputs:
+      spec:
+        required: true
+        type: string
+      run_name:
+        required: false
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  check-pull-request:
+    name: Check Pull Request
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 5
+    permissions:
+      pull-requests: read
+    steps:
+      # Keep code from forks away from the secrets
+      - name: Allow only plans of pull requests from this repository
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          job=$(jq --exit-status --compact-output '.inputs.spec | fromjson | .job' "$GITHUB_EVENT_PATH")
+          jq --exit-status '.commands == ["digger plan"]' <<< "$job"
+          pull_request_number=$(jq --exit-status '.pullRequestNumber | numbers' <<< "$job")
+          commit=$(jq --exit-status --raw-output '.commit | strings' <<< "$job")
+          gh api "repos/$GITHUB_REPOSITORY/pulls/$pull_request_number" > pull-request.json
+          jq --exit-status --arg repository "$GITHUB_REPOSITORY" --arg commit "$commit" \
+            '.head.repo.full_name == $repository and .head.sha == $commit' pull-request.json
+
+  plan:
+    name: Plan
+    needs: check-pull-request
+    runs-on: ubuntu-26.04
+    environment: opentofu-plan
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      pull-requests: write
+      statuses: write
+    steps:
+      - name: Mask OpenTaco job tokens
+        run: |
+          jq --raw-output '.inputs.spec | fromjson | .. | .backend_job_token? // empty | select(. != "") | "::add-mask::\(.)"' "$GITHUB_EVENT_PATH"
+      - name: Set up R2 credentials
+        env:
+          R2_ACCESS_KEY_ID: ${{ secrets.OPENTOFU_STATE_READ_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.OPENTOFU_STATE_READ_SECRET_ACCESS_KEY }}
+        run: |
+          mkdir -p ~/.aws
+          (umask 077; printf '[cloudflare-r2]\naws_access_key_id = %s\naws_secret_access_key = %s\n' "$R2_ACCESS_KEY_ID" "$R2_SECRET_ACCESS_KEY" > ~/.aws/credentials)
+      - name: Plan
+        uses: diggerhq/digger@46af362b7c55047899dfa0cbc29f746d29f3daf0 # v0.6.157
+        with:
+          digger-spec: ${{ inputs.spec }}
+          digger-version: v0.6.157
+          setup-opentofu: true
+          opentofu-version: 1.13.13
+        env:
+          GITHUB_CONTEXT: ${{ toJson(github) }}
+          GITHUB_TOKEN: ${{ github.token }}
+          TF_VAR_cloudflare_api_token: ${{ secrets.CLOUDFLARE_READ_API_TOKEN }}
