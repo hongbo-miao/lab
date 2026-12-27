@@ -23,7 +23,18 @@ It needs Linux and an NVIDIA GPU, because Isaac Lab practices on 4,096 tables at
 
 ## Results
 
-The Isaac Lab run is in progress.
+The friction measured from the five videos was 0.175, and the hidden one is 0.17. A puck counts as on target when its center stops within 5 cm of the target's center:
+
+| Friction in training | Pucks on target in the "real" world | Typical miss (median) |
+| --- | --- | --- |
+| Guessed (0.35) | 0 of 100 | 35.5 cm |
+| Randomized over a wide range (0.1 to 0.5) | 0 of 100 | 21.6 cm |
+| Measured | 51 of 100 | 4.9 cm |
+| Measured, and everything else randomized | 73 of 100 | 4.3 cm |
+
+Each row is one training with one random seed. A training took about 7 minutes on one NVIDIA RTX PRO 6000.
+
+Most of the remaining misses come from the measurement, which is 3% off: the pucks stop a few centimeters too far. When the "real" friction is set to the measured 0.175, the last policy puts 94% of 1,000 pucks on target instead of 72%.
 
 ## How It Works
 
@@ -45,7 +56,7 @@ The policy is a small network. It sees where the puck, the hand and the target a
 
 ### 3. Domain Randomization
 
-Friction is only one difference between the two worlds. The real camera is 0.04 seconds late, and at 1.5 m/s the puck has moved 6 cm by then. A policy that has only practiced with a perfect camera lets go at the wrong moment.
+Friction is only one difference between the two worlds. The real camera is 0.04 seconds late, and at 1.5 m/s the puck has moved 6 cm by then. A policy that has only practiced with a perfect camera steers too late, and its pucks stop about 4 cm to the side.
 
 Randomization is the answer for everything that was not measured. Each of the 4,096 tables gets a different puck weight, motor strength, camera error and camera delay, so the policy learns to push in a way that works for all of them.
 
