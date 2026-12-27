@@ -98,3 +98,7 @@ module "cloudflare_tunnel_hm" {
   account_id = var.cloudflare_account_id
   name       = "hm-tunnel"
 }
+
+output "plan_check_test" {
+  value = local.does_not_exist
+}
