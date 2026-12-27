@@ -12,7 +12,7 @@ projects:
     opentofu: true
     workflow: plan-only
     workflow_file: opentaco.yaml
-    drift_detection: false
+    drift_detection: true
 workflows:
   plan-only:
     plan:
