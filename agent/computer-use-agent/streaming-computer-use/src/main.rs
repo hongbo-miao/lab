@@ -12,6 +12,7 @@ mod question;
 mod video;
 #[cfg_attr(not(target_os = "macos"), path = "vision_model_stub.rs")]
 mod vision_model;
+mod waiting;
 mod watcher;
 mod window;
 

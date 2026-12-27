@@ -19,6 +19,8 @@ pub struct Options {
     pub move_early: bool,
     /// Start moving to the place that changed, before the model looks
     pub move_at_once: bool,
+    /// Let the computer side notice a change on its own screen and start moving, without the network
+    pub reflex: bool,
     /// Only show the model the part of the screen that changed
     pub look_at_change: bool,
     /// Guess the answer from past answers, so that the model only has to check it
@@ -31,7 +33,9 @@ pub const EVERYTHING: Options = Options {
     skip_certain_text: false,
     // The mouse is already moving
     move_early: false,
-    move_at_once: true,
+    // The reflex is even earlier
+    move_at_once: false,
+    reflex: true,
     look_at_change: true,
     guess_answer: true,
 };
@@ -41,6 +45,7 @@ const WATCH: Options = Options {
     skip_certain_text: false,
     move_early: false,
     move_at_once: false,
+    reflex: false,
     look_at_change: false,
     guess_answer: false,
 };
@@ -66,7 +71,7 @@ const FORM_BASELINE: FormOptions = FormOptions {
 };
 
 /// To try an idea, add an option above and a line here. The others are compared with the first one.
-const SQUARE_EXPERIMENTS: [(&str, Options); 8] = [
+const SQUARE_EXPERIMENTS: [(&str, Options); 9] = [
     ("watch", WATCH),
     (
         "wait",
@@ -93,6 +98,13 @@ const SQUARE_EXPERIMENTS: [(&str, Options); 8] = [
         "move-at-once",
         Options {
             move_at_once: true,
+            ..WATCH
+        },
+    ),
+    (
+        "reflex",
+        Options {
+            reflex: true,
             ..WATCH
         },
     ),
@@ -238,11 +250,11 @@ fn evaluate_form(model: &mut VisionModel, experiments: &[(&str, FormOptions)]) -
 }
 
 fn evaluate_model(model: &mut VisionModel, experiments: &[(&str, Options)]) -> Result<()> {
-    println!("The model alone, on every position of the square:\n");
+    println!("The model alone, with the square in every cell of the grid, and then anywhere:\n");
     println!(
-        "| Experiment | Look | Read | Write | Total | Hits | Median distance from the middle |"
+        "| Experiment | Square | Look | Read | Write | Total | Hits | Median distance from the middle |"
     );
-    println!("| --- | --- | --- | --- | --- | --- | --- |");
+    println!("| --- | --- | --- | --- | --- | --- | --- | --- |");
     let mut tested_options = vec![];
     for (name, options) in experiments {
         // The other options do not change what the model does
@@ -255,24 +267,29 @@ fn evaluate_model(model: &mut VisionModel, experiments: &[(&str, Options)]) -> R
             continue;
         }
         tested_options.push(model_options);
-        let ModelResult {
-            looks,
-            reads,
-            writes,
-            totals,
-            mut distances,
-            hit_count,
-        } = model_test::run(model, *options, 0)?;
-        distances.sort_by(f64::total_cmp);
-        println!(
-            "| {name} | {:.0} ms | {:.0} ms | {:.0} ms | {:.0} ms | {hit_count}/{} | {:.1} px |",
-            median_ms(looks),
-            median_ms(reads),
-            median_ms(writes),
-            median_ms(totals),
-            distances.len(),
-            distances[distances.len() / 2],
-        );
+        for (place, corners) in [
+            ("in a cell", model_test::cell_corners(0)),
+            ("anywhere", model_test::random_corners(0)),
+        ] {
+            let ModelResult {
+                looks,
+                reads,
+                writes,
+                totals,
+                mut distances,
+                hit_count,
+            } = model_test::run(model, *options, &corners)?;
+            distances.sort_by(f64::total_cmp);
+            println!(
+                "| {name} | {place} | {:.0} ms | {:.0} ms | {:.0} ms | {:.0} ms | {hit_count}/{} | {:.1} px |",
+                median_ms(looks),
+                median_ms(reads),
+                median_ms(writes),
+                median_ms(totals),
+                distances.len(),
+                distances[distances.len() / 2],
+            );
+        }
     }
     Ok(())
 }
@@ -286,14 +303,17 @@ fn evaluate_live(model: &mut VisionModel, experiments: &[(&str, Options)]) -> Re
     }
 
     println!("\nClicking a moving square, over the simulated network:\n");
-    println!("| Experiment | Square moves to click | Compared | Clicks on the old place | Hits |");
-    println!("| --- | --- | --- | --- | --- |");
+    println!(
+        "| Experiment | Square moves to click | Compared | Model's click arrives | Clicks on the old place | Hits |"
+    );
+    println!("| --- | --- | --- | --- | --- | --- |");
     let mut baseline = None;
     for ((name, _), results) in experiments.iter().zip(results) {
         let elapsed = median_ms(results.iter().map(|result| result.elapsed).collect());
         println!(
-            "| {name} | {elapsed:.0} ms | {:+.0} ms | {} | {}/{} |",
+            "| {name} | {elapsed:.0} ms | {:+.0} ms | {:.0} ms | {} | {}/{} |",
             elapsed - *baseline.get_or_insert(elapsed),
+            median_ms(results.iter().map(|result| result.answered_after).collect()),
             results
                 .iter()
                 .map(|result| result.old_place_click_count)

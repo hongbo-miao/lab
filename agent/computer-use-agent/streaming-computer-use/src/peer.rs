@@ -15,18 +15,20 @@ use str0m::{Candidate, Event, Input, Output, Rtc};
 const ONE_WAY_DELAY: Duration = Duration::from_millis(20);
 const BYTES_PER_SECOND: f64 = 20_000_000.0 / 8.0;
 /// How often to look for something new to send
-const POLL_INTERVAL: Duration = Duration::from_millis(1);
+const POLL_INTERVAL: Duration = Duration::from_micros(200);
 const PACKET_SIZE: usize = 2000;
 
 pub enum Outgoing {
-    Video(Vec<u8>),
+    /// The frame, and when it was filmed
+    Video(Vec<u8>, u64),
     Text(String),
     Close,
 }
 
 pub enum Incoming {
     Open,
-    Video(Vec<u8>),
+    /// The frame, and when it was filmed
+    Video(Vec<u8>, u64),
     Text(String),
     KeyframeRequest,
 }
@@ -45,7 +47,6 @@ pub struct Peer {
     channel: Option<ChannelId>,
     delayed_packets: VecDeque<DelayedPacket>,
     link_is_free_at: Instant,
-    started_at: Instant,
 }
 
 impl Peer {
@@ -61,7 +62,6 @@ impl Peer {
             channel: None,
             delayed_packets: VecDeque::new(),
             link_is_free_at: now,
-            started_at: now,
         })
     }
 
@@ -92,7 +92,7 @@ impl Peer {
 
             if let Ok(message) = outgoing.try_recv() {
                 match message {
-                    Outgoing::Video(data) => self.write_video(data)?,
+                    Outgoing::Video(data, time) => self.write_video(data, time)?,
                     Outgoing::Text(text) => self.write_text(&text)?,
                     Outgoing::Close => return Ok(()),
                 }
@@ -147,7 +147,7 @@ impl Peer {
                     on_incoming(Incoming::Text(String::from_utf8(message.data.to_vec())?))?;
                 }
                 Output::Event(Event::MediaData(media)) => {
-                    on_incoming(Incoming::Video(media.data.to_vec()))?;
+                    on_incoming(Incoming::Video(media.data.to_vec(), media.time.numer()))?;
                 }
                 Output::Event(Event::KeyframeRequest(_)) => {
                     on_incoming(Incoming::KeyframeRequest)?;
@@ -167,7 +167,7 @@ impl Peer {
         Ok(())
     }
 
-    fn write_video(&mut self, data: Vec<u8>) -> Result<()> {
+    fn write_video(&mut self, data: Vec<u8>, time: u64) -> Result<()> {
         let video = self.video.context("this side does not send video")?;
         let writer = self.rtc.writer(video).context("the video is not ready")?;
         let payload_type = writer
@@ -175,9 +175,12 @@ impl Peer {
             .find(|params| params.spec().codec == Codec::H264)
             .context("H.264 is not supported")?
             .pt();
-        let now = Instant::now();
-        let time = MediaTime::from_90khz((now - self.started_at).as_micros() as u64 * 9 / 100);
-        writer.write(payload_type, now, time, data)?;
+        writer.write(
+            payload_type,
+            Instant::now(),
+            MediaTime::from_90khz(time),
+            data,
+        )?;
         Ok(())
     }
 
