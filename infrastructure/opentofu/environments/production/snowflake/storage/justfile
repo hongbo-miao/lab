@@ -1,4 +1,7 @@
 initialize:
+    tofu init -upgrade
+
+initialize-without-backend:
     tofu init -backend=false -upgrade
 
 plan:
