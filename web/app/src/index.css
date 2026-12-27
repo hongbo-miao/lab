@@ -35,11 +35,10 @@ body {
 
 .dark {
   --neon-pink: #ff2d95;
-  --neon-cyan: #00e5ff;
   --neon-violet: #a855f7;
 }
 
 .dark body {
   --gray: #d8c7ff;
-  --black: #e6fcff;
+  --black: #f6edff;
 }

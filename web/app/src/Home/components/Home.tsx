@@ -4,7 +4,6 @@ import { ThemeToggleButton } from '@/Home/components/ThemeToggleButton';
 import config from '@/config';
 import HmAudioPlayer from '@/shared/components/AudioPlayer';
 import HmSparkles from '@/shared/components/Sparkles';
-import '@fontsource/sacramento/latin-400.css';
 import '@/Home/components/Home.css';
 
 function Home() {

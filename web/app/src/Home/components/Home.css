@@ -22,6 +22,7 @@
 }
 
 .hm-name {
+  margin-bottom: 10px;
   font-size: 45px;
   font-weight: 700;
   color: hsl(221deg 14% 21% / 100%);
@@ -63,10 +64,11 @@
 
 .hm-bio-container {
   display: flex;
-  font-family: Sacramento, cursive;
-  font-size: 2.8rem;
-  line-height: 1.4;
+  margin-right: 3px;
+  font-size: 1.5rem;
+  line-height: 1.5;
   color: var(--black);
+  letter-spacing: 4.46px;
   white-space: nowrap;
 }
 
@@ -84,9 +86,9 @@
 
 .dark .hm-bio {
   text-shadow:
-    0 0 3px var(--neon-cyan),
-    0 0 10px var(--neon-cyan),
-    0 0 24px var(--neon-cyan);
+    0 0 3px var(--neon-violet),
+    0 0 10px var(--neon-violet),
+    0 0 24px var(--neon-violet);
 }
 
 .hm-bio:hover,
