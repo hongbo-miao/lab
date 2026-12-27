@@ -14,7 +14,8 @@ jobs:
     runs-on: ubuntu-26.04-arm
     environment:
       name: production
-      url: https://www.hongbomiao.com
+      # Render records the real deployment
+      deployment: false
     timeout-minutes: 30
     steps:
       - name: Checkout

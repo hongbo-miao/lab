@@ -125,7 +125,24 @@ module "github_repository_environment_opentofu_apply" {
   deployment_branches = ["main"]
 }
 
-# Releases, deployments and published Docker images run only from main
+# Published Docker images and releases run only from main
+module "github_repository_environment_docker_publish" {
+  source              = "../../../modules/github/repository_environment"
+  repository          = module.github_repository_lab.name
+  name                = "docker-publish"
+  can_admins_bypass   = false
+  deployment_branches = ["main"]
+}
+
+module "github_repository_environment_release" {
+  source              = "../../../modules/github/repository_environment"
+  repository          = module.github_repository_lab.name
+  name                = "release"
+  can_admins_bypass   = false
+  deployment_branches = ["main"]
+}
+
+# Holds the Render deploy hook and the badge token
 module "github_repository_environment_production" {
   source              = "../../../modules/github/repository_environment"
   repository          = module.github_repository_lab.name
