@@ -117,11 +117,6 @@ module "github_repository_environment_opentofu_apply" {
   deployment_branches = ["main"]
 }
 
-import {
-  to = module.github_repository_environment_production.github_repository_environment.main
-  id = "${module.github_repository_lab.name}:production"
-}
-
 # Releases, deployments and published Docker images run only from main
 module "github_repository_environment_production" {
   source              = "../../../modules/github/repository_environment"
