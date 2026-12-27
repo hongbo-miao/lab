@@ -5,25 +5,25 @@ module "github_repository_lab" {
   visibility  = "public"
   topics = [
     "aerospace",
-    "autonomy",
+    "ai-agents",
+    "autonomous-driving",
+    "cfd",
     "cloud-native",
-    "computational-fluid-dynamics",
     "computer-vision",
     "embedded",
     "graphql",
-    "high-performance-computing",
+    "hpc",
     "infrastructure-as-code",
     "kubernetes",
     "llm",
     "machine-learning",
     "matlab",
     "mlops",
-    "multi-cluster",
     "neural-network",
+    "reinforcement-learning",
     "robotics",
     "rust",
-    "service-mesh",
-    "transformer",
+    "transformers",
   ]
   has_issues                      = true
   has_discussions                 = true
@@ -46,10 +46,10 @@ module "github_repository_ruleset_main" {
   included_refs = ["refs/heads/main"]
   bypass_actors = [
     {
-      # Repository admin
+      # Repository admin, who can force a merge but not push to main
       actor_id    = 5
       actor_type  = "RepositoryRole"
-      bypass_mode = "always"
+      bypass_mode = "pull_request"
     }
   ]
   deletion                = true
@@ -113,6 +113,20 @@ module "github_repository_environment_opentofu_apply" {
   source              = "../../../modules/github/repository_environment"
   repository          = module.github_repository_lab.name
   name                = "opentofu-apply"
+  can_admins_bypass   = false
+  deployment_branches = ["main"]
+}
+
+import {
+  to = module.github_repository_environment_production.github_repository_environment.main
+  id = "${module.github_repository_lab.name}:production"
+}
+
+# Releases, deployments and published Docker images run only from main
+module "github_repository_environment_production" {
+  source              = "../../../modules/github/repository_environment"
+  repository          = module.github_repository_lab.name
+  name                = "production"
   can_admins_bypass   = false
   deployment_branches = ["main"]
 }
