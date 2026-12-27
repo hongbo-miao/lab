@@ -1,3 +1,3 @@
-output "slug" {
-  value = sentry_project.main.slug
+output "internal_id" {
+  value = sentry_project.main.internal_id
 }
