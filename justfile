@@ -539,6 +539,7 @@ static-type-check-opentofu:
     cd infrastructure/opentofu/environments/production/nebius/kubernetes && just static-type-check-opentofu
     cd infrastructure/opentofu/environments/production/nebius/network && just static-type-check-opentofu
     cd infrastructure/opentofu/environments/production/nebius/storage && just static-type-check-opentofu
+    cd infrastructure/opentofu/environments/production/posthog && just static-type-check-opentofu
     cd infrastructure/opentofu/environments/production/snowflake/account && just static-type-check-opentofu
     cd infrastructure/opentofu/environments/production/snowflake/general && just static-type-check-opentofu
     cd infrastructure/opentofu/environments/production/snowflake/storage && just static-type-check-opentofu

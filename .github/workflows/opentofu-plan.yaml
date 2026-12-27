@@ -69,3 +69,4 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
           TF_VAR_cloudflare_api_token: ${{ secrets.CLOUDFLARE_READ_API_TOKEN }}
           TF_VAR_grafana_cloud_service_account_token: ${{ secrets.GRAFANA_CLOUD_READ_SERVICE_ACCOUNT_TOKEN }}
+          TF_VAR_posthog_service_account_api_key: ${{ secrets.POSTHOG_READ_SERVICE_ACCOUNT_API_KEY }}

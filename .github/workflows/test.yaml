@@ -286,6 +286,9 @@ jobs:
             opentofu-production-nebius-storage:
               - 'infrastructure/opentofu/environments/production/nebius/storage/**'
               - 'infrastructure/opentofu/modules/**'
+            opentofu-production-posthog:
+              - 'infrastructure/opentofu/environments/production/posthog/**'
+              - 'infrastructure/opentofu/modules/**'
             opentofu-production-snowflake-account:
               - 'infrastructure/opentofu/environments/production/snowflake/account/**'
               - 'infrastructure/opentofu/modules/**'
@@ -1003,6 +1006,7 @@ jobs:
       opentofu-production-nebius-kubernetes: ${{ steps.filter.outputs.opentofu-production-nebius-kubernetes }}
       opentofu-production-nebius-network: ${{ steps.filter.outputs.opentofu-production-nebius-network }}
       opentofu-production-nebius-storage: ${{ steps.filter.outputs.opentofu-production-nebius-storage }}
+      opentofu-production-posthog: ${{ steps.filter.outputs.opentofu-production-posthog }}
       opentofu-production-snowflake-account: ${{ steps.filter.outputs.opentofu-production-snowflake-account }}
       opentofu-production-snowflake-data: ${{ steps.filter.outputs.opentofu-production-snowflake-data }}
       opentofu-production-snowflake-general: ${{ steps.filter.outputs.opentofu-production-snowflake-general }}
@@ -1427,6 +1431,7 @@ jobs:
       opentofu-production-nebius-kubernetes: ${{ needs.detect-changes.outputs.opentofu-production-nebius-kubernetes == 'true' }}
       opentofu-production-nebius-network: ${{ needs.detect-changes.outputs.opentofu-production-nebius-network == 'true' }}
       opentofu-production-nebius-storage: ${{ needs.detect-changes.outputs.opentofu-production-nebius-storage == 'true' }}
+      opentofu-production-posthog: ${{ needs.detect-changes.outputs.opentofu-production-posthog == 'true' }}
       opentofu-production-snowflake-account: ${{ needs.detect-changes.outputs.opentofu-production-snowflake-account == 'true' }}
       opentofu-production-snowflake-data: ${{ needs.detect-changes.outputs.opentofu-production-snowflake-data == 'true' }}
       opentofu-production-snowflake-general: ${{ needs.detect-changes.outputs.opentofu-production-snowflake-general == 'true' }}
