@@ -21,3 +21,7 @@ variable "proxied" {
   type    = bool
   default = false
 }
+variable "comment" {
+  type    = string
+  default = null
+}

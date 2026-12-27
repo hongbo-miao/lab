@@ -14,4 +14,5 @@ resource "cloudflare_dns_record" "main" {
   type    = var.type
   content = var.content
   proxied = var.proxied
+  comment = var.comment
 }
