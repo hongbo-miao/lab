@@ -31,7 +31,7 @@ class TestTrcUtil:
         TrcUtil.process_file(
             trc_path,
             {"bms": dbc},
-            {"1": {"can_logger_channel_id": "1", "type": "bms", "id": "1"}},
+            {"0": {"can_logger_channel_id": "0", "type": "bms", "id": "1"}},
             tmp_path,
             buffer_size=10,
             parquet_compression_method="zstd",
