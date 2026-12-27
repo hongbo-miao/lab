@@ -116,16 +116,21 @@ async fn test_requests_are_counted_by_route() {
 }
 
 #[tokio::test]
-async fn test_page_views_are_counted_by_country_and_visitor_type() {
+async fn test_page_views_are_counted_by_visitor() {
     let (server, meter_provider, exporter) = create_metric_server();
 
-    let browser = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) Chrome/150.0.0.0 Safari/537.36";
+    let mac = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) Chrome/150.0.0.0 Safari/537.36";
+    let iphone = "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) Version/26.0 Mobile/15E148 Safari/604.1";
+    let windows =
+        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/150.0.0.0 Safari/537.36 Edg/150.0.0.0";
     let bot = "Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)";
     for (path, country, user_agent) in [
-        ("/", "US", browser),
+        ("/", "US", mac),
+        ("/", "DE", iphone),
+        ("/", "DE", windows),
         ("/", "US", bot),
         ("/", "not a country", "curl/8.0.0"),
-        ("/robots.txt", "US", browser),
+        ("/robots.txt", "US", mac),
     ] {
         server
             .get(path)
@@ -146,7 +151,7 @@ async fn test_page_views_are_counted_by_country_and_visitor_type() {
                 .attributes()
                 .map(|attribute| attribute.value.to_string())
                 .collect();
-            values.sort();
+            values.sort_unstable();
             (values.join(" "), point.value())
         })
         .collect();
@@ -154,8 +159,10 @@ async fn test_page_views_are_counted_by_country_and_visitor_type() {
     assert_eq!(
         page_views,
         [
+            ("Chrome Mac US human".to_owned(), 1),
+            ("DE Edge Windows human".to_owned(), 1),
+            ("DE Safari human iPhone".to_owned(), 1),
             ("US bot".to_owned(), 1),
-            ("US human".to_owned(), 1),
             ("XX bot".to_owned(), 1),
         ]
     );
