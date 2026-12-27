@@ -14,8 +14,8 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  detect-drift-cloudflare:
-    name: Detect Drift (production-cloudflare)
+  detect-drift-opentaco:
+    name: Detect Drift (production-cloudflare, production-grafana-cloud)
     # Only main describes what should be live
     if: ${{ github.ref == 'refs/heads/main' }}
     runs-on: ubuntu-26.04
@@ -47,12 +47,16 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
           INPUT_DRIFT_GITHUB_ISSUES: 'true'
           TF_VAR_cloudflare_api_token: ${{ secrets.CLOUDFLARE_READ_API_TOKEN }}
+          TF_VAR_grafana_cloud_service_account_token: ${{ secrets.GRAFANA_CLOUD_READ_SERVICE_ACCOUNT_TOKEN }}
+          TF_VAR_grafana_cloud_username: ${{ secrets.GRAFANA_CLOUD_USERNAME }}
       # OpenTaco also succeeds when the plan fails, for example with an expired token
-      - name: Check that the plan succeeded
-        working-directory: infrastructure/opentofu/environments/production/cloudflare
+      - name: Check that the plans succeeded
+        working-directory: infrastructure/opentofu/environments/production
         shell: bash
         run: |
-          tofu show -json hongbo-miao-lab-production-cloudflare.tfplan | jq --exit-status '.errored == false'
+          for environment in cloudflare grafana-cloud; do
+            tofu -chdir="$environment" show -json "hongbo-miao-lab-production-$environment.tfplan" | jq --exit-status '.errored == false'
+          done
 
   # Runs without OpenTaco to keep the admin token away from it
   detect-drift-github:
