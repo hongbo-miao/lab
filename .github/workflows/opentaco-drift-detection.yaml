@@ -1,0 +1,47 @@
+---
+name: OpenTaco Drift Detection
+
+'on':
+  schedule:
+    - cron: 41 13 * * *
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: opentaco-drift-detection
+  cancel-in-progress: false
+
+jobs:
+  detect-drift:
+    name: Detect Drift
+    # Only main describes what should be live
+    if: ${{ github.ref == 'refs/heads/main' }}
+    runs-on: ubuntu-26.04
+    environment: opentofu-plan
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - name: Set up R2 credentials
+        env:
+          R2_ACCESS_KEY_ID: ${{ secrets.OPENTOFU_STATE_READ_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.OPENTOFU_STATE_READ_SECRET_ACCESS_KEY }}
+        run: |
+          mkdir -p ~/.aws
+          (umask 077; printf '[cloudflare-r2]\naws_access_key_id = %s\naws_secret_access_key = %s\n' "$R2_ACCESS_KEY_ID" "$R2_SECRET_ACCESS_KEY" > ~/.aws/credentials)
+      - name: Detect drift
+        uses: diggerhq/digger@46af362b7c55047899dfa0cbc29f746d29f3daf0 # v0.6.157
+        with:
+          mode: drift-detection
+          no-backend: true
+          digger-version: v0.6.157
+          setup-opentofu: true
+          opentofu-version: 1.13.13
+        env:
+          GITHUB_CONTEXT: ${{ toJson(github) }}
+          GITHUB_TOKEN: ${{ github.token }}
+          INPUT_DRIFT_GITHUB_ISSUES: 'true'
+          TF_VAR_cloudflare_api_token: ${{ secrets.CLOUDFLARE_READ_API_TOKEN }}
