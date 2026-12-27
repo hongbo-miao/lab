@@ -1,3 +1,4 @@
+import { IconSparkles, IconWand } from '@tabler/icons-react';
 import springWaltzMp3 from '@/Home/audio/spring-waltz.mp3';
 import HmFooter from '@/Home/components/Footer';
 import { ThemeToggleButton } from '@/Home/components/ThemeToggleButton';
@@ -24,7 +25,9 @@ function Home() {
           </div>
           <HmSparkles>
             <a className="hm-bio-container" href={config.githubUrl} target="_blank" rel="noopener noreferrer">
+              <IconWand className="hm-bio-icon" size={28} stroke={1.75} aria-hidden="true" />
               <div className="hm-bio">{bio}</div>
+              <IconSparkles className="hm-bio-icon" size={28} stroke={1.75} aria-hidden="true" />
             </a>
           </HmSparkles>
         </div>
