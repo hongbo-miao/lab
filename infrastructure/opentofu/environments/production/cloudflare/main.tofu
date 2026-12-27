@@ -44,7 +44,6 @@ module "cloudflare_dns_record_spf" {
 module "cloudflare_dns_record_site_verification" {
   source = "../../../modules/cloudflare/dns_record"
   for_each = {
-    brave     = "brave-ledger-verification=abee34beaa336616a0e8c5770a2513a97357148b125446fe59ccd54eb7240a3b"
     keybase   = "keybase-site-verification=ujYfj5Z0WpLmSatQ7g1wV9BM2TXIfN-iEzzbLqK_E5o"
     pinterest = "pinterest-site-verification=3dffcc67db8327b54bc5977b41934d82"
   }
