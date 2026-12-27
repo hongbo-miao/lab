@@ -306,6 +306,7 @@ lint-rust-rustfmt:
     cd data-processing/pulsar/audio-stream/grpc-server && just lint-rust-rustfmt
     cd data-processing/pulsar/audio-stream/pulsar-livekit-bridge && just lint-rust-rustfmt
     cd data-processing/pulsar/sticky-telemetry-stream/sticky-telemetry-stream-mqtt-publisher && just lint-rust-rustfmt
+    cd data-orchestration/argo-workflows/cycle-counter && just lint-rust-rustfmt
     cd data-orchestration/temporal/api-server && just lint-rust-rustfmt
     cd data-storage/relate && just lint-rust-rustfmt
     cd data-transport/arrow-flight/arrow-flight-server && just lint-rust-rustfmt
@@ -324,6 +325,7 @@ lint-rust-rustfmt:
 
 lint-rust-rustfmt-fix:
     cd agent/model-context-protocol && just lint-rust-rustfmt-fix
+    cd data-orchestration/argo-workflows/cycle-counter && just lint-rust-rustfmt-fix
     cd api/api-rust && just lint-rust-rustfmt-fix
     cd api/foreign-function-interface/ffi-rust-calculator && just lint-rust-rustfmt-fix
     cd audio/inverse-text-normalization/hm-text-processing-rs && just lint-rust-rustfmt-fix
@@ -356,6 +358,7 @@ lint-rust-rustfmt-fix:
 
 lint-rust-clippy:
     cd agent/model-context-protocol && just lint-rust-clippy
+    cd data-orchestration/argo-workflows/cycle-counter && just lint-rust-clippy
     cd api/api-rust && just lint-rust-clippy
     cd api/foreign-function-interface/ffi-rust-calculator && just lint-rust-clippy
     cd audio/inverse-text-normalization/hm-text-processing-rs && just lint-rust-clippy
@@ -388,6 +391,7 @@ lint-rust-clippy:
 
 lint-rust-clippy-fix:
     cd agent/model-context-protocol && just lint-rust-clippy-fix
+    cd data-orchestration/argo-workflows/cycle-counter && just lint-rust-clippy-fix
     cd api/api-rust && just lint-rust-clippy-fix
     cd api/foreign-function-interface/ffi-rust-calculator && just lint-rust-clippy-fix
     cd audio/inverse-text-normalization/hm-text-processing-rs && just lint-rust-clippy-fix
@@ -599,6 +603,7 @@ static-type-check-python:
     uv run poe static-type-check-python --project=data-extraction/hm-mineru
     uv run poe static-type-check-python --project=data-extraction/hm-olmocr
     uv run poe static-type-check-python --project=data-orchestration/argo-workflows/digit-classifier
+    uv run poe static-type-check-python --project=data-orchestration/argo-workflows/flight-inspector
     uv run poe static-type-check-python --project=data-orchestration/hm-airflow
     uv run poe static-type-check-python --project=data-orchestration/hm-dbos
     uv run poe static-type-check-python --project=data-orchestration/hm-prefect/workflows/calculate

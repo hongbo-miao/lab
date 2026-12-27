@@ -1,0 +1,117 @@
+---
+apiVersion: argoproj.io/v1alpha1
+kind: Workflow
+metadata:
+  generateName: inspect-flights-
+spec:
+  entrypoint: main
+  arguments:
+    parameters:
+      - name: inspection-count
+        value: "8"
+  securityContext:
+    runAsNonRoot: true
+    runAsUser: 65532
+    seccompProfile:
+      type: RuntimeDefault
+  templates:
+    - name: main
+      dag:
+        tasks:
+          - name: process-aircraft
+            template: process-aircraft
+            arguments:
+              parameters:
+                - name: aircraft
+                  value: "{{item}}"
+            withItems: ["1", "2", "3", "4"]
+          - name: find-unusual-flights
+            template: find-unusual-flights
+            depends: process-aircraft
+
+    - name: process-aircraft
+      inputs:
+        parameters:
+          - name: aircraft
+      dag:
+        tasks:
+          - name: record
+            template: record
+            arguments:
+              parameters:
+                - name: aircraft
+                  value: "{{inputs.parameters.aircraft}}"
+          - name: count-cycles
+            template: count-cycles
+            depends: record
+            arguments:
+              parameters:
+                - name: aircraft
+                  value: "{{inputs.parameters.aircraft}}"
+              artifacts:
+                - name: recording
+                  from: "{{tasks.record.outputs.artifacts.recording}}"
+
+    # Stands in for the sensors of a real aircraft
+    - name: record
+      inputs:
+        parameters:
+          - name: aircraft
+      container:
+        image: hm-cycle-counter:local
+        command: [cycle-counter, record, "{{inputs.parameters.aircraft}}", /tmp/recording.bin]
+      outputs:
+        artifacts:
+          - name: recording
+            path: /tmp/recording.bin
+            archive:
+              none: {}
+
+    # Rust, because it reads every sample
+    - name: count-cycles
+      inputs:
+        parameters:
+          - name: aircraft
+        artifacts:
+          - name: recording
+            path: /tmp/recording.bin
+      container:
+        image: hm-cycle-counter:local
+        command:
+          - cycle-counter
+          - count
+          - "{{inputs.parameters.aircraft}}"
+          - /tmp/recording.bin
+          - /tmp/cycles.csv
+      outputs:
+        artifacts:
+          - name: cycles
+            path: /tmp/cycles.csv
+            s3:
+              key: "{{workflow.name}}/cycles/{{inputs.parameters.aircraft}}.csv"
+            archive:
+              none: {}
+
+    # Python, because it needs scikit-learn and Matplotlib
+    - name: find-unusual-flights
+      inputs:
+        artifacts:
+          # A folder with the files of all aircraft
+          - name: cycles
+            path: /tmp/cycles
+            s3:
+              key: "{{workflow.name}}/cycles"
+      container:
+        image: hm-flight-inspector:local
+        command:
+          - python
+          - src/find_unusual_flights.py
+          - /tmp/cycles
+          - /tmp/chart.png
+          - "{{workflow.parameters.inspection-count}}"
+      outputs:
+        artifacts:
+          - name: chart
+            path: /tmp/chart.png
+            archive:
+              none: {}
