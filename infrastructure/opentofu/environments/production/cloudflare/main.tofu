@@ -5,14 +5,14 @@ module "cloudflare_zone" {
 }
 
 # DNS
+# Reserved address that leads nowhere, so Cloudflare can redirect the apex domain to www
 module "cloudflare_dns_record_apex" {
-  source   = "../../../modules/cloudflare/dns_record"
-  for_each = var.cloudflare_apex_ipv4_addresses
-  zone_id  = module.cloudflare_zone.id
-  name     = var.cloudflare_domain
-  type     = "A"
-  content  = each.value
-  proxied  = true
+  source  = "../../../modules/cloudflare/dns_record"
+  zone_id = module.cloudflare_zone.id
+  name    = var.cloudflare_domain
+  type    = "A"
+  content = "192.0.2.1"
+  proxied = true
 }
 
 module "cloudflare_dns_record_www" {
