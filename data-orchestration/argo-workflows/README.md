@@ -14,14 +14,12 @@ This folder has three jobs, which are good reasons to use Argo Workflows and hav
 ## Setup
 
 ```sh
-brew install argo kind
+brew install argo kind tilt
 just kind-up
-just install
-just build-images
-just ui
+just tilt-up
 ```
 
-`just ui` keeps running, so use a second terminal for the examples. Open <https://localhost:2746> to watch the graphs. The browser warns about the certificate, because the server made its own.
+Tilt installs Argo Workflows, builds the images, and builds them again when their code changes. It keeps running, so use a second terminal for the examples. Wait until everything in Tilt is green, then open <https://localhost:2746> to watch the graphs. The browser warns about the certificate, because the server made its own.
 
 ## Example 1: Train a Model
 
