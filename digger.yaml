@@ -11,7 +11,7 @@ projects:
       - infrastructure/opentofu/modules/cloudflare/**
     opentofu: true
     workflow: plan-only
-    workflow_file: opentaco.yaml
+    workflow_file: opentofu-plan.yaml
     drift_detection: true
 workflows:
   plan-only:

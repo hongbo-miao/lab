@@ -1,5 +1,5 @@
 ---
-name: OpenTaco Drift Detection
+name: OpenTofu | Drift Detection
 
 'on':
   schedule:
