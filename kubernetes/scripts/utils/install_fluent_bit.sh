@@ -2,11 +2,13 @@
 set -e
 
 echo "# Install Fluent Bit"
-# https://docs.fluentbit.io/manual/installation/kubernetes
-kubectl create namespace logging
-kubectl apply --filename=https://raw.githubusercontent.com/fluent/fluent-bit-kubernetes-logging/master/fluent-bit-service-account.yaml
-kubectl apply --filename=https://raw.githubusercontent.com/fluent/fluent-bit-kubernetes-logging/master/fluent-bit-role-1.22.yaml
-kubectl apply --filename=https://raw.githubusercontent.com/fluent/fluent-bit-kubernetes-logging/master/fluent-bit-role-binding-1.22.yaml
-kubectl apply --filename=https://raw.githubusercontent.com/fluent/fluent-bit-kubernetes-logging/master/output/elasticsearch/fluent-bit-configmap.yaml
-kubectl apply --filename=kubernetes/manifests/fluent-bit
+# https://docs.fluentbit.io/manual/installation/downloads/kubernetes
+helm upgrade \
+  fluent-bit \
+  fluent-bit-collector \
+  --install \
+  --repo=https://fluent.github.io/helm-charts \
+  --namespace=hm-elastic \
+  --values=kubernetes/manifests/fluent-bit/helm/my-values.yaml
+# helm uninstall fluent-bit --namespace=hm-elastic
 echo "=================================================="

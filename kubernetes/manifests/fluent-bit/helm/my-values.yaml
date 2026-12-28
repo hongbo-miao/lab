@@ -1,0 +1,33 @@
+# https://github.com/fluent/helm-charts/blob/main/charts/fluent-bit-collector/values.yaml
+---
+env:
+  - name: ELASTICSEARCH_PASSWORD
+    valueFrom:
+      secretKeyRef:
+        name: hm-elasticsearch-es-elastic-user
+        key: elastic
+extraVolumes:
+  - name: elasticsearch-ca
+    secret:
+      secretName: hm-elasticsearch-es-http-certs-public
+extraVolumeMounts:
+  - name: elasticsearch-ca
+    mountPath: /elasticsearch-ca
+    readOnly: true
+tolerations:
+  - operator: Exists
+config:
+  pipeline:
+    outputs:
+      - name: es
+        match: "*"
+        host: hm-elasticsearch-es-http.hm-elastic.svc
+        port: 9200
+        http_user: elastic
+        http_passwd: ${ELASTICSEARCH_PASSWORD}
+        tls: true
+        tls.ca_file: /elasticsearch-ca/ca.crt
+        logstash_format: true
+        replace_dots: true
+        retry_limit: false
+        suppress_type_name: true
