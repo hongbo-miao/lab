@@ -1,19 +1,18 @@
 // https://eslint.org/docs/latest/use/configure/configuration-files
 
-import { fixupPluginRules } from '@eslint/compat';
+import { fixupConfigRules } from '@eslint/compat';
 import eslint from '@eslint/js';
-import typescriptEslintPlugin from '@typescript-eslint/eslint-plugin';
-import typescriptParser from '@typescript-eslint/parser';
-import airbnb from 'eslint-config-airbnb';
-import importPlugin from 'eslint-plugin-import';
+import { defineConfig } from 'eslint/config';
+import importXPlugin from 'eslint-plugin-import-x';
+import jestPlugin from 'eslint-plugin-jest';
 import prettierPluginRecommended from 'eslint-plugin-prettier/recommended';
 import reactPlugin from 'eslint-plugin-react';
+import reactHooksPlugin from 'eslint-plugin-react-hooks';
+import securityPlugin from 'eslint-plugin-security';
 import globals from 'globals';
+import typescriptEslint from 'typescript-eslint';
 
-/**
- * @type {Array<import('eslint').Linter.Config>}
- */
-export default [
+export default defineConfig([
   {
     // https://eslint.org/docs/latest/use/configure/ignore#the-eslintignore-file
     ignores: [
@@ -75,33 +74,29 @@ export default [
       'coverage',
     ],
   },
-  eslint.configs.recommended,
   {
-    files: ['**/*.{mjs,tsx}'],
+    files: ['**/*.{mjs,ts,tsx}'],
+    extends: [
+      eslint.configs.recommended,
+      typescriptEslint.configs.recommended,
+      importXPlugin.flatConfigs.recommended,
+      importXPlugin.flatConfigs.typescript,
+      jestPlugin.configs['flat/recommended'],
+      fixupConfigRules([reactPlugin.configs.flat.recommended, reactPlugin.configs.flat['jsx-runtime']]),
+      reactHooksPlugin.configs.flat.recommended,
+      securityPlugin.configs.recommended,
+    ],
     languageOptions: {
-      parser: typescriptParser,
-      parserOptions: {
-        ecmaVersion: 2024,
-        sourceType: 'module',
-        ecmaFeatures: {
-          jsx: true,
-        },
-      },
+      ecmaVersion: 'latest',
       globals: {
         ...globals.browser,
         ...globals.jest,
       },
     },
-    plugins: {
-      '@typescript-eslint': typescriptEslintPlugin,
-      import: importPlugin,
-      react: fixupPluginRules(reactPlugin),
-    },
     settings: {
-      'import/resolver': {
-        node: {
-          extensions: ['.mjs', '.tsx'],
-        },
+      // React Native ships Flow syntax that the TypeScript parser can't read
+      'import-x/ignore': ['node_modules/react-native/'],
+      'import-x/resolver': {
         typescript: {
           alwaysTryTypes: true,
           project: 'tsconfig.json',
@@ -112,10 +107,7 @@ export default [
       },
     },
     rules: {
-      ...typescriptEslintPlugin.configs.recommended.rules,
-      ...airbnb.rules,
-      ...reactPlugin.configs.recommended.rules,
-      'import/extensions': [
+      'import-x/extensions': [
         'error',
         'ignorePackages',
         {
@@ -123,16 +115,17 @@ export default [
           tsx: 'never',
         },
       ],
-      'import/no-extraneous-dependencies': [
+      'import-x/no-extraneous-dependencies': [
         'error',
         {
           devDependencies: true,
         },
       ],
-      'import/order': [
+      'import-x/no-named-as-default-member': 'off',
+      'import-x/order': [
         'error',
         {
-          // https://github.com/benmosher/eslint-plugin-import/blob/master/docs/rules/order.md#groups-array
+          // https://github.com/un-ts/eslint-plugin-import-x/blob/master/docs/rules/order.md#groups-array
           groups: ['builtin', 'external', 'parent', 'sibling', 'index'],
           alphabetize: {
             order: 'asc',
@@ -140,15 +133,17 @@ export default [
           'newlines-between': 'never',
         },
       ],
+      'jest/expect-expect': 'off',
       'multiline-comment-style': ['error', 'starred-block'],
       'react/jsx-filename-extension': [
-        1,
+        'error',
         {
           extensions: ['.tsx'],
         },
       ],
       'react/prop-types': 'off',
-      'react/react-in-jsx-scope': 'off',
+      'security/detect-non-literal-fs-filename': 'off',
+      'security/detect-object-injection': 'off',
       'spaced-comment': [
         'error',
         'always',
@@ -156,19 +151,9 @@ export default [
           markers: ['/'],
         },
       ],
-
-      // Note must disable the base rule as it can report incorrect errors
-      'no-use-before-define': 'off',
-      '@typescript-eslint/no-use-before-define': ['error'],
-      'no-shadow': 'off',
       '@typescript-eslint/no-shadow': 'error',
-    },
-  },
-  {
-    files: ['**/*.{ts,tsx}'],
-    rules: {
-      'prettier/prettier': 'error',
+      '@typescript-eslint/no-use-before-define': 'error',
     },
   },
   prettierPluginRecommended, // Make sure this is last
-];
+]);
