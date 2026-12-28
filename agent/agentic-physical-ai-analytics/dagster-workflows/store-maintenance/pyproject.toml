@@ -3,7 +3,7 @@ name = "agentic-physical-ai-analytics-store-maintenance"
 version = "1.0.0"
 requires-python = "==3.14.7"
 dependencies = [
-  "dagster-k8s==0.29.34",
+  "dagster-k8s==0.29.35",
   "dagster-postgres==0.29.34",
   "dagster==1.13.34",
   "pyarrow==26.0.1",
