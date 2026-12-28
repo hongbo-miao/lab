@@ -1350,16 +1350,6 @@ Some experiments go beyond what's practical in production. Take what works for y
 
 # 🐋 highlights
 
-## machine learning
-
-### DeepEval - LLM evaluation framework
-
-![DeepEval screenshot](https://github.com/user-attachments/assets/308dfd7b-4d0a-4228-ad9f-596cb4089911)
-
-### ComfyUI - node-based interface for diffusion model workflows
-
-![ComfyUI screenshot](https://github.com/user-attachments/assets/1c3e5b19-e261-48c9-94bf-6e8daedfece4)
-
 ## computer vision
 
 ### PyVista
