@@ -1350,16 +1350,6 @@ Some experiments go beyond what's practical in production. Take what works for y
 
 # 🐋 highlights
 
-## machine learning
-
-### DeepEval - LLM evaluation framework
-
-![DeepEval screenshot](https://github.com/user-attachments/assets/308dfd7b-4d0a-4228-ad9f-596cb4089911)
-
-### ComfyUI - node-based interface for diffusion model workflows
-
-![ComfyUI screenshot](https://github.com/user-attachments/assets/1c3e5b19-e261-48c9-94bf-6e8daedfece4)
-
 ## computer vision
 
 ### PyVista
@@ -1480,18 +1470,8 @@ The VHDL waveforms are displayed in GTKWave.
 
 ![VHDL screenshot](https://github.com/hongbo-miao/lab/assets/3375461/8bafe459-24f5-4751-bae5-5a2b97688f2f)
 
-### Poky - reference Linux distribution of the Yocto Project
-
-![Poky screenshot](https://github.com/hongbo-miao/lab/assets/3375461/fcb5650c-a33b-4564-ba9e-bca0a666b1a2)
-
 ## wireless
 
 ### SDR++ - software-defined radio receiver
 
 ![SDR++ screenshot](https://github.com/user-attachments/assets/d4cc0078-4aa5-4393-9842-a8ce688fca4b)
-
-## computing
-
-### Ray - distributed computing
-
-![Ray screenshot](https://github.com/hongbo-miao/lab/assets/3375461/a7d77743-2a96-4fb0-b075-d2ec48ab655a)
