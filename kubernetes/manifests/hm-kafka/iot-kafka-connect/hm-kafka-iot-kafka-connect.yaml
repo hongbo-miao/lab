@@ -1,5 +1,5 @@
 ---
-apiVersion: kafka.strimzi.io/v1beta2
+apiVersion: kafka.strimzi.io/v1
 kind: KafkaConnect
 metadata:
   name: hm-kafka-iot-kafka-connect
@@ -11,8 +11,13 @@ metadata:
     strimzi.io/use-connector-resources: "true"
 spec:
   image: ghcr.io/hongbo-miao/hm-kafka-iot-kafka-connect:latest
+  version: 4.4.0
   replicas: 3
   bootstrapServers: hm-kafka-kafka-bootstrap:9093
+  groupId: hm-kafka-iot-kafka-connect
+  configStorageTopic: hm-kafka-iot-kafka-connect-configs
+  offsetStorageTopic: hm-kafka-iot-kafka-connect-offsets
+  statusStorageTopic: hm-kafka-iot-kafka-connect-status
   tls:
     trustedCertificates:
       - secretName: hm-kafka-cluster-ca-cert
@@ -23,8 +28,13 @@ spec:
     status.storage.replication.factor: 1
     config.providers: file
     config.providers.file.class: org.apache.kafka.common.config.provider.FileConfigProvider
-  externalConfiguration:
-    volumes:
-      - name: hm-iot-db-credentials-volume
-        secret:
-          secretName: hm-iot-db-credentials
+  template:
+    pod:
+      volumes:
+        - name: hm-iot-db-credentials-volume
+          secret:
+            secretName: hm-iot-db-credentials
+    connectContainer:
+      volumeMounts:
+        - name: hm-iot-db-credentials-volume
+          mountPath: /mnt/hm-iot-db-credentials-volume

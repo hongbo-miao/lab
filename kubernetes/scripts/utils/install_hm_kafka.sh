@@ -52,7 +52,7 @@ echo "=================================================="
 
 echo "# Produce messages to Kafka"
 echo "hello" | kafka-console-producer \
-  --broker-list=kafka-bootstrap.10.10.8.135.nip.io:32094 \
+  --bootstrap-server=kafka-bootstrap.10.10.8.135.nip.io:32094 \
   --producer-property=security.protocol=SSL \
   --producer-property=ssl.truststore.location="${KAFKA_DATA_PATH}/kafka-truststore.jks" \
   --producer-property=ssl.truststore.password="${KAFKA_TRUSTSTORE_PASSWORD}" \
