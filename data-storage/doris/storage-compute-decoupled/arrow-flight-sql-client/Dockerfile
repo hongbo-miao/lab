@@ -1,6 +1,7 @@
 FROM docker.io/rust:1.100.0-slim-trixie AS builder
 WORKDIR /build
-COPY . .
+COPY Cargo.toml Cargo.lock ./
+COPY src/ src/
 RUN cargo build --locked --release
 
 FROM docker.io/debian:trixie-slim AS release
