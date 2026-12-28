@@ -354,6 +354,7 @@ Some experiments go beyond what's practical in production. Take what works for y
 - **NVIDIA Omniverse** - OpenUSD platform for physical AI and digital twins
   - **NVIDIA Isaac Sim** - Robotics simulator for robot testing and synthetic data
     - **NVIDIA Isaac Lab** - Robot learning framework for reinforcement and imitation learning
+      - **NVIDIA Dex** - Framework for training dexterous robot hands and grippers
 - **nuscenes-devkit** - nuScenes autonomous driving dataset toolkit
 
 ## simulation

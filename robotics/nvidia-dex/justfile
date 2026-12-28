@@ -1,0 +1,44 @@
+workspace := home_directory() / "dex_ws"
+activate := "source " + workspace / "env_isaaclab/bin/activate"
+nvlabs := "https://github.com/NVlabs"
+lift_recipe := "configs/train/lift/droid_lift_teacher.yaml"
+
+set shell := ["bash", "-euo", "pipefail", "-c"]
+
+# Follows the installation steps in the Dex README
+install:
+    sudo apt-get install --yes git-lfs libegl1 libgl1
+    mkdir -p {{ workspace }}
+    cd {{ workspace }} && uv venv --python=3.12 --seed env_isaaclab
+    {{ activate }} && uv pip install "isaacsim[all,extscache]==6.3.0.0" --extra-index-url=https://pypi.nvidia.com --index-strategy=unsafe-best-match --prerelease=allow
+    git lfs install
+    cd {{ workspace }} && git clone --branch=v3.1.0 https://github.com/isaac-sim/IsaacLab.git IsaacLab
+    {{ activate }} && cd {{ workspace }}/IsaacLab && UV_PROJECT_ENVIRONMENT="$VIRTUAL_ENV" uv sync --frozen --inexact --no-dev --extra=isaacsim --extra=sb3 --extra=skrl --extra=rl-games --extra=rsl-rl --extra=ovrtx --extra=fovi --extra=video
+    {{ activate }} && python -c 'from isaaclab.cli.prebundles import repoint_prebundle_packages; repoint_prebundle_packages()'
+    cd {{ workspace }} && git clone --branch=release/1.1.0 {{ nvlabs }}/Fabrics.git fabrics-sim
+    cd {{ workspace }} && git clone --branch=release/1.1.0 {{ nvlabs }}/DexRL.git dex-rl
+    cd {{ workspace }} && git clone --branch=release/1.1.0 {{ nvlabs }}/Dex.git dex
+    {{ activate }} && cd {{ workspace }}/dex && uv pip install --editable=../fabrics-sim --editable="../dex-rl[language]" --editable=".[dev,foveated]" "setuptools>=64,<80" "wandb>=0.29,<0.30"
+    {{ activate }} && cd {{ workspace }}/dex && bash scripts/apply_isaac_patches.sh
+
+check:
+    {{ activate }} && cd {{ workspace }}/dex && python -m dextrah.training.launch --smoke --num_gpus=1 --recipe_yaml={{ lift_recipe }}
+
+train-lift duration="2h":
+    {{ activate }} && cd {{ workspace }}/dex && timeout --signal=INT {{ duration }} python -m dextrah.training.launch --local --num_gpus=1 --recipe_yaml={{ lift_recipe }} -- --no-wandb --wandb_project=dex-learning || [ $? -eq 124 ]
+
+# Dex ignores env.* settings that come after --track
+test-lift:
+    {{ activate }} && cd {{ workspace }}/dex && python scripts/rl/play.py --task=Dextrah-Droid-Lift --checkpoint="$(ls -t logs/dex_rl/droid_lift_program_teacher_*/nn/last_*.pth | head -n 1)" env.starting_adr_increments=50 env.enable_adr_advancement=False --num_envs=512 --num_episodes=1024 --track in_success_region
+
+download-insertion:
+    uvx hf download nvidia/ADEPT --include='adept-post-trained-1/*' --local-dir={{ workspace }}/adept
+
+test-insertion:
+    {{ activate }} && cd {{ workspace }}/dex && python scripts/rl/play.py --task=Dextrah-KukaAllegro-Cspace-FMB-Program --checkpoint={{ workspace }}/adept/adept-post-trained-1/nn/latest_kuka_allegro_insertion_posttrain_fmb_ppo.pth env.starting_adr_increments=50 env.enable_adr_advancement=False --num_envs=256 --num_episodes=512 --track in_success_region
+
+train-isaac-lab-lift duration="45m":
+    {{ activate }} && cd {{ workspace }}/IsaacLab && timeout --signal=INT {{ duration }} python scripts/reinforcement_learning/train.py --rl_library=rsl_rl --task=Isaac-Lift-Franka || [ $? -eq 124 ]
+
+record-isaac-lab-lift:
+    {{ activate }} && cd {{ workspace }}/IsaacLab && python scripts/reinforcement_learning/play.py --rl_library=rsl_rl --task=Isaac-Lift-Franka --num_envs=1 --checkpoint="$(ls -t "$PWD"/logs/rsl_rl/lift_franka/*/model_*.pt | head -n 1)" --video --video_length=600
