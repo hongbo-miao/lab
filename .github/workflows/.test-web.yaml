@@ -23,8 +23,6 @@ name: . Test Web
         required: true
       CODECOV_TOKEN:
         required: true
-      LHCI_GITHUB_APP_TOKEN:
-        required: true
 
 jobs:
   web-app-test:
@@ -123,8 +121,6 @@ jobs:
           npm run build
       - name: Lighthouse
         working-directory: web/app
-        env:
-          LHCI_GITHUB_APP_TOKEN: ${{ secrets.LHCI_GITHUB_APP_TOKEN }}
         run: |
           npm run lighthouse
 
