@@ -1,7 +1,7 @@
 # recording-lance, the Recording layer's library, has a Rust core that maturin builds from source
 FROM docker.io/rust:1.100-slim-trixie AS rust
 
-FROM docker.io/python:3.14.7-slim-trixie AS builder
+FROM docker.io/python:3.15.3-slim-trixie AS builder
 COPY --from=ghcr.io/astral-sh/uv:0.12.3 /uv /uvx /bin/
 COPY --from=rust /usr/local/cargo /usr/local/cargo
 COPY --from=rust /usr/local/rustup /usr/local/rustup
@@ -22,7 +22,7 @@ WORKDIR /opt/dagster-workflows/store-build
 COPY ["pyproject.toml", "uv.lock", ".python-version", "./"]
 RUN uv sync --frozen --no-dev --no-editable
 
-FROM docker.io/python:3.14.7-slim-trixie AS release
+FROM docker.io/python:3.15.3-slim-trixie AS release
 # The same image runs Ray head and worker pods; KubeRay's health probes call wget
 RUN apt-get update \
   && apt-get install --no-install-recommends --yes wget \
