@@ -1,4 +1,5 @@
 ---
 environment: production
 # https://artifacthub.io/packages/helm/grafana-community/tempo-distributed
+# renovate: datasource=helm depName=tempo-distributed registryUrl=https://grafana-community.github.io/helm-charts
 helmChartVersion: 2.4.2

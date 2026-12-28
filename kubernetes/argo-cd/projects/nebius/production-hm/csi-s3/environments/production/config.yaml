@@ -1,4 +1,5 @@
 ---
 environment: production
 # https://artifacthub.io/packages/helm/k8s-csi-s3/csi-s3
+# renovate: datasource=helm depName=csi-s3 registryUrl=https://yandex-cloud.github.io/k8s-csi-s3/charts
 helmChartVersion: 0.43.3

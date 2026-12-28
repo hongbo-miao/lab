@@ -1,4 +1,5 @@
 ---
 environment: production
 # https://artifacthub.io/packages/helm/skypilot/skypilot
+# renovate: datasource=helm depName=skypilot registryUrl=https://helm.skypilot.co
 helmChartVersion: 0.11.2-rc.3

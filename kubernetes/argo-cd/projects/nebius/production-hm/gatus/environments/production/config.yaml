@@ -1,4 +1,5 @@
 ---
 environment: production
 # https://artifacthub.io/packages/helm/twin/gatus
+# renovate: datasource=helm depName=gatus registryUrl=https://twin.github.io/helm-charts
 helmChartVersion: 1.5.0

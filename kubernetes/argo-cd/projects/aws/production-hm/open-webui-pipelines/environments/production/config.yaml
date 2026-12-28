@@ -1,4 +1,5 @@
 ---
 environment: production
 # https://artifacthub.io/packages/helm/open-webui/pipelines
+# renovate: datasource=helm depName=pipelines registryUrl=https://helm.openwebui.com
 helmChartVersion: 0.0.4

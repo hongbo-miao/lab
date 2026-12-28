@@ -1,4 +1,5 @@
 ---
 environment: production
 # https://artifacthub.io/packages/helm/community-charts/mlflow
+# renovate: datasource=helm depName=mlflow registryUrl=https://community-charts.github.io/helm-charts
 helmChartVersion: 1.8.1

@@ -1,4 +1,5 @@
 ---
 environment: production
 # https://github.com/Altinity/helm-charts/tree/main/charts/clickhouse
+# renovate: datasource=helm depName=clickhouse registryUrl=https://helm.altinity.com
 helmChartVersion: 0.3.13

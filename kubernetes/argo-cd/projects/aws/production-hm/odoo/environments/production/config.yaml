@@ -1,4 +1,5 @@
 ---
 environment: production
 # https://artifacthub.io/packages/helm/quench-odoo/odoo
+# renovate: datasource=docker depName=ghcr.io/quenchworks/charts/odoo
 helmChartVersion: 1.15.2026122302

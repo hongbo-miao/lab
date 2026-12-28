@@ -1,4 +1,5 @@
 ---
 environment: production
 # https://artifacthub.io/packages/helm/qdrant/qdrant
+# renovate: datasource=helm depName=qdrant registryUrl=https://qdrant.github.io/qdrant-helm
 helmChartVersion: 1.13.0

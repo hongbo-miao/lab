@@ -2,4 +2,5 @@
 environment: production
 # https://goharbor.io/docs/1.10/install-config/harbor-ha-helm/
 # https://artifacthub.io/packages/helm/harbor/harbor
+# renovate: datasource=helm depName=harbor registryUrl=https://helm.goharbor.io
 helmChartVersion: 1.18.1

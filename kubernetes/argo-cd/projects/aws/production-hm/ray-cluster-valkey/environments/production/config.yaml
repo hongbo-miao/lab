@@ -1,4 +1,5 @@
 ---
 environment: production
 # https://artifacthub.io/packages/helm/valkey/valkey
+# renovate: datasource=helm depName=valkey registryUrl=https://valkey.io/valkey-helm/
 helmChartVersion: 1.1.1

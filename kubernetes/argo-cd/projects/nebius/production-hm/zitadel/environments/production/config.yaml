@@ -1,4 +1,5 @@
 ---
 environment: production
 # https://artifacthub.io/packages/helm/zitadel/zitadel
+# renovate: datasource=helm depName=zitadel registryUrl=https://charts.zitadel.com
 helmChartVersion: 10.0.4

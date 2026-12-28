@@ -1,4 +1,5 @@
 ---
 environment: production
 # https://artifacthub.io/packages/helm/falcosecurity/falco
+# renovate: datasource=helm depName=falco registryUrl=https://falcosecurity.github.io/charts
 helmChartVersion: 8.0.1

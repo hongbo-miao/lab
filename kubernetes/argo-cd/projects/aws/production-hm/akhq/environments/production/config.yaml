@@ -1,4 +1,5 @@
 ---
 environment: production
 # https://artifacthub.io/packages/helm/akhq/akhq
+# renovate: datasource=helm depName=akhq registryUrl=https://akhq.io
 helmChartVersion: 0.25.1

@@ -1,4 +1,5 @@
 ---
 environment: production
 # https://artifacthub.io/packages/helm/fairwinds-stable/goldilocks
+# renovate: datasource=helm depName=goldilocks registryUrl=https://charts.fairwinds.com/stable
 helmChartVersion: 10.2.0

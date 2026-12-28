@@ -1,4 +1,5 @@
 ---
 environment: production
 # https://artifacthub.io/packages/helm/helm-simple-krr-dashboard/simple-krr-dashboard
+# renovate: datasource=helm depName=simple-krr-dashboard registryUrl=https://devops-ia.github.io/helm-simple-krr-dashboard/
 helmChartVersion: 1.5.2

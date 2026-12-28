@@ -1,4 +1,5 @@
 ---
 environment: production
 # https://artifacthub.io/packages/helm/doris/doris-operator
+# renovate: datasource=helm depName=doris-operator registryUrl=https://charts.selectdb.com
 helmChartVersion: 25.4.0
