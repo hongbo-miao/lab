@@ -60,7 +60,7 @@ module "iot_kafka_cluster" {
   providers                       = { aws = aws.production }
   source                          = "../../../../modules/aws/amazon_msk_cluster"
   amazon_msk_cluster_name         = local.iot_kafka_name
-  kafka_version                   = "3.7.x.kraft"
+  kafka_version                   = "3.9.x.kraft"
   kafka_broker_instance_type      = "kafka.m7g.large"
   kafka_broker_number             = 60
   kafka_broker_log_s3_bucket_name = module.s3_bucket_iot_kafka.name
@@ -139,7 +139,7 @@ module "iot_kafka_s3_json_sink_connector" {
   max_task_number                      = 3
   max_worker_number                    = 10
   worker_microcontroller_unit_number   = 1
-  kafka_connect_version                = "2.7.1"
+  kafka_connect_version                = "3.9.x"
   amazon_msk_plugin_arn                = module.iot_kafka_s3_json_sink_plugin.arn
   amazon_msk_plugin_revision           = module.iot_kafka_s3_json_sink_plugin.latest_revision
   amazon_msk_connector_iam_role_arn    = module.iot_kafka_s3_json_sink_connector_iam_role.arn
@@ -211,7 +211,7 @@ module "iot_kafka_s3_parquet_sink_connector" {
   max_task_number                      = 3
   max_worker_number                    = 10
   worker_microcontroller_unit_number   = 1
-  kafka_connect_version                = "2.7.1"
+  kafka_connect_version                = "3.9.x"
   amazon_msk_plugin_arn                = module.iot_kafka_s3_parquet_sink_plugin.arn
   amazon_msk_plugin_revision           = module.iot_kafka_s3_parquet_sink_plugin.latest_revision
   amazon_msk_connector_iam_role_arn    = module.iot_kafka_s3_parquet_sink_connector_iam_role.arn
@@ -252,7 +252,7 @@ module "tracker_kafka_cluster" {
   providers                       = { aws = aws.production }
   source                          = "../../../../modules/aws/amazon_msk_cluster"
   amazon_msk_cluster_name         = local.tracker_kafka_name
-  kafka_version                   = "3.7.x.kraft"
+  kafka_version                   = "3.9.x.kraft"
   kafka_broker_instance_type      = "kafka.m7g.large"
   kafka_broker_number             = 3
   kafka_broker_log_s3_bucket_name = module.tracker_kafka_s3_bucket.name
@@ -334,7 +334,7 @@ module "tracker_kafka_snowflake_sink_connector" {
   snowflake_database_name              = "HM_KAFKA_DB"
   snowflake_schema_name                = "ENGINEERING"
   confluent_schema_registry_url        = "https://confluent-schema-registry.hongbomiao.com"
-  kafka_connect_version                = "2.7.1"
+  kafka_connect_version                = "3.9.x"
   amazon_msk_plugin_arn                = module.hm_amazon_msk_plugin_tracker_kafka_snowflake_sink_plugin.arn
   amazon_msk_plugin_revision           = module.hm_amazon_msk_plugin_tracker_kafka_snowflake_sink_plugin.latest_revision
   amazon_msk_connector_iam_role_arn    = module.tracker_kafka_snowflake_sink_connector_iam_role.arn
