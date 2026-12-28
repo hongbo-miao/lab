@@ -1,4 +1,5 @@
 ---
 environment: production
 # https://artifacthub.io/packages/helm/atlantis/atlantis
+# renovate: datasource=helm depName=atlantis registryUrl=https://runatlantis.github.io/helm-charts
 helmChartVersion: 5.28.0

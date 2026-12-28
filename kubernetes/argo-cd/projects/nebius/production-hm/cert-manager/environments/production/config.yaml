@@ -1,4 +1,5 @@
 ---
 environment: production
 # https://artifacthub.io/packages/helm/cert-manager/cert-manager
+# renovate: datasource=helm depName=cert-manager registryUrl=https://charts.jetstack.io
 helmChartVersion: 1.17.2

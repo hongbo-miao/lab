@@ -1,4 +1,5 @@
 ---
 environment: production
 # https://artifacthub.io/packages/helm/netdata/netdata
+# renovate: datasource=helm depName=netdata registryUrl=https://netdata.github.io/helmchart
 helmChartVersion: 3.7.95

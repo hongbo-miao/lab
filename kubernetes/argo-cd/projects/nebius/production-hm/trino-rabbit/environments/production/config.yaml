@@ -1,4 +1,5 @@
 ---
 environment: production
 # https://artifacthub.io/packages/helm/trino/trino
+# renovate: datasource=helm depName=trino registryUrl=https://trinodb.github.io/charts
 helmChartVersion: 1.42.0

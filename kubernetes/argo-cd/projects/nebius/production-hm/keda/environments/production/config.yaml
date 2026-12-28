@@ -1,4 +1,5 @@
 ---
 environment: production
 # https://artifacthub.io/packages/helm/kedacore/keda
+# renovate: datasource=helm depName=keda registryUrl=https://kedacore.github.io/charts
 helmChartVersion: 2.18.3

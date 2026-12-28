@@ -1,4 +1,5 @@
 ---
 environment: production
 # https://artifacthub.io/packages/helm/victoriametrics/victoria-metrics-cluster
+# renovate: datasource=helm depName=victoria-metrics-cluster registryUrl=https://victoriametrics.github.io/helm-charts
 helmChartVersion: 0.25.0

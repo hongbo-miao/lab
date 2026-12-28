@@ -1,4 +1,5 @@
 ---
 environment: production
 # https://artifacthub.io/packages/helm/kube-starrocks/operator
+# renovate: datasource=helm depName=operator registryUrl=https://starrocks.github.io/starrocks-kubernetes-operator
 helmChartVersion: 1.10.2

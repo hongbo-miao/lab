@@ -1,4 +1,5 @@
 ---
 environment: production
 # https://artifacthub.io/packages/helm/argo/argocd-image-updater
+# renovate: datasource=helm depName=argocd-image-updater registryUrl=https://argoproj.github.io/argo-helm
 helmChartVersion: 1.1.1

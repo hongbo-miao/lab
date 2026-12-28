@@ -2,3 +2,4 @@
 environment: production
 # https://artifacthub.io/packages/helm/strimzi-kafka-operator/strimzi-kafka-operator
 helmChartVersion: 1.4.0
+# renovate: datasource=helm depName=strimzi-kafka-operator registryUrl=https://strimzi.io/charts/

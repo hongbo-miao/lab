@@ -1,4 +1,5 @@
 ---
 environment: production
 # https://artifacthub.io/packages/helm/opencost/opencost
+# renovate: datasource=helm depName=opencost registryUrl=https://opencost.github.io/opencost-helm-chart
 helmChartVersion: 2.5.5

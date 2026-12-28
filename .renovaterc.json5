@@ -29,6 +29,16 @@
       timeout: 180000,
     },
   ],
+  customManagers: [
+    // Update Helm chart versions in Argo CD config files
+    {
+      customType: 'regex',
+      managerFilePatterns: ['kubernetes/argo-cd/projects/**/config.yaml'],
+      matchStrings: [
+        '# renovate: datasource=(?<datasource>\\S+) depName=(?<depName>\\S+)(?: registryUrl=(?<registryUrl>\\S+))?\\nhelmChartVersion: (?<currentValue>\\S+)',
+      ],
+    },
+  ],
   packageRules: [
     // Update libraries together within each project folder
     {
@@ -60,6 +70,11 @@
       // e.g., data-processing/nats/audio-stream/audio-stream-publisher -> nats-audio-stream
       additionalBranchPrefix: "{{{replace '^.*?([^/]+)/([^/]+)(?:/(?:(?:apps|dagster-workflows|libs|recording-lance)/.+|[^/]+))?$' '$1-$2' packageFileDir}}}-",
       semanticCommitScope: "{{{replace '^.*?([^/]+)/([^/]+)(?:/(?:(?:apps|dagster-workflows|libs|recording-lance)/.+|[^/]+))?$' '$1-$2' packageFileDir}}}",
+    },
+    // e.g., kubernetes/argo-cd/projects/nebius/production-hm/keda/environments/production -> keda
+    {
+      matchFileNames: ['kubernetes/argo-cd/projects/*/*/*/environments/*/config.yaml'],
+      semanticCommitScope: "{{{replace '^.*/([^/]+)/environments/.*$' '$1' packageFileDir}}}",
     },
     // Group Android-related packages
     {
