@@ -4,7 +4,7 @@ module "hm_kubernetes_cluster" {
   project_id              = var.project_id
   kubernetes_cluster_name = "hm-kubernetes-cluster"
   vpc_subnet_id           = var.vpc_subnet_id
-  kubernetes_version      = "1.32"
+  kubernetes_version      = "1.36"
   service_cidrs           = ["/16"]
   labels                  = var.common_labels
 }
@@ -21,7 +21,7 @@ locals {
       preset                   = "8vcpu-32gb"
       boot_disk_type           = "NETWORK_SSD"
       boot_disk_size_gibibytes = 150
-      kubernetes_version       = "1.32"
+      kubernetes_version       = "1.36"
       node_labels              = { "environment" = "production" }
       node_taints              = [{ key = "environment", value = "production", effect = "NO_SCHEDULE" }]
     },
@@ -31,7 +31,7 @@ locals {
       preset                   = "16vcpu-64gb"
       boot_disk_type           = "NETWORK_SSD"
       boot_disk_size_gibibytes = 200
-      kubernetes_version       = "1.32"
+      kubernetes_version       = "1.36"
       node_labels              = { "environment" = "production" }
       node_taints              = [{ key = "environment", value = "production", effect = "NO_SCHEDULE" }]
     },
@@ -42,7 +42,7 @@ locals {
       preset                   = "8vcpu-32gb"
       boot_disk_type           = "NETWORK_SSD"
       boot_disk_size_gibibytes = 150
-      kubernetes_version       = "1.32"
+      kubernetes_version       = "1.36"
       node_labels              = { "environment" = "staging" }
       node_taints              = [{ key = "environment", value = "staging", effect = "NO_SCHEDULE" }]
     },
@@ -53,7 +53,7 @@ locals {
       preset                   = "16vcpu-64gb"
       boot_disk_type           = "NETWORK_SSD"
       boot_disk_size_gibibytes = 200
-      kubernetes_version       = "1.32"
+      kubernetes_version       = "1.36"
       node_labels              = { "environment" = "development" }
     },
   }
@@ -89,7 +89,7 @@ locals {
       drivers_preset           = null
       boot_disk_type           = "NETWORK_SSD"
       boot_disk_size_gibibytes = 500
-      kubernetes_version       = "1.32"
+      kubernetes_version       = "1.36"
       node_labels = {
         # MIG profiles: all-disabled, all-1g.18gb, all-2g.35gb, all-4g.71gb, all-7g.141gb (H200)
         "nvidia.com/mig.config" = "all-2g.35gb"
@@ -106,7 +106,7 @@ locals {
       drivers_preset           = null
       boot_disk_type           = "NETWORK_SSD"
       boot_disk_size_gibibytes = 500
-      kubernetes_version       = "1.32"
+      kubernetes_version       = "1.36"
       node_labels = {
         # MIG profiles: all-disabled, all-1g.24gb, all-2g.48gb, all-4g.96gb, all-7g.192gb (B200)
         "nvidia.com/mig.config" = "all-1g.24gb"
