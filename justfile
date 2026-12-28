@@ -246,6 +246,7 @@ lint-kubernetes-manifest:
         -ignore-filename-pattern=kubernetes/manifests/hm-kafka/ \
         -ignore-filename-pattern=kubernetes/manifests/postgres-operator/ \
         -ignore-filename-pattern=kubernetes/manifests/prometheus/ \
+        -ignore-filename-pattern=kubernetes/manifests/yugabyte/ \
         kubernetes/manifests/
 
 lint-markdown:
