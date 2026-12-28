@@ -56,7 +56,7 @@ spark-submit-to-local:
     spark-submit \
         --class=com.hongbomiao.IngestFromS3ToKafka \
         --master="local[*]" \
-        target/scala-2.13/IngestFromS3ToKafka-assembly-1.0.jar
+        target/out/jvm/scala-*/ingestfroms3tokafka/IngestFromS3ToKafka-assembly-1.0.jar
 
 # 2 - Run in a pod. Cluster mode (the master node will assign to worker nodes)
 rclone-sync:
