@@ -84,6 +84,10 @@ jobs:
             # Languages
             ansible:
               - 'infrastructure/ansible/**'
+            argo-cd-helm-chart:
+              - 'kubernetes/argo-cd/projects/**/application-set.yaml'
+              - 'kubernetes/argo-cd/projects/**/config.yaml'
+              - 'kubernetes/argo-cd/projects/**/helm-chart/**'
             c-cpp:
               - '**/*.c'
               - '**/*.cpp'
@@ -989,6 +993,7 @@ jobs:
       workflow-test-web: ${{ steps.filter.outputs.workflow-test-web }}
       # Languages
       ansible: ${{ steps.filter.outputs.ansible }}
+      argo-cd-helm-chart: ${{ steps.filter.outputs.argo-cd-helm-chart }}
       c-cpp: ${{ steps.filter.outputs.c-cpp }}
       cmake: ${{ steps.filter.outputs.cmake }}
       css: ${{ steps.filter.outputs.css }}
@@ -1353,6 +1358,7 @@ jobs:
       workflow: ${{ needs.detect-changes.outputs.workflow-lint == 'true' }}
       # Languages
       ansible: ${{ needs.detect-changes.outputs.ansible == 'true' }}
+      argo-cd-helm-chart: ${{ needs.detect-changes.outputs.argo-cd-helm-chart == 'true' }}
       c-cpp: ${{ needs.detect-changes.outputs.c-cpp == 'true' }}
       cmake: ${{ needs.detect-changes.outputs.cmake == 'true' }}
       css: ${{ needs.detect-changes.outputs.css == 'true' }}

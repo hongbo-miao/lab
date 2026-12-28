@@ -12,6 +12,9 @@ name: . Lint
       ansible:
         required: true
         type: boolean
+      argo-cd-helm-chart:
+        required: true
+        type: boolean
       c-cpp:
         required: true
         type: boolean
@@ -259,6 +262,39 @@ jobs:
         working-directory: infrastructure/ansible
         run: |
           uv run --locked poe lint-ansible
+
+  lint-argo-cd-helm-chart:
+    name: Argo CD Helm Chart
+    if: ${{ inputs.workflow || inputs.argo-cd-helm-chart }}
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 2
+      - name: Render changed Helm charts
+        env:
+          RENDER_ALL: ${{ inputs.workflow || github.event_name != 'pull_request' }}
+        run: |
+          mkdir rendered-helm-charts
+          if [[ "$RENDER_ALL" == 'true' ]]; then
+            git ls-files kubernetes/argo-cd/projects > changed-files.txt
+          else
+            git diff --name-only HEAD^1 -- kubernetes/argo-cd/projects > changed-files.txt
+          fi
+          cut --delimiter=/ --fields=1-6 changed-files.txt | sort --unique |
+            xargs --max-procs=8 --replace .github/scripts/render_argo_cd_helm_chart.sh {} rendered-helm-charts
+      - name: Lint rendered Helm charts
+        run: |
+          docker run \
+            --rm \
+            --volume="$(pwd)/rendered-helm-charts:/rendered-helm-charts" \
+            ghcr.io/yannh/kubeconform:latest-alpine \
+              -kubernetes-version=1.34.0 \
+              -ignore-missing-schemas \
+              -summary \
+              /rendered-helm-charts
 
   lint-csharp-national-instruments-veristand-zeromq-bridge:
     name: C# (national-instruments-veristand-zeromq-bridge)
