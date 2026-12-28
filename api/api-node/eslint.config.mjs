@@ -1,19 +1,15 @@
 // https://eslint.org/docs/latest/use/configure/configuration-files
 
 import eslint from '@eslint/js';
-import eslintPlugin from '@typescript-eslint/eslint-plugin';
-import typescriptParser from '@typescript-eslint/parser';
-import airbnbBase from 'eslint-config-airbnb-base';
-import importPlugin from 'eslint-plugin-import';
+import { defineConfig } from 'eslint/config';
+import importXPlugin from 'eslint-plugin-import-x';
 import jestPlugin from 'eslint-plugin-jest';
 import prettierPluginRecommended from 'eslint-plugin-prettier/recommended';
 import securityPlugin from 'eslint-plugin-security';
 import globals from 'globals';
+import typescriptEslint from 'typescript-eslint';
 
-/**
- * @type {Array<import('eslint').Linter.Config>}
- */
-export default [
+export default defineConfig([
   {
     // https://eslint.org/docs/latest/use/configure/ignore#the-eslintignore-file
     ignores: [
@@ -78,34 +74,25 @@ export default [
       'reports/**',
     ],
   },
-  eslint.configs.recommended,
   {
     files: ['**/*.{mjs,ts}'],
+    extends: [
+      eslint.configs.recommended,
+      typescriptEslint.configs.recommended,
+      importXPlugin.flatConfigs.recommended,
+      importXPlugin.flatConfigs.typescript,
+      jestPlugin.configs['flat/recommended'],
+      securityPlugin.configs.recommended,
+    ],
     languageOptions: {
-      parser: typescriptParser,
-      parserOptions: {
-        ecmaVersion: 2024,
-        sourceType: 'module',
-        ecmaFeatures: {
-          jsx: true,
-        },
-      },
+      ecmaVersion: 'latest',
       globals: {
         ...globals.jest,
         ...globals.node,
       },
     },
-    plugins: {
-      '@typescript-eslint': eslintPlugin,
-      import: importPlugin,
-      jest: jestPlugin,
-      security: securityPlugin,
-    },
     settings: {
-      'import/resolver': {
-        node: {
-          extensions: ['.mjs', '.ts'],
-        },
+      'import-x/resolver': {
         typescript: {
           alwaysTryTypes: true,
           project: 'tsconfig.json',
@@ -113,11 +100,7 @@ export default [
       },
     },
     rules: {
-      ...eslintPlugin.configs.recommended.rules,
-      ...airbnbBase.rules,
-      ...jestPlugin.configs.recommended.rules,
-      ...securityPlugin.configs.recommended.rules,
-      'import/extensions': [
+      'import-x/extensions': [
         'error',
         'ignorePackages',
         {
@@ -125,16 +108,17 @@ export default [
           tsx: 'never',
         },
       ],
-      'import/no-extraneous-dependencies': [
+      'import-x/no-extraneous-dependencies': [
         'error',
         {
           devDependencies: true,
         },
       ],
-      'import/order': [
+      'import-x/no-named-as-default-member': 'off',
+      'import-x/order': [
         'error',
         {
-          // https://github.com/benmosher/eslint-plugin-import/blob/master/docs/rules/order.md#groups-array
+          // https://github.com/un-ts/eslint-plugin-import-x/blob/master/docs/rules/order.md#groups-array
           groups: ['builtin', 'external', 'parent', 'sibling', 'index'],
           alphabetize: {
             order: 'asc',
@@ -153,7 +137,9 @@ export default [
           markers: ['/'],
         },
       ],
+      '@typescript-eslint/no-shadow': 'error',
+      '@typescript-eslint/no-use-before-define': 'error',
     },
   },
   prettierPluginRecommended, // Make sure this is last
-];
+]);
