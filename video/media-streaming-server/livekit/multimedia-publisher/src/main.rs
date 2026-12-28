@@ -6,12 +6,9 @@
 mod config;
 mod shared;
 
-use crate::config::AppConfig;
-use crate::shared::audio::services::publish_sine_wave_track::publish_sine_wave_track;
-use crate::shared::egress::services::start_track_composite_hls_egress::start_track_composite_hls_egress;
-use crate::shared::egress::services::stop_hls_egress::stop_hls_egress;
-use crate::shared::process::utils::wait_for_shutdown_signal::wait_for_shutdown_signal;
-use crate::shared::video::services::publish_stepping_bar_track::publish_stepping_bar_track;
+use std::net::SocketAddr;
+use std::sync::Arc;
+
 use anyhow::{Result, anyhow};
 use axum::extract::{Query, State};
 use axum::http::HeaderMap;
@@ -20,10 +17,15 @@ use axum::{Json, Router};
 use livekit::prelude::*;
 use livekit_api::access_token::{AccessToken, VideoGrants};
 use serde::{Deserialize, Serialize};
-use std::net::SocketAddr;
-use std::sync::Arc;
 use tokio::net::TcpListener;
 use tracing::info;
+
+use crate::config::AppConfig;
+use crate::shared::audio::services::publish_sine_wave_track::publish_sine_wave_track;
+use crate::shared::egress::services::start_track_composite_hls_egress::start_track_composite_hls_egress;
+use crate::shared::egress::services::stop_hls_egress::stop_hls_egress;
+use crate::shared::process::utils::wait_for_shutdown_signal::wait_for_shutdown_signal;
+use crate::shared::video::services::publish_stepping_bar_track::publish_stepping_bar_track;
 
 #[derive(Clone)]
 struct TokenServerState {
