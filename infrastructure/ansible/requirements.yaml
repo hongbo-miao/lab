@@ -7,7 +7,7 @@ roles:
   - name: geerlingguy.docker
     src: https://github.com/geerlingguy/ansible-role-docker.git
     scm: git
-    version: 8.0.0
+    version: 8.0.1
   - name: robertdebock.cargo
     src: https://github.com/robertdebock/ansible-role-cargo.git
     scm: git
