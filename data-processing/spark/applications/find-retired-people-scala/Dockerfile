@@ -6,7 +6,7 @@ COPY project/build.properties project/plugins.sbt ./project/
 COPY src/ ./src/
 RUN sbt assembly
 
-FROM docker.io/apache/spark:4.3.0-scala2.13-java21-python3-ubuntu
+FROM docker.io/apache/spark:4.3.0-scala2.13-java21-ubuntu
 WORKDIR /opt/spark/work-dir
 COPY --from=builder /usr/src/app/target/out/jvm/scala-*/findretiredpeople/FindRetiredPeople-assembly-1.0.jar /opt/spark/work-dir/
 USER 185
