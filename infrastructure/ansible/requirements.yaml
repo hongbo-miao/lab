@@ -19,7 +19,7 @@ roles:
   - name: stefangweichinger.ansible_rclone
     src: https://github.com/stefangweichinger/ansible-rclone.git
     scm: git
-    version: 0.2.6
+    version: 0.2.7
   - name: lablabs.rke2
     src: https://github.com/lablabs/ansible-role-rke2.git
     scm: git
