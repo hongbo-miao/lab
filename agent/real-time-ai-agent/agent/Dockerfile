@@ -1,6 +1,4 @@
-ARG RUST_VERSION=1.93
-
-FROM docker.io/rust:${RUST_VERSION}-trixie AS builder
+FROM docker.io/rust:1.100.1-trixie AS builder
 
 # fluss-rs generates its RPC types from .proto files in its build script, so
 # protoc has to be on the builder even though nothing needs it at runtime.
@@ -9,7 +7,8 @@ RUN apt-get update \
     && rm --recursive --force /var/lib/apt/lists/*
 
 WORKDIR /build
-COPY . .
+COPY Cargo.toml Cargo.lock ./
+COPY src/ src/
 RUN cargo build --locked --release
 
 # Minimal image without shell or package manager
