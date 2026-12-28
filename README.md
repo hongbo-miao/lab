@@ -5,36 +5,36 @@
   <h2>lab</h2>
   <p>research &amp; development</p>
   <p>
-    <a href="https://github.com/hongbo-miao/lab/actions"><img alt="GitHub Actions" src="https://img.shields.io/github/actions/workflow/status/hongbo-miao/lab/docker-publish.yaml?branch=main" /></a>
-    <a href="https://depfu.com/github/hongbo-miao/lab"><img alt="Depfu" src="https://img.shields.io/depfu/dependencies/github/hongbo-miao%2Flab" /></a>
-    <a href="https://stats.uptimerobot.com/RoOoGTvyWN"><img alt="Uptime Robot status" src="https://img.shields.io/uptimerobot/status/m783305207-c7842815153e530df85633fe" /></a>
-    <a href="https://www.http3check.net/?host=hongbomiao.com"><img alt="HTTP/3" src="https://img.shields.io/badge/http%2F3-supported-brightgreen" /></a>
-    <a href="https://hstspreload.org/?domain=www.hongbomiao.com"><img alt="Chromium HSTS preload" src="https://img.shields.io/hsts/preload/www.hongbomiao.com" /></a>
-    <a href="https://github.com/commitizen/cz-cli"><img alt="Commitizen friendly" src="https://img.shields.io/badge/commitizen-friendly-brightgreen.svg" /></a>
+    <a href="https://github.com/hongbo-miao/lab/actions"><img alt="GitHub Actions" src="https://img.shields.io/github/actions/workflow/status/hongbo-miao/lab/docker-publish.yaml?branch=main&style=flat-square" /></a>
+    <a href="https://depfu.com/github/hongbo-miao/lab"><img alt="Depfu" src="https://img.shields.io/depfu/dependencies/github/hongbo-miao%2Flab?style=flat-square" /></a>
+    <a href="https://stats.uptimerobot.com/RoOoGTvyWN"><img alt="Uptime Robot status" src="https://img.shields.io/uptimerobot/status/m783305207-c7842815153e530df85633fe?style=flat-square" /></a>
+    <a href="https://www.http3check.net/?host=hongbomiao.com"><img alt="HTTP/3" src="https://img.shields.io/badge/http%2F3-supported-brightgreen?style=flat-square" /></a>
+    <a href="https://hstspreload.org/?domain=www.hongbomiao.com"><img alt="Chromium HSTS preload" src="https://img.shields.io/hsts/preload/www.hongbomiao.com?style=flat-square" /></a>
+    <a href="https://github.com/commitizen/cz-cli"><img alt="Commitizen friendly" src="https://img.shields.io/badge/commitizen-friendly-brightgreen.svg?style=flat-square" /></a>
   </p>
   <p>
-    <a href="https://hitsofcode.com/github/hongbo-miao/lab/view?branch=main"><img alt="Code hits" src="https://hitsofcode.com/github/hongbo-miao/lab?branch=main&label=code%20hits" /></a>
-    <a href="https://github.com/hongbo-miao/lab"><img alt="Code lines" src="https://img.shields.io/endpoint?url=https://gist.githubusercontent.com/hongbo-miao/ecff3e2b8226a5c1406b0c2e2622e968/raw/code_line_count.json" /></a>
-    <a href="https://github.com/hongbo-miao/lab"><img alt="Code size" src="https://img.shields.io/github/languages/code-size/hongbo-miao/lab" /></a>
-    <a href="https://github.com/hongbo-miao/lab/graphs/contributors"><img alt="Commit activity" src="https://img.shields.io/github/commit-activity/y/hongbo-miao/lab"></a>
+    <a href="https://hitsofcode.com/github/hongbo-miao/lab/view?branch=main"><img alt="Code hits" src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fhitsofcode.com%2Fgithub%2Fhongbo-miao%2Flab%2Fjson%3Fbranch%3Dmain&query=%24.count&label=code%20hits&color=blue&style=flat-square" /></a>
+    <a href="https://github.com/hongbo-miao/lab"><img alt="Code lines" src="https://img.shields.io/endpoint?url=https://gist.githubusercontent.com/hongbo-miao/ecff3e2b8226a5c1406b0c2e2622e968/raw/code_line_count.json&style=flat-square" /></a>
+    <a href="https://github.com/hongbo-miao/lab"><img alt="Code size" src="https://img.shields.io/github/languages/code-size/hongbo-miao/lab?style=flat-square" /></a>
+    <a href="https://github.com/hongbo-miao/lab/graphs/contributors"><img alt="Commit activity" src="https://img.shields.io/github/commit-activity/y/hongbo-miao/lab?style=flat-square"></a>
   </p>
   <p>
-    <a href="https://developer.mozilla.org/en-US/observatory/analyze?host=www.hongbomiao.com"><img alt="Mozilla HTTP observatory grade" src="https://img.shields.io/mozilla-observatory/grade/www.hongbomiao.com" /></a>
-    <a href="https://app.codacy.com/gh/hongbo-miao/lab/dashboard"><img alt="Codacy grade" src="https://img.shields.io/codacy/grade/5e62043bd61143a4b78c89e86162db48" /></a>
-    <a href="https://codecov.io/gh/hongbo-miao/lab"><img alt="Codecov" src="https://img.shields.io/codecov/c/github/hongbo-miao/lab" /></a>
-    <a href="https://github.com/hongbo-miao/lab/releases"><img alt="Release" src="https://img.shields.io/github/v/release/hongbo-miao/lab" /></a>
+    <a href="https://developer.mozilla.org/en-US/observatory/analyze?host=www.hongbomiao.com"><img alt="Mozilla HTTP observatory grade" src="https://img.shields.io/mozilla-observatory/grade/www.hongbomiao.com?style=flat-square" /></a>
+    <a href="https://app.codacy.com/gh/hongbo-miao/lab/dashboard"><img alt="Codacy grade" src="https://img.shields.io/codacy/grade/5e62043bd61143a4b78c89e86162db48?style=flat-square" /></a>
+    <a href="https://codecov.io/gh/hongbo-miao/lab"><img alt="Codecov" src="https://img.shields.io/codecov/c/github/hongbo-miao/lab?style=flat-square" /></a>
+    <a href="https://github.com/hongbo-miao/lab/releases"><img alt="Release" src="https://img.shields.io/github/v/release/hongbo-miao/lab?style=flat-square" /></a>
   </p>
   <p>
-    <a href="https://github.com/prettier/prettier"><img alt="Code style" src="https://img.shields.io/badge/code_style-prettier-ff69b4.svg" /></a>
-    <a href="https://github.com/astral-sh/ruff"><img alt="Code style" src="https://img.shields.io/badge/code%20style-ruff-261230.svg" /></a>
-    <a href="https://github.com/hongbo-miao/lab/blob/main/LICENSE"><img alt="License" src="https://img.shields.io/github/license/hongbo-miao/lab" /></a>
+    <a href="https://github.com/prettier/prettier"><img alt="Code style" src="https://img.shields.io/badge/code_style-prettier-ff69b4.svg?style=flat-square" /></a>
+    <a href="https://github.com/astral-sh/ruff"><img alt="Code style" src="https://img.shields.io/badge/code%20style-ruff-261230.svg?style=flat-square" /></a>
+    <a href="https://github.com/hongbo-miao/lab/blob/main/LICENSE"><img alt="License" src="https://img.shields.io/github/license/hongbo-miao/lab?style=flat-square" /></a>
   </p>
   <p>
-    <a href="https://x.com/hongbo_miao"><img alt="X follow" src="https://img.shields.io/badge/follow-x-blue" /></a>
-    <a href="https://github.com/hongbo-miao"><img alt="GitHub follow" src="https://img.shields.io/badge/follow-github-blue" /></a>
+    <a href="https://x.com/hongbo_miao"><img alt="X follow" src="https://img.shields.io/badge/follow-x-blue?style=flat-square" /></a>
+    <a href="https://github.com/hongbo-miao"><img alt="GitHub follow" src="https://img.shields.io/badge/follow-github-blue?style=flat-square" /></a>
   </p>
   <p>
-    <a href="https://deepwiki.com/hongbo-miao/lab"><img alt="DeepWiki" src="https://img.shields.io/badge/docs-deepwiki-blue" /></a>
+    <a href="https://deepwiki.com/hongbo-miao/lab"><img alt="DeepWiki" src="https://img.shields.io/badge/docs-deepwiki-blue?style=flat-square" /></a>
   </p>
 </div>
 
