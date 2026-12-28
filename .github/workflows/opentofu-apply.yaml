@@ -63,7 +63,7 @@ jobs:
               - 'infrastructure/opentofu/environments/production/sentry/**'
               - 'infrastructure/opentofu/modules/sentry/**'
 
-  # OpenTaco shows the plan in the pull request, and merging it is the approval
+  # The Test workflow shows the plan in the pull request, and merging it is the approval
   apply-cloudflare:
     name: Apply (production-cloudflare)
     needs: detect-changes
@@ -253,3 +253,43 @@ jobs:
         run: |
           tofu init -input=false
           tofu apply -input=false -auto-approve
+
+  update-next-pull-requests:
+    name: Update Next Pull Requests
+    needs:
+      - detect-changes
+      - apply-cloudflare
+      - apply-github
+      - apply-grafana-cloud
+      - apply-posthog
+      - apply-sentry
+    if: ${{ !failure() && !cancelled() }}
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # Updates made with GITHUB_TOKEN would not start the Test workflow
+      - name: Create GitHub App token
+        id: app-token
+        uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
+        with:
+          client-id: ${{ secrets.RENOVATE_APP_CLIENT_ID }}
+          private-key: ${{ secrets.RENOVATE_APP_PRIVATE_KEY }}
+          permission-contents: write
+          permission-pull-requests: write
+          permission-workflows: write
+      - name: Update the next pull request of each changed project
+        env:
+          CHANGES: ${{ toJSON(needs.detect-changes.outputs) }}
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
+        run: |
+          for project in $(jq --raw-output 'to_entries[] | select(.value == "true") | .key | ltrimstr("production-")' <<< "$CHANGES"); do
+            pull_requests=$(.github/scripts/list_opentofu_pull_requests.sh "$project")
+            pull_request=$(head --lines=1 <<< "$pull_requests")
+            if [[ -n $pull_request ]]; then
+              gh api --method PUT "repos/$GITHUB_REPOSITORY/pulls/$pull_request/update-branch" --silent || echo "::warning::Could not update #$pull_request"
+            fi
+          done

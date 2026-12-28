@@ -1470,6 +1470,15 @@ jobs:
       web-app: ${{ needs.detect-changes.outputs.web-app == 'true' }}
       web-playwright: ${{ needs.detect-changes.outputs.web-playwright == 'true' }}
 
+  opentofu-plan:
+    name: OpenTofu Plan
+    uses: ./.github/workflows/.opentofu-plan.yaml
+    needs: detect-changes
+    if: ${{ github.event_name == 'pull_request' && needs.detect-changes.outputs.opentofu == 'true' }}
+    permissions:
+      contents: read
+      pull-requests: write
+
   test-mobile:
     name: Test Mobile
     uses: ./.github/workflows/.test-mobile.yaml
@@ -2049,6 +2058,7 @@ jobs:
       - detect-changes
       - lint
       - static-type-check
+      - opentofu-plan
       - test-mobile
       - test-web
       - test-api

@@ -61,8 +61,6 @@ module "github_repository_ruleset_main" {
     # GitHub Actions
     "Pull Request Title" = 15368
     "Result"             = 15368
-    # OpenTaco
-    "digger/plan" = 1143500
   }
 }
 

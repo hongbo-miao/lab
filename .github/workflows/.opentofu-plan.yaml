@@ -1,0 +1,114 @@
+---
+name: . OpenTofu Plan
+
+'on':
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  lock:
+    name: Lock
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      pull-requests: read
+    outputs:
+      projects: ${{ steps.lock.outputs.projects }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # The oldest open pull request that changes a project holds its lock
+      - name: Lock projects
+        id: lock
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PULL_REQUEST_NUMBER: ${{ github.event.pull_request.number }}
+        run: |
+          projects=()
+          locked=false
+          for project in cloudflare github grafana-cloud posthog sentry; do
+            pull_requests=$(.github/scripts/list_opentofu_pull_requests.sh "$project")
+            if ! grep --quiet --line-regexp "$PULL_REQUEST_NUMBER" <<< "$pull_requests"; then
+              continue
+            fi
+            projects+=("$project")
+            holder=$(head --lines=1 <<< "$pull_requests")
+            if [[ $holder != "$PULL_REQUEST_NUMBER" ]]; then
+              echo "::error::production-$project is locked by #$holder. This pull request can continue after #$holder is merged or closed."
+              locked=true
+            fi
+          done
+          echo "projects=$(jq --compact-output --null-input '$ARGS.positional' --args "${projects[@]}")" >> "$GITHUB_OUTPUT"
+          [[ $locked == false ]]
+
+  plan:
+    name: Plan (production-${{ matrix.project }})
+    needs: lock
+    if: ${{ needs.lock.outputs.projects != '[]' }}
+    runs-on: ubuntu-26.04-arm
+    environment:
+      name: opentofu-plan
+      deployment: false
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      pull-requests: write
+    strategy:
+      fail-fast: false
+      matrix:
+        project: ${{ fromJSON(needs.lock.outputs.projects) }}
+    defaults:
+      run:
+        shell: bash
+        working-directory: infrastructure/opentofu/environments/production/${{ matrix.project }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Set up OpenTofu
+        uses: opentofu/setup-opentofu@a1320f892987e89d278cc92dc5adc984fb93aca4 # v2.0.2
+        with:
+          tofu_version: 1.13.13
+          tofu_wrapper: false
+      - name: Set up R2 credentials
+        env:
+          R2_ACCESS_KEY_ID: ${{ secrets.OPENTOFU_STATE_READ_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.OPENTOFU_STATE_READ_SECRET_ACCESS_KEY }}
+        run: |
+          mkdir -p ~/.aws
+          (umask 077; printf '[cloudflare-r2]\naws_access_key_id = %s\naws_secret_access_key = %s\n' "$R2_ACCESS_KEY_ID" "$R2_SECRET_ACCESS_KEY" > ~/.aws/credentials)
+      - name: Plan
+        env:
+          # GitHub shows merge settings only to tokens that can change them, so compare the code with the state instead
+          REFRESH: ${{ matrix.project != 'github' }}
+          GITHUB_TOKEN: ${{ github.token }}
+          TF_VAR_cloudflare_api_token: ${{ secrets.CLOUDFLARE_READ_API_TOKEN }}
+          TF_VAR_grafana_cloud_service_account_token: ${{ secrets.GRAFANA_CLOUD_READ_SERVICE_ACCOUNT_TOKEN }}
+          TF_VAR_posthog_api_key: ${{ secrets.POSTHOG_READ_SERVICE_ACCOUNT_API_KEY }}
+          TF_VAR_sentry_auth_token: ${{ secrets.SENTRY_READ_AUTH_TOKEN }}
+        run: |
+          tofu init -input=false
+          # The R2 key is read-only, so it cannot write a lock file
+          tofu plan -input=false -lock=false -refresh="$REFRESH" -out=pull-request.tfplan
+      - name: Comment the plan
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PROJECT: ${{ matrix.project }}
+          PULL_REQUEST_NUMBER: ${{ github.event.pull_request.number }}
+        run: |
+          title="### OpenTofu plan: production-$PROJECT"
+          tofu show -no-color pull-request.tfplan > plan.txt
+          # GitHub allows 65,536 characters in a comment
+          printf '%s\n\n```\n%s\n```\n' "$title" "$(head --bytes=60000 plan.txt)" > comment.md
+          comment_id=$(gh api --paginate "repos/$GITHUB_REPOSITORY/issues/$PULL_REQUEST_NUMBER/comments" --jq ".[] | select(.user.login == \"github-actions[bot]\" and (.body | startswith(\"$title\n\"))) | .id")
+          if [[ -n $comment_id ]]; then
+            gh api --method PATCH "repos/$GITHUB_REPOSITORY/issues/comments/$comment_id" --field body=@comment.md --silent
+          else
+            gh api --method POST "repos/$GITHUB_REPOSITORY/issues/$PULL_REQUEST_NUMBER/comments" --field body=@comment.md --silent
+          fi
