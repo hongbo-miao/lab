@@ -99,6 +99,16 @@
       additionalBranchPrefix: '',
       semanticCommitScope: 'deps',
     },
+    // Group AWS CLI-related packages for digest, minor, patch, pin updates across all projects
+    {
+      groupName: 'aws cli-related packages - digest, minor, patch, pin updates',
+      matchPackageNames: [
+        'docker.io/amazon/aws-cli',
+      ],
+      matchUpdateTypes: ['digest', 'minor', 'patch', 'pin'],
+      additionalBranchPrefix: '',
+      semanticCommitScope: 'deps',
+    },
     // Group async-graphql-related packages
     {
       groupName: 'async-graphql-related packages',
