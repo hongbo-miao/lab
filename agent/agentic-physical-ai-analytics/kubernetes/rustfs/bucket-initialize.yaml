@@ -6,10 +6,10 @@ metadata:
   name: rustfs-policies
   namespace: rustfs
 data:
-  sim-real-store-build.json: '{"Version": "2012-10-17", "Statement": [{"Effect": "Allow", "Action": ["s3:*"], "Resource": ["arn:aws:s3:::sim-real-store", "arn:aws:s3:::sim-real-store/*"]}]}'
-  sim-real-read.json: '{"Version": "2012-10-17", "Statement": [{"Effect": "Allow", "Action": ["s3:GetBucketLocation", "s3:ListBucket", "s3:GetObject"], "Resource": ["arn:aws:s3:::sim-real-store", "arn:aws:s3:::sim-real-store/*"]}]}'
-  sim-real-mcp-server.json: '{"Version": "2012-10-17", "Statement": [{"Effect": "Allow", "Action": ["s3:GetBucketLocation", "s3:ListBucket", "s3:GetObject"], "Resource": ["arn:aws:s3:::sim-real-store", "arn:aws:s3:::sim-real-store/*"]}, {"Effect": "Allow", "Action": ["s3:PutObject", "s3:DeleteObject", "s3:AbortMultipartUpload", "s3:ListMultipartUploadParts"], "Resource": ["arn:aws:s3:::sim-real-store/derived/findings.lance/*"]}]}'
-  sim-real-rerun-exporter.json: '{"Version": "2012-10-17", "Statement": [{"Effect": "Allow", "Action": ["s3:GetBucketLocation", "s3:ListBucket", "s3:GetObject"], "Resource": ["arn:aws:s3:::sim-real-store", "arn:aws:s3:::sim-real-store/*"]}, {"Effect": "Allow", "Action": ["s3:PutObject", "s3:DeleteObject", "s3:AbortMultipartUpload", "s3:ListMultipartUploadParts"], "Resource": ["arn:aws:s3:::sim-real-store/derived/recordings/*"]}]}'
+  sim-real-store-build.json: '{"Version": "2012-10-17", "Statement": [{"Effect": "Allow", "Action": ["s3:*"], "Resource": ["arn:aws:s3:::agentic-physical-ai-analytics", "arn:aws:s3:::agentic-physical-ai-analytics/*"]}]}'
+  sim-real-read.json: '{"Version": "2012-10-17", "Statement": [{"Effect": "Allow", "Action": ["s3:GetBucketLocation", "s3:ListBucket", "s3:GetObject"], "Resource": ["arn:aws:s3:::agentic-physical-ai-analytics", "arn:aws:s3:::agentic-physical-ai-analytics/*"]}]}'
+  sim-real-mcp-server.json: '{"Version": "2012-10-17", "Statement": [{"Effect": "Allow", "Action": ["s3:GetBucketLocation", "s3:ListBucket", "s3:GetObject"], "Resource": ["arn:aws:s3:::agentic-physical-ai-analytics", "arn:aws:s3:::agentic-physical-ai-analytics/*"]}, {"Effect": "Allow", "Action": ["s3:PutObject", "s3:DeleteObject", "s3:AbortMultipartUpload", "s3:ListMultipartUploadParts"], "Resource": ["arn:aws:s3:::agentic-physical-ai-analytics/derived/findings.lance/*"]}]}'
+  sim-real-rerun-exporter.json: '{"Version": "2012-10-17", "Statement": [{"Effect": "Allow", "Action": ["s3:GetBucketLocation", "s3:ListBucket", "s3:GetObject"], "Resource": ["arn:aws:s3:::agentic-physical-ai-analytics", "arn:aws:s3:::agentic-physical-ai-analytics/*"]}, {"Effect": "Allow", "Action": ["s3:PutObject", "s3:DeleteObject", "s3:AbortMultipartUpload", "s3:ListMultipartUploadParts"], "Resource": ["arn:aws:s3:::agentic-physical-ai-analytics/derived/recordings/*"]}]}'
   users: |
     store-build sim-real-store-build
     store-doris sim-real-read
@@ -46,8 +46,8 @@ spec:
             - sh
             - -c
             - >-
-              aws --endpoint-url http://rustfs-svc:9000 s3api head-bucket --bucket sim-real-store
-              || aws --endpoint-url http://rustfs-svc:9000 s3 mb s3://sim-real-store
+              aws --endpoint-url http://rustfs-svc:9000 s3api head-bucket --bucket agentic-physical-ai-analytics
+              || aws --endpoint-url http://rustfs-svc:9000 s3 mb s3://agentic-physical-ai-analytics
       containers:
         # RustFS admin API (https://docs.rustfs.com/administration/iam/policies), signed with the root key
         - name: users-create

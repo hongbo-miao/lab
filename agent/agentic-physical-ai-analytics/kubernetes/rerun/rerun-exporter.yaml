@@ -33,7 +33,7 @@ spec:
             - name: AWS_REGION
               value: us-west-2
             - name: STORE_URI
-              value: s3://sim-real-store
+              value: s3://agentic-physical-ai-analytics
             # Addresses the browser uses, through Tilt's port-forwards
             - name: RERUN_EXPORTER_URL
               value: http://localhost:8090

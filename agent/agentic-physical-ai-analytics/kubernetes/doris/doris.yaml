@@ -172,7 +172,7 @@ spec:
                     'type' = 'lance',
                     'lance.catalog.type' = 'filesystem',
                     'lance.namespace.root_database' = 'main',
-                    'warehouse' = 's3://sim-real-store/$layer',
+                    'warehouse' = 's3://agentic-physical-ai-analytics/$layer',
                     'fs.s3.support' = 'true',
                     'use_path_style' = 'true',
                     's3.endpoint' = 'http://rustfs-svc.rustfs.svc.cluster.local:9000',

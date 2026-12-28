@@ -33,7 +33,7 @@ impl StoreConfig {
     pub fn from_env() -> Self {
         Self {
             uri: env::var("STORE_URI")
-                .unwrap_or_else(|_| "s3://sim-real-store".to_string())
+                .unwrap_or_else(|_| "s3://agentic-physical-ai-analytics".to_string())
                 .trim_end_matches('/')
                 .to_string(),
             endpoint: env::var("AWS_ENDPOINT_URL").ok(),
