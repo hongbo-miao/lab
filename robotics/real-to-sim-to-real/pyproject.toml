@@ -4,7 +4,7 @@ version = "1.0.0"
 requires-python = "==3.12.16"
 dependencies = [
   "imageio-ffmpeg==0.8.2",
-  "mujoco==4.1.0",
+  "mujoco==4.2.0",
   "numpy==2.5.5",
   "torch==2.11.0",
 ]
