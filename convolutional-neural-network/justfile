@@ -26,14 +26,11 @@ dvc-initialize:
 dvc-add:
     uv run dvc add data/raw/cifar-10-python.tar.gz
 
-dvc-run-prepare:
-    uv run dvc run --name=prepare --deps=data/raw/cifar-10-python.tar.gz --outs=data/processed/cifar-10-batches-py/ tar -x -f data/raw/cifar-10-python.tar.gz -C data/processed
+dvc-stage-add-prepare:
+    uv run dvc stage add --force --name=prepare --deps=data/raw/cifar-10-python.tar.gz --outs=data/processed/cifar-10-batches-py/ tar -x -f data/raw/cifar-10-python.tar.gz -C data/processed
 
-dvc-run-main:
-    uv run dvc run --name=main --deps=data/processed/cifar-10-batches-py/ --deps=model/ --deps=main.py --deps=train.py --deps=evaluate.py --params=lr,train.epochs --outs=output/models/model.pt python main.py
-
-dvc-run-main-no-exec:
-    uv run dvc run --no-exec --name=main --deps=data/processed/cifar-10-batches-py/ --deps=model/ --deps=main.py --deps=train.py --deps=evaluate.py --params=lr,train.epochs --outs=output/models/model.pt python main.py
+dvc-stage-add-main:
+    uv run dvc stage add --force --name=main --deps=data/processed/cifar-10-batches-py/ --deps=src/evaluate.py --deps=src/main.py --deps=src/model/ --deps=src/train.py --params=lr,train.epochs --outs=output/models/model.pt python src/main.py
 
 dvc-repro:
     uv run dvc repro

@@ -1,6 +1,5 @@
 initialize:
-    # vagrant init generic/debian11
-    vagrant init bento/debian-11.2-arm64
+    vagrant init bento/debian-13
 
 up:
     vagrant up --provider=parallels
