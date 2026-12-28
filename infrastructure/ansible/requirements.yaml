@@ -3,7 +3,7 @@ roles:
   - name: dragomirr.kafka
     src: https://github.com/dragomirr/ansible-role-kafka.git
     scm: git
-    version: v0.14.0
+    version: v0.16.0
   - name: geerlingguy.docker
     src: https://github.com/geerlingguy/ansible-role-docker.git
     scm: git
