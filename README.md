@@ -876,7 +876,6 @@ Some experiments go beyond what's practical in production. Take what works for y
 - **OpenTofu** - Infrastructure as code (IaC)
 - **Pulumi** - Infrastructure as code (IaC)
 - **Atlantis** - OpenTofu and Terraform pull request automation
-- **OpenTaco** - OpenTofu and Terraform pull request automation
 - **Ansible** - Configuration management and automation
 - **Vagrant** - Development environments building and distributing
 - **Packer** - Machine image building

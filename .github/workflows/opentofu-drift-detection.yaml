@@ -18,7 +18,7 @@ jobs:
     name: Detect Drift (production-cloudflare)
     # Only main describes what should be live
     if: ${{ github.ref == 'refs/heads/main' }}
-    runs-on: ubuntu-26.04
+    runs-on: ubuntu-26.04-arm
     environment:
       name: opentofu-plan
       deployment: false
@@ -26,7 +26,20 @@ jobs:
     permissions:
       contents: read
       issues: write
+    defaults:
+      run:
+        shell: bash
+        working-directory: infrastructure/opentofu/environments/production/cloudflare
     steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Set up OpenTofu
+        uses: opentofu/setup-opentofu@a1320f892987e89d278cc92dc5adc984fb93aca4 # v2.0.2
+        with:
+          tofu_version: 1.13.13
+          tofu_wrapper: false
       - name: Set up R2 credentials
         env:
           R2_ACCESS_KEY_ID: ${{ secrets.OPENTOFU_STATE_READ_ACCESS_KEY_ID }}
@@ -35,28 +48,36 @@ jobs:
           mkdir -p ~/.aws
           (umask 077; printf '[cloudflare-r2]\naws_access_key_id = %s\naws_secret_access_key = %s\n' "$R2_ACCESS_KEY_ID" "$R2_SECRET_ACCESS_KEY" > ~/.aws/credentials)
       - name: Detect drift
-        uses: diggerhq/digger@46af362b7c55047899dfa0cbc29f746d29f3daf0 # v0.6.157
-        with:
-          mode: drift-detection
-          no-backend: true
-          # The default lock needs AWS, and a plan changes nothing
-          disable-locking: true
-          digger-version: v0.6.157
-          setup-opentofu: true
-          opentofu-version: 1.13.13
+        id: plan
         env:
-          GITHUB_CONTEXT: ${{ toJson(github) }}
-          GITHUB_TOKEN: ${{ github.token }}
-          INPUT_DRIFT_GITHUB_ISSUES: 'true'
           TF_VAR_cloudflare_api_token: ${{ secrets.CLOUDFLARE_READ_API_TOKEN }}
-      # OpenTaco also succeeds when the plan fails, for example with an expired token
-      - name: Check that the plan succeeded
-        working-directory: infrastructure/opentofu/environments/production/cloudflare
-        shell: bash
         run: |
-          tofu show -json hongbo-miao-lab-production-cloudflare.tfplan | jq --exit-status '.errored == false'
+          tofu init -input=false
+          # Exit code 2 means the live settings differ from the code
+          exit_code=0
+          tofu plan -input=false -lock=false -detailed-exitcode -out=drift.tfplan || exit_code=$?
+          echo "exit_code=$exit_code" >> "$GITHUB_OUTPUT"
+          [[ $exit_code == 0 || $exit_code == 2 ]]
+      - name: Update the drift issue
+        env:
+          EXIT_CODE: ${{ steps.plan.outputs.exit_code }}
+          GH_TOKEN: ${{ github.token }}
+          TITLE: 'Drift detected in project: production-cloudflare'
+        run: |
+          issue_number=$(gh issue list --state open --limit 1000 --json number,title --jq 'map(select(.title == env.TITLE)) | .[0].number // empty')
+          if [[ $EXIT_CODE == 0 ]]; then
+            if [[ -n $issue_number ]]; then
+              gh issue close "$issue_number" --comment 'The live settings match the code again.'
+            fi
+            exit 0
+          fi
+          (echo '```'; tofu show -no-color drift.tfplan; echo '```') > drift.md
+          if [[ -n $issue_number ]]; then
+            gh issue edit "$issue_number" --body-file drift.md
+          else
+            gh issue create --title "$TITLE" --body-file drift.md
+          fi
 
-  # Runs without OpenTaco to keep the admin token away from it
   detect-drift-github:
     name: Detect Drift (production-github)
     # Only main describes what should be live
@@ -121,7 +142,6 @@ jobs:
             gh issue create --title "$TITLE" --body-file drift.md
           fi
 
-  # Runs without OpenTaco, which cannot check one project per job
   detect-drift-grafana-cloud:
     name: Detect Drift (production-grafana-cloud)
     # Only main describes what should be live
@@ -186,7 +206,6 @@ jobs:
             gh issue create --title "$TITLE" --body-file drift.md
           fi
 
-  # Runs without OpenTaco, which cannot check one project per job
   detect-drift-posthog:
     name: Detect Drift (production-posthog)
     # Only main describes what should be live
@@ -251,7 +270,6 @@ jobs:
             gh issue create --title "$TITLE" --body-file drift.md
           fi
 
-  # Runs without OpenTaco, which cannot check one project per job
   detect-drift-sentry:
     name: Detect Drift (production-sentry)
     # Only main describes what should be live
