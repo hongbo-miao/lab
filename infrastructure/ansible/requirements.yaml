@@ -1,17 +1,26 @@
 ---
-collections:
-  - name: community.general
-    version: 14.1.0
 roles:
   - name: dragomirr.kafka
+    src: https://github.com/dragomirr/ansible-role-kafka.git
+    scm: git
     version: v0.14.0
   - name: geerlingguy.docker
+    src: https://github.com/geerlingguy/ansible-role-docker.git
+    scm: git
     version: 8.0.0
   - name: robertdebock.cargo
+    src: https://github.com/robertdebock/ansible-role-cargo.git
+    scm: git
     version: 3.1.9
   - name: robertdebock.users
+    src: https://github.com/robertdebock/ansible-role-users.git
+    scm: git
     version: 6.1.8
   - name: stefangweichinger.ansible_rclone
+    src: https://github.com/stefangweichinger/ansible-rclone.git
+    scm: git
     version: 0.2.6
   - name: lablabs.rke2
+    src: https://github.com/lablabs/ansible-role-rke2.git
+    scm: git
     version: 1.51.0

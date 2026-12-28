@@ -71,8 +71,6 @@ jobs:
             "digest": { "enabled": false },
             "replacement": { "enabled": false }
             }' || '' }}
-          # Temporary: remove once Ansible Galaxy is back
-          RENOVATE_HOST_RULES: '[{"matchHost": "galaxy.ansible.com", "enabled": false}]'
           # Docker Hub refuses anonymous tag requests past page 10
           RENOVATE_DOCKER_MAX_PAGES: 10
           # Allow updating the Gradle wrapper files

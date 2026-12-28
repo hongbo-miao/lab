@@ -248,7 +248,7 @@ jobs:
       - name: Install dependencies
         working-directory: infrastructure/ansible
         run: uv sync --locked --dev
-      - name: Install dependencies from Ansible Galaxy
+      - name: Install Ansible roles
         working-directory: infrastructure/ansible
         run: |
           uv run --locked poe ansible-galaxy-install
