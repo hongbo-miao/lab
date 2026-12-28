@@ -1238,7 +1238,7 @@ Some experiments go beyond what's practical in production. Take what works for y
 - **[SonarCloud](https://sonarcloud.io/project/overview?id=hongbo-miao-lab)**, **[Codacy](https://app.codacy.com/gh/hongbo-miao/lab/dashboard)** - Code reviews and analytics
 - **[Codecov](https://codecov.io/gh/hongbo-miao/lab)** - Code coverage reports
 - **[Depfu](https://depfu.com/github/hongbo-miao/lab?project_id=29781)** - Dependency monitoring
-- **[FOSSA](https://app.fossa.io/projects/git%2Bgithub.com%2Fhongbo-miao%2Fhongbomiao.com)** - License compliance
+- **FOSSA** - License compliance
 
 ## bots
 
