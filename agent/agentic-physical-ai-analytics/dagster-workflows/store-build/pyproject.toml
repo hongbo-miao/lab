@@ -21,7 +21,7 @@ dependencies = [
 
 [dependency-groups]
 dev = [
-  "dagster-webserver==1.13.34",
+  "dagster-webserver==1.13.35",
   "duckdb==2.0.1",
   "pillow==13.0.0",
   "poethepoet==0.48.0",
