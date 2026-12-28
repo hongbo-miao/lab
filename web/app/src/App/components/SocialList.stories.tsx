@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import HmSocialList from '@/App/components/SocialList';
 import WEBSITES from '@/Home/fixtures/WEBSITES';
 
