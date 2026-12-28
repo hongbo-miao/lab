@@ -5,7 +5,6 @@
     'config:recommended',
     'helpers:pinGitHubActionDigests',
     ':disableDependencyDashboard',
-    ':semanticCommitTypeAll(chore)',
   ],
   minimumReleaseAge: '7 days',
   prConcurrentLimit: 0,
