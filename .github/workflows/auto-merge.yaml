@@ -10,6 +10,7 @@ name: Auto Merge
       - ready_for_review
       - reopened
       - synchronize
+      - auto_merge_disabled
 
 permissions: {}
 
@@ -51,10 +52,46 @@ jobs:
         run: |
           gh pr merge "$PULL_REQUEST_URL" --disable-auto
       - name: Enable auto-merge
-        if: ${{ steps.opentofu.outputs.changed == 'false' && github.event.action != 'synchronize' }}
+        if: ${{ steps.opentofu.outputs.changed == 'false' && github.event.action != 'synchronize' && github.event.action != 'auto_merge_disabled' }}
         env:
           GH_TOKEN: ${{ steps.app-token.outputs.token }}
           PULL_REQUEST_URL: ${{ github.event.pull_request.html_url }}
         run: |
           # GitHub refuses auto-merge once the required checks have passed
           gh pr merge "$PULL_REQUEST_URL" --auto --squash || gh pr merge "$PULL_REQUEST_URL" --squash
+      - name: Retry Renovate squash after a concurrent merge
+        if: ${{ github.event.action == 'auto_merge_disabled' && github.event.pull_request.user.login == 'hongbo-miao-renovate[bot]' && steps.opentofu.outputs.changed == 'false' }}
+        env:
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
+          PULL_REQUEST_URL: ${{ github.event.pull_request.html_url }}
+          PULL_REQUEST_NUMBER: ${{ github.event.pull_request.number }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          # Retry the merge directly so another collision cannot trigger a retry loop.
+          for attempt in 1 2; do
+            sleep "$((10 + RANDOM % 21))"
+            pr=$(gh api graphql -f owner="$GITHUB_REPOSITORY_OWNER" -f repo="${GITHUB_REPOSITORY#*/}" -F number="$PULL_REQUEST_NUMBER" -f query='
+              query($owner: String!, $repo: String!, $number: Int!) {
+                repository(owner: $owner, name: $repo) {
+                  pullRequest(number: $number) {
+                    state isDraft baseRefName headRefOid autoMergeRequest { enabledAt }
+                    timelineItems(last: 1, itemTypes: [AUTO_MERGE_DISABLED_EVENT]) {
+                      nodes { ... on AutoMergeDisabledEvent { actor { login } reason } }
+                    }
+                  }
+                }
+              }' --jq '.data.repository.pullRequest')
+            # Respect manual toggles and leave newer commits to their own checks.
+            if ! jq -e --arg sha "$HEAD_SHA" '
+              .state == "OPEN" and (.isDraft == false) and .baseRefName == "main" and
+              .headRefOid == $sha and .autoMergeRequest == null and
+              (.timelineItems.nodes[0] | .actor.login == "hongbo-miao-renovate" and .reason == "Base branch was modified")
+            ' <<< "$pr" > /dev/null; then
+              exit 0
+            fi
+            echo "Retrying squash merge (attempt $attempt of 2)"
+            if gh pr merge "$PULL_REQUEST_URL" --squash --match-head-commit "$HEAD_SHA"; then
+              exit 0
+            fi
+          done
+          exit 1
