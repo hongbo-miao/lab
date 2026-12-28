@@ -1,14 +1,14 @@
 # https://github.com/community-charts/helm-charts/blob/main/charts/mlflow/values.yaml
 ---
 image:
-  repository: harbor.hongbomiao.com/hm/mlflow
-  tag: 3.7.0.1
+  repository: harbor.hongbomiao.com/docker-hub-proxy-cache/burakince/mlflow
+  tag: 3.16.0
 imagePullSecrets:
   - name: hm-harbor-secret
 initImages:
   mlflowDbMigration:
-    repository: harbor.hongbomiao.com/hm/mlflow
-    tag: 3.7.0.1
+    repository: harbor.hongbomiao.com/docker-hub-proxy-cache/burakince/mlflow
+    tag: 3.16.0
 replicaCount: 3
 serviceAccount:
   create: true
