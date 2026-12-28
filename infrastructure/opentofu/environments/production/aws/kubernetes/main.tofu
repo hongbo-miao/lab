@@ -61,37 +61,37 @@ module "amazon_eks_cluster" {
   # https://registry.terraform.io/modules/terraform-aws-modules/eks/aws/latest
   version            = "21.30.2"
   name               = local.amazon_eks_cluster_name
-  kubernetes_version = "1.32"
+  kubernetes_version = "1.36"
   addons = {
     aws-ebs-csi-driver = {
-      addon_version               = "v1.40.0-eksbuild.1"
+      addon_version               = "v1.67.0-eksbuild.1"
       service_account_role_arn    = module.amazon_ebs_csi_driver_iam_role.arn
       resolve_conflicts_on_create = "OVERWRITE"
       resolve_conflicts_on_update = "OVERWRITE"
     }
     aws-mountpoint-s3-csi-driver = {
-      addon_version               = "v1.12.0-eksbuild.1"
+      addon_version               = "v2.8.0-eksbuild.1"
       service_account_role_arn    = module.amazon_s3_csi_driver_mountpoint_iam_role.arn
       resolve_conflicts_on_create = "OVERWRITE"
       resolve_conflicts_on_update = "OVERWRITE"
     }
     coredns = {
-      addon_version               = "v1.11.4-eksbuild.2"
+      addon_version               = "v1.14.7-eksbuild.35"
       resolve_conflicts_on_create = "OVERWRITE"
       resolve_conflicts_on_update = "OVERWRITE"
     }
     eks-pod-identity-agent = {
-      addon_version               = "v1.3.5-eksbuild.2"
+      addon_version               = "v1.3.10-eksbuild.3"
       resolve_conflicts_on_create = "OVERWRITE"
       resolve_conflicts_on_update = "OVERWRITE"
     }
     kube-proxy = {
-      addon_version               = "v1.32.0-eksbuild.2"
+      addon_version               = "v1.36.0-eksbuild.77"
       resolve_conflicts_on_create = "OVERWRITE"
       resolve_conflicts_on_update = "OVERWRITE"
     }
     vpc-cni = {
-      addon_version               = "v1.19.3-eksbuild.1"
+      addon_version               = "v1.23.2-eksbuild.12"
       resolve_conflicts_on_create = "OVERWRITE"
       resolve_conflicts_on_update = "OVERWRITE"
     }
