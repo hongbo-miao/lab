@@ -1387,6 +1387,7 @@ jobs:
       api-go-grpc-server: ${{ needs.detect-changes.outputs.api-go-grpc-server == 'true' }}
       api-node: ${{ needs.detect-changes.outputs.api-node == 'true' }}
       api-rust: ${{ needs.detect-changes.outputs.api-rust == 'true' }}
+      argo-workflows-cycle-counter: ${{ needs.detect-changes.outputs.argo-workflows-cycle-counter == 'true' }}
       bazel: ${{ needs.detect-changes.outputs.bazel == 'true' }}
       camera-radar-lidar-fusion: ${{ needs.detect-changes.outputs.camera-radar-lidar-fusion == 'true' }}
       embassy-stm32: ${{ needs.detect-changes.outputs.embassy-stm32 == 'true' }}
