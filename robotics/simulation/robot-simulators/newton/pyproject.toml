@@ -3,7 +3,7 @@ name = "robot-simulators-newton"
 version = "1.0.0"
 requires-python = "==3.15.3"
 dependencies = [
-  "imageio[ffmpeg]==2.38.2",
+  "imageio[ffmpeg]==2.39.0",
   "newton[examples]==1.9.0",
   "rerun-sdk==0.47.0",
 ]
