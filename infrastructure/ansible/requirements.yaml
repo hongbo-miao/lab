@@ -23,4 +23,4 @@ roles:
   - name: lablabs.rke2
     src: https://github.com/lablabs/ansible-role-rke2.git
     scm: git
-    version: 1.51.1
+    version: 1.55.0
