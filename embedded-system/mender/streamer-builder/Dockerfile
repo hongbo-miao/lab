@@ -1,4 +1,4 @@
-FROM debian:13
+FROM docker.io/debian:trixie-slim
 
 RUN apt-get update \
     && apt-get install --yes --no-install-recommends \
