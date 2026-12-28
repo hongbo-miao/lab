@@ -344,7 +344,6 @@ Some experiments go beyond what's practical in production. Take what works for y
 ## robotics and autonomy
 
 - **ROS** - Robot operating system
-- **CoppeliaSim** - Multi-engine robotics simulator for prototyping
 - **Domain Randomization** - Training technique that varies simulator settings so a policy transfers to the real world
 - **Genesis World** - GPU multiphysics simulator for robotics and physical AI
 - **Imitation Learning** - Robot learning technique that trains a policy to reproduce demonstrated behavior
@@ -1361,10 +1360,6 @@ Some experiments go beyond what's practical in production. Take what works for y
 ![Open3D screenshot](https://github.com/hongbo-miao/lab/assets/3375461/f4c6dca1-b0c1-4370-9c78-bef12bc70218)
 
 ## robotics
-
-### CoppeliaSim - robot simulation
-
-![CoppeliaSim screenshot](https://github.com/hongbo-miao/lab/assets/3375461/e167e2b9-6428-40c2-a1d9-377eb630a991)
 
 ### ROS - Robot Operating System
 
