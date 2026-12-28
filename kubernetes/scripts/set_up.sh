@@ -39,7 +39,6 @@ echo "=================================================="
 
 if [ $is_debug = false ]; then
   source kubernetes/scripts/utils/install_linkerd_viz.sh
-  source kubernetes/scripts/utils/install_linkerd_jaeger.sh
   source kubernetes/scripts/utils/install_fluent_bit.sh
 fi
 

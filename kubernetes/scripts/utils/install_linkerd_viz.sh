@@ -3,7 +3,7 @@ set -e
 
 echo "# Install Linkerd viz"
 linkerd viz install \
-  --set=jaegerUrl=jaeger.linkerd-jaeger:16686,clusterDomain="west.${ORG_DOMAIN}" | \
+  --set=clusterDomain="west.${ORG_DOMAIN}" | \
   kubectl apply --filename=-
 # linkerd viz dashboard --context=k3d-west
 sleep 60

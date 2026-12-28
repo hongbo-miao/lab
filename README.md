@@ -899,7 +899,6 @@ Some experiments go beyond what's practical in production. Take what works for y
   - **Prometheus Postgres Exporter** - PostgreSQL metrics exporter
   - **Prometheus Prefect Exporter** - Prefect metrics exporter
 - **OpenTelemetry** - Observability framework
-- **Jaeger** - Distributed tracing system
 - **Pixie** - Kubernetes application observability tool
 - **Netdata** - Distributed monitoring platform
 - **Gatus** - Health dashboard

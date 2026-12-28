@@ -380,16 +380,10 @@ linkerd-install-control-plane-prod:
     linkerd install --values=linkerd/config.yaml --disable-heartbeat --ha | kubectl apply --filename=-
 
 linkerd-install-viz:
-    linkerd viz install --set=jaegerUrl=jaeger.linkerd-jaeger:16686 | kubectl apply --filename=-
-
-linkerd-install-jaeger:
-    linkerd jaeger install | kubectl apply --filename=-
+    linkerd viz install | kubectl apply --filename=-
 
 linkerd-viz-dashboard:
     linkerd viz dashboard &
-
-linkerd-jaeger-dashboard:
-    linkerd jaeger dashboard &
 
 linkerd-get-yaml:
     linkerd install --disable-heartbeat > linkerd.yaml
