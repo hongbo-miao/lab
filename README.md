@@ -918,7 +918,6 @@ Some experiments go beyond what's practical in production. Take what works for y
 - **Goldilocks** - Kubernetes resource recommendation based on Vertical Pod Autoscaler (VPA)
 - **Polaris** - Kubernetes best practices validation
 - **OpenCost** - Kubernetes cost monitoring
-- **Kubecost** - Kubernetes cost monitoring
 - **Diun** - Container image update notifier
 - **Discord** - ChatOps
 - **Grafana Cloud IRM** - On-call and incident management platform

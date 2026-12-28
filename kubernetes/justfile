@@ -338,9 +338,6 @@ kubectl-port-forward-kubeflow:
 kubectl-port-forward-mlflow:
     kubectl port-forward service/mlflow --namespace=hm-mlflow 29858:5000
 
-kubectl-port-forward-kubecost:
-    kubectl port-forward service/kubecost-cost-analyzer --namespace=hm-kubecost 9090:9090
-
 kubectl-port-forward-polaris:
     kubectl port-forward service/polaris-dashboard --namespace=hm-polaris 31450:80
 
