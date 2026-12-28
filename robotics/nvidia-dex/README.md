@@ -73,6 +73,20 @@ On one NVIDIA RTX PRO 6000:
 
 This is not a ranking. The two lifts use different physics and success rules. The Dex numbers are the share of robots with the object at the goal whenever an episode ends, not the success rate of each attempt.
 
+## Videos
+
+**Dex, arm lifts a cube.** Trained here for two hours. The arm picks up the cube and holds it 0.5 m above the table.
+
+<https://github.com/user-attachments/assets/b163e52b-325e-42c6-940c-7cc1e6889313>
+
+**NVIDIA's trained hand, inserts a part.** Trained by NVIDIA, only tested here. The four-finger hand picks up the white part and puts it into the matching hole of the blue board.
+
+<https://github.com/user-attachments/assets/ae99dccf-1b11-4e57-aa04-9185feb7ea61>
+
+**Isaac Lab, arm lifts an object.** Trained here for 45 minutes, for comparison. The arm carries a small object to the red dot, which moves each time. The table turns green when the object gets there.
+
+<https://github.com/user-attachments/assets/76f05d39-1e8a-4c21-9a50-b053e3c933fb>
+
 ## What to Notice
 
 **The task gets harder by itself.** When the robots do well, Dex raises the difficulty with heavier randomization, from 0 up to 50. So the score can fall while the robot gets better:
