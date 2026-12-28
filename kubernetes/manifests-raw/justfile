@@ -34,7 +34,3 @@ download-karpenter:
 # Superset
 download-superset:
     curl --silent --fail --show-error --location https://raw.githubusercontent.com/apache/superset/master/helm/superset/values.yaml > superset/helm/values.yaml
-
-# Yugabyte
-# Docs: https://docs.yugabyte.com/latest/deploy/kubernetes/single-zone/oss/yugabyte-operator/#deploy-a-yugabytedb-cluster-with-this-operator
-# Manifests: https://github.com/yugabyte/yugabyte-operator/tree/master/deploy

@@ -119,7 +119,6 @@ export default defineConfig([
       'kubernetes/data/hm-kafka/logging-kafka-connect/**/*',
       'kubernetes/data/hm-kafka/opa-kafka-connect/**/*',
       'kubernetes/data/opal-server/**/*',
-      'kubernetes/data/yugabyte/**/*',
       'kubernetes/manifests-raw/**/*',
       'large-language-model-post-training/fine-tuning/hm-axolotl/last_run_prepared/**/*',
       'large-language-model-post-training/fine-tuning/hm-unsloth/unsloth_compiled_cache/**/*',
