@@ -2,7 +2,7 @@
 FROM docker.io/rust:1.100-slim-trixie AS rust
 
 FROM docker.io/python:3.14.7-slim-trixie AS builder
-COPY --from=ghcr.io/astral-sh/uv:0.12.3 /uv /uvx /bin/
+COPY --from=ghcr.io/astral-sh/uv:0.14.0 /uv /uvx /bin/
 COPY --from=rust /usr/local/cargo /usr/local/cargo
 COPY --from=rust /usr/local/rustup /usr/local/rustup
 ENV PATH=/usr/local/cargo/bin:$PATH \
