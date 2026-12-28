@@ -5,7 +5,14 @@ RUN npm ci
 COPY . .
 RUN npm run build
 
-FROM docker.io/caddy:2.11.9-alpine AS release
+FROM docker.io/caddy:2.11.9-alpine AS caddy
+
+# Minimal image without shell or package manager
+FROM gcr.io/distroless/static-debian13:nonroot AS release
+COPY --from=caddy /usr/bin/caddy /usr/bin/caddy
 COPY --from=builder /app/dist /usr/share/caddy
 COPY Caddyfile /etc/caddy/Caddyfile
 EXPOSE 80
+# Distroless nonroot user
+USER 65532
+CMD ["caddy", "run", "--config=/etc/caddy/Caddyfile"]
