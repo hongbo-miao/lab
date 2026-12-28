@@ -1,0 +1,60 @@
+---
+name: Temporary | Compare Argo CD Chart Checks
+
+'on':
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  compare:
+    name: ${{ matrix.case }}
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {case: valid, target: 32606d29b81c1a6023abd494fbb007013db76653, regex: /metrics-server/}
+          - {case: wrong-type, target: 81951aa2cb470d072c1be199406d5e4dbde6ba74, regex: /metrics-server/}
+          - {case: missing-version, target: fe85e1c13b20ee896adc3b4b97701974ea8c5ae8, regex: /metrics-server/}
+          - {case: zitadel-update, target: f3d7b630bb9b29651a5cd61afa5988b6d09a9a8b, regex: /zitadel/}
+          - {case: ssh-url, target: 32606d29b81c1a6023abd494fbb007013db76653, regex: /metrics-server/}
+          - {case: all, target: 32606d29b81c1a6023abd494fbb007013db76653, regex: .}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: 368d4a6abecd0d06300ad79ea23305606f241071
+          path: base
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ matrix.target }}
+          path: target
+          persist-credentials: false
+      - name: Use HTTPS URLs
+        if: ${{ matrix.case != 'ssh-url' }}
+        run: |
+          grep -rl 'git@github.com:hongbo-miao/lab.git' base/kubernetes/argo-cd target/kubernetes/argo-cd |
+            xargs sed -i 's|git@github.com:hongbo-miao/lab.git|https://github.com/hongbo-miao/lab.git|'
+      - name: argocd-diff-preview
+        env:
+          TARGET: ${{ matrix.target }}
+          REGEX: ${{ matrix.regex }}
+        run: |
+          mkdir output
+          code=0
+          time docker run --rm --network=host \
+            --volume=/var/run/docker.sock:/var/run/docker.sock \
+            --volume="$PWD/base:/base-branch" \
+            --volume="$PWD/target:/target-branch" \
+            --volume="$PWD/output:/output" \
+            --env=TARGET_BRANCH="$TARGET" \
+            --env=BASE_BRANCH=368d4a6abecd0d06300ad79ea23305606f241071 \
+            --env=REPO=hongbo-miao/lab \
+            --env=FILE_REGEX="$REGEX" \
+            --env=TIMEOUT=600 \
+            dagandersen/argocd-diff-preview:v0.2.20 || code=$?
+          echo "TOOL_EXIT_CODE=$code"
+          head -c 6000 output/diff.md || true
