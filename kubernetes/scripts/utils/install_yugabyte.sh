@@ -1,34 +1,30 @@
 #!/usr/bin/env bash
 set -e
 
-echo "# Deploy Yugabyte"
-YUGABYTE_PATH="kubernetes/data/yugabyte"
-YUGABYTE_REPLICA=3
-for ((i = 0; i < YUGABYTE_REPLICA; i++)); do
-  rm -r -f "${YUGABYTE_PATH}/master-${i}/"
-  rm -r -f "${YUGABYTE_PATH}/tserver-${i}/"
-  mkdir "${YUGABYTE_PATH}/master-${i}"
-  mkdir "${YUGABYTE_PATH}/tserver-${i}"
-done
-kubectl apply --filename=kubernetes/manifests-raw/yugabyte/crds/yugabyte.com_ybclusters_crd.yaml
-kubectl apply --filename=kubernetes/manifests-raw/yugabyte/operator.yaml
-kubectl apply --filename=kubernetes/manifests/yugabyte
-sleep 60
+echo "# Install Yugabyte"
+# https://docs.yugabyte.com/stable/deploy/kubernetes/single-zone/oss/helm-chart
+helm upgrade \
+  yugabyte \
+  yugabyte \
+  --install \
+  --repo=https://charts.yugabyte.com \
+  --namespace=hm-yugabyte \
+  --create-namespace \
+  --values=kubernetes/manifests/yugabyte/helm/my-values.yaml
+# helm uninstall yugabyte --namespace=hm-yugabyte
+# kubectl delete namespace hm-yugabyte
 echo "=================================================="
 
 echo "# Check Yugabyte"
-kubectl rollout status deployment/yugabyte-operator --namespace=yb-operator
-kubectl wait pod --selector=app=yb-master --for=condition=ready --namespace=yb-operator
-kubectl wait pod --selector=app=yb-tserver --for=condition=ready --namespace=yb-operator
+kubectl rollout status statefulset/yb-master --namespace=hm-yugabyte
+kubectl rollout status statefulset/yb-tserver --namespace=hm-yugabyte
 echo "=================================================="
 
 echo "# Create opa_db in Yugabyte"
-kubectl port-forward service/yb-tservers --namespace=yb-operator 5433:5433 &
+kubectl port-forward service/yb-tservers --namespace=hm-yugabyte 5433:5433 &
 sleep 5
-psql postgresql://yugabyte@localhost:5433/yugabyte --command="create database opa_db;"
 psql postgresql://yugabyte@localhost:5433/yugabyte --command="create role admin with login password 'passw0rd';"
-psql postgresql://yugabyte@localhost:5433/yugabyte --command="grant all privileges on database opa_db to admin;"
-psql postgresql://yugabyte@localhost:5433/yugabyte --command="create extension if not exists pgcrypto;"
+psql postgresql://yugabyte@localhost:5433/yugabyte --command="create database opa_db owner admin;"
 echo "=================================================="
 
 echo "# Initialize OPA Data in Yugabyte"

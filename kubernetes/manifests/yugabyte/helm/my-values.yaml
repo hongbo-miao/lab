@@ -1,0 +1,26 @@
+# https://github.com/yugabyte/charts/blob/master/stable/yugabyte/values.yaml
+---
+storage:
+  master:
+    count: 1
+    size: 1Gi
+  tserver:
+    count: 1
+    size: 1Gi
+resource:
+  master:
+    requests:
+      cpu: 200m
+      memory: 512Mi
+    limits:
+      cpu: "1"
+      memory: 1Gi
+  tserver:
+    requests:
+      cpu: 200m
+      memory: 1Gi
+    limits:
+      cpu: "1"
+      memory: 2Gi
+yugabytedUi:
+  enabled: false
