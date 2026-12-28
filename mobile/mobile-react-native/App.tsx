@@ -26,9 +26,9 @@ function App() {
     const prepare = async () => {
       try {
         await Font.loadAsync({
-          // eslint-disable-next-line @typescript-eslint/no-require-imports,no-undef
+          // eslint-disable-next-line @typescript-eslint/no-require-imports
           NeoSansProRegular: require('./assets/fonts/NeoSansProRegular.otf'),
-          // eslint-disable-next-line @typescript-eslint/no-require-imports,no-undef
+          // eslint-disable-next-line @typescript-eslint/no-require-imports
           NeoSansProBold: require('./assets/fonts/NeoSansProBold.otf'),
         });
       } catch (err) {
