@@ -307,7 +307,7 @@ dev = [
 
 [package.metadata]
 requires-dist = [
-    { name = "mlx-vlm", specifier = "==0.8.5" },
+    { name = "mlx-vlm", specifier = "==0.8.6" },
     { name = "mujoco", specifier = "==4.2.0" },
     { name = "numpy", specifier = "==2.5.5" },
     { name = "pillow", specifier = "==13.0.0" },
@@ -741,7 +741,7 @@ wheels = [
 
 [[package]]
 name = "mlx-vlm"
-version = "0.8.5"
+version = "0.8.6"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "cryptography" },
@@ -765,9 +765,9 @@ dependencies = [
     { name = "uvicorn" },
     { name = "websockets" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/aa/07/2554487b284757f15beec73dbea70941500ddfc98079ab3f2e4910b3ce35/mlx_vlm-0.8.5.tar.gz", hash = "sha256:5754d4d75dbfc608fd2836d211d75db039cd506481f7f1000baf038d7126cb29", size = 3288182, upload-time = "2026-12-15T18:49:22.665Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/a3/73/8ede34cd05623d43e436308f9d20dc29f7dc34d5bb3188d43264c53da15b/mlx_vlm-0.8.6.tar.gz", hash = "sha256:2e42f4ac6a2091a0b558fb26ab98ffa6d43719cfade1de97b42cd3981a8f3be3", size = 3318370, upload-time = "2026-12-21T17:10:55.45Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/d2/d1/d03188ed4c2a01d8a3e97e3009bf6b73abe9b0f922116ae7440c958d060c/mlx_vlm-0.8.5-py3-none-any.whl", hash = "sha256:7c5220d0d69191fca2c1d26713307002fd1a5cf24d32e740a404ed2dc56010e8", size = 4089537, upload-time = "2026-12-15T18:49:20.966Z" },
+    { url = "https://files.pythonhosted.org/packages/81/40/9d7618fe842666b934eaf6393e0d7eb32f1caf044be511f7603b18a77efe/mlx_vlm-0.8.6-py3-none-any.whl", hash = "sha256:96b50f5ee39253498aef57fd5ae76c029422df498e103646a4b5780a4f94b8c6", size = 4124597, upload-time = "2026-12-21T17:10:53.673Z" },
 ]
 
 [[package]]
