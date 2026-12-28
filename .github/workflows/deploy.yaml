@@ -12,6 +12,9 @@ jobs:
   deploy-hm-web-server:
     name: Deploy hm-web-server
     runs-on: ubuntu-26.04-arm
+    environment:
+      name: maintenance
+      deployment: false
     timeout-minutes: 30
     steps:
       - name: Checkout
