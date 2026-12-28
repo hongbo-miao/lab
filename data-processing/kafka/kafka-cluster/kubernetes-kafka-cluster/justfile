@@ -20,8 +20,7 @@ kubernetes-kafka-topic-describe:
 
 kubernetes-kafka-topic-message-count:
     kubectl exec hm-kafka-kafka-0 --namespace=hm-kafka --container=kafka --stdin --tty -- \
-        bin/kafka-run-class.sh \
-            kafka.tools.GetOffsetShell \
+        bin/kafka-get-offsets.sh \
             --bootstrap-server=localhost:9092 \
             --topic=my-topic \
             --time=-1

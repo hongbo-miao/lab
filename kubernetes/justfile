@@ -286,9 +286,6 @@ kubectl-port-forward-elastic:
 kubectl-port-forward-kafka-broker:
     kubectl port-forward service/hm-kafka-kafka-bootstrap --namespace=hm-kafka 9092:9092
 
-kubectl-port-forward-kafka-zookeeper:
-    kubectl port-forward service/hm-kafka-zookeeper-client --namespace=hm-kafka 2181:2181
-
 kubectl-port-forward-hm-kafka-iot-kafka-connect:
     kubectl port-forward service/hm-kafka-iot-kafka-connect-connect-api --namespace=hm-kafka 8083:8083
 

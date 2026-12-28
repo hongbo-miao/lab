@@ -9,19 +9,19 @@ RUN mkdir -p /opt/kafka/plugins/ \
   # && rm -f apicurio-registry-distro-connect-converter.tar.gz \
   # kafka-connect-avro-converter
   # https://www.confluent.io/hub/confluentinc/kafka-connect-avro-converter
-  && wget --no-verbose --output-document=kafka-connect-avro-converter.zip https://d2p6pa21dvn84.cloudfront.net/api/plugins/confluentinc/kafka-connect-avro-converter/versions/7.7.0/confluentinc-kafka-connect-avro-converter-7.7.0.zip \
+  && wget --no-verbose --output-document=kafka-connect-avro-converter.zip https://d2p6pa21dvn84.cloudfront.net/api/plugins/confluentinc/kafka-connect-avro-converter/versions/8.4.1/confluentinc-kafka-connect-avro-converter-8.4.1.zip \
   && mkdir -p /opt/kafka/plugins/kafka-connect-avro-converter/ \
   && unzip kafka-connect-avro-converter.zip -d /opt/kafka/plugins/kafka-connect-avro-converter/ \
   && rm -f kafka-connect-avro-converter.zip \
   # confluentinc-kafka-connect-jdbc
   # https://www.confluent.io/hub/confluentinc/kafka-connect-jdbc
-  && wget --no-verbose --output-document=confluentinc-kafka-connect-jdbc.zip https://d2p6pa21dvn84.cloudfront.net/api/plugins/confluentinc/kafka-connect-jdbc/versions/10.7.6/confluentinc-kafka-connect-jdbc-10.7.6.zip \
+  && wget --no-verbose --output-document=confluentinc-kafka-connect-jdbc.zip https://d2p6pa21dvn84.cloudfront.net/api/plugins/confluentinc/kafka-connect-jdbc/versions/10.9.10/confluentinc-kafka-connect-jdbc-10.9.10.zip \
   && mkdir -p /opt/kafka/plugins/confluentinc-kafka-connect-jdbc/ \
   && unzip confluentinc-kafka-connect-jdbc.zip -d /opt/kafka/plugins/confluentinc-kafka-connect-jdbc/ \
   && rm -f confluentinc-kafka-connect-jdbc.zip
 USER 1001
 
-FROM quay.io/strimzi/kafka:0.37.0-kafka-3.4.0
+FROM quay.io/strimzi/kafka:1.4.0-kafka-4.4.0
 USER root:root
 COPY --from=builder /opt/kafka/plugins/ /opt/kafka/plugins/
 USER 1001

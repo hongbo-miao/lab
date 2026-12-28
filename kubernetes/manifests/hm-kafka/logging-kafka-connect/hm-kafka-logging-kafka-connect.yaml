@@ -1,5 +1,5 @@
 ---
-apiVersion: kafka.strimzi.io/v1beta2
+apiVersion: kafka.strimzi.io/v1
 kind: KafkaConnect
 metadata:
   name: hm-kafka-logging-kafka-connect
@@ -11,8 +11,13 @@ metadata:
     strimzi.io/use-connector-resources: "true"
 spec:
   image: ghcr.io/hongbo-miao/hm-kafka-logging-kafka-connect:latest
+  version: 4.4.0
   replicas: 1
   bootstrapServers: hm-kafka-kafka-bootstrap:9093
+  groupId: hm-kafka-logging-kafka-connect
+  configStorageTopic: hm-kafka-logging-kafka-connect-configs
+  offsetStorageTopic: hm-kafka-logging-kafka-connect-offsets
+  statusStorageTopic: hm-kafka-logging-kafka-connect-status
   tls:
     trustedCertificates:
       - secretName: hm-kafka-cluster-ca-cert
@@ -23,11 +28,18 @@ spec:
     status.storage.replication.factor: 1
     config.providers: file
     config.providers.file.class: org.apache.kafka.common.config.provider.FileConfigProvider
-  externalConfiguration:
-    volumes:
-      - name: hm-elasticsearch-credentials-volume
-        secret:
-          secretName: hm-elasticsearch-credentials
-      - name: hm-elasticsearch-keystore-volume
-        secret:
-          secretName: hm-elasticsearch-keystore
+  template:
+    pod:
+      volumes:
+        - name: hm-elasticsearch-credentials-volume
+          secret:
+            secretName: hm-elasticsearch-credentials
+        - name: hm-elasticsearch-keystore-volume
+          secret:
+            secretName: hm-elasticsearch-keystore
+    connectContainer:
+      volumeMounts:
+        - name: hm-elasticsearch-credentials-volume
+          mountPath: /mnt/hm-elasticsearch-credentials-volume
+        - name: hm-elasticsearch-keystore-volume
+          mountPath: /mnt/hm-elasticsearch-keystore-volume
