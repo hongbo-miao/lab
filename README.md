@@ -1231,7 +1231,7 @@ Some experiments go beyond what's practical in production. Take what works for y
 - **Solhint** - Solidity linter
 - **sqruff** - SQL formatter and linter
 - **swift-format** - Swift formatter and linter
-- **Taplo** - TOML formatter
+- **Tombi** - TOML formatter and linter
 - **tsc** - TypeScript static type checker
 - **Verible** - Verilog formatter and linter
 - **VHDL Style Guide (VSG)** - VHDL formatter

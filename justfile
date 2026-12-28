@@ -501,10 +501,10 @@ lint-swift-lint:
     cd mobile/mobile-ios && just lint-swift-lint
 
 lint-toml:
-    taplo fmt --check
+    uv run poe lint-toml
 
 lint-toml-fix:
-    taplo fmt
+    uv run poe lint-toml-fix
 
 lint-verilog:
     verible-verilog-lint $(git ls-files '**/*.v') && verible-verilog-format --verify $(git ls-files '**/*.v')

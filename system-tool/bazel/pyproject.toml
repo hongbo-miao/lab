@@ -22,8 +22,8 @@ members = [
   "libs/guest-schema/python",
 ]
 
-[tool.pytest.ini_options]
-testpaths = ["apps"]
-
 [tool.uv.sources]
 guest-list = { workspace = true }
+
+[tool.pytest.ini_options]
+testpaths = ["apps"]

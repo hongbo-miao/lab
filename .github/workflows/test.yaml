@@ -316,7 +316,9 @@ jobs:
               - 'infrastructure/packer/**'
             toml:
               - '**/*.toml'
-              - 'taplo.toml'
+              - '.python-version'
+              - '.tombi.toml'
+              - 'uv.lock'
             verilog:
               - '**/*.v'
               - '.python-version'
