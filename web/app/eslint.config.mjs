@@ -1,13 +1,12 @@
 // https://eslint.org/docs/latest/use/configure/configuration-files
 
-import { fixupPluginRules } from '@eslint/compat';
+import { fixupConfigRules } from '@eslint/compat';
 import eslint from '@eslint/js';
 import tanstackQueryPlugin from '@tanstack/eslint-plugin-query';
-import typescriptEslintPlugin from '@typescript-eslint/eslint-plugin';
-import typescriptParser from '@typescript-eslint/parser';
-import airbnb from 'eslint-config-airbnb';
-import importPlugin from 'eslint-plugin-import';
-import jestPlugin from 'eslint-plugin-jest';
+import tanstackRouterPlugin from '@tanstack/eslint-plugin-router';
+import vitestPlugin from '@vitest/eslint-plugin';
+import { defineConfig } from 'eslint/config';
+import importXPlugin from 'eslint-plugin-import-x';
 import jestDomPlugin from 'eslint-plugin-jest-dom';
 import jsxA11yPlugin from 'eslint-plugin-jsx-a11y';
 import prettierPluginRecommended from 'eslint-plugin-prettier/recommended';
@@ -15,13 +14,12 @@ import reactPlugin from 'eslint-plugin-react';
 import reactHooksPlugin from 'eslint-plugin-react-hooks';
 import reactRefreshPlugin from 'eslint-plugin-react-refresh';
 import securityPlugin from 'eslint-plugin-security';
+import storybookPlugin from 'eslint-plugin-storybook';
 import testingLibraryPlugin from 'eslint-plugin-testing-library';
 import globals from 'globals';
+import typescriptEslint from 'typescript-eslint';
 
-/**
- * @type {Array<import('eslint').Linter.Config>}
- */
-export default [
+export default defineConfig([
   {
     // https://eslint.org/docs/latest/use/configure/ignore#the-eslintignore-file
     ignores: [
@@ -86,42 +84,34 @@ export default [
       'tmp/**/*',
     ],
   },
-  eslint.configs.recommended,
   {
     files: ['**/*.{cjs,mjs,ts,tsx}'],
+    extends: [
+      eslint.configs.recommended,
+      typescriptEslint.configs.recommended,
+      importXPlugin.flatConfigs.recommended,
+      importXPlugin.flatConfigs.typescript,
+      vitestPlugin.configs.recommended,
+      jestDomPlugin.configs['flat/recommended'],
+      jsxA11yPlugin.flatConfigs.recommended,
+      fixupConfigRules([reactPlugin.configs.flat.recommended, reactPlugin.configs.flat['jsx-runtime']]),
+      reactHooksPlugin.configs.flat.recommended,
+      reactRefreshPlugin.configs.vite,
+      tanstackQueryPlugin.configs['flat/recommended'],
+      tanstackRouterPlugin.configs['flat/recommended'],
+      testingLibraryPlugin.configs['flat/react'],
+      securityPlugin.configs.recommended,
+    ],
     languageOptions: {
-      parser: typescriptParser,
-      parserOptions: {
-        ecmaVersion: 2024,
-        sourceType: 'module',
-        ecmaFeatures: {
-          jsx: true,
-        },
-      },
+      ecmaVersion: 'latest',
       globals: {
         ...globals.browser,
-        ...globals.jest,
         ...globals.node,
+        ...globals.vitest,
       },
     },
-    plugins: {
-      '@tanstack/query': tanstackQueryPlugin,
-      '@typescript-eslint': typescriptEslintPlugin,
-      import: importPlugin,
-      jest: jestPlugin,
-      'jest-dom': jestDomPlugin,
-      'jsx-a11y': jsxA11yPlugin,
-      react: fixupPluginRules(reactPlugin),
-      'react-hooks': reactHooksPlugin,
-      'react-refresh': reactRefreshPlugin,
-      security: securityPlugin,
-      'testing-library': testingLibraryPlugin,
-    },
     settings: {
-      'import/resolver': {
-        node: {
-          extensions: ['.cjs', '.mjs', '.ts', '.tsx'],
-        },
+      'import-x/resolver': {
         typescript: {
           alwaysTryTypes: true,
           project: 'tsconfig.json',
@@ -132,19 +122,7 @@ export default [
       },
     },
     rules: {
-      ...typescriptEslintPlugin.configs.recommended.rules,
-      ...airbnb.rules,
-      ...importPlugin.configs.recommended.rules,
-      ...jestPlugin.configs.recommended.rules,
-      ...jestDomPlugin.configs.recommended.rules,
-      ...jsxA11yPlugin.configs.recommended.rules,
-      ...reactPlugin.configs.recommended.rules,
-      ...reactHooksPlugin.configs.recommended.rules,
-      ...reactRefreshPlugin.configs.vite.rules,
-      ...tanstackQueryPlugin.configs.recommended.rules,
-      ...securityPlugin.configs.recommended.rules,
-      ...testingLibraryPlugin.configs.react.rules,
-      'import/extensions': [
+      'import-x/extensions': [
         'error',
         'ignorePackages',
         {
@@ -152,16 +130,17 @@ export default [
           tsx: 'never',
         },
       ],
-      'import/no-extraneous-dependencies': [
+      'import-x/no-extraneous-dependencies': [
         'error',
         {
           devDependencies: true,
         },
       ],
-      'import/order': [
+      'import-x/no-named-as-default-member': 'off',
+      'import-x/order': [
         'error',
         {
-          // https://github.com/benmosher/eslint-plugin-import/blob/master/docs/rules/order.md#groups-array
+          // https://github.com/un-ts/eslint-plugin-import-x/blob/master/docs/rules/order.md#groups-array
           groups: ['builtin', 'external', 'parent', 'sibling', 'index'],
           alphabetize: {
             order: 'asc',
@@ -169,16 +148,14 @@ export default [
           'newlines-between': 'never',
         },
       ],
-      'jest/expect-expect': 'off',
       'multiline-comment-style': ['error', 'starred-block'],
       'react/jsx-filename-extension': [
-        1,
+        'error',
         {
           extensions: ['.tsx'],
         },
       ],
       'react/prop-types': 'off',
-      'react/react-in-jsx-scope': 'off',
       'react-refresh/only-export-components': 'error',
       'security/detect-non-literal-fs-filename': 'off',
       'security/detect-object-injection': 'off',
@@ -189,20 +166,18 @@ export default [
           markers: ['/'],
         },
       ],
-
-      // Note must disable the base rule as it can report incorrect errors
-      'no-use-before-define': 'off',
-      '@typescript-eslint/no-use-before-define': ['error'],
-      'no-shadow': 'off',
       '@typescript-eslint/no-shadow': 'error',
+      '@typescript-eslint/no-use-before-define': 'error',
+      'vitest/expect-expect': 'off',
     },
   },
+  storybookPlugin.configs['flat/recommended'],
   // scripts
   {
     files: ['scripts/**/*.ts'],
     rules: {
-      'import/no-unresolved': 'off',
+      'import-x/no-unresolved': 'off',
     },
   },
   prettierPluginRecommended, // Make sure this is last
-];
+]);

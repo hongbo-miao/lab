@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import HmCopyright from '@/App/components/Copyright';
 
 type Story = StoryObj<typeof HmCopyright>;
