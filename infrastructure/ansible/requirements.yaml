@@ -15,7 +15,7 @@ roles:
   - name: robertdebock.users
     src: https://github.com/robertdebock/ansible-role-users.git
     scm: git
-    version: 6.1.8
+    version: 6.6.0
   - name: stefangweichinger.ansible_rclone
     src: https://github.com/stefangweichinger/ansible-rclone.git
     scm: git
