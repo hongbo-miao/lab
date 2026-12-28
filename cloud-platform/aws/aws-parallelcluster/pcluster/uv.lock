@@ -1181,7 +1181,7 @@ wheels = [
 
 [[package]]
 name = "aws-parallelcluster"
-version = "3.16.3"
+version = "3.16.4"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "aws-cdk-aws-batch" },
@@ -1211,12 +1211,13 @@ dependencies = [
     { name = "packaging" },
     { name = "pyyaml" },
     { name = "setuptools" },
+    { name = "six" },
     { name = "tabulate" },
     { name = "werkzeug" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/2e/95/7b164a89d27fd6c9480eab4959b519d0be029c4cf6a0a1efc71d70116a60/aws_parallelcluster-3.16.3.tar.gz", hash = "sha256:a4b9197b8a20992d5769d268cc1ecf91be9eccb37b7dd16c6ce97319167f142c", size = 369155, upload-time = "2026-11-17T20:26:06.949Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/e9/da/898c64f7b7a7d0c538e89da390016c225fa12c71fa1b4ba1e7ad1e9064a5/aws_parallelcluster-3.16.4.tar.gz", hash = "sha256:d3bd7d15860546d70deac029cb2b86732eb1e2c9ca0181f7482cf42880eff949", size = 373567, upload-time = "2026-12-21T17:16:47.675Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/9e/23/e94b7e7fb4b9c36c99f75a256cafb7886066b61ec20401e3639aef563229/aws_parallelcluster-3.16.3-py3-none-any.whl", hash = "sha256:68741382c8d2e35a71e0de6d4e3cc66ab5e90439d76e14e792de053d04fdec3a", size = 525503, upload-time = "2026-11-17T20:26:05.767Z" },
+    { url = "https://files.pythonhosted.org/packages/9d/28/b36df1a7dded816488f189ad84783a28be14d5a7ef85495de0f346bbd81a/aws_parallelcluster-3.16.4-py3-none-any.whl", hash = "sha256:27450dc98b2ea903a4f4eb7aef7a9f43fdf4755fb341d792abc8f4cf669ac26e", size = 529911, upload-time = "2026-12-21T17:16:46.683Z" },
 ]
 
 [[package]]
@@ -1716,7 +1717,7 @@ dev = [
 
 [package.metadata.requires-dev]
 dev = [
-    { name = "aws-parallelcluster", specifier = "==3.16.3" },
+    { name = "aws-parallelcluster", specifier = "==3.16.4" },
     { name = "poethepoet", specifier = "==0.49.0" },
     { name = "pytest", specifier = "==9.2.0" },
     { name = "pytest-cov", specifier = "==7.1.0" },
@@ -1968,6 +1969,15 @@ source = { registry = "https://pypi.org/simple" }
 sdist = { url = "https://files.pythonhosted.org/packages/70/b3/c19426f783614d625699a4b247faf628ea9ab1db228674491767b417f9e1/setuptools-84.2.1.tar.gz", hash = "sha256:3ff8b3b5492a0aa66960f4419365a86b84e013070d4313e4d4a6894f5d64d6bc", size = 1230289, upload-time = "2026-10-20T19:01:37.742Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/ef/55/6dc6d6bb953bdfc52519a0059592c52b6e3b8ad51cf8256dffceb55b0610/setuptools-84.2.1-py3-none-any.whl", hash = "sha256:ca140b45d5325a9478f880e351484f62fef15f336462e449ca0c03c873d589c2", size = 876263, upload-time = "2026-10-20T19:01:35.678Z" },
+]
+
+[[package]]
+name = "six"
+version = "1.17.0"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/94/e7/b2c673351809dca68a0e064b6af791aa332cf192da575fd474ed7d6f16a2/six-1.17.0.tar.gz", hash = "sha256:ff70335d468e7eb6ec65b95b99d3a2836546063f63acc5171de367e834932a81", size = 34031, upload-time = "2024-12-04T17:35:28.174Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/b7/ce/149a00dd41f10bc29e5921b496af8b574d8413afcd5e30dfa0ed46c2cc5e/six-1.17.0-py2.py3-none-any.whl", hash = "sha256:4721f391ed90541fddacab5acf947aa0d3dc7d27b2e1e8eda2be8970586c3274", size = 11050, upload-time = "2024-12-04T17:35:26.475Z" },
 ]
 
 [[package]]
