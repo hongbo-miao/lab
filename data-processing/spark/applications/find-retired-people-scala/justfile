@@ -14,10 +14,10 @@ sbt-assembly:
     sbt assembly
 
 sbt-clean-compile-package:
-    sbt clean compile package
+    sbt "clean; package"
 
 sbt-clean-compile-assembly:
-    sbt clean compile assembly
+    sbt "clean; assembly"
 
 sbt-test:
     sbt test

@@ -4,7 +4,7 @@ COPY .jvmopts ./
 COPY build.sbt ./
 COPY project/build.properties project/plugins.sbt ./project/
 COPY src/ ./src/
-RUN sbt compile assembly
+RUN sbt assembly
 
 FROM docker.io/apache/spark:4.3.0-scala2.13-java21-python3-ubuntu
 # The Spark image does not include the S3A filesystem
