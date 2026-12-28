@@ -5,7 +5,7 @@ requires-python = "==3.14.7"
 dependencies = [
   "dagster-k8s==0.29.34",
   "dagster-postgres==0.29.34",
-  "dagster==1.13.34",
+  "dagster==1.13.35",
   "pyarrow==26.0.1",
   "pylance==15.0.0",
 ]
