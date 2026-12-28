@@ -31,7 +31,7 @@ dagster-user-deployments:
         - name: AWS_REGION
           value: us-west-2
         - name: STORE_URI
-          value: s3://sim-real-store
+          value: s3://agentic-physical-ai-analytics
         # Heavy steps run as KubeRay RayJobs (dagster-workflows/store-build/src/compute.py)
         - name: COMPUTE_BACKEND
           value: kuberay
@@ -62,7 +62,7 @@ dagster-user-deployments:
         - name: AWS_REGION
           value: us-west-2
         - name: STORE_URI
-          value: s3://sim-real-store
+          value: s3://agentic-physical-ai-analytics
 postgresql:
   enabled: true
   postgresqlUsername: dagster_admin

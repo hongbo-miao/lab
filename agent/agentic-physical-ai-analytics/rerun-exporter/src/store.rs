@@ -1,7 +1,7 @@
 //! The store: Lance tables read through DuckDB, video clips read from the Recording layer with
 //! recording-lance-core, and cached recordings read and written through `object_store`.
 //!
-//! STORE_URI is s3://sim-real-store in the cluster; tests point it at a local folder.
+//! STORE_URI is s3://agentic-physical-ai-analytics in the cluster; tests point it at a local folder.
 
 use std::collections::HashMap;
 use std::env;
@@ -35,7 +35,8 @@ pub struct StoreConfig {
 impl StoreConfig {
     pub fn from_env() -> Self {
         Self {
-            uri: env::var("STORE_URI").unwrap_or_else(|_| "s3://sim-real-store".to_string()),
+            uri: env::var("STORE_URI")
+                .unwrap_or_else(|_| "s3://agentic-physical-ai-analytics".to_string()),
             endpoint: env::var("AWS_ENDPOINT_URL").unwrap_or_default(),
             access_key_id: env::var("AWS_ACCESS_KEY_ID").unwrap_or_default(),
             secret_access_key: env::var("AWS_SECRET_ACCESS_KEY").unwrap_or_default(),

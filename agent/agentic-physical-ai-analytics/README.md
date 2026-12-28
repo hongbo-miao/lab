@@ -44,7 +44,7 @@ Don't run `tilt trigger`: change a file, and Tilt rebuilds what uses it.
 
 | Component | Does |
 | --- | --- |
-| RustFS | S3 bucket `sim-real-store` holding the raw files and the Lance tables |
+| RustFS | S3 bucket `agentic-physical-ai-analytics` holding the raw files and the Lance tables |
 | Postgres | Metadata people and the app edit: `experiments` and `annotations` (tags, description, status per experiment, session or episode) |
 | Dagster + KubeRay | Batch jobs; heavy steps run as short-lived Ray clusters |
 | [`dagster-workflows/store-build`](dagster-workflows/store-build) (Python) | Dagster code location that builds the raw, recording, canonical and derived layers |
@@ -74,7 +74,7 @@ flowchart LR
 
 ## Store
 
-Each table is a Lance dataset at `s3://sim-real-store/<layer>/<table>.lance`. Canonical and derived tables are shared by all experiments, and every row has `_experiment_id`; recording tables hold sessions, shared by every experiment that reads the same raw data. In Doris the tables are `canonical.main.<table>` and `derived.main.<table>`.
+Each table is a Lance dataset at `s3://agentic-physical-ai-analytics/<layer>/<table>.lance`. Canonical and derived tables are shared by all experiments, and every row has `_experiment_id`; recording tables hold sessions, shared by every experiment that reads the same raw data. In Doris the tables are `canonical.main.<table>` and `derived.main.<table>`.
 
 Columns the pipeline adds start with an underscore; columns copied from the source keep plain names. In canonical and derived tables only `_experiment_id`, `_episode_id` and `_producer_version` do. Times in Lance are relative to the episode's start (`_relative_time_ns`, `t_s`).
 

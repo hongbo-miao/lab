@@ -41,7 +41,7 @@ spec:
             - name: AWS_REGION
               value: us-west-2
             - name: STORE_URI
-              value: s3://sim-real-store
+              value: s3://agentic-physical-ai-analytics
             # Base of the links open_in_rerun returns, as the person's browser reaches the Rerun exporter
             - name: RERUN_EXPORTER_URL
               value: http://localhost:8090

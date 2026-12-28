@@ -9,8 +9,8 @@ import os
 import lance
 from pyarrow import fs
 
-# STORE_URI is s3://sim-real-store in the cluster; tests point it at a local folder
-DEFAULT_STORE_URI = "s3://sim-real-store"
+# STORE_URI is s3://agentic-physical-ai-analytics in the cluster; tests point it at a local folder
+DEFAULT_STORE_URI = "s3://agentic-physical-ai-analytics"
 # Layer folders that hold Lance tables
 TABLE_LAYERS = ("canonical", "derived")
 
