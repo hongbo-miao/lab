@@ -33,6 +33,7 @@
     // Update libraries together within each project folder
     {
       matchFileNames: [
+        'agent/agentic-physical-ai-analytics/**',
         'agent/real-time-ai-agent/**',
         'api/api-go/**',
         'data-orchestration/temporal/**',
@@ -57,8 +58,8 @@
         'system-tool/nix/**',
       ],
       // e.g., data-processing/nats/audio-stream/audio-stream-publisher -> nats-audio-stream
-      additionalBranchPrefix: "{{{replace '^.*?([^/]+)/([^/]+)(?:/(?:(?:apps|libs)/.+|[^/]+))?$' '$1-$2' packageFileDir}}}-",
-      semanticCommitScope: "{{{replace '^.*?([^/]+)/([^/]+)(?:/(?:(?:apps|libs)/.+|[^/]+))?$' '$1-$2' packageFileDir}}}",
+      additionalBranchPrefix: "{{{replace '^.*?([^/]+)/([^/]+)(?:/(?:(?:apps|dagster-workflows|libs|recording-lance)/.+|[^/]+))?$' '$1-$2' packageFileDir}}}-",
+      semanticCommitScope: "{{{replace '^.*?([^/]+)/([^/]+)(?:/(?:(?:apps|dagster-workflows|libs|recording-lance)/.+|[^/]+))?$' '$1-$2' packageFileDir}}}",
     },
     // Group Android-related packages
     {
@@ -347,7 +348,6 @@
       groupName: 'python-related packages',
       matchPackageNames: [
         'docker.io/python',
-        'ghcr.io/astral-sh/uv',
         'python',
       ],
       matchUpdateTypes: ['major', 'minor'],
@@ -356,7 +356,6 @@
     {
       matchPackageNames: [
         'docker.io/python',
-        'ghcr.io/astral-sh/uv',
         'python',
       ],
       separateMultipleMajor: true,
@@ -367,7 +366,6 @@
       groupName: 'python-related packages - digest, patch, pin updates',
       matchPackageNames: [
         'docker.io/python',
-        'ghcr.io/astral-sh/uv',
         'python',
       ],
       matchUpdateTypes: ['digest', 'patch', 'pin'],
@@ -507,6 +505,19 @@
         'tracing',
         'tracing-subscriber',
       ],
+    },
+    // Group uv-related packages
+    {
+      groupName: 'uv-related packages',
+      matchPackageNames: [
+        'astral-sh/uv',
+        'ghcr.io/astral-sh/uv',
+        'uv_build',
+      ],
+      separateMinorPatch: false,
+      minimumReleaseAge: null,
+      additionalBranchPrefix: '',
+      semanticCommitScope: 'deps',
     },
     // As of Isaac Sim 5.1, it pins an older Click than newer Transformers requires through Hugging Face Hub
     {
