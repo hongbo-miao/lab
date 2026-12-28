@@ -1,14 +1,11 @@
 // https://eslint.org/docs/latest/use/configure/configuration-files
 
-const { fixupConfigRules } = require("@eslint/compat");
-const grafanaConfig = require("@grafana/eslint-config").default;
-const playwrightPlugin = require("eslint-plugin-playwright");
+import { fixupConfigRules } from '@eslint/compat';
+import grafanaConfig from '@grafana/eslint-config';
+import { defineConfig } from 'eslint/config';
+import playwrightPlugin from 'eslint-plugin-playwright';
 
-/**
- * @type {Array<import('eslint').Linter.Config>}
- */
-module.exports = [
-  ...fixupConfigRules(grafanaConfig),
+export default defineConfig([
   {
     // https://eslint.org/docs/latest/use/configure/ignore#the-eslintignore-file
     ignores: [
@@ -69,8 +66,21 @@ module.exports = [
       'dist',
     ],
   },
+  fixupConfigRules(grafanaConfig),
   {
-    ...playwrightPlugin.configs['flat/recommended'],
-    files: ['tests/**/*.{ts,tsx}'],
+    files: ['src/**/*.{ts,tsx}'],
+    languageOptions: {
+      parserOptions: {
+        project: './tsconfig.json',
+      },
+    },
+    rules: {
+      'react/prop-types': 'off',
+      '@typescript-eslint/no-deprecated': 'error',
+    },
   },
-];
+  {
+    files: ['tests/**/*.{ts,tsx}'],
+    extends: [playwrightPlugin.configs['flat/recommended']],
+  },
+]);
