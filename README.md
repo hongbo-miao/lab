@@ -55,7 +55,7 @@ Some experiments go beyond what's practical in production. Take what works for y
 > [!NOTE]
 > The diagram may take a moment to load.
 
-![Architecture](https://github.com/user-attachments/assets/8fae453c-19ab-4347-95a1-8aac31bc6564)
+![Architecture](https://github.com/user-attachments/assets/675ea1f8-e68b-4e5b-a5a3-eaa4a69f2a62)
 
 # 🐚 tech stack
 
