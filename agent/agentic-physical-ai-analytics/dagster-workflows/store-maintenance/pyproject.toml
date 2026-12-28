@@ -3,16 +3,16 @@ name = "agentic-physical-ai-analytics-store-maintenance"
 version = "1.0.0"
 requires-python = "==3.14.7"
 dependencies = [
-  "dagster-k8s==0.29.34",
-  "dagster-postgres==0.29.34",
-  "dagster==1.13.34",
+  "dagster-k8s==0.29.35",
+  "dagster-postgres==0.29.35",
+  "dagster==1.13.35",
   "pyarrow==26.0.1",
   "pylance==15.0.0",
 ]
 
 [dependency-groups]
 dev = [
-  "dagster-webserver==1.13.34",
+  "dagster-webserver==1.13.35",
   "poethepoet==0.48.0",
   "pytest-cov==7.1.0",
   "pytest==9.1.1",

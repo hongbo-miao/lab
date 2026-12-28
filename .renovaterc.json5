@@ -122,6 +122,16 @@
         'cuml-cu12',
       ],
     },
+    // Group Dagster-related packages
+    {
+      groupName: 'dagster-related packages',
+      matchPackageNames: [
+        'dagster',
+        'dagster-k8s',
+        'dagster-postgres',
+        'dagster-webserver',
+      ],
+    },
     // Group ESLint-related packages
     {
       groupName: 'eslint-related packages',
