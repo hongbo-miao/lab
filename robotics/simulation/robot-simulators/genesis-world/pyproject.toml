@@ -4,7 +4,7 @@ version = "1.0.0"
 requires-python = "==3.14.11"
 dependencies = [
   "genesis-world==1.7.0",
-  "imageio[ffmpeg]==2.38.2",
+  "imageio[ffmpeg]==2.39.0",
   "torch==2.16.0",
   "rerun-sdk==0.47.0",
 ]
