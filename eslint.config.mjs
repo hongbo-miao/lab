@@ -2,12 +2,9 @@
 
 import jsonPlugin from '@eslint/json';
 import htmlPlugin from '@html-eslint/eslint-plugin';
-import htmlParser from '@html-eslint/parser';
+import { defineConfig } from 'eslint/config';
 
-/**
- * @type {Array<import('eslint').Linter.Config>}
- */
-export default [
+export default defineConfig([
   {
     // https://eslint.org/docs/latest/use/configure/ignore#the-eslintignore-file
     ignores: [
@@ -176,46 +173,25 @@ export default [
   },
   {
     files: ['**/*.html'],
-    languageOptions: {
-      parser: htmlParser,
-    },
-    plugins: {
-      '@html-eslint': htmlPlugin,
-    },
+    extends: [htmlPlugin.configs['flat/recommended']],
     rules: {
-      ...htmlPlugin.configs['flat/recommended'].rules,
       '@html-eslint/indent': ['error', 2],
       '@html-eslint/use-baseline': ['error', { available: 'newly' }],
     },
   },
   {
     files: ['**/*.{geojson,json,kp}'],
+    extends: [jsonPlugin.configs.recommended],
     language: 'json/json',
-    plugins: {
-      json: jsonPlugin,
-    },
-    rules: {
-      ...jsonPlugin.configs.recommended.rules,
-    },
   },
   {
     files: ['**/*.jsonc'],
+    extends: [jsonPlugin.configs.recommended],
     language: 'json/jsonc',
-    plugins: {
-      json: jsonPlugin,
-    },
-    rules: {
-      ...jsonPlugin.configs.recommended.rules,
-    },
   },
   {
     files: ['**/*.json5'],
+    extends: [jsonPlugin.configs.recommended],
     language: 'json/json5',
-    plugins: {
-      json: jsonPlugin,
-    },
-    rules: {
-      ...jsonPlugin.configs.recommended.rules,
-    },
   },
-];
+]);
