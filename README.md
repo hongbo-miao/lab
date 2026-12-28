@@ -1480,18 +1480,8 @@ The VHDL waveforms are displayed in GTKWave.
 
 ![VHDL screenshot](https://github.com/hongbo-miao/lab/assets/3375461/8bafe459-24f5-4751-bae5-5a2b97688f2f)
 
-### Poky - reference Linux distribution of the Yocto Project
-
-![Poky screenshot](https://github.com/hongbo-miao/lab/assets/3375461/fcb5650c-a33b-4564-ba9e-bca0a666b1a2)
-
 ## wireless
 
 ### SDR++ - software-defined radio receiver
 
 ![SDR++ screenshot](https://github.com/user-attachments/assets/d4cc0078-4aa5-4393-9842-a8ce688fca4b)
-
-## computing
-
-### Ray - distributed computing
-
-![Ray screenshot](https://github.com/hongbo-miao/lab/assets/3375461/a7d77743-2a96-4fb0-b075-d2ec48ab655a)
