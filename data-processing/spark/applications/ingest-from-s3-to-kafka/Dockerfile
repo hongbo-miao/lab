@@ -6,7 +6,7 @@ COPY project/build.properties project/plugins.sbt ./project/
 COPY src/ ./src/
 RUN sbt assembly
 
-FROM docker.io/apache/spark:4.3.0-scala2.13-java21-python3-ubuntu
+FROM docker.io/apache/spark:4.3.0-scala2.13-java21-ubuntu
 # The Spark image does not include the S3A filesystem
 ADD --chmod=644 https://repo1.maven.org/maven2/org/apache/hadoop/hadoop-aws/3.5.0/hadoop-aws-3.5.0.jar /opt/spark/jars/
 ADD --chmod=644 https://repo1.maven.org/maven2/software/amazon/awssdk/bundle/2.35.4/bundle-2.35.4.jar /opt/spark/jars/
