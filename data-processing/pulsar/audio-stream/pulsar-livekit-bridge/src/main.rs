@@ -6,8 +6,9 @@
 mod config;
 mod shared;
 
-use crate::config::AppConfig;
-use crate::shared::audio::services::bridge_pulsar_to_livekit::bridge_pulsar_to_livekit;
+use std::net::SocketAddr;
+use std::sync::Arc;
+
 use anyhow::{Result, anyhow};
 use axum::extract::{Query, State};
 use axum::http::HeaderMap;
@@ -15,10 +16,11 @@ use axum::response::IntoResponse;
 use axum::{Json, Router};
 use livekit_api::access_token::{AccessToken, VideoGrants};
 use serde::{Deserialize, Serialize};
-use std::net::SocketAddr;
-use std::sync::Arc;
 use tokio::net::TcpListener;
 use tracing::info;
+
+use crate::config::AppConfig;
+use crate::shared::audio::services::bridge_pulsar_to_livekit::bridge_pulsar_to_livekit;
 
 #[derive(Clone)]
 struct TokenServerState {
