@@ -1,0 +1,7 @@
+# https://tombi-toml.github.io/tombi/docs/configuration
+
+[format.rules]
+trailing-comment-alignment = true
+
+[schema]
+enabled = false

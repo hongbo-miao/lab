@@ -33,11 +33,11 @@ dev = [
 package = false
 required-version = ">=0.11.0"
 
+# The Recording layer's tables, in this project's own recording-lance
+[tool.uv.sources]
+recording-lance = { path = "../../recording-lance", editable = true }
+
 [tool.poe.tasks]
 dev = "dagster dev --python-file src/definitions.py"
 test = "pytest --verbose --verbose"
 test-coverage = "pytest --cov=. --cov-report=xml"
-
-# The Recording layer's tables, in this project's own recording-lance
-[tool.uv.sources]
-recording-lance = { path = "../../recording-lance", editable = true }
