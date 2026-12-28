@@ -6,8 +6,8 @@ metadata:
   name: hm-mimir-kafka
 spec:
   kafka:
-    version: 4.2.0
-    metadataVersion: "4.2"
+    version: 4.4.0
+    metadataVersion: "4.4"
     listeners:
       # https://github.com/grafana/mimir/issues/13366
       - name: plain
