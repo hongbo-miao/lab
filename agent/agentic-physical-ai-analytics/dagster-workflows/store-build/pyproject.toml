@@ -4,10 +4,10 @@ version = "1.0.0"
 requires-python = "==3.14.7"
 dependencies = [
   "av==19.1.0",
-  "dagster-k8s==0.29.34",
-  "dagster-postgres==0.29.34",
+  "dagster-k8s==0.29.35",
+  "dagster-postgres==0.29.35",
   "dagster-ray[kuberay]==0.4.10",
-  "dagster==1.13.34",
+  "dagster==1.13.35",
   "huggingface-hub==2.8.0",
   "numpy==2.5.5",
   "onnxruntime==1.32.0",
@@ -21,7 +21,7 @@ dependencies = [
 
 [dependency-groups]
 dev = [
-  "dagster-webserver==1.13.34",
+  "dagster-webserver==1.13.35",
   "duckdb==2.0.1",
   "pillow==13.0.0",
   "poethepoet==0.48.0",
