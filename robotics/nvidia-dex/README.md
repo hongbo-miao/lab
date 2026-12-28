@@ -2,7 +2,7 @@
 
 [Dex](https://github.com/NVlabs/Dex) trains robot hands and grippers in simulation. This example trains a robot arm to lift a cube, and tests a robot hand that NVIDIA has already trained to insert parts.
 
-There is no training code here. The [justfile](justfile) installs Dex and runs its own recipes.
+There is no training code here. The [justfile](justfile) installs Dex and runs its own recipes. Dex's play script can't record videos, so [record_play.py](src/record_play.py) adds that.
 
 ## When to Use It
 
@@ -36,12 +36,13 @@ Isaac Sim only starts after you accept the [NVIDIA Omniverse license](https://do
 export OMNI_KIT_ACCEPT_EULA=YES
 ```
 
-Then check the installation, train for two hours, and test the result:
+Then check the installation, train for two hours, test the result, and record a video in `output`:
 
 ```sh
 just check
 just train-lift
 just test-lift
+just record-lift
 ```
 
 NVIDIA's trained hand needs a Hugging Face account with access to [nvidia/ADEPT](https://huggingface.co/nvidia/ADEPT):
@@ -50,6 +51,7 @@ NVIDIA's trained hand needs a Hugging Face account with access to [nvidia/ADEPT]
 uvx hf auth login
 just download-insertion
 just test-insertion
+just record-insertion
 ```
 
 For comparison, Isaac Lab has its own lift:

@@ -1,6 +1,8 @@
 workspace := home_directory() / "dex_ws"
 activate := "source " + workspace / "env_isaaclab/bin/activate"
 nvlabs := "https://github.com/NVlabs"
+videos := justfile_directory() / "output"
+record_play := justfile_directory() / "src/record_play.py"
 lift_recipe := "configs/train/lift/droid_lift_teacher.yaml"
 
 set shell := ["bash", "-euo", "pipefail", "-c"]
@@ -31,11 +33,17 @@ train-lift duration="2h":
 test-lift:
     {{ activate }} && cd {{ workspace }}/dex && python scripts/rl/play.py --task=Dextrah-Droid-Lift --checkpoint="$(ls -t logs/dex_rl/droid_lift_program_teacher_*/nn/last_*.pth | head -n 1)" env.starting_adr_increments=50 env.enable_adr_advancement=False --num_envs=512 --num_episodes=1024 --track in_success_region
 
+record-lift:
+    {{ activate }} && cd {{ workspace }}/dex && VIDEO_DIRECTORY={{ videos }} VIDEO_LENGTH=1200 CAMERA_POSITION=2.0,2.0,1.4 CAMERA_TARGET=-0.1,0.0,0.7 python {{ record_play }} --task=Dextrah-Droid-Lift --checkpoint="$(ls -t logs/dex_rl/droid_lift_program_teacher_*/nn/last_*.pth | head -n 1)" env.starting_adr_increments=50 env.enable_adr_advancement=False --num_envs=4 --num_episodes=8 --track in_success_region
+
 download-insertion:
     uvx hf download nvidia/ADEPT --include='adept-post-trained-1/*' --local-dir={{ workspace }}/adept
 
 test-insertion:
     {{ activate }} && cd {{ workspace }}/dex && python scripts/rl/play.py --task=Dextrah-KukaAllegro-Cspace-FMB-Program --checkpoint={{ workspace }}/adept/adept-post-trained-1/nn/latest_kuka_allegro_insertion_posttrain_fmb_ppo.pth env.starting_adr_increments=50 env.enable_adr_advancement=False --num_envs=256 --num_episodes=512 --track in_success_region
+
+record-insertion:
+    {{ activate }} && cd {{ workspace }}/dex && VIDEO_DIRECTORY={{ videos }} VIDEO_LENGTH=900 CAMERA_POSITION=1.0,1.0,0.9 CAMERA_TARGET=0.0,0.0,0.35 python {{ record_play }} --task=Dextrah-KukaAllegro-Cspace-FMB-Program --checkpoint={{ workspace }}/adept/adept-post-trained-1/nn/latest_kuka_allegro_insertion_posttrain_fmb_ppo.pth env.starting_adr_increments=50 env.enable_adr_advancement=False --num_envs=4 --num_episodes=20 --track in_success_region
 
 train-isaac-lab-lift duration="45m":
     {{ activate }} && cd {{ workspace }}/IsaacLab && timeout --signal=INT {{ duration }} python scripts/reinforcement_learning/train.py --rl_library=rsl_rl --task=Isaac-Lift-Franka || [ $? -eq 124 ]
