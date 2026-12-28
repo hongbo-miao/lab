@@ -18,9 +18,9 @@ spec:
     spec:
       project: production-hm
       sources:
-        - repoURL: https://zitadel-project.github.io/production-stack
+        - repoURL: https://charts.zitadel.com
           targetRevision: '{{.helmChartVersion}}'
-          chart: zitadel-stack
+          chart: zitadel
           helm:
             releaseName: zitadel
             valueFiles:
