@@ -10,8 +10,8 @@ name: Renovate
         description: Task
         type: choice
         options:
-          - Update dependencies
-          - Refresh lock files
+          - Default
+          - Lock files only
 
 concurrency:
   group: ${{ github.workflow }}
@@ -60,7 +60,7 @@ jobs:
           RENOVATE_REPOSITORY_CACHE: enabled
           # Refresh lock files on any day, skip other updates, and keep their open pull requests
           RENOVATE_FORCE: >-
-            ${{ inputs.task == 'Refresh lock files' && '{
+            ${{ inputs.task == 'Lock files only' && '{
             "schedule": null,
             "pruneStaleBranches": false,
             "major": { "enabled": false },
