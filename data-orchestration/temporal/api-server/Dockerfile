@@ -1,4 +1,4 @@
-FROM docker.io/rust:1.100-trixie AS builder
+FROM docker.io/rust:1.100.1-trixie AS builder
 
 # The Temporal SDK's proto types are generated from .proto files in a build
 # script, so protoc has to be on the builder even though nothing needs it at
@@ -8,7 +8,10 @@ RUN apt-get update \
     && rm --recursive --force /var/lib/apt/lists/*
 
 WORKDIR /build
-COPY . .
+COPY Cargo.toml Cargo.lock ./
+COPY api-server/ api-server/
+COPY shared/ shared/
+COPY worker/ worker/
 RUN cargo build --locked --release --package=api-server
 
 # Minimal image without shell or package manager
