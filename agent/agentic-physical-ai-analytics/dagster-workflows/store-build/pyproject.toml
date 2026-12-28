@@ -5,7 +5,7 @@ requires-python = "==3.14.7"
 dependencies = [
   "av==19.1.0",
   "dagster-k8s==0.29.34",
-  "dagster-postgres==0.29.34",
+  "dagster-postgres==0.29.35",
   "dagster-ray[kuberay]==0.4.10",
   "dagster==1.13.34",
   "huggingface-hub==2.8.0",
