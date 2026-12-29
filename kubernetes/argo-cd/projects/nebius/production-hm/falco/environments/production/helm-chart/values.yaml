@@ -17,9 +17,9 @@ falco:
 customRules:
   rules-exceptions.yaml: |-
     # Exception: gha-runner-scale-set DinD containers execute build artifacts at runtime.
-    # These nested containers have no Kubernetes metadata (container.name = <NA>).
+    # These nested containers have no Kubernetes metadata (no container.name).
     - macro: known_drop_and_execute_activities
-      condition: or (container.name = "<NA>")
+      condition: or (not container.name exists)
       override:
         condition: append
 falcosidekick:
@@ -48,4 +48,4 @@ resources:
     cpu: 20m
     memory: 100Mi
   limits:
-    memory: 250Mi
+    memory: 1Gi
