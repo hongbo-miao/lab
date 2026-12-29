@@ -362,7 +362,7 @@ jobs:
             agentic-reinforcement-learning:
               - 'agent/agentic-reinforcement-learning/**'
             alpamayo-1:
-              - 'multimodal-model/vision-language-action-model/alpamayo-1/**'
+              - 'physical-ai/vision-language-action-model/alpamayo-1/**'
             alpine:
               - 'kubernetes/alpine/**'
             amazon-sagemaker-pytorch-mnist:
@@ -408,9 +408,9 @@ jobs:
             call-matlab-function-in-python:
               - 'matlab/call-matlab-function-in-python/**'
             camera-radar-fusion:
-              - 'autonomy/camera-radar-fusion/**'
+              - 'physical-ai/autonomy/camera-radar-fusion/**'
             camera-radar-lidar-fusion:
-              - 'autonomy/camera-radar-lidar-fusion/**'
+              - 'physical-ai/autonomy/camera-radar-lidar-fusion/**'
             cocoindex-embed-markdown-to-postgres:
               - 'multimodal-data-platform/data-processing/cocoindex/flows/embed-markdown-to-postgres/**'
             convert-lerobot-to-lance:
@@ -566,7 +566,7 @@ jobs:
             hm-flax:
               - 'machine-learning/hm-flax/**'
             hm-genesis:
-              - 'robotics/simulation/hm-genesis/**'
+              - 'physical-ai/robotics/simulation/hm-genesis/**'
             hm-geopandas:
               - 'multimodal-data-platform/data-analytics/hm-geopandas/**'
             hm-gepa:
@@ -630,7 +630,7 @@ jobs:
             hm-openaerostruct:
               - 'aerospace/hm-openaerostruct/**'
             hm-openpi:
-              - 'multimodal-model/vision-language-action-model/hm-openpi/**'
+              - 'physical-ai/vision-language-action-model/hm-openpi/**'
             hm-optimum:
               - 'large-language-model/inference/hm-optimum/**'
             hm-optuna:
@@ -790,8 +790,8 @@ jobs:
             modern-bert:
               - 'large-language-model/pre-training/training-paradigm/masked-language-model/modern-bert/**'
             mujoco-unreal:
-              - 'robotics/simulation/mujoco-unreal/client/**'
-              - 'robotics/simulation/mujoco-unreal/schemas/**'
+              - 'physical-ai/robotics/simulation/mujoco-unreal/client/**'
+              - 'physical-ai/robotics/simulation/mujoco-unreal/schemas/**'
             multimedia-publisher:
               - 'video/media-streaming-server/livekit/multimedia-publisher/**'
             national-instruments-hm-pyvisa:
@@ -827,7 +827,7 @@ jobs:
             neural-ordinary-differential-equation:
               - 'generative-model/neural-ordinary-differential-equation/**'
             nvidia-cosmos:
-              - 'world-foundation-model/nvidia-cosmos/**'
+              - 'physical-ai/world-foundation-model/nvidia-cosmos/**'
             nvidia-dali:
               - 'machine-learning/nvidia-dali/**'
             nvidia-nemo:
@@ -837,7 +837,7 @@ jobs:
             open-clip:
               - 'embedding/open-clip/**'
             openvla:
-              - 'multimodal-model/vision-language-action-model/openvla/**'
+              - 'physical-ai/vision-language-action-model/openvla/**'
             pack-unpack-data:
               - 'embedded-system/pack-unpack-data/**'
             multi-cloud-data-pipeline-foundationdb:
@@ -899,28 +899,28 @@ jobs:
             recording-lance:
               - 'multimodal-data-platform/data-processing/convert-robot-data-to-lance/**'
             real-to-sim-to-real:
-              - 'robotics/real-to-sim-to-real/**'
+              - 'physical-ai/robotics/real-to-sim-to-real/**'
             relate:
               - 'multimodal-data-platform/data-storage/relate/**'
             rnnoise-vad:
               - 'audio/voice-activity-detection/rnnoise-vad/**'
             robot-operating-system:
-              - 'robotics/robot-operating-system/**'
+              - 'physical-ai/robotics/robot-operating-system/**'
             robot-simulators-genesis-world:
-              - 'robotics/simulation/robot-simulators/genesis-world/**'
-              - 'robotics/simulation/robot-simulators/shared/**'
+              - 'physical-ai/robotics/simulation/robot-simulators/genesis-world/**'
+              - 'physical-ai/robotics/simulation/robot-simulators/shared/**'
             robot-simulators-mujoco:
-              - 'robotics/simulation/robot-simulators/mujoco/**'
-              - 'robotics/simulation/robot-simulators/shared/**'
+              - 'physical-ai/robotics/simulation/robot-simulators/mujoco/**'
+              - 'physical-ai/robotics/simulation/robot-simulators/shared/**'
             robot-simulators-newton:
-              - 'robotics/simulation/robot-simulators/newton/**'
-              - 'robotics/simulation/robot-simulators/shared/**'
+              - 'physical-ai/robotics/simulation/robot-simulators/newton/**'
+              - 'physical-ai/robotics/simulation/robot-simulators/shared/**'
             robot-simulators-report:
-              - 'robotics/simulation/robot-simulators/report/**'
-              - 'robotics/simulation/robot-simulators/shared/**'
+              - 'physical-ai/robotics/simulation/robot-simulators/report/**'
+              - 'physical-ai/robotics/simulation/robot-simulators/shared/**'
             robot-simulators-rerun-server:
-              - 'robotics/simulation/robot-simulators/rerun-server/**'
-              - 'robotics/simulation/robot-simulators/shared/**'
+              - 'physical-ai/robotics/simulation/robot-simulators/rerun-server/**'
+              - 'physical-ai/robotics/simulation/robot-simulators/shared/**'
             robot-use-agent-fast-rua:
               - 'agent/robot-use-agent/fast-rua/**'
             robot-use-agent-uni-robot-agent:
@@ -956,7 +956,7 @@ jobs:
             torchaudio-squim:
               - 'audio/speech-quality-assessment/torchaudio-squim/**'
             towel-folding:
-              - 'robotics/towel-folding/**'
+              - 'physical-ai/robotics/towel-folding/**'
             traefik:
               - 'kubernetes/traefik/**'
             turso:
@@ -968,11 +968,11 @@ jobs:
             variational-autoencoder:
               - 'generative-model/variational-autoencoder/**'
             vision-based-driving:
-              - 'autonomy/vision-based-driving/**'
+              - 'physical-ai/autonomy/vision-based-driving/**'
             vision-language-action-infer:
-              - 'multimodal-model/vision-language-action-model/vision-language-action/infer/**'
+              - 'physical-ai/vision-language-action-model/vision-language-action/infer/**'
             vision-language-action-train:
-              - 'multimodal-model/vision-language-action-model/vision-language-action/train/**'
+              - 'physical-ai/vision-language-action-model/vision-language-action/train/**'
             web-app:
               - 'web/app/**'
               - '.oxfmtrc.json'

@@ -180,8 +180,6 @@ jobs:
           uv run --locked poe static-type-check-python --project=audio/voice-activity-detection/hm-silero-vad
           uv run --locked poe static-type-check-python --project=audio/voice-activity-detection/rnnoise-vad
           uv run --locked poe static-type-check-python --project=audio/voice-activity-detection/webrtc-vad
-          uv run --locked poe static-type-check-python --project=autonomy/camera-radar-fusion
-          uv run --locked poe static-type-check-python --project=autonomy/vision-based-driving
           uv run --locked poe static-type-check-python --project=cloud-computing/ray/applications/calculate
           uv run --locked poe static-type-check-python --project=cloud-computing/ray/applications/process-flight-data
           uv run --locked poe static-type-check-python --project=cloud-computing/ray/hm-ray
@@ -331,25 +329,28 @@ jobs:
           uv run --locked poe static-type-check-python --project=multimodal-data-platform/data-visualization/iads/iads-data-manager/iads-config-reader
           uv run --locked poe static-type-check-python --project=multimodal-data-platform/data-visualization/iads/iads-data-manager/iads-data-reader
           uv run --locked poe static-type-check-python --project=multimodal-data-platform/data-visualization/streamlit/applications/map
-          uv run --locked poe static-type-check-python --project=multimodal-model/vision-language-action-model/alpamayo-1
-          uv run --locked poe static-type-check-python --project=multimodal-model/vision-language-action-model/hm-openpi
-          uv run --locked poe static-type-check-python --project=multimodal-model/vision-language-action-model/openvla
-          uv run --locked poe static-type-check-python --project=multimodal-model/vision-language-action-model/vision-language-action/infer
-          uv run --locked poe static-type-check-python --project=multimodal-model/vision-language-action-model/vision-language-action/lib
-          uv run --locked poe static-type-check-python --project=multimodal-model/vision-language-action-model/vision-language-action/train
           uv run --locked poe static-type-check-python --project=named-entity-recognition/bert
           uv run --locked poe static-type-check-python --project=named-entity-recognition/hm-gliner
           uv run --locked poe static-type-check-python --project=parallel-computing/taichi/count-primes
           uv run --locked poe static-type-check-python --project=parallel-computing/hm-triton
           uv run --locked poe static-type-check-python --project=parallel-computing/taichi/fluid-solver
+          uv run --locked poe static-type-check-python --project=physical-ai/autonomy/camera-radar-fusion
+          uv run --locked poe static-type-check-python --project=physical-ai/autonomy/vision-based-driving
+          uv run --locked poe static-type-check-python --project=physical-ai/robotics/real-to-sim-to-real
+          uv run --locked poe static-type-check-python --project=physical-ai/robotics/simulation/hm-genesis
+          uv run --locked poe static-type-check-python --project=physical-ai/robotics/towel-folding
+          uv run --locked poe static-type-check-python --project=physical-ai/vision-language-action-model/alpamayo-1
+          uv run --locked poe static-type-check-python --project=physical-ai/vision-language-action-model/hm-openpi
+          uv run --locked poe static-type-check-python --project=physical-ai/vision-language-action-model/openvla
+          uv run --locked poe static-type-check-python --project=physical-ai/vision-language-action-model/vision-language-action/infer
+          uv run --locked poe static-type-check-python --project=physical-ai/vision-language-action-model/vision-language-action/lib
+          uv run --locked poe static-type-check-python --project=physical-ai/vision-language-action-model/vision-language-action/train
+          uv run --locked poe static-type-check-python --project=physical-ai/world-foundation-model/nvidia-cosmos
           uv run --locked poe static-type-check-python --project=quantum-computing
           uv run --locked poe static-type-check-python --project=recommendation-system/movie-recommendation
           uv run --locked poe static-type-check-python --project=reinforcement-learning/q-learning
           uv run --locked poe static-type-check-python --project=reinforcement-learning/rocket-landing
           uv run --locked poe static-type-check-python --project=reinforcement-learning/super-mario-bros
-          uv run --locked poe static-type-check-python --project=robotics/real-to-sim-to-real
-          uv run --locked poe static-type-check-python --project=robotics/simulation/hm-genesis
-          uv run --locked poe static-type-check-python --project=robotics/towel-folding
           uv run --locked poe static-type-check-python --project=scientific-computing/hm-sunpy
           uv run --locked poe static-type-check-python --project=scientific-computing/surrogate-model
           uv run --locked poe static-type-check-python --project=security/hm-opal-client
@@ -362,7 +363,6 @@ jobs:
           uv run --locked poe static-type-check-python --project=vision-language-model/qwen-vl
           uv run --locked poe static-type-check-python --project=wireless/software-defined-radio/gnu-radio-receiver
           uv run --locked poe static-type-check-python --project=wireless/software-defined-radio/limesdr-transceiver
-          uv run --locked poe static-type-check-python --project=world-foundation-model/nvidia-cosmos
 
   static-type-check-opentofu-production-airbyte:
     name: OpenTofu (production/airbyte)

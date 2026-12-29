@@ -171,7 +171,7 @@ lint-c-cpp-cpplint:
     uv run poe lint-c-cpp-cpplint --repository=parallel-computing/nsight --extensions=cu,cuh --recursive parallel-computing/nsight
     uv run poe lint-c-cpp-cpplint --repository=reverse-engineering/hello-c --extensions=c,h --recursive reverse-engineering/hello-c
     uv run poe lint-c-cpp-cpplint --repository=reverse-engineering/hello-cpp --extensions=cpp,hpp --recursive reverse-engineering/hello-cpp
-    uv run poe lint-c-cpp-cpplint --repository=robotics/robot-operating-system/src/hm_cpp_package --extensions=cpp,hpp --recursive robotics/robot-operating-system
+    uv run poe lint-c-cpp-cpplint --repository=physical-ai/robotics/robot-operating-system/src/hm_cpp_package --extensions=cpp,hpp --recursive physical-ai/robotics/robot-operating-system
     uv run poe lint-c-cpp-cpplint --repository=wireless/software-defined-radio/liquid-dsp-receiver --extensions=cpp,hpp --recursive wireless/software-defined-radio/liquid-dsp-receiver
 
 lint-c-cpp-clang-format-fix:
@@ -586,8 +586,6 @@ static-type-check-python:
     uv run poe static-type-check-python --project=audio/voice-activity-detection/hm-silero-vad
     uv run poe static-type-check-python --project=audio/voice-activity-detection/rnnoise-vad
     uv run poe static-type-check-python --project=audio/voice-activity-detection/webrtc-vad
-    uv run poe static-type-check-python --project=autonomy/camera-radar-fusion
-    uv run poe static-type-check-python --project=autonomy/vision-based-driving
     uv run poe static-type-check-python --project=cloud-computing/ray/applications/calculate
     uv run poe static-type-check-python --project=cloud-computing/ray/applications/process-flight-data
     uv run poe static-type-check-python --project=cloud-computing/ray/hm-ray
@@ -737,25 +735,28 @@ static-type-check-python:
     uv run poe static-type-check-python --project=multimodal-data-platform/data-visualization/iads/iads-data-manager/iads-config-reader
     uv run poe static-type-check-python --project=multimodal-data-platform/data-visualization/iads/iads-data-manager/iads-data-reader
     uv run poe static-type-check-python --project=multimodal-data-platform/data-visualization/streamlit/applications/map
-    uv run poe static-type-check-python --project=multimodal-model/vision-language-action-model/alpamayo-1
-    uv run poe static-type-check-python --project=multimodal-model/vision-language-action-model/hm-openpi
-    uv run poe static-type-check-python --project=multimodal-model/vision-language-action-model/openvla
-    uv run poe static-type-check-python --project=multimodal-model/vision-language-action-model/vision-language-action/infer
-    uv run poe static-type-check-python --project=multimodal-model/vision-language-action-model/vision-language-action/lib
-    uv run poe static-type-check-python --project=multimodal-model/vision-language-action-model/vision-language-action/train
     uv run poe static-type-check-python --project=named-entity-recognition/bert
     uv run poe static-type-check-python --project=named-entity-recognition/hm-gliner
     uv run poe static-type-check-python --project=parallel-computing/taichi/count-primes
     uv run poe static-type-check-python --project=parallel-computing/hm-triton
     uv run poe static-type-check-python --project=parallel-computing/taichi/fluid-solver
+    uv run poe static-type-check-python --project=physical-ai/autonomy/camera-radar-fusion
+    uv run poe static-type-check-python --project=physical-ai/autonomy/vision-based-driving
+    uv run poe static-type-check-python --project=physical-ai/robotics/real-to-sim-to-real
+    uv run poe static-type-check-python --project=physical-ai/robotics/simulation/hm-genesis
+    uv run poe static-type-check-python --project=physical-ai/robotics/towel-folding
+    uv run poe static-type-check-python --project=physical-ai/vision-language-action-model/alpamayo-1
+    uv run poe static-type-check-python --project=physical-ai/vision-language-action-model/hm-openpi
+    uv run poe static-type-check-python --project=physical-ai/vision-language-action-model/openvla
+    uv run poe static-type-check-python --project=physical-ai/vision-language-action-model/vision-language-action/infer
+    uv run poe static-type-check-python --project=physical-ai/vision-language-action-model/vision-language-action/lib
+    uv run poe static-type-check-python --project=physical-ai/vision-language-action-model/vision-language-action/train
+    uv run poe static-type-check-python --project=physical-ai/world-foundation-model/nvidia-cosmos
     uv run poe static-type-check-python --project=quantum-computing
     uv run poe static-type-check-python --project=recommendation-system/movie-recommendation
     uv run poe static-type-check-python --project=reinforcement-learning/q-learning
     uv run poe static-type-check-python --project=reinforcement-learning/rocket-landing
     uv run poe static-type-check-python --project=reinforcement-learning/super-mario-bros
-    uv run poe static-type-check-python --project=robotics/real-to-sim-to-real
-    uv run poe static-type-check-python --project=robotics/simulation/hm-genesis
-    uv run poe static-type-check-python --project=robotics/towel-folding
     uv run poe static-type-check-python --project=scientific-computing/hm-sunpy
     uv run poe static-type-check-python --project=scientific-computing/surrogate-model
     uv run poe static-type-check-python --project=security/hm-opal-client
@@ -768,7 +769,6 @@ static-type-check-python:
     uv run poe static-type-check-python --project=vision-language-model/qwen-vl
     uv run poe static-type-check-python --project=wireless/software-defined-radio/gnu-radio-receiver
     uv run poe static-type-check-python --project=wireless/software-defined-radio/limesdr-transceiver
-    uv run poe static-type-check-python --project=world-foundation-model/nvidia-cosmos
 
 static-type-check-typescript:
     cd api/api-node && just static-type-check-typescript

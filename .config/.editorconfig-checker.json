@@ -25,6 +25,6 @@
     "multimodal-data-platform/data-storage/geojson/united_states.geojson",
     "infrastructure/opentofu/environments/production/aws/kubernetes/files/cert-manager/manifests/*",
     "infrastructure/opentofu/environments/production/aws/kubernetes/files/gateway-api/manifests/*",
-    "robotics/simulation/mujoco-unreal/renderer/Source/.*\\.h$"
+    "physical-ai/robotics/simulation/mujoco-unreal/renderer/Source/.*\\.h$"
   ]
 }
