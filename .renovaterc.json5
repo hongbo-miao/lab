@@ -77,6 +77,12 @@
       matchFileNames: ['kubernetes/argo-cd/projects/*/*/*/environments/*/config.yaml'],
       semanticCommitScope: "{{{replace '^.*/([^/]+)/environments/.*$' '$1' packageFileDir}}}",
     },
+    // Open major Helm chart updates as drafts, because CI can't check that our values still fit
+    {
+      matchFileNames: ['kubernetes/argo-cd/projects/*/*/*/environments/*/config.yaml'],
+      matchUpdateTypes: ['major'],
+      draftPR: true,
+    },
     // Group Android-related packages
     {
       groupName: 'android-related packages',
