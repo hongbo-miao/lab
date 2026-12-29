@@ -34,7 +34,7 @@ docker_build("flink-cdc-paimon", "flink")
 k8s_yaml(["kubernetes/flink/flink-session-cluster.yaml"])
 k8s_resource(
     "flink-jobmanager",
-    # 8081 is left to the sibling data-storage/paimon/postgres-to-paimon example so both
+    # 8081 is left to the sibling multimodal-data-platform/data-storage/paimon/postgres-to-paimon example so both
     # can run at once and be compared.
     port_forwards=["8082:8081"],
     labels=["flink"],

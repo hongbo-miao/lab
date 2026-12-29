@@ -79,18 +79,6 @@ cloud-platform/aws/aws-secrets-manager/secrets/*-credentials.json
 computational-fluid-dynamics/openfoam/simulations/*/0.*/**/*
 computational-fluid-dynamics/openfoam/simulations/*/constant/polyMesh/**/*
 convolutional-neural-network/wandb/**/*
-data-orchestration/hm-prefect/workflows/*/*-deployment.yaml
-data-processing/flink/applications/**/.classpath
-data-processing/flink/applications/**/.project
-data-processing/flink/applications/**/.settings/**/*
-data-processing/flink/applications/**/src/main/resources/*.properties
-data-processing/kafka/kafka-client/kafka-c/*/config.ini
-data-processing/spark/applications/*/.bsp/**/*
-# data-visualization/grafana/panel-plugin/.config/**/*
-data-visualization/grafana/panel-plugin/playwright-report/**/*
-data-visualization/grafana/panel-plugin/playwright/**/*
-data-visualization/grafana/panel-plugin/test-results/**/*
-data-visualization/metabase/plugins/**/*
 desktop/desktop-qt/CMakeLists.txt.user
 embedding/hm-imagebind/.checkpoints/**/*
 ensemble-learning/boosting/hm-catboost/catboost_info/**/*
@@ -135,8 +123,20 @@ mobile/mobile-ios/cobertura.xml
 mobile/mobile-ios/mobile-ios/Resources/Audio/**/*
 mobile/mobile-ios/mobile-ios/Resources/Models/**/*
 mobile/mobile-react-native/.expo/**/*
+multimodal-data-platform/data-orchestration/hm-prefect/workflows/*/*-deployment.yaml
+multimodal-data-platform/data-processing/flink/applications/**/.classpath
+multimodal-data-platform/data-processing/flink/applications/**/.project
+multimodal-data-platform/data-processing/flink/applications/**/.settings/**/*
+multimodal-data-platform/data-processing/flink/applications/**/src/main/resources/*.properties
+multimodal-data-platform/data-processing/kafka/kafka-client/kafka-c/*/config.ini
+multimodal-data-platform/data-processing/spark/applications/*/.bsp/**/*
 multimodal-data-platform/data-transformation/dbt/projects/*/dbt_packages/**/*
 multimodal-data-platform/data-transformation/dbt/projects/*/logs/**/*
+# multimodal-data-platform/data-visualization/grafana/panel-plugin/.config/**/*
+multimodal-data-platform/data-visualization/grafana/panel-plugin/playwright-report/**/*
+multimodal-data-platform/data-visualization/grafana/panel-plugin/playwright/**/*
+multimodal-data-platform/data-visualization/grafana/panel-plugin/test-results/**/*
+multimodal-data-platform/data-visualization/metabase/plugins/**/*
 reverse-engineering/*/main
 robotics/robot-operating-system/bags/**/*
 robotics/robot-operating-system/install/**/*

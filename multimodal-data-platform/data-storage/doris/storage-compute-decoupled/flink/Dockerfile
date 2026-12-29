@@ -1,6 +1,6 @@
 FROM docker.io/flink:1.20.6-java11
 
-# Kept on the same Flink and Paimon versions as data-storage/paimon/postgres-to-paimon
+# Kept on the same Flink and Paimon versions as multimodal-data-platform/data-storage/paimon/postgres-to-paimon
 ARG FLINK_MINOR_VERSION=1.20
 ARG PAIMON_VERSION=1.4.1
 ARG FLINK_SHADED_HADOOP_VERSION=2.8.3-10.0

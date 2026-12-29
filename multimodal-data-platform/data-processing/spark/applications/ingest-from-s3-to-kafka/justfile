@@ -60,7 +60,7 @@ spark-submit-to-local:
 
 # 2 - Run in a pod. Cluster mode (the master node will assign to worker nodes)
 rclone-sync:
-    cd ../../.. && \
+    cd ../../../../.. && \
     rclone sync --progress hardware-in-the-loop/national-instruments/hm-tdms/data hm-s3:production-hm-data-lake/iot --include="*.parquet"
 
 kafka-consume:
@@ -78,7 +78,7 @@ kafka-topic-delete:
             --topic=hm.motor
 
 kubectl-apply-telegraf:
-    cd ../../.. && \
+    cd ../../../../.. && \
     kubectl apply --filename=kubernetes/manifests/telegraf
 
 influx-measurement-count:
@@ -95,7 +95,7 @@ influx-measurement-truncate:
         --stop=2030-01-01T00:00:00Z
 
 kubectl-apply-hm-kafka-iot-kafka-connect:
-    cd ../../.. && \
+    cd ../../../../.. && \
     kubectl apply --filename=kubernetes/manifests/hm-kafka/iot-kafka-connect
 
 timescaledb-table-count:

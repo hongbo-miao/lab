@@ -66,13 +66,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: data-visualization/grafana/hm-dashboard/.python-version
+          python-version-file: multimodal-data-platform/data-visualization/grafana/hm-dashboard/.python-version
       - name: Install dependencies
-        working-directory: data-visualization/grafana/hm-dashboard
+        working-directory: multimodal-data-platform/data-visualization/grafana/hm-dashboard
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: data-visualization/grafana/hm-dashboard
+        working-directory: multimodal-data-platform/data-visualization/grafana/hm-dashboard
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -80,7 +80,7 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: data-visualization/grafana/hm-dashboard
+          directory: multimodal-data-platform/data-visualization/grafana/hm-dashboard
           flags: ${{ github.job }}
 
   grafana-hm-panel-plugin-test:
@@ -94,10 +94,10 @@ jobs:
       - name: Set up pnpm
         uses: pnpm/setup@731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1 # v3.2.0
         with:
-          working-directory: data-visualization/grafana/panel-plugin
+          working-directory: multimodal-data-platform/data-visualization/grafana/panel-plugin
           require-lockfile: true
       - name: Test
-        working-directory: data-visualization/grafana/panel-plugin
+        working-directory: multimodal-data-platform/data-visualization/grafana/panel-plugin
         run: |
           pnpm run test-coverage
       - name: Upload coverage to Codecov
@@ -105,7 +105,7 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: data-visualization/grafana/panel-plugin
+          directory: multimodal-data-platform/data-visualization/grafana/panel-plugin
           flags: ${{ github.job }}
 
   grafana-hm-panel-plugin-end-to-end-test:
@@ -119,22 +119,22 @@ jobs:
       - name: Set up pnpm
         uses: pnpm/setup@731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1 # v3.2.0
         with:
-          working-directory: data-visualization/grafana/panel-plugin
+          working-directory: multimodal-data-platform/data-visualization/grafana/panel-plugin
           require-lockfile: true
       - name: Install Playwright browser
-        working-directory: data-visualization/grafana/panel-plugin
+        working-directory: multimodal-data-platform/data-visualization/grafana/panel-plugin
         run: |
           pnpm exec playwright install chromium --with-deps
       - name: Build plugin
-        working-directory: data-visualization/grafana/panel-plugin
+        working-directory: multimodal-data-platform/data-visualization/grafana/panel-plugin
         run: |
           pnpm run build
       - name: Start Grafana
-        working-directory: data-visualization/grafana/panel-plugin
+        working-directory: multimodal-data-platform/data-visualization/grafana/panel-plugin
         run: |
           docker compose up --detach
       - name: End-to-End Test
-        working-directory: data-visualization/grafana/panel-plugin
+        working-directory: multimodal-data-platform/data-visualization/grafana/panel-plugin
         run: |
           pnpm run end-to-end-test
       - name: Upload end-to-end test report
@@ -142,10 +142,10 @@ jobs:
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: grafana-panel-plugin-playwright-report
-          path: data-visualization/grafana/panel-plugin/playwright-report/
+          path: multimodal-data-platform/data-visualization/grafana/panel-plugin/playwright-report/
           retention-days: 1
       - name: Stop Grafana
-        working-directory: data-visualization/grafana/panel-plugin
+        working-directory: multimodal-data-platform/data-visualization/grafana/panel-plugin
         run: |
           docker compose down
 
@@ -165,13 +165,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: data-visualization/hm-pygwalker/.python-version
+          python-version-file: multimodal-data-platform/data-visualization/hm-pygwalker/.python-version
       - name: Install dependencies
-        working-directory: data-visualization/hm-pygwalker
+        working-directory: multimodal-data-platform/data-visualization/hm-pygwalker
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: data-visualization/hm-pygwalker
+        working-directory: multimodal-data-platform/data-visualization/hm-pygwalker
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -179,7 +179,7 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: data-visualization/hm-pygwalker
+          directory: multimodal-data-platform/data-visualization/hm-pygwalker
           flags: ${{ github.job }}
 
   plotly-heatmap-test:
@@ -198,13 +198,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: data-visualization/plotly/heatmap/.python-version
+          python-version-file: multimodal-data-platform/data-visualization/plotly/heatmap/.python-version
       - name: Install dependencies
-        working-directory: data-visualization/plotly/heatmap
+        working-directory: multimodal-data-platform/data-visualization/plotly/heatmap
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: data-visualization/plotly/heatmap
+        working-directory: multimodal-data-platform/data-visualization/plotly/heatmap
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -212,7 +212,7 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: data-visualization/plotly/heatmap
+          directory: multimodal-data-platform/data-visualization/plotly/heatmap
           flags: ${{ github.job }}
 
   dash-csv-visualizer-test:
@@ -231,13 +231,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: data-visualization/dash/csv-visualizer/.python-version
+          python-version-file: multimodal-data-platform/data-visualization/dash/csv-visualizer/.python-version
       - name: Install dependencies
-        working-directory: data-visualization/dash/csv-visualizer
+        working-directory: multimodal-data-platform/data-visualization/dash/csv-visualizer
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: data-visualization/dash/csv-visualizer
+        working-directory: multimodal-data-platform/data-visualization/dash/csv-visualizer
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -245,7 +245,7 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: data-visualization/dash/csv-visualizer
+          directory: multimodal-data-platform/data-visualization/dash/csv-visualizer
           flags: ${{ github.job }}
 
   dash-parquet-visualizer-test:
@@ -264,13 +264,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: data-visualization/dash/parquet-visualizer/.python-version
+          python-version-file: multimodal-data-platform/data-visualization/dash/parquet-visualizer/.python-version
       - name: Install dependencies
-        working-directory: data-visualization/dash/parquet-visualizer
+        working-directory: multimodal-data-platform/data-visualization/dash/parquet-visualizer
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: data-visualization/dash/parquet-visualizer
+        working-directory: multimodal-data-platform/data-visualization/dash/parquet-visualizer
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -278,7 +278,7 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: data-visualization/dash/parquet-visualizer
+          directory: multimodal-data-platform/data-visualization/dash/parquet-visualizer
           flags: ${{ github.job }}
 
   streamlit-live-line-chart-test:
@@ -297,13 +297,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: data-visualization/streamlit/applications/live-line-chart/.python-version
+          python-version-file: multimodal-data-platform/data-visualization/streamlit/applications/live-line-chart/.python-version
       - name: Install dependencies
-        working-directory: data-visualization/streamlit/applications/live-line-chart
+        working-directory: multimodal-data-platform/data-visualization/streamlit/applications/live-line-chart
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: data-visualization/streamlit/applications/live-line-chart
+        working-directory: multimodal-data-platform/data-visualization/streamlit/applications/live-line-chart
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -311,7 +311,7 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: data-visualization/streamlit/applications/live-line-chart
+          directory: multimodal-data-platform/data-visualization/streamlit/applications/live-line-chart
           flags: ${{ github.job }}
 
   streamlit-map-test:
@@ -330,13 +330,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: data-visualization/streamlit/applications/map/.python-version
+          python-version-file: multimodal-data-platform/data-visualization/streamlit/applications/map/.python-version
       - name: Install dependencies
-        working-directory: data-visualization/streamlit/applications/map
+        working-directory: multimodal-data-platform/data-visualization/streamlit/applications/map
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: data-visualization/streamlit/applications/map
+        working-directory: multimodal-data-platform/data-visualization/streamlit/applications/map
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -344,7 +344,7 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: data-visualization/streamlit/applications/map
+          directory: multimodal-data-platform/data-visualization/streamlit/applications/map
           flags: ${{ github.job }}
 
   iads-config-reader-test:
@@ -363,13 +363,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: data-visualization/iads/iads-data-manager/iads-config-reader/.python-version
+          python-version-file: multimodal-data-platform/data-visualization/iads/iads-data-manager/iads-config-reader/.python-version
       - name: Install dependencies
-        working-directory: data-visualization/iads/iads-data-manager/iads-config-reader
+        working-directory: multimodal-data-platform/data-visualization/iads/iads-data-manager/iads-config-reader
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: data-visualization/iads/iads-data-manager/iads-config-reader
+        working-directory: multimodal-data-platform/data-visualization/iads/iads-data-manager/iads-config-reader
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -377,7 +377,7 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: data-visualization/iads/iads-data-manager/iads-config-reader
+          directory: multimodal-data-platform/data-visualization/iads/iads-data-manager/iads-config-reader
           flags: ${{ github.job }}
 
   iads-data-reader-test:
@@ -396,13 +396,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: data-visualization/iads/iads-data-manager/iads-data-reader/.python-version
+          python-version-file: multimodal-data-platform/data-visualization/iads/iads-data-manager/iads-data-reader/.python-version
       - name: Install dependencies
-        working-directory: data-visualization/iads/iads-data-manager/iads-data-reader
+        working-directory: multimodal-data-platform/data-visualization/iads/iads-data-manager/iads-data-reader
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: data-visualization/iads/iads-data-manager/iads-data-reader
+        working-directory: multimodal-data-platform/data-visualization/iads/iads-data-manager/iads-data-reader
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -410,7 +410,7 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: data-visualization/iads/iads-data-manager/iads-data-reader
+          directory: multimodal-data-platform/data-visualization/iads/iads-data-manager/iads-data-reader
           flags: ${{ github.job }}
 
   iads-data-producer-test:
@@ -426,13 +426,13 @@ jobs:
         with:
           cache: true
           cache-save-if: ${{ github.ref == 'refs/heads/main' }}
-          rust-src-dir: data-visualization/iads/iads-rtstation/iads-data-producer
+          rust-src-dir: multimodal-data-platform/data-visualization/iads/iads-rtstation/iads-data-producer
       - name: Install dependencies
-        working-directory: data-visualization/iads/iads-rtstation/iads-data-producer
+        working-directory: multimodal-data-platform/data-visualization/iads/iads-rtstation/iads-data-producer
         run: |
           cargo build --locked
       - name: Test
-        working-directory: data-visualization/iads/iads-rtstation/iads-data-producer
+        working-directory: multimodal-data-platform/data-visualization/iads/iads-rtstation/iads-data-producer
         run: |
           cargo test --all-features
 
@@ -455,12 +455,12 @@ jobs:
         with:
           cache: true
           cache-save-if: ${{ github.ref == 'refs/heads/main' }}
-          rust-src-dir: data-visualization/iads/iads-rtstation/zeromq-iads-bridge
+          rust-src-dir: multimodal-data-platform/data-visualization/iads/iads-rtstation/zeromq-iads-bridge
       - name: Install dependencies
-        working-directory: data-visualization/iads/iads-rtstation/zeromq-iads-bridge
+        working-directory: multimodal-data-platform/data-visualization/iads/iads-rtstation/zeromq-iads-bridge
         run: |
           cargo build --locked
       - name: Test
-        working-directory: data-visualization/iads/iads-rtstation/zeromq-iads-bridge
+        working-directory: multimodal-data-platform/data-visualization/iads/iads-rtstation/zeromq-iads-bridge
         run: |
           cargo test --all-features
