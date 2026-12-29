@@ -207,6 +207,12 @@ lint-editorconfig:
 lint-github-actions:
     uv run poe lint-github-actions
 
+lint-graphql:
+    pnpm run lint-graphql
+
+lint-graphql-fix:
+    pnpm run lint-graphql-fix
+
 lint-html:
     pnpm run lint-html
 

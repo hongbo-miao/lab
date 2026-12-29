@@ -10,6 +10,8 @@
     "lint-css-fix": "stylelint --fix '**/*.css' && oxfmt '**/*.css'",
     "lint-docker-compose": "dclint . --recursive --config=dclint.config.yaml",
     "lint-docker-compose-fix": "dclint . --recursive --config=dclint.config.yaml --fix",
+    "lint-graphql": "oxfmt --check '**/*.graphql'",
+    "lint-graphql-fix": "oxfmt '**/*.graphql'",
     "lint-html": "biome lint --error-on-warnings",
     "lint-html-fix": "biome lint --write",
     "lint-json-biome": "biome lint --error-on-warnings",
