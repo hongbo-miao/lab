@@ -6,6 +6,8 @@ use opentelemetry::trace::{SpanId, Status, TraceId, TracerProvider};
 use opentelemetry_appender_tracing::layer::OpenTelemetryTracingBridge;
 use opentelemetry_sdk::logs::{InMemoryLogExporter, SdkLoggerProvider};
 use opentelemetry_sdk::trace::{InMemorySpanExporter, SdkTracerProvider};
+use tracing::Dispatch;
+use tracing::subscriber::NoSubscriber;
 use tracing_subscriber::prelude::*;
 
 use crate::shared::traces::middlewares::trace_request::trace_request;
@@ -20,6 +22,8 @@ async fn test_requests_are_traced_and_logged_without_visitor_details() {
     let logger_provider = SdkLoggerProvider::builder()
         .with_simple_exporter(log_exporter.clone())
         .build();
+    // With only one subscriber, tracing may turn off a log for all threads when a test without one logs first
+    let _other_subscriber = Dispatch::new(NoSubscriber::default());
     let _guard = tracing_subscriber::registry()
         .with(OpenTelemetryTracingBridge::new(&logger_provider))
         .set_default();
