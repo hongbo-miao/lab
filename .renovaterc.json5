@@ -567,7 +567,6 @@
         'vllm-stack',
       ],
       additionalBranchPrefix: '',
-      semanticCommitScope: 'deps',
     },
     // As of Isaac Sim 5.1, it pins an older Click than newer Transformers requires through Hugging Face Hub
     {
