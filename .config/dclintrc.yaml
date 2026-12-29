@@ -62,7 +62,6 @@ exclude:
   - 'dump.rdb'
   - 'logs.log'
   - 'logs'
-  - 'submodules'
   - 'vendor'
   - 'west-master-k3s.yaml'
 
