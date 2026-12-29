@@ -15,9 +15,9 @@ server:
   resources:
     requests:
       cpu: 50m
-      memory: 500Mi
+      memory: 512Mi
     limits:
-      memory: 500Mi
+      memory: 512Mi
   affinity:
     podAntiAffinity:
       requiredDuringSchedulingIgnoredDuringExecution:

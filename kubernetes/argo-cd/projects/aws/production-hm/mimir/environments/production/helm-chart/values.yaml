@@ -62,9 +62,9 @@ alertmanager:
   resources:
     requests:
       cpu: 20m
-      memory: 100Mi
+      memory: 128Mi
     limits:
-      memory: 100Mi
+      memory: 128Mi
 compactor:
   enabled: true
   replicas: 3
@@ -82,9 +82,9 @@ compactor:
   resources:
     requests:
       cpu: 20m
-      memory: 3600Mi
+      memory: 4Gi
     limits:
-      memory: 3600Mi
+      memory: 4Gi
 distributor:
   enabled: true
   kedaAutoscaling:
@@ -127,9 +127,9 @@ kafka:
   resources:
     requests:
       cpu: 200m
-      memory: 4200Mi
+      memory: 5Gi
     limits:
-      memory: 4200Mi
+      memory: 5Gi
 ingester:
   enabled: true
   replicas: 9
@@ -164,9 +164,9 @@ overrides_exporter:
   resources:
     requests:
       cpu: 10m
-      memory: 100Mi
+      memory: 128Mi
     limits:
-      memory: 100Mi
+      memory: 128Mi
 querier:
   enabled: true
   kedaAutoscaling:
@@ -200,9 +200,9 @@ querier:
   resources:
     requests:
       cpu: 170m
-      memory: 300Mi
+      memory: 512Mi
     limits:
-      memory: 400Mi
+      memory: 512Mi
 query_frontend:
   enabled: true
   kedaAutoscaling:
@@ -227,9 +227,9 @@ query_frontend:
   resources:
     requests:
       cpu: 20m
-      memory: 200Mi
+      memory: 256Mi
     limits:
-      memory: 600Mi
+      memory: 1Gi
 query_scheduler:
   enabled: true
   replicas: 3
@@ -243,17 +243,17 @@ query_scheduler:
   resources:
     requests:
       cpu: 10m
-      memory: 100Mi
+      memory: 128Mi
     limits:
-      memory: 100Mi
+      memory: 128Mi
 rollout_operator:
   enabled: true
   resources:
     requests:
       cpu: 10m
-      memory: 100Mi
+      memory: 128Mi
     limits:
-      memory: 100Mi
+      memory: 128Mi
 ruler:
   enabled: true
   kedaAutoscaling:
@@ -278,9 +278,9 @@ ruler:
   resources:
     requests:
       cpu: 20m
-      memory: 100Mi
+      memory: 128Mi
     limits:
-      memory: 100Mi
+      memory: 128Mi
 ruler_querier:
   enabled: true
   kedaAutoscaling:
@@ -307,9 +307,9 @@ ruler_querier:
   resources:
     requests:
       cpu: 30m
-      memory: 200Mi
+      memory: 256Mi
     limits:
-      memory: 200Mi
+      memory: 256Mi
 ruler_query_frontend:
   enabled: true
   kedaAutoscaling:
@@ -327,9 +327,9 @@ ruler_query_frontend:
   resources:
     requests:
       cpu: 20m
-      memory: 200Mi
+      memory: 256Mi
     limits:
-      memory: 200Mi
+      memory: 256Mi
 store_gateway:
   enabled: true
   replicas: 3
@@ -347,9 +347,9 @@ store_gateway:
   resources:
     requests:
       cpu: 2600m
-      memory: 800Mi
+      memory: 1Gi
     limits:
-      memory: 2400Mi
+      memory: 3Gi
 gateway:
   enabled: true
   replicas: 3
@@ -363,9 +363,9 @@ gateway:
   resources:
     requests:
       cpu: 30m
-      memory: 100Mi
+      memory: 128Mi
     limits:
-      memory: 100Mi
+      memory: 128Mi
 minio:
   enabled: false
 nginx:

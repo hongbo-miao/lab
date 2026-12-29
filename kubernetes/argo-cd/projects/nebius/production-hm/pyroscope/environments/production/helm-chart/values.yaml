@@ -32,7 +32,7 @@ pyroscope:
   resources:
     requests:
       cpu: 200m
-      memory: 500Mi
+      memory: 512Mi
     limits:
       memory: 1Gi
 alloy:

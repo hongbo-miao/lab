@@ -41,10 +41,10 @@ spec:
     logNotStore: false
     requests:
       cpu: 250m
-      memory: 1536Mi
+      memory: 2Gi
     limits:
       cpu: 1
-      memory: 1536Mi
+      memory: 2Gi
     persistentVolumes:
       - persistentVolumeClaimSpec:
           accessModes:
@@ -58,10 +58,10 @@ spec:
       image: apache/doris:be-4.1.3
       requests:
         cpu: 250m
-        memory: 1536Mi
+        memory: 2Gi
       limits:
         cpu: 1
-        memory: 1536Mi
+        memory: 2Gi
       configMaps:
         - name: be-configmap
           mountPath: /etc/doris

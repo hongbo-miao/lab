@@ -12,9 +12,9 @@ core:
   resources:
     requests:
       cpu: 20m
-      memory: 100Mi
+      memory: 128Mi
     limits:
-      memory: 200Mi
+      memory: 256Mi
 jobservice:
   replicas: 3
   jobLoggers:
@@ -22,50 +22,50 @@ jobservice:
   resources:
     requests:
       cpu: 10m
-      memory: 100Mi
+      memory: 128Mi
     limits:
-      memory: 200Mi
+      memory: 256Mi
 portal:
   replicas: 3
   resources:
     requests:
       cpu: 10m
-      memory: 100Mi
+      memory: 128Mi
     limits:
-      memory: 200Mi
+      memory: 256Mi
 registry:
   replicas: 3
   registry:
     resources:
       requests:
         cpu: 300m
-        memory: 600Mi
+        memory: 1Gi
       limits:
-        memory: 800Mi
+        memory: 1Gi
   controller:
     resources:
       requests:
         cpu: 10m
-        memory: 100Mi
+        memory: 128Mi
       limits:
-        memory: 200Mi
+        memory: 256Mi
 trivy:
   replicas: 1
   resources:
     requests:
       cpu: 10m
-      memory: 300Mi
+      memory: 512Mi
     limits:
-      memory: 600Mi
+      memory: 1Gi
 redis:
   type: internal
   internal:
     resources:
       requests:
         cpu: 10m
-        memory: 100Mi
+        memory: 128Mi
       limits:
-        memory: 200Mi
+        memory: 256Mi
 persistence:
   enabled: true
   resourcePolicy: keep

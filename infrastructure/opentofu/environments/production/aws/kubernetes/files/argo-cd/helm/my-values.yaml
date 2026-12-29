@@ -12,7 +12,7 @@ controller:
   resources:
     requests:
       cpu: 100m
-      memory: 1800Mi
+      memory: 2Gi
     limits:
       memory: 2Gi
 server:
@@ -20,48 +20,48 @@ server:
   resources:
     requests:
       cpu: 10m
-      memory: 100Mi
+      memory: 128Mi
     limits:
-      memory: 200Mi
+      memory: 256Mi
 repoServer:
   replicas: 3
   resources:
     requests:
       cpu: 10m
-      memory: 100Mi
+      memory: 128Mi
     limits:
-      memory: 250Mi
+      memory: 256Mi
 applicationSet:
   replicas: 3
   resources:
     requests:
       cpu: 10m
-      memory: 100Mi
+      memory: 128Mi
     limits:
-      memory: 200Mi
+      memory: 256Mi
 dex:
   enabled: true
   resources:
     requests:
       cpu: 10m
-      memory: 100Mi
+      memory: 128Mi
     limits:
-      memory: 200Mi
+      memory: 256Mi
   initImage:
     resources:
       requests:
         cpu: 10m
-        memory: 100Mi
+        memory: 128Mi
       limits:
-        memory: 200Mi
+        memory: 256Mi
 redisSecretInit:
   enabled: true
   resources:
     requests:
       cpu: 10m
-      memory: 100Mi
+      memory: 128Mi
     limits:
-      memory: 200Mi
+      memory: 256Mi
 redis:
   enabled: false
 redis-ha:
@@ -70,22 +70,22 @@ redis-ha:
     resources:
       requests:
         cpu: 10m
-        memory: 100Mi
+        memory: 128Mi
       limits:
-        memory: 200Mi
+        memory: 256Mi
   haproxy:
     enabled: true
     resources:
       requests:
         cpu: 10m
-        memory: 100Mi
+        memory: 128Mi
       limits:
-        memory: 200Mi
+        memory: 256Mi
 notifications:
   enabled: true
   resources:
     requests:
       cpu: 10m
-      memory: 100Mi
+      memory: 128Mi
     limits:
-      memory: 200Mi
+      memory: 256Mi

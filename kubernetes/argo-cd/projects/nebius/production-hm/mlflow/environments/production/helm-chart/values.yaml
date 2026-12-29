@@ -80,9 +80,9 @@ affinity:
 resources:
   requests:
     cpu: 10m
-    memory: 1700Mi
+    memory: 2Gi
   limits:
-    memory: 2200Mi
+    memory: 3Gi
 nodeSelector:
   environment: production
 tolerations:

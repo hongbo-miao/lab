@@ -30,18 +30,18 @@ custom:
   admission_resources:
     requests:
       cpu: 10m
-      memory: 100Mi
+      memory: 128Mi
     limits:
-      memory: 200Mi
+      memory: 256Mi
   controller_resources:
     requests:
       cpu: 10m
-      memory: 200Mi
+      memory: 256Mi
     limits:
-      memory: 400Mi
+      memory: 512Mi
   scheduler_resources:
     requests:
       cpu: 50m
-      memory: 200Mi
+      memory: 256Mi
     limits:
-      memory: 400Mi
+      memory: 512Mi

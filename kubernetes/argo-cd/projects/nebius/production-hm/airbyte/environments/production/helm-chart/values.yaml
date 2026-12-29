@@ -122,7 +122,7 @@ airbyte-bootloader:
   resources:
     requests:
       cpu: 1
-      memory: 500Mi
+      memory: 512Mi
     limits:
       memory: 1Gi
   nodeSelector:
@@ -138,7 +138,7 @@ connector-builder-server:
   resources:
     requests:
       cpu: 200m
-      memory: 500Mi
+      memory: 512Mi
     limits:
       memory: 1Gi
   nodeSelector:
@@ -161,7 +161,7 @@ cron:
   resources:
     requests:
       cpu: 100m
-      memory: 500Mi
+      memory: 512Mi
     limits:
       memory: 1Gi
   nodeSelector:
@@ -193,9 +193,9 @@ temporal:
   resources:
     requests:
       cpu: 100m
-      memory: 300Mi
+      memory: 512Mi
     limits:
-      memory: 500Mi
+      memory: 512Mi
   nodeSelector:
     environment: production
   tolerations:
@@ -216,7 +216,7 @@ workload-api-server:
   resources:
     requests:
       cpu: 200m
-      memory: 500Mi
+      memory: 512Mi
     limits:
       memory: 1Gi
   nodeSelector:

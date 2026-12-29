@@ -43,6 +43,6 @@ spec:
   resources:
     requests:
       cpu: 200m
-      memory: 4200Mi
+      memory: 5Gi
     limits:
-      memory: 4200Mi
+      memory: 5Gi

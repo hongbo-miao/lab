@@ -15,11 +15,11 @@ spec:
   serviceAccount: flink
   jobManager:
     resource:
-      memory: 1024Mi
+      memory: 1Gi
       cpu: 0.25
   taskManager:
     resource:
-      memory: 1024Mi
+      memory: 1Gi
       cpu: 0.25
   job:
     jarURI: local:///opt/flink/usrlib/fluss-flink-tiering-1.0.0.jar

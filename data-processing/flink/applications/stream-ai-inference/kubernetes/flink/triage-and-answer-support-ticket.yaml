@@ -50,13 +50,13 @@ spec:
               value: coordinator-server-hs.stream-ai-inference.svc.cluster.local:9124
   jobManager:
     resource:
-      memory: 1200Mi
+      memory: 2Gi
       cpu: 0.5
   taskManager:
     resource:
       # Two lookup joins, the Fluss client's buffers, and the Lance JNI all share this one slot
       # alongside the existing ML_PREDICT/VECTOR_SEARCH pipeline.
-      memory: 2048Mi
+      memory: 2Gi
       cpu: 0.5
   job:
     jarURI: local:///opt/flink/usrlib/flink-stream-ai-inference-0.1.jar

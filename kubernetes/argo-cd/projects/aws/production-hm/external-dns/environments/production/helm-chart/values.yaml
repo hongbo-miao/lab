@@ -32,6 +32,6 @@ serviceAccount:
 resources:
   requests:
     cpu: 10m
-    memory: 300Mi
+    memory: 512Mi
   limits:
-    memory: 600Mi
+    memory: 1Gi

@@ -62,9 +62,9 @@ spec:
           resources:
             requests:
               cpu: 10m
-              memory: 200Mi
+              memory: 256Mi
             limits:
-              memory: 500Mi
+              memory: 512Mi
           livenessProbe:
             httpGet:
               path: /

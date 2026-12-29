@@ -80,18 +80,18 @@ gateway:
   resources:
     requests:
       cpu: 70m
-      memory: 100Mi
+      memory: 128Mi
     limits:
-      memory: 100Mi
+      memory: 128Mi
 indexGateway:
   replicas: 3
   maxUnavailable: 1
   resources:
     requests:
       cpu: 10m
-      memory: 260Mi
+      memory: 512Mi
     limits:
-      memory: 300Mi
+      memory: 512Mi
 distributor:
   autoscaling:
     enabled: true
@@ -138,9 +138,9 @@ queryScheduler:
   resources:
     requests:
       cpu: 20m
-      memory: 100Mi
+      memory: 128Mi
     limits:
-      memory: 100Mi
+      memory: 128Mi
 querier:
   autoscaling:
     enabled: true
@@ -172,42 +172,42 @@ compactor:
   resources:
     requests:
       cpu: 20m
-      memory: 280Mi
+      memory: 512Mi
     limits:
-      memory: 900Mi
+      memory: 1Gi
 chunksCache:
   replicas: 6
   resources:
     requests:
       cpu: 10m
-      memory: 9200Mi
+      memory: 9Gi
     limits:
-      memory: 9200Mi
+      memory: 9Gi
 resultsCache:
   enabled: true
   replicas: 3
   resources:
     requests:
       cpu: 10m
-      memory: 100Mi
+      memory: 128Mi
     limits:
-      memory: 100Mi
+      memory: 128Mi
 memcachedExporter:
   enabled: true
   resources:
     requests:
       cpu: 10m
-      memory: 100Mi
+      memory: 128Mi
     limits:
-      memory: 100Mi
+      memory: 128Mi
 lokiCanary:
   enabled: true
   resources:
     requests:
       cpu: 10m
-      memory: 100Mi
+      memory: 128Mi
     limits:
-      memory: 100Mi
+      memory: 128Mi
 bloomPlanner:
   replicas: 0
 bloomBuilder:
