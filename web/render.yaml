@@ -22,3 +22,5 @@ services:
         sync: false
       - key: PORT
         sync: false
+      - key: PYROSCOPE_SERVER_ADDRESS
+        value: https://profiles-prod-008.grafana.net
