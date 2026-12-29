@@ -1209,6 +1209,8 @@ Some experiments go beyond what's practical in production. Take what works for y
 - **golangci-lint** - Go linter
 - **@html-eslint** - HTML linter
 - **ESLint** - JavaScript linter
+- **Oxfmt** - JavaScript formatter
+- **Oxlint** - JavaScript linter
 - **Prettier** - JSON formatter
 - **@eslint/json** - JSON linter
 - **Just** - justfile formatter
