@@ -542,12 +542,12 @@ jobs:
         with:
           cache: true
           cache-save-if: ${{ github.ref == 'refs/heads/main' }}
-          rust-src-dir: media-streaming/livekit/multimedia-publisher
+          rust-src-dir: multimodal-data-platform/media-streaming/livekit/multimedia-publisher
       - name: Install dependencies
-        working-directory: media-streaming/livekit/multimedia-publisher
+        working-directory: multimodal-data-platform/media-streaming/livekit/multimedia-publisher
         run: |
           cargo build --locked
       - name: Test
-        working-directory: media-streaming/livekit/multimedia-publisher
+        working-directory: multimodal-data-platform/media-streaming/livekit/multimedia-publisher
         run: |
           cargo test --all-features

@@ -298,7 +298,6 @@ lint-rust-rustfmt:
     cd agent/real-time-ai-agent/agent && just lint-rust-rustfmt
     cd api/api-rust && just lint-rust-rustfmt
     cd api/foreign-function-interface/ffi-rust-calculator && just lint-rust-rustfmt
-    cd media-streaming/livekit/multimedia-publisher && just lint-rust-rustfmt
     cd multimodal-data-platform/data-processing/convert-robot-data-to-lance/recording-lance && just lint-rust-rustfmt
     cd multimodal-data-platform/data-processing/kafka/kafka-client/kafka-rust/proto-consumer && just lint-rust-rustfmt
     cd multimodal-data-platform/data-processing/kafka/kafka-client/kafka-rust/proto-consumer && just lint-rust-rustfmt
@@ -321,6 +320,7 @@ lint-rust-rustfmt:
     cd multimodal-data-platform/data-transport/dust-dds/dust-dds-subscriber && just lint-rust-rustfmt
     cd multimodal-data-platform/data-visualization/iads/iads-rtstation/iads-data-producer && just lint-rust-rustfmt
     cd multimodal-data-platform/data-visualization/iads/iads-rtstation/zeromq-iads-bridge && just lint-rust-rustfmt
+    cd multimodal-data-platform/media-streaming/livekit/multimedia-publisher && just lint-rust-rustfmt
     cd embedded-system/embassy-stm32 && just lint-rust-rustfmt
     cd network/udp/udp-receiver && just lint-rust-rustfmt
     cd network/udp/udp-sender && just lint-rust-rustfmt
@@ -332,7 +332,6 @@ lint-rust-rustfmt:
 
 lint-rust-rustfmt-fix:
     cd agent/model-context-protocol && just lint-rust-rustfmt-fix
-    cd media-streaming/livekit/multimedia-publisher && just lint-rust-rustfmt-fix
     cd multimodal-data-platform/data-orchestration/argo-workflows/cycle-counter && just lint-rust-rustfmt-fix
     cd api/api-rust && just lint-rust-rustfmt-fix
     cd api/foreign-function-interface/ffi-rust-calculator && just lint-rust-rustfmt-fix
@@ -355,6 +354,7 @@ lint-rust-rustfmt-fix:
     cd multimodal-data-platform/data-transport/dust-dds/dust-dds-subscriber && just lint-rust-rustfmt-fix
     cd multimodal-data-platform/data-visualization/iads/iads-rtstation/iads-data-producer && just lint-rust-rustfmt-fix
     cd multimodal-data-platform/data-visualization/iads/iads-rtstation/zeromq-iads-bridge && just lint-rust-rustfmt-fix
+    cd multimodal-data-platform/media-streaming/livekit/multimedia-publisher && just lint-rust-rustfmt-fix
     cd embedded-system/embassy-stm32 && just lint-rust-rustfmt-fix
     cd network/udp/udp-receiver && just lint-rust-rustfmt-fix
     cd network/udp/udp-sender && just lint-rust-rustfmt-fix
@@ -365,7 +365,6 @@ lint-rust-rustfmt-fix:
 
 lint-rust-clippy:
     cd agent/model-context-protocol && just lint-rust-clippy
-    cd media-streaming/livekit/multimedia-publisher && just lint-rust-clippy
     cd multimodal-data-platform/data-orchestration/argo-workflows/cycle-counter && just lint-rust-clippy
     cd api/api-rust && just lint-rust-clippy
     cd api/foreign-function-interface/ffi-rust-calculator && just lint-rust-clippy
@@ -388,6 +387,7 @@ lint-rust-clippy:
     cd multimodal-data-platform/data-transport/dust-dds/dust-dds-subscriber && just lint-rust-clippy
     cd multimodal-data-platform/data-visualization/iads/iads-rtstation/iads-data-producer && just lint-rust-clippy
     cd multimodal-data-platform/data-visualization/iads/iads-rtstation/zeromq-iads-bridge && just lint-rust-clippy
+    cd multimodal-data-platform/media-streaming/livekit/multimedia-publisher && just lint-rust-clippy
     cd embedded-system/embassy-stm32 && just lint-rust-clippy
     cd network/udp/udp-receiver && just lint-rust-clippy
     cd network/udp/udp-sender && just lint-rust-clippy
@@ -398,7 +398,6 @@ lint-rust-clippy:
 
 lint-rust-clippy-fix:
     cd agent/model-context-protocol && just lint-rust-clippy-fix
-    cd media-streaming/livekit/multimedia-publisher && just lint-rust-clippy-fix
     cd multimodal-data-platform/data-orchestration/argo-workflows/cycle-counter && just lint-rust-clippy-fix
     cd api/api-rust && just lint-rust-clippy-fix
     cd api/foreign-function-interface/ffi-rust-calculator && just lint-rust-clippy-fix
@@ -421,6 +420,7 @@ lint-rust-clippy-fix:
     cd multimodal-data-platform/data-transport/dust-dds/dust-dds-subscriber && just lint-rust-clippy-fix
     cd multimodal-data-platform/data-visualization/iads/iads-rtstation/iads-data-producer && just lint-rust-clippy-fix
     cd multimodal-data-platform/data-visualization/iads/iads-rtstation/zeromq-iads-bridge && just lint-rust-clippy-fix
+    cd multimodal-data-platform/media-streaming/livekit/multimedia-publisher && just lint-rust-clippy-fix
     cd embedded-system/embassy-stm32 && just lint-rust-clippy-fix
     cd network/udp/udp-receiver && just lint-rust-clippy-fix
     cd network/udp/udp-sender && just lint-rust-clippy-fix

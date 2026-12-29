@@ -659,10 +659,10 @@ jobs:
       - name: Set up pnpm
         uses: pnpm/setup@731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1 # v3.2.0
         with:
-          working-directory: media-streaming/livekit/web
+          working-directory: multimodal-data-platform/media-streaming/livekit/web
           require-lockfile: true
       - name: Lint JavaScript
-        working-directory: media-streaming/livekit/web
+        working-directory: multimodal-data-platform/media-streaming/livekit/web
         run: |
           pnpm run lint-javascript
 
@@ -1492,13 +1492,13 @@ jobs:
         with:
           cache: true
           cache-save-if: ${{ github.ref == 'refs/heads/main' }}
-          rust-src-dir: media-streaming/livekit/multimedia-publisher
+          rust-src-dir: multimodal-data-platform/media-streaming/livekit/multimedia-publisher
       - name: Lint Rust (rustfmt)
-        working-directory: media-streaming/livekit/multimedia-publisher
+        working-directory: multimodal-data-platform/media-streaming/livekit/multimedia-publisher
         run: |
           cargo fmt --all -- --check
       - name: Lint Rust (Clippy)
-        working-directory: media-streaming/livekit/multimedia-publisher
+        working-directory: multimodal-data-platform/media-streaming/livekit/multimedia-publisher
         run: |
           cargo clippy --locked
 

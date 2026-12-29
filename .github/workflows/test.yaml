@@ -754,7 +754,7 @@ jobs:
             kafka-rust-zeromq-kafka-bridge:
               - 'multimodal-data-platform/data-processing/kafka/kafka-client/kafka-rust/zeromq-kafka-bridge/**'
             livekit-web:
-              - 'media-streaming/livekit/web/**'
+              - 'multimodal-data-platform/media-streaming/livekit/web/**'
               - '.oxfmtrc.json'
               - '.config/oxlint.config.ts'
             kafka-sticky-telemetry-stream-publisher:
@@ -793,7 +793,7 @@ jobs:
               - 'physical-ai/robotics/simulation/mujoco-unreal/client/**'
               - 'physical-ai/robotics/simulation/mujoco-unreal/schemas/**'
             multimedia-publisher:
-              - 'media-streaming/livekit/multimedia-publisher/**'
+              - 'multimodal-data-platform/media-streaming/livekit/multimedia-publisher/**'
             national-instruments-hm-pyvisa:
               - 'hardware-in-the-loop/national-instruments/hm-pyvisa/**'
             national-instruments-hm-tdms:

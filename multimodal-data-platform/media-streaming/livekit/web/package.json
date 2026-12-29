@@ -8,8 +8,8 @@
     "dev": "vite",
     "build": "tsc && vite build",
     "serve": "vite preview",
-    "lint-javascript": "oxlint --config=../../../.config/oxlint.config.ts && oxfmt --check",
-    "lint-javascript-fix": "oxlint --config=../../../.config/oxlint.config.ts --fix && oxfmt"
+    "lint-javascript": "oxlint --config=../../../../.config/oxlint.config.ts && oxfmt --check",
+    "lint-javascript-fix": "oxlint --config=../../../../.config/oxlint.config.ts --fix && oxfmt"
   },
   "dependencies": {
     "@livekit/components-react": "2.9.26",

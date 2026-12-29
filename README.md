@@ -386,6 +386,12 @@ Some experiments go beyond what's practical in production. Take what works for y
 - **RTI Connext DDS** - Data distribution service (DDS) middleware framework
 - **Dust DDS** - Data distribution service (DDS) middleware framework
 
+### media streaming
+
+- **Icecast** - Media server primarily optimized for internet radio and live audio broadcasting (MP3, AAC, FLAC, Opus)
+- **MediaMTX** - Zero-dependency, protocol-agnostic media server and proxy used for publishing, routing, recording, and playing back streams across multiple protocols (RTSP, RTMP, HLS, WebRTC, SRT)
+- **LiveKit** - WebRTC Selective Forwarding Unit (SFU) infrastructure designed for highly scalable, sub-second latency audio, video, and data applications (e.g., video calls, voice agents, and live conferencing)
+
 ### data formats
 
 - **Apache Parquet** - On-disk columnar format
@@ -579,12 +585,6 @@ Some experiments go beyond what's practical in production. Take what works for y
     - **JiWER** - Automatic speech recognition evaluation, including word error rate (WER), match error rate (MER), word information lost (WIL), word information preserved (WIP), and character error rate (CER)
 - Inverse Text Normalization (ITN)
   - **text-processing-rs** - Inverse text normalization (ITN) and text normalization (TN) library
-
-## media streaming
-
-- **Icecast** - Media server primarily optimized for internet radio and live audio broadcasting (MP3, AAC, FLAC, Opus)
-- **MediaMTX** - Zero-dependency, protocol-agnostic media server and proxy used for publishing, routing, recording, and playing back streams across multiple protocols (RTSP, RTMP, HLS, WebRTC, SRT)
-- **LiveKit** - WebRTC Selective Forwarding Unit (SFU) infrastructure designed for highly scalable, sub-second latency audio, video, and data applications (e.g., video calls, voice agents, and live conferencing)
 
 ## simulation
 
