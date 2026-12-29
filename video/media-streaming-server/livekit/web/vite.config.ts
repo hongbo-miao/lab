@@ -11,7 +11,7 @@ export default defineConfig({
       '/stream': 'http://localhost:8080',
       '/hls': {
         target: 'http://localhost:9000',
-        // Mirrors the Caddyfile's /hls -> /livekit-hls rewrite so local `npm run dev`
+        // Mirrors the Caddyfile's /hls -> /livekit-hls rewrite so local `pnpm run dev`
         // hits the same bucket path as the in-cluster proxy.
         rewrite: (path) => path.replace(/^\/hls/, '/livekit-hls'),
       },
