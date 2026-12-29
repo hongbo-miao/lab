@@ -9,6 +9,12 @@ pub mod error_tracking {
         pub mod initialize_sentry;
     }
 }
+pub mod logs {
+    pub mod utils {
+        pub mod create_logger_provider;
+        pub mod initialize_logs;
+    }
+}
 pub mod metrics {
     pub mod middlewares {
         pub mod record_request;
@@ -35,5 +41,19 @@ pub mod security {
     }
     pub mod utils {
         pub mod create_content_security_policy;
+    }
+}
+pub mod telemetry {
+    pub mod utils {
+        pub mod create_resource;
+        pub mod is_export_enabled;
+    }
+}
+pub mod traces {
+    pub mod middlewares {
+        pub mod trace_request;
+    }
+    pub mod utils {
+        pub mod create_tracer_provider;
     }
 }
