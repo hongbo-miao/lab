@@ -2,4 +2,4 @@
 environment: production
 # https://downloads.apache.org/polaris/helm-chart
 # renovate: datasource=helm depName=polaris registryUrl=https://downloads.apache.org/polaris/helm-chart
-helmChartVersion: 1.9.1
+helmChartVersion: 1.10.0
