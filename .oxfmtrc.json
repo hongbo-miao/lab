@@ -1,0 +1,10 @@
+{
+  "ignorePatterns": ["**/*.html", "**/components/ui/**", "**/routeTree.gen.ts"],
+  "singleQuote": true,
+  "printWidth": 120,
+  "sortPackageJson": false,
+  "sortImports": {
+    "groups": ["builtin", "external", "parent", "sibling", "index"],
+    "newlinesBetween": false
+  }
+}

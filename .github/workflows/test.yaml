@@ -449,6 +449,8 @@ jobs:
               - 'embedded-system/embassy-stm32/**'
             ethereum:
               - 'ethereum/**'
+              - '.oxfmtrc.json'
+              - 'oxlint.config.ts'
             flightradar24:
               - 'aerospace/flightradar24/**'
             format-can-data:
