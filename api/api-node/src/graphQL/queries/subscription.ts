@@ -14,9 +14,7 @@ const subscription = new GraphQLObjectType({
         }
         return source.ping;
       },
-      subscribe: () => {
-        return pubsub.subscribe('ping', () => {});
-      },
+      subscribe: () => pubsub.asyncIterableIterator('ping'),
     },
   },
 });
