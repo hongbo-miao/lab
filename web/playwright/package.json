@@ -3,6 +3,7 @@
   "name": "web-playwright",
   "private": true,
   "type": "module",
+  "packageManager": "pnpm@12.30.1",
   "scripts": {
     "lint-javascript": "eslint .",
     "lint-javascript-fix": "eslint . --fix",
