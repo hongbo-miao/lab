@@ -890,6 +890,7 @@ Some experiments go beyond what's practical in production. Take what works for y
 - **Grafana** - Observability and data visualization
   - **Grafana Alloy** - OpenTelemetry collector
   - **Grafana Beyla** - eBPF-based auto-instrumentation tool
+  - **Grafana Faro** - Real user monitoring for web apps
   - **Grafana Loki** - Log aggregation system
   - **Grafana Mimir** - Prometheus metrics storage
   - **Grafana Tempo** - Distributed tracing backend
@@ -1076,6 +1077,7 @@ Some experiments go beyond what's practical in production. Take what works for y
   - **[Chromatic](https://www.chromatic.com/builds?appId=5d626a63a601530020759b10)** - Storybook reviewing
 - **Playwright** - End-to-end testing
 - **Lighthouse CI** - Performance, accessibility, search engine optimization (SEO), progressive web app (PWA) analysis
+- **Grafana Faro** - Real user monitoring, browser-to-server tracing
 - **Sentry** - Error tracking
 - **Report URI** - Security reporting
 - **PostHog** - Web analytics, session replay, heatmaps

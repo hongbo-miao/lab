@@ -14,7 +14,7 @@ fn create_server(meter_provider: &SdkMeterProvider) -> TestServer {
     std::fs::create_dir_all(public_path.join("assets")).unwrap();
     std::fs::write(
         public_path.join("index.html"),
-        r#"<script src="/assets/index.js"></script><link rel="modulepreload" href="/assets/a.js">"#,
+        r#"<head><script src="/assets/index.js"></script><link rel="modulepreload" href="/assets/a.js">"#,
     )
     .unwrap();
     std::fs::write(public_path.join("robots.txt"), "User-agent: *").unwrap();
@@ -37,8 +37,16 @@ async fn test_index_has_nonce_of_content_security_policy() {
         .and_then(|(_, rest)| rest.split_once('\''))
         .unwrap()
         .0;
+    let server_timing = response.header("server-timing");
+    let traceparent = server_timing
+        .to_str()
+        .unwrap()
+        .strip_prefix(r#"traceparent;desc=""#)
+        .and_then(|rest| rest.strip_suffix('"'))
+        .unwrap();
+    assert!(!traceparent.contains(&"0".repeat(16)));
     response.assert_text(format!(
-        r#"<script nonce="{nonce}" src="/assets/index.js"></script><link nonce="{nonce}" rel="modulepreload" href="/assets/a.js">"#
+        r#"<head><meta name="traceparent" content="{traceparent}"><script nonce="{nonce}" src="/assets/index.js"></script><link nonce="{nonce}" rel="modulepreload" href="/assets/a.js">"#
     ));
     assert!(policy.contains("default-src 'none'"));
     assert!(!policy.contains("unsafe-"));

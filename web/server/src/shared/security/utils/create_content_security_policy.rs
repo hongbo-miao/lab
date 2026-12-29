@@ -1,8 +1,8 @@
 pub fn create_content_security_policy(nonce: &str) -> String {
     [
         "base-uri 'none'",
-        // PostHog and Sentry
-        "connect-src 'self' https://o379185.ingest.sentry.io https://us-assets.i.posthog.com https://us.i.posthog.com",
+        // Grafana Faro, PostHog and Sentry
+        "connect-src 'self' https://faro-collector-prod-us-west-0.grafana.net https://o379185.ingest.sentry.io https://us-assets.i.posthog.com https://us.i.posthog.com",
         "default-src 'none'",
         "font-src 'self' data:",
         "form-action 'none'",

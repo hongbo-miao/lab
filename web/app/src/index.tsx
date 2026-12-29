@@ -7,10 +7,6 @@ import HmApp from '@/App/components/App';
 import isProduction from '@/shared/utils/isProduction';
 import queryClient from '@/shared/utils/queryClient';
 
-if (import.meta.env.DEV) {
-  await import('@/shared/utils/initTracer');
-}
-
 const container = document.getElementById('root');
 
 const root = createRoot(container!);
@@ -26,6 +22,8 @@ const { default: initSentry } = await import('@/shared/utils/initSentry');
 initSentry();
 
 if (isProduction()) {
+  const { default: initFaro } = await import('@/shared/utils/initFaro');
+  initFaro();
   const { default: initPostHog } = await import('@/shared/utils/initPostHog');
   initPostHog();
 }
