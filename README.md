@@ -194,7 +194,6 @@ Some experiments go beyond what's practical in production. Take what works for y
   - **LiteLLM** - Large language model (LLM) gateway
 - AI Chat Interface
   - **Open WebUI** - AI chat interface
-    - **Open WebUI Pipelines** - OpenAI API plugin framework
 
 ## machine learning (ML)
 

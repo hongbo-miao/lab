@@ -23,7 +23,7 @@ extraEnvVars:
   - name: WEBUI_URL
     value: https://open-webui.hongbomiao.com
   - name: OPENAI_API_BASE_URLS
-    value: http://litellm-service.production-hm-litellm.svc:80;http://open-webui-pipelines.production-hm-open-webui-pipelines.svc:9099
+    value: http://litellm-service.production-hm-litellm.svc:80
   - name: OPENAI_API_KEYS
     valueFrom:
       secretKeyRef:
