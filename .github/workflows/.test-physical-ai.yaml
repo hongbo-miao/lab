@@ -1,0 +1,708 @@
+---
+name: . Test Physical AI
+
+'on':
+  workflow_call:
+    inputs:
+      # Workflows
+      workflow:
+        required: true
+        type: boolean
+      # Applications
+      alpamayo-1:
+        required: true
+        type: boolean
+      camera-radar-fusion:
+        required: true
+        type: boolean
+      camera-radar-lidar-fusion:
+        required: true
+        type: boolean
+      hm-genesis:
+        required: true
+        type: boolean
+      hm-openpi:
+        required: true
+        type: boolean
+      mujoco-unreal:
+        required: true
+        type: boolean
+      nvidia-cosmos:
+        required: true
+        type: boolean
+      openvla:
+        required: true
+        type: boolean
+      real-to-sim-to-real:
+        required: true
+        type: boolean
+      robot-operating-system:
+        required: true
+        type: boolean
+      robot-simulators-genesis-world:
+        required: true
+        type: boolean
+      robot-simulators-mujoco:
+        required: true
+        type: boolean
+      robot-simulators-newton:
+        required: true
+        type: boolean
+      robot-simulators-report:
+        required: true
+        type: boolean
+      robot-simulators-rerun-server:
+        required: true
+        type: boolean
+      towel-folding:
+        required: true
+        type: boolean
+      vision-based-driving:
+        required: true
+        type: boolean
+      vision-language-action-infer:
+        required: true
+        type: boolean
+      vision-language-action-train:
+        required: true
+        type: boolean
+    secrets:
+      CODECOV_TOKEN:
+        required: true
+
+jobs:
+  camera-radar-fusion-test:
+    name: Camera-Radar Fusion | Test
+    if: ${{ inputs.workflow || inputs.camera-radar-fusion }}
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Install uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: 0.14.0
+          enable-cache: false
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version-file: physical-ai/autonomy/camera-radar-fusion/.python-version
+      - name: Install dependencies
+        working-directory: physical-ai/autonomy/camera-radar-fusion
+        run: |
+          uv sync --locked --dev
+      - name: Test
+        working-directory: physical-ai/autonomy/camera-radar-fusion
+        run: |
+          uv run --locked poe test-coverage
+      - name: Upload coverage to Codecov
+        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
+        with:
+          token: ${{ secrets.CODECOV_TOKEN }}
+          slug: hongbo-miao/lab
+          directory: physical-ai/autonomy/camera-radar-fusion
+          flags: ${{ github.job }}
+
+  camera-radar-lidar-fusion-test:
+    name: Camera-Radar-Lidar Fusion | Test
+    if: ${{ inputs.workflow || inputs.camera-radar-lidar-fusion }}
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Set up Rust
+        uses: actions-rust-lang/setup-rust-toolchain@3f76200202540b8520e0c156f4476e06c333d410 # v2.0.2
+        with:
+          cache: true
+          cache-save-if: ${{ github.ref == 'refs/heads/main' }}
+          rust-src-dir: physical-ai/autonomy/camera-radar-lidar-fusion
+      - name: Install system dependencies
+        uses: awalsh128/cache-apt-pkgs-action@e2386ded6683564b40299d8b8e2ecd74275cd899 # v2.1.0
+        with:
+          packages: build-essential clang cmake libavcodec-dev libavformat-dev libclang-dev libjpeg-dev libpng-dev libswscale-dev libtbb-dev libtiff-dev pkg-config
+          version: 2.0
+      - name: Install OpenCV
+        run: |
+          # https://docs.opencv.org/4.12.0/d2/de6/tutorial_py_setup_in_ubuntu.html
+          git clone --depth 1 --branch 4.12.0 https://github.com/opencv/opencv.git /tmp/opencv
+          mkdir /tmp/opencv/build
+          cmake -S /tmp/opencv -B /tmp/opencv/build \
+            -DCMAKE_BUILD_TYPE=Release \
+            -DBUILD_LIST=core,imgproc,imgcodecs,dnn \
+            -DBUILD_TESTS=OFF \
+            -DBUILD_PERF_TESTS=OFF \
+            -DBUILD_EXAMPLES=OFF \
+            -DBUILD_opencv_apps=OFF
+          cmake --build /tmp/opencv/build --parallel $(nproc)
+          sudo cmake --install /tmp/opencv/build
+          sudo ldconfig
+      - name: Install dependencies
+        working-directory: physical-ai/autonomy/camera-radar-lidar-fusion
+        run: |
+          cargo build --locked
+      - name: Test
+        working-directory: physical-ai/autonomy/camera-radar-lidar-fusion
+        run: |
+          cargo test --all-features
+
+  vision-based-driving-test:
+    name: Vision-Based Driving | Test
+    if: ${{ inputs.workflow || inputs.vision-based-driving }}
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Install uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: 0.14.0
+          enable-cache: false
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version-file: physical-ai/autonomy/vision-based-driving/.python-version
+      - name: Install dependencies
+        working-directory: physical-ai/autonomy/vision-based-driving
+        run: |
+          uv sync --locked --dev
+      - name: Test
+        working-directory: physical-ai/autonomy/vision-based-driving
+        run: |
+          uv run --locked poe test-coverage
+      - name: Upload coverage to Codecov
+        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
+        with:
+          token: ${{ secrets.CODECOV_TOKEN }}
+          slug: hongbo-miao/lab
+          directory: physical-ai/autonomy/vision-based-driving
+          flags: ${{ github.job }}
+
+  real-to-sim-to-real-test:
+    name: Real to Sim to Real | Test
+    if: ${{ inputs.workflow || inputs.real-to-sim-to-real }}
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Install uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: 0.14.0
+          enable-cache: false
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version-file: physical-ai/robotics/real-to-sim-to-real/.python-version
+      - name: Install dependencies
+        working-directory: physical-ai/robotics/real-to-sim-to-real
+        run: |
+          uv sync --locked --dev
+      - name: Test
+        working-directory: physical-ai/robotics/real-to-sim-to-real
+        run: |
+          uv run --locked poe test-coverage
+      - name: Upload coverage to Codecov
+        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
+        with:
+          token: ${{ secrets.CODECOV_TOKEN }}
+          slug: hongbo-miao/lab
+          directory: physical-ai/robotics/real-to-sim-to-real
+          flags: ${{ github.job }}
+
+  ros-test:
+    name: ROS | Test
+    if: ${{ inputs.workflow || inputs.robot-operating-system }}
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 30
+    container:
+      image: ubuntu:resolute
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Setup ROS
+        uses: ros-tooling/setup-ros@2d60e14bc521d89ecbf9b5a9703159fdae7b993e # 0.7.22
+        with:
+          required-ros-distributions: lyrical
+      - name: Test
+        uses: ros-tooling/action-ros-ci@3a640b10f09b756dabe556dac5413aba369f71b0 # 0.4.8
+        with:
+          package-name: turtle_robot
+          target-ros2-distro: lyrical
+
+  genesis-test:
+    name: Genesis | Test
+    if: ${{ inputs.workflow || inputs.hm-genesis }}
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Install uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: 0.14.0
+          enable-cache: false
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version-file: physical-ai/robotics/simulation/hm-genesis/.python-version
+      - name: Install dependencies
+        working-directory: physical-ai/robotics/simulation/hm-genesis
+        run: |
+          uv sync --locked --dev
+      - name: Test
+        working-directory: physical-ai/robotics/simulation/hm-genesis
+        run: |
+          uv run --locked poe test-coverage
+      - name: Upload coverage to Codecov
+        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
+        with:
+          token: ${{ secrets.CODECOV_TOKEN }}
+          slug: hongbo-miao/lab
+          directory: physical-ai/robotics/simulation/hm-genesis
+          flags: ${{ github.job }}
+
+  mujoco-unreal-test:
+    name: MuJoCo and Unreal | Test
+    if: ${{ inputs.workflow || inputs.mujoco-unreal }}
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Download robot model
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: google-deepmind/mujoco_menagerie
+          ref: 0b8773ab17a2472e819ac366cd9f73d4df352435
+          sparse-checkout: franka_emika_panda
+          path: physical-ai/robotics/simulation/mujoco-unreal/client/target
+      - name: Install MuJoCo
+        working-directory: physical-ai/robotics/simulation/mujoco-unreal/client
+        run: |
+          mkdir -p target/mujoco
+          curl --proto '=https' --fail --silent --show-error --location https://github.com/google-deepmind/mujoco/releases/download/3.17.0/mujoco-3.17.0-linux-aarch64.tar.gz \
+            | tar --extract --gzip --strip-components=2 --directory=target/mujoco mujoco-3.17.0/lib
+      - name: Set up Rust
+        uses: actions-rust-lang/setup-rust-toolchain@3f76200202540b8520e0c156f4476e06c333d410 # v2.0.2
+        with:
+          cache: true
+          cache-save-if: ${{ github.ref == 'refs/heads/main' }}
+          rust-src-dir: physical-ai/robotics/simulation/mujoco-unreal/client
+      - name: Install system dependencies
+        uses: awalsh128/cache-apt-pkgs-action@e2386ded6683564b40299d8b8e2ecd74275cd899 # v2.1.0
+        with:
+          # capnproto is for capnp, libglib2.0-dev is for livekit
+          packages: capnproto libglib2.0-dev
+          version: 2.0
+      - name: Install dependencies
+        working-directory: physical-ai/robotics/simulation/mujoco-unreal/client
+        run: |
+          cargo build --locked
+      # Physics only, because the runners have no Unreal Engine
+      - name: Test
+        working-directory: physical-ai/robotics/simulation/mujoco-unreal/client
+        env:
+          LD_LIBRARY_PATH: ${{ github.workspace }}/physical-ai/robotics/simulation/mujoco-unreal/client/target/mujoco
+        run: |
+          cargo test --all-features
+
+  robot-simulators-genesis-world-test:
+    name: Robot Simulators (Genesis World) | Test
+    if: ${{ inputs.workflow || inputs.robot-simulators-genesis-world }}
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Install uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: 0.14.0
+          enable-cache: false
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version-file: physical-ai/robotics/simulation/robot-simulators/genesis-world/.python-version
+      - name: Install dependencies
+        working-directory: physical-ai/robotics/simulation/robot-simulators/genesis-world
+        run: |
+          uv sync --locked --dev
+      - name: Test
+        working-directory: physical-ai/robotics/simulation/robot-simulators/genesis-world
+        run: |
+          uv run --locked poe test-coverage
+      - name: Upload coverage to Codecov
+        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
+        with:
+          token: ${{ secrets.CODECOV_TOKEN }}
+          slug: hongbo-miao/lab
+          directory: physical-ai/robotics/simulation/robot-simulators/genesis-world
+          flags: ${{ github.job }}
+
+  robot-simulators-mujoco-test:
+    name: Robot Simulators (MuJoCo) | Test
+    if: ${{ inputs.workflow || inputs.robot-simulators-mujoco }}
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Install uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: 0.14.0
+          enable-cache: false
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version-file: physical-ai/robotics/simulation/robot-simulators/mujoco/.python-version
+      - name: Install dependencies
+        working-directory: physical-ai/robotics/simulation/robot-simulators/mujoco
+        run: |
+          uv sync --locked --dev
+      - name: Test
+        working-directory: physical-ai/robotics/simulation/robot-simulators/mujoco
+        run: |
+          uv run --locked poe test-coverage
+      - name: Upload coverage to Codecov
+        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
+        with:
+          token: ${{ secrets.CODECOV_TOKEN }}
+          slug: hongbo-miao/lab
+          directory: physical-ai/robotics/simulation/robot-simulators/mujoco
+          flags: ${{ github.job }}
+
+  robot-simulators-newton-test:
+    name: Robot Simulators (Newton) | Test
+    if: ${{ inputs.workflow || inputs.robot-simulators-newton }}
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Install uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: 0.14.0
+          enable-cache: false
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version-file: physical-ai/robotics/simulation/robot-simulators/newton/.python-version
+      - name: Install dependencies
+        working-directory: physical-ai/robotics/simulation/robot-simulators/newton
+        run: |
+          uv sync --locked --dev
+      - name: Test
+        working-directory: physical-ai/robotics/simulation/robot-simulators/newton
+        run: |
+          uv run --locked poe test-coverage
+      - name: Upload coverage to Codecov
+        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
+        with:
+          token: ${{ secrets.CODECOV_TOKEN }}
+          slug: hongbo-miao/lab
+          directory: physical-ai/robotics/simulation/robot-simulators/newton
+          flags: ${{ github.job }}
+
+  robot-simulators-report-test:
+    name: Robot Simulators (Report) | Test
+    if: ${{ inputs.workflow || inputs.robot-simulators-report }}
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Install uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: 0.14.0
+          enable-cache: false
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version-file: physical-ai/robotics/simulation/robot-simulators/report/.python-version
+      - name: Install dependencies
+        working-directory: physical-ai/robotics/simulation/robot-simulators/report
+        run: |
+          uv sync --locked --dev
+      - name: Test
+        working-directory: physical-ai/robotics/simulation/robot-simulators/report
+        run: |
+          uv run --locked poe test-coverage
+      - name: Upload coverage to Codecov
+        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
+        with:
+          token: ${{ secrets.CODECOV_TOKEN }}
+          slug: hongbo-miao/lab
+          directory: physical-ai/robotics/simulation/robot-simulators/report
+          flags: ${{ github.job }}
+
+  robot-simulators-rerun-server-test:
+    name: Robot Simulators (Rerun Server) | Test
+    if: ${{ inputs.workflow || inputs.robot-simulators-rerun-server }}
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Install uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: 0.14.0
+          enable-cache: false
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version-file: physical-ai/robotics/simulation/robot-simulators/rerun-server/.python-version
+      - name: Install dependencies
+        working-directory: physical-ai/robotics/simulation/robot-simulators/rerun-server
+        run: |
+          uv sync --locked --dev
+      - name: Test
+        working-directory: physical-ai/robotics/simulation/robot-simulators/rerun-server
+        run: |
+          uv run --locked poe test-coverage
+      - name: Upload coverage to Codecov
+        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
+        with:
+          token: ${{ secrets.CODECOV_TOKEN }}
+          slug: hongbo-miao/lab
+          directory: physical-ai/robotics/simulation/robot-simulators/rerun-server
+          flags: ${{ github.job }}
+
+  towel-folding-test:
+    name: Towel Folding | Test
+    if: ${{ inputs.workflow || inputs.towel-folding }}
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Install uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: 0.14.0
+          enable-cache: false
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version-file: physical-ai/robotics/towel-folding/.python-version
+      - name: Install dependencies
+        working-directory: physical-ai/robotics/towel-folding
+        run: |
+          uv sync --locked --dev
+      - name: Test
+        working-directory: physical-ai/robotics/towel-folding
+        run: |
+          uv run --locked poe test-coverage
+      - name: Upload coverage to Codecov
+        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
+        with:
+          token: ${{ secrets.CODECOV_TOKEN }}
+          slug: hongbo-miao/lab
+          directory: physical-ai/robotics/towel-folding
+          flags: ${{ github.job }}
+
+  alpamayo-1-test:
+    name: Alpamayo 1 | Test
+    if: ${{ inputs.workflow || inputs.alpamayo-1 }}
+    runs-on: ubuntu-26.04
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Install uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: 0.14.0
+          enable-cache: false
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version-file: physical-ai/vision-language-action-model/alpamayo-1/.python-version
+      - name: Install dependencies
+        working-directory: physical-ai/vision-language-action-model/alpamayo-1
+        run: |
+          uv sync --locked --dev
+      - name: Test
+        working-directory: physical-ai/vision-language-action-model/alpamayo-1
+        run: |
+          uv run --locked poe test-coverage
+      - name: Upload coverage to Codecov
+        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
+        with:
+          token: ${{ secrets.CODECOV_TOKEN }}
+          slug: hongbo-miao/lab
+          directory: physical-ai/vision-language-action-model/alpamayo-1
+          flags: ${{ github.job }}
+
+  openpi-test:
+    name: openpi | Test
+    if: ${{ inputs.workflow || inputs.hm-openpi }}
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Install uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: 0.14.0
+          enable-cache: false
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version-file: physical-ai/vision-language-action-model/hm-openpi/.python-version
+      - name: Install dependencies
+        working-directory: physical-ai/vision-language-action-model/hm-openpi
+        run: |
+          uv sync --locked --dev
+      - name: Test
+        working-directory: physical-ai/vision-language-action-model/hm-openpi
+        run: |
+          uv run --locked poe test-coverage
+      - name: Upload coverage to Codecov
+        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
+        with:
+          token: ${{ secrets.CODECOV_TOKEN }}
+          slug: hongbo-miao/lab
+          directory: physical-ai/vision-language-action-model/hm-openpi
+          flags: ${{ github.job }}
+
+  openvla-test:
+    name: OpenVLA | Test
+    if: ${{ inputs.workflow || inputs.openvla }}
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Install uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: 0.14.0
+          enable-cache: false
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version-file: physical-ai/vision-language-action-model/openvla/.python-version
+      - name: Install dependencies
+        working-directory: physical-ai/vision-language-action-model/openvla
+        run: |
+          uv sync --locked --dev
+      - name: Test
+        working-directory: physical-ai/vision-language-action-model/openvla
+        run: |
+          uv run --locked poe test-coverage
+      - name: Upload coverage to Codecov
+        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
+        with:
+          token: ${{ secrets.CODECOV_TOKEN }}
+          slug: hongbo-miao/lab
+          directory: physical-ai/vision-language-action-model/openvla
+          flags: ${{ github.job }}
+
+  vision-language-action-infer-test:
+    name: Vision-Language-Action (Infer) | Test
+    if: ${{ inputs.workflow || inputs.vision-language-action-infer }}
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Install uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: 0.14.0
+          enable-cache: false
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version-file: physical-ai/vision-language-action-model/vision-language-action/infer/.python-version
+      - name: Install dependencies
+        working-directory: physical-ai/vision-language-action-model/vision-language-action/infer
+        run: |
+          uv sync --locked --dev
+      - name: Test
+        working-directory: physical-ai/vision-language-action-model/vision-language-action/infer
+        run: |
+          uv run --locked poe test-coverage
+      - name: Upload coverage to Codecov
+        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
+        with:
+          token: ${{ secrets.CODECOV_TOKEN }}
+          slug: hongbo-miao/lab
+          directory: physical-ai/vision-language-action-model/vision-language-action/infer
+          flags: ${{ github.job }}
+
+  vision-language-action-train-test:
+    name: Vision-Language-Action (Train) | Test
+    if: ${{ inputs.workflow || inputs.vision-language-action-train }}
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Install uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: 0.14.0
+          enable-cache: false
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version-file: physical-ai/vision-language-action-model/vision-language-action/train/.python-version
+      - name: Install dependencies
+        working-directory: physical-ai/vision-language-action-model/vision-language-action/train
+        run: |
+          uv sync --locked --dev
+      - name: Test
+        working-directory: physical-ai/vision-language-action-model/vision-language-action/train
+        run: |
+          uv run --locked poe test-coverage
+      - name: Upload coverage to Codecov
+        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
+        with:
+          token: ${{ secrets.CODECOV_TOKEN }}
+          slug: hongbo-miao/lab
+          directory: physical-ai/vision-language-action-model/vision-language-action/train
+          flags: ${{ github.job }}
+
+  nvidia-cosmos-test:
+    name: NVIDIA Cosmos | Test
+    if: ${{ inputs.workflow || inputs.nvidia-cosmos }}
+    runs-on: ubuntu-26.04
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Install uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: 0.14.0
+          enable-cache: false
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version-file: physical-ai/world-foundation-model/nvidia-cosmos/.python-version
+      - name: Install dependencies
+        working-directory: physical-ai/world-foundation-model/nvidia-cosmos
+        run: |
+          uv sync --locked --dev
+      - name: Test
+        working-directory: physical-ai/world-foundation-model/nvidia-cosmos
+        run: |
+          uv run --locked poe test-coverage
+      - name: Upload coverage to Codecov
+        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
+        with:
+          token: ${{ secrets.CODECOV_TOKEN }}
+          slug: hongbo-miao/lab
+          directory: physical-ai/world-foundation-model/nvidia-cosmos
+          flags: ${{ github.job }}

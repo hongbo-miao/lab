@@ -1,5 +1,5 @@
 ---
-name: . Test Robotics and Autonomy
+name: . Test AI Infrastructure
 
 'on':
   workflow_call:
@@ -9,43 +9,43 @@ name: . Test Robotics and Autonomy
         required: true
         type: boolean
       # Applications
-      camera-radar-fusion:
+      amazon-sagemaker-pytorch-mnist:
         required: true
         type: boolean
-      camera-radar-lidar-fusion:
+      amazon-sagemaker-triton-resnet-50-deploy:
         required: true
         type: boolean
-      hm-genesis:
+      amazon-sagemaker-triton-resnet-50-infer:
         required: true
         type: boolean
-      mujoco-unreal:
+      hm-aws-parallelcluster:
         required: true
         type: boolean
-      real-to-sim-to-real:
+      hm-pulumi:
         required: true
         type: boolean
-      robot-operating-system:
+      hm-ray:
         required: true
         type: boolean
-      robot-simulators-genesis-world:
+      hm-skypilot:
         required: true
         type: boolean
-      robot-simulators-mujoco:
+      kubeflow-calculate:
         required: true
         type: boolean
-      robot-simulators-newton:
+      kubeflow-classify-mnist:
         required: true
         type: boolean
-      robot-simulators-report:
+      production-aws-glue-spark-scripts:
         required: true
         type: boolean
-      robot-simulators-rerun-server:
+      ray-calculate:
         required: true
         type: boolean
-      towel-folding:
+      ray-daft-analysis:
         required: true
         type: boolean
-      vision-based-driving:
+      ray-process-flight-data:
         required: true
         type: boolean
     secrets:
@@ -53,9 +53,9 @@ name: . Test Robotics and Autonomy
         required: true
 
 jobs:
-  genesis-test:
-    name: Genesis | Test
-    if: ${{ inputs.workflow || inputs.hm-genesis }}
+  amazon-sagemaker-pytorch-mnist-test:
+    name: Amazon SageMaker (pytorch-mnist) | Test
+    if: ${{ inputs.workflow || inputs.amazon-sagemaker-pytorch-mnist }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -69,13 +69,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: physical-ai/robotics/simulation/hm-genesis/.python-version
+          python-version-file: ai-infrastructure/cloud-platform/aws/amazon-sagemaker/pytorch-mnist/.python-version
       - name: Install dependencies
-        working-directory: physical-ai/robotics/simulation/hm-genesis
+        working-directory: ai-infrastructure/cloud-platform/aws/amazon-sagemaker/pytorch-mnist
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: physical-ai/robotics/simulation/hm-genesis
+        working-directory: ai-infrastructure/cloud-platform/aws/amazon-sagemaker/pytorch-mnist
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -83,77 +83,12 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: physical-ai/robotics/simulation/hm-genesis
+          directory: ai-infrastructure/cloud-platform/aws/amazon-sagemaker/pytorch-mnist
           flags: ${{ github.job }}
 
-  ros-test:
-    name: ROS | Test
-    if: ${{ inputs.workflow || inputs.robot-operating-system }}
-    runs-on: ubuntu-26.04-arm
-    timeout-minutes: 30
-    container:
-      image: ubuntu:resolute
-    steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Setup ROS
-        uses: ros-tooling/setup-ros@2d60e14bc521d89ecbf9b5a9703159fdae7b993e # 0.7.22
-        with:
-          required-ros-distributions: lyrical
-      - name: Test
-        uses: ros-tooling/action-ros-ci@3a640b10f09b756dabe556dac5413aba369f71b0 # 0.4.8
-        with:
-          package-name: turtle_robot
-          target-ros2-distro: lyrical
-
-  mujoco-unreal-test:
-    name: MuJoCo and Unreal | Test
-    if: ${{ inputs.workflow || inputs.mujoco-unreal }}
-    runs-on: ubuntu-26.04-arm
-    timeout-minutes: 30
-    steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Download robot model
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          repository: google-deepmind/mujoco_menagerie
-          ref: 0b8773ab17a2472e819ac366cd9f73d4df352435
-          sparse-checkout: franka_emika_panda
-          path: physical-ai/robotics/simulation/mujoco-unreal/client/target
-      - name: Install MuJoCo
-        working-directory: physical-ai/robotics/simulation/mujoco-unreal/client
-        run: |
-          mkdir -p target/mujoco
-          curl --proto '=https' --fail --silent --show-error --location https://github.com/google-deepmind/mujoco/releases/download/3.17.0/mujoco-3.17.0-linux-aarch64.tar.gz \
-            | tar --extract --gzip --strip-components=2 --directory=target/mujoco mujoco-3.17.0/lib
-      - name: Set up Rust
-        uses: actions-rust-lang/setup-rust-toolchain@3f76200202540b8520e0c156f4476e06c333d410 # v2.0.2
-        with:
-          cache: true
-          cache-save-if: ${{ github.ref == 'refs/heads/main' }}
-          rust-src-dir: physical-ai/robotics/simulation/mujoco-unreal/client
-      - name: Install system dependencies
-        uses: awalsh128/cache-apt-pkgs-action@e2386ded6683564b40299d8b8e2ecd74275cd899 # v2.1.0
-        with:
-          # capnproto is for capnp, libglib2.0-dev is for livekit
-          packages: capnproto libglib2.0-dev
-          version: 2.0
-      - name: Install dependencies
-        working-directory: physical-ai/robotics/simulation/mujoco-unreal/client
-        run: |
-          cargo build --locked
-      # Physics only, because the runners have no Unreal Engine
-      - name: Test
-        working-directory: physical-ai/robotics/simulation/mujoco-unreal/client
-        env:
-          LD_LIBRARY_PATH: ${{ github.workspace }}/physical-ai/robotics/simulation/mujoco-unreal/client/target/mujoco
-        run: |
-          cargo test --all-features
-
-  robot-simulators-genesis-world-test:
-    name: Robot Simulators (Genesis World) | Test
-    if: ${{ inputs.workflow || inputs.robot-simulators-genesis-world }}
+  aws-parallelcluster-test:
+    name: AWS ParallelCluster | Test
+    if: ${{ inputs.workflow || inputs.hm-aws-parallelcluster }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -167,13 +102,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: physical-ai/robotics/simulation/robot-simulators/genesis-world/.python-version
+          python-version-file: ai-infrastructure/cloud-platform/aws/aws-parallelcluster/pcluster/.python-version
       - name: Install dependencies
-        working-directory: physical-ai/robotics/simulation/robot-simulators/genesis-world
+        working-directory: ai-infrastructure/cloud-platform/aws/aws-parallelcluster/pcluster
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: physical-ai/robotics/simulation/robot-simulators/genesis-world
+        working-directory: ai-infrastructure/cloud-platform/aws/aws-parallelcluster/pcluster
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -181,12 +116,12 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: physical-ai/robotics/simulation/robot-simulators/genesis-world
+          directory: ai-infrastructure/cloud-platform/aws/aws-parallelcluster/pcluster
           flags: ${{ github.job }}
 
-  robot-simulators-mujoco-test:
-    name: Robot Simulators (MuJoCo) | Test
-    if: ${{ inputs.workflow || inputs.robot-simulators-mujoco }}
+  pulumi-test:
+    name: Pulumi | Test
+    if: ${{ inputs.workflow || inputs.hm-pulumi }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -200,13 +135,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: physical-ai/robotics/simulation/robot-simulators/mujoco/.python-version
+          python-version-file: ai-infrastructure/hm-pulumi/.python-version
       - name: Install dependencies
-        working-directory: physical-ai/robotics/simulation/robot-simulators/mujoco
+        working-directory: ai-infrastructure/hm-pulumi
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: physical-ai/robotics/simulation/robot-simulators/mujoco
+        working-directory: ai-infrastructure/hm-pulumi
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -214,12 +149,12 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: physical-ai/robotics/simulation/robot-simulators/mujoco
+          directory: ai-infrastructure/hm-pulumi
           flags: ${{ github.job }}
 
-  robot-simulators-newton-test:
-    name: Robot Simulators (Newton) | Test
-    if: ${{ inputs.workflow || inputs.robot-simulators-newton }}
+  skypilot-test:
+    name: SkyPilot | Test
+    if: ${{ inputs.workflow || inputs.hm-skypilot }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -233,13 +168,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: physical-ai/robotics/simulation/robot-simulators/newton/.python-version
+          python-version-file: ai-infrastructure/hm-skypilot/.python-version
       - name: Install dependencies
-        working-directory: physical-ai/robotics/simulation/robot-simulators/newton
+        working-directory: ai-infrastructure/hm-skypilot
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: physical-ai/robotics/simulation/robot-simulators/newton
+        working-directory: ai-infrastructure/hm-skypilot
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -247,12 +182,12 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: physical-ai/robotics/simulation/robot-simulators/newton
+          directory: ai-infrastructure/hm-skypilot
           flags: ${{ github.job }}
 
-  robot-simulators-report-test:
-    name: Robot Simulators (Report) | Test
-    if: ${{ inputs.workflow || inputs.robot-simulators-report }}
+  kubeflow-calculate-test:
+    name: Kubeflow (calculate) | Test
+    if: ${{ inputs.workflow || inputs.kubeflow-calculate }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -266,13 +201,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: physical-ai/robotics/simulation/robot-simulators/report/.python-version
+          python-version-file: ai-infrastructure/kubeflow/pipelines/calculate/.python-version
       - name: Install dependencies
-        working-directory: physical-ai/robotics/simulation/robot-simulators/report
+        working-directory: ai-infrastructure/kubeflow/pipelines/calculate
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: physical-ai/robotics/simulation/robot-simulators/report
+        working-directory: ai-infrastructure/kubeflow/pipelines/calculate
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -280,12 +215,12 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: physical-ai/robotics/simulation/robot-simulators/report
+          directory: ai-infrastructure/kubeflow/pipelines/calculate
           flags: ${{ github.job }}
 
-  robot-simulators-rerun-server-test:
-    name: Robot Simulators (Rerun Server) | Test
-    if: ${{ inputs.workflow || inputs.robot-simulators-rerun-server }}
+  kubeflow-classify-mnist-test:
+    name: Kubeflow (classify-mnist) | Test
+    if: ${{ inputs.workflow || inputs.kubeflow-classify-mnist }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -299,13 +234,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: physical-ai/robotics/simulation/robot-simulators/rerun-server/.python-version
+          python-version-file: ai-infrastructure/kubeflow/pipelines/classify-mnist/.python-version
       - name: Install dependencies
-        working-directory: physical-ai/robotics/simulation/robot-simulators/rerun-server
+        working-directory: ai-infrastructure/kubeflow/pipelines/classify-mnist
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: physical-ai/robotics/simulation/robot-simulators/rerun-server
+        working-directory: ai-infrastructure/kubeflow/pipelines/classify-mnist
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -313,12 +248,12 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: physical-ai/robotics/simulation/robot-simulators/rerun-server
+          directory: ai-infrastructure/kubeflow/pipelines/classify-mnist
           flags: ${{ github.job }}
 
-  camera-radar-fusion-test:
-    name: Camera-Radar Fusion | Test
-    if: ${{ inputs.workflow || inputs.camera-radar-fusion }}
+  amazon-sagemaker-triton-resnet-50-deploy-test:
+    name: Amazon SageMaker Triton ResNet 50 (Deploy) | Test
+    if: ${{ inputs.workflow || inputs.amazon-sagemaker-triton-resnet-50-deploy }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -332,13 +267,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: physical-ai/autonomy/camera-radar-fusion/.python-version
+          python-version-file: ai-infrastructure/nvidia-triton-inference-server/amazon-sagemaker-triton-resnet-50/deploy/.python-version
       - name: Install dependencies
-        working-directory: physical-ai/autonomy/camera-radar-fusion
+        working-directory: ai-infrastructure/nvidia-triton-inference-server/amazon-sagemaker-triton-resnet-50/deploy
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: physical-ai/autonomy/camera-radar-fusion
+        working-directory: ai-infrastructure/nvidia-triton-inference-server/amazon-sagemaker-triton-resnet-50/deploy
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -346,55 +281,12 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: physical-ai/autonomy/camera-radar-fusion
+          directory: ai-infrastructure/nvidia-triton-inference-server/amazon-sagemaker-triton-resnet-50/deploy
           flags: ${{ github.job }}
 
-  camera-radar-lidar-fusion-test:
-    name: Camera-Radar-Lidar Fusion | Test
-    if: ${{ inputs.workflow || inputs.camera-radar-lidar-fusion }}
-    runs-on: ubuntu-26.04-arm
-    timeout-minutes: 30
-    steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Set up Rust
-        uses: actions-rust-lang/setup-rust-toolchain@3f76200202540b8520e0c156f4476e06c333d410 # v2.0.2
-        with:
-          cache: true
-          cache-save-if: ${{ github.ref == 'refs/heads/main' }}
-          rust-src-dir: physical-ai/autonomy/camera-radar-lidar-fusion
-      - name: Install system dependencies
-        uses: awalsh128/cache-apt-pkgs-action@e2386ded6683564b40299d8b8e2ecd74275cd899 # v2.1.0
-        with:
-          packages: build-essential clang cmake libavcodec-dev libavformat-dev libclang-dev libjpeg-dev libpng-dev libswscale-dev libtbb-dev libtiff-dev pkg-config
-          version: 2.0
-      - name: Install OpenCV
-        run: |
-          # https://docs.opencv.org/4.12.0/d2/de6/tutorial_py_setup_in_ubuntu.html
-          git clone --depth 1 --branch 4.12.0 https://github.com/opencv/opencv.git /tmp/opencv
-          mkdir /tmp/opencv/build
-          cmake -S /tmp/opencv -B /tmp/opencv/build \
-            -DCMAKE_BUILD_TYPE=Release \
-            -DBUILD_LIST=core,imgproc,imgcodecs,dnn \
-            -DBUILD_TESTS=OFF \
-            -DBUILD_PERF_TESTS=OFF \
-            -DBUILD_EXAMPLES=OFF \
-            -DBUILD_opencv_apps=OFF
-          cmake --build /tmp/opencv/build --parallel $(nproc)
-          sudo cmake --install /tmp/opencv/build
-          sudo ldconfig
-      - name: Install dependencies
-        working-directory: physical-ai/autonomy/camera-radar-lidar-fusion
-        run: |
-          cargo build --locked
-      - name: Test
-        working-directory: physical-ai/autonomy/camera-radar-lidar-fusion
-        run: |
-          cargo test --all-features
-
-  real-to-sim-to-real-test:
-    name: Real to Sim to Real | Test
-    if: ${{ inputs.workflow || inputs.real-to-sim-to-real }}
+  amazon-sagemaker-triton-resnet-50-infer-test:
+    name: Amazon SageMaker Triton ResNet 50 (Infer) | Test
+    if: ${{ inputs.workflow || inputs.amazon-sagemaker-triton-resnet-50-infer }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -408,13 +300,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: physical-ai/robotics/real-to-sim-to-real/.python-version
+          python-version-file: ai-infrastructure/nvidia-triton-inference-server/amazon-sagemaker-triton-resnet-50/infer/.python-version
       - name: Install dependencies
-        working-directory: physical-ai/robotics/real-to-sim-to-real
+        working-directory: ai-infrastructure/nvidia-triton-inference-server/amazon-sagemaker-triton-resnet-50/infer
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: physical-ai/robotics/real-to-sim-to-real
+        working-directory: ai-infrastructure/nvidia-triton-inference-server/amazon-sagemaker-triton-resnet-50/infer
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -422,12 +314,12 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: physical-ai/robotics/real-to-sim-to-real
+          directory: ai-infrastructure/nvidia-triton-inference-server/amazon-sagemaker-triton-resnet-50/infer
           flags: ${{ github.job }}
 
-  towel-folding-test:
-    name: Towel Folding | Test
-    if: ${{ inputs.workflow || inputs.towel-folding }}
+  production-aws-glue-spark-scripts-test:
+    name: AWS Glue (production spark-scripts) | Test
+    if: ${{ inputs.workflow || inputs.production-aws-glue-spark-scripts }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -441,13 +333,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: physical-ai/robotics/towel-folding/.python-version
+          python-version-file: ai-infrastructure/opentofu/environments/production/aws/general/files/aws-glue/spark-scripts/.python-version
       - name: Install dependencies
-        working-directory: physical-ai/robotics/towel-folding
+        working-directory: ai-infrastructure/opentofu/environments/production/aws/general/files/aws-glue/spark-scripts
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: physical-ai/robotics/towel-folding
+        working-directory: ai-infrastructure/opentofu/environments/production/aws/general/files/aws-glue/spark-scripts
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -455,12 +347,12 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: physical-ai/robotics/towel-folding
+          directory: ai-infrastructure/opentofu/environments/production/aws/general/files/aws-glue/spark-scripts
           flags: ${{ github.job }}
 
-  vision-based-driving-test:
-    name: Vision-Based Driving | Test
-    if: ${{ inputs.workflow || inputs.vision-based-driving }}
+  ray-calculate-test:
+    name: Ray (calculate) | Test
+    if: ${{ inputs.workflow || inputs.ray-calculate }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -474,13 +366,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: physical-ai/autonomy/vision-based-driving/.python-version
+          python-version-file: ai-infrastructure/ray/applications/calculate/.python-version
       - name: Install dependencies
-        working-directory: physical-ai/autonomy/vision-based-driving
+        working-directory: ai-infrastructure/ray/applications/calculate
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: physical-ai/autonomy/vision-based-driving
+        working-directory: ai-infrastructure/ray/applications/calculate
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -488,5 +380,104 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: physical-ai/autonomy/vision-based-driving
+          directory: ai-infrastructure/ray/applications/calculate
+          flags: ${{ github.job }}
+
+  ray-daft-analysis-test:
+    name: Ray (daft-analysis) | Test
+    if: ${{ inputs.workflow || inputs.ray-daft-analysis }}
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Install uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: 0.14.0
+          enable-cache: false
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version-file: ai-infrastructure/ray/applications/daft-analysis/.python-version
+      - name: Install dependencies
+        working-directory: ai-infrastructure/ray/applications/daft-analysis
+        run: |
+          uv sync --locked --dev
+      - name: Test
+        working-directory: ai-infrastructure/ray/applications/daft-analysis
+        run: |
+          uv run --locked poe test-coverage
+      - name: Upload coverage to Codecov
+        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
+        with:
+          token: ${{ secrets.CODECOV_TOKEN }}
+          slug: hongbo-miao/lab
+          directory: ai-infrastructure/ray/applications/daft-analysis
+          flags: ${{ github.job }}
+
+  ray-process-flight-data-test:
+    name: Ray (process-flight-data) | Test
+    if: ${{ inputs.workflow || inputs.ray-process-flight-data }}
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Install uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: 0.14.0
+          enable-cache: false
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version-file: ai-infrastructure/ray/applications/process-flight-data/.python-version
+      - name: Install dependencies
+        working-directory: ai-infrastructure/ray/applications/process-flight-data
+        run: |
+          uv sync --locked --dev
+      - name: Test
+        working-directory: ai-infrastructure/ray/applications/process-flight-data
+        run: |
+          uv run --locked poe test-coverage
+      - name: Upload coverage to Codecov
+        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
+        with:
+          token: ${{ secrets.CODECOV_TOKEN }}
+          slug: hongbo-miao/lab
+          directory: ai-infrastructure/ray/applications/process-flight-data
+          flags: ${{ github.job }}
+
+  ray-test:
+    name: Ray | Test
+    if: ${{ inputs.workflow || inputs.hm-ray }}
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Install uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: 0.14.0
+          enable-cache: false
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version-file: ai-infrastructure/ray/hm-ray/.python-version
+      - name: Install dependencies
+        working-directory: ai-infrastructure/ray/hm-ray
+        run: |
+          uv sync --locked --dev
+      - name: Test
+        working-directory: ai-infrastructure/ray/hm-ray
+        run: |
+          uv run --locked poe test-coverage
+      - name: Upload coverage to Codecov
+        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
+        with:
+          token: ${{ secrets.CODECOV_TOKEN }}
+          slug: hongbo-miao/lab
+          directory: ai-infrastructure/ray/hm-ray
           flags: ${{ github.job }}

@@ -40,12 +40,10 @@ jobs:
               - '.github/workflows/.test-aerospace.yaml'
             workflow-test-agent:
               - '.github/workflows/.test-agent.yaml'
+            workflow-test-ai-infrastructure:
+              - '.github/workflows/.test-ai-infrastructure.yaml'
             workflow-test-api:
               - '.github/workflows/.test-api.yaml'
-            workflow-test-audio-and-video:
-              - '.github/workflows/.test-audio-and-video.yaml'
-            workflow-test-cloud:
-              - '.github/workflows/.test-cloud.yaml'
             workflow-test-computer-vision:
               - '.github/workflows/.test-computer-vision.yaml'
             workflow-test-computing:
@@ -60,6 +58,8 @@ jobs:
               - '.github/workflows/.test-data-storage.yaml'
             workflow-test-data-transformation:
               - '.github/workflows/.test-data-transformation.yaml'
+            workflow-test-data-transport:
+              - '.github/workflows/.test-data-transport.yaml'
             workflow-test-data-visualization:
               - '.github/workflows/.test-data-visualization.yaml'
             workflow-test-docker-image:
@@ -69,6 +69,8 @@ jobs:
               - '.github/workflows/.test-embedded-system.yaml'
             workflow-test-hardware-in-the-loop:
               - '.github/workflows/.test-hardware-in-the-loop.yaml'
+            workflow-test-large-language-model:
+              - '.github/workflows/.test-large-language-model.yaml'
             workflow-test-machine-learning:
               - '.github/workflows/.test-machine-learning.yaml'
             workflow-test-mobile:
@@ -77,8 +79,10 @@ jobs:
               - '.github/workflows/.test-network.yaml'
             workflow-test-other:
               - '.github/workflows/.test-other.yaml'
-            workflow-test-robotics-and-autonomy:
-              - '.github/workflows/.test-robotics-and-autonomy.yaml'
+            workflow-test-physical-ai:
+              - '.github/workflows/.test-physical-ai.yaml'
+            workflow-test-voice-ai:
+              - '.github/workflows/.test-voice-ai.yaml'
             workflow-test-web:
               - '.github/workflows/.test-web.yaml'
             # Languages
@@ -1000,9 +1004,8 @@ jobs:
       workflow-static-type-check: ${{ steps.filter.outputs.workflow-static-type-check }}
       workflow-test-aerospace: ${{ steps.filter.outputs.workflow-test-aerospace }}
       workflow-test-agent: ${{ steps.filter.outputs.workflow-test-agent }}
+      workflow-test-ai-infrastructure: ${{ steps.filter.outputs.workflow-test-ai-infrastructure }}
       workflow-test-api: ${{ steps.filter.outputs.workflow-test-api }}
-      workflow-test-audio-and-video: ${{ steps.filter.outputs.workflow-test-audio-and-video }}
-      workflow-test-cloud: ${{ steps.filter.outputs.workflow-test-cloud }}
       workflow-test-computer-vision: ${{ steps.filter.outputs.workflow-test-computer-vision }}
       workflow-test-computing: ${{ steps.filter.outputs.workflow-test-computing }}
       workflow-test-data-analytics: ${{ steps.filter.outputs.workflow-test-data-analytics }}
@@ -1010,15 +1013,18 @@ jobs:
       workflow-test-data-processing: ${{ steps.filter.outputs.workflow-test-data-processing }}
       workflow-test-data-storage: ${{ steps.filter.outputs.workflow-test-data-storage }}
       workflow-test-data-transformation: ${{ steps.filter.outputs.workflow-test-data-transformation }}
+      workflow-test-data-transport: ${{ steps.filter.outputs.workflow-test-data-transport }}
       workflow-test-data-visualization: ${{ steps.filter.outputs.workflow-test-data-visualization }}
       workflow-test-docker-image: ${{ steps.filter.outputs.workflow-test-docker-image }}
       workflow-test-embedded-system: ${{ steps.filter.outputs.workflow-test-embedded-system }}
       workflow-test-hardware-in-the-loop: ${{ steps.filter.outputs.workflow-test-hardware-in-the-loop }}
+      workflow-test-large-language-model: ${{ steps.filter.outputs.workflow-test-large-language-model }}
       workflow-test-machine-learning: ${{ steps.filter.outputs.workflow-test-machine-learning }}
       workflow-test-mobile: ${{ steps.filter.outputs.workflow-test-mobile }}
       workflow-test-network: ${{ steps.filter.outputs.workflow-test-network }}
       workflow-test-other: ${{ steps.filter.outputs.workflow-test-other }}
-      workflow-test-robotics-and-autonomy: ${{ steps.filter.outputs.workflow-test-robotics-and-autonomy }}
+      workflow-test-physical-ai: ${{ steps.filter.outputs.workflow-test-physical-ai }}
+      workflow-test-voice-ai: ${{ steps.filter.outputs.workflow-test-voice-ai }}
       workflow-test-web: ${{ steps.filter.outputs.workflow-test-web }}
       # Languages
       ansible: ${{ steps.filter.outputs.ansible }}
@@ -1930,44 +1936,38 @@ jobs:
       # Workflows
       workflow: ${{ needs.detect-changes.outputs.workflow-test-computing == 'true' }}
       # Applications
-      # Evolutionary Algorithm
-      genetic-algorithm: ${{ needs.detect-changes.outputs.genetic-algorithm == 'true' }}
-      # Scientific Computing
+      call-matlab-function-in-python: ${{ needs.detect-changes.outputs.call-matlab-function-in-python == 'true' }}
+      hm-jax: ${{ needs.detect-changes.outputs.hm-jax == 'true' }}
       hm-sunpy: ${{ needs.detect-changes.outputs.hm-sunpy == 'true' }}
-      surrogate-model: ${{ needs.detect-changes.outputs.surrogate-model == 'true' }}
-      # Parallel Computing
       hm-triton: ${{ needs.detect-changes.outputs.hm-triton == 'true' }}
+      quantum-computing: ${{ needs.detect-changes.outputs.quantum-computing == 'true' }}
+      surrogate-model: ${{ needs.detect-changes.outputs.surrogate-model == 'true' }}
       taichi-count-primes: ${{ needs.detect-changes.outputs.taichi-count-primes == 'true' }}
       taichi-fluid-solver: ${{ needs.detect-changes.outputs.taichi-fluid-solver == 'true' }}
-      # High-Performance Computing
-      hm-jax: ${{ needs.detect-changes.outputs.hm-jax == 'true' }}
-      # Quantum Computing
-      quantum-computing: ${{ needs.detect-changes.outputs.quantum-computing == 'true' }}
-      # AI Infrastructure
-      hm-ray: ${{ needs.detect-changes.outputs.hm-ray == 'true' }}
-      hm-skypilot: ${{ needs.detect-changes.outputs.hm-skypilot == 'true' }}
-      ray-calculate: ${{ needs.detect-changes.outputs.ray-calculate == 'true' }}
-      ray-daft-analysis: ${{ needs.detect-changes.outputs.ray-daft-analysis == 'true' }}
-      ray-process-flight-data: ${{ needs.detect-changes.outputs.ray-process-flight-data == 'true' }}
 
-  test-cloud:
-    name: Test Cloud
-    uses: ./.github/workflows/.test-cloud.yaml
+  test-ai-infrastructure:
+    name: Test AI Infrastructure
+    uses: ./.github/workflows/.test-ai-infrastructure.yaml
     secrets:
       CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
     needs: detect-changes
     with:
       # Workflows
-      workflow: ${{ needs.detect-changes.outputs.workflow-test-cloud == 'true' }}
+      workflow: ${{ needs.detect-changes.outputs.workflow-test-ai-infrastructure == 'true' }}
       # Applications
-      # Cloud Platform
       amazon-sagemaker-pytorch-mnist: ${{ needs.detect-changes.outputs.amazon-sagemaker-pytorch-mnist == 'true' }}
+      amazon-sagemaker-triton-resnet-50-deploy: ${{ needs.detect-changes.outputs.amazon-sagemaker-triton-resnet-50-deploy == 'true' }}
+      amazon-sagemaker-triton-resnet-50-infer: ${{ needs.detect-changes.outputs.amazon-sagemaker-triton-resnet-50-infer == 'true' }}
       hm-aws-parallelcluster: ${{ needs.detect-changes.outputs.hm-aws-parallelcluster == 'true' }}
-      # Cloud Infrastructure
       hm-pulumi: ${{ needs.detect-changes.outputs.hm-pulumi == 'true' }}
+      hm-ray: ${{ needs.detect-changes.outputs.hm-ray == 'true' }}
+      hm-skypilot: ${{ needs.detect-changes.outputs.hm-skypilot == 'true' }}
+      kubeflow-calculate: ${{ needs.detect-changes.outputs.kubeflow-calculate == 'true' }}
+      kubeflow-classify-mnist: ${{ needs.detect-changes.outputs.kubeflow-classify-mnist == 'true' }}
       production-aws-glue-spark-scripts: ${{ needs.detect-changes.outputs.production-aws-glue-spark-scripts == 'true' }}
-      # Cloud Security
-      hm-prowler: ${{ needs.detect-changes.outputs.hm-prowler == 'true' }}
+      ray-calculate: ${{ needs.detect-changes.outputs.ray-calculate == 'true' }}
+      ray-daft-analysis: ${{ needs.detect-changes.outputs.ray-daft-analysis == 'true' }}
+      ray-process-flight-data: ${{ needs.detect-changes.outputs.ray-process-flight-data == 'true' }}
 
   test-agent:
     name: Test Agent
@@ -1982,11 +1982,55 @@ jobs:
       agentic-physical-ai-analytics: ${{ needs.detect-changes.outputs.agentic-physical-ai-analytics == 'true' }}
       agentic-reinforcement-learning: ${{ needs.detect-changes.outputs.agentic-reinforcement-learning == 'true' }}
       hm-gepa: ${{ needs.detect-changes.outputs.hm-gepa == 'true' }}
+      langgraph-chat-pdf: ${{ needs.detect-changes.outputs.langgraph-chat-pdf == 'true' }}
+      llama-index-chat-pdf: ${{ needs.detect-changes.outputs.llama-index-chat-pdf == 'true' }}
       model-context-protocol: ${{ needs.detect-changes.outputs.model-context-protocol == 'true' }}
+      pydantic-ai-chat-pdf: ${{ needs.detect-changes.outputs.pydantic-ai-chat-pdf == 'true' }}
       real-time-ai-agent: ${{ needs.detect-changes.outputs.real-time-ai-agent == 'true' }}
       robot-use-agent-fast-rua: ${{ needs.detect-changes.outputs.robot-use-agent-fast-rua == 'true' }}
       robot-use-agent-uni-robot-agent: ${{ needs.detect-changes.outputs.robot-use-agent-uni-robot-agent == 'true' }}
       streaming-computer-use: ${{ needs.detect-changes.outputs.streaming-computer-use == 'true' }}
+
+  test-large-language-model:
+    name: Test Large Language Model
+    uses: ./.github/workflows/.test-large-language-model.yaml
+    secrets:
+      CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
+    needs: detect-changes
+    with:
+      # Workflows
+      workflow: ${{ needs.detect-changes.outputs.workflow-test-large-language-model == 'true' }}
+      # Applications
+      automatic-mixed-precision: ${{ needs.detect-changes.outputs.automatic-mixed-precision == 'true' }}
+      byte-pair-encoding: ${{ needs.detect-changes.outputs.byte-pair-encoding == 'true' }}
+      convert-modern-bert-to-core-ml: ${{ needs.detect-changes.outputs.convert-modern-bert-to-core-ml == 'true' }}
+      dense-transformer: ${{ needs.detect-changes.outputs.dense-transformer == 'true' }}
+      direct-preference-optimization-low-rank-adaptation: ${{ needs.detect-changes.outputs.direct-preference-optimization-low-rank-adaptation == 'true' }}
+      gemma: ${{ needs.detect-changes.outputs.gemma == 'true' }}
+      group-relative-policy-optimization-low-rank-adaptation: ${{ needs.detect-changes.outputs.group-relative-policy-optimization-low-rank-adaptation == 'true' }}
+      hm-axolotl: ${{ needs.detect-changes.outputs.hm-axolotl == 'true' }}
+      hm-deepeval: ${{ needs.detect-changes.outputs.hm-deepeval == 'true' }}
+      hm-deepspeed: ${{ needs.detect-changes.outputs.hm-deepspeed == 'true' }}
+      hm-mlx-lm: ${{ needs.detect-changes.outputs.hm-mlx-lm == 'true' }}
+      hm-optimum: ${{ needs.detect-changes.outputs.hm-optimum == 'true' }}
+      hm-sglang: ${{ needs.detect-changes.outputs.hm-sglang == 'true' }}
+      hm-swift: ${{ needs.detect-changes.outputs.hm-swift == 'true' }}
+      hm-tinker: ${{ needs.detect-changes.outputs.hm-tinker == 'true' }}
+      hm-transformers: ${{ needs.detect-changes.outputs.hm-transformers == 'true' }}
+      hm-unsloth: ${{ needs.detect-changes.outputs.hm-unsloth == 'true' }}
+      kv-caching: ${{ needs.detect-changes.outputs.kv-caching == 'true' }}
+      llama-factory: ${{ needs.detect-changes.outputs.llama-factory == 'true' }}
+      mamba2: ${{ needs.detect-changes.outputs.mamba2 == 'true' }}
+      mixture-of-experts: ${{ needs.detect-changes.outputs.mixture-of-experts == 'true' }}
+      modern-bert: ${{ needs.detect-changes.outputs.modern-bert == 'true' }}
+      neo-bert: ${{ needs.detect-changes.outputs.neo-bert == 'true' }}
+      post-training-quantization: ${{ needs.detect-changes.outputs.post-training-quantization == 'true' }}
+      proximal-policy-optimization-low-rank-adaptation: ${{ needs.detect-changes.outputs.proximal-policy-optimization-low-rank-adaptation == 'true' }}
+      qwen3: ${{ needs.detect-changes.outputs.qwen3 == 'true' }}
+      specforge: ${{ needs.detect-changes.outputs.specforge == 'true' }}
+      speculative-decoding: ${{ needs.detect-changes.outputs.speculative-decoding == 'true' }}
+      supervised-fine-tuning-low-rank-adaptation: ${{ needs.detect-changes.outputs.supervised-fine-tuning-low-rank-adaptation == 'true' }}
+      supervised-fine-tuning-quantized-low-rank-adaptation: ${{ needs.detect-changes.outputs.supervised-fine-tuning-quantized-low-rank-adaptation == 'true' }}
 
   test-machine-learning:
     name: Test Machine Learning
@@ -2000,94 +2044,52 @@ jobs:
       workflow: ${{ needs.detect-changes.outputs.workflow-test-machine-learning == 'true' }}
       # Applications
       actor-critic-algorithm: ${{ needs.detect-changes.outputs.actor-critic-algorithm == 'true' }}
-      alpamayo-1: ${{ needs.detect-changes.outputs.alpamayo-1 == 'true' }}
-      amazon-sagemaker-triton-resnet-50-deploy: ${{ needs.detect-changes.outputs.amazon-sagemaker-triton-resnet-50-deploy == 'true' }}
-      amazon-sagemaker-triton-resnet-50-infer: ${{ needs.detect-changes.outputs.amazon-sagemaker-triton-resnet-50-infer == 'true' }}
-      automatic-mixed-precision: ${{ needs.detect-changes.outputs.automatic-mixed-precision == 'true' }}
       bert: ${{ needs.detect-changes.outputs.bert == 'true' }}
-      byte-pair-encoding: ${{ needs.detect-changes.outputs.byte-pair-encoding == 'true' }}
-      convert-modern-bert-to-core-ml: ${{ needs.detect-changes.outputs.convert-modern-bert-to-core-ml == 'true' }}
       convolutional-neural-network: ${{ needs.detect-changes.outputs.convolutional-neural-network == 'true' }}
       core-ml-tools: ${{ needs.detect-changes.outputs.core-ml-tools == 'true' }}
-      dense-transformer: ${{ needs.detect-changes.outputs.dense-transformer == 'true' }}
-      direct-preference-optimization-low-rank-adaptation: ${{ needs.detect-changes.outputs.direct-preference-optimization-low-rank-adaptation == 'true' }}
       feature-store: ${{ needs.detect-changes.outputs.feature-store == 'true' }}
       flow-matching: ${{ needs.detect-changes.outputs.flow-matching == 'true' }}
-      gemma: ${{ needs.detect-changes.outputs.gemma == 'true' }}
+      genetic-algorithm: ${{ needs.detect-changes.outputs.genetic-algorithm == 'true' }}
       gradio-classify-image: ${{ needs.detect-changes.outputs.gradio-classify-image == 'true' }}
       graph-neural-network: ${{ needs.detect-changes.outputs.graph-neural-network == 'true' }}
-      group-relative-policy-optimization-low-rank-adaptation: ${{ needs.detect-changes.outputs.group-relative-policy-optimization-low-rank-adaptation == 'true' }}
       hm-autogluon: ${{ needs.detect-changes.outputs.hm-autogluon == 'true' }}
-      hm-axolotl: ${{ needs.detect-changes.outputs.hm-axolotl == 'true' }}
       hm-catboost: ${{ needs.detect-changes.outputs.hm-catboost == 'true' }}
       hm-cuml: ${{ needs.detect-changes.outputs.hm-cuml == 'true' }}
-      hm-deepeval: ${{ needs.detect-changes.outputs.hm-deepeval == 'true' }}
-      hm-deepspeed: ${{ needs.detect-changes.outputs.hm-deepspeed == 'true' }}
       hm-flax: ${{ needs.detect-changes.outputs.hm-flax == 'true' }}
       hm-gliner: ${{ needs.detect-changes.outputs.hm-gliner == 'true' }}
       hm-hydra-zen: ${{ needs.detect-changes.outputs.hm-hydra-zen == 'true' }}
       hm-imagebind: ${{ needs.detect-changes.outputs.hm-imagebind == 'true' }}
-      kubeflow-calculate: ${{ needs.detect-changes.outputs.kubeflow-calculate == 'true' }}
-      kubeflow-classify-mnist: ${{ needs.detect-changes.outputs.kubeflow-classify-mnist == 'true' }}
       hm-lightgbm: ${{ needs.detect-changes.outputs.hm-lightgbm == 'true' }}
-      langgraph-chat-pdf: ${{ needs.detect-changes.outputs.langgraph-chat-pdf == 'true' }}
-      llama-index-chat-pdf: ${{ needs.detect-changes.outputs.llama-index-chat-pdf == 'true' }}
-      metaflow-greet: ${{ needs.detect-changes.outputs.metaflow-greet == 'true' }}
-      hm-mlx-lm: ${{ needs.detect-changes.outputs.hm-mlx-lm == 'true' }}
       hm-model2vec: ${{ needs.detect-changes.outputs.hm-model2vec == 'true' }}
       hm-nvidia-modulus: ${{ needs.detect-changes.outputs.hm-nvidia-modulus == 'true' }}
-      hm-openpi: ${{ needs.detect-changes.outputs.hm-openpi == 'true' }}
-      hm-optimum: ${{ needs.detect-changes.outputs.hm-optimum == 'true' }}
       hm-optuna: ${{ needs.detect-changes.outputs.hm-optuna == 'true' }}
-      mlflow-classify-mnist: ${{ needs.detect-changes.outputs.mlflow-classify-mnist == 'true' }}
       hm-scikit-learn: ${{ needs.detect-changes.outputs.hm-scikit-learn == 'true' }}
-      hm-sglang: ${{ needs.detect-changes.outputs.hm-sglang == 'true' }}
-      llama-factory: ${{ needs.detect-changes.outputs.llama-factory == 'true' }}
-      pydantic-ai-chat-pdf: ${{ needs.detect-changes.outputs.pydantic-ai-chat-pdf == 'true' }}
-      specforge: ${{ needs.detect-changes.outputs.specforge == 'true' }}
-      hm-swift: ${{ needs.detect-changes.outputs.hm-swift == 'true' }}
-      hm-tinker: ${{ needs.detect-changes.outputs.hm-tinker == 'true' }}
-      hm-transformers: ${{ needs.detect-changes.outputs.hm-transformers == 'true' }}
-      hm-unsloth: ${{ needs.detect-changes.outputs.hm-unsloth == 'true' }}
       hm-xgboost: ${{ needs.detect-changes.outputs.hm-xgboost == 'true' }}
       knowledge-distillation: ${{ needs.detect-changes.outputs.knowledge-distillation == 'true' }}
-      kv-caching: ${{ needs.detect-changes.outputs.kv-caching == 'true' }}
       liquid-neural-network: ${{ needs.detect-changes.outputs.liquid-neural-network == 'true' }}
-      mamba2: ${{ needs.detect-changes.outputs.mamba2 == 'true' }}
-      mixture-of-experts: ${{ needs.detect-changes.outputs.mixture-of-experts == 'true' }}
-      modern-bert: ${{ needs.detect-changes.outputs.modern-bert == 'true' }}
+      metaflow-greet: ${{ needs.detect-changes.outputs.metaflow-greet == 'true' }}
+      mlflow-classify-mnist: ${{ needs.detect-changes.outputs.mlflow-classify-mnist == 'true' }}
       movie-recommendation: ${{ needs.detect-changes.outputs.movie-recommendation == 'true' }}
-      neo-bert: ${{ needs.detect-changes.outputs.neo-bert == 'true' }}
       neural-forecasting-forecast-air-passenger-number: ${{ needs.detect-changes.outputs.neural-forecasting-forecast-air-passenger-number == 'true' }}
       neural-ordinary-differential-equation: ${{ needs.detect-changes.outputs.neural-ordinary-differential-equation == 'true' }}
-      nvidia-cosmos: ${{ needs.detect-changes.outputs.nvidia-cosmos == 'true' }}
       nvidia-dali: ${{ needs.detect-changes.outputs.nvidia-dali == 'true' }}
       open-clip: ${{ needs.detect-changes.outputs.open-clip == 'true' }}
-      openvla: ${{ needs.detect-changes.outputs.openvla == 'true' }}
-      post-training-quantization: ${{ needs.detect-changes.outputs.post-training-quantization == 'true' }}
-      proximal-policy-optimization-low-rank-adaptation: ${{ needs.detect-changes.outputs.proximal-policy-optimization-low-rank-adaptation == 'true' }}
       q-learning: ${{ needs.detect-changes.outputs.q-learning == 'true' }}
       qwen-vl: ${{ needs.detect-changes.outputs.qwen-vl == 'true' }}
-      qwen3: ${{ needs.detect-changes.outputs.qwen3 == 'true' }}
       rocket-landing: ${{ needs.detect-changes.outputs.rocket-landing == 'true' }}
-      speculative-decoding: ${{ needs.detect-changes.outputs.speculative-decoding == 'true' }}
       stable-diffusion: ${{ needs.detect-changes.outputs.stable-diffusion == 'true' }}
       super-mario-bros: ${{ needs.detect-changes.outputs.super-mario-bros == 'true' }}
-      supervised-fine-tuning-low-rank-adaptation: ${{ needs.detect-changes.outputs.supervised-fine-tuning-low-rank-adaptation == 'true' }}
-      supervised-fine-tuning-quantized-low-rank-adaptation: ${{ needs.detect-changes.outputs.supervised-fine-tuning-quantized-low-rank-adaptation == 'true' }}
       variational-autoencoder: ${{ needs.detect-changes.outputs.variational-autoencoder == 'true' }}
-      vision-language-action-infer: ${{ needs.detect-changes.outputs.vision-language-action-infer == 'true' }}
-      vision-language-action-train: ${{ needs.detect-changes.outputs.vision-language-action-train == 'true' }}
 
-  test-audio-and-video:
-    name: Test Audio and Video
-    uses: ./.github/workflows/.test-audio-and-video.yaml
+  test-voice-ai:
+    name: Test Voice AI
+    uses: ./.github/workflows/.test-voice-ai.yaml
     secrets:
       CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
     needs: detect-changes
     with:
       # Workflows
-      workflow: ${{ needs.detect-changes.outputs.workflow-test-audio-and-video == 'true' }}
+      workflow: ${{ needs.detect-changes.outputs.workflow-test-voice-ai == 'true' }}
       # Applications
       fine-tune-whisper: ${{ needs.detect-changes.outputs.fine-tune-whisper == 'true' }}
       hm-diart: ${{ needs.detect-changes.outputs.hm-diart == 'true' }}
@@ -2097,7 +2099,6 @@ jobs:
       hm-silero-vad: ${{ needs.detect-changes.outputs.hm-silero-vad == 'true' }}
       hm-text-processing-rs: ${{ needs.detect-changes.outputs.hm-text-processing-rs == 'true' }}
       hm-whisperx: ${{ needs.detect-changes.outputs.hm-whisperx == 'true' }}
-      multimedia-publisher: ${{ needs.detect-changes.outputs.multimedia-publisher == 'true' }}
       nvidia-nemo: ${{ needs.detect-changes.outputs.nvidia-nemo == 'true' }}
       qwen3-asr: ${{ needs.detect-changes.outputs.qwen3-asr == 'true' }}
       rnnoise-vad: ${{ needs.detect-changes.outputs.rnnoise-vad == 'true' }}
@@ -2123,6 +2124,22 @@ jobs:
       pyvista-mount-saint-helens: ${{ needs.detect-changes.outputs.pyvista-mount-saint-helens == 'true' }}
       supervision-detect-objects: ${{ needs.detect-changes.outputs.supervision-detect-objects == 'true' }}
 
+  test-data-transport:
+    name: Test Data Transport
+    uses: ./.github/workflows/.test-data-transport.yaml
+    secrets:
+      CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
+    needs: detect-changes
+    with:
+      # Workflows
+      workflow: ${{ needs.detect-changes.outputs.workflow-test-data-transport == 'true' }}
+      # Applications
+      arrow-flight-client: ${{ needs.detect-changes.outputs.arrow-flight-client == 'true' }}
+      arrow-flight-server: ${{ needs.detect-changes.outputs.arrow-flight-server == 'true' }}
+      dust-dds-publisher: ${{ needs.detect-changes.outputs.dust-dds-publisher == 'true' }}
+      dust-dds-subscriber: ${{ needs.detect-changes.outputs.dust-dds-subscriber == 'true' }}
+      multimedia-publisher: ${{ needs.detect-changes.outputs.multimedia-publisher == 'true' }}
+
   test-network:
     name: Test Network
     uses: ./.github/workflows/.test-network.yaml
@@ -2133,10 +2150,6 @@ jobs:
       # Workflows
       workflow: ${{ needs.detect-changes.outputs.workflow-test-network == 'true' }}
       # Applications
-      arrow-flight-client: ${{ needs.detect-changes.outputs.arrow-flight-client == 'true' }}
-      arrow-flight-server: ${{ needs.detect-changes.outputs.arrow-flight-server == 'true' }}
-      dust-dds-publisher: ${{ needs.detect-changes.outputs.dust-dds-publisher == 'true' }}
-      dust-dds-subscriber: ${{ needs.detect-changes.outputs.dust-dds-subscriber == 'true' }}
       gnu-radio-receiver: ${{ needs.detect-changes.outputs.gnu-radio-receiver == 'true' }}
       limesdr-transceiver: ${{ needs.detect-changes.outputs.limesdr-transceiver == 'true' }}
       radio-streamer: ${{ needs.detect-changes.outputs.radio-streamer == 'true' }}
@@ -2154,7 +2167,7 @@ jobs:
       workflow: ${{ needs.detect-changes.outputs.workflow-test-other == 'true' }}
       # Applications
       bazel: ${{ needs.detect-changes.outputs.bazel == 'true' }}
-      call-matlab-function-in-python: ${{ needs.detect-changes.outputs.call-matlab-function-in-python == 'true' }}
+      hm-prowler: ${{ needs.detect-changes.outputs.hm-prowler == 'true' }}
       hm-xxhash: ${{ needs.detect-changes.outputs.hm-xxhash == 'true' }}
       lean: ${{ needs.detect-changes.outputs.lean == 'true' }}
       windows-calculator: ${{ needs.detect-changes.outputs.windows-calculator == 'true' }}
@@ -2191,20 +2204,24 @@ jobs:
       national-instruments-hm-tdms: ${{ needs.detect-changes.outputs.national-instruments-hm-tdms == 'true' }}
       national-instruments-veristand: ${{ needs.detect-changes.outputs.national-instruments-veristand == 'true' }}
 
-  test-robotics-and-autonomy:
-    name: Test Robotics and Autonomy
-    uses: ./.github/workflows/.test-robotics-and-autonomy.yaml
+  test-physical-ai:
+    name: Test Physical AI
+    uses: ./.github/workflows/.test-physical-ai.yaml
     secrets:
       CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
     needs: detect-changes
     with:
       # Workflows
-      workflow: ${{ needs.detect-changes.outputs.workflow-test-robotics-and-autonomy == 'true' }}
+      workflow: ${{ needs.detect-changes.outputs.workflow-test-physical-ai == 'true' }}
       # Applications
+      alpamayo-1: ${{ needs.detect-changes.outputs.alpamayo-1 == 'true' }}
       camera-radar-fusion: ${{ needs.detect-changes.outputs.camera-radar-fusion == 'true' }}
       camera-radar-lidar-fusion: ${{ needs.detect-changes.outputs.camera-radar-lidar-fusion == 'true' }}
       hm-genesis: ${{ needs.detect-changes.outputs.hm-genesis == 'true' }}
+      hm-openpi: ${{ needs.detect-changes.outputs.hm-openpi == 'true' }}
       mujoco-unreal: ${{ needs.detect-changes.outputs.mujoco-unreal == 'true' }}
+      nvidia-cosmos: ${{ needs.detect-changes.outputs.nvidia-cosmos == 'true' }}
+      openvla: ${{ needs.detect-changes.outputs.openvla == 'true' }}
       real-to-sim-to-real: ${{ needs.detect-changes.outputs.real-to-sim-to-real == 'true' }}
       robot-operating-system: ${{ needs.detect-changes.outputs.robot-operating-system == 'true' }}
       robot-simulators-genesis-world: ${{ needs.detect-changes.outputs.robot-simulators-genesis-world == 'true' }}
@@ -2214,6 +2231,8 @@ jobs:
       robot-simulators-rerun-server: ${{ needs.detect-changes.outputs.robot-simulators-rerun-server == 'true' }}
       towel-folding: ${{ needs.detect-changes.outputs.towel-folding == 'true' }}
       vision-based-driving: ${{ needs.detect-changes.outputs.vision-based-driving == 'true' }}
+      vision-language-action-infer: ${{ needs.detect-changes.outputs.vision-language-action-infer == 'true' }}
+      vision-language-action-train: ${{ needs.detect-changes.outputs.vision-language-action-train == 'true' }}
 
   test-aerospace:
     name: Test Aerospace
@@ -2289,16 +2308,18 @@ jobs:
       - test-data-analytics
       - test-data-visualization
       - test-computing
-      - test-cloud
+      - test-ai-infrastructure
       - test-agent
+      - test-large-language-model
       - test-machine-learning
-      - test-audio-and-video
+      - test-voice-ai
       - test-computer-vision
+      - test-data-transport
       - test-network
       - test-other
       - test-embedded-system
       - test-hardware-in-the-loop
-      - test-robotics-and-autonomy
+      - test-physical-ai
       - test-aerospace
       - test-docker-image
     if: ${{ always() }}

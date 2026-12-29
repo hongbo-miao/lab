@@ -1,5 +1,5 @@
 ---
-name: . Test Audio and Video
+name: . Test Voice AI
 
 'on':
   workflow_call:
@@ -33,9 +33,6 @@ name: . Test Audio and Video
       hm-whisperx:
         required: true
         type: boolean
-      multimedia-publisher:
-        required: true
-        type: boolean
       nvidia-nemo:
         required: true
         type: boolean
@@ -59,174 +56,6 @@ name: . Test Audio and Video
         required: true
 
 jobs:
-  webrtc-vad-test:
-    name: WebRTC VAD | Test
-    if: ${{ inputs.workflow || inputs.webrtc-vad }}
-    runs-on: ubuntu-26.04-arm
-    timeout-minutes: 30
-    steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Install uv
-        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
-        with:
-          version: 0.14.0
-          enable-cache: false
-      - name: Set up Python
-        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
-        with:
-          python-version-file: voice-ai/voice-activity-detection/webrtc-vad/.python-version
-      - name: Install dependencies
-        working-directory: voice-ai/voice-activity-detection/webrtc-vad
-        run: |
-          uv sync --locked --dev
-      - name: Test
-        working-directory: voice-ai/voice-activity-detection/webrtc-vad
-        run: |
-          uv run --locked poe test-coverage
-      - name: Upload coverage to Codecov
-        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
-        with:
-          token: ${{ secrets.CODECOV_TOKEN }}
-          slug: hongbo-miao/lab
-          directory: voice-ai/voice-activity-detection/webrtc-vad
-          flags: ${{ github.job }}
-
-  rnnoise-vad-test:
-    name: RNNoise VAD | Test
-    if: ${{ inputs.workflow || inputs.rnnoise-vad }}
-    runs-on: ubuntu-26.04-arm
-    timeout-minutes: 30
-    steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Install uv
-        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
-        with:
-          version: 0.14.0
-          enable-cache: false
-      - name: Set up Python
-        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
-        with:
-          python-version-file: voice-ai/voice-activity-detection/rnnoise-vad/.python-version
-      - name: Install dependencies
-        working-directory: voice-ai/voice-activity-detection/rnnoise-vad
-        run: |
-          uv sync --locked --dev
-      - name: Test
-        working-directory: voice-ai/voice-activity-detection/rnnoise-vad
-        run: |
-          uv run --locked poe test-coverage
-      - name: Upload coverage to Codecov
-        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
-        with:
-          token: ${{ secrets.CODECOV_TOKEN }}
-          slug: hongbo-miao/lab
-          directory: voice-ai/voice-activity-detection/rnnoise-vad
-          flags: ${{ github.job }}
-
-  silero-vad-test:
-    name: Silero VAD | Test
-    if: ${{ inputs.workflow || inputs.hm-silero-vad }}
-    runs-on: ubuntu-26.04-arm
-    timeout-minutes: 30
-    steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Install uv
-        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
-        with:
-          version: 0.14.0
-          enable-cache: false
-      - name: Set up Python
-        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
-        with:
-          python-version-file: voice-ai/voice-activity-detection/hm-silero-vad/.python-version
-      - name: Install dependencies
-        working-directory: voice-ai/voice-activity-detection/hm-silero-vad
-        run: |
-          uv sync --locked --dev
-      - name: Test
-        working-directory: voice-ai/voice-activity-detection/hm-silero-vad
-        run: |
-          uv run --locked poe test-coverage
-      - name: Upload coverage to Codecov
-        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
-        with:
-          token: ${{ secrets.CODECOV_TOKEN }}
-          slug: hongbo-miao/lab
-          directory: voice-ai/voice-activity-detection/hm-silero-vad
-          flags: ${{ github.job }}
-
-  diart-test:
-    name: Diart | Test
-    if: ${{ inputs.workflow || inputs.hm-diart }}
-    runs-on: ubuntu-26.04-arm
-    timeout-minutes: 30
-    steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Install uv
-        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
-        with:
-          version: 0.14.0
-          enable-cache: false
-      - name: Set up Python
-        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
-        with:
-          python-version-file: voice-ai/speaker-diarization/hm-diart/.python-version
-      - name: Install dependencies
-        working-directory: voice-ai/speaker-diarization/hm-diart
-        run: |
-          uv sync --locked --dev
-      - name: Test
-        working-directory: voice-ai/speaker-diarization/hm-diart
-        run: |
-          uv run --locked poe test-coverage
-      - name: Upload coverage to Codecov
-        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
-        with:
-          token: ${{ secrets.CODECOV_TOKEN }}
-          slug: hongbo-miao/lab
-          directory: voice-ai/speaker-diarization/hm-diart
-          flags: ${{ github.job }}
-
-  streaming-sortformer-diarizer-test:
-    name: Streaming Sortformer Diarizer | Test
-    if: ${{ inputs.workflow || inputs.streaming-sortformer-diarizer }}
-    runs-on: ubuntu-26.04-arm
-    timeout-minutes: 30
-    env:
-      # CMake 4 removed compatibility with cmake_minimum_required < 3.5
-      CMAKE_POLICY_VERSION_MINIMUM: 3.5
-    steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Install uv
-        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
-        with:
-          version: 0.14.0
-          enable-cache: false
-      - name: Set up Python
-        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
-        with:
-          python-version-file: voice-ai/speaker-diarization/streaming-sortformer-diarizer/.python-version
-      - name: Install dependencies
-        working-directory: voice-ai/speaker-diarization/streaming-sortformer-diarizer
-        run: |
-          uv sync --locked --dev
-      - name: Test
-        working-directory: voice-ai/speaker-diarization/streaming-sortformer-diarizer
-        run: |
-          uv run --locked poe test-coverage
-      - name: Upload coverage to Codecov
-        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
-        with:
-          token: ${{ secrets.CODECOV_TOKEN }}
-          slug: hongbo-miao/lab
-          directory: voice-ai/speaker-diarization/streaming-sortformer-diarizer
-          flags: ${{ github.job }}
-
   librosa-test:
     name: Librosa | Test
     if: ${{ inputs.workflow || inputs.hm-librosa }}
@@ -260,9 +89,9 @@ jobs:
           directory: voice-ai/audio-signal-analysis/hm-librosa
           flags: ${{ github.job }}
 
-  torchaudio-squim-test:
-    name: TorchAudio SQUIM | Test
-    if: ${{ inputs.workflow || inputs.torchaudio-squim }}
+  jiwer-test:
+    name: JiWER | Test
+    if: ${{ inputs.workflow || inputs.hm-jiwer }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -276,13 +105,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: voice-ai/speech-quality-assessment/torchaudio-squim/.python-version
+          python-version-file: voice-ai/automatic-speech-recognition-evaluation/hm-jiwer/.python-version
       - name: Install dependencies
-        working-directory: voice-ai/speech-quality-assessment/torchaudio-squim
+        working-directory: voice-ai/automatic-speech-recognition-evaluation/hm-jiwer
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: voice-ai/speech-quality-assessment/torchaudio-squim
+        working-directory: voice-ai/automatic-speech-recognition-evaluation/hm-jiwer
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -290,7 +119,40 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: voice-ai/speech-quality-assessment/torchaudio-squim
+          directory: voice-ai/automatic-speech-recognition-evaluation/hm-jiwer
+          flags: ${{ github.job }}
+
+  fine-tune-whisper-test:
+    name: Fine Tune Whisper | Test
+    if: ${{ inputs.workflow || inputs.fine-tune-whisper }}
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Install uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: 0.14.0
+          enable-cache: false
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version-file: voice-ai/automatic-speech-recognition-fine-tuning/fine-tune-whisper/.python-version
+      - name: Install dependencies
+        working-directory: voice-ai/automatic-speech-recognition-fine-tuning/fine-tune-whisper
+        run: |
+          uv sync --locked --dev
+      - name: Test
+        working-directory: voice-ai/automatic-speech-recognition-fine-tuning/fine-tune-whisper
+        run: |
+          uv run --locked poe test-coverage
+      - name: Upload coverage to Codecov
+        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
+        with:
+          token: ${{ secrets.CODECOV_TOKEN }}
+          slug: hongbo-miao/lab
+          directory: voice-ai/automatic-speech-recognition-fine-tuning/fine-tune-whisper
           flags: ${{ github.job }}
 
   faster-whisper-test:
@@ -428,39 +290,6 @@ jobs:
           directory: voice-ai/automatic-speech-recognition-inference/qwen3-asr
           flags: ${{ github.job }}
 
-  jiwer-test:
-    name: JiWER | Test
-    if: ${{ inputs.workflow || inputs.hm-jiwer }}
-    runs-on: ubuntu-26.04-arm
-    timeout-minutes: 30
-    steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Install uv
-        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
-        with:
-          version: 0.14.0
-          enable-cache: false
-      - name: Set up Python
-        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
-        with:
-          python-version-file: voice-ai/automatic-speech-recognition-evaluation/hm-jiwer/.python-version
-      - name: Install dependencies
-        working-directory: voice-ai/automatic-speech-recognition-evaluation/hm-jiwer
-        run: |
-          uv sync --locked --dev
-      - name: Test
-        working-directory: voice-ai/automatic-speech-recognition-evaluation/hm-jiwer
-        run: |
-          uv run --locked poe test-coverage
-      - name: Upload coverage to Codecov
-        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
-        with:
-          token: ${{ secrets.CODECOV_TOKEN }}
-          slug: hongbo-miao/lab
-          directory: voice-ai/automatic-speech-recognition-evaluation/hm-jiwer
-          flags: ${{ github.job }}
-
   text-processing-rs-test:
     name: text-processing-rs | Test
     if: ${{ inputs.workflow || inputs.hm-text-processing-rs }}
@@ -484,9 +313,9 @@ jobs:
         run: |
           cargo test --all-features
 
-  fine-tune-whisper-test:
-    name: Fine Tune Whisper | Test
-    if: ${{ inputs.workflow || inputs.fine-tune-whisper }}
+  diart-test:
+    name: Diart | Test
+    if: ${{ inputs.workflow || inputs.hm-diart }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -500,13 +329,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: voice-ai/automatic-speech-recognition-fine-tuning/fine-tune-whisper/.python-version
+          python-version-file: voice-ai/speaker-diarization/hm-diart/.python-version
       - name: Install dependencies
-        working-directory: voice-ai/automatic-speech-recognition-fine-tuning/fine-tune-whisper
+        working-directory: voice-ai/speaker-diarization/hm-diart
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: voice-ai/automatic-speech-recognition-fine-tuning/fine-tune-whisper
+        working-directory: voice-ai/speaker-diarization/hm-diart
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -514,40 +343,173 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: voice-ai/automatic-speech-recognition-fine-tuning/fine-tune-whisper
+          directory: voice-ai/speaker-diarization/hm-diart
           flags: ${{ github.job }}
 
-  multimedia-publisher-test:
-    name: Multimedia Publisher | Test
-    if: ${{ inputs.workflow || inputs.multimedia-publisher }}
+  streaming-sortformer-diarizer-test:
+    name: Streaming Sortformer Diarizer | Test
+    if: ${{ inputs.workflow || inputs.streaming-sortformer-diarizer }}
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 30
+    env:
+      # CMake 4 removed compatibility with cmake_minimum_required < 3.5
+      CMAKE_POLICY_VERSION_MINIMUM: 3.5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Install uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: 0.14.0
+          enable-cache: false
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version-file: voice-ai/speaker-diarization/streaming-sortformer-diarizer/.python-version
+      - name: Install dependencies
+        working-directory: voice-ai/speaker-diarization/streaming-sortformer-diarizer
+        run: |
+          uv sync --locked --dev
+      - name: Test
+        working-directory: voice-ai/speaker-diarization/streaming-sortformer-diarizer
+        run: |
+          uv run --locked poe test-coverage
+      - name: Upload coverage to Codecov
+        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
+        with:
+          token: ${{ secrets.CODECOV_TOKEN }}
+          slug: hongbo-miao/lab
+          directory: voice-ai/speaker-diarization/streaming-sortformer-diarizer
+          flags: ${{ github.job }}
+
+  torchaudio-squim-test:
+    name: TorchAudio SQUIM | Test
+    if: ${{ inputs.workflow || inputs.torchaudio-squim }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Install system dependencies
-        uses: awalsh128/cache-apt-pkgs-action@e2386ded6683564b40299d8b8e2ecd74275cd899 # v2.1.0
+      - name: Install uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
-          # libglib2.0-dev is for livekit
-          packages: libglib2.0-dev
-          version: 2.0
-      # protoc is for prost
-      - name: Install protoc
-        uses: arduino/setup-protoc@c65c819552d16ad3c9b72d9dfd5ba5237b9c906b # v3.0.0
+          version: 0.14.0
+          enable-cache: false
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          repo-token: ${{ secrets.GITHUB_TOKEN }}
-          version: 34.1
-      - name: Set up Rust
-        uses: actions-rust-lang/setup-rust-toolchain@3f76200202540b8520e0c156f4476e06c333d410 # v2.0.2
-        with:
-          cache: true
-          cache-save-if: ${{ github.ref == 'refs/heads/main' }}
-          rust-src-dir: multimodal-data-platform/media-streaming/livekit/multimedia-publisher
+          python-version-file: voice-ai/speech-quality-assessment/torchaudio-squim/.python-version
       - name: Install dependencies
-        working-directory: multimodal-data-platform/media-streaming/livekit/multimedia-publisher
+        working-directory: voice-ai/speech-quality-assessment/torchaudio-squim
         run: |
-          cargo build --locked
+          uv sync --locked --dev
       - name: Test
-        working-directory: multimodal-data-platform/media-streaming/livekit/multimedia-publisher
+        working-directory: voice-ai/speech-quality-assessment/torchaudio-squim
         run: |
-          cargo test --all-features
+          uv run --locked poe test-coverage
+      - name: Upload coverage to Codecov
+        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
+        with:
+          token: ${{ secrets.CODECOV_TOKEN }}
+          slug: hongbo-miao/lab
+          directory: voice-ai/speech-quality-assessment/torchaudio-squim
+          flags: ${{ github.job }}
+
+  silero-vad-test:
+    name: Silero VAD | Test
+    if: ${{ inputs.workflow || inputs.hm-silero-vad }}
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Install uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: 0.14.0
+          enable-cache: false
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version-file: voice-ai/voice-activity-detection/hm-silero-vad/.python-version
+      - name: Install dependencies
+        working-directory: voice-ai/voice-activity-detection/hm-silero-vad
+        run: |
+          uv sync --locked --dev
+      - name: Test
+        working-directory: voice-ai/voice-activity-detection/hm-silero-vad
+        run: |
+          uv run --locked poe test-coverage
+      - name: Upload coverage to Codecov
+        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
+        with:
+          token: ${{ secrets.CODECOV_TOKEN }}
+          slug: hongbo-miao/lab
+          directory: voice-ai/voice-activity-detection/hm-silero-vad
+          flags: ${{ github.job }}
+
+  rnnoise-vad-test:
+    name: RNNoise VAD | Test
+    if: ${{ inputs.workflow || inputs.rnnoise-vad }}
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Install uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: 0.14.0
+          enable-cache: false
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version-file: voice-ai/voice-activity-detection/rnnoise-vad/.python-version
+      - name: Install dependencies
+        working-directory: voice-ai/voice-activity-detection/rnnoise-vad
+        run: |
+          uv sync --locked --dev
+      - name: Test
+        working-directory: voice-ai/voice-activity-detection/rnnoise-vad
+        run: |
+          uv run --locked poe test-coverage
+      - name: Upload coverage to Codecov
+        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
+        with:
+          token: ${{ secrets.CODECOV_TOKEN }}
+          slug: hongbo-miao/lab
+          directory: voice-ai/voice-activity-detection/rnnoise-vad
+          flags: ${{ github.job }}
+
+  webrtc-vad-test:
+    name: WebRTC VAD | Test
+    if: ${{ inputs.workflow || inputs.webrtc-vad }}
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Install uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: 0.14.0
+          enable-cache: false
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version-file: voice-ai/voice-activity-detection/webrtc-vad/.python-version
+      - name: Install dependencies
+        working-directory: voice-ai/voice-activity-detection/webrtc-vad
+        run: |
+          uv sync --locked --dev
+      - name: Test
+        working-directory: voice-ai/voice-activity-detection/webrtc-vad
+        run: |
+          uv run --locked poe test-coverage
+      - name: Upload coverage to Codecov
+        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
+        with:
+          token: ${{ secrets.CODECOV_TOKEN }}
+          slug: hongbo-miao/lab
+          directory: voice-ai/voice-activity-detection/webrtc-vad
+          flags: ${{ github.job }}

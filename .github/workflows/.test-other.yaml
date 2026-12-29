@@ -12,7 +12,7 @@ name: . Test Other
       bazel:
         required: true
         type: boolean
-      call-matlab-function-in-python:
+      hm-prowler:
         required: true
         type: boolean
       hm-xxhash:
@@ -29,64 +29,6 @@ name: . Test Other
         required: true
 
 jobs:
-  bazel-test:
-    name: Bazel | Test
-    if: ${{ inputs.workflow || inputs.bazel }}
-    runs-on: ubuntu-26.04-arm
-    timeout-minutes: 30
-    steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Set up Bazel
-        uses: bazel-contrib/setup-bazel@f34d6a05eae3c24acab7fa54587492daeaeffdab # 0.19.2
-        with:
-          bazelisk-cache: true
-          disk-cache: ${{ github.workflow }}-bazel
-          repository-cache: true
-      - name: Test
-        working-directory: system-tool/bazel
-        run: |
-          bazel test //...
-
-  call-matlab-function-in-python-test:
-    name: Call MATLAB Function in Python | Test
-    if: ${{ inputs.workflow || inputs.call-matlab-function-in-python }}
-    runs-on: ubuntu-26.04
-    timeout-minutes: 30
-    steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Set up MATLAB
-        uses: matlab-actions/setup-matlab@31e8a613854930ab264642ff7484d4461689f95c # v3.2.1
-        with:
-          release: R2026b
-      - name: Install uv
-        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
-        with:
-          version: 0.14.0
-          enable-cache: false
-      - name: Set up Python
-        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
-        with:
-          python-version-file: scientific-computing/matlab/call-matlab-function-in-python/.python-version
-      - name: Install dependencies
-        working-directory: scientific-computing/matlab/call-matlab-function-in-python
-        run: |
-          export LD_LIBRARY_PATH="$(dirname "$(readlink --canonicalize "$(command -v matlab)")")/glnxa64"
-          uv sync --locked --dev
-      - name: Test
-        working-directory: scientific-computing/matlab/call-matlab-function-in-python
-        run: |
-          export LD_LIBRARY_PATH="$(dirname "$(readlink --canonicalize "$(command -v matlab)")")/glnxa64"
-          uv run --locked poe test-coverage
-      - name: Upload coverage to Codecov
-        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
-        with:
-          token: ${{ secrets.CODECOV_TOKEN }}
-          slug: hongbo-miao/lab
-          directory: scientific-computing/matlab/call-matlab-function-in-python
-          flags: ${{ github.job }}
-
   lean-test:
     name: Lean | Test
     if: ${{ inputs.workflow || inputs.lean }}
@@ -110,28 +52,57 @@ jobs:
         run: |
           lake exe lean
 
-  windows-calculator-test:
-    name: Windows (calculator) | Test
-    if: ${{ inputs.workflow || inputs.windows-calculator }}
-    runs-on: windows-2025
+  prowler-test:
+    name: Prowler | Test
+    if: ${{ inputs.workflow || inputs.hm-prowler }}
+    runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Set up Rust
-        uses: actions-rust-lang/setup-rust-toolchain@3f76200202540b8520e0c156f4476e06c333d410 # v2.0.2
+      - name: Install uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
-          cache: true
-          cache-save-if: ${{ github.ref == 'refs/heads/main' }}
-          rust-src-dir: system-tool/operating-system/windows/calculator
+          version: 0.14.0
+          enable-cache: false
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version-file: security/hm-prowler/.python-version
       - name: Install dependencies
-        working-directory: system-tool/operating-system/windows/calculator
+        working-directory: security/hm-prowler
         run: |
-          cargo build --locked
+          uv sync --locked --dev
       - name: Test
-        working-directory: system-tool/operating-system/windows/calculator
+        working-directory: security/hm-prowler
         run: |
-          cargo test --all-features
+          uv run --locked poe test-coverage
+      - name: Upload coverage to Codecov
+        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
+        with:
+          token: ${{ secrets.CODECOV_TOKEN }}
+          slug: hongbo-miao/lab
+          directory: security/hm-prowler
+          flags: ${{ github.job }}
+
+  bazel-test:
+    name: Bazel | Test
+    if: ${{ inputs.workflow || inputs.bazel }}
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Set up Bazel
+        uses: bazel-contrib/setup-bazel@f34d6a05eae3c24acab7fa54587492daeaeffdab # 0.19.2
+        with:
+          bazelisk-cache: true
+          disk-cache: ${{ github.workflow }}-bazel
+          repository-cache: true
+      - name: Test
+        working-directory: system-tool/bazel
+        run: |
+          bazel test //...
 
   xxhash-test:
     name: xxHash | Test
@@ -165,3 +136,26 @@ jobs:
           slug: hongbo-miao/lab
           directory: system-tool/hm-xxhash
           flags: ${{ github.job }}
+
+  windows-calculator-test:
+    name: Windows (calculator) | Test
+    if: ${{ inputs.workflow || inputs.windows-calculator }}
+    runs-on: windows-2025
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Set up Rust
+        uses: actions-rust-lang/setup-rust-toolchain@3f76200202540b8520e0c156f4476e06c333d410 # v2.0.2
+        with:
+          cache: true
+          cache-save-if: ${{ github.ref == 'refs/heads/main' }}
+          rust-src-dir: system-tool/operating-system/windows/calculator
+      - name: Install dependencies
+        working-directory: system-tool/operating-system/windows/calculator
+        run: |
+          cargo build --locked
+      - name: Test
+        working-directory: system-tool/operating-system/windows/calculator
+        run: |
+          cargo test --all-features
