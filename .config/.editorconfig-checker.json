@@ -22,9 +22,9 @@
     "\\_pb2.py$",
     "aerospace/air-defense-system/*",
     "agent/robot-use-agent/fast-rua/src/prompts/*",
-    "multimodal-data-platform/data-storage/geojson/united_states.geojson",
     "ai-infrastructure/opentofu/environments/production/aws/kubernetes/files/cert-manager/manifests/*",
     "ai-infrastructure/opentofu/environments/production/aws/kubernetes/files/gateway-api/manifests/*",
+    "multimodal-data-platform/data-storage/geojson/united_states.geojson",
     "physical-ai/robotics/simulation/mujoco-unreal/renderer/Source/.*\\.h$"
   ]
 }
