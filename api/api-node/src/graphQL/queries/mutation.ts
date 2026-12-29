@@ -1,3 +1,4 @@
+import { finished } from 'node:stream/promises';
 import { GraphQLID, GraphQLNonNull, GraphQLObjectType, GraphQLString } from 'graphql';
 import GraphQLUpload from 'graphql-upload/GraphQLUpload.mjs';
 import formatUser from '../../dataSources/postgres/utils/formatUser.js';
@@ -42,7 +43,9 @@ const mutation = new GraphQLObjectType({
       },
       resolve: async (parentValue, args) => {
         const { file } = args;
-        const { filename } = await file;
+        const { filename, createReadStream } = await file;
+        // Read the whole file, so that one over the size limit fails
+        await finished(createReadStream().resume());
         return { name: filename };
       },
     },

@@ -3,7 +3,7 @@ import * as Sentry from '@sentry/node';
 import Fastify, { type FastifyBaseLogger, LogController } from 'fastify';
 import config from './config.js';
 import handleError from './error/controllers/handleError.js';
-import handleGraphQL from './graphQL/controllers/handleGraphQL.js';
+import graphQLRoutes from './graphQL/routes/graphQLRoutes.js';
 import incomingRequestCounterPlugin from './log/plugins/incomingRequestCounterPlugin.js';
 import networkErrorLoggingPlugin from './log/plugins/networkErrorLoggingPlugin.js';
 import reportToPlugin from './log/plugins/reportToPlugin.js';
@@ -34,7 +34,7 @@ app.register(helmetPlugin);
 app.register(requestIDPlugin);
 app.register(responseTimePlugin);
 app.register(rateLimitPlugin, { redis });
-app.all('/graphql', handleGraphQL);
+app.register(graphQLRoutes);
 app.register(apiRoutes, { prefix: '/api' });
 
 export default app;
