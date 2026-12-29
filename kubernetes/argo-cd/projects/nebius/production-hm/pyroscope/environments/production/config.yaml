@@ -2,4 +2,4 @@
 environment: production
 # https://artifacthub.io/packages/helm/grafana/pyroscope
 # renovate: datasource=helm depName=pyroscope registryUrl=https://grafana.github.io/helm-charts
-helmChartVersion: 1.18.1
+helmChartVersion: 1.21.0
