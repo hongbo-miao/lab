@@ -10,7 +10,7 @@ check:
 # Try the server in the browser
 dev:
     cargo build
-    npx @modelcontextprotocol/inspector target/debug/model-context-protocol
+    pnpm dlx @modelcontextprotocol/inspector target/debug/model-context-protocol
 
 test:
     cargo test --all-features
