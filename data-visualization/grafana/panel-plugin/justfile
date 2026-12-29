@@ -1,32 +1,32 @@
 update-lock-file:
-    npm install --package-lock-only
+    pnpm install --lockfile-only
 
 install-dependencies:
-    npm install
+    pnpm install
 
 install-playwright-browser:
-    npx playwright install chromium --with-deps
+    pnpm exec playwright install chromium --with-deps
 
 dev:
-    npm run dev
+    pnpm run dev
 
 dev-grafana:
-    npm run dev-grafana
+    pnpm run dev-grafana
 
 test:
-    npm run test
+    pnpm run test
 
 end-to-end-test:
-    npm run end-to-end-test
+    pnpm run end-to-end-test
 
 end-to-end-test-report:
-    npm run end-to-end-test-report
+    pnpm run end-to-end-test-report
 
 lint-javascript:
-    npm run lint-javascript
+    pnpm run lint-javascript
 
 lint-javascript-fix:
-    npm run lint-javascript-fix
+    pnpm run lint-javascript-fix
 
 static-type-check-typescript:
-    npm run static-type-check-typescript
+    pnpm run static-type-check-typescript
