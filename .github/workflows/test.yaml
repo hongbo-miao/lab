@@ -496,7 +496,7 @@ jobs:
             ffi-rust-calculator:
               - 'api/foreign-function-interface/ffi-rust-calculator/**'
             fine-tune-whisper:
-              - 'audio/automatic-speech-recognition-fine-tuning/fine-tune-whisper/**'
+              - 'voice-ai/automatic-speech-recognition-fine-tuning/fine-tune-whisper/**'
             flow-matching:
               - 'generative-model/flow-matching/**'
             gaussian-splatting:
@@ -554,13 +554,13 @@ jobs:
             hm-deepspeed:
               - 'large-language-model/pre-training/training-optimization/hm-deepspeed/**'
             hm-diart:
-              - 'audio/speaker-diarization/hm-diart/**'
+              - 'voice-ai/speaker-diarization/hm-diart/**'
             hm-docling:
               - 'multimodal-data-platform/data-extraction/hm-docling/**'
             hm-deepeval:
               - 'large-language-model/evaluation/hm-deepeval/**'
             hm-faster-whisper:
-              - 'audio/automatic-speech-recognition-inference/hm-faster-whisper/**'
+              - 'voice-ai/automatic-speech-recognition-inference/hm-faster-whisper/**'
             hm-firecrawl:
               - 'multimodal-data-platform/data-crawling/hm-firecrawl/**'
             hm-flax:
@@ -580,7 +580,7 @@ jobs:
             hm-jax:
               - 'high-performance-computing/hm-jax/**'
             hm-jiwer:
-              - 'audio/automatic-speech-recognition-evaluation/hm-jiwer/**'
+              - 'voice-ai/automatic-speech-recognition-evaluation/hm-jiwer/**'
             hm-kafka-iot-kafka-connect:
               - 'multimodal-data-platform/data-processing/kafka/kafka-connect-cluster/iot-kafka-connect/**'
             hm-kafka-logging-kafka-connect:
@@ -594,7 +594,7 @@ jobs:
             kubeflow-classify-mnist:
               - 'machine-learning/kubeflow/pipelines/classify-mnist/**'
             hm-librosa:
-              - 'audio/audio-signal-analysis/hm-librosa/**'
+              - 'voice-ai/audio-signal-analysis/hm-librosa/**'
             hm-lightgbm:
               - 'ensemble-learning/boosting/hm-lightgbm/**'
             langgraph-chat-pdf:
@@ -708,7 +708,7 @@ jobs:
             specforge:
               - 'large-language-model/inference/speculative-decoding/specforge/**'
             hm-silero-vad:
-              - 'audio/voice-activity-detection/hm-silero-vad/**'
+              - 'voice-ai/voice-activity-detection/hm-silero-vad/**'
             hm-skypilot:
               - 'cloud-computing/hm-skypilot/**'
             streamlit-live-line-chart:
@@ -720,7 +720,7 @@ jobs:
             hm-swift:
               - 'large-language-model/post-training/fine-tuning/hm-swift/**'
             hm-text-processing-rs:
-              - 'audio/inverse-text-normalization/hm-text-processing-rs/**'
+              - 'voice-ai/inverse-text-normalization/hm-text-processing-rs/**'
             hm-tinker:
               - 'large-language-model/post-training/fine-tuning/hm-tinker/**'
             hm-transformers:
@@ -730,7 +730,7 @@ jobs:
             hm-unsloth:
               - 'large-language-model/post-training/fine-tuning/hm-unsloth/**'
             hm-whisperx:
-              - 'audio/automatic-speech-recognition-inference/hm-whisperx/**'
+              - 'voice-ai/automatic-speech-recognition-inference/hm-whisperx/**'
             hm-xgboost:
               - 'ensemble-learning/boosting/hm-xgboost/**'
             hm-xxhash:
@@ -754,7 +754,7 @@ jobs:
             kafka-rust-zeromq-kafka-bridge:
               - 'multimodal-data-platform/data-processing/kafka/kafka-client/kafka-rust/zeromq-kafka-bridge/**'
             livekit-web:
-              - 'video/media-streaming-server/livekit/web/**'
+              - 'multimodal-data-platform/media-streaming/livekit/web/**'
               - '.oxfmtrc.json'
               - '.config/oxlint.config.ts'
             kafka-sticky-telemetry-stream-publisher:
@@ -793,7 +793,7 @@ jobs:
               - 'physical-ai/robotics/simulation/mujoco-unreal/client/**'
               - 'physical-ai/robotics/simulation/mujoco-unreal/schemas/**'
             multimedia-publisher:
-              - 'video/media-streaming-server/livekit/multimedia-publisher/**'
+              - 'multimodal-data-platform/media-streaming/livekit/multimedia-publisher/**'
             national-instruments-hm-pyvisa:
               - 'hardware-in-the-loop/national-instruments/hm-pyvisa/**'
             national-instruments-hm-tdms:
@@ -831,9 +831,9 @@ jobs:
             nvidia-dali:
               - 'machine-learning/nvidia-dali/**'
             nvidia-nemo:
-              - 'audio/automatic-speech-recognition-inference/nvidia-nemo/**'
+              - 'voice-ai/automatic-speech-recognition-inference/nvidia-nemo/**'
             qwen3-asr:
-              - 'audio/automatic-speech-recognition-inference/qwen3-asr/**'
+              - 'voice-ai/automatic-speech-recognition-inference/qwen3-asr/**'
             open-clip:
               - 'embedding/open-clip/**'
             openvla:
@@ -903,7 +903,7 @@ jobs:
             relate:
               - 'multimodal-data-platform/data-storage/relate/**'
             rnnoise-vad:
-              - 'audio/voice-activity-detection/rnnoise-vad/**'
+              - 'voice-ai/voice-activity-detection/rnnoise-vad/**'
             robot-operating-system:
               - 'physical-ai/robotics/robot-operating-system/**'
             robot-simulators-genesis-world:
@@ -934,7 +934,7 @@ jobs:
             streaming-computer-use:
               - 'agent/computer-use-agent/streaming-computer-use/**'
             streaming-sortformer-diarizer:
-              - 'audio/speaker-diarization/streaming-sortformer-diarizer/**'
+              - 'voice-ai/speaker-diarization/streaming-sortformer-diarizer/**'
             super-mario-bros:
               - 'reinforcement-learning/super-mario-bros/**'
             supervised-fine-tuning-low-rank-adaptation:
@@ -954,7 +954,7 @@ jobs:
             temporal-api-server:
               - 'multimodal-data-platform/data-orchestration/temporal/api-server/**'
             torchaudio-squim:
-              - 'audio/speech-quality-assessment/torchaudio-squim/**'
+              - 'voice-ai/speech-quality-assessment/torchaudio-squim/**'
             towel-folding:
               - 'physical-ai/robotics/towel-folding/**'
             traefik:
@@ -985,7 +985,7 @@ jobs:
               - 'web/.dockerignore'
               - 'web/server/**'
             webrtc-vad:
-              - 'audio/voice-activity-detection/webrtc-vad/**'
+              - 'voice-ai/voice-activity-detection/webrtc-vad/**'
             windows-calculator:
               - 'operating-system/windows/calculator/**'
             x-plane-rest-api:

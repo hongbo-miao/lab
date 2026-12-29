@@ -298,7 +298,6 @@ lint-rust-rustfmt:
     cd agent/real-time-ai-agent/agent && just lint-rust-rustfmt
     cd api/api-rust && just lint-rust-rustfmt
     cd api/foreign-function-interface/ffi-rust-calculator && just lint-rust-rustfmt
-    cd audio/inverse-text-normalization/hm-text-processing-rs && just lint-rust-rustfmt
     cd multimodal-data-platform/data-processing/convert-robot-data-to-lance/recording-lance && just lint-rust-rustfmt
     cd multimodal-data-platform/data-processing/kafka/kafka-client/kafka-rust/proto-consumer && just lint-rust-rustfmt
     cd multimodal-data-platform/data-processing/kafka/kafka-client/kafka-rust/proto-consumer && just lint-rust-rustfmt
@@ -321,12 +320,13 @@ lint-rust-rustfmt:
     cd multimodal-data-platform/data-transport/dust-dds/dust-dds-subscriber && just lint-rust-rustfmt
     cd multimodal-data-platform/data-visualization/iads/iads-rtstation/iads-data-producer && just lint-rust-rustfmt
     cd multimodal-data-platform/data-visualization/iads/iads-rtstation/zeromq-iads-bridge && just lint-rust-rustfmt
+    cd multimodal-data-platform/media-streaming/livekit/multimedia-publisher && just lint-rust-rustfmt
     cd embedded-system/embassy-stm32 && just lint-rust-rustfmt
     cd network/udp/udp-receiver && just lint-rust-rustfmt
     cd network/udp/udp-sender && just lint-rust-rustfmt
     cd operating-system/windows/calculator && just lint-rust-rustfmt
     cd system-tool/bazel && just lint-rust-rustfmt
-    cd video/media-streaming-server/livekit/multimedia-publisher && just lint-rust-rustfmt
+    cd voice-ai/inverse-text-normalization/hm-text-processing-rs && just lint-rust-rustfmt
     cd web/server && just lint-rust-rustfmt
     cd wireless/software-defined-radio/radio-streamer && just lint-rust-rustfmt
 
@@ -335,7 +335,6 @@ lint-rust-rustfmt-fix:
     cd multimodal-data-platform/data-orchestration/argo-workflows/cycle-counter && just lint-rust-rustfmt-fix
     cd api/api-rust && just lint-rust-rustfmt-fix
     cd api/foreign-function-interface/ffi-rust-calculator && just lint-rust-rustfmt-fix
-    cd audio/inverse-text-normalization/hm-text-processing-rs && just lint-rust-rustfmt-fix
     cd multimodal-data-platform/data-processing/convert-robot-data-to-lance/recording-lance && just lint-rust-rustfmt-fix
     cd multimodal-data-platform/data-processing/kafka/kafka-client/kafka-rust/proto-consumer && just lint-rust-rustfmt-fix
     cd multimodal-data-platform/data-processing/kafka/kafka-client/kafka-rust/proto-consumer && just lint-rust-rustfmt-fix
@@ -355,11 +354,12 @@ lint-rust-rustfmt-fix:
     cd multimodal-data-platform/data-transport/dust-dds/dust-dds-subscriber && just lint-rust-rustfmt-fix
     cd multimodal-data-platform/data-visualization/iads/iads-rtstation/iads-data-producer && just lint-rust-rustfmt-fix
     cd multimodal-data-platform/data-visualization/iads/iads-rtstation/zeromq-iads-bridge && just lint-rust-rustfmt-fix
+    cd multimodal-data-platform/media-streaming/livekit/multimedia-publisher && just lint-rust-rustfmt-fix
     cd embedded-system/embassy-stm32 && just lint-rust-rustfmt-fix
     cd network/udp/udp-receiver && just lint-rust-rustfmt-fix
     cd network/udp/udp-sender && just lint-rust-rustfmt-fix
     cd operating-system/windows/calculator && just lint-rust-rustfmt-fix
-    cd video/media-streaming-server/livekit/multimedia-publisher && just lint-rust-rustfmt-fix
+    cd voice-ai/inverse-text-normalization/hm-text-processing-rs && just lint-rust-rustfmt-fix
     cd web/server && just lint-rust-rustfmt-fix
     cd wireless/software-defined-radio/radio-streamer && just lint-rust-rustfmt-fix
 
@@ -368,7 +368,6 @@ lint-rust-clippy:
     cd multimodal-data-platform/data-orchestration/argo-workflows/cycle-counter && just lint-rust-clippy
     cd api/api-rust && just lint-rust-clippy
     cd api/foreign-function-interface/ffi-rust-calculator && just lint-rust-clippy
-    cd audio/inverse-text-normalization/hm-text-processing-rs && just lint-rust-clippy
     cd multimodal-data-platform/data-processing/convert-robot-data-to-lance/recording-lance && just lint-rust-clippy
     cd multimodal-data-platform/data-processing/kafka/kafka-client/kafka-rust/proto-consumer && just lint-rust-clippy
     cd multimodal-data-platform/data-processing/kafka/kafka-client/kafka-rust/proto-consumer && just lint-rust-clippy
@@ -388,11 +387,12 @@ lint-rust-clippy:
     cd multimodal-data-platform/data-transport/dust-dds/dust-dds-subscriber && just lint-rust-clippy
     cd multimodal-data-platform/data-visualization/iads/iads-rtstation/iads-data-producer && just lint-rust-clippy
     cd multimodal-data-platform/data-visualization/iads/iads-rtstation/zeromq-iads-bridge && just lint-rust-clippy
+    cd multimodal-data-platform/media-streaming/livekit/multimedia-publisher && just lint-rust-clippy
     cd embedded-system/embassy-stm32 && just lint-rust-clippy
     cd network/udp/udp-receiver && just lint-rust-clippy
     cd network/udp/udp-sender && just lint-rust-clippy
     cd operating-system/windows/calculator && just lint-rust-clippy
-    cd video/media-streaming-server/livekit/multimedia-publisher && just lint-rust-clippy
+    cd voice-ai/inverse-text-normalization/hm-text-processing-rs && just lint-rust-clippy
     cd web/server && just lint-rust-clippy
     cd wireless/software-defined-radio/radio-streamer && just lint-rust-clippy
 
@@ -401,7 +401,6 @@ lint-rust-clippy-fix:
     cd multimodal-data-platform/data-orchestration/argo-workflows/cycle-counter && just lint-rust-clippy-fix
     cd api/api-rust && just lint-rust-clippy-fix
     cd api/foreign-function-interface/ffi-rust-calculator && just lint-rust-clippy-fix
-    cd audio/inverse-text-normalization/hm-text-processing-rs && just lint-rust-clippy-fix
     cd multimodal-data-platform/data-processing/convert-robot-data-to-lance/recording-lance && just lint-rust-clippy-fix
     cd multimodal-data-platform/data-processing/kafka/kafka-client/kafka-rust/proto-consumer && just lint-rust-clippy-fix
     cd multimodal-data-platform/data-processing/kafka/kafka-client/kafka-rust/proto-consumer && just lint-rust-clippy-fix
@@ -421,11 +420,12 @@ lint-rust-clippy-fix:
     cd multimodal-data-platform/data-transport/dust-dds/dust-dds-subscriber && just lint-rust-clippy-fix
     cd multimodal-data-platform/data-visualization/iads/iads-rtstation/iads-data-producer && just lint-rust-clippy-fix
     cd multimodal-data-platform/data-visualization/iads/iads-rtstation/zeromq-iads-bridge && just lint-rust-clippy-fix
+    cd multimodal-data-platform/media-streaming/livekit/multimedia-publisher && just lint-rust-clippy-fix
     cd embedded-system/embassy-stm32 && just lint-rust-clippy-fix
     cd network/udp/udp-receiver && just lint-rust-clippy-fix
     cd network/udp/udp-sender && just lint-rust-clippy-fix
     cd operating-system/windows/calculator && just lint-rust-clippy-fix
-    cd video/media-streaming-server/livekit/multimedia-publisher && just lint-rust-clippy-fix
+    cd voice-ai/inverse-text-normalization/hm-text-processing-rs && just lint-rust-clippy-fix
     cd web/server && just lint-rust-clippy-fix
     cd wireless/software-defined-radio/radio-streamer && just lint-rust-clippy-fix
 
@@ -573,19 +573,6 @@ static-type-check-python:
     uv run poe static-type-check-python --project=api/api-python
     uv run poe static-type-check-python --project=api/api-rust/scripts
     uv run poe static-type-check-python --project=api/load-testing/hm-locust
-    uv run poe static-type-check-python --project=audio/audio-signal-analysis/hm-librosa
-    uv run poe static-type-check-python --project=audio/automatic-speech-recognition-evaluation/hm-jiwer
-    uv run poe static-type-check-python --project=audio/automatic-speech-recognition-fine-tuning/fine-tune-whisper
-    uv run poe static-type-check-python --project=audio/automatic-speech-recognition-inference/hm-faster-whisper
-    uv run poe static-type-check-python --project=audio/automatic-speech-recognition-inference/hm-whisperx
-    uv run poe static-type-check-python --project=audio/automatic-speech-recognition-inference/nvidia-nemo
-    uv run poe static-type-check-python --project=audio/automatic-speech-recognition-inference/qwen3-asr
-    uv run poe static-type-check-python --project=audio/speaker-diarization/hm-diart
-    uv run poe static-type-check-python --project=audio/speaker-diarization/streaming-sortformer-diarizer
-    uv run poe static-type-check-python --project=audio/speech-quality-assessment/torchaudio-squim
-    uv run poe static-type-check-python --project=audio/voice-activity-detection/hm-silero-vad
-    uv run poe static-type-check-python --project=audio/voice-activity-detection/rnnoise-vad
-    uv run poe static-type-check-python --project=audio/voice-activity-detection/webrtc-vad
     uv run poe static-type-check-python --project=cloud-computing/ray/applications/calculate
     uv run poe static-type-check-python --project=cloud-computing/ray/applications/process-flight-data
     uv run poe static-type-check-python --project=cloud-computing/ray/hm-ray
@@ -767,6 +754,19 @@ static-type-check-python:
     uv run poe static-type-check-python --project=system-tool/hm-xxhash
     uv run poe static-type-check-python --project=tokenization/byte-pair-encoding
     uv run poe static-type-check-python --project=vision-language-model/qwen-vl
+    uv run poe static-type-check-python --project=voice-ai/audio-signal-analysis/hm-librosa
+    uv run poe static-type-check-python --project=voice-ai/automatic-speech-recognition-evaluation/hm-jiwer
+    uv run poe static-type-check-python --project=voice-ai/automatic-speech-recognition-fine-tuning/fine-tune-whisper
+    uv run poe static-type-check-python --project=voice-ai/automatic-speech-recognition-inference/hm-faster-whisper
+    uv run poe static-type-check-python --project=voice-ai/automatic-speech-recognition-inference/hm-whisperx
+    uv run poe static-type-check-python --project=voice-ai/automatic-speech-recognition-inference/nvidia-nemo
+    uv run poe static-type-check-python --project=voice-ai/automatic-speech-recognition-inference/qwen3-asr
+    uv run poe static-type-check-python --project=voice-ai/speaker-diarization/hm-diart
+    uv run poe static-type-check-python --project=voice-ai/speaker-diarization/streaming-sortformer-diarizer
+    uv run poe static-type-check-python --project=voice-ai/speech-quality-assessment/torchaudio-squim
+    uv run poe static-type-check-python --project=voice-ai/voice-activity-detection/hm-silero-vad
+    uv run poe static-type-check-python --project=voice-ai/voice-activity-detection/rnnoise-vad
+    uv run poe static-type-check-python --project=voice-ai/voice-activity-detection/webrtc-vad
     uv run poe static-type-check-python --project=wireless/software-defined-radio/gnu-radio-receiver
     uv run poe static-type-check-python --project=wireless/software-defined-radio/limesdr-transceiver
 
