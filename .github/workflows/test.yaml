@@ -1524,6 +1524,7 @@ jobs:
             --env=OUTPUT_APP_MANIFESTS=true \
             dagandersen/argocd-diff-preview:v0.2.20
       - name: Lint rendered manifests
+        if: ${{ hashFiles('output/target/*.yaml') != '' }}
         run: |
           docker run \
             --rm \
