@@ -177,8 +177,17 @@ Some experiments go beyond what's practical in production. Take what works for y
 - **Ray** - Distributed computing framework
 - **SkyPilot** - Sky computing
 - **Volcano** - Kubernetes batch scheduling system
-- **Kubeflow** - Machine learning orchestration, experiment tracking, model registry, model serving
 - **NVIDIA Triton Inference Server** - Inference server
+
+### machine learning operations (MLOps)
+
+- **DVC** - Data version control
+- **Feast** - Feature store
+- **Kubeflow** - Machine learning orchestration, experiment tracking, model registry, model serving
+- **Metaflow** - Machine learning orchestration
+- **TensorBoard** - Experiment tracking and visualization
+- **MLflow** - Experiment tracking, model registry, model deployment
+- **Weights & Biases** - Experiment tracking, model registry
 
 ### infrastructure as code and automation
 
@@ -292,17 +301,8 @@ Some experiments go beyond what's practical in production. Take what works for y
 - **OGB** - Open graph benchmark
 - **NVIDIA Data Loading Library (DALI)** - GPU-accelerated data loading and preprocessing pipeline
 - **NVIDIA Modulus** - Physics-informed machine learning framework
-
-### machine learning operations (MLOps)
-
 - **Optuna** - Hyperparameter optimization framework
 - **hydra-zen** - Pythonic configuration management built on Hydra
-- **DVC** - Data version control
-- **Feast** - Feature store
-- **Metaflow** - Machine learning orchestration
-- **TensorBoard** - Experiment tracking and visualization
-- **MLflow** - Experiment tracking, model registry, model deployment
-- **Weights & Biases** - Experiment tracking, model registry
 
 ### reinforcement learning (RL)
 

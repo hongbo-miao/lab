@@ -572,8 +572,11 @@ static-type-check-python:
     uv run poe static-type-check-python --project=agent/robot-use-agent/hm-uni-robot-agent
     uv run poe static-type-check-python --project=ai-infrastructure/cloud-platform/aws/amazon-sagemaker/pytorch-mnist
     uv run poe static-type-check-python --project=ai-infrastructure/cloud-platform/aws/aws-parallelcluster/pcluster
-    uv run poe static-type-check-python --project=ai-infrastructure/kubeflow/pipelines/calculate
-    uv run poe static-type-check-python --project=ai-infrastructure/kubeflow/pipelines/classify-mnist
+    uv run poe static-type-check-python --project=ai-infrastructure/mlops/feature-store
+    uv run poe static-type-check-python --project=ai-infrastructure/mlops/kubeflow/pipelines/calculate
+    uv run poe static-type-check-python --project=ai-infrastructure/mlops/kubeflow/pipelines/classify-mnist
+    uv run poe static-type-check-python --project=ai-infrastructure/mlops/metaflow/flows/greet
+    uv run poe static-type-check-python --project=ai-infrastructure/mlops/mlflow/experiments/classify-mnist
     uv run poe static-type-check-python --project=ai-infrastructure/nvidia-triton-inference-server/amazon-sagemaker-triton-resnet-50/deploy
     uv run poe static-type-check-python --project=ai-infrastructure/nvidia-triton-inference-server/amazon-sagemaker-triton-resnet-50/infer
     uv run poe static-type-check-python --project=ai-infrastructure/ray/applications/calculate
@@ -626,7 +629,6 @@ static-type-check-python:
     uv run poe static-type-check-python --project=machine-learning/ensemble-learning/boosting/hm-lightgbm
     uv run poe static-type-check-python --project=machine-learning/ensemble-learning/boosting/hm-xgboost
     uv run poe static-type-check-python --project=machine-learning/evolutionary-algorithm/genetic-algorithm
-    uv run poe static-type-check-python --project=machine-learning/feature-store
     uv run poe static-type-check-python --project=machine-learning/gradio/applications/classify-image
     uv run poe static-type-check-python --project=machine-learning/graph-neural-network
     uv run poe static-type-check-python --project=machine-learning/hm-cuml
@@ -635,8 +637,6 @@ static-type-check-python:
     uv run poe static-type-check-python --project=machine-learning/hyperparameter-optimization/hm-optuna
     uv run poe static-type-check-python --project=machine-learning/knowledge-distillation
     uv run poe static-type-check-python --project=machine-learning/liquid-neural-network
-    uv run poe static-type-check-python --project=machine-learning/metaflow/flows/greet
-    uv run poe static-type-check-python --project=machine-learning/mlflow/experiments/classify-mnist
     uv run poe static-type-check-python --project=machine-learning/named-entity-recognition/bert
     uv run poe static-type-check-python --project=machine-learning/named-entity-recognition/hm-gliner
     uv run poe static-type-check-python --project=machine-learning/neural-forecasting/forecast-air-passenger-number
