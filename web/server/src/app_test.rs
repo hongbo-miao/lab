@@ -1,8 +1,10 @@
 use std::path::Path;
 
 use axum_test::TestServer;
+use opentelemetry::trace::TracerProvider;
 use opentelemetry_sdk::metrics::data::{AggregatedMetrics, MetricData, ResourceMetrics};
 use opentelemetry_sdk::metrics::{InMemoryMetricExporter, SdkMeterProvider};
+use opentelemetry_sdk::trace::SdkTracerProvider;
 
 use crate::app::create_app;
 use crate::shared::metrics::types::request_metrics::RequestMetrics;
@@ -18,7 +20,8 @@ fn create_server(meter_provider: &SdkMeterProvider) -> TestServer {
     std::fs::write(public_path.join("robots.txt"), "User-agent: *").unwrap();
     std::fs::write(public_path.join("assets/index.js"), "").unwrap();
     let request_metrics = RequestMetrics::new(meter_provider);
-    TestServer::new(create_app(Path::new(&public_path), request_metrics).unwrap())
+    let tracer = SdkTracerProvider::default().tracer("test");
+    TestServer::new(create_app(Path::new(&public_path), request_metrics, tracer).unwrap())
 }
 
 #[tokio::test]
