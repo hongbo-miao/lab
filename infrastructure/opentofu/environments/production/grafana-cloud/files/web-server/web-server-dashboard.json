@@ -1362,6 +1362,35 @@
           "limit": 100
         }
       ]
+    },
+    {
+      "id": 20,
+      "type": "flamegraph",
+      "title": "CPU profile",
+      "description": "Where the server spends its CPU time. A wider bar means more time",
+      "datasource": {
+        "type": "grafana-pyroscope-datasource",
+        "uid": "grafanacloud-profiles"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 66,
+        "w": 24,
+        "h": 16
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "grafana-pyroscope-datasource",
+            "uid": "grafanacloud-profiles"
+          },
+          "refId": "A",
+          "queryType": "profile",
+          "profileTypeId": "process_cpu:cpu:nanoseconds:cpu:nanoseconds",
+          "labelSelector": "{service_name=\"hongbomiao-com-web-server\"}",
+          "groupBy": []
+        }
+      ]
     }
   ]
 }
