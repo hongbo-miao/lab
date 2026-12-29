@@ -1505,7 +1505,7 @@ jobs:
           BASE_BRANCH: ${{ github.base_ref }}
           TARGET_BRANCH: refs/pull/${{ github.event.pull_request.number }}/merge
         run: |
-          applications=$(git -C pull-request diff --name-only HEAD^1 -- kubernetes/argo-cd/projects | cut --delimiter=/ --fields=1-6 | sort --unique | paste --serial --delimiters='|')
+          applications=$(git -C pull-request diff --name-only HEAD^1 HEAD -- kubernetes/argo-cd/projects | cut --delimiter=/ --fields=1-6 | sort --unique | paste --serial --delimiters='|')
           # The default Redis registry limits downloads from GitHub runners
           mkdir argocd-config output
           printf 'redis: {image: {repository: docker.io/library/redis}}\nconfigs: {params: {reposerver.allow.oob.symlinks: true}}\n' > argocd-config/values.yaml
