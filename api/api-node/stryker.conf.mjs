@@ -4,7 +4,8 @@
  * @type {import('@stryker-mutator/api/core').PartialStrykerOptions}
  */
 export default {
-  packageManager: 'npm',
+  packageManager: 'pnpm',
+  plugins: ['@stryker-mutator/jest-runner'],
   reporters: ['html', 'clear-text', 'progress', 'dashboard'],
   testRunner: 'jest',
   coverageAnalysis: 'perTest',

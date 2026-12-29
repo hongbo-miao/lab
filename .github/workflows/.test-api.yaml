@@ -189,20 +189,16 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Set up Node.js
-        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+      - name: Set up pnpm
+        uses: pnpm/setup@731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1 # v3.2.0
         with:
-          node-version-file: api/api-node/.node-version
-          cache: npm
-          cache-dependency-path: api/api-node/package-lock.json
-      - name: Install dependencies
-        working-directory: api/api-node
-        run: |
-          npm ci
+          working-directory: api/api-node
+          cache: true
+          require-lockfile: true
       - name: Test
         working-directory: api/api-node
         run: |
-          npm run test-coverage
+          pnpm run test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
         with:
@@ -219,22 +215,18 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Set up Node.js
-        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+      - name: Set up pnpm
+        uses: pnpm/setup@731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1 # v3.2.0
         with:
-          node-version-file: api/api-node/.node-version
-          cache: npm
-          cache-dependency-path: api/api-node/package-lock.json
-      - name: Install dependencies
-        working-directory: api/api-node
-        run: |
-          npm ci
+          working-directory: api/api-node
+          cache: true
+          require-lockfile: true
       - name: Mutation Test
         working-directory: api/api-node
         env:
           STRYKER_DASHBOARD_API_KEY: ${{ secrets.STRYKER_DASHBOARD_API_KEY }}
         run: |
-          npm run test-stryker
+          pnpm run test-stryker
 
   api-python-test:
     name: API - Python | Test

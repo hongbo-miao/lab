@@ -1,0 +1,8 @@
+---
+allowBuilds:
+  '@parcel/watcher': false
+  '@swc/core': false
+  bcrypt: false
+  fsevents: false
+engineStrict: true
+saveExact: true
