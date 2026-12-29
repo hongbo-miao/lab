@@ -2,10 +2,11 @@ FROM docker.io/node:26.15.1-trixie-slim AS base
 WORKDIR /usr/src/app
 
 FROM base AS builder
-COPY ["package.json", "package-lock.json", ".npmrc", "./"]
-RUN npm ci
+COPY --from=ghcr.io/pnpm/pnpm:12.30.1 /opt/pnpm/pnpm /usr/local/bin/
+COPY ["package.json", "pnpm-lock.yaml", "pnpm-workspace.yaml", "./"]
+RUN pnpm install --frozen-lockfile
 COPY . .
-RUN npm run build
+RUN pnpm run build
 
 FROM docker.io/nginx:1.31.11-alpine-slim AS release
 COPY --from=builder /usr/src/app/dist /usr/share/nginx/html
