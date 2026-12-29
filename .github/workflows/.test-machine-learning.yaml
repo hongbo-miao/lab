@@ -12,25 +12,7 @@ name: . Test Machine Learning
       actor-critic-algorithm:
         required: true
         type: boolean
-      alpamayo-1:
-        required: true
-        type: boolean
-      amazon-sagemaker-triton-resnet-50-deploy:
-        required: true
-        type: boolean
-      amazon-sagemaker-triton-resnet-50-infer:
-        required: true
-        type: boolean
-      automatic-mixed-precision:
-        required: true
-        type: boolean
       bert:
-        required: true
-        type: boolean
-      byte-pair-encoding:
-        required: true
-        type: boolean
-      convert-modern-bert-to-core-ml:
         required: true
         type: boolean
       convolutional-neural-network:
@@ -39,19 +21,13 @@ name: . Test Machine Learning
       core-ml-tools:
         required: true
         type: boolean
-      dense-transformer:
-        required: true
-        type: boolean
-      direct-preference-optimization-low-rank-adaptation:
-        required: true
-        type: boolean
       feature-store:
         required: true
         type: boolean
       flow-matching:
         required: true
         type: boolean
-      gemma:
+      genetic-algorithm:
         required: true
         type: boolean
       gradio-classify-image:
@@ -60,13 +36,7 @@ name: . Test Machine Learning
       graph-neural-network:
         required: true
         type: boolean
-      group-relative-policy-optimization-low-rank-adaptation:
-        required: true
-        type: boolean
       hm-autogluon:
-        required: true
-        type: boolean
-      hm-axolotl:
         required: true
         type: boolean
       hm-catboost:
@@ -75,40 +45,19 @@ name: . Test Machine Learning
       hm-cuml:
         required: true
         type: boolean
-      hm-deepeval:
-        required: true
-        type: boolean
-      hm-deepspeed:
-        required: true
-        type: boolean
       hm-flax:
         required: true
         type: boolean
       hm-gliner:
         required: true
         type: boolean
+      hm-hydra-zen:
+        required: true
+        type: boolean
       hm-imagebind:
         required: true
         type: boolean
-      kubeflow-calculate:
-        required: true
-        type: boolean
-      kubeflow-classify-mnist:
-        required: true
-        type: boolean
       hm-lightgbm:
-        required: true
-        type: boolean
-      langgraph-chat-pdf:
-        required: true
-        type: boolean
-      llama-index-chat-pdf:
-        required: true
-        type: boolean
-      metaflow-greet:
-        required: true
-        type: boolean
-      hm-mlx-lm:
         required: true
         type: boolean
       hm-model2vec:
@@ -117,46 +66,10 @@ name: . Test Machine Learning
       hm-nvidia-modulus:
         required: true
         type: boolean
-      hm-openpi:
-        required: true
-        type: boolean
-      hm-optimum:
-        required: true
-        type: boolean
       hm-optuna:
         required: true
         type: boolean
-      hm-hydra-zen:
-        required: true
-        type: boolean
-      mlflow-classify-mnist:
-        required: true
-        type: boolean
       hm-scikit-learn:
-        required: true
-        type: boolean
-      hm-sglang:
-        required: true
-        type: boolean
-      llama-factory:
-        required: true
-        type: boolean
-      pydantic-ai-chat-pdf:
-        required: true
-        type: boolean
-      specforge:
-        required: true
-        type: boolean
-      hm-swift:
-        required: true
-        type: boolean
-      hm-tinker:
-        required: true
-        type: boolean
-      hm-transformers:
-        required: true
-        type: boolean
-      hm-unsloth:
         required: true
         type: boolean
       hm-xgboost:
@@ -165,25 +78,16 @@ name: . Test Machine Learning
       knowledge-distillation:
         required: true
         type: boolean
-      kv-caching:
-        required: true
-        type: boolean
       liquid-neural-network:
         required: true
         type: boolean
-      mamba2:
+      metaflow-greet:
         required: true
         type: boolean
-      mixture-of-experts:
-        required: true
-        type: boolean
-      modern-bert:
+      mlflow-classify-mnist:
         required: true
         type: boolean
       movie-recommendation:
-        required: true
-        type: boolean
-      neo-bert:
         required: true
         type: boolean
       neural-forecasting-forecast-air-passenger-number:
@@ -192,22 +96,10 @@ name: . Test Machine Learning
       neural-ordinary-differential-equation:
         required: true
         type: boolean
-      nvidia-cosmos:
-        required: true
-        type: boolean
       nvidia-dali:
         required: true
         type: boolean
       open-clip:
-        required: true
-        type: boolean
-      openvla:
-        required: true
-        type: boolean
-      post-training-quantization:
-        required: true
-        type: boolean
-      proximal-policy-optimization-low-rank-adaptation:
         required: true
         type: boolean
       q-learning:
@@ -216,13 +108,7 @@ name: . Test Machine Learning
       qwen-vl:
         required: true
         type: boolean
-      qwen3:
-        required: true
-        type: boolean
       rocket-landing:
-        required: true
-        type: boolean
-      speculative-decoding:
         required: true
         type: boolean
       stable-diffusion:
@@ -231,19 +117,7 @@ name: . Test Machine Learning
       super-mario-bros:
         required: true
         type: boolean
-      supervised-fine-tuning-low-rank-adaptation:
-        required: true
-        type: boolean
-      supervised-fine-tuning-quantized-low-rank-adaptation:
-        required: true
-        type: boolean
       variational-autoencoder:
-        required: true
-        type: boolean
-      vision-language-action-infer:
-        required: true
-        type: boolean
-      vision-language-action-train:
         required: true
         type: boolean
     secrets:
@@ -253,9 +127,9 @@ name: . Test Machine Learning
         required: true
 
 jobs:
-  amazon-sagemaker-triton-resnet-50-deploy-test:
-    name: Amazon SageMaker Triton ResNet 50 (Deploy) | Test
-    if: ${{ inputs.workflow || inputs.amazon-sagemaker-triton-resnet-50-deploy }}
+  imagebind-test:
+    name: ImageBind | Test
+    if: ${{ inputs.workflow || inputs.hm-imagebind }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -269,13 +143,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: ai-infrastructure/nvidia-triton-inference-server/amazon-sagemaker-triton-resnet-50/deploy/.python-version
+          python-version-file: embedding/hm-imagebind/.python-version
       - name: Install dependencies
-        working-directory: ai-infrastructure/nvidia-triton-inference-server/amazon-sagemaker-triton-resnet-50/deploy
+        working-directory: embedding/hm-imagebind
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: ai-infrastructure/nvidia-triton-inference-server/amazon-sagemaker-triton-resnet-50/deploy
+        working-directory: embedding/hm-imagebind
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -283,736 +157,7 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: ai-infrastructure/nvidia-triton-inference-server/amazon-sagemaker-triton-resnet-50/deploy
-          flags: ${{ github.job }}
-
-  amazon-sagemaker-triton-resnet-50-infer-test:
-    name: Amazon SageMaker Triton ResNet 50 (Infer) | Test
-    if: ${{ inputs.workflow || inputs.amazon-sagemaker-triton-resnet-50-infer }}
-    runs-on: ubuntu-26.04-arm
-    timeout-minutes: 30
-    steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Install uv
-        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
-        with:
-          version: 0.14.0
-          enable-cache: false
-      - name: Set up Python
-        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
-        with:
-          python-version-file: ai-infrastructure/nvidia-triton-inference-server/amazon-sagemaker-triton-resnet-50/infer/.python-version
-      - name: Install dependencies
-        working-directory: ai-infrastructure/nvidia-triton-inference-server/amazon-sagemaker-triton-resnet-50/infer
-        run: |
-          uv sync --locked --dev
-      - name: Test
-        working-directory: ai-infrastructure/nvidia-triton-inference-server/amazon-sagemaker-triton-resnet-50/infer
-        run: |
-          uv run --locked poe test-coverage
-      - name: Upload coverage to Codecov
-        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
-        with:
-          token: ${{ secrets.CODECOV_TOKEN }}
-          slug: hongbo-miao/lab
-          directory: ai-infrastructure/nvidia-triton-inference-server/amazon-sagemaker-triton-resnet-50/infer
-          flags: ${{ github.job }}
-
-  scikit-learn-test:
-    name: scikit-learn | Test
-    if: ${{ inputs.workflow || inputs.hm-scikit-learn }}
-    runs-on: ubuntu-26.04-arm
-    timeout-minutes: 30
-    steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Install uv
-        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
-        with:
-          version: 0.14.0
-          enable-cache: false
-      - name: Set up Python
-        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
-        with:
-          python-version-file: machine-learning/hm-scikit-learn/.python-version
-      - name: Install dependencies
-        working-directory: machine-learning/hm-scikit-learn
-        run: |
-          uv sync --locked --dev
-      - name: Test
-        working-directory: machine-learning/hm-scikit-learn
-        run: |
-          uv run --locked poe test-coverage
-      - name: Upload coverage to Codecov
-        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
-        with:
-          token: ${{ secrets.CODECOV_TOKEN }}
-          slug: hongbo-miao/lab
-          directory: machine-learning/hm-scikit-learn
-          flags: ${{ github.job }}
-
-  xgboost-test:
-    name: XGBoost | Test
-    if: ${{ inputs.workflow || inputs.hm-xgboost }}
-    runs-on: ubuntu-26.04-arm
-    timeout-minutes: 30
-    steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Install uv
-        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
-        with:
-          version: 0.14.0
-          enable-cache: false
-      - name: Set up Python
-        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
-        with:
-          python-version-file: machine-learning/ensemble-learning/boosting/hm-xgboost/.python-version
-      - name: Install dependencies
-        working-directory: machine-learning/ensemble-learning/boosting/hm-xgboost
-        run: |
-          uv sync --locked --dev
-      - name: Test
-        working-directory: machine-learning/ensemble-learning/boosting/hm-xgboost
-        run: |
-          uv run --locked poe test-coverage
-      - name: Upload coverage to Codecov
-        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
-        with:
-          token: ${{ secrets.CODECOV_TOKEN }}
-          slug: hongbo-miao/lab
-          directory: machine-learning/ensemble-learning/boosting/hm-xgboost
-          flags: ${{ github.job }}
-
-  lightgbm-test:
-    name: LightGBM | Test
-    if: ${{ inputs.workflow || inputs.hm-lightgbm }}
-    runs-on: ubuntu-26.04-arm
-    timeout-minutes: 30
-    steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Install uv
-        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
-        with:
-          version: 0.14.0
-          enable-cache: false
-      - name: Set up Python
-        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
-        with:
-          python-version-file: machine-learning/ensemble-learning/boosting/hm-lightgbm/.python-version
-      - name: Install dependencies
-        working-directory: machine-learning/ensemble-learning/boosting/hm-lightgbm
-        run: |
-          uv sync --locked --dev
-      - name: Test
-        working-directory: machine-learning/ensemble-learning/boosting/hm-lightgbm
-        run: |
-          uv run --locked poe test-coverage
-      - name: Upload coverage to Codecov
-        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
-        with:
-          token: ${{ secrets.CODECOV_TOKEN }}
-          slug: hongbo-miao/lab
-          directory: machine-learning/ensemble-learning/boosting/hm-lightgbm
-          flags: ${{ github.job }}
-
-  catboost-test:
-    name: CatBoost | Test
-    if: ${{ inputs.workflow || inputs.hm-catboost }}
-    runs-on: ubuntu-26.04-arm
-    timeout-minutes: 30
-    steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Install uv
-        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
-        with:
-          version: 0.14.0
-          enable-cache: false
-      - name: Set up Python
-        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
-        with:
-          python-version-file: machine-learning/ensemble-learning/boosting/hm-catboost/.python-version
-      - name: Install dependencies
-        working-directory: machine-learning/ensemble-learning/boosting/hm-catboost
-        run: |
-          uv sync --locked --dev
-      - name: Test
-        working-directory: machine-learning/ensemble-learning/boosting/hm-catboost
-        run: |
-          uv run --locked poe test-coverage
-      - name: Upload coverage to Codecov
-        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
-        with:
-          token: ${{ secrets.CODECOV_TOKEN }}
-          slug: hongbo-miao/lab
-          directory: machine-learning/ensemble-learning/boosting/hm-catboost
-          flags: ${{ github.job }}
-
-  cuml-test:
-    name: cuML | Test
-    if: ${{ inputs.workflow || inputs.hm-cuml }}
-    runs-on: ubuntu-26.04-arm
-    timeout-minutes: 30
-    steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Install uv
-        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
-        with:
-          version: 0.14.0
-          enable-cache: false
-      - name: Set up Python
-        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
-        with:
-          python-version-file: machine-learning/hm-cuml/.python-version
-      - name: Install dependencies
-        working-directory: machine-learning/hm-cuml
-        run: |
-          uv sync --locked --dev
-      - name: Test
-        working-directory: machine-learning/hm-cuml
-        run: |
-          uv run --locked poe test-coverage
-      - name: Upload coverage to Codecov
-        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
-        with:
-          token: ${{ secrets.CODECOV_TOKEN }}
-          slug: hongbo-miao/lab
-          directory: machine-learning/hm-cuml
-          flags: ${{ github.job }}
-
-  gradio-classify-image-test:
-    name: Gradio (classify-image) | Test
-    if: ${{ inputs.workflow || inputs.gradio-classify-image }}
-    runs-on: ubuntu-26.04-arm
-    timeout-minutes: 30
-    steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Install uv
-        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
-        with:
-          version: 0.14.0
-          enable-cache: false
-      - name: Set up Python
-        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
-        with:
-          python-version-file: machine-learning/gradio/applications/classify-image/.python-version
-      - name: Install dependencies
-        working-directory: machine-learning/gradio/applications/classify-image
-        run: |
-          uv sync --locked --dev
-      - name: Test
-        working-directory: machine-learning/gradio/applications/classify-image
-        run: |
-          uv run --locked poe test-coverage
-      - name: Upload coverage to Codecov
-        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
-        with:
-          token: ${{ secrets.CODECOV_TOKEN }}
-          slug: hongbo-miao/lab
-          directory: machine-learning/gradio/applications/classify-image
-          flags: ${{ github.job }}
-
-  flax-test:
-    name: Flax | Test
-    if: ${{ inputs.workflow || inputs.hm-flax }}
-    runs-on: ubuntu-26.04-arm
-    timeout-minutes: 30
-    steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Install uv
-        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
-        with:
-          version: 0.14.0
-          enable-cache: false
-      - name: Set up Python
-        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
-        with:
-          python-version-file: machine-learning/hm-flax/.python-version
-      - name: Install dependencies
-        working-directory: machine-learning/hm-flax
-        run: |
-          uv sync --locked --dev
-      - name: Test
-        working-directory: machine-learning/hm-flax
-        run: |
-          uv run --locked poe test-coverage
-      - name: Upload coverage to Codecov
-        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
-        with:
-          token: ${{ secrets.CODECOV_TOKEN }}
-          slug: hongbo-miao/lab
-          directory: machine-learning/hm-flax
-          flags: ${{ github.job }}
-
-  autogluon-test:
-    name: AutoGluon | Test
-    if: ${{ inputs.workflow || inputs.hm-autogluon }}
-    runs-on: ubuntu-26.04-arm
-    timeout-minutes: 30
-    steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Install uv
-        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
-        with:
-          version: 0.14.0
-          enable-cache: false
-      - name: Set up Python
-        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
-        with:
-          python-version-file: machine-learning/hm-autogluon/.python-version
-      - name: Install dependencies
-        working-directory: machine-learning/hm-autogluon
-        run: |
-          uv sync --locked --dev
-      - name: Test
-        working-directory: machine-learning/hm-autogluon
-        run: |
-          uv run --locked poe test-coverage
-      - name: Upload coverage to Codecov
-        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
-        with:
-          token: ${{ secrets.CODECOV_TOKEN }}
-          slug: hongbo-miao/lab
-          directory: machine-learning/hm-autogluon
-          flags: ${{ github.job }}
-
-  nvidia-dali-test:
-    name: NVIDIA DALI | Test
-    if: ${{ inputs.workflow || inputs.nvidia-dali }}
-    runs-on: ubuntu-26.04-arm
-    timeout-minutes: 30
-    steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Install uv
-        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
-        with:
-          version: 0.14.0
-          enable-cache: false
-      - name: Set up Python
-        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
-        with:
-          python-version-file: machine-learning/nvidia-dali/.python-version
-      - name: Install dependencies
-        working-directory: machine-learning/nvidia-dali
-        run: |
-          uv sync --locked --dev
-      - name: Test
-        working-directory: machine-learning/nvidia-dali
-        run: |
-          uv run --locked poe test-coverage
-      - name: Upload coverage to Codecov
-        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
-        with:
-          token: ${{ secrets.CODECOV_TOKEN }}
-          slug: hongbo-miao/lab
-          directory: machine-learning/nvidia-dali
-          flags: ${{ github.job }}
-
-  modulus-test:
-    name: NVIDIA Modulus | Test
-    if: ${{ inputs.workflow || inputs.hm-nvidia-modulus }}
-    runs-on: ubuntu-26.04-arm
-    timeout-minutes: 30
-    env:
-      # GCC 15 defaults to C23, where bool is a keyword
-      CFLAGS: -std=gnu17
-    steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Install uv
-        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
-        with:
-          version: 0.14.0
-          enable-cache: false
-      - name: Set up Python
-        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
-        with:
-          python-version-file: machine-learning/hm-nvidia-modulus/.python-version
-      - name: Install dependencies
-        working-directory: machine-learning/hm-nvidia-modulus
-        run: |
-          uv sync --locked --dev
-      - name: Test
-        working-directory: machine-learning/hm-nvidia-modulus
-        run: |
-          uv run --locked poe test-coverage
-      - name: Upload coverage to Codecov
-        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
-        with:
-          token: ${{ secrets.CODECOV_TOKEN }}
-          slug: hongbo-miao/lab
-          directory: machine-learning/hm-nvidia-modulus
-          flags: ${{ github.job }}
-
-  feature-store-test:
-    name: Feature Store | Test
-    if: ${{ inputs.workflow || inputs.feature-store }}
-    runs-on: ubuntu-26.04-arm
-    timeout-minutes: 30
-    steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Install uv
-        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
-        with:
-          version: 0.14.0
-          enable-cache: false
-      - name: Set up Python
-        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
-        with:
-          python-version-file: machine-learning/feature-store/.python-version
-      - name: Install dependencies
-        working-directory: machine-learning/feature-store
-        run: |
-          uv sync --locked --dev
-      - name: Test
-        working-directory: machine-learning/feature-store
-        run: |
-          uv run --locked poe test-coverage
-      - name: Upload coverage to Codecov
-        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
-        with:
-          token: ${{ secrets.CODECOV_TOKEN }}
-          slug: hongbo-miao/lab
-          directory: machine-learning/feature-store
-          flags: ${{ github.job }}
-
-  dense-transformer-test:
-    name: Dense Transformer | Test
-    if: ${{ inputs.workflow || inputs.dense-transformer }}
-    runs-on: ubuntu-26.04-arm
-    timeout-minutes: 30
-    steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Install uv
-        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
-        with:
-          version: 0.14.0
-          enable-cache: false
-      - name: Set up Python
-        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
-        with:
-          python-version-file: large-language-model/architecture/dense-transformer/.python-version
-      - name: Install dependencies
-        working-directory: large-language-model/architecture/dense-transformer
-        run: |
-          uv sync --locked --dev
-      - name: Test
-        working-directory: large-language-model/architecture/dense-transformer
-        run: |
-          uv run --locked poe test-coverage
-      - name: Upload coverage to Codecov
-        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
-        with:
-          token: ${{ secrets.CODECOV_TOKEN }}
-          slug: hongbo-miao/lab
-          directory: large-language-model/architecture/dense-transformer
-          flags: ${{ github.job }}
-
-  mixture-of-experts-test:
-    name: Mixture of Experts | Test
-    if: ${{ inputs.workflow || inputs.mixture-of-experts }}
-    runs-on: ubuntu-26.04-arm
-    timeout-minutes: 30
-    steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Install uv
-        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
-        with:
-          version: 0.14.0
-          enable-cache: false
-      - name: Set up Python
-        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
-        with:
-          python-version-file: large-language-model/architecture/mixture-of-experts/.python-version
-      - name: Install dependencies
-        working-directory: large-language-model/architecture/mixture-of-experts
-        run: |
-          uv sync --locked --dev
-      - name: Test
-        working-directory: large-language-model/architecture/mixture-of-experts
-        run: |
-          uv run --locked poe test-coverage
-      - name: Upload coverage to Codecov
-        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
-        with:
-          token: ${{ secrets.CODECOV_TOKEN }}
-          slug: hongbo-miao/lab
-          directory: large-language-model/architecture/mixture-of-experts
-          flags: ${{ github.job }}
-
-  mamba2-test:
-    name: Mamba 2 | Test
-    if: ${{ inputs.workflow || inputs.mamba2 }}
-    runs-on: ubuntu-26.04-arm
-    timeout-minutes: 30
-    steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Install uv
-        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
-        with:
-          version: 0.14.0
-          enable-cache: false
-      - name: Set up Python
-        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
-        with:
-          python-version-file: large-language-model/architecture/state-space-model/mamba2/.python-version
-      - name: Install dependencies
-        working-directory: large-language-model/architecture/state-space-model/mamba2
-        run: |
-          uv sync --locked --dev
-      - name: Test
-        working-directory: large-language-model/architecture/state-space-model/mamba2
-        run: |
-          uv run --locked poe test-coverage
-      - name: Upload coverage to Codecov
-        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
-        with:
-          token: ${{ secrets.CODECOV_TOKEN }}
-          slug: hongbo-miao/lab
-          directory: large-language-model/architecture/state-space-model/mamba2
-          flags: ${{ github.job }}
-
-  deepspeed-test:
-    name: DeepSpeed | Test
-    if: ${{ inputs.workflow || inputs.hm-deepspeed }}
-    runs-on: ubuntu-26.04-arm
-    timeout-minutes: 30
-    steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Install uv
-        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
-        with:
-          version: 0.14.0
-          enable-cache: false
-      - name: Set up Python
-        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
-        with:
-          python-version-file: large-language-model/pre-training/training-optimization/hm-deepspeed/.python-version
-      - name: Install dependencies
-        working-directory: large-language-model/pre-training/training-optimization/hm-deepspeed
-        run: |
-          uv sync --locked --dev
-      - name: Test
-        working-directory: large-language-model/pre-training/training-optimization/hm-deepspeed
-        run: |
-          uv run --locked poe test-coverage
-      - name: Upload coverage to Codecov
-        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
-        with:
-          token: ${{ secrets.CODECOV_TOKEN }}
-          slug: hongbo-miao/lab
-          directory: large-language-model/pre-training/training-optimization/hm-deepspeed
-          flags: ${{ github.job }}
-
-  qwen3-test:
-    name: Qwen3 | Test
-    if: ${{ inputs.workflow || inputs.qwen3 }}
-    runs-on: ubuntu-26.04-arm
-    timeout-minutes: 30
-    steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Install uv
-        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
-        with:
-          version: 0.14.0
-          enable-cache: false
-      - name: Set up Python
-        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
-        with:
-          python-version-file: large-language-model/pre-training/training-paradigm/causal-language-model/qwen3/.python-version
-      - name: Install dependencies
-        working-directory: large-language-model/pre-training/training-paradigm/causal-language-model/qwen3
-        run: |
-          uv sync --locked --dev
-      - name: Test
-        working-directory: large-language-model/pre-training/training-paradigm/causal-language-model/qwen3
-        run: |
-          uv run --locked poe test-coverage
-      - name: Upload coverage to Codecov
-        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
-        with:
-          token: ${{ secrets.CODECOV_TOKEN }}
-          slug: hongbo-miao/lab
-          directory: large-language-model/pre-training/training-paradigm/causal-language-model/qwen3
-          flags: ${{ github.job }}
-
-  modern-bert-test:
-    name: ModernBERT | Test
-    if: ${{ inputs.workflow || inputs.modern-bert }}
-    runs-on: ubuntu-26.04-arm
-    timeout-minutes: 30
-    steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Install uv
-        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
-        with:
-          version: 0.14.0
-          enable-cache: false
-      - name: Set up Python
-        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
-        with:
-          python-version-file: large-language-model/pre-training/training-paradigm/masked-language-model/modern-bert/.python-version
-      - name: Install dependencies
-        working-directory: large-language-model/pre-training/training-paradigm/masked-language-model/modern-bert
-        run: |
-          uv sync --locked --dev
-      - name: Test
-        working-directory: large-language-model/pre-training/training-paradigm/masked-language-model/modern-bert
-        run: |
-          uv run --locked poe test-coverage
-      - name: Upload coverage to Codecov
-        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
-        with:
-          token: ${{ secrets.CODECOV_TOKEN }}
-          slug: hongbo-miao/lab
-          directory: large-language-model/pre-training/training-paradigm/masked-language-model/modern-bert
-          flags: ${{ github.job }}
-
-  neo-bert-test:
-    name: NeoBERT | Test
-    if: ${{ inputs.workflow || inputs.neo-bert }}
-    runs-on: ubuntu-26.04-arm
-    timeout-minutes: 30
-    steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Install uv
-        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
-        with:
-          version: 0.14.0
-          enable-cache: false
-      - name: Set up Python
-        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
-        with:
-          python-version-file: large-language-model/pre-training/training-paradigm/masked-language-model/neo-bert/.python-version
-      - name: Install dependencies
-        working-directory: large-language-model/pre-training/training-paradigm/masked-language-model/neo-bert
-        run: |
-          uv sync --locked --dev
-      - name: Test
-        working-directory: large-language-model/pre-training/training-paradigm/masked-language-model/neo-bert
-        run: |
-          uv run --locked poe test-coverage
-      - name: Upload coverage to Codecov
-        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
-        with:
-          token: ${{ secrets.CODECOV_TOKEN }}
-          slug: hongbo-miao/lab
-          directory: large-language-model/pre-training/training-paradigm/masked-language-model/neo-bert
-          flags: ${{ github.job }}
-
-  bert-test:
-    name: BERT | Test
-    if: ${{ inputs.workflow || inputs.bert }}
-    runs-on: ubuntu-26.04-arm
-    timeout-minutes: 30
-    steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Install uv
-        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
-        with:
-          version: 0.14.0
-          enable-cache: false
-      - name: Set up Python
-        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
-        with:
-          python-version-file: machine-learning/named-entity-recognition/bert/.python-version
-      - name: Install dependencies
-        working-directory: machine-learning/named-entity-recognition/bert
-        run: |
-          uv sync --locked --dev
-      - name: Test
-        working-directory: machine-learning/named-entity-recognition/bert
-        run: |
-          uv run --locked poe test-coverage
-      - name: Upload coverage to Codecov
-        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
-        with:
-          token: ${{ secrets.CODECOV_TOKEN }}
-          slug: hongbo-miao/lab
-          directory: machine-learning/named-entity-recognition/bert
-          flags: ${{ github.job }}
-
-  gliner-test:
-    name: GLiNER | Test
-    if: ${{ inputs.workflow || inputs.hm-gliner }}
-    runs-on: ubuntu-26.04-arm
-    timeout-minutes: 30
-    steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Install uv
-        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
-        with:
-          version: 0.14.0
-          enable-cache: false
-      - name: Set up Python
-        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
-        with:
-          python-version-file: machine-learning/named-entity-recognition/hm-gliner/.python-version
-      - name: Install dependencies
-        working-directory: machine-learning/named-entity-recognition/hm-gliner
-        run: |
-          uv sync --locked --dev
-      - name: Test
-        working-directory: machine-learning/named-entity-recognition/hm-gliner
-        run: |
-          uv run --locked poe test-coverage
-      - name: Upload coverage to Codecov
-        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
-        with:
-          token: ${{ secrets.CODECOV_TOKEN }}
-          slug: hongbo-miao/lab
-          directory: machine-learning/named-entity-recognition/hm-gliner
-          flags: ${{ github.job }}
-
-  byte-pair-encoding-test:
-    name: Byte-Pair Encoding | Test
-    if: ${{ inputs.workflow || inputs.byte-pair-encoding }}
-    runs-on: ubuntu-26.04-arm
-    timeout-minutes: 30
-    steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Install uv
-        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
-        with:
-          version: 0.14.0
-          enable-cache: false
-      - name: Set up Python
-        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
-        with:
-          python-version-file: large-language-model/tokenization/byte-pair-encoding/.python-version
-      - name: Install dependencies
-        working-directory: large-language-model/tokenization/byte-pair-encoding
-        run: |
-          uv sync --locked --dev
-      - name: Test
-        working-directory: large-language-model/tokenization/byte-pair-encoding
-        run: |
-          uv run --locked poe test-coverage
-      - name: Upload coverage to Codecov
-        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
-        with:
-          token: ${{ secrets.CODECOV_TOKEN }}
-          slug: hongbo-miao/lab
-          directory: large-language-model/tokenization/byte-pair-encoding
+          directory: embedding/hm-imagebind
           flags: ${{ github.job }}
 
   model2vec-test:
@@ -1048,9 +193,9 @@ jobs:
           directory: embedding/hm-model2vec
           flags: ${{ github.job }}
 
-  automatic-mixed-precision-test:
-    name: Automatic Mixed Precision | Test
-    if: ${{ inputs.workflow || inputs.automatic-mixed-precision }}
+  open-clip-test:
+    name: OpenCLIP | Test
+    if: ${{ inputs.workflow || inputs.open-clip }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -1064,13 +209,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: large-language-model/pre-training/training-optimization/automatic-mixed-precision/.python-version
+          python-version-file: embedding/open-clip/.python-version
       - name: Install dependencies
-        working-directory: large-language-model/pre-training/training-optimization/automatic-mixed-precision
+        working-directory: embedding/open-clip
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: large-language-model/pre-training/training-optimization/automatic-mixed-precision
+        working-directory: embedding/open-clip
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -1078,78 +223,12 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: large-language-model/pre-training/training-optimization/automatic-mixed-precision
+          directory: embedding/open-clip
           flags: ${{ github.job }}
 
-  sglang-test:
-    name: SGLang | Test
-    if: ${{ inputs.workflow || inputs.hm-sglang }}
-    runs-on: ubuntu-26.04
-    timeout-minutes: 30
-    steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Install uv
-        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
-        with:
-          version: 0.14.0
-          enable-cache: false
-      - name: Set up Python
-        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
-        with:
-          python-version-file: large-language-model/inference/sglang/hm-sglang/.python-version
-      - name: Install dependencies
-        working-directory: large-language-model/inference/sglang/hm-sglang
-        run: |
-          uv sync --locked --dev
-      - name: Test
-        working-directory: large-language-model/inference/sglang/hm-sglang
-        run: |
-          uv run --locked poe test-coverage
-      - name: Upload coverage to Codecov
-        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
-        with:
-          token: ${{ secrets.CODECOV_TOKEN }}
-          slug: hongbo-miao/lab
-          directory: large-language-model/inference/sglang/hm-sglang
-          flags: ${{ github.job }}
-
-  specforge-test:
-    name: SpecForge | Test
-    if: ${{ inputs.workflow || inputs.specforge }}
-    runs-on: ubuntu-26.04
-    timeout-minutes: 30
-    steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Install uv
-        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
-        with:
-          version: 0.14.0
-          enable-cache: false
-      - name: Set up Python
-        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
-        with:
-          python-version-file: large-language-model/inference/speculative-decoding/specforge/.python-version
-      - name: Install dependencies
-        working-directory: large-language-model/inference/speculative-decoding/specforge
-        run: |
-          uv sync --locked --dev
-      - name: Test
-        working-directory: large-language-model/inference/speculative-decoding/specforge
-        run: |
-          uv run --locked poe test-coverage
-      - name: Upload coverage to Codecov
-        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
-        with:
-          token: ${{ secrets.CODECOV_TOKEN }}
-          slug: hongbo-miao/lab
-          directory: large-language-model/inference/speculative-decoding/specforge
-          flags: ${{ github.job }}
-
-  mlx-lm-test:
-    name: MLX LM | Test
-    if: ${{ inputs.workflow || inputs.hm-mlx-lm }}
+  flow-matching-test:
+    name: Flow Matching | Test
+    if: ${{ inputs.workflow || inputs.flow-matching }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -1163,13 +242,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: large-language-model/inference/hm-mlx-lm/.python-version
+          python-version-file: generative-model/flow-matching/.python-version
       - name: Install dependencies
-        working-directory: large-language-model/inference/hm-mlx-lm
+        working-directory: generative-model/flow-matching
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: large-language-model/inference/hm-mlx-lm
+        working-directory: generative-model/flow-matching
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -1177,12 +256,12 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: large-language-model/inference/hm-mlx-lm
+          directory: generative-model/flow-matching
           flags: ${{ github.job }}
 
-  kv-caching-test:
-    name: KV Caching | Test
-    if: ${{ inputs.workflow || inputs.kv-caching }}
+  neural-ordinary-differential-equation-test:
+    name: Neural Ordinary Differential Equation | Test
+    if: ${{ inputs.workflow || inputs.neural-ordinary-differential-equation }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -1196,13 +275,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: large-language-model/inference/kv-caching/.python-version
+          python-version-file: generative-model/neural-ordinary-differential-equation/.python-version
       - name: Install dependencies
-        working-directory: large-language-model/inference/kv-caching
+        working-directory: generative-model/neural-ordinary-differential-equation
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: large-language-model/inference/kv-caching
+        working-directory: generative-model/neural-ordinary-differential-equation
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -1210,436 +289,7 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: large-language-model/inference/kv-caching
-          flags: ${{ github.job }}
-
-  speculative-decoding-test:
-    name: Speculative Decoding | Test
-    if: ${{ inputs.workflow || inputs.speculative-decoding }}
-    runs-on: ubuntu-26.04-arm
-    timeout-minutes: 30
-    steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Install uv
-        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
-        with:
-          version: 0.14.0
-          enable-cache: false
-      - name: Set up Python
-        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
-        with:
-          python-version-file: large-language-model/inference/speculative-decoding/transformers/.python-version
-      - name: Install dependencies
-        working-directory: large-language-model/inference/speculative-decoding/transformers
-        run: |
-          uv sync --locked --dev
-      - name: Test
-        working-directory: large-language-model/inference/speculative-decoding/transformers
-        run: |
-          uv run --locked poe test-coverage
-      - name: Upload coverage to Codecov
-        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
-        with:
-          token: ${{ secrets.CODECOV_TOKEN }}
-          slug: hongbo-miao/lab
-          directory: large-language-model/inference/speculative-decoding/transformers
-          flags: ${{ github.job }}
-
-  gemma-test:
-    name: Gemma | Test
-    if: ${{ inputs.workflow || inputs.gemma }}
-    runs-on: ubuntu-26.04-arm
-    timeout-minutes: 30
-    steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Install uv
-        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
-        with:
-          version: 0.14.0
-          enable-cache: false
-      - name: Set up Python
-        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
-        with:
-          python-version-file: large-language-model/small-language-model/gemma/.python-version
-      - name: Install dependencies
-        working-directory: large-language-model/small-language-model/gemma
-        run: |
-          uv sync --locked --dev
-      - name: Test
-        working-directory: large-language-model/small-language-model/gemma
-        run: |
-          uv run --locked poe test-coverage
-      - name: Upload coverage to Codecov
-        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
-        with:
-          token: ${{ secrets.CODECOV_TOKEN }}
-          slug: hongbo-miao/lab
-          directory: large-language-model/small-language-model/gemma
-          flags: ${{ github.job }}
-
-  hm-transformers-test:
-    name: Transformers | Test
-    if: ${{ inputs.workflow || inputs.hm-transformers }}
-    runs-on: ubuntu-26.04-arm
-    timeout-minutes: 30
-    steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Install uv
-        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
-        with:
-          version: 0.14.0
-          enable-cache: false
-      - name: Set up Python
-        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
-        with:
-          python-version-file: large-language-model/inference/hm-transformers/.python-version
-      - name: Install dependencies
-        working-directory: large-language-model/inference/hm-transformers
-        run: |
-          uv sync --locked --dev
-      - name: Test
-        working-directory: large-language-model/inference/hm-transformers
-        run: |
-          uv run --locked poe test-coverage
-      - name: Upload coverage to Codecov
-        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
-        with:
-          token: ${{ secrets.CODECOV_TOKEN }}
-          slug: hongbo-miao/lab
-          directory: large-language-model/inference/hm-transformers
-          flags: ${{ github.job }}
-
-  hm-optimum-test:
-    name: Optimum | Test
-    if: ${{ inputs.workflow || inputs.hm-optimum }}
-    runs-on: ubuntu-26.04
-    timeout-minutes: 30
-    steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Install uv
-        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
-        with:
-          version: 0.14.0
-          enable-cache: false
-      - name: Set up Python
-        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
-        with:
-          python-version-file: large-language-model/inference/hm-optimum/.python-version
-      - name: Install dependencies
-        working-directory: large-language-model/inference/hm-optimum
-        run: |
-          uv sync --locked --dev
-      - name: Test
-        working-directory: large-language-model/inference/hm-optimum
-        run: |
-          uv run --locked poe test-coverage
-      - name: Upload coverage to Codecov
-        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
-        with:
-          token: ${{ secrets.CODECOV_TOKEN }}
-          slug: hongbo-miao/lab
-          directory: large-language-model/inference/hm-optimum
-          flags: ${{ github.job }}
-
-  metaflow-greet-test:
-    name: Metaflow (greet) | Test
-    if: ${{ inputs.workflow || inputs.metaflow-greet }}
-    runs-on: ubuntu-26.04-arm
-    timeout-minutes: 30
-    steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Install uv
-        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
-        with:
-          version: 0.14.0
-          enable-cache: false
-      - name: Set up Python
-        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
-        with:
-          python-version-file: machine-learning/metaflow/flows/greet/.python-version
-      - name: Install dependencies
-        working-directory: machine-learning/metaflow/flows/greet
-        run: |
-          uv sync --locked --dev
-      - name: Test
-        working-directory: machine-learning/metaflow/flows/greet
-        run: |
-          uv run --locked poe test-coverage
-      - name: Upload coverage to Codecov
-        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
-        with:
-          token: ${{ secrets.CODECOV_TOKEN }}
-          slug: hongbo-miao/lab
-          directory: machine-learning/metaflow/flows/greet
-          flags: ${{ github.job }}
-
-  knowledge-distillation-test:
-    name: Knowledge Distillation | Test
-    if: ${{ inputs.workflow || inputs.knowledge-distillation }}
-    runs-on: ubuntu-26.04-arm
-    timeout-minutes: 30
-    steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Install uv
-        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
-        with:
-          version: 0.14.0
-          enable-cache: false
-      - name: Set up Python
-        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
-        with:
-          python-version-file: machine-learning/knowledge-distillation/.python-version
-      - name: Install dependencies
-        working-directory: machine-learning/knowledge-distillation
-        run: |
-          uv sync --locked --dev
-      - name: Test
-        working-directory: machine-learning/knowledge-distillation
-        run: |
-          uv run --locked poe test-coverage
-      - name: Upload coverage to Codecov
-        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
-        with:
-          token: ${{ secrets.CODECOV_TOKEN }}
-          slug: hongbo-miao/lab
-          directory: machine-learning/knowledge-distillation
-          flags: ${{ github.job }}
-
-  kubeflow-calculate-test:
-    name: Kubeflow (calculate) | Test
-    if: ${{ inputs.workflow || inputs.kubeflow-calculate }}
-    runs-on: ubuntu-26.04-arm
-    timeout-minutes: 30
-    steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Install uv
-        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
-        with:
-          version: 0.14.0
-          enable-cache: false
-      - name: Set up Python
-        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
-        with:
-          python-version-file: ai-infrastructure/kubeflow/pipelines/calculate/.python-version
-      - name: Install dependencies
-        working-directory: ai-infrastructure/kubeflow/pipelines/calculate
-        run: |
-          uv sync --locked --dev
-      - name: Test
-        working-directory: ai-infrastructure/kubeflow/pipelines/calculate
-        run: |
-          uv run --locked poe test-coverage
-      - name: Upload coverage to Codecov
-        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
-        with:
-          token: ${{ secrets.CODECOV_TOKEN }}
-          slug: hongbo-miao/lab
-          directory: ai-infrastructure/kubeflow/pipelines/calculate
-          flags: ${{ github.job }}
-
-  kubeflow-classify-mnist-test:
-    name: Kubeflow (classify-mnist) | Test
-    if: ${{ inputs.workflow || inputs.kubeflow-classify-mnist }}
-    runs-on: ubuntu-26.04-arm
-    timeout-minutes: 30
-    steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Install uv
-        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
-        with:
-          version: 0.14.0
-          enable-cache: false
-      - name: Set up Python
-        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
-        with:
-          python-version-file: ai-infrastructure/kubeflow/pipelines/classify-mnist/.python-version
-      - name: Install dependencies
-        working-directory: ai-infrastructure/kubeflow/pipelines/classify-mnist
-        run: |
-          uv sync --locked --dev
-      - name: Test
-        working-directory: ai-infrastructure/kubeflow/pipelines/classify-mnist
-        run: |
-          uv run --locked poe test-coverage
-      - name: Upload coverage to Codecov
-        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
-        with:
-          token: ${{ secrets.CODECOV_TOKEN }}
-          slug: hongbo-miao/lab
-          directory: ai-infrastructure/kubeflow/pipelines/classify-mnist
-          flags: ${{ github.job }}
-
-  pydantic-ai-chat-pdf-test:
-    name: PydanticAI (chat-pdf) | Test
-    if: ${{ inputs.workflow || inputs.pydantic-ai-chat-pdf }}
-    runs-on: ubuntu-26.04-arm
-    timeout-minutes: 30
-    steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Install uv
-        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
-        with:
-          version: 0.14.0
-          enable-cache: false
-      - name: Set up Python
-        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
-        with:
-          python-version-file: agent/agent-framework/pydantic-ai/applications/chat-pdf/.python-version
-      - name: Install dependencies
-        working-directory: agent/agent-framework/pydantic-ai/applications/chat-pdf
-        run: |
-          uv sync --locked --dev
-      - name: Test
-        working-directory: agent/agent-framework/pydantic-ai/applications/chat-pdf
-        run: |
-          uv run --locked poe test-coverage
-      - name: Upload coverage to Codecov
-        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
-        with:
-          token: ${{ secrets.CODECOV_TOKEN }}
-          slug: hongbo-miao/lab
-          directory: agent/agent-framework/pydantic-ai/applications/chat-pdf
-          flags: ${{ github.job }}
-
-  langgraph-chat-pdf-test:
-    name: LangGraph (chat-pdf) | Test
-    if: ${{ inputs.workflow || inputs.langgraph-chat-pdf }}
-    runs-on: ubuntu-26.04-arm
-    timeout-minutes: 30
-    steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Install uv
-        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
-        with:
-          version: 0.14.0
-          enable-cache: false
-      - name: Set up Python
-        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
-        with:
-          python-version-file: agent/agent-framework/langgraph/applications/chat-pdf/.python-version
-      - name: Install dependencies
-        working-directory: agent/agent-framework/langgraph/applications/chat-pdf
-        run: |
-          uv sync --locked --dev
-      - name: Test
-        working-directory: agent/agent-framework/langgraph/applications/chat-pdf
-        run: |
-          uv run --locked poe test-coverage
-      - name: Upload coverage to Codecov
-        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
-        with:
-          token: ${{ secrets.CODECOV_TOKEN }}
-          slug: hongbo-miao/lab
-          directory: agent/agent-framework/langgraph/applications/chat-pdf
-          flags: ${{ github.job }}
-
-  llama-index-chat-pdf-test:
-    name: LlamaIndex (chat-pdf) | Test
-    if: ${{ inputs.workflow || inputs.llama-index-chat-pdf }}
-    runs-on: ubuntu-26.04-arm
-    timeout-minutes: 30
-    steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Install uv
-        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
-        with:
-          version: 0.14.0
-          enable-cache: false
-      - name: Set up Python
-        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
-        with:
-          python-version-file: agent/agent-framework/llama-index/applications/chat-pdf/.python-version
-      - name: Install dependencies
-        working-directory: agent/agent-framework/llama-index/applications/chat-pdf
-        run: |
-          uv sync --locked --dev
-      - name: Test
-        working-directory: agent/agent-framework/llama-index/applications/chat-pdf
-        run: |
-          uv run --locked poe test-coverage
-      - name: Upload coverage to Codecov
-        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
-        with:
-          token: ${{ secrets.CODECOV_TOKEN }}
-          slug: hongbo-miao/lab
-          directory: agent/agent-framework/llama-index/applications/chat-pdf
-          flags: ${{ github.job }}
-
-  mlflow-classify-mnist-test:
-    name: MLflow (classify-mnist) | Test
-    if: ${{ inputs.workflow || inputs.mlflow-classify-mnist }}
-    runs-on: ubuntu-26.04-arm
-    timeout-minutes: 30
-    steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Install uv
-        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
-        with:
-          version: 0.14.0
-          enable-cache: false
-      - name: Set up Python
-        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
-        with:
-          python-version-file: machine-learning/mlflow/experiments/classify-mnist/.python-version
-      - name: Install dependencies
-        working-directory: machine-learning/mlflow/experiments/classify-mnist
-        run: |
-          uv sync --locked --dev
-      - name: Test
-        working-directory: machine-learning/mlflow/experiments/classify-mnist
-        run: |
-          uv run --locked poe test-coverage
-      - name: Upload coverage to Codecov
-        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
-        with:
-          token: ${{ secrets.CODECOV_TOKEN }}
-          slug: hongbo-miao/lab
-          directory: machine-learning/mlflow/experiments/classify-mnist
-          flags: ${{ github.job }}
-
-  forecast-air-passenger-number-test:
-    name: Neural Forecasting (forecast-air-passenger-number) | Test
-    if: ${{ inputs.workflow || inputs.neural-forecasting-forecast-air-passenger-number }}
-    runs-on: ubuntu-26.04-arm
-    timeout-minutes: 30
-    steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Install uv
-        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
-        with:
-          version: 0.14.0
-          enable-cache: false
-      - name: Set up Python
-        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
-        with:
-          python-version-file: machine-learning/neural-forecasting/forecast-air-passenger-number/.python-version
-      - name: Install dependencies
-        working-directory: machine-learning/neural-forecasting/forecast-air-passenger-number
-        run: |
-          uv sync --locked --dev
-      - name: Test
-        working-directory: machine-learning/neural-forecasting/forecast-air-passenger-number
-        run: |
-          uv run --locked poe test-coverage
-      - name: Upload coverage to Codecov
-        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
-        with:
-          token: ${{ secrets.CODECOV_TOKEN }}
-          slug: hongbo-miao/lab
-          directory: machine-learning/neural-forecasting/forecast-air-passenger-number
+          directory: generative-model/neural-ordinary-differential-equation
           flags: ${{ github.job }}
 
   stable-diffusion-test:
@@ -1708,72 +358,6 @@ jobs:
           directory: generative-model/variational-autoencoder
           flags: ${{ github.job }}
 
-  neural-ordinary-differential-equation-test:
-    name: Neural Ordinary Differential Equation | Test
-    if: ${{ inputs.workflow || inputs.neural-ordinary-differential-equation }}
-    runs-on: ubuntu-26.04-arm
-    timeout-minutes: 30
-    steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Install uv
-        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
-        with:
-          version: 0.14.0
-          enable-cache: false
-      - name: Set up Python
-        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
-        with:
-          python-version-file: generative-model/neural-ordinary-differential-equation/.python-version
-      - name: Install dependencies
-        working-directory: generative-model/neural-ordinary-differential-equation
-        run: |
-          uv sync --locked --dev
-      - name: Test
-        working-directory: generative-model/neural-ordinary-differential-equation
-        run: |
-          uv run --locked poe test-coverage
-      - name: Upload coverage to Codecov
-        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
-        with:
-          token: ${{ secrets.CODECOV_TOKEN }}
-          slug: hongbo-miao/lab
-          directory: generative-model/neural-ordinary-differential-equation
-          flags: ${{ github.job }}
-
-  flow-matching-test:
-    name: Flow Matching | Test
-    if: ${{ inputs.workflow || inputs.flow-matching }}
-    runs-on: ubuntu-26.04-arm
-    timeout-minutes: 30
-    steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Install uv
-        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
-        with:
-          version: 0.14.0
-          enable-cache: false
-      - name: Set up Python
-        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
-        with:
-          python-version-file: generative-model/flow-matching/.python-version
-      - name: Install dependencies
-        working-directory: generative-model/flow-matching
-        run: |
-          uv sync --locked --dev
-      - name: Test
-        working-directory: generative-model/flow-matching
-        run: |
-          uv run --locked poe test-coverage
-      - name: Upload coverage to Codecov
-        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
-        with:
-          token: ${{ secrets.CODECOV_TOKEN }}
-          slug: hongbo-miao/lab
-          directory: generative-model/flow-matching
-          flags: ${{ github.job }}
-
   hydra-zen-test:
     name: hydra-zen | Test
     if: ${{ inputs.workflow || inputs.hm-hydra-zen }}
@@ -1807,9 +391,9 @@ jobs:
           directory: machine-learning/configuration-management/hm-hydra-zen
           flags: ${{ github.job }}
 
-  optuna-test:
-    name: Optuna | Test
-    if: ${{ inputs.workflow || inputs.hm-optuna }}
+  convolutional-neural-network-test:
+    name: Convolutional Neural Network | Test
+    if: ${{ inputs.workflow || inputs.convolutional-neural-network }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -1823,13 +407,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: machine-learning/hyperparameter-optimization/hm-optuna/.python-version
+          python-version-file: machine-learning/convolutional-neural-network/.python-version
       - name: Install dependencies
-        working-directory: machine-learning/hyperparameter-optimization/hm-optuna
+        working-directory: machine-learning/convolutional-neural-network
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: machine-learning/hyperparameter-optimization/hm-optuna
+        working-directory: machine-learning/convolutional-neural-network
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -1837,370 +421,7 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: machine-learning/hyperparameter-optimization/hm-optuna
-          flags: ${{ github.job }}
-
-  post-training-quantization-test:
-    name: Post-Training Quantization | Test
-    if: ${{ inputs.workflow || inputs.post-training-quantization }}
-    runs-on: ubuntu-26.04-arm
-    timeout-minutes: 30
-    steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Install uv
-        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
-        with:
-          version: 0.14.0
-          enable-cache: false
-      - name: Set up Python
-        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
-        with:
-          python-version-file: large-language-model/post-training/post-training-quantization/.python-version
-      - name: Install dependencies
-        working-directory: large-language-model/post-training/post-training-quantization
-        run: |
-          uv sync --locked --dev
-      - name: Test
-        working-directory: large-language-model/post-training/post-training-quantization
-        run: |
-          uv run --locked poe test-coverage
-      - name: Upload coverage to Codecov
-        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
-        with:
-          token: ${{ secrets.CODECOV_TOKEN }}
-          slug: hongbo-miao/lab
-          directory: large-language-model/post-training/post-training-quantization
-          flags: ${{ github.job }}
-
-  unsloth-test:
-    name: Unsloth | Test
-    if: ${{ inputs.workflow || inputs.hm-unsloth }}
-    runs-on: ubuntu-26.04
-    timeout-minutes: 30
-    steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Install uv
-        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
-        with:
-          version: 0.14.0
-          enable-cache: false
-      - name: Set up Python
-        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
-        with:
-          python-version-file: large-language-model/post-training/fine-tuning/hm-unsloth/.python-version
-      - name: Install dependencies
-        working-directory: large-language-model/post-training/fine-tuning/hm-unsloth
-        run: |
-          uv sync --locked --dev
-      - name: Test
-        working-directory: large-language-model/post-training/fine-tuning/hm-unsloth
-        run: |
-          uv run --locked poe test-coverage
-      - name: Upload coverage to Codecov
-        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
-        with:
-          token: ${{ secrets.CODECOV_TOKEN }}
-          slug: hongbo-miao/lab
-          directory: large-language-model/post-training/fine-tuning/hm-unsloth
-          flags: ${{ github.job }}
-
-  axolotl-test:
-    name: Axolotl | Test
-    if: ${{ inputs.workflow || inputs.hm-axolotl }}
-    runs-on: ubuntu-26.04
-    timeout-minutes: 30
-    steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Install uv
-        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
-        with:
-          version: 0.14.0
-          enable-cache: false
-      - name: Set up Python
-        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
-        with:
-          python-version-file: large-language-model/post-training/fine-tuning/hm-axolotl/.python-version
-      - name: Install dependencies
-        working-directory: large-language-model/post-training/fine-tuning/hm-axolotl
-        run: |
-          uv sync --locked --dev
-      - name: Test
-        working-directory: large-language-model/post-training/fine-tuning/hm-axolotl
-        run: |
-          uv run --locked poe test-coverage
-      - name: Upload coverage to Codecov
-        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
-        with:
-          token: ${{ secrets.CODECOV_TOKEN }}
-          slug: hongbo-miao/lab
-          directory: large-language-model/post-training/fine-tuning/hm-axolotl
-          flags: ${{ github.job }}
-
-  llama-factory-test:
-    name: LLaMA-Factory | Test
-    if: ${{ inputs.workflow || inputs.llama-factory }}
-    runs-on: ubuntu-26.04-arm
-    timeout-minutes: 30
-    steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Install uv
-        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
-        with:
-          version: 0.14.0
-          enable-cache: false
-      - name: Set up Python
-        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
-        with:
-          python-version-file: large-language-model/post-training/fine-tuning/llama-factory/.python-version
-      - name: Install dependencies
-        working-directory: large-language-model/post-training/fine-tuning/llama-factory
-        run: |
-          uv sync --locked --dev
-      - name: Test
-        working-directory: large-language-model/post-training/fine-tuning/llama-factory
-        run: |
-          uv run --locked poe test-coverage
-      - name: Upload coverage to Codecov
-        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
-        with:
-          token: ${{ secrets.CODECOV_TOKEN }}
-          slug: hongbo-miao/lab
-          directory: large-language-model/post-training/fine-tuning/llama-factory
-          flags: ${{ github.job }}
-
-  swift-test:
-    name: SWIFT | Test
-    if: ${{ inputs.workflow || inputs.hm-swift }}
-    runs-on: ubuntu-26.04-arm
-    timeout-minutes: 30
-    steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Install uv
-        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
-        with:
-          version: 0.14.0
-          enable-cache: false
-      - name: Set up Python
-        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
-        with:
-          python-version-file: large-language-model/post-training/fine-tuning/hm-swift/.python-version
-      - name: Install dependencies
-        working-directory: large-language-model/post-training/fine-tuning/hm-swift
-        run: |
-          uv sync --locked --dev
-      - name: Test
-        working-directory: large-language-model/post-training/fine-tuning/hm-swift
-        run: |
-          uv run --locked poe test-coverage
-      - name: Upload coverage to Codecov
-        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
-        with:
-          token: ${{ secrets.CODECOV_TOKEN }}
-          slug: hongbo-miao/lab
-          directory: large-language-model/post-training/fine-tuning/hm-swift
-          flags: ${{ github.job }}
-
-  tinker-test:
-    name: Tinker | Test
-    if: ${{ inputs.workflow || inputs.hm-tinker }}
-    runs-on: ubuntu-26.04-arm
-    timeout-minutes: 30
-    steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Install uv
-        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
-        with:
-          version: 0.14.0
-          enable-cache: false
-      - name: Set up Python
-        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
-        with:
-          python-version-file: large-language-model/post-training/fine-tuning/hm-tinker/.python-version
-      - name: Install dependencies
-        working-directory: large-language-model/post-training/fine-tuning/hm-tinker
-        run: |
-          uv sync --locked --dev
-      - name: Test
-        working-directory: large-language-model/post-training/fine-tuning/hm-tinker
-        run: |
-          uv run --locked poe test-coverage
-      - name: Upload coverage to Codecov
-        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
-        with:
-          token: ${{ secrets.CODECOV_TOKEN }}
-          slug: hongbo-miao/lab
-          directory: large-language-model/post-training/fine-tuning/hm-tinker
-          flags: ${{ github.job }}
-
-  supervised-fine-tuning-lora-test:
-    name: Supervised Fine-Tuning - Low-Rank Adaptation | Test
-    if: ${{ inputs.workflow || inputs.supervised-fine-tuning-low-rank-adaptation }}
-    runs-on: ubuntu-26.04-arm
-    timeout-minutes: 30
-    steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Install uv
-        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
-        with:
-          version: 0.14.0
-          enable-cache: false
-      - name: Set up Python
-        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
-        with:
-          python-version-file: large-language-model/post-training/fine-tuning/supervised-fine-tuning/low-rank-adaptation/.python-version
-      - name: Install dependencies
-        working-directory: large-language-model/post-training/fine-tuning/supervised-fine-tuning/low-rank-adaptation
-        run: |
-          uv sync --locked --dev
-      - name: Test
-        working-directory: large-language-model/post-training/fine-tuning/supervised-fine-tuning/low-rank-adaptation
-        run: |
-          uv run --locked poe test-coverage
-      - name: Upload coverage to Codecov
-        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
-        with:
-          token: ${{ secrets.CODECOV_TOKEN }}
-          slug: hongbo-miao/lab
-          directory: large-language-model/post-training/fine-tuning/supervised-fine-tuning/low-rank-adaptation
-          flags: ${{ github.job }}
-
-  supervised-fine-tuning-qlora-test:
-    name: Supervised Fine-Tuning - Quantized Low-Rank Adaptation | Test
-    if: ${{ inputs.workflow || inputs.supervised-fine-tuning-quantized-low-rank-adaptation }}
-    runs-on: ubuntu-26.04-arm
-    timeout-minutes: 30
-    steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Install uv
-        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
-        with:
-          version: 0.14.0
-          enable-cache: false
-      - name: Set up Python
-        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
-        with:
-          python-version-file: large-language-model/post-training/fine-tuning/supervised-fine-tuning/quantized-low-rank-adaptation/.python-version
-      - name: Install dependencies
-        working-directory: large-language-model/post-training/fine-tuning/supervised-fine-tuning/quantized-low-rank-adaptation
-        run: |
-          uv sync --locked --dev
-      - name: Test
-        working-directory: large-language-model/post-training/fine-tuning/supervised-fine-tuning/quantized-low-rank-adaptation
-        run: |
-          uv run --locked poe test-coverage
-      - name: Upload coverage to Codecov
-        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
-        with:
-          token: ${{ secrets.CODECOV_TOKEN }}
-          slug: hongbo-miao/lab
-          directory: large-language-model/post-training/fine-tuning/supervised-fine-tuning/quantized-low-rank-adaptation
-          flags: ${{ github.job }}
-
-  direct-preference-optimization-lora-test:
-    name: Direct Preference Optimization - Low-Rank Adaptation | Test
-    if: ${{ inputs.workflow || inputs.direct-preference-optimization-low-rank-adaptation }}
-    runs-on: ubuntu-26.04-arm
-    timeout-minutes: 30
-    steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Install uv
-        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
-        with:
-          version: 0.14.0
-          enable-cache: false
-      - name: Set up Python
-        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
-        with:
-          python-version-file: large-language-model/post-training/fine-tuning/direct-preference-optimization/low-rank-adaptation/.python-version
-      - name: Install dependencies
-        working-directory: large-language-model/post-training/fine-tuning/direct-preference-optimization/low-rank-adaptation
-        run: |
-          uv sync --locked --dev
-      - name: Test
-        working-directory: large-language-model/post-training/fine-tuning/direct-preference-optimization/low-rank-adaptation
-        run: |
-          uv run --locked poe test-coverage
-      - name: Upload coverage to Codecov
-        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
-        with:
-          token: ${{ secrets.CODECOV_TOKEN }}
-          slug: hongbo-miao/lab
-          directory: large-language-model/post-training/fine-tuning/direct-preference-optimization/low-rank-adaptation
-          flags: ${{ github.job }}
-
-  proximal-policy-optimization-lora-test:
-    name: Proximal Policy Optimization - Low-Rank Adaptation | Test
-    if: ${{ inputs.workflow || inputs.proximal-policy-optimization-low-rank-adaptation }}
-    runs-on: ubuntu-26.04-arm
-    timeout-minutes: 30
-    steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Install uv
-        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
-        with:
-          version: 0.14.0
-          enable-cache: false
-      - name: Set up Python
-        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
-        with:
-          python-version-file: large-language-model/post-training/fine-tuning/proximal-policy-optimization/low-rank-adaptation/.python-version
-      - name: Install dependencies
-        working-directory: large-language-model/post-training/fine-tuning/proximal-policy-optimization/low-rank-adaptation
-        run: |
-          uv sync --locked --dev
-      - name: Test
-        working-directory: large-language-model/post-training/fine-tuning/proximal-policy-optimization/low-rank-adaptation
-        run: |
-          uv run --locked poe test-coverage
-      - name: Upload coverage to Codecov
-        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
-        with:
-          token: ${{ secrets.CODECOV_TOKEN }}
-          slug: hongbo-miao/lab
-          directory: large-language-model/post-training/fine-tuning/proximal-policy-optimization/low-rank-adaptation
-          flags: ${{ github.job }}
-
-  group-relative-policy-optimization-lora-test:
-    name: Group Relative Policy Optimization - Low-Rank Adaptation | Test
-    if: ${{ inputs.workflow || inputs.group-relative-policy-optimization-low-rank-adaptation }}
-    runs-on: ubuntu-26.04-arm
-    timeout-minutes: 30
-    steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Install uv
-        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
-        with:
-          version: 0.14.0
-          enable-cache: false
-      - name: Set up Python
-        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
-        with:
-          python-version-file: large-language-model/post-training/fine-tuning/group-relative-policy-optimization/low-rank-adaptation/.python-version
-      - name: Install dependencies
-        working-directory: large-language-model/post-training/fine-tuning/group-relative-policy-optimization/low-rank-adaptation
-        run: |
-          uv sync --locked --dev
-      - name: Test
-        working-directory: large-language-model/post-training/fine-tuning/group-relative-policy-optimization/low-rank-adaptation
-        run: |
-          uv run --locked poe test-coverage
-      - name: Upload coverage to Codecov
-        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
-        with:
-          token: ${{ secrets.CODECOV_TOKEN }}
-          slug: hongbo-miao/lab
-          directory: large-language-model/post-training/fine-tuning/group-relative-policy-optimization/low-rank-adaptation
+          directory: machine-learning/convolutional-neural-network
           flags: ${{ github.job }}
 
   core-ml-tools-test:
@@ -2236,42 +457,9 @@ jobs:
           directory: machine-learning/core-ml-tools
           flags: ${{ github.job }}
 
-  convert-modern-bert-to-core-ml-test:
-    name: Convert ModernBERT to Core ML | Test
-    if: ${{ inputs.workflow || inputs.convert-modern-bert-to-core-ml }}
-    runs-on: ubuntu-26.04
-    timeout-minutes: 30
-    steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Install uv
-        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
-        with:
-          version: 0.14.0
-          enable-cache: false
-      - name: Set up Python
-        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
-        with:
-          python-version-file: large-language-model/pre-training/training-paradigm/masked-language-model/convert-modern-bert-to-core-ml/.python-version
-      - name: Install dependencies
-        working-directory: large-language-model/pre-training/training-paradigm/masked-language-model/convert-modern-bert-to-core-ml
-        run: |
-          uv sync --locked --dev
-      - name: Test
-        working-directory: large-language-model/pre-training/training-paradigm/masked-language-model/convert-modern-bert-to-core-ml
-        run: |
-          uv run --locked poe test-coverage
-      - name: Upload coverage to Codecov
-        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
-        with:
-          token: ${{ secrets.CODECOV_TOKEN }}
-          slug: hongbo-miao/lab
-          directory: large-language-model/pre-training/training-paradigm/masked-language-model/convert-modern-bert-to-core-ml
-          flags: ${{ github.job }}
-
-  deepeval-test:
-    name: DeepEval | Test
-    if: ${{ inputs.workflow || inputs.hm-deepeval }}
+  catboost-test:
+    name: CatBoost | Test
+    if: ${{ inputs.workflow || inputs.hm-catboost }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -2285,13 +473,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: large-language-model/evaluation/hm-deepeval/.python-version
+          python-version-file: machine-learning/ensemble-learning/boosting/hm-catboost/.python-version
       - name: Install dependencies
-        working-directory: large-language-model/evaluation/hm-deepeval
+        working-directory: machine-learning/ensemble-learning/boosting/hm-catboost
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: large-language-model/evaluation/hm-deepeval
+        working-directory: machine-learning/ensemble-learning/boosting/hm-catboost
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -2299,12 +487,12 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: large-language-model/evaluation/hm-deepeval
+          directory: machine-learning/ensemble-learning/boosting/hm-catboost
           flags: ${{ github.job }}
 
-  qwen-vl-test:
-    name: Qwen VL | Test
-    if: ${{ inputs.workflow || inputs.qwen-vl }}
+  lightgbm-test:
+    name: LightGBM | Test
+    if: ${{ inputs.workflow || inputs.hm-lightgbm }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -2318,13 +506,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: vision-language-model/qwen-vl/.python-version
+          python-version-file: machine-learning/ensemble-learning/boosting/hm-lightgbm/.python-version
       - name: Install dependencies
-        working-directory: vision-language-model/qwen-vl
+        working-directory: machine-learning/ensemble-learning/boosting/hm-lightgbm
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: vision-language-model/qwen-vl
+        working-directory: machine-learning/ensemble-learning/boosting/hm-lightgbm
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -2332,12 +520,12 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: vision-language-model/qwen-vl
+          directory: machine-learning/ensemble-learning/boosting/hm-lightgbm
           flags: ${{ github.job }}
 
-  vision-language-action-train-test:
-    name: Vision-Language-Action (Train) | Test
-    if: ${{ inputs.workflow || inputs.vision-language-action-train }}
+  xgboost-test:
+    name: XGBoost | Test
+    if: ${{ inputs.workflow || inputs.hm-xgboost }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -2351,13 +539,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: physical-ai/vision-language-action-model/vision-language-action/train/.python-version
+          python-version-file: machine-learning/ensemble-learning/boosting/hm-xgboost/.python-version
       - name: Install dependencies
-        working-directory: physical-ai/vision-language-action-model/vision-language-action/train
+        working-directory: machine-learning/ensemble-learning/boosting/hm-xgboost
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: physical-ai/vision-language-action-model/vision-language-action/train
+        working-directory: machine-learning/ensemble-learning/boosting/hm-xgboost
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -2365,12 +553,12 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: physical-ai/vision-language-action-model/vision-language-action/train
+          directory: machine-learning/ensemble-learning/boosting/hm-xgboost
           flags: ${{ github.job }}
 
-  vision-language-action-infer-test:
-    name: Vision-Language-Action (Infer) | Test
-    if: ${{ inputs.workflow || inputs.vision-language-action-infer }}
+  genetic-algorithm-test:
+    name: Genetic Algorithm | Test
+    if: ${{ inputs.workflow || inputs.genetic-algorithm }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -2384,13 +572,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: physical-ai/vision-language-action-model/vision-language-action/infer/.python-version
+          python-version-file: machine-learning/evolutionary-algorithm/genetic-algorithm/.python-version
       - name: Install dependencies
-        working-directory: physical-ai/vision-language-action-model/vision-language-action/infer
+        working-directory: machine-learning/evolutionary-algorithm/genetic-algorithm
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: physical-ai/vision-language-action-model/vision-language-action/infer
+        working-directory: machine-learning/evolutionary-algorithm/genetic-algorithm
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -2398,12 +586,12 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: physical-ai/vision-language-action-model/vision-language-action/infer
+          directory: machine-learning/evolutionary-algorithm/genetic-algorithm
           flags: ${{ github.job }}
 
-  convolutional-neural-network-test:
-    name: Convolutional Neural Network | Test
-    if: ${{ inputs.workflow || inputs.convolutional-neural-network }}
+  feature-store-test:
+    name: Feature Store | Test
+    if: ${{ inputs.workflow || inputs.feature-store }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -2417,13 +605,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: machine-learning/convolutional-neural-network/.python-version
+          python-version-file: machine-learning/feature-store/.python-version
       - name: Install dependencies
-        working-directory: machine-learning/convolutional-neural-network
+        working-directory: machine-learning/feature-store
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: machine-learning/convolutional-neural-network
+        working-directory: machine-learning/feature-store
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -2431,7 +619,40 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: machine-learning/convolutional-neural-network
+          directory: machine-learning/feature-store
+          flags: ${{ github.job }}
+
+  gradio-classify-image-test:
+    name: Gradio (classify-image) | Test
+    if: ${{ inputs.workflow || inputs.gradio-classify-image }}
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Install uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: 0.14.0
+          enable-cache: false
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version-file: machine-learning/gradio/applications/classify-image/.python-version
+      - name: Install dependencies
+        working-directory: machine-learning/gradio/applications/classify-image
+        run: |
+          uv sync --locked --dev
+      - name: Test
+        working-directory: machine-learning/gradio/applications/classify-image
+        run: |
+          uv run --locked poe test-coverage
+      - name: Upload coverage to Codecov
+        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
+        with:
+          token: ${{ secrets.CODECOV_TOKEN }}
+          slug: hongbo-miao/lab
+          directory: machine-learning/gradio/applications/classify-image
           flags: ${{ github.job }}
 
   graph-neural-network-test:
@@ -2495,6 +716,240 @@ jobs:
         run: |
           uv run --locked poe dev --dataset=ogbg-molhiv --gnn=gcn --feature=simple --epochs=2
 
+  autogluon-test:
+    name: AutoGluon | Test
+    if: ${{ inputs.workflow || inputs.hm-autogluon }}
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Install uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: 0.14.0
+          enable-cache: false
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version-file: machine-learning/hm-autogluon/.python-version
+      - name: Install dependencies
+        working-directory: machine-learning/hm-autogluon
+        run: |
+          uv sync --locked --dev
+      - name: Test
+        working-directory: machine-learning/hm-autogluon
+        run: |
+          uv run --locked poe test-coverage
+      - name: Upload coverage to Codecov
+        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
+        with:
+          token: ${{ secrets.CODECOV_TOKEN }}
+          slug: hongbo-miao/lab
+          directory: machine-learning/hm-autogluon
+          flags: ${{ github.job }}
+
+  cuml-test:
+    name: cuML | Test
+    if: ${{ inputs.workflow || inputs.hm-cuml }}
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Install uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: 0.14.0
+          enable-cache: false
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version-file: machine-learning/hm-cuml/.python-version
+      - name: Install dependencies
+        working-directory: machine-learning/hm-cuml
+        run: |
+          uv sync --locked --dev
+      - name: Test
+        working-directory: machine-learning/hm-cuml
+        run: |
+          uv run --locked poe test-coverage
+      - name: Upload coverage to Codecov
+        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
+        with:
+          token: ${{ secrets.CODECOV_TOKEN }}
+          slug: hongbo-miao/lab
+          directory: machine-learning/hm-cuml
+          flags: ${{ github.job }}
+
+  flax-test:
+    name: Flax | Test
+    if: ${{ inputs.workflow || inputs.hm-flax }}
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Install uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: 0.14.0
+          enable-cache: false
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version-file: machine-learning/hm-flax/.python-version
+      - name: Install dependencies
+        working-directory: machine-learning/hm-flax
+        run: |
+          uv sync --locked --dev
+      - name: Test
+        working-directory: machine-learning/hm-flax
+        run: |
+          uv run --locked poe test-coverage
+      - name: Upload coverage to Codecov
+        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
+        with:
+          token: ${{ secrets.CODECOV_TOKEN }}
+          slug: hongbo-miao/lab
+          directory: machine-learning/hm-flax
+          flags: ${{ github.job }}
+
+  modulus-test:
+    name: NVIDIA Modulus | Test
+    if: ${{ inputs.workflow || inputs.hm-nvidia-modulus }}
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 30
+    env:
+      # GCC 15 defaults to C23, where bool is a keyword
+      CFLAGS: -std=gnu17
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Install uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: 0.14.0
+          enable-cache: false
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version-file: machine-learning/hm-nvidia-modulus/.python-version
+      - name: Install dependencies
+        working-directory: machine-learning/hm-nvidia-modulus
+        run: |
+          uv sync --locked --dev
+      - name: Test
+        working-directory: machine-learning/hm-nvidia-modulus
+        run: |
+          uv run --locked poe test-coverage
+      - name: Upload coverage to Codecov
+        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
+        with:
+          token: ${{ secrets.CODECOV_TOKEN }}
+          slug: hongbo-miao/lab
+          directory: machine-learning/hm-nvidia-modulus
+          flags: ${{ github.job }}
+
+  scikit-learn-test:
+    name: scikit-learn | Test
+    if: ${{ inputs.workflow || inputs.hm-scikit-learn }}
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Install uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: 0.14.0
+          enable-cache: false
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version-file: machine-learning/hm-scikit-learn/.python-version
+      - name: Install dependencies
+        working-directory: machine-learning/hm-scikit-learn
+        run: |
+          uv sync --locked --dev
+      - name: Test
+        working-directory: machine-learning/hm-scikit-learn
+        run: |
+          uv run --locked poe test-coverage
+      - name: Upload coverage to Codecov
+        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
+        with:
+          token: ${{ secrets.CODECOV_TOKEN }}
+          slug: hongbo-miao/lab
+          directory: machine-learning/hm-scikit-learn
+          flags: ${{ github.job }}
+
+  optuna-test:
+    name: Optuna | Test
+    if: ${{ inputs.workflow || inputs.hm-optuna }}
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Install uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: 0.14.0
+          enable-cache: false
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version-file: machine-learning/hyperparameter-optimization/hm-optuna/.python-version
+      - name: Install dependencies
+        working-directory: machine-learning/hyperparameter-optimization/hm-optuna
+        run: |
+          uv sync --locked --dev
+      - name: Test
+        working-directory: machine-learning/hyperparameter-optimization/hm-optuna
+        run: |
+          uv run --locked poe test-coverage
+      - name: Upload coverage to Codecov
+        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
+        with:
+          token: ${{ secrets.CODECOV_TOKEN }}
+          slug: hongbo-miao/lab
+          directory: machine-learning/hyperparameter-optimization/hm-optuna
+          flags: ${{ github.job }}
+
+  knowledge-distillation-test:
+    name: Knowledge Distillation | Test
+    if: ${{ inputs.workflow || inputs.knowledge-distillation }}
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Install uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: 0.14.0
+          enable-cache: false
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version-file: machine-learning/knowledge-distillation/.python-version
+      - name: Install dependencies
+        working-directory: machine-learning/knowledge-distillation
+        run: |
+          uv sync --locked --dev
+      - name: Test
+        working-directory: machine-learning/knowledge-distillation
+        run: |
+          uv run --locked poe test-coverage
+      - name: Upload coverage to Codecov
+        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
+        with:
+          token: ${{ secrets.CODECOV_TOKEN }}
+          slug: hongbo-miao/lab
+          directory: machine-learning/knowledge-distillation
+          flags: ${{ github.job }}
+
   liquid-neural-network-test:
     name: Liquid Neural Network | Test
     if: ${{ inputs.workflow || inputs.liquid-neural-network }}
@@ -2528,9 +983,9 @@ jobs:
           directory: machine-learning/liquid-neural-network
           flags: ${{ github.job }}
 
-  open-clip-test:
-    name: OpenCLIP | Test
-    if: ${{ inputs.workflow || inputs.open-clip }}
+  metaflow-greet-test:
+    name: Metaflow (greet) | Test
+    if: ${{ inputs.workflow || inputs.metaflow-greet }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -2544,13 +999,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: embedding/open-clip/.python-version
+          python-version-file: machine-learning/metaflow/flows/greet/.python-version
       - name: Install dependencies
-        working-directory: embedding/open-clip
+        working-directory: machine-learning/metaflow/flows/greet
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: embedding/open-clip
+        working-directory: machine-learning/metaflow/flows/greet
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -2558,12 +1013,12 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: embedding/open-clip
+          directory: machine-learning/metaflow/flows/greet
           flags: ${{ github.job }}
 
-  imagebind-test:
-    name: ImageBind | Test
-    if: ${{ inputs.workflow || inputs.hm-imagebind }}
+  mlflow-classify-mnist-test:
+    name: MLflow (classify-mnist) | Test
+    if: ${{ inputs.workflow || inputs.mlflow-classify-mnist }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -2577,13 +1032,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: embedding/hm-imagebind/.python-version
+          python-version-file: machine-learning/mlflow/experiments/classify-mnist/.python-version
       - name: Install dependencies
-        working-directory: embedding/hm-imagebind
+        working-directory: machine-learning/mlflow/experiments/classify-mnist
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: embedding/hm-imagebind
+        working-directory: machine-learning/mlflow/experiments/classify-mnist
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -2591,12 +1046,12 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: embedding/hm-imagebind
+          directory: machine-learning/mlflow/experiments/classify-mnist
           flags: ${{ github.job }}
 
-  openvla-test:
-    name: OpenVLA | Test
-    if: ${{ inputs.workflow || inputs.openvla }}
+  bert-test:
+    name: BERT | Test
+    if: ${{ inputs.workflow || inputs.bert }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -2610,13 +1065,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: physical-ai/vision-language-action-model/openvla/.python-version
+          python-version-file: machine-learning/named-entity-recognition/bert/.python-version
       - name: Install dependencies
-        working-directory: physical-ai/vision-language-action-model/openvla
+        working-directory: machine-learning/named-entity-recognition/bert
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: physical-ai/vision-language-action-model/openvla
+        working-directory: machine-learning/named-entity-recognition/bert
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -2624,12 +1079,12 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: physical-ai/vision-language-action-model/openvla
+          directory: machine-learning/named-entity-recognition/bert
           flags: ${{ github.job }}
 
-  openpi-test:
-    name: openpi | Test
-    if: ${{ inputs.workflow || inputs.hm-openpi }}
+  gliner-test:
+    name: GLiNER | Test
+    if: ${{ inputs.workflow || inputs.hm-gliner }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -2643,13 +1098,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: physical-ai/vision-language-action-model/hm-openpi/.python-version
+          python-version-file: machine-learning/named-entity-recognition/hm-gliner/.python-version
       - name: Install dependencies
-        working-directory: physical-ai/vision-language-action-model/hm-openpi
+        working-directory: machine-learning/named-entity-recognition/hm-gliner
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: physical-ai/vision-language-action-model/hm-openpi
+        working-directory: machine-learning/named-entity-recognition/hm-gliner
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -2657,45 +1112,12 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: physical-ai/vision-language-action-model/hm-openpi
+          directory: machine-learning/named-entity-recognition/hm-gliner
           flags: ${{ github.job }}
 
-  alpamayo-1-test:
-    name: Alpamayo 1 | Test
-    if: ${{ inputs.workflow || inputs.alpamayo-1 }}
-    runs-on: ubuntu-26.04
-    timeout-minutes: 30
-    steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Install uv
-        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
-        with:
-          version: 0.14.0
-          enable-cache: false
-      - name: Set up Python
-        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
-        with:
-          python-version-file: physical-ai/vision-language-action-model/alpamayo-1/.python-version
-      - name: Install dependencies
-        working-directory: physical-ai/vision-language-action-model/alpamayo-1
-        run: |
-          uv sync --locked --dev
-      - name: Test
-        working-directory: physical-ai/vision-language-action-model/alpamayo-1
-        run: |
-          uv run --locked poe test-coverage
-      - name: Upload coverage to Codecov
-        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
-        with:
-          token: ${{ secrets.CODECOV_TOKEN }}
-          slug: hongbo-miao/lab
-          directory: physical-ai/vision-language-action-model/alpamayo-1
-          flags: ${{ github.job }}
-
-  q-learning-test:
-    name: Q-Learning | Test
-    if: ${{ inputs.workflow || inputs.q-learning }}
+  forecast-air-passenger-number-test:
+    name: Neural Forecasting (forecast-air-passenger-number) | Test
+    if: ${{ inputs.workflow || inputs.neural-forecasting-forecast-air-passenger-number }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -2709,13 +1131,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: reinforcement-learning/q-learning/.python-version
+          python-version-file: machine-learning/neural-forecasting/forecast-air-passenger-number/.python-version
       - name: Install dependencies
-        working-directory: reinforcement-learning/q-learning
+        working-directory: machine-learning/neural-forecasting/forecast-air-passenger-number
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: reinforcement-learning/q-learning
+        working-directory: machine-learning/neural-forecasting/forecast-air-passenger-number
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -2723,7 +1145,73 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: reinforcement-learning/q-learning
+          directory: machine-learning/neural-forecasting/forecast-air-passenger-number
+          flags: ${{ github.job }}
+
+  nvidia-dali-test:
+    name: NVIDIA DALI | Test
+    if: ${{ inputs.workflow || inputs.nvidia-dali }}
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Install uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: 0.14.0
+          enable-cache: false
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version-file: machine-learning/nvidia-dali/.python-version
+      - name: Install dependencies
+        working-directory: machine-learning/nvidia-dali
+        run: |
+          uv sync --locked --dev
+      - name: Test
+        working-directory: machine-learning/nvidia-dali
+        run: |
+          uv run --locked poe test-coverage
+      - name: Upload coverage to Codecov
+        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
+        with:
+          token: ${{ secrets.CODECOV_TOKEN }}
+          slug: hongbo-miao/lab
+          directory: machine-learning/nvidia-dali
+          flags: ${{ github.job }}
+
+  movie-recommendation-test:
+    name: Movie Recommendation | Test
+    if: ${{ inputs.workflow || inputs.movie-recommendation }}
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Install uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: 0.14.0
+          enable-cache: false
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version-file: recommendation-system/movie-recommendation/.python-version
+      - name: Install dependencies
+        working-directory: recommendation-system/movie-recommendation
+        run: |
+          uv sync --locked --dev
+      - name: Test
+        working-directory: recommendation-system/movie-recommendation
+        run: |
+          uv run --locked poe test-coverage
+      - name: Upload coverage to Codecov
+        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
+        with:
+          token: ${{ secrets.CODECOV_TOKEN }}
+          slug: hongbo-miao/lab
+          directory: recommendation-system/movie-recommendation
           flags: ${{ github.job }}
 
   actor-critic-algorithm-test:
@@ -2757,6 +1245,39 @@ jobs:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
           directory: reinforcement-learning/actor-critic-algorithm
+          flags: ${{ github.job }}
+
+  q-learning-test:
+    name: Q-Learning | Test
+    if: ${{ inputs.workflow || inputs.q-learning }}
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Install uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: 0.14.0
+          enable-cache: false
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version-file: reinforcement-learning/q-learning/.python-version
+      - name: Install dependencies
+        working-directory: reinforcement-learning/q-learning
+        run: |
+          uv sync --locked --dev
+      - name: Test
+        working-directory: reinforcement-learning/q-learning
+        run: |
+          uv run --locked poe test-coverage
+      - name: Upload coverage to Codecov
+        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
+        with:
+          token: ${{ secrets.CODECOV_TOKEN }}
+          slug: hongbo-miao/lab
+          directory: reinforcement-learning/q-learning
           flags: ${{ github.job }}
 
   rocket-landing-test:
@@ -2830,42 +1351,9 @@ jobs:
           directory: reinforcement-learning/super-mario-bros
           flags: ${{ github.job }}
 
-  nvidia-cosmos-test:
-    name: NVIDIA Cosmos | Test
-    if: ${{ inputs.workflow || inputs.nvidia-cosmos }}
-    runs-on: ubuntu-26.04
-    timeout-minutes: 30
-    steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Install uv
-        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
-        with:
-          version: 0.14.0
-          enable-cache: false
-      - name: Set up Python
-        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
-        with:
-          python-version-file: physical-ai/world-foundation-model/nvidia-cosmos/.python-version
-      - name: Install dependencies
-        working-directory: physical-ai/world-foundation-model/nvidia-cosmos
-        run: |
-          uv sync --locked --dev
-      - name: Test
-        working-directory: physical-ai/world-foundation-model/nvidia-cosmos
-        run: |
-          uv run --locked poe test-coverage
-      - name: Upload coverage to Codecov
-        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
-        with:
-          token: ${{ secrets.CODECOV_TOKEN }}
-          slug: hongbo-miao/lab
-          directory: physical-ai/world-foundation-model/nvidia-cosmos
-          flags: ${{ github.job }}
-
-  movie-recommendation-test:
-    name: Movie Recommendation | Test
-    if: ${{ inputs.workflow || inputs.movie-recommendation }}
+  qwen-vl-test:
+    name: Qwen VL | Test
+    if: ${{ inputs.workflow || inputs.qwen-vl }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -2879,13 +1367,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: recommendation-system/movie-recommendation/.python-version
+          python-version-file: vision-language-model/qwen-vl/.python-version
       - name: Install dependencies
-        working-directory: recommendation-system/movie-recommendation
+        working-directory: vision-language-model/qwen-vl
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: recommendation-system/movie-recommendation
+        working-directory: vision-language-model/qwen-vl
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -2893,5 +1381,5 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: recommendation-system/movie-recommendation
+          directory: vision-language-model/qwen-vl
           flags: ${{ github.job }}

@@ -102,6 +102,22 @@ jobs:
           directory: api/api-go/decision-logger
           flags: ${{ github.job }}
 
+  opa-test:
+    name: OPA | Test
+    if: ${{ inputs.workflow || inputs.api-go-graphql-server }}
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Set up OPA
+        uses: open-policy-agent/setup-opa@b2b258e089860efaadaaf71bf6e3aecb4a3eeff1 # v2.4.0
+        with:
+          version: 1.13.2
+      - name: Test
+        run: |
+          opa test api/api-go/graphql-server/internal/policies/*.rego -v
+
   api-go-graphql-server-test:
     name: API - Go (GraphQL Server) | Test
     if: ${{ inputs.workflow || inputs.api-go-graphql-server }}
@@ -151,35 +167,6 @@ jobs:
           slug: hongbo-miao/lab
           directory: api/api-go/grpc-server
           flags: ${{ github.job }}
-
-  opa-test:
-    name: OPA | Test
-    if: ${{ inputs.workflow || inputs.api-go-graphql-server }}
-    runs-on: ubuntu-26.04-arm
-    timeout-minutes: 30
-    steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Set up OPA
-        uses: open-policy-agent/setup-opa@b2b258e089860efaadaaf71bf6e3aecb4a3eeff1 # v2.4.0
-        with:
-          version: 1.13.2
-      - name: Test
-        run: |
-          opa test api/api-go/graphql-server/internal/policies/*.rego -v
-
-  opal-client-integration-test:
-    name: OPAL Client | Integration Test
-    if: ${{ inputs.workflow || inputs.hm-opal-client }}
-    runs-on: ubuntu-26.04-arm
-    timeout-minutes: 30
-    steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Integration Test
-        working-directory: security/hm-opal-client
-        run: |
-          docker compose --file=docker-compose.integration-test.yaml up --build --exit-code-from=integration-test
 
   api-node-test:
     name: API - Node.js | Test
@@ -286,29 +273,6 @@ jobs:
         run: |
           cargo test --all-features
 
-  ffi-rust-calculator-test:
-    name: API - FFI Rust Calculator | Test
-    if: ${{ inputs.workflow || inputs.ffi-rust-calculator }}
-    runs-on: ubuntu-26.04-arm
-    timeout-minutes: 30
-    steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Set up Rust
-        uses: actions-rust-lang/setup-rust-toolchain@3f76200202540b8520e0c156f4476e06c333d410 # v2.0.2
-        with:
-          cache: true
-          cache-save-if: ${{ github.ref == 'refs/heads/main' }}
-          rust-src-dir: api/foreign-function-interface/ffi-rust-calculator
-      - name: Install dependencies
-        working-directory: api/foreign-function-interface/ffi-rust-calculator
-        run: |
-          cargo build --locked
-      - name: Test
-        working-directory: api/foreign-function-interface/ffi-rust-calculator
-        run: |
-          cargo test --all-features
-
   api-rust-scripts-test:
     name: API - Rust (Scripts) | Test
     if: ${{ inputs.workflow || inputs.api-rust-scripts }}
@@ -342,23 +306,28 @@ jobs:
           directory: api/api-rust/scripts
           flags: ${{ github.job }}
 
-  k6-load-test:
-    name: k6 | Load Test
-    if: ${{ inputs.workflow || inputs.k6 }}
+  ffi-rust-calculator-test:
+    name: API - FFI Rust Calculator | Test
+    if: ${{ inputs.workflow || inputs.ffi-rust-calculator }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Set up k6
-        uses: grafana/setup-k6-action@c47136d33d365efbeb9ae7266908b5dcf98cdece # v1.3.0
-      - name: Load Test
-        uses: grafana/run-k6-action@54385d2a25c222a08b4a3aec6b653b8fb370a1ed # v1.6.0
+      - name: Set up Rust
+        uses: actions-rust-lang/setup-rust-toolchain@3f76200202540b8520e0c156f4476e06c333d410 # v2.0.2
         with:
-          disable-analytics: true
-          parallel: false
-          path: |
-            api/load-testing/k6/src/main.js
+          cache: true
+          cache-save-if: ${{ github.ref == 'refs/heads/main' }}
+          rust-src-dir: api/foreign-function-interface/ffi-rust-calculator
+      - name: Install dependencies
+        working-directory: api/foreign-function-interface/ffi-rust-calculator
+        run: |
+          cargo build --locked
+      - name: Test
+        working-directory: api/foreign-function-interface/ffi-rust-calculator
+        run: |
+          cargo test --all-features
 
   locust-test:
     name: Locust | Test
@@ -392,3 +361,34 @@ jobs:
           slug: hongbo-miao/lab
           directory: api/load-testing/hm-locust
           flags: ${{ github.job }}
+
+  k6-load-test:
+    name: k6 | Load Test
+    if: ${{ inputs.workflow || inputs.k6 }}
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Set up k6
+        uses: grafana/setup-k6-action@c47136d33d365efbeb9ae7266908b5dcf98cdece # v1.3.0
+      - name: Load Test
+        uses: grafana/run-k6-action@54385d2a25c222a08b4a3aec6b653b8fb370a1ed # v1.6.0
+        with:
+          disable-analytics: true
+          parallel: false
+          path: |
+            api/load-testing/k6/src/main.js
+
+  opal-client-integration-test:
+    name: OPAL Client | Integration Test
+    if: ${{ inputs.workflow || inputs.hm-opal-client }}
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Integration Test
+        working-directory: security/hm-opal-client
+        run: |
+          docker compose --file=docker-compose.integration-test.yaml up --build --exit-code-from=integration-test

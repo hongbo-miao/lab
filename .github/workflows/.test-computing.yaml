@@ -9,20 +9,22 @@ name: . Test Computing
         required: true
         type: boolean
       # Applications
-      # Evolutionary Algorithm
-      genetic-algorithm:
+      call-matlab-function-in-python:
         required: true
         type: boolean
-      # Scientific Computing
+      hm-jax:
+        required: true
+        type: boolean
       hm-sunpy:
         required: true
         type: boolean
-      # Scientific Computing
-      surrogate-model:
+      hm-triton:
         required: true
         type: boolean
-      # Parallel Computing
-      hm-triton:
+      quantum-computing:
+        required: true
+        type: boolean
+      surrogate-model:
         required: true
         type: boolean
       taichi-count-primes:
@@ -31,39 +33,14 @@ name: . Test Computing
       taichi-fluid-solver:
         required: true
         type: boolean
-      # High-Performance Computing
-      hm-jax:
-        required: true
-        type: boolean
-      # Quantum Computing
-      quantum-computing:
-        required: true
-        type: boolean
-      # AI Infrastructure
-      hm-ray:
-        required: true
-        type: boolean
-      hm-skypilot:
-        required: true
-        type: boolean
-      ray-calculate:
-        required: true
-        type: boolean
-      ray-daft-analysis:
-        required: true
-        type: boolean
-      ray-process-flight-data:
-        required: true
-        type: boolean
     secrets:
       CODECOV_TOKEN:
         required: true
 
 jobs:
-  # Evolutionary Algorithm
-  genetic-algorithm-test:
-    name: Genetic Algorithm | Test
-    if: ${{ inputs.workflow || inputs.genetic-algorithm }}
+  jax-test:
+    name: JAX | Test
+    if: ${{ inputs.workflow || inputs.hm-jax }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -77,13 +54,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: machine-learning/evolutionary-algorithm/genetic-algorithm/.python-version
+          python-version-file: high-performance-computing/hm-jax/.python-version
       - name: Install dependencies
-        working-directory: machine-learning/evolutionary-algorithm/genetic-algorithm
+        working-directory: high-performance-computing/hm-jax
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: machine-learning/evolutionary-algorithm/genetic-algorithm
+        working-directory: high-performance-computing/hm-jax
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -91,13 +68,12 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: machine-learning/evolutionary-algorithm/genetic-algorithm
+          directory: high-performance-computing/hm-jax
           flags: ${{ github.job }}
 
-  # Scientific Computing
-  sunpy-test:
-    name: SunPy | Test
-    if: ${{ inputs.workflow || inputs.hm-sunpy }}
+  triton-test:
+    name: Triton | Test
+    if: ${{ inputs.workflow || inputs.hm-triton }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -111,13 +87,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: scientific-computing/hm-sunpy/.python-version
+          python-version-file: high-performance-computing/parallel-computing/hm-triton/.python-version
       - name: Install dependencies
-        working-directory: scientific-computing/hm-sunpy
+        working-directory: high-performance-computing/parallel-computing/hm-triton
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: scientific-computing/hm-sunpy
+        working-directory: high-performance-computing/parallel-computing/hm-triton
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -125,43 +101,9 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: scientific-computing/hm-sunpy
+          directory: high-performance-computing/parallel-computing/hm-triton
           flags: ${{ github.job }}
 
-  surrogate-model-test:
-    name: Surrogate Model | Test
-    if: ${{ inputs.workflow || inputs.surrogate-model }}
-    runs-on: ubuntu-26.04-arm
-    timeout-minutes: 30
-    steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Install uv
-        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
-        with:
-          version: 0.14.0
-          enable-cache: false
-      - name: Set up Python
-        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
-        with:
-          python-version-file: scientific-computing/surrogate-model/.python-version
-      - name: Install dependencies
-        working-directory: scientific-computing/surrogate-model
-        run: |
-          uv sync --locked --dev
-      - name: Test
-        working-directory: scientific-computing/surrogate-model
-        run: |
-          uv run --locked poe test-coverage
-      - name: Upload coverage to Codecov
-        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
-        with:
-          token: ${{ secrets.CODECOV_TOKEN }}
-          slug: hongbo-miao/lab
-          directory: scientific-computing/surrogate-model
-          flags: ${{ github.job }}
-
-  # Parallel Computing
   taichi-count-primes-test:
     name: Taichi (count-primes) | Test
     if: ${{ inputs.workflow || inputs.taichi-count-primes }}
@@ -228,74 +170,6 @@ jobs:
           directory: high-performance-computing/parallel-computing/taichi/fluid-solver
           flags: ${{ github.job }}
 
-  triton-test:
-    name: Triton | Test
-    if: ${{ inputs.workflow || inputs.hm-triton }}
-    runs-on: ubuntu-26.04-arm
-    timeout-minutes: 30
-    steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Install uv
-        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
-        with:
-          version: 0.14.0
-          enable-cache: false
-      - name: Set up Python
-        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
-        with:
-          python-version-file: high-performance-computing/parallel-computing/hm-triton/.python-version
-      - name: Install dependencies
-        working-directory: high-performance-computing/parallel-computing/hm-triton
-        run: |
-          uv sync --locked --dev
-      - name: Test
-        working-directory: high-performance-computing/parallel-computing/hm-triton
-        run: |
-          uv run --locked poe test-coverage
-      - name: Upload coverage to Codecov
-        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
-        with:
-          token: ${{ secrets.CODECOV_TOKEN }}
-          slug: hongbo-miao/lab
-          directory: high-performance-computing/parallel-computing/hm-triton
-          flags: ${{ github.job }}
-
-  # High-Performance Computing
-  jax-test:
-    name: JAX | Test
-    if: ${{ inputs.workflow || inputs.hm-jax }}
-    runs-on: ubuntu-26.04-arm
-    timeout-minutes: 30
-    steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Install uv
-        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
-        with:
-          version: 0.14.0
-          enable-cache: false
-      - name: Set up Python
-        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
-        with:
-          python-version-file: high-performance-computing/hm-jax/.python-version
-      - name: Install dependencies
-        working-directory: high-performance-computing/hm-jax
-        run: |
-          uv sync --locked --dev
-      - name: Test
-        working-directory: high-performance-computing/hm-jax
-        run: |
-          uv run --locked poe test-coverage
-      - name: Upload coverage to Codecov
-        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
-        with:
-          token: ${{ secrets.CODECOV_TOKEN }}
-          slug: hongbo-miao/lab
-          directory: high-performance-computing/hm-jax
-          flags: ${{ github.job }}
-
-  # Quantum Computing
   quantum-computing-test:
     name: Quantum Computing | Test
     if: ${{ inputs.workflow || inputs.quantum-computing }}
@@ -329,10 +203,9 @@ jobs:
           directory: quantum-computing
           flags: ${{ github.job }}
 
-  # AI Infrastructure
-  ray-test:
-    name: Ray | Test
-    if: ${{ inputs.workflow || inputs.hm-ray }}
+  sunpy-test:
+    name: SunPy | Test
+    if: ${{ inputs.workflow || inputs.hm-sunpy }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -346,13 +219,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: ai-infrastructure/ray/hm-ray/.python-version
+          python-version-file: scientific-computing/hm-sunpy/.python-version
       - name: Install dependencies
-        working-directory: ai-infrastructure/ray/hm-ray
+        working-directory: scientific-computing/hm-sunpy
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: ai-infrastructure/ray/hm-ray
+        working-directory: scientific-computing/hm-sunpy
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -360,17 +233,21 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: ai-infrastructure/ray/hm-ray
+          directory: scientific-computing/hm-sunpy
           flags: ${{ github.job }}
 
-  ray-calculate-test:
-    name: Ray (calculate) | Test
-    if: ${{ inputs.workflow || inputs.ray-calculate }}
-    runs-on: ubuntu-26.04-arm
+  call-matlab-function-in-python-test:
+    name: Call MATLAB Function in Python | Test
+    if: ${{ inputs.workflow || inputs.call-matlab-function-in-python }}
+    runs-on: ubuntu-26.04
     timeout-minutes: 30
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Set up MATLAB
+        uses: matlab-actions/setup-matlab@31e8a613854930ab264642ff7484d4461689f95c # v3.2.1
+        with:
+          release: R2026b
       - name: Install uv
         uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
@@ -379,26 +256,28 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: ai-infrastructure/ray/applications/calculate/.python-version
+          python-version-file: scientific-computing/matlab/call-matlab-function-in-python/.python-version
       - name: Install dependencies
-        working-directory: ai-infrastructure/ray/applications/calculate
+        working-directory: scientific-computing/matlab/call-matlab-function-in-python
         run: |
+          export LD_LIBRARY_PATH="$(dirname "$(readlink --canonicalize "$(command -v matlab)")")/glnxa64"
           uv sync --locked --dev
       - name: Test
-        working-directory: ai-infrastructure/ray/applications/calculate
+        working-directory: scientific-computing/matlab/call-matlab-function-in-python
         run: |
+          export LD_LIBRARY_PATH="$(dirname "$(readlink --canonicalize "$(command -v matlab)")")/glnxa64"
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: ai-infrastructure/ray/applications/calculate
+          directory: scientific-computing/matlab/call-matlab-function-in-python
           flags: ${{ github.job }}
 
-  ray-daft-analysis-test:
-    name: Ray (daft-analysis) | Test
-    if: ${{ inputs.workflow || inputs.ray-daft-analysis }}
+  surrogate-model-test:
+    name: Surrogate Model | Test
+    if: ${{ inputs.workflow || inputs.surrogate-model }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -412,13 +291,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: ai-infrastructure/ray/applications/daft-analysis/.python-version
+          python-version-file: scientific-computing/surrogate-model/.python-version
       - name: Install dependencies
-        working-directory: ai-infrastructure/ray/applications/daft-analysis
+        working-directory: scientific-computing/surrogate-model
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: ai-infrastructure/ray/applications/daft-analysis
+        working-directory: scientific-computing/surrogate-model
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -426,71 +305,5 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: ai-infrastructure/ray/applications/daft-analysis
-          flags: ${{ github.job }}
-
-  ray-process-flight-data-test:
-    name: Ray (process-flight-data) | Test
-    if: ${{ inputs.workflow || inputs.ray-process-flight-data }}
-    runs-on: ubuntu-26.04-arm
-    timeout-minutes: 30
-    steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Install uv
-        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
-        with:
-          version: 0.14.0
-          enable-cache: false
-      - name: Set up Python
-        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
-        with:
-          python-version-file: ai-infrastructure/ray/applications/process-flight-data/.python-version
-      - name: Install dependencies
-        working-directory: ai-infrastructure/ray/applications/process-flight-data
-        run: |
-          uv sync --locked --dev
-      - name: Test
-        working-directory: ai-infrastructure/ray/applications/process-flight-data
-        run: |
-          uv run --locked poe test-coverage
-      - name: Upload coverage to Codecov
-        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
-        with:
-          token: ${{ secrets.CODECOV_TOKEN }}
-          slug: hongbo-miao/lab
-          directory: ai-infrastructure/ray/applications/process-flight-data
-          flags: ${{ github.job }}
-
-  skypilot-test:
-    name: SkyPilot | Test
-    if: ${{ inputs.workflow || inputs.hm-skypilot }}
-    runs-on: ubuntu-26.04-arm
-    timeout-minutes: 30
-    steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Install uv
-        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
-        with:
-          version: 0.14.0
-          enable-cache: false
-      - name: Set up Python
-        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
-        with:
-          python-version-file: ai-infrastructure/hm-skypilot/.python-version
-      - name: Install dependencies
-        working-directory: ai-infrastructure/hm-skypilot
-        run: |
-          uv sync --locked --dev
-      - name: Test
-        working-directory: ai-infrastructure/hm-skypilot
-        run: |
-          uv run --locked poe test-coverage
-      - name: Upload coverage to Codecov
-        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
-        with:
-          token: ${{ secrets.CODECOV_TOKEN }}
-          slug: hongbo-miao/lab
-          directory: ai-infrastructure/hm-skypilot
+          directory: scientific-computing/surrogate-model
           flags: ${{ github.job }}

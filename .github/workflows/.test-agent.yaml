@@ -18,7 +18,16 @@ name: . Test Agent
       hm-gepa:
         required: true
         type: boolean
+      langgraph-chat-pdf:
+        required: true
+        type: boolean
+      llama-index-chat-pdf:
+        required: true
+        type: boolean
       model-context-protocol:
+        required: true
+        type: boolean
+      pydantic-ai-chat-pdf:
         required: true
         type: boolean
       real-time-ai-agent:
@@ -38,6 +47,157 @@ name: . Test Agent
         required: true
 
 jobs:
+  langgraph-chat-pdf-test:
+    name: LangGraph (chat-pdf) | Test
+    if: ${{ inputs.workflow || inputs.langgraph-chat-pdf }}
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Install uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: 0.14.0
+          enable-cache: false
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version-file: agent/agent-framework/langgraph/applications/chat-pdf/.python-version
+      - name: Install dependencies
+        working-directory: agent/agent-framework/langgraph/applications/chat-pdf
+        run: |
+          uv sync --locked --dev
+      - name: Test
+        working-directory: agent/agent-framework/langgraph/applications/chat-pdf
+        run: |
+          uv run --locked poe test-coverage
+      - name: Upload coverage to Codecov
+        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
+        with:
+          token: ${{ secrets.CODECOV_TOKEN }}
+          slug: hongbo-miao/lab
+          directory: agent/agent-framework/langgraph/applications/chat-pdf
+          flags: ${{ github.job }}
+
+  llama-index-chat-pdf-test:
+    name: LlamaIndex (chat-pdf) | Test
+    if: ${{ inputs.workflow || inputs.llama-index-chat-pdf }}
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Install uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: 0.14.0
+          enable-cache: false
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version-file: agent/agent-framework/llama-index/applications/chat-pdf/.python-version
+      - name: Install dependencies
+        working-directory: agent/agent-framework/llama-index/applications/chat-pdf
+        run: |
+          uv sync --locked --dev
+      - name: Test
+        working-directory: agent/agent-framework/llama-index/applications/chat-pdf
+        run: |
+          uv run --locked poe test-coverage
+      - name: Upload coverage to Codecov
+        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
+        with:
+          token: ${{ secrets.CODECOV_TOKEN }}
+          slug: hongbo-miao/lab
+          directory: agent/agent-framework/llama-index/applications/chat-pdf
+          flags: ${{ github.job }}
+
+  pydantic-ai-chat-pdf-test:
+    name: PydanticAI (chat-pdf) | Test
+    if: ${{ inputs.workflow || inputs.pydantic-ai-chat-pdf }}
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Install uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: 0.14.0
+          enable-cache: false
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version-file: agent/agent-framework/pydantic-ai/applications/chat-pdf/.python-version
+      - name: Install dependencies
+        working-directory: agent/agent-framework/pydantic-ai/applications/chat-pdf
+        run: |
+          uv sync --locked --dev
+      - name: Test
+        working-directory: agent/agent-framework/pydantic-ai/applications/chat-pdf
+        run: |
+          uv run --locked poe test-coverage
+      - name: Upload coverage to Codecov
+        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
+        with:
+          token: ${{ secrets.CODECOV_TOKEN }}
+          slug: hongbo-miao/lab
+          directory: agent/agent-framework/pydantic-ai/applications/chat-pdf
+          flags: ${{ github.job }}
+
+  agentic-physical-ai-analytics-store-maintenance-test:
+    name: Agentic Physical AI Analytics (store maintenance) | Test
+    if: ${{ inputs.workflow || inputs.agentic-physical-ai-analytics }}
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Install uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: 0.14.0
+          enable-cache: false
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version-file: agent/agentic-physical-ai-analytics/dagster-workflows/store-maintenance/.python-version
+      - name: Install dependencies
+        working-directory: agent/agentic-physical-ai-analytics/dagster-workflows/store-maintenance
+        run: |
+          uv sync --locked --dev
+      - name: Test
+        working-directory: agent/agentic-physical-ai-analytics/dagster-workflows/store-maintenance
+        run: |
+          uv run --locked poe test-coverage
+      - name: Upload coverage to Codecov
+        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
+        with:
+          token: ${{ secrets.CODECOV_TOKEN }}
+          slug: hongbo-miao/lab
+          directory: agent/agentic-physical-ai-analytics/dagster-workflows/store-maintenance
+          flags: ${{ github.job }}
+
+  agentic-physical-ai-analytics-mcp-server-test:
+    name: Agentic Physical AI Analytics (MCP server) | Test
+    if: ${{ inputs.workflow || inputs.agentic-physical-ai-analytics }}
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Set up Rust
+        uses: actions-rust-lang/setup-rust-toolchain@3f76200202540b8520e0c156f4476e06c333d410 # v2.0.2
+        with:
+          cache: true
+          cache-save-if: ${{ github.ref == 'refs/heads/main' }}
+          rust-src-dir: agent/agentic-physical-ai-analytics/mcp-server
+      - name: Test
+        working-directory: agent/agentic-physical-ai-analytics/mcp-server
+        run: |
+          cargo test --all-features
+
   agentic-physical-ai-analytics-store-build-test:
     name: Agentic Physical AI Analytics (store build) | Test
     if: ${{ inputs.workflow || inputs.agentic-physical-ai-analytics }}
@@ -121,39 +281,6 @@ jobs:
           directory: agent/agentic-physical-ai-analytics/recording-lance
           flags: ${{ github.job }}
 
-  agentic-physical-ai-analytics-store-maintenance-test:
-    name: Agentic Physical AI Analytics (store maintenance) | Test
-    if: ${{ inputs.workflow || inputs.agentic-physical-ai-analytics }}
-    runs-on: ubuntu-26.04-arm
-    timeout-minutes: 30
-    steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Install uv
-        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
-        with:
-          version: 0.14.0
-          enable-cache: false
-      - name: Set up Python
-        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
-        with:
-          python-version-file: agent/agentic-physical-ai-analytics/dagster-workflows/store-maintenance/.python-version
-      - name: Install dependencies
-        working-directory: agent/agentic-physical-ai-analytics/dagster-workflows/store-maintenance
-        run: |
-          uv sync --locked --dev
-      - name: Test
-        working-directory: agent/agentic-physical-ai-analytics/dagster-workflows/store-maintenance
-        run: |
-          uv run --locked poe test-coverage
-      - name: Upload coverage to Codecov
-        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
-        with:
-          token: ${{ secrets.CODECOV_TOKEN }}
-          slug: hongbo-miao/lab
-          directory: agent/agentic-physical-ai-analytics/dagster-workflows/store-maintenance
-          flags: ${{ github.job }}
-
   agentic-physical-ai-analytics-rerun-exporter-test:
     name: Agentic Physical AI Analytics (Rerun exporter) | Test
     if: ${{ inputs.workflow || inputs.agentic-physical-ai-analytics }}
@@ -174,25 +301,6 @@ jobs:
           rust-src-dir: agent/agentic-physical-ai-analytics/rerun-exporter
       - name: Test
         working-directory: agent/agentic-physical-ai-analytics/rerun-exporter
-        run: |
-          cargo test --all-features
-
-  agentic-physical-ai-analytics-mcp-server-test:
-    name: Agentic Physical AI Analytics (MCP server) | Test
-    if: ${{ inputs.workflow || inputs.agentic-physical-ai-analytics }}
-    runs-on: ubuntu-26.04-arm
-    timeout-minutes: 30
-    steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Set up Rust
-        uses: actions-rust-lang/setup-rust-toolchain@3f76200202540b8520e0c156f4476e06c333d410 # v2.0.2
-        with:
-          cache: true
-          cache-save-if: ${{ github.ref == 'refs/heads/main' }}
-          rust-src-dir: agent/agentic-physical-ai-analytics/mcp-server
-      - name: Test
-        working-directory: agent/agentic-physical-ai-analytics/mcp-server
         run: |
           cargo test --all-features
 
@@ -229,6 +337,52 @@ jobs:
           directory: agent/agentic-reinforcement-learning
           flags: ${{ github.job }}
 
+  streaming-computer-use-test:
+    name: Streaming Computer Use | Test
+    if: ${{ inputs.workflow || inputs.streaming-computer-use }}
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Set up Rust
+        uses: actions-rust-lang/setup-rust-toolchain@3f76200202540b8520e0c156f4476e06c333d410 # v2.0.2
+        with:
+          cache: true
+          cache-save-if: ${{ github.ref == 'refs/heads/main' }}
+          rust-src-dir: agent/computer-use-agent/streaming-computer-use
+      - name: Install fonts
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes fonts-liberation
+      - name: Test
+        working-directory: agent/computer-use-agent/streaming-computer-use
+        run: |
+          cargo test
+
+  model-context-protocol-test:
+    name: Model Context Protocol | Test
+    if: ${{ inputs.workflow || inputs.model-context-protocol }}
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Set up Rust
+        uses: actions-rust-lang/setup-rust-toolchain@3f76200202540b8520e0c156f4476e06c333d410 # v2.0.2
+        with:
+          cache: true
+          cache-save-if: ${{ github.ref == 'refs/heads/main' }}
+          rust-src-dir: agent/model-context-protocol
+      - name: Install dependencies
+        working-directory: agent/model-context-protocol
+        run: |
+          cargo build --locked
+      - name: Test
+        working-directory: agent/model-context-protocol
+        run: |
+          cargo test --all-features
+
   gepa-test:
     name: GEPA | Test
     if: ${{ inputs.workflow || inputs.hm-gepa }}
@@ -261,29 +415,6 @@ jobs:
           slug: hongbo-miao/lab
           directory: agent/prompt-optimization/hm-gepa
           flags: ${{ github.job }}
-
-  model-context-protocol-test:
-    name: Model Context Protocol | Test
-    if: ${{ inputs.workflow || inputs.model-context-protocol }}
-    runs-on: ubuntu-26.04-arm
-    timeout-minutes: 30
-    steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Set up Rust
-        uses: actions-rust-lang/setup-rust-toolchain@3f76200202540b8520e0c156f4476e06c333d410 # v2.0.2
-        with:
-          cache: true
-          cache-save-if: ${{ github.ref == 'refs/heads/main' }}
-          rust-src-dir: agent/model-context-protocol
-      - name: Install dependencies
-        working-directory: agent/model-context-protocol
-        run: |
-          cargo build --locked
-      - name: Test
-        working-directory: agent/model-context-protocol
-        run: |
-          cargo test --all-features
 
   real-time-ai-agent-test:
     name: Real-Time AI Agent | Test
@@ -387,26 +518,3 @@ jobs:
           slug: hongbo-miao/lab
           directory: agent/robot-use-agent/hm-uni-robot-agent
           flags: ${{ github.job }}
-
-  streaming-computer-use-test:
-    name: Streaming Computer Use | Test
-    if: ${{ inputs.workflow || inputs.streaming-computer-use }}
-    runs-on: ubuntu-26.04-arm
-    timeout-minutes: 30
-    steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Set up Rust
-        uses: actions-rust-lang/setup-rust-toolchain@3f76200202540b8520e0c156f4476e06c333d410 # v2.0.2
-        with:
-          cache: true
-          cache-save-if: ${{ github.ref == 'refs/heads/main' }}
-          rust-src-dir: agent/computer-use-agent/streaming-computer-use
-      - name: Install fonts
-        run: |
-          sudo apt-get update
-          sudo apt-get install --yes fonts-liberation
-      - name: Test
-        working-directory: agent/computer-use-agent/streaming-computer-use
-        run: |
-          cargo test
