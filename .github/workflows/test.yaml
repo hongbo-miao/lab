@@ -768,6 +768,8 @@ jobs:
               - 'mobile/mobile-ios/**'
             mobile-react-native:
               - 'mobile/mobile-react-native/**'
+              - '.oxfmtrc.json'
+              - 'oxlint.config.ts'
             model-context-protocol:
               - 'agent/model-context-protocol/**'
             modern-bert:
