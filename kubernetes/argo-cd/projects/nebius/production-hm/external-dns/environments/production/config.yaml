@@ -2,4 +2,4 @@
 environment: production
 # https://artifacthub.io/packages/helm/external-dns/external-dns
 # renovate: datasource=helm depName=external-dns registryUrl=https://kubernetes-sigs.github.io/external-dns
-helmChartVersion: 1.15.2
+helmChartVersion: 1.24.0
