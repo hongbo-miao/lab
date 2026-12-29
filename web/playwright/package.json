@@ -5,8 +5,8 @@
   "type": "module",
   "packageManager": "pnpm@12.30.1",
   "scripts": {
-    "lint-javascript": "oxlint && oxfmt --check",
-    "lint-javascript-fix": "oxlint --fix && oxfmt",
+    "lint-javascript": "oxlint --config=../../.config/oxlint.config.ts && oxfmt --check",
+    "lint-javascript-fix": "oxlint --config=../../.config/oxlint.config.ts --fix && oxfmt",
     "static-type-check-typescript": "tsc",
     "end-to-end-test-8080": "wait-on http://localhost:8080 && playwright test --config=playwright.8080.config.ts",
     "end-to-end-test-58136": "wait-on http://localhost:58136 && playwright test --config=playwright.58136.config.ts",
