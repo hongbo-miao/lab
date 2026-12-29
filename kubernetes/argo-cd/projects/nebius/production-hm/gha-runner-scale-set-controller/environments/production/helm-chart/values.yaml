@@ -6,9 +6,9 @@ image:
 resources:
   requests:
     cpu: 10m
-    memory: 200Mi
+    memory: 256Mi
   limits:
-    memory: 400Mi
+    memory: 512Mi
 flags:
   logLevel: info
   logFormat: json

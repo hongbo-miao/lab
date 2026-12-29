@@ -9,9 +9,9 @@ initPassword:
   resources:
     requests:
       cpu: 500m
-      memory: 500Mi
+      memory: 512Mi
     limits:
-      memory: 500Mi
+      memory: 512Mi
 starrocksCluster:
   enabledBe: true
   enabledCn: true

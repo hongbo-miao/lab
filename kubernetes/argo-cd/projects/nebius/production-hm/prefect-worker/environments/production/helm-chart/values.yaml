@@ -246,9 +246,9 @@ worker:
   resources:
     requests:
       cpu: 10m
-      memory: 300Mi
+      memory: 512Mi
     limits:
-      memory: 300Mi
+      memory: 512Mi
   nodeSelector:
     environment: production
   tolerations:

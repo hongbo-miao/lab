@@ -14,9 +14,9 @@ dashboard:
   resources:
     requests:
       cpu: 20m
-      memory: 30Mi
+      memory: 32Mi
     limits:
-      memory: 300Mi
+      memory: 512Mi
 controller:
   flags:
     on-by-default: true
@@ -30,6 +30,6 @@ controller:
   resources:
     requests:
       cpu: 1200m
-      memory: 100Mi
+      memory: 128Mi
     limits:
-      memory: 630Mi
+      memory: 1Gi

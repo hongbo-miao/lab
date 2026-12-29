@@ -166,10 +166,10 @@ spec:
           resources:
             limits:
               cpu: 50m
-              memory: 512M
+              memory: 512Mi
             requests:
               cpu: 25m
-              memory: 256M
+              memory: 256Mi
 
           # ---- ELASTIC APM BEGIN ----
           volumeMounts:

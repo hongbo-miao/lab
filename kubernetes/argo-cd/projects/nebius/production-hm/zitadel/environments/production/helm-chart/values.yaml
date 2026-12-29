@@ -82,9 +82,9 @@ login:
 resources:
   requests:
     cpu: 50m
-    memory: 250Mi
+    memory: 256Mi
   limits:
-    memory: 500Mi
+    memory: 512Mi
 affinity:
   podAntiAffinity:
     requiredDuringSchedulingIgnoredDuringExecution:

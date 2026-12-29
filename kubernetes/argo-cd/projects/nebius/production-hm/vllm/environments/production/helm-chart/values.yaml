@@ -24,8 +24,8 @@ servingEngineSpec:
       modelURL: Qwen/Qwen3-0.6B
       replicaCount: 3
       requestCPU: 1
-      requestMemory: 4200Mi
-      limitMemory: 4200Mi
+      requestMemory: 5Gi
+      limitMemory: 5Gi
       requestGPU: 1
       requestGPUType: nvidia.com/mig-2g.35gb
       affinity:
@@ -60,8 +60,8 @@ servingEngineSpec:
       modelURL: s3://production-hm-models/qwen3-0-6b-20260101
       replicaCount: 3
       requestCPU: 1
-      requestMemory: 4200Mi
-      limitMemory: 4200Mi
+      requestMemory: 5Gi
+      limitMemory: 5Gi
       requestGPU: 1
       requestGPUType: nvidia.com/mig-2g.35gb
       affinity:
@@ -149,6 +149,6 @@ routerSpec:
   resources:
     requests:
       cpu: 500m
-      memory: 500Mi
+      memory: 512Mi
     limits:
       memory: 1Gi

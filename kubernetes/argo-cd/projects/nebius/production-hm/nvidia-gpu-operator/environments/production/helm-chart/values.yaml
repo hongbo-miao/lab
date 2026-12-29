@@ -8,9 +8,9 @@ driver:
   resources:
     requests:
       cpu: 2000m
-      memory: 1400Mi
+      memory: 2Gi
     limits:
-      memory: 1800Mi
+      memory: 2Gi
 # Expose each MIG profile as its own resource, like nvidia.com/mig-2g.35gb
 mig:
   strategy: mixed
@@ -20,18 +20,18 @@ devicePlugin:
   resources:
     requests:
       cpu: 30m
-      memory: 100Mi
+      memory: 128Mi
     limits:
-      memory: 200Mi
+      memory: 256Mi
 # Container toolkit for GPU container support
 toolkit:
   enabled: true
   resources:
     requests:
       cpu: 10m
-      memory: 100Mi
+      memory: 128Mi
     limits:
-      memory: 200Mi
+      memory: 256Mi
 # MIG Manager - required for MIG partitioning
 # It generates the available profiles from each node's GPUs: kubectl get configmap <node>-mig-config
 # To enable MIG on a node: kubectl label nodes <node> nvidia.com/mig.config=all-2g.35gb
@@ -43,35 +43,35 @@ migManager:
   resources:
     requests:
       cpu: 10m
-      memory: 100Mi
+      memory: 128Mi
     limits:
-      memory: 200Mi
+      memory: 256Mi
 # GPU Feature Discovery - exposes GPU info as node labels
 gfd:
   enabled: true
   resources:
     requests:
       cpu: 20m
-      memory: 100Mi
+      memory: 128Mi
     limits:
-      memory: 200Mi
+      memory: 256Mi
 # DCGM for GPU monitoring
 dcgm:
   enabled: true
   resources:
     requests:
       cpu: 30m
-      memory: 100Mi
+      memory: 128Mi
     limits:
-      memory: 200Mi
+      memory: 256Mi
 dcgmExporter:
   enabled: true
   resources:
     requests:
       cpu: 10m
-      memory: 100Mi
+      memory: 128Mi
     limits:
-      memory: 200Mi
+      memory: 256Mi
 # Node Feature Discovery
 nfd:
   enabled: true
@@ -80,9 +80,9 @@ node-feature-discovery:
     resources:
       requests:
         cpu: 10m
-        memory: 150Mi
+        memory: 256Mi
       limits:
-        memory: 300Mi
+        memory: 512Mi
   worker:
     tolerations:
       - key: node-role.kubernetes.io/control-plane
@@ -98,27 +98,27 @@ node-feature-discovery:
     resources:
       requests:
         cpu: 5m
-        memory: 30Mi
+        memory: 32Mi
       limits:
-        memory: 100Mi
+        memory: 128Mi
   gc:
     enable: true
     replicaCount: 3
     resources:
       requests:
         cpu: 10m
-        memory: 150Mi
+        memory: 256Mi
       limits:
-        memory: 150Mi
+        memory: 256Mi
 # Validator to check GPU stack health
 validator:
   enabled: true
   resources:
     requests:
       cpu: 10m
-      memory: 100Mi
+      memory: 128Mi
     limits:
-      memory: 200Mi
+      memory: 256Mi
 daemonsets:
   tolerations:
     - key: nvidia.com/gpu

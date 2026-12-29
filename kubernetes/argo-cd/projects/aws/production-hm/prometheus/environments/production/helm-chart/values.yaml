@@ -6,33 +6,33 @@ alertmanager:
     resources:
       requests:
         cpu: 10m
-        memory: 100Mi
+        memory: 128Mi
       limits:
-        memory: 200Mi
+        memory: 256Mi
 prometheusOperator:
   enabled: true
   resources:
     requests:
       cpu: 10m
-      memory: 100Mi
+      memory: 128Mi
     limits:
-      memory: 200Mi
+      memory: 256Mi
   admissionWebhooks:
     patch:
       enabled: true
       resources:
         requests:
           cpu: 10m
-          memory: 100Mi
+          memory: 128Mi
         limits:
-          memory: 200Mi
+          memory: 256Mi
   prometheusConfigReloader:
     resources:
       requests:
         cpu: 10m
-        memory: 100Mi
+        memory: 128Mi
       limits:
-        memory: 200Mi
+        memory: 256Mi
 prometheus:
   enabled: true
   prometheusSpec:
@@ -55,15 +55,15 @@ prometheus-node-exporter:
   resources:
     requests:
       cpu: 10m
-      memory: 100Mi
+      memory: 128Mi
     limits:
-      memory: 200Mi
+      memory: 256Mi
 kube-state-metrics:
   resources:
     requests:
       cpu: 10m
-      memory: 300Mi
+      memory: 512Mi
     limits:
-      memory: 600Mi
+      memory: 1Gi
 grafana:
   enabled: false

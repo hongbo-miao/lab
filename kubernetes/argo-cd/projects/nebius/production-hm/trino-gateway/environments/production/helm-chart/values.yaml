@@ -38,9 +38,9 @@ config:
 resources:
   requests:
     cpu: 10m
-    memory: 400Mi
+    memory: 512Mi
   limits:
-    memory: 800Mi
+    memory: 1Gi
 serviceAccount:
   create: true
   name: hm-trino-gateway
