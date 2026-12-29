@@ -17,6 +17,7 @@ jobs:
       matrix:
         include:
           - {case: valid, target: 32606d29b81c1a6023abd494fbb007013db76653, regex: /metrics-server/}
+          - {case: all, target: 32606d29b81c1a6023abd494fbb007013db76653, regex: .}
           - {case: wrong-type, target: 81951aa2cb470d072c1be199406d5e4dbde6ba74, regex: /metrics-server/}
           - {case: missing-version, target: fe85e1c13b20ee896adc3b4b97701974ea8c5ae8, regex: /metrics-server/}
           - {case: zitadel-update, target: f3d7b630bb9b29651a5cd61afa5988b6d09a9a8b, regex: /zitadel/}
@@ -46,8 +47,10 @@ jobs:
           redis:
             image:
               repository: docker.io/library/redis
+          configs:
+            params:
+              reposerver.allow.oob.symlinks: true
           YAML
-          (for i in 1 2 3; do sleep 45; docker exec argocd-diff-preview-control-plane kubectl --kubeconfig=/etc/kubernetes/admin.conf get pods,events -n argocd | grep -iE 'pod/|fail|back' | cut -c1-300; done) &
           code=0
           time docker run --rm --network=host \
             --volume=/var/run/docker.sock:/var/run/docker.sock \
@@ -59,7 +62,7 @@ jobs:
             --env=BASE_BRANCH=368d4a6abecd0d06300ad79ea23305606f241071 \
             --env=REPO=hongbo-miao/lab \
             --env=FILE_REGEX="$REGEX" \
-            --env=TIMEOUT=180 \
+            --env=TIMEOUT=120 \
             dagandersen/argocd-diff-preview:v0.2.20 || code=$?
           echo "TOOL_EXIT_CODE=$code"
           head -c 6000 output/diff.md || true
