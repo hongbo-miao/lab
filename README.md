@@ -59,6 +59,7 @@ Some experiments go beyond what's practical in production. Take what works for y
   - **Rig** - Large language model (LLM) application framework
   - **PydanticAI** - Large language model (LLM) agent framework
   - **LangGraph** - Large language model (LLM) workflow library
+  - **LlamaIndex** - Large language model (LLM) data framework
 - Prompt Optimization
   - **GEPA** - Prompt optimizer that uses a large language model (LLM) to study an agent's failures and rewrite its prompt
 - Agent Communication Protocol
@@ -80,7 +81,7 @@ Some experiments go beyond what's practical in production. Take what works for y
     - **Mixture of Experts (MoE)** - Sparse transformer that routes each token to top-k expert sub-networks, activating only a fraction of total parameters to scale model capacity efficiently
   - State Space Model (SSM)
     - **Mamba 2** - State space model architecture for efficient sequence modeling with linear-time complexity
-- Large Language Model (LLM) Pre-Training
+- Pre-Training
   - Training Paradigm
     - Causal Language Model (CLM)
       - **Qwen3** - Decoder-only transformer model for autoregressive text generation
@@ -97,7 +98,7 @@ Some experiments go beyond what's practical in production. Take what works for y
       - **3D Parallelism** - Combined data, pipeline, and tensor parallelism strategy
       - **Ulysses Sequence Parallelism** - Sequence splitting for efficient long-context processing
       - **DeepSpeed-MoE** - Optimized training and inference for Mixture of Experts (MoE) models
-- Large Language Model (LLM) Post-Training
+- Post-Training
   - Fine-Tuning
     - **Supervised Fine-Tuning (SFT)** - Training technique that updates all model parameters using labeled instruction-response pairs
     - **Direct Preference Optimization (DPO)** - Alignment technique that directly optimizes language models on human preference data without requiring a separate reward model
@@ -114,7 +115,7 @@ Some experiments go beyond what's practical in production. Take what works for y
     - **Tinker** - Managed distributed training API with low-level control
   - Quantization
     - **torchao** - PyTorch-native quantization and sparsification
-- Large Language Model (LLM) Inference
+- Inference
   - **Ollama** - Local large language model (LLM) inference
   - **LM Studio** - Local large language model (LLM) inference
   - **Transformers** - Model-definition framework for machine learning models
@@ -129,7 +130,7 @@ Some experiments go beyond what's practical in production. Take what works for y
     - **SpecForge** - Training framework for speculative decoding draft models served by SGLang (e.g., DFlash2)
   - **KV Caching** - Memory optimization technique caching key/value pairs from self-attention to accelerate auto-regressive decoding
   - **Speculative Decoding** - Acceleration technique using draft models
-- Large Language Model (LLM) Evaluation
+- Evaluation
   - **DeepEval** - Large language model (LLM) evaluation framework
 
 ### small language models (SLMs)
@@ -171,8 +172,6 @@ Some experiments go beyond what's practical in production. Take what works for y
 
 ## AI applications
 
-- Large Language Model (LLM) Application
-  - **LlamaIndex** - Large language model (LLM) data framework
 - Large Language Model (LLM) Gateway
   - **LiteLLM** - Large language model (LLM) gateway
 - AI Chat Interface
@@ -267,6 +266,244 @@ Some experiments go beyond what's practical in production. Take what works for y
 ### evolutionary algorithms (EAs)
 
 - **Genetic Algorithm (GA)** - Optimization algorithm inspired by natural selection, using mutation, crossover, and selection
+
+## multimodal data platform
+
+### data ingestion
+
+- **Apache SeaTunnel** - Distributed batch & streaming data sync framework
+- **Airbyte** - Data integration and extract-load-transform (ELT) platform
+
+### data crawling
+
+- **Crawl4AI** - Web data scraping, crawling
+- **Firecrawl** - Web data scraping, crawling, extraction
+
+### data extraction
+
+- Document Data Extraction
+  - **MinerU** - Document data extraction
+  - **olmOCR** - Document data extraction
+  - **Docling** - Document data extraction
+  - **pypdf** - PDF manipulation
+- Named Entity Recognition (NER)
+  - **BERT** - General-purpose language model (fine-tuned for named entity recognition)
+  - **GLiNER** - Named entity recognition
+
+### data annotation
+
+- **Label Studio** - Data annotation
+
+### data orchestration
+
+- **Prefect** - Python-native workflow orchestration platform
+- **DBOS** - Database-backed durable execution framework
+- **Temporal** - Durable execution platform for stateful workflows
+- **Apache Airflow** - DAG-based workflow orchestration platform
+- **Argo Workflows** - Kubernetes-native workflow engine that runs each step in its own container
+
+### data processing
+
+- **CocoIndex** - AI-native data transformation framework
+- **Pathway** - Real-time data processing framework
+- **Apache Spark** - Data processing framework
+  - **Spark Connect** - Decoupled client-server architecture for remote Spark connectivity
+  - **Spark ML** - Spark machine learning
+  - **pyspark** - Spark API library
+- **Apache Sedona** - Spatial data processing framework
+- **Apache Flink** - Data processing framework
+  - **flink-streaming-java** - Flink
+  - **flink-model-openai** - Flink OpenAI model provider
+  - **Flink CDC** - Distributed real-time and batch change data capture (CDC) data integration tool
+- **Apache Fluss** - Streaming storage for real-time analytics
+- **NATS** - Edge and cloud native messaging system
+  - **nats-py** - NATS Python client
+  - **async-nats** - NATS Rust client
+- **Apache Pulsar** - Distributed event streaming and messaging platform
+  - Management tool
+    - **Dekaf** - Pulsar management
+- **Apache Kafka** - Distributed event streaming platform
+  - Client
+    - **librdkafka** - Kafka C/C++ client
+      - **libserdes** - AVRO serialization and deserialization
+    - **confluent-kafka** - Kafka Python client
+    - **rust-rdkafka** - Kafka Rust client
+  - Schema registry
+    - **Confluent Schema Registry** - Schema Registry
+    - **Apicurio Registry** - Schema Registry
+  - Replication
+    - **MirrorMaker** - Data replicating
+  - Connector
+    - **Debezium** - Distributed change-data-capture (CDC) platform
+    - **debezium-connector-postgres** - PostgreSQL CDC source connector
+    - **confluentinc-kafka-connect-jdbc** - JDBC source and sink connector
+    - **confluentinc-kafka-connect-s3** - Amazon S3 Sink Connector
+    - **snowflake-kafka-connector** - Snowflake Sink Connector
+    - **kafka-connect-elasticsearch** - Elasticsearch sink connector
+    - **http-connector-for-apache-kafka** - HTTP sink connector
+    - **kafka-connect-avro-converter** - Confluent Avro converter
+    - **apicurio-registry-distro-connect-converter** - Apicurio Avro converter
+  - Operator
+    - **Strimzi Kafka Operator** - Kubernetes operator for deploying and managing Kafka clusters
+  - Management tool
+    - **Redpanda Console** - Kafka management
+    - **AKHQ** - Kafka management
+    - **UI for Apache Kafka** - Kafka management
+    - **topicctl** - Kafka topic management
+
+### data transformation
+
+- **dbt** - Data transformation
+
+### data transport
+
+- **Arrow Flight** - High-performance data transport framework
+- **ZeroMQ** - High-performance asynchronous messaging library
+  - **NetMQ** - C# implementation of ZeroMQ
+  - **zmq.rs** - Rust implementation of ZeroMQ
+- **RTI Connext DDS** - Data distribution service (DDS) middleware framework
+- **Dust DDS** - Data distribution service (DDS) middleware framework
+
+### data formats
+
+- **Apache Parquet** - On-disk columnar format
+- **Apache Arrow** - In-memory columnar format
+- **Vortex** - Arrow-compatible columnar format
+- **Lance** - Columnar file format for machine learning
+- **ZipNN** - Lossless compression for model weights
+- **Protocol Buffers (Protobuf)** - Data serialization format
+- **BLF** - Binary log format
+- **GeoJSON** - Geospatial data interchange format
+- **HDF5** - Hierarchical data format
+- **MF4** - Measurement data format (MDF)
+- **OpenZL** - Format-aware compression framework
+- **Zstandard (zstd)** - General-purpose lossless compression algorithm
+- **TRC** - PEAK-System trace capture
+- **MCAP** - Multimodal log file format
+- **RRD** - Rerun recording file format
+- **LeRobotDataset** - Robot learning dataset format
+
+### databases, warehouses, and lakehouses
+
+- **SQLite** - Embedded relational SQL database
+  - **Turso** - Edge-hosted distributed database
+- **DuckDB** - Embedded analytical SQL database
+- **PostgreSQL** - Object-relational database
+  - **Patroni** - PostgreSQL high-availability (HA) template
+  - **Postgres Operator** - PostgreSQL cluster provisioning
+  - **pgAdmin** - PostgreSQL management tool
+  - Extension
+    - **pg_graphql** - GraphQL
+- **MySQL** - Relational database
+  - **MariaDB** - Fork of MySQL
+- **ClickHouse** - Column-oriented SQL database
+- **YugabyteDB** - Distributed SQL database
+- **TimescaleDB** - Time-series SQL database
+- **Prometheus** - Time-series database
+- **InfluxDB** - Distributed time-series database
+- **VictoriaMetrics** - Distributed time-series database
+- **Loki** - Log aggregation system
+- **RocksDB** - Embedded key-value store
+- **Valkey** - Distributed in-memory key-value store
+- **FoundationDB** - Distributed transactional key-value store
+- **Apache Cassandra** - Distributed wide-column NoSQL database
+- **Faiss** - Vector search and similarity library
+- **LanceDB** - Embedded vector database
+- **Relate** - Embedded graph database with vector search
+- **Qdrant** - Distributed vector database
+- **Chroma** - Embedded and distributed vector database
+- **Dgraph** - Distributed graph database
+- **Elasticsearch** - Distributed document-oriented search engine
+- **RustFS** - Distributed, high-performance object storage system
+- **Apache ZooKeeper** - Distributed coordination system
+- **Apache Hadoop** - Software utility collection
+  - **Apache Hadoop HDFS (Distributed File System)** - Distributed file system
+  - **Apache Hadoop YARN (Yet Another Resource Negotiator)** - Resource management and job scheduling framework
+  - **Apache Hadoop MapReduce** - Data processing framework
+- **Apache Hive** - Distributed data warehousing and SQL-like query language system built on top of Apache Hadoop
+- **Trino** - Distributed SQL query engine
+- **Apache Paimon** - Streaming data lakehouse
+- **Apache Iceberg** - Data lakehouse
+- **Delta Lake** - Data lakehouse
+- **Apache Doris** - High-performance analytical database
+- **StarRocks** - High-performance analytical database
+- **Snowflake** - Data warehouse
+- **golang-migrate/migrate** - Database migrations
+
+### data catalogs
+
+- **AWS Glue Data Catalog** - Serverless, centralized metadata repository
+- **Nessie** - Apache Iceberg transactional data catalog
+- **Lakekeeper** - Apache Iceberg REST catalog
+- **Apache Polaris** - Apache Iceberg REST catalog
+- **Nimtable** - Apache Iceberg observability and control plane (table inspection, compaction, and optimization)
+
+### data quality
+
+- Data drift
+  - Covariate shift
+  - Concept drift
+  - Univariate drift
+    - Jensen-Shannon distance - categorical and continuous
+    - Hellinger - categorical and continuous
+    - Wasserstein - continuous
+    - Kolmogorov-Smirnov - continuous
+    - L-infinity - categorical
+    - Chi2 - categorical
+  - Multivariate drift
+- Performance estimation
+  - Direct loss estimation (DLE) - Regression
+    - Mean absolute error (MAE)
+    - Mean absolute percentage error (MAPE)
+    - Mean squared error (MSE)
+    - Root mean squared error (RMSE)
+    - Mean squared logarithmic error (MSLE)
+    - Root mean squared logarithmic error (RMSLE)
+  - Confidence-based performance estimation (CBPE)- Classification
+    - Confusion matrix
+    - ROC AUC
+    - Accuracy
+    - Precision
+    - Recall
+    - F1 score
+
+### data analytics
+
+- **NumPy** - Array computation library
+  - **Numba** - NumPy-aware Just-in-time (JIT) compiler
+  - **CuPy** - GPU-accelerated array computation library
+- **pandas** - Data analysis library
+  - **GeoPandas** - Spatial data library
+  - **AWS SDK for pandas** - pandas integration with AWS services
+  - **cuDF** - GPU-powered DataFrame library
+  - **Polars** - High-performance DataFrame library
+  - **Modin** - Distributed DataFrame library
+  - **Daft** - Distributed DataFrame library
+- **Narwhals** - Compatibility layer between DataFrame libraries
+- **NetworkX** - Network analysis library
+- **marimo** - Reactive Python notebook
+- **JupyterLab** - Web-based interactive computing platform
+  - **nb-clean** - Jupyter notebook cleaning
+- **Databricks** - Data analytics platform
+- **Palantir** - Data analytics platform
+
+### data visualization
+
+- **Plotly** - Interactive scientific, engineering, and business data visualization
+- **Grafana** - Monitoring, observability, and real-time data visualization
+- **Metabase** - Business intelligence (BI) data visualization
+- **Apache Superset** - Business intelligence (BI) data visualization
+- **Tableau** - Business intelligence (BI) data visualization
+- **IADS** - Flight test data visualization
+- **Rerun** - Multimodal data visualization for computer vision and robotics
+
+### data applications
+
+- **PyGWalker** - Data exploration
+- **Gradio** - Machine learning application building
+- **Streamlit** - Data application building
+- **Dash** - Data application and dashboard building
+- **Odoo** - Enterprise resource planning (ERP) and customer relationship management (CRM)
 
 ## computer vision
 
@@ -544,244 +781,6 @@ Some experiments go beyond what's practical in production. Take what works for y
 
 - **Qiskit** - Quantum computing
 
-## data
-
-### data ingestion
-
-- **Apache SeaTunnel** - Distributed batch & streaming data sync framework
-- **Airbyte** - Data integration and extract-load-transform (ELT) platform
-
-### data crawling
-
-- **Crawl4AI** - Web data scraping, crawling
-- **Firecrawl** - Web data scraping, crawling, extraction
-
-### data extraction
-
-- Document Data Extraction
-  - **MinerU** - Document data extraction
-  - **olmOCR** - Document data extraction
-  - **Docling** - Document data extraction
-  - **pypdf** - PDF manipulation
-- Named Entity Recognition (NER)
-  - **BERT** - General-purpose language model (fine-tuned for named entity recognition)
-  - **GLiNER** - Named entity recognition
-
-### data annotation
-
-- **Label Studio** - Data annotation
-
-### data orchestration
-
-- **Prefect** - Python-native workflow orchestration platform
-- **DBOS** - Database-backed durable execution framework
-- **Temporal** - Durable execution platform for stateful workflows
-- **Apache Airflow** - DAG-based workflow orchestration platform
-- **Argo Workflows** - Kubernetes-native workflow engine that runs each step in its own container
-
-### data processing
-
-- **CocoIndex** - AI-native data transformation framework
-- **Pathway** - Real-time data processing framework
-- **Apache Spark** - Data processing framework
-  - **Spark Connect** - Decoupled client-server architecture for remote Spark connectivity
-  - **Spark ML** - Spark machine learning
-  - **pyspark** - Spark API library
-- **Apache Sedona** - Spatial data processing framework
-- **Apache Flink** - Data processing framework
-  - **flink-streaming-java** - Flink
-  - **flink-model-openai** - Flink OpenAI model provider
-  - **Flink CDC** - Distributed real-time and batch change data capture (CDC) data integration tool
-- **Apache Fluss** - Streaming storage for real-time analytics
-- **NATS** - Edge and cloud native messaging system
-  - **nats-py** - NATS Python client
-  - **async-nats** - NATS Rust client
-- **Apache Pulsar** - Distributed event streaming and messaging platform
-  - Management tool
-    - **Dekaf** - Pulsar management
-- **Apache Kafka** - Distributed event streaming platform
-  - Client
-    - **librdkafka** - Kafka C/C++ client
-      - **libserdes** - AVRO serialization and deserialization
-    - **confluent-kafka** - Kafka Python client
-    - **rust-rdkafka** - Kafka Rust client
-  - Schema registry
-    - **Confluent Schema Registry** - Schema Registry
-    - **Apicurio Registry** - Schema Registry
-  - Replication
-    - **MirrorMaker** - Data replicating
-  - Connector
-    - **Debezium** - Distributed change-data-capture (CDC) platform
-    - **debezium-connector-postgres** - PostgreSQL CDC source connector
-    - **confluentinc-kafka-connect-jdbc** - JDBC source and sink connector
-    - **confluentinc-kafka-connect-s3** - Amazon S3 Sink Connector
-    - **snowflake-kafka-connector** - Snowflake Sink Connector
-    - **kafka-connect-elasticsearch** - Elasticsearch sink connector
-    - **http-connector-for-apache-kafka** - HTTP sink connector
-    - **kafka-connect-avro-converter** - Confluent Avro converter
-    - **apicurio-registry-distro-connect-converter** - Apicurio Avro converter
-  - Operator
-    - **Strimzi Kafka Operator** - Kubernetes operator for deploying and managing Kafka clusters
-  - Management tool
-    - **Redpanda Console** - Kafka management
-    - **AKHQ** - Kafka management
-    - **UI for Apache Kafka** - Kafka management
-    - **topicctl** - Kafka topic management
-
-### data transformation
-
-- **dbt** - Data transformation
-
-### data transport
-
-- **Arrow Flight** - High-performance data transport framework
-- **ZeroMQ** - High-performance asynchronous messaging library
-  - **NetMQ** - C# implementation of ZeroMQ
-  - **zmq.rs** - Rust implementation of ZeroMQ
-- **RTI Connext DDS** - Data distribution service (DDS) middleware framework
-- **Dust DDS** - Data distribution service (DDS) middleware framework
-
-### data formats
-
-- **Apache Parquet** - On-disk columnar format
-- **Apache Arrow** - In-memory columnar format
-- **Vortex** - Arrow-compatible columnar format
-- **Lance** - Columnar file format for machine learning
-- **ZipNN** - Lossless compression for model weights
-- **Protocol Buffers (Protobuf)** - Data serialization format
-- **BLF** - Binary log format
-- **GeoJSON** - Geospatial data interchange format
-- **HDF5** - Hierarchical data format
-- **MF4** - Measurement data format (MDF)
-- **OpenZL** - Format-aware compression framework
-- **Zstandard (zstd)** - General-purpose lossless compression algorithm
-- **TRC** - PEAK-System trace capture
-- **MCAP** - Multimodal log file format
-- **RRD** - Rerun recording file format
-- **LeRobotDataset** - Robot learning dataset format
-
-### databases, warehouses, and lakehouses
-
-- **SQLite** - Embedded relational SQL database
-  - **Turso** - Edge-hosted distributed database
-- **DuckDB** - Embedded analytical SQL database
-- **PostgreSQL** - Object-relational database
-  - **Patroni** - PostgreSQL high-availability (HA) template
-  - **Postgres Operator** - PostgreSQL cluster provisioning
-  - **pgAdmin** - PostgreSQL management tool
-  - Extension
-    - **pg_graphql** - GraphQL
-- **MySQL** - Relational database
-  - **MariaDB** - Fork of MySQL
-- **ClickHouse** - Column-oriented SQL database
-- **YugabyteDB** - Distributed SQL database
-- **TimescaleDB** - Time-series SQL database
-- **Prometheus** - Time-series database
-- **InfluxDB** - Distributed time-series database
-- **VictoriaMetrics** - Distributed time-series database
-- **Loki** - Log aggregation system
-- **RocksDB** - Embedded key-value store
-- **Valkey** - Distributed in-memory key-value store
-- **FoundationDB** - Distributed transactional key-value store
-- **Apache Cassandra** - Distributed wide-column NoSQL database
-- **Faiss** - Vector search and similarity library
-- **LanceDB** - Embedded vector database
-- **Relate** - Embedded graph database with vector search
-- **Qdrant** - Distributed vector database
-- **Chroma** - Embedded and distributed vector database
-- **Dgraph** - Distributed graph database
-- **Elasticsearch** - Distributed document-oriented search engine
-- **RustFS** - Distributed, high-performance object storage system
-- **Apache ZooKeeper** - Distributed coordination system
-- **Apache Hadoop** - Software utility collection
-  - **Apache Hadoop HDFS (Distributed File System)** - Distributed file system
-  - **Apache Hadoop YARN (Yet Another Resource Negotiator)** - Resource management and job scheduling framework
-  - **Apache Hadoop MapReduce** - Data processing framework
-- **Apache Hive** - Distributed data warehousing and SQL-like query language system built on top of Apache Hadoop
-- **Trino** - Distributed SQL query engine
-- **Apache Paimon** - Streaming data lakehouse
-- **Apache Iceberg** - Data lakehouse
-- **Delta Lake** - Data lakehouse
-- **Apache Doris** - High-performance analytical database
-- **StarRocks** - High-performance analytical database
-- **Snowflake** - Data warehouse
-- **golang-migrate/migrate** - Database migrations
-
-### data catalogs
-
-- **AWS Glue Data Catalog** - Serverless, centralized metadata repository
-- **Nessie** - Apache Iceberg transactional data catalog
-- **Lakekeeper** - Apache Iceberg REST catalog
-- **Apache Polaris** - Apache Iceberg REST catalog
-- **Nimtable** - Apache Iceberg observability and control plane (table inspection, compaction, and optimization)
-
-### data quality
-
-- Data drift
-  - Covariate shift
-  - Concept drift
-  - Univariate drift
-    - Jensen-Shannon distance - categorical and continuous
-    - Hellinger - categorical and continuous
-    - Wasserstein - continuous
-    - Kolmogorov-Smirnov - continuous
-    - L-infinity - categorical
-    - Chi2 - categorical
-  - Multivariate drift
-- Performance estimation
-  - Direct loss estimation (DLE) - Regression
-    - Mean absolute error (MAE)
-    - Mean absolute percentage error (MAPE)
-    - Mean squared error (MSE)
-    - Root mean squared error (RMSE)
-    - Mean squared logarithmic error (MSLE)
-    - Root mean squared logarithmic error (RMSLE)
-  - Confidence-based performance estimation (CBPE)- Classification
-    - Confusion matrix
-    - ROC AUC
-    - Accuracy
-    - Precision
-    - Recall
-    - F1 score
-
-### data analytics
-
-- **NumPy** - Array computation library
-  - **Numba** - NumPy-aware Just-in-time (JIT) compiler
-  - **CuPy** - GPU-accelerated array computation library
-- **pandas** - Data analysis library
-  - **GeoPandas** - Spatial data library
-  - **AWS SDK for pandas** - pandas integration with AWS services
-  - **cuDF** - GPU-powered DataFrame library
-  - **Polars** - High-performance DataFrame library
-  - **Modin** - Distributed DataFrame library
-  - **Daft** - Distributed DataFrame library
-- **Narwhals** - Compatibility layer between DataFrame libraries
-- **NetworkX** - Network analysis library
-- **marimo** - Reactive Python notebook
-- **JupyterLab** - Web-based interactive computing platform
-  - **nb-clean** - Jupyter notebook cleaning
-- **Databricks** - Data analytics platform
-- **Palantir** - Data analytics platform
-
-### data visualization
-
-- **Plotly** - Interactive scientific, engineering, and business data visualization
-- **Grafana** - Monitoring, observability, and real-time data visualization
-- **Metabase** - Business intelligence (BI) data visualization
-- **Apache Superset** - Business intelligence (BI) data visualization
-- **Tableau** - Business intelligence (BI) data visualization
-- **IADS** - Flight test data visualization
-- **Rerun** - Multimodal data visualization for computer vision and robotics
-
-### data applications
-
-- **PyGWalker** - Data exploration
-- **Gradio** - Machine learning application building
-- **Streamlit** - Data application building
-- **Dash** - Data application and dashboard building
-- **Odoo** - Enterprise resource planning (ERP) and customer relationship management (CRM)
-
 ## cloud native
 
 - **CoreDNS** - DNS server
@@ -1042,6 +1041,11 @@ Some experiments go beyond what's practical in production. Take what works for y
 - **Hasura** - GraphQL Engine
   - **hasura-metric-adapter** - Hasura GraphQL Engine metric adapter
 
+### load testing
+
+- **Grafana k6** - Load testing
+- **Locust** - Load testing
+
 ## web
 
 - **React** - Web framework
@@ -1167,11 +1171,6 @@ Some experiments go beyond what's practical in production. Take what works for y
 - **Wind tunnel testing**
 - **Ground testing**
 - **Flight testing**
-
-### load testing
-
-- **Grafana k6** - Load testing
-- **Locust** - Load testing
 
 ## code quality and tooling
 
