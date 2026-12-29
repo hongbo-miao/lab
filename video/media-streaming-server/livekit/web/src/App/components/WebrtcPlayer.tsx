@@ -1,13 +1,8 @@
-import PlayerPane from '@/App/components/PlayerPane';
-import useBarLatencySeconds from '@/shared/video/hooks/useBarLatencySeconds';
-import {
-  LiveKitRoom,
-  RoomAudioRenderer,
-  useRoomContext,
-  useTracks,
-} from '@livekit/components-react';
+import { LiveKitRoom, RoomAudioRenderer, useRoomContext, useTracks } from '@livekit/components-react';
 import { Track } from 'livekit-client';
 import { useEffect, useRef, useState } from 'react';
+import PlayerPane from '@/App/components/PlayerPane';
+import useBarLatencySeconds from '@/shared/video/hooks/useBarLatencySeconds';
 
 interface ConnectionConfig {
   token: string;
@@ -117,13 +112,7 @@ export default function WebrtcPlayer() {
   }
 
   return (
-    <LiveKitRoom
-      token={config.token}
-      serverUrl={config.livekitUrl}
-      connect={true}
-      audio={false}
-      video={false}
-    >
+    <LiveKitRoom token={config.token} serverUrl={config.livekitUrl} connect={true} audio={false} video={false}>
       <SubscribedPane />
     </LiveKitRoom>
   );

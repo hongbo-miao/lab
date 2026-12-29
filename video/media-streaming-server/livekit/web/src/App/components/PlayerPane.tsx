@@ -57,13 +57,10 @@ export default function PlayerPane({
       >
         <dt style={{ color: '#666' }}>Status</dt>
         <dd style={{ margin: 0 }}>
-          <span style={{ color: isPlaying ? '#0a7d28' : '#a06000' }}>{isPlaying ? '●' : '○'}</span>{' '}
-          {status}
+          <span style={{ color: isPlaying ? '#0a7d28' : '#a06000' }}>{isPlaying ? '●' : '○'}</span> {status}
         </dd>
         <dt style={{ color: '#666' }}>Latency</dt>
-        <dd style={{ margin: 0 }}>
-          {latencySeconds === null ? '—' : `${latencySeconds.toFixed(1)} s behind live`}
-        </dd>
+        <dd style={{ margin: 0 }}>{latencySeconds === null ? '—' : `${latencySeconds.toFixed(1)} s behind live`}</dd>
       </dl>
 
       <button onClick={onToggleAudio} style={{ padding: '6px 12px' }} type="button">
