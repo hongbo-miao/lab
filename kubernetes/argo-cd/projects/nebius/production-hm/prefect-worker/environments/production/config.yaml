@@ -2,4 +2,4 @@
 environment: production
 # https://artifacthub.io/packages/helm/prefect/prefect-worker
 # renovate: datasource=helm depName=prefect-worker registryUrl=https://prefecthq.github.io/prefect-helm
-helmChartVersion: 2026.3.13225127
+helmChartVersion: 2026.3.27165807
