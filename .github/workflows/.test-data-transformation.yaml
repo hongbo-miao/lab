@@ -33,13 +33,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: data-transformation/dbt/projects/dbt_hm_postgres/.python-version
+          python-version-file: multimodal-data-platform/transformation/dbt/projects/dbt_hm_postgres/.python-version
       - name: Install dependencies
-        working-directory: data-transformation/dbt/projects/dbt_hm_postgres
+        working-directory: multimodal-data-platform/transformation/dbt/projects/dbt_hm_postgres
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: data-transformation/dbt/projects/dbt_hm_postgres
+        working-directory: multimodal-data-platform/transformation/dbt/projects/dbt_hm_postgres
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -47,5 +47,5 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: data-transformation/dbt/projects/dbt_hm_postgres
+          directory: multimodal-data-platform/transformation/dbt/projects/dbt_hm_postgres
           flags: ${{ github.job }}
