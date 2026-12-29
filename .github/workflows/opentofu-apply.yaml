@@ -173,6 +173,7 @@ jobs:
           (umask 077; printf '[cloudflare-r2]\naws_access_key_id = %s\naws_secret_access_key = %s\n' "$R2_ACCESS_KEY_ID" "$R2_SECRET_ACCESS_KEY" > ~/.aws/credentials)
       - name: Apply
         env:
+          TF_VAR_grafana_cloud_access_policy_token: ${{ secrets.GRAFANA_CLOUD_EDIT_ACCESS_POLICY_TOKEN }}
           TF_VAR_grafana_cloud_service_account_token: ${{ secrets.GRAFANA_CLOUD_EDIT_SERVICE_ACCOUNT_TOKEN }}
         run: |
           tofu init -input=false

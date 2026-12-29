@@ -178,6 +178,7 @@ jobs:
       - name: Detect drift
         id: plan
         env:
+          TF_VAR_grafana_cloud_access_policy_token: ${{ secrets.GRAFANA_CLOUD_READ_ACCESS_POLICY_TOKEN }}
           TF_VAR_grafana_cloud_service_account_token: ${{ secrets.GRAFANA_CLOUD_READ_SERVICE_ACCOUNT_TOKEN }}
         run: |
           tofu init -input=false

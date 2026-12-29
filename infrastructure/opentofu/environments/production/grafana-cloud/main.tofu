@@ -38,3 +38,19 @@ module "grafana_dashboard_web_server" {
   uid_prefix  = var.grafana_dashboard_uid_prefix
   tags        = [var.managed_tag]
 }
+
+# Frontend Observability
+# Frontend Observability - hongbomiao.com
+module "grafana_frontend_o11y_app_web_app" {
+  source          = "../../../modules/grafana/grafana_frontend_o11y_app"
+  stack_id        = var.grafana_cloud_stack_id
+  name            = "hongbomiao-com-web-app"
+  allowed_origins = ["https://hongbomiao.com", "https://www.hongbomiao.com"]
+  settings = {
+    "combineLabData"      = "0"
+    "geolocation.enabled" = "0"
+  }
+}
+output "web_app_faro_collector_endpoint" {
+  value = module.grafana_frontend_o11y_app_web_app.collector_endpoint
+}
