@@ -136,7 +136,9 @@ async fn publish_audio_stream(
                 published_chunk_count += 1;
 
                 let pcm_samples: Vec<i16> = pcm_chunk
-                    .as_chunks::<2>().0.iter()
+                    .as_chunks::<2>()
+                    .0
+                    .iter()
                     .map(|bytes| i16::from_le_bytes([bytes[0], bytes[1]]))
                     .collect();
 
