@@ -471,7 +471,7 @@ jobs:
             core-ml-tools:
               - 'machine-learning/core-ml-tools/**'
             dbt-hm-postgres:
-              - 'multimodal-data-platform/transformation/dbt/projects/dbt_hm_postgres/**'
+              - 'multimodal-data-platform/data-transformation/dbt/projects/dbt_hm_postgres/**'
             delta-lake-read-delta-lake-by-amazon-athena:
               - 'data-storage/delta-lake/read-delta-lake-by-amazon-athena/**'
             delta-lake-read-delta-lake-by-trino:
