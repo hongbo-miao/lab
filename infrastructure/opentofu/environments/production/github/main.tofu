@@ -78,7 +78,6 @@ module "github_actions_repository_permissions" {
     "bmuschko/setup-kubeconform@*",
     "dorny/paths-filter@*",
     "golangci/golangci-lint-action@*",
-    "irgaly/setup-mint@*",
     "jbergstroem/hadolint-gh-action@*",
     "jidicula/clang-format-action@*",
     "jurplel/install-qt-action@*",
