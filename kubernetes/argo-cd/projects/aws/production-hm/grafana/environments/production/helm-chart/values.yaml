@@ -7,8 +7,8 @@ autoscaling:
   enabled: true
   minReplicas: 3
   maxReplicas: 20
-  targetCPUUtilizationPercentage: 80
-  targetMemoryUtilizationPercentage: 80
+  targetCPU: 80
+  targetMemory: 80
 admin:
   existingSecret: hm-grafana-secret
   userKey: GRAFANA_ADMIN_USER_NAME
@@ -26,6 +26,10 @@ envValueFrom:
     secretKeyRef:
       name: hm-grafana-secret
       key: GOOGLE_CLIENT_SECRET
+  HM_STARROCKS_PASSWORD:
+    secretKeyRef:
+      name: hm-grafana-secret
+      key: HM_STARROCKS_PASSWORD
 # https://github.com/grafana/grafana/blob/main/conf/defaults.ini
 grafana.ini:
   security:
