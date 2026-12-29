@@ -1,8 +1,8 @@
+import Hls from 'hls.js';
+import { useEffect, useRef, useState } from 'react';
 import PlayerPane from '@/App/components/PlayerPane';
 import fetchHlsPlaylistUrl from '@/shared/hls/utils/fetchHlsPlaylistUrl';
 import useBarLatencySeconds from '@/shared/video/hooks/useBarLatencySeconds';
-import Hls from 'hls.js';
-import { useEffect, useRef, useState } from 'react';
 
 const RETRY_INTERVAL_MS = 2_000;
 
@@ -84,13 +84,7 @@ export default function HlsPlayer() {
         setIsAudioEnabled((isEnabled) => !isEnabled);
       }}
     >
-      <video
-        ref={videoRef}
-        autoPlay
-        playsInline
-        muted={!isAudioEnabled}
-        style={{ height: '100%', width: '100%' }}
-      />
+      <video ref={videoRef} autoPlay playsInline muted={!isAudioEnabled} style={{ height: '100%', width: '100%' }} />
     </PlayerPane>
   );
 }

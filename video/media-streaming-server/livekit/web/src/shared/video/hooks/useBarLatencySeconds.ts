@@ -1,11 +1,9 @@
-import decodeBarEpochSecond from '@/shared/video/utils/decodeBarEpochSecond';
 import { type RefObject, useEffect, useRef, useState } from 'react';
+import decodeBarEpochSecond from '@/shared/video/utils/decodeBarEpochSecond';
 
 const SAMPLE_INTERVAL_MS = 100;
 
-export default function useBarLatencySeconds(
-  videoRef: RefObject<HTMLVideoElement | null>,
-): number | null {
+export default function useBarLatencySeconds(videoRef: RefObject<HTMLVideoElement | null>): number | null {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const [latencySeconds, setLatencySeconds] = useState<number | null>(null);
 

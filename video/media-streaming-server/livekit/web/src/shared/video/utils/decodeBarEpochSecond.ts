@@ -40,6 +40,6 @@ export default function decodeBarEpochSecond(
   }
 
   const localEpochSecond = Math.round(Date.now() / 1_000);
-  const secondsSinceStep = (((localEpochSecond % BAR_STEP_COUNT) - brightestStep) + BAR_STEP_COUNT) % BAR_STEP_COUNT;
+  const secondsSinceStep = ((localEpochSecond % BAR_STEP_COUNT) - brightestStep + BAR_STEP_COUNT) % BAR_STEP_COUNT;
   return localEpochSecond - secondsSinceStep;
 }
