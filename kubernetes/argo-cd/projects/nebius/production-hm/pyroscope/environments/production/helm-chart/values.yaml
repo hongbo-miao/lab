@@ -14,6 +14,11 @@ pyroscope:
         region: us-central1
   extraArgs:
     log.level: info
+    metastore.raft.bootstrap-expect-peers: 3
+  persistence:
+    enabled: true
+    size: 10Gi
+    storageClassName: production-hm-pyroscope-storage-class
   extraEnvFrom:
     - secretRef:
         name: hm-pyroscope-secret
