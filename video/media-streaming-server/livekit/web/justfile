@@ -1,8 +1,8 @@
 update-lock-file:
-    npm install --package-lock-only
+    pnpm install --lockfile-only
 
 install-dependencies:
-    npm install
+    pnpm install
 
 dev:
-    npm run dev
+    pnpm run dev

@@ -1,14 +1,14 @@
 update-lock-file:
-    npm install --package-lock-only
+    pnpm install --lockfile-only
 
 install-dependencies:
-    npm install
+    pnpm install
 
 lint-javascript:
-    npm run lint-javascript
+    pnpm run lint-javascript
 
 lint-javascript-fix:
-    npm run lint-javascript-fix
+    pnpm run lint-javascript-fix
 
 static-type-check-typescript:
-    npm run static-type-check-typescript
+    pnpm run static-type-check-typescript
