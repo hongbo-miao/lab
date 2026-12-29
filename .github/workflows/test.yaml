@@ -744,6 +744,10 @@ jobs:
               - 'data-processing/kafka/kafka-client/kafka-rust/udp-kafka-bridge/**'
             kafka-rust-zeromq-kafka-bridge:
               - 'data-processing/kafka/kafka-client/kafka-rust/zeromq-kafka-bridge/**'
+            livekit-web:
+              - 'video/media-streaming-server/livekit/web/**'
+              - '.oxfmtrc.json'
+              - 'oxlint.config.ts'
             kafka-sticky-telemetry-stream-publisher:
               - 'data-processing/kafka/kafka-client/sticky-telemetry-stream/sticky-telemetry-stream-publisher/**'
             kafka-sticky-telemetry-stream-subscriber:
@@ -852,6 +856,10 @@ jobs:
               - 'data-processing/pulsar/audio-stream/audio-stream-transcriber/**'
             pulsar-audio-stream-pulsar-livekit-bridge:
               - 'data-processing/pulsar/audio-stream/pulsar-livekit-bridge/**'
+            pulsar-audio-stream-web:
+              - 'data-processing/pulsar/audio-stream/audio-stream-web/**'
+              - '.oxfmtrc.json'
+              - 'oxlint.config.ts'
             pulsar-sticky-telemetry-stream-flink-compute:
               - 'data-processing/pulsar/sticky-telemetry-stream/sticky-telemetry-stream-flink-compute/**'
             pulsar-sticky-telemetry-stream-integration-test:
@@ -1254,6 +1262,7 @@ jobs:
       kafka-rust-proto-producer: ${{ steps.filter.outputs.kafka-rust-proto-producer }}
       kafka-rust-udp-kafka-bridge: ${{ steps.filter.outputs.kafka-rust-udp-kafka-bridge }}
       kafka-rust-zeromq-kafka-bridge: ${{ steps.filter.outputs.kafka-rust-zeromq-kafka-bridge }}
+      livekit-web: ${{ steps.filter.outputs.livekit-web }}
       kafka-sticky-telemetry-stream-publisher: ${{ steps.filter.outputs.kafka-sticky-telemetry-stream-publisher }}
       kafka-sticky-telemetry-stream-subscriber: ${{ steps.filter.outputs.kafka-sticky-telemetry-stream-subscriber }}
       knowledge-distillation: ${{ steps.filter.outputs.knowledge-distillation }}
@@ -1305,6 +1314,7 @@ jobs:
       pulsar-audio-stream-publisher: ${{ steps.filter.outputs.pulsar-audio-stream-publisher }}
       pulsar-audio-stream-transcriber: ${{ steps.filter.outputs.pulsar-audio-stream-transcriber }}
       pulsar-audio-stream-pulsar-livekit-bridge: ${{ steps.filter.outputs.pulsar-audio-stream-pulsar-livekit-bridge }}
+      pulsar-audio-stream-web: ${{ steps.filter.outputs.pulsar-audio-stream-web }}
       pulsar-sticky-telemetry-stream-flink-compute: ${{ steps.filter.outputs.pulsar-sticky-telemetry-stream-flink-compute }}
       pulsar-sticky-telemetry-stream-integration-test: ${{ steps.filter.outputs.pulsar-sticky-telemetry-stream-integration-test }}
       pulsar-sticky-telemetry-stream-mqtt-publisher: ${{ steps.filter.outputs.pulsar-sticky-telemetry-stream-mqtt-publisher }}
@@ -1423,6 +1433,7 @@ jobs:
       kafka-rust-proto-producer: ${{ needs.detect-changes.outputs.kafka-rust-proto-producer == 'true' }}
       kafka-rust-udp-kafka-bridge: ${{ needs.detect-changes.outputs.kafka-rust-udp-kafka-bridge == 'true' }}
       kafka-rust-zeromq-kafka-bridge: ${{ needs.detect-changes.outputs.kafka-rust-zeromq-kafka-bridge == 'true' }}
+      livekit-web: ${{ needs.detect-changes.outputs.livekit-web == 'true' }}
       mobile-android: ${{ needs.detect-changes.outputs.mobile-android == 'true' }}
       mobile-ios: ${{ needs.detect-changes.outputs.mobile-ios == 'true' }}
       mobile-react-native: ${{ needs.detect-changes.outputs.mobile-react-native == 'true' }}
@@ -1433,6 +1444,7 @@ jobs:
       pulsar-audio-stream-publisher: ${{ needs.detect-changes.outputs.pulsar-audio-stream-publisher == 'true' }}
       pulsar-audio-stream-transcriber: ${{ needs.detect-changes.outputs.pulsar-audio-stream-transcriber == 'true' }}
       pulsar-audio-stream-pulsar-livekit-bridge: ${{ needs.detect-changes.outputs.pulsar-audio-stream-pulsar-livekit-bridge == 'true' }}
+      pulsar-audio-stream-web: ${{ needs.detect-changes.outputs.pulsar-audio-stream-web == 'true' }}
       radio-streamer: ${{ needs.detect-changes.outputs.radio-streamer == 'true' }}
       real-time-ai-agent: ${{ needs.detect-changes.outputs.real-time-ai-agent == 'true' }}
       recording-lance: ${{ needs.detect-changes.outputs.recording-lance == 'true' }}
