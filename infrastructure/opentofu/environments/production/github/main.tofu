@@ -87,6 +87,7 @@ module "github_actions_repository_permissions" {
     "maxim-lobanov/setup-xcode@*",
     "open-policy-agent/setup-opa@*",
     "opentofu/setup-opentofu@*",
+    "pnpm/setup@*",
     "reactivecircus/android-emulator-runner@*",
     "ros-tooling/action-ros-ci@*",
     "ros-tooling/setup-ros@*",
