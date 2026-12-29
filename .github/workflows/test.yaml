@@ -121,7 +121,7 @@ jobs:
             editorconfig:
               - '**/*'
               - '.editorconfig'
-              - '.editorconfig-checker.json'
+              - '.config/.editorconfig-checker.json'
             github-actions:
               - '.github/workflows/*.yaml'
               - '.config/zizmor.yaml'
@@ -224,9 +224,9 @@ jobs:
             python:
               - '**/*.py'
               - '.python-version'
-              - '.ruff.toml'
+              - '.config/ruff.toml'
               - 'pyproject.toml'
-              - 'ty.toml'
+              - '.config/ty.toml'
               - 'uv.lock'
             qml:
               - '**/*.qml'
@@ -243,7 +243,7 @@ jobs:
             sql:
               - '**/*.sql'
               - '.python-version'
-              - '.sqruff'
+              - '.config/.sqruff'
               - 'pyproject.toml'
               - 'uv.lock'
             opentofu-production-airbyte:
@@ -351,7 +351,7 @@ jobs:
             yaml:
               - '**/*.yaml'
               - '.python-version'
-              - '.yamllint.yaml'
+              - '.config/.yamllint.yaml'
               - 'pyproject.toml'
               - 'uv.lock'
             # Applications

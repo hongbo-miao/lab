@@ -31,27 +31,27 @@ environments = ["platform_system != 'Windows'"]
 clean-jupyter-notebook = { shell = "nb-clean clean $(git ls-files '**/*.ipynb')" }
 sqruff-list-dialects = "sqruff dialects"
 lint-c-cpp-cpplint = "cpplint"
-lint-cmake = { shell = "cmakelint $(git ls-files '**/CMakeLists.txt')" }
-lint-editorconfig = "ec"
+lint-cmake = { shell = "cmakelint --config=.config/cmakelintrc $(git ls-files '**/CMakeLists.txt')" }
+lint-editorconfig = "ec -config=.config/.editorconfig-checker.json"
 lint-github-actions = "zizmor --offline --config=.config/zizmor.yaml .github/workflows"
 lint-justfile = { shell = "git ls-files '**/justfile' justfile | xargs --verbose -I {} just --fmt --check --unstable --justfile={}" }
 lint-justfile-fix = { shell = "git ls-files '**/justfile' justfile | xargs --verbose -I {} just --fmt --unstable --justfile={}" }
 lint-matlab = { shell = "mh_style $(git ls-files '**/*.m')" }
 lint-matlab-fix = { shell = "mh_style --fix $(git ls-files '**/*.m')" }
-lint-python = { shell = "ruff check && ruff format --check" }
-lint-python-fix = { shell = "ruff check --fix --unsafe-fixes && ruff format" }
-lint-sql = "sqruff lint"
-lint-sql-fix = "sqruff fix"
+lint-python = { shell = "ruff check --config=.config/ruff.toml && ruff format --config=.config/ruff.toml --check" }
+lint-python-fix = { shell = "ruff check --config=.config/ruff.toml --fix --unsafe-fixes && ruff format --config=.config/ruff.toml" }
+lint-sql = "sqruff lint --config=.config/.sqruff"
+lint-sql-fix = "sqruff fix --config=.config/.sqruff"
 lint-toml = { shell = "tombi lint && tombi format --check" }
 lint-toml-fix = "tombi format"
 lint-vhdl = { shell = "vsg --filename $(git ls-files '**/*.vhd')" }
 lint-vhdl-fix = { shell = "vsg --filename $(git ls-files '**/*.vhd') --fix" }
-lint-yaml = "yamllint ."
+lint-yaml = "yamllint --config-file=.config/.yamllint.yaml ."
 
 [tool.poe.tasks.static-type-check-python]
 # Check each project with the Python version from its own .python-version
 shell = """
 python_version="$(cut -d. -f1,2 "${project}/.python-version")" &&
-  ty check --config-file=ty.toml --project="${project}" --python-version="${python_version}"
+  ty check --config-file=.config/ty.toml --project="${project}" --python-version="${python_version}"
 """
 args = [{ name = "project", required = true }]
