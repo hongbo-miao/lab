@@ -719,6 +719,7 @@ static-type-check-python:
     uv run poe static-type-check-python --project=machine-learning/feature-store
     uv run poe static-type-check-python --project=machine-learning/gradio/applications/classify-image
     uv run poe static-type-check-python --project=machine-learning/hm-cuml
+    uv run poe static-type-check-python --project=machine-learning/knowledge-distillation
     uv run poe static-type-check-python --project=machine-learning/kubeflow/pipelines/calculate
     uv run poe static-type-check-python --project=machine-learning/kubeflow/pipelines/classify-mnist
     uv run poe static-type-check-python --project=machine-learning/metaflow/flows/greet

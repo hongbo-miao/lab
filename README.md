@@ -234,6 +234,10 @@ Some experiments go beyond what's practical in production. Take what works for y
 - **Q-Learning** - Model-free reinforcement learning algorithm for learning optimal actions
 - **Actor-Critic Algorithm** - Policy gradient method combining actor (policy) and critic (value) networks
 
+### model compression
+
+- **Knowledge Distillation** - Training technique where a small student model learns from the output probabilities of a large teacher model
+
 ### recommendation systems
 
 - **SASRec** - Transformer that reads a person's history like a sentence and predicts the next item
