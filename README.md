@@ -162,6 +162,14 @@ Some experiments go beyond what's practical in production. Take what works for y
 - **Diffusers** - Diffusion models for image, video, and audio generation
 - **ComfyUI** - Node-based interface for diffusion model workflows
 
+## AI infrastructure
+
+- **Ray** - Distributed computing framework
+- **SkyPilot** - Sky computing
+- **Volcano** - Kubernetes batch scheduling system
+- **Kubeflow** - Machine learning orchestration, experiment tracking, model registry, model serving
+- **NVIDIA Triton Inference Server** - Inference server
+
 ## physical AI
 
 ### vision-language-action models (VLAs)
@@ -225,11 +233,9 @@ Some experiments go beyond what's practical in production. Take what works for y
 - **DVC** - Data version control
 - **Feast** - Feature store
 - **Metaflow** - Machine learning orchestration
-- **Kubeflow** - Machine learning orchestration, experiment tracking, model registry, model serving
 - **TensorBoard** - Experiment tracking and visualization
 - **MLflow** - Experiment tracking, model registry, model deployment
 - **Weights & Biases** - Experiment tracking, model registry
-- **NVIDIA Triton Inference Server** - Inference server
 
 ### reinforcement learning (RL)
 
@@ -772,13 +778,10 @@ Some experiments go beyond what's practical in production. Take what works for y
 - **AWS Batch** - Batch computing
 - **Open MPI** - High-performance computing (HPC) library
 - **Slurm** - Workload management
-- **Volcano** - Kubernetes batch scheduling system
 
 ### cloud computing
 
 - **Amazon EC2** - Cloud computing
-- **Ray** - Distributed computing framework
-- **SkyPilot** - Sky computing
 
 ### scientific computing
 

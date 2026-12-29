@@ -167,10 +167,10 @@ lint-c-cpp-cpplint:
     uv run poe lint-c-cpp-cpplint --repository=embedded-system/asterios/led-blinker --extensions=c,h --recursive embedded-system/asterios/led-blinker
     uv run poe lint-c-cpp-cpplint --repository=embedded-system/freertos --extensions=ino --recursive embedded-system/freertos
     uv run poe lint-c-cpp-cpplint --repository=matlab/call-c-function-in-matlab --extensions=c,h --recursive matlab/call-c-function-in-matlab
-    uv run poe lint-c-cpp-cpplint --repository=parallel-computing/cuda --extensions=cu,cuh --recursive parallel-computing/cuda
-    uv run poe lint-c-cpp-cpplint --repository=parallel-computing/nsight --extensions=cu,cuh --recursive parallel-computing/nsight
-    uv run poe lint-c-cpp-cpplint --repository=reverse-engineering/hello-c --extensions=c,h --recursive reverse-engineering/hello-c
-    uv run poe lint-c-cpp-cpplint --repository=reverse-engineering/hello-cpp --extensions=cpp,hpp --recursive reverse-engineering/hello-cpp
+    uv run poe lint-c-cpp-cpplint --repository=high-performance-computing/parallel-computing/cuda --extensions=cu,cuh --recursive high-performance-computing/parallel-computing/cuda
+    uv run poe lint-c-cpp-cpplint --repository=high-performance-computing/parallel-computing/nsight --extensions=cu,cuh --recursive high-performance-computing/parallel-computing/nsight
+    uv run poe lint-c-cpp-cpplint --repository=security/reverse-engineering/hello-c --extensions=c,h --recursive security/reverse-engineering/hello-c
+    uv run poe lint-c-cpp-cpplint --repository=security/reverse-engineering/hello-cpp --extensions=cpp,hpp --recursive security/reverse-engineering/hello-cpp
     uv run poe lint-c-cpp-cpplint --repository=physical-ai/robotics/robot-operating-system/src/hm_cpp_package --extensions=cpp,hpp --recursive physical-ai/robotics/robot-operating-system
     uv run poe lint-c-cpp-cpplint --repository=wireless/software-defined-radio/liquid-dsp-receiver --extensions=cpp,hpp --recursive wireless/software-defined-radio/liquid-dsp-receiver
 
@@ -324,7 +324,7 @@ lint-rust-rustfmt:
     cd embedded-system/embassy-stm32 && just lint-rust-rustfmt
     cd network/udp/udp-receiver && just lint-rust-rustfmt
     cd network/udp/udp-sender && just lint-rust-rustfmt
-    cd operating-system/windows/calculator && just lint-rust-rustfmt
+    cd system-tool/operating-system/windows/calculator && just lint-rust-rustfmt
     cd system-tool/bazel && just lint-rust-rustfmt
     cd voice-ai/inverse-text-normalization/hm-text-processing-rs && just lint-rust-rustfmt
     cd web/server && just lint-rust-rustfmt
@@ -358,7 +358,7 @@ lint-rust-rustfmt-fix:
     cd embedded-system/embassy-stm32 && just lint-rust-rustfmt-fix
     cd network/udp/udp-receiver && just lint-rust-rustfmt-fix
     cd network/udp/udp-sender && just lint-rust-rustfmt-fix
-    cd operating-system/windows/calculator && just lint-rust-rustfmt-fix
+    cd system-tool/operating-system/windows/calculator && just lint-rust-rustfmt-fix
     cd voice-ai/inverse-text-normalization/hm-text-processing-rs && just lint-rust-rustfmt-fix
     cd web/server && just lint-rust-rustfmt-fix
     cd wireless/software-defined-radio/radio-streamer && just lint-rust-rustfmt-fix
@@ -391,7 +391,7 @@ lint-rust-clippy:
     cd embedded-system/embassy-stm32 && just lint-rust-clippy
     cd network/udp/udp-receiver && just lint-rust-clippy
     cd network/udp/udp-sender && just lint-rust-clippy
-    cd operating-system/windows/calculator && just lint-rust-clippy
+    cd system-tool/operating-system/windows/calculator && just lint-rust-clippy
     cd voice-ai/inverse-text-normalization/hm-text-processing-rs && just lint-rust-clippy
     cd web/server && just lint-rust-clippy
     cd wireless/software-defined-radio/radio-streamer && just lint-rust-clippy
@@ -424,7 +424,7 @@ lint-rust-clippy-fix:
     cd embedded-system/embassy-stm32 && just lint-rust-clippy-fix
     cd network/udp/udp-receiver && just lint-rust-clippy-fix
     cd network/udp/udp-sender && just lint-rust-clippy-fix
-    cd operating-system/windows/calculator && just lint-rust-clippy-fix
+    cd system-tool/operating-system/windows/calculator && just lint-rust-clippy-fix
     cd voice-ai/inverse-text-normalization/hm-text-processing-rs && just lint-rust-clippy-fix
     cd web/server && just lint-rust-clippy-fix
     cd wireless/software-defined-radio/radio-streamer && just lint-rust-clippy-fix
@@ -573,9 +573,9 @@ static-type-check-python:
     uv run poe static-type-check-python --project=api/api-python
     uv run poe static-type-check-python --project=api/api-rust/scripts
     uv run poe static-type-check-python --project=api/load-testing/hm-locust
-    uv run poe static-type-check-python --project=cloud-computing/ray/applications/calculate
-    uv run poe static-type-check-python --project=cloud-computing/ray/applications/process-flight-data
-    uv run poe static-type-check-python --project=cloud-computing/ray/hm-ray
+    uv run poe static-type-check-python --project=ai-infrastructure/ray/applications/calculate
+    uv run poe static-type-check-python --project=ai-infrastructure/ray/applications/process-flight-data
+    uv run poe static-type-check-python --project=ai-infrastructure/ray/hm-ray
     uv run poe static-type-check-python --project=cloud-platform/aws/amazon-sagemaker/pytorch-mnist
     uv run poe static-type-check-python --project=cloud-platform/aws/aws-parallelcluster/pcluster
     uv run poe static-type-check-python --project=computer-vision/anyup
@@ -584,7 +584,7 @@ static-type-check-python:
     uv run poe static-type-check-python --project=computer-vision/pyvista/mount-saint-helens
     uv run poe static-type-check-python --project=computer-vision/supervision/detect-objects
     uv run poe static-type-check-python --project=computer-vision/vision-transformer/dinov3
-    uv run poe static-type-check-python --project=convolutional-neural-network
+    uv run poe static-type-check-python --project=machine-learning/convolutional-neural-network
     uv run poe static-type-check-python --project=embedded-system/decode-can-blf-data
     uv run poe static-type-check-python --project=embedded-system/decode-can-mf4-data
     uv run poe static-type-check-python --project=embedded-system/decode-can-trc-data
@@ -593,15 +593,15 @@ static-type-check-python:
     uv run poe static-type-check-python --project=embedding/hm-imagebind
     uv run poe static-type-check-python --project=embedding/hm-model2vec
     uv run poe static-type-check-python --project=embedding/open-clip
-    uv run poe static-type-check-python --project=ensemble-learning/boosting/hm-catboost
-    uv run poe static-type-check-python --project=ensemble-learning/boosting/hm-lightgbm
-    uv run poe static-type-check-python --project=ensemble-learning/boosting/hm-xgboost
-    uv run poe static-type-check-python --project=evolutionary-algorithm/genetic-algorithm
+    uv run poe static-type-check-python --project=machine-learning/ensemble-learning/boosting/hm-catboost
+    uv run poe static-type-check-python --project=machine-learning/ensemble-learning/boosting/hm-lightgbm
+    uv run poe static-type-check-python --project=machine-learning/ensemble-learning/boosting/hm-xgboost
+    uv run poe static-type-check-python --project=machine-learning/evolutionary-algorithm/genetic-algorithm
     uv run poe static-type-check-python --project=generative-model/flow-matching
     uv run poe static-type-check-python --project=generative-model/neural-ordinary-differential-equation
     uv run poe static-type-check-python --project=generative-model/stable-diffusion
     uv run poe static-type-check-python --project=generative-model/variational-autoencoder
-    uv run poe static-type-check-python --project=graph-neural-network
+    uv run poe static-type-check-python --project=machine-learning/graph-neural-network
     uv run poe static-type-check-python --project=hardware-in-the-loop/national-instruments/hm-pyvisa
     uv run poe static-type-check-python --project=hardware-in-the-loop/national-instruments/hm-tdms
     uv run poe static-type-check-python --project=hardware-in-the-loop/national-instruments/veristand/veristand
@@ -632,15 +632,15 @@ static-type-check-python:
     uv run poe static-type-check-python --project=large-language-model/pre-training/training-paradigm/masked-language-model/convert-modern-bert-to-core-ml
     uv run poe static-type-check-python --project=large-language-model/pre-training/training-paradigm/masked-language-model/modern-bert
     uv run poe static-type-check-python --project=large-language-model/pre-training/training-paradigm/masked-language-model/neo-bert
-    uv run poe static-type-check-python --project=liquid-neural-network
+    uv run poe static-type-check-python --project=machine-learning/liquid-neural-network
     uv run poe static-type-check-python --project=machine-learning/configuration-management/hm-hydra-zen
     uv run poe static-type-check-python --project=machine-learning/core-ml-tools
     uv run poe static-type-check-python --project=machine-learning/feature-store
     uv run poe static-type-check-python --project=machine-learning/gradio/applications/classify-image
     uv run poe static-type-check-python --project=machine-learning/hm-cuml
     uv run poe static-type-check-python --project=machine-learning/knowledge-distillation
-    uv run poe static-type-check-python --project=machine-learning/kubeflow/pipelines/calculate
-    uv run poe static-type-check-python --project=machine-learning/kubeflow/pipelines/classify-mnist
+    uv run poe static-type-check-python --project=ai-infrastructure/kubeflow/pipelines/calculate
+    uv run poe static-type-check-python --project=ai-infrastructure/kubeflow/pipelines/classify-mnist
     uv run poe static-type-check-python --project=machine-learning/metaflow/flows/greet
     uv run poe static-type-check-python --project=machine-learning/hm-nvidia-modulus
     uv run poe static-type-check-python --project=machine-learning/hm-scikit-learn
@@ -648,8 +648,8 @@ static-type-check-python:
     uv run poe static-type-check-python --project=machine-learning/mlflow/experiments/classify-mnist
     uv run poe static-type-check-python --project=machine-learning/neural-forecasting/forecast-air-passenger-number
     uv run poe static-type-check-python --project=machine-learning/nvidia-dali
-    uv run poe static-type-check-python --project=machine-learning/nvidia-triton-inference-server/amazon-sagemaker-triton-resnet-50/deploy
-    uv run poe static-type-check-python --project=machine-learning/nvidia-triton-inference-server/amazon-sagemaker-triton-resnet-50/infer
+    uv run poe static-type-check-python --project=ai-infrastructure/nvidia-triton-inference-server/amazon-sagemaker-triton-resnet-50/deploy
+    uv run poe static-type-check-python --project=ai-infrastructure/nvidia-triton-inference-server/amazon-sagemaker-triton-resnet-50/infer
     uv run poe static-type-check-python --project=multimodal-data-platform/data-analytics/cudf/analyze-transactions
     uv run poe static-type-check-python --project=multimodal-data-platform/data-analytics/daft/analyze-transactions
     uv run poe static-type-check-python --project=multimodal-data-platform/data-analytics/hm-cupy
@@ -722,11 +722,11 @@ static-type-check-python:
     uv run poe static-type-check-python --project=multimodal-data-platform/data-visualization/iads/iads-data-manager/iads-config-reader
     uv run poe static-type-check-python --project=multimodal-data-platform/data-visualization/iads/iads-data-manager/iads-data-reader
     uv run poe static-type-check-python --project=multimodal-data-platform/data-visualization/streamlit/applications/map
-    uv run poe static-type-check-python --project=named-entity-recognition/bert
-    uv run poe static-type-check-python --project=named-entity-recognition/hm-gliner
-    uv run poe static-type-check-python --project=parallel-computing/taichi/count-primes
-    uv run poe static-type-check-python --project=parallel-computing/hm-triton
-    uv run poe static-type-check-python --project=parallel-computing/taichi/fluid-solver
+    uv run poe static-type-check-python --project=machine-learning/named-entity-recognition/bert
+    uv run poe static-type-check-python --project=machine-learning/named-entity-recognition/hm-gliner
+    uv run poe static-type-check-python --project=high-performance-computing/parallel-computing/taichi/count-primes
+    uv run poe static-type-check-python --project=high-performance-computing/parallel-computing/hm-triton
+    uv run poe static-type-check-python --project=high-performance-computing/parallel-computing/taichi/fluid-solver
     uv run poe static-type-check-python --project=physical-ai/autonomy/camera-radar-fusion
     uv run poe static-type-check-python --project=physical-ai/autonomy/vision-based-driving
     uv run poe static-type-check-python --project=physical-ai/robotics/real-to-sim-to-real
@@ -748,11 +748,11 @@ static-type-check-python:
     uv run poe static-type-check-python --project=scientific-computing/surrogate-model
     uv run poe static-type-check-python --project=security/hm-opal-client
     uv run poe static-type-check-python --project=small-language-model/gemma
-    uv run poe static-type-check-python --project=state-space-model/mamba2
+    uv run poe static-type-check-python --project=large-language-model/architecture/state-space-model/mamba2
     uv run poe static-type-check-python --project=system-tool/bazel/apps/guest-list
     uv run poe static-type-check-python --project=system-tool/bazel/libs/guest-schema/python
     uv run poe static-type-check-python --project=system-tool/hm-xxhash
-    uv run poe static-type-check-python --project=tokenization/byte-pair-encoding
+    uv run poe static-type-check-python --project=large-language-model/tokenization/byte-pair-encoding
     uv run poe static-type-check-python --project=vision-language-model/qwen-vl
     uv run poe static-type-check-python --project=voice-ai/audio-signal-analysis/hm-librosa
     uv run poe static-type-check-python --project=voice-ai/automatic-speech-recognition-evaluation/hm-jiwer

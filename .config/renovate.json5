@@ -49,10 +49,10 @@
       matchFileNames: [
         'agent/agentic-physical-ai-analytics/**',
         'agent/real-time-ai-agent/**',
+        'ai-infrastructure/nvidia-triton-inference-server/amazon-sagemaker-triton-resnet-50/**',
         'api/api-go/**',
         'infrastructure/opentofu/environments/production/aws/**',
         'infrastructure/opentofu/environments/production/snowflake/**',
-        'machine-learning/nvidia-triton-inference-server/amazon-sagemaker-triton-resnet-50/**',
         'multimodal-data-platform/data-orchestration/temporal/**',
         'multimodal-data-platform/data-processing/convert-robot-data-to-lance/**',
         'multimodal-data-platform/data-processing/kafka/kafka-client/kafka-rust/**',
