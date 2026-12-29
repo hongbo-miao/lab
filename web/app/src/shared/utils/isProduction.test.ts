@@ -1,5 +1,5 @@
-import NodeEnv from '@/shared/utils/NodeEnv';
 import isProduction from '@/shared/utils/isProduction';
+import NodeEnv from '@/shared/utils/NodeEnv';
 
 describe('isProduction', () => {
   test('return true for production', () => {

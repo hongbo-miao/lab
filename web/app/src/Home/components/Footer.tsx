@@ -2,8 +2,9 @@ import HmCopyright from '@/App/components/Copyright';
 import HmSocialList from '@/App/components/SocialList';
 import WEBSITES from '@/Home/fixtures/WEBSITES';
 
+const year = new Date().getFullYear();
+
 function Footer() {
-  const year = new Date().getFullYear();
   return (
     <footer className="bg-background pb-16 pt-0">
       <div className="mx-auto max-w-[640px] px-6">
