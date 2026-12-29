@@ -21,6 +21,7 @@ use crate::shared::logs::utils::initialize_logs::initialize_logs;
 use crate::shared::metrics::types::request_metrics::RequestMetrics;
 use crate::shared::metrics::utils::create_meter_provider::create_meter_provider;
 use crate::shared::metrics::utils::observe_process::observe_process;
+use crate::shared::profiles::utils::start_profiler::start_profiler;
 use crate::shared::telemetry::utils::create_resource::create_resource;
 use crate::shared::traces::utils::create_tracer_provider::create_tracer_provider;
 
@@ -36,6 +37,7 @@ async fn run() -> Result<()> {
     let resource = create_resource();
     let logger_provider = create_logger_provider(resource.clone())?;
     initialize_logs(&logger_provider);
+    let _profiler = start_profiler()?;
     let port: u16 = match std::env::var("PORT") {
         Ok(port) => port.parse().context("PORT must be a valid port number")?,
         Err(_) => 58136,

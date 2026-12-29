@@ -19,6 +19,8 @@ opentelemetry-otlp = { version = "=0.33.1", default-features = false, features =
   "trace",
 ] }
 opentelemetry_sdk = "=0.33.1"
+percent-encoding = "=2.3.2"
+pyroscope = { version = "=2.2.0", features = ["backend-pprof-rs"] }
 rand = "=0.10.5"
 sentry = { version = "=0.49.6", default-features = false, features = [
   "anyhow",
@@ -47,4 +49,5 @@ opentelemetry_sdk = { version = "=0.33.1", features = ["testing"] }
 sentry = { version = "=0.49.6", default-features = false, features = ["test"] }
 
 [profile.release]
-strip = true
+# Profiles need the function names
+strip = "debuginfo"
