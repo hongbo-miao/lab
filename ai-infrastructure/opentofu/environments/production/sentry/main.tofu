@@ -57,7 +57,7 @@ module "sentry_project_web_server" {
   organization    = var.sentry_organization
   teams           = ["hongbo-miao"]
   name            = "hongbomiao-com-web-server"
-  platform        = "rust-axum"
+  platform        = "rust"
   resolve_age     = 0
   allowed_domains = ["*"]
 }
