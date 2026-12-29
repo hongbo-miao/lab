@@ -900,6 +900,8 @@ jobs:
               - 'agent/robot-use-agent/fast-rua/**'
             robot-use-agent-uni-robot-agent:
               - 'agent/robot-use-agent/hm-uni-robot-agent/**'
+            rocket-landing:
+              - 'reinforcement-learning/rocket-landing/**'
             speculative-decoding:
               - 'large-language-model-inference/speculative-decoding/transformers/**'
             stable-diffusion:
@@ -1315,6 +1317,7 @@ jobs:
       robot-simulators-rerun-server: ${{ steps.filter.outputs.robot-simulators-rerun-server }}
       robot-use-agent-fast-rua: ${{ steps.filter.outputs.robot-use-agent-fast-rua }}
       robot-use-agent-uni-robot-agent: ${{ steps.filter.outputs.robot-use-agent-uni-robot-agent }}
+      rocket-landing: ${{ steps.filter.outputs.rocket-landing }}
       speculative-decoding: ${{ steps.filter.outputs.speculative-decoding }}
       stable-diffusion: ${{ steps.filter.outputs.stable-diffusion }}
       streaming-computer-use: ${{ steps.filter.outputs.streaming-computer-use }}
@@ -2028,6 +2031,7 @@ jobs:
       q-learning: ${{ needs.detect-changes.outputs.q-learning == 'true' }}
       qwen-vl: ${{ needs.detect-changes.outputs.qwen-vl == 'true' }}
       qwen3: ${{ needs.detect-changes.outputs.qwen3 == 'true' }}
+      rocket-landing: ${{ needs.detect-changes.outputs.rocket-landing == 'true' }}
       speculative-decoding: ${{ needs.detect-changes.outputs.speculative-decoding == 'true' }}
       stable-diffusion: ${{ needs.detect-changes.outputs.stable-diffusion == 'true' }}
       super-mario-bros: ${{ needs.detect-changes.outputs.super-mario-bros == 'true' }}

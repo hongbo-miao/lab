@@ -344,6 +344,7 @@ jobs:
           uv run --locked poe static-type-check-python --project=quantum-computing
           uv run --locked poe static-type-check-python --project=recommendation-system/movie-recommendation
           uv run --locked poe static-type-check-python --project=reinforcement-learning/q-learning
+          uv run --locked poe static-type-check-python --project=reinforcement-learning/rocket-landing
           uv run --locked poe static-type-check-python --project=reinforcement-learning/super-mario-bros
           uv run --locked poe static-type-check-python --project=robotics/real-to-sim-to-real
           uv run --locked poe static-type-check-python --project=robotics/simulation/hm-genesis
