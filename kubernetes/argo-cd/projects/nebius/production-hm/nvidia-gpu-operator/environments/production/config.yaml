@@ -2,4 +2,4 @@
 environment: production
 # https://catalog.ngc.nvidia.com/orgs/nvidia/helm-charts/gpu-operator
 # renovate: datasource=helm depName=gpu-operator registryUrl=https://helm.ngc.nvidia.com/nvidia
-helmChartVersion: v25.10.1
+helmChartVersion: v26.7.3

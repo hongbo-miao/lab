@@ -2,4 +2,4 @@
 environment: production
 # https://artifacthub.io/packages/helm/vllm-production-stack/vllm-stack
 # renovate: datasource=helm depName=vllm-stack registryUrl=https://vllm-project.github.io/production-stack
-helmChartVersion: 0.1.10
+helmChartVersion: 0.1.14
