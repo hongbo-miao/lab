@@ -21,8 +21,8 @@
     {
       "id": 1,
       "type": "stat",
-      "title": "Page views",
-      "description": "Home page loads by people",
+      "title": "Human page views",
+      "description": "Home page loads by humans. Bots that pretend to be a normal browser count as human, because only the user agent is checked",
       "datasource": {
         "type": "prometheus",
         "uid": "grafanacloud-prom"
@@ -361,8 +361,8 @@
     {
       "id": 7,
       "type": "geomap",
-      "title": "Visitor map",
-      "description": "Home page loads by people, by country",
+      "title": "Human visitor map",
+      "description": "Home page loads by humans, by country",
       "datasource": {
         "type": "prometheus",
         "uid": "grafanacloud-prom"
@@ -470,8 +470,8 @@
     {
       "id": 8,
       "type": "bargauge",
-      "title": "Page views by country",
-      "description": "Top 10 countries of people. XX is unknown",
+      "title": "Human page views by country",
+      "description": "Top 10 countries of humans. XX is unknown",
       "datasource": {
         "type": "prometheus",
         "uid": "grafanacloud-prom"
@@ -527,8 +527,8 @@
     {
       "id": 9,
       "type": "timeseries",
-      "title": "Page views by visitor",
-      "description": "Home page loads by people and by bots",
+      "title": "Human and bot page views",
+      "description": "Home page loads by humans and by bots",
       "datasource": {
         "type": "prometheus",
         "uid": "grafanacloud-prom"
@@ -547,7 +547,7 @@
           },
           "refId": "A",
           "expr": "sum(max_over_time(page_views_total{job=\"hongbomiao-com-web-server\", visitor_type=\"human\"}[$__interval]) - (page_views_total{job=\"hongbomiao-com-web-server\", visitor_type=\"human\"} offset $__interval or 0 * max_over_time(page_views_total{job=\"hongbomiao-com-web-server\", visitor_type=\"human\"}[$__interval])))",
-          "legendFormat": "People",
+          "legendFormat": "Humans",
           "instant": false,
           "range": true
         },
@@ -585,7 +585,7 @@
           {
             "matcher": {
               "id": "byName",
-              "options": "People"
+              "options": "Humans"
             },
             "properties": [
               {
@@ -630,8 +630,8 @@
     {
       "id": 10,
       "type": "bargauge",
-      "title": "Page views by device",
-      "description": "Devices of people. An iPad can show up as a Mac",
+      "title": "Human page views by device",
+      "description": "Devices of humans. An iPad can show up as a Mac",
       "datasource": {
         "type": "prometheus",
         "uid": "grafanacloud-prom"
@@ -687,8 +687,8 @@
     {
       "id": 11,
       "type": "bargauge",
-      "title": "Page views by browser",
-      "description": "Browsers of people",
+      "title": "Human page views by browser",
+      "description": "Browsers of humans",
       "datasource": {
         "type": "prometheus",
         "uid": "grafanacloud-prom"
