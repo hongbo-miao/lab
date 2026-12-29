@@ -157,6 +157,9 @@ name: . Lint
       kafka-rust-zeromq-kafka-bridge:
         required: true
         type: boolean
+      livekit-web:
+        required: true
+        type: boolean
       mobile-android:
         required: true
         type: boolean
@@ -188,6 +191,9 @@ name: . Lint
         required: true
         type: boolean
       pulsar-audio-stream-pulsar-livekit-bridge:
+        required: true
+        type: boolean
+      pulsar-audio-stream-web:
         required: true
         type: boolean
       radio-streamer:
@@ -626,6 +632,25 @@ jobs:
         run: |
           pnpm run lint-javascript
 
+  lint-javascript-livekit-web:
+    name: JavaScript (livekit-web)
+    if: ${{ inputs.workflow || inputs.livekit-web }}
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Set up pnpm
+        uses: pnpm/setup@731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1 # v3.2.0
+        with:
+          working-directory: video/media-streaming-server/livekit/web
+          cache: true
+          require-lockfile: true
+      - name: Lint JavaScript
+        working-directory: video/media-streaming-server/livekit/web
+        run: |
+          pnpm run lint-javascript
+
   lint-javascript-mobile-react-native:
     name: JavaScript (mobile-react-native)
     if: ${{ inputs.workflow || inputs.mobile-react-native }}
@@ -642,6 +667,25 @@ jobs:
           require-lockfile: true
       - name: Lint JavaScript
         working-directory: mobile/mobile-react-native
+        run: |
+          pnpm run lint-javascript
+
+  lint-javascript-pulsar-audio-stream-web:
+    name: JavaScript (pulsar-audio-stream-web)
+    if: ${{ inputs.workflow || inputs.pulsar-audio-stream-web }}
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Set up pnpm
+        uses: pnpm/setup@731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1 # v3.2.0
+        with:
+          working-directory: data-processing/pulsar/audio-stream/audio-stream-web
+          cache: true
+          require-lockfile: true
+      - name: Lint JavaScript
+        working-directory: data-processing/pulsar/audio-stream/audio-stream-web
         run: |
           pnpm run lint-javascript
 
