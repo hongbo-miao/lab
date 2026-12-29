@@ -1,9 +1,10 @@
 FROM docker.io/node:26.15.1-trixie-slim AS app-builder
 WORKDIR /usr/src/app
-COPY ["app/package.json", "app/package-lock.json", "app/.npmrc", "./"]
-RUN npm ci
+COPY --from=ghcr.io/pnpm/pnpm:12.30.1 /opt/pnpm/pnpm /usr/local/bin/
+COPY ["app/package.json", "app/pnpm-lock.yaml", "app/pnpm-workspace.yaml", "./"]
+RUN pnpm install --frozen-lockfile
 COPY app ./
-RUN npm run build
+RUN pnpm run build
 
 FROM docker.io/rust:1.100.0-slim-trixie AS server-builder
 WORKDIR /usr/src/app
