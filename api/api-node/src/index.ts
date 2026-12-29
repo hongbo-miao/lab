@@ -1,6 +1,5 @@
 // OpenTelemetry needs to be setup before importing other modules
 import './reliability/utils/initTracer.js';
-import http from 'http';
 import { execute, subscribe } from 'graphql';
 import { useServer } from 'graphql-ws/use/ws';
 import { WebSocketServer } from 'ws';
@@ -19,14 +18,9 @@ initPostgres().catch((err) => logger.error({ err }, 'initPostgres'));
 
 const { nodeEnv, port } = config;
 
-const httpServer = http.createServer(app);
 const webSocketServer = new WebSocketServer({
-  server: httpServer,
+  server: app.server,
   path: '/graphql',
-});
-
-httpServer.listen(port, () => {
-  logger.info({ nodeEnv, port }, 'env');
 });
 
 useServer(
@@ -38,4 +32,7 @@ useServer(
   webSocketServer,
 );
 
-createTerminus(httpServer);
+createTerminus(app.server);
+
+await app.listen({ host: '0.0.0.0', port });
+logger.info({ nodeEnv, port }, 'env');

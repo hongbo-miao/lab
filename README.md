@@ -1020,7 +1020,7 @@ Some experiments go beyond what's practical in production. Take what works for y
 ### Node.js
 
 - **SWC** - JavaScript compiler
-- **Express** - Web framework
+- **Fastify** - Web framework
 - **GraphQL.js**, **graphql-http** - GraphQL
   - **graphql-ws**, **graphql-subscriptions** - GraphQL subscription
   - **graphql-upload** - GraphQL upload
@@ -1032,22 +1032,17 @@ Some experiments go beyond what's practical in production. Take what works for y
 - **node-postgres** - PostgreSQL client library
 - **ioredis** - Redis client
 - **rate-limiter-flexible** - Rate limiting
-- **expressjs/cors** - Cross-Origin Resource Sharing (CORS)
-- **jsonwebtoken**, **express-jwt** - JSON Web Token (JWT)
+- **@fastify/cors** - Cross-Origin Resource Sharing (CORS)
+- **jsonwebtoken** - JSON Web Token (JWT)
 - **bcrypt** - Password hashing
 - **Helmet** - HTTP header `Content-Security-Policy`, `Referrer-Policy`, `Strict-Transport-Security`, `X-Content-Type-Options`, `X-DNS-Prefetch-Control`, `X-Download-Options`, `X-Frame-Options`, `X-Permitted-Cross-Domain-Policies`, `X-XSS-Protection`
-- **Report To** - HTTP header `Report-To`
-- **Network Error Logging** - HTTP header `NEL`
-- **express-request-id** - HTTP header `X-Request-ID`
-- **response-time** - HTTP header `X-Response-Time`
-- **connect-timeout** - Request timeout
+- **@fastify/multipart** - File upload
 - **request-ip** - IP address retrieving
 - **Terminus** - Health check and graceful shutdown
 - **pino** - Logging
 - **dotenv-flow** - Environment variables loading
 - **Jest** - Unit testing
 - **Stryker** - Mutation testing
-- **SuperTest** - HTTP testing
 - **autocannon** - HTTP benchmarking
 - **Node.js** - JavaScript runtime
 - **pnpm** - JavaScript package management

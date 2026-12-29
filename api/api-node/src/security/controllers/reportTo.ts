@@ -1,9 +1,8 @@
-import { Request, Response } from 'express';
-import logger from '../../log/utils/logger.js';
+import type { FastifyReply, FastifyRequest } from 'fastify';
 
-const reportTo = (req: Request, res: Response): void => {
-  logger.warn(req.body, 'reportTo');
-  res.sendStatus(200);
+const reportTo = async (request: FastifyRequest, reply: FastifyReply): Promise<void> => {
+  request.log.warn(request.body, 'reportTo');
+  return reply.send('OK');
 };
 
 export default reportTo;
