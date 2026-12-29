@@ -164,11 +164,70 @@ Some experiments go beyond what's practical in production. Take what works for y
 
 ## AI infrastructure
 
+### AI workloads
+
 - **Ray** - Distributed computing framework
 - **SkyPilot** - Sky computing
 - **Volcano** - Kubernetes batch scheduling system
 - **Kubeflow** - Machine learning orchestration, experiment tracking, model registry, model serving
 - **NVIDIA Triton Inference Server** - Inference server
+
+### infrastructure as code and automation
+
+- **OpenTofu** - Infrastructure as code (IaC)
+- **Pulumi** - Infrastructure as code (IaC)
+- **Atlantis** - OpenTofu and Terraform pull request automation
+- **Ansible** - Configuration management and automation
+- **Vagrant** - Development environments building and distributing
+- **Packer** - Machine image building
+- **Multipass** - Virtual machine management
+
+### cloud platforms
+
+- **Nebius**
+  - **Object Storage** - Object storage
+  - **Managed Service for Kubernetes** - Kubernetes
+- **Amazon Web Services**
+  - **Amazon Athena** - Serverless query service
+  - **Amazon Bedrock** - Generative AI model service
+  - **Amazon CloudTrail** - Data governance, data compliance, data auditing
+  - **Amazon DynamoDB** - NoSQL database
+  - **Amazon EBS** - Block storage
+  - **Amazon EC2** - Cloud computing
+  - **Amazon ECR** - Container registry
+  - **Amazon EKS** - Kubernetes
+  - **Amazon EMR** - Big data platform
+  - **Amazon EventBridge** - Serverless event bus
+  - **Amazon MSK** - Kafka
+  - **Amazon RDS** - Relational database service
+  - **Amazon Route 53** - Domain Name System (DNS) web service
+  - **Amazon S3** - Object storage
+    - **Mountpoint for Amazon S3** - High-performance file client for mounting Amazon S3 as a local file system
+  - **Amazon Redshift** - Data warehouse
+  - **Amazon SageMaker AI** - Machine learning platform
+  - **Amazon SQS** - Queue
+  - **Amazon VPC** - Virtual private cloud
+  - **AWS Batch** - Batch computing
+  - **AWS Certificate Manager** - SSL/TLS certificate management
+  - **AWS CloudFormation** - Infrastructure as code (IaC)
+  - **AWS CodeCommit** - Version control
+  - **AWS Glue** - Serverless data integration
+    - **AWS Glue Crawler** - Data source discovery
+    - **AWS Glue Data Catalog** - Central metadata repository
+    - **AWS Glue DataBrew** - Data cleaning
+  - **AWS IAM** - Identity and access management
+  - **AWS IoT Core** - Internet of Things (IoT)
+  - **AWS KMS** - Key management service
+  - **AWS Lake Formation** - Data lake governance
+  - **AWS ParallelCluster** - High performance computing (HPC) cluster management
+    - **NICE DCV** - Remote display
+  - **AWS Secrets Manager** - Password management
+- **Google Cloud**
+  - **BigQuery** - Data warehouse
+    - **BigQuery ML** - BigQuery machine learning
+  - **Dataprep** - Data cleaning
+  - **Looker Studio** - Data visualization
+  - **Vertex AI** - Machine learning platform
 
 ## physical AI
 
@@ -650,7 +709,7 @@ Some experiments go beyond what's practical in production. Take what works for y
 - **RISC-V** - Open standard instruction set architecture (ISA)
 - **Embassy** - Asynchronous Rust framework for bare-metal embedded systems
 
-## digital design
+### digital design
 
 - **Verilog** - Hardware description language
 - **VHDL** - Hardware description language
@@ -817,65 +876,6 @@ Some experiments go beyond what's practical in production. Take what works for y
 - **K3s** - Lightweight Kubernetes
 - **containerd** - Container runtime
 - **Kubernetes** - Container-orchestration system
-
-## cloud
-
-### cloud platforms
-
-- **Nebius**
-  - **Object Storage** - Object storage
-  - **Managed Service for Kubernetes** - Kubernetes
-- **Amazon Web Services**
-  - **Amazon Athena** - Serverless query service
-  - **Amazon Bedrock** - Generative AI model service
-  - **Amazon CloudTrail** - Data governance, data compliance, data auditing
-  - **Amazon DynamoDB** - NoSQL database
-  - **Amazon EBS** - Block storage
-  - **Amazon EC2** - Cloud computing
-  - **Amazon ECR** - Container registry
-  - **Amazon EKS** - Kubernetes
-  - **Amazon EMR** - Big data platform
-  - **Amazon EventBridge** - Serverless event bus
-  - **Amazon MSK** - Kafka
-  - **Amazon RDS** - Relational database service
-  - **Amazon Route 53** - Domain Name System (DNS) web service
-  - **Amazon S3** - Object storage
-    - **Mountpoint for Amazon S3** - High-performance file client for mounting Amazon S3 as a local file system
-  - **Amazon Redshift** - Data warehouse
-  - **Amazon SageMaker AI** - Machine learning platform
-  - **Amazon SQS** - Queue
-  - **Amazon VPC** - Virtual private cloud
-  - **AWS Batch** - Batch computing
-  - **AWS Certificate Manager** - SSL/TLS certificate management
-  - **AWS CloudFormation** - Infrastructure as code (IaC)
-  - **AWS CodeCommit** - Version control
-  - **AWS Glue** - Serverless data integration
-    - **AWS Glue Crawler** - Data source discovery
-    - **AWS Glue Data Catalog** - Central metadata repository
-    - **AWS Glue DataBrew** - Data cleaning
-  - **AWS IAM** - Identity and access management
-  - **AWS IoT Core** - Internet of Things (IoT)
-  - **AWS KMS** - Key management service
-  - **AWS Lake Formation** - Data lake governance
-  - **AWS ParallelCluster** - High performance computing (HPC) cluster management
-    - **NICE DCV** - Remote display
-  - **AWS Secrets Manager** - Password management
-- **Google Cloud**
-  - **BigQuery** - Data warehouse
-    - **BigQuery ML** - BigQuery machine learning
-  - **Dataprep** - Data cleaning
-  - **Looker Studio** - Data visualization
-  - **Vertex AI** - Machine learning platform
-
-### infrastructure
-
-- **OpenTofu** - Infrastructure as code (IaC)
-- **Pulumi** - Infrastructure as code (IaC)
-- **Atlantis** - OpenTofu and Terraform pull request automation
-- **Ansible** - Configuration management and automation
-- **Vagrant** - Development environments building and distributing
-- **Packer** - Machine image building
-- **Multipass** - Virtual machine management
 
 ## monitoring
 

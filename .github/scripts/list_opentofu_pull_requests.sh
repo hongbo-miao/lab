@@ -5,6 +5,7 @@ set -euo pipefail
 project=$1
 module=${project%-cloud}
 
+# GraphQL returns at most 100 files, so larger pull requests need a REST call
 # shellcheck disable=SC2016
 gh api graphql --paginate \
   -F owner='{owner}' \
@@ -15,6 +16,7 @@ gh api graphql --paginate \
         pullRequests(states: OPEN, baseRefName: "main", first: 50, after: $endCursor) {
           nodes {
             number
+            changedFiles
             files(first: 100) {
               nodes {
                 path
@@ -27,11 +29,17 @@ gh api graphql --paginate \
           }
         }
       }
-    }' |
-  jq --raw-output --arg project "$project" --arg module "$module" '
-    .data.repository.pullRequests.nodes[]
-    | select(any(.files.nodes[]?.path;
-        startswith("infrastructure/opentofu/environments/production/\($project)/")
-        or startswith("infrastructure/opentofu/modules/\($module)/")))
-    | .number' |
+    }' \
+  --jq '.data.repository.pullRequests.nodes[] | {number, changedFiles, paths: [.files.nodes[]?.path]}' |
+  while read -r pull_request; do
+    number=$(jq '.number' <<< "$pull_request")
+    if (($(jq '.changedFiles' <<< "$pull_request") > 100)); then
+      paths=$(gh api --paginate "repos/{owner}/{repo}/pulls/$number/files?per_page=100" --jq '.[].filename')
+    else
+      paths=$(jq --raw-output '.paths[]' <<< "$pull_request")
+    fi
+    if grep --quiet --extended-regexp "^ai-infrastructure/opentofu/(environments/production/$project|modules/$module)/" <<< "$paths"; then
+      echo "$number"
+    fi
+  done |
   sort --numeric-sort

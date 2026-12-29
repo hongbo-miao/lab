@@ -1262,13 +1262,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: small-language-model/gemma/.python-version
+          python-version-file: large-language-model/small-language-model/gemma/.python-version
       - name: Install dependencies
-        working-directory: small-language-model/gemma
+        working-directory: large-language-model/small-language-model/gemma
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: small-language-model/gemma
+        working-directory: large-language-model/small-language-model/gemma
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -1276,7 +1276,7 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: small-language-model/gemma
+          directory: large-language-model/small-language-model/gemma
           flags: ${{ github.job }}
 
   hm-transformers-test:

@@ -7,16 +7,16 @@ name: OpenTofu | Apply
       - main
     paths:
       - .github/workflows/opentofu-apply.yaml
-      - infrastructure/opentofu/environments/production/cloudflare/**
-      - infrastructure/opentofu/environments/production/github/**
-      - infrastructure/opentofu/environments/production/grafana-cloud/**
-      - infrastructure/opentofu/environments/production/posthog/**
-      - infrastructure/opentofu/environments/production/sentry/**
-      - infrastructure/opentofu/modules/cloudflare/**
-      - infrastructure/opentofu/modules/github/**
-      - infrastructure/opentofu/modules/grafana/**
-      - infrastructure/opentofu/modules/posthog/**
-      - infrastructure/opentofu/modules/sentry/**
+      - ai-infrastructure/opentofu/environments/production/cloudflare/**
+      - ai-infrastructure/opentofu/environments/production/github/**
+      - ai-infrastructure/opentofu/environments/production/grafana-cloud/**
+      - ai-infrastructure/opentofu/environments/production/posthog/**
+      - ai-infrastructure/opentofu/environments/production/sentry/**
+      - ai-infrastructure/opentofu/modules/cloudflare/**
+      - ai-infrastructure/opentofu/modules/github/**
+      - ai-infrastructure/opentofu/modules/grafana/**
+      - ai-infrastructure/opentofu/modules/posthog/**
+      - ai-infrastructure/opentofu/modules/sentry/**
 
 permissions:
   contents: read
@@ -44,24 +44,24 @@ jobs:
           filters: |
             production-cloudflare:
               - '.github/workflows/opentofu-apply.yaml'
-              - 'infrastructure/opentofu/environments/production/cloudflare/**'
-              - 'infrastructure/opentofu/modules/cloudflare/**'
+              - 'ai-infrastructure/opentofu/environments/production/cloudflare/**'
+              - 'ai-infrastructure/opentofu/modules/cloudflare/**'
             production-github:
               - '.github/workflows/opentofu-apply.yaml'
-              - 'infrastructure/opentofu/environments/production/github/**'
-              - 'infrastructure/opentofu/modules/github/**'
+              - 'ai-infrastructure/opentofu/environments/production/github/**'
+              - 'ai-infrastructure/opentofu/modules/github/**'
             production-grafana-cloud:
               - '.github/workflows/opentofu-apply.yaml'
-              - 'infrastructure/opentofu/environments/production/grafana-cloud/**'
-              - 'infrastructure/opentofu/modules/grafana/**'
+              - 'ai-infrastructure/opentofu/environments/production/grafana-cloud/**'
+              - 'ai-infrastructure/opentofu/modules/grafana/**'
             production-posthog:
               - '.github/workflows/opentofu-apply.yaml'
-              - 'infrastructure/opentofu/environments/production/posthog/**'
-              - 'infrastructure/opentofu/modules/posthog/**'
+              - 'ai-infrastructure/opentofu/environments/production/posthog/**'
+              - 'ai-infrastructure/opentofu/modules/posthog/**'
             production-sentry:
               - '.github/workflows/opentofu-apply.yaml'
-              - 'infrastructure/opentofu/environments/production/sentry/**'
-              - 'infrastructure/opentofu/modules/sentry/**'
+              - 'ai-infrastructure/opentofu/environments/production/sentry/**'
+              - 'ai-infrastructure/opentofu/modules/sentry/**'
 
   # The Test workflow shows the plan in the pull request, and merging it is the approval
   apply-cloudflare:
@@ -77,7 +77,7 @@ jobs:
     defaults:
       run:
         shell: bash
-        working-directory: infrastructure/opentofu/environments/production/cloudflare
+        working-directory: ai-infrastructure/opentofu/environments/production/cloudflare
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -115,7 +115,7 @@ jobs:
     defaults:
       run:
         shell: bash
-        working-directory: infrastructure/opentofu/environments/production/github
+        working-directory: ai-infrastructure/opentofu/environments/production/github
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -153,7 +153,7 @@ jobs:
     defaults:
       run:
         shell: bash
-        working-directory: infrastructure/opentofu/environments/production/grafana-cloud
+        working-directory: ai-infrastructure/opentofu/environments/production/grafana-cloud
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -192,7 +192,7 @@ jobs:
     defaults:
       run:
         shell: bash
-        working-directory: infrastructure/opentofu/environments/production/posthog
+        working-directory: ai-infrastructure/opentofu/environments/production/posthog
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -230,7 +230,7 @@ jobs:
     defaults:
       run:
         shell: bash
-        working-directory: infrastructure/opentofu/environments/production/sentry
+        working-directory: ai-infrastructure/opentofu/environments/production/sentry
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1

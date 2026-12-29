@@ -256,16 +256,16 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: infrastructure/ansible/.python-version
+          python-version-file: ai-infrastructure/ansible/.python-version
       - name: Install dependencies
-        working-directory: infrastructure/ansible
+        working-directory: ai-infrastructure/ansible
         run: uv sync --locked --dev
       - name: Install Ansible roles
-        working-directory: infrastructure/ansible
+        working-directory: ai-infrastructure/ansible
         run: |
           uv run --locked poe ansible-galaxy-install
       - name: Lint Ansible
-        working-directory: infrastructure/ansible
+        working-directory: ai-infrastructure/ansible
         run: |
           uv run --locked poe lint-ansible
 
@@ -323,16 +323,16 @@ jobs:
           uv sync --locked --dev
       - name: Lint C, C++ (cpplint)
         run: |
-          uv run --locked poe lint-c-cpp-cpplint --repository=compiler-infrastructure/llvm --extensions=cpp,hpp --recursive compiler-infrastructure/llvm
-          uv run --locked poe lint-c-cpp-cpplint --repository=multimodal-data-platform/data-processing/kafka/kafka-client/kafka-c/avro-producer --extensions=c,h --recursive multimodal-data-platform/data-processing/kafka/kafka-client/kafka-c/avro-producer
           uv run --locked poe lint-c-cpp-cpplint --repository=embedded-system/asterios/led-blinker --extensions=c,h --recursive embedded-system/asterios/led-blinker
           uv run --locked poe lint-c-cpp-cpplint --repository=embedded-system/freertos --extensions=ino --recursive embedded-system/freertos
-          uv run --locked poe lint-c-cpp-cpplint --repository=matlab/call-c-function-in-matlab --extensions=c,h --recursive matlab/call-c-function-in-matlab
+          uv run --locked poe lint-c-cpp-cpplint --repository=high-performance-computing/compiler-infrastructure/llvm --extensions=cpp,hpp --recursive high-performance-computing/compiler-infrastructure/llvm
           uv run --locked poe lint-c-cpp-cpplint --repository=high-performance-computing/parallel-computing/cuda --extensions=cu,cuh --recursive high-performance-computing/parallel-computing/cuda
           uv run --locked poe lint-c-cpp-cpplint --repository=high-performance-computing/parallel-computing/nsight --extensions=cu,cuh --recursive high-performance-computing/parallel-computing/nsight
+          uv run --locked poe lint-c-cpp-cpplint --repository=multimodal-data-platform/data-processing/kafka/kafka-client/kafka-c/avro-producer --extensions=c,h --recursive multimodal-data-platform/data-processing/kafka/kafka-client/kafka-c/avro-producer
+          uv run --locked poe lint-c-cpp-cpplint --repository=physical-ai/robotics/robot-operating-system/src/hm_cpp_package --extensions=cpp,hpp --recursive physical-ai/robotics/robot-operating-system
+          uv run --locked poe lint-c-cpp-cpplint --repository=scientific-computing/matlab/call-c-function-in-matlab --extensions=c,h --recursive scientific-computing/matlab/call-c-function-in-matlab
           uv run --locked poe lint-c-cpp-cpplint --repository=security/reverse-engineering/hello-c --extensions=c,h --recursive security/reverse-engineering/hello-c
           uv run --locked poe lint-c-cpp-cpplint --repository=security/reverse-engineering/hello-cpp --extensions=cpp,hpp --recursive security/reverse-engineering/hello-cpp
-          uv run --locked poe lint-c-cpp-cpplint --repository=physical-ai/robotics/robot-operating-system/src/hm_cpp_package --extensions=cpp,hpp --recursive physical-ai/robotics/robot-operating-system
           uv run --locked poe lint-c-cpp-cpplint --repository=wireless/software-defined-radio/liquid-dsp-receiver --extensions=cpp,hpp --recursive wireless/software-defined-radio/liquid-dsp-receiver
 
   lint-cmake:
@@ -902,7 +902,7 @@ jobs:
       - name: Set up Packer
         uses: hashicorp/setup-packer@ce93c3c08a6c2ff2275bf4b54ff0d9a75f6c9789 # v3.4.0
       - name: Lint Packer
-        working-directory: infrastructure/packer/nebius-ubuntu
+        working-directory: ai-infrastructure/packer/nebius-ubuntu
         run: |
           packer fmt -check -diff .
 
@@ -1951,18 +1951,18 @@ jobs:
           uv sync --locked --dev
       - name: Lint SQL
         run: |
-          uv run --locked poe lint-sql --dialect=athena cloud-platform/aws/amazon-athena/queries
-          uv run --locked poe lint-sql --dialect=bigquery cloud-platform/google-cloud/bigquery/bigquery-ml/detect_sales_anomalies
-          uv run --locked poe lint-sql --dialect=bigquery cloud-platform/google-cloud/bigquery/bigquery-ml/predict_taxi_fare
+          uv run --locked poe lint-sql --dialect=athena ai-infrastructure/cloud-platform/aws/amazon-athena/queries
+          uv run --locked poe lint-sql --dialect=bigquery ai-infrastructure/cloud-platform/google-cloud/bigquery/bigquery-ml/detect_sales_anomalies
+          uv run --locked poe lint-sql --dialect=bigquery ai-infrastructure/cloud-platform/google-cloud/bigquery/bigquery-ml/predict_taxi_fare
           uv run --locked poe lint-sql --dialect=clickhouse multimodal-data-platform/data-storage/clickhouse/cpu_metrics
           uv run --locked poe lint-sql --dialect=postgres api/api-rust/migrations
           uv run --locked poe lint-sql --dialect=postgres api/hasura-graphql-engine/migrations
           uv run --locked poe lint-sql --dialect=postgres api/hasura-graphql-engine/seeds
+          uv run --locked poe lint-sql --dialect=postgres kubernetes/data/postgres/opa_db/migrations
           uv run --locked poe lint-sql --dialect=postgres multimodal-data-platform/data-ingestion/airbyte/sources/postgres/production-iot
           uv run --locked poe lint-sql --dialect=postgres multimodal-data-platform/data-storage/pgbackrest/sql
           uv run --locked poe lint-sql --dialect=postgres multimodal-data-platform/data-storage/timescaledb/dummy_iot/migrations
           uv run --locked poe lint-sql --dialect=postgres multimodal-data-platform/data-storage/timescaledb/motor/migrations
-          uv run --locked poe lint-sql --dialect=postgres kubernetes/data/postgres/opa_db/migrations
           uv run --locked poe lint-sql --dialect=snowflake multimodal-data-platform/data-storage/snowflake/queries
           uv run --locked poe lint-sql --dialect=sparksql multimodal-data-platform/data-storage/delta-lake/queries
           uv run --locked poe lint-sql --dialect=sqlite multimodal-data-platform/data-storage/sqlite/queries
