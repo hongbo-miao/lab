@@ -115,7 +115,7 @@ jobs:
               - '.config/dclintrc.yaml'
             dockerfile:
               - '**/Dockerfile*'
-              - '.config/.hadolint.yaml'
+              - '.config/hadolint.yaml'
             dotenv:
               - '**/*.env*'
             editorconfig:
@@ -344,7 +344,7 @@ jobs:
               - '**/*.xml'
               - '.node-version'
               - '.prettierignore'
-              - '.config/.prettierrc.mjs'
+              - '.config/prettier.config.mjs'
               - 'package.json'
               - 'pnpm-lock.yaml'
               - 'pnpm-workspace.yaml'
