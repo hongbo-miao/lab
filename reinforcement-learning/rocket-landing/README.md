@@ -4,6 +4,10 @@
 
 A rocket learns to land on a ship at sea. The game is made with [Godot](https://godotengine.org), and the agent learns by flying it many times. Nobody tells it how to fly: it steers the engine and gets a reward for coming closer, slower and more upright.
 
+The video shows one flight before training and two after:
+
+<https://github.com/user-attachments/assets/932a70f8-66e5-4862-95c2-faba50b2538d>
+
 ```mermaid
 flowchart LR
     A[Godot flies 64 rockets] -- observations and rewards --> B[Python trains the network]
