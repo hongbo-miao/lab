@@ -566,7 +566,6 @@
         'docker.io/lmcache/lmstack-router',
         'vllm-stack',
       ],
-      minimumGroupSize: 2,
       additionalBranchPrefix: '',
       semanticCommitScope: 'vllm',
     },
