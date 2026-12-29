@@ -181,16 +181,16 @@ lint-cmake:
     uv run poe lint-cmake
 
 lint-css:
-    npm run lint-css
+    pnpm run lint-css
 
 lint-css-fix:
-    npm run lint-css-fix
+    pnpm run lint-css-fix
 
 lint-docker-compose:
-    npm run lint-docker-compose
+    pnpm run lint-docker-compose
 
 lint-docker-compose-fix:
-    npm run lint-docker-compose-fix
+    pnpm run lint-docker-compose-fix
 
 lint-dockerfile:
     hadolint $(git ls-files '**/Dockerfile*')
@@ -208,22 +208,22 @@ lint-github-actions:
     uv run poe lint-github-actions
 
 lint-html:
-    npm run lint-html
+    pnpm run lint-html
 
 lint-html-fix:
-    npm run lint-html-fix
+    pnpm run lint-html-fix
 
 lint-json-eslint:
-    npm run lint-json-eslint
+    pnpm run lint-json-eslint
 
 lint-json-eslint-fix:
-    npm run lint-json-eslint-fix
+    pnpm run lint-json-eslint-fix
 
 lint-json-prettier:
-    npm run lint-json-prettier
+    pnpm run lint-json-prettier
 
 lint-json-prettier-fix:
-    npm run lint-json-prettier-fix
+    pnpm run lint-json-prettier-fix
 
 lint-justfile:
     uv run poe lint-justfile
@@ -250,10 +250,10 @@ lint-kubernetes-manifest:
         kubernetes/manifests/
 
 lint-markdown:
-    npm run lint-markdown
+    pnpm run lint-markdown
 
 lint-markdown-fix:
-    npm run lint-markdown-fix
+    pnpm run lint-markdown-fix
 
 lint-matlab:
     uv run poe lint-matlab
@@ -262,10 +262,10 @@ lint-matlab-fix:
     uv run poe lint-matlab-fix
 
 lint-natural-language:
-    npm run lint-natural-language
+    pnpm run lint-natural-language
 
 lint-natural-language-fix:
-    npm run lint-natural-language-fix
+    pnpm run lint-natural-language-fix
 
 lint-protocol-buffers:
     buf lint
@@ -435,10 +435,10 @@ lint-shell:
     shellcheck $(git ls-files '**/*.sh')
 
 lint-solidity:
-    npm run lint-solidity
+    pnpm run lint-solidity
 
 lint-solidity-fix:
-    npm run lint-solidity-fix
+    pnpm run lint-solidity-fix
 
 lint-sql:
     uv run poe lint-sql --dialect=athena cloud-platform/aws/amazon-athena/queries
@@ -518,10 +518,10 @@ lint-vhdl-fix:
     uv run poe lint-vhdl-fix
 
 lint-xml:
-    npm run lint-xml
+    pnpm run lint-xml
 
 lint-xml-fix:
-    npm run lint-xml-fix
+    pnpm run lint-xml-fix
 
 lint-yaml:
     uv run poe lint-yaml
