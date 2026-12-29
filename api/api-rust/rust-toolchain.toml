@@ -1,4 +1,4 @@
 [toolchain]
-channel = "nightly-2026-12-28" # asn1-rs 0.7.2 does not build on nightly-2026-12-29
+channel = "nightly-2026-12-28"
 profile = "minimal"
 components = ["clippy", "rustfmt"]
