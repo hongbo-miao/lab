@@ -48,5 +48,5 @@ if __name__ == "__main__":
         level=logging.INFO,
         format="%(asctime)s - %(levelname)s - %(message)s",
     )
-    external_real_time_sequence_path = "c:\\hongbomiao.com\\hardware-in-the-loop\\national-instruments\\veristand\\veristand"
+    external_real_time_sequence_path = "c:\\hongbomiao.com\\embedded-system\\hardware-in-the-loop\\national-instruments\\veristand\\veristand"
     main(external_real_time_sequence_path)

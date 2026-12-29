@@ -150,12 +150,12 @@ jobs:
         with:
           cache: true
           cache-save-if: ${{ github.ref == 'refs/heads/main' }}
-          rust-src-dir: system-tool/operating-system/windows/calculator
+          rust-src-dir: system-tool/windows/calculator
       - name: Install dependencies
-        working-directory: system-tool/operating-system/windows/calculator
+        working-directory: system-tool/windows/calculator
         run: |
           cargo build --locked
       - name: Test
-        working-directory: system-tool/operating-system/windows/calculator
+        working-directory: system-tool/windows/calculator
         run: |
           cargo test --all-features

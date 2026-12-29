@@ -168,11 +168,11 @@ lint-c-cpp-cpplint:
     uv run poe lint-c-cpp-cpplint --repository=high-performance-computing/parallel-computing/cuda --extensions=cu,cuh --recursive high-performance-computing/parallel-computing/cuda
     uv run poe lint-c-cpp-cpplint --repository=high-performance-computing/parallel-computing/nsight --extensions=cu,cuh --recursive high-performance-computing/parallel-computing/nsight
     uv run poe lint-c-cpp-cpplint --repository=multimodal-data-platform/data-processing/kafka/kafka-client/kafka-c/avro-producer --extensions=c,h --recursive multimodal-data-platform/data-processing/kafka/kafka-client/kafka-c/avro-producer
+    uv run poe lint-c-cpp-cpplint --repository=network/wireless/software-defined-radio/liquid-dsp-receiver --extensions=cpp,hpp --recursive network/wireless/software-defined-radio/liquid-dsp-receiver
     uv run poe lint-c-cpp-cpplint --repository=physical-ai/robotics/robot-operating-system/src/hm_cpp_package --extensions=cpp,hpp --recursive physical-ai/robotics/robot-operating-system
     uv run poe lint-c-cpp-cpplint --repository=scientific-computing/matlab/call-c-function-in-matlab --extensions=c,h --recursive scientific-computing/matlab/call-c-function-in-matlab
     uv run poe lint-c-cpp-cpplint --repository=security/reverse-engineering/hello-c --extensions=c,h --recursive security/reverse-engineering/hello-c
     uv run poe lint-c-cpp-cpplint --repository=security/reverse-engineering/hello-cpp --extensions=cpp,hpp --recursive security/reverse-engineering/hello-cpp
-    uv run poe lint-c-cpp-cpplint --repository=wireless/software-defined-radio/liquid-dsp-receiver --extensions=cpp,hpp --recursive wireless/software-defined-radio/liquid-dsp-receiver
 
 lint-c-cpp-clang-format-fix:
     clang-format -i -style=file $(git ls-files '**/*.c' '**/*.cpp' '**/*.cu' '**/*.h' '**/*.ino')
@@ -324,11 +324,11 @@ lint-rust-rustfmt:
     cd multimodal-data-platform/media-streaming/livekit/multimedia-publisher && just lint-rust-rustfmt
     cd network/udp/udp-receiver && just lint-rust-rustfmt
     cd network/udp/udp-sender && just lint-rust-rustfmt
+    cd network/wireless/software-defined-radio/radio-streamer && just lint-rust-rustfmt
     cd system-tool/bazel && just lint-rust-rustfmt
-    cd system-tool/operating-system/windows/calculator && just lint-rust-rustfmt
+    cd system-tool/windows/calculator && just lint-rust-rustfmt
     cd voice-ai/inverse-text-normalization/hm-text-processing-rs && just lint-rust-rustfmt
     cd web/server && just lint-rust-rustfmt
-    cd wireless/software-defined-radio/radio-streamer && just lint-rust-rustfmt
 
 lint-rust-rustfmt-fix:
     cd agent/model-context-protocol && just lint-rust-rustfmt-fix
@@ -358,10 +358,10 @@ lint-rust-rustfmt-fix:
     cd multimodal-data-platform/media-streaming/livekit/multimedia-publisher && just lint-rust-rustfmt-fix
     cd network/udp/udp-receiver && just lint-rust-rustfmt-fix
     cd network/udp/udp-sender && just lint-rust-rustfmt-fix
-    cd system-tool/operating-system/windows/calculator && just lint-rust-rustfmt-fix
+    cd network/wireless/software-defined-radio/radio-streamer && just lint-rust-rustfmt-fix
+    cd system-tool/windows/calculator && just lint-rust-rustfmt-fix
     cd voice-ai/inverse-text-normalization/hm-text-processing-rs && just lint-rust-rustfmt-fix
     cd web/server && just lint-rust-rustfmt-fix
-    cd wireless/software-defined-radio/radio-streamer && just lint-rust-rustfmt-fix
 
 lint-rust-clippy:
     cd agent/model-context-protocol && just lint-rust-clippy
@@ -391,10 +391,10 @@ lint-rust-clippy:
     cd multimodal-data-platform/media-streaming/livekit/multimedia-publisher && just lint-rust-clippy
     cd network/udp/udp-receiver && just lint-rust-clippy
     cd network/udp/udp-sender && just lint-rust-clippy
-    cd system-tool/operating-system/windows/calculator && just lint-rust-clippy
+    cd network/wireless/software-defined-radio/radio-streamer && just lint-rust-clippy
+    cd system-tool/windows/calculator && just lint-rust-clippy
     cd voice-ai/inverse-text-normalization/hm-text-processing-rs && just lint-rust-clippy
     cd web/server && just lint-rust-clippy
-    cd wireless/software-defined-radio/radio-streamer && just lint-rust-clippy
 
 lint-rust-clippy-fix:
     cd agent/model-context-protocol && just lint-rust-clippy-fix
@@ -424,10 +424,10 @@ lint-rust-clippy-fix:
     cd multimodal-data-platform/media-streaming/livekit/multimedia-publisher && just lint-rust-clippy-fix
     cd network/udp/udp-receiver && just lint-rust-clippy-fix
     cd network/udp/udp-sender && just lint-rust-clippy-fix
-    cd system-tool/operating-system/windows/calculator && just lint-rust-clippy-fix
+    cd network/wireless/software-defined-radio/radio-streamer && just lint-rust-clippy-fix
+    cd system-tool/windows/calculator && just lint-rust-clippy-fix
     cd voice-ai/inverse-text-normalization/hm-text-processing-rs && just lint-rust-clippy-fix
     cd web/server && just lint-rust-clippy-fix
-    cd wireless/software-defined-radio/radio-streamer && just lint-rust-clippy-fix
 
 lint-scala:
     cd multimodal-data-platform/data-processing/spark/applications/find-retired-people-scala && just lint-scala
@@ -588,10 +588,13 @@ static-type-check-python:
     uv run poe static-type-check-python --project=computer-vision/pyvista/mount-saint-helens
     uv run poe static-type-check-python --project=computer-vision/supervision/detect-objects
     uv run poe static-type-check-python --project=computer-vision/vision-transformer/dinov3
-    uv run poe static-type-check-python --project=embedded-system/decode-can-blf-data
-    uv run poe static-type-check-python --project=embedded-system/decode-can-mf4-data
-    uv run poe static-type-check-python --project=embedded-system/decode-can-trc-data
-    uv run poe static-type-check-python --project=embedded-system/format-can-data
+    uv run poe static-type-check-python --project=embedded-system/can-bus/decode-can-blf-data
+    uv run poe static-type-check-python --project=embedded-system/can-bus/decode-can-mf4-data
+    uv run poe static-type-check-python --project=embedded-system/can-bus/decode-can-trc-data
+    uv run poe static-type-check-python --project=embedded-system/can-bus/format-can-data
+    uv run poe static-type-check-python --project=embedded-system/hardware-in-the-loop/national-instruments/hm-pyvisa
+    uv run poe static-type-check-python --project=embedded-system/hardware-in-the-loop/national-instruments/hm-tdms
+    uv run poe static-type-check-python --project=embedded-system/hardware-in-the-loop/national-instruments/veristand/veristand
     uv run poe static-type-check-python --project=embedded-system/hm-serial
     uv run poe static-type-check-python --project=embedding/hm-imagebind
     uv run poe static-type-check-python --project=embedding/hm-model2vec
@@ -600,9 +603,6 @@ static-type-check-python:
     uv run poe static-type-check-python --project=generative-model/neural-ordinary-differential-equation
     uv run poe static-type-check-python --project=generative-model/stable-diffusion
     uv run poe static-type-check-python --project=generative-model/variational-autoencoder
-    uv run poe static-type-check-python --project=hardware-in-the-loop/national-instruments/hm-pyvisa
-    uv run poe static-type-check-python --project=hardware-in-the-loop/national-instruments/hm-tdms
-    uv run poe static-type-check-python --project=hardware-in-the-loop/national-instruments/veristand/veristand
     uv run poe static-type-check-python --project=high-performance-computing/parallel-computing/hm-triton
     uv run poe static-type-check-python --project=high-performance-computing/parallel-computing/taichi/count-primes
     uv run poe static-type-check-python --project=high-performance-computing/parallel-computing/taichi/fluid-solver
@@ -730,6 +730,8 @@ static-type-check-python:
     uv run poe static-type-check-python --project=multimodal-data-platform/data-visualization/plotly/heatmap
     uv run poe static-type-check-python --project=multimodal-data-platform/data-visualization/streamlit/applications/live-line-chart
     uv run poe static-type-check-python --project=multimodal-data-platform/data-visualization/streamlit/applications/map
+    uv run poe static-type-check-python --project=network/wireless/software-defined-radio/gnu-radio-receiver
+    uv run poe static-type-check-python --project=network/wireless/software-defined-radio/limesdr-transceiver
     uv run poe static-type-check-python --project=physical-ai/autonomy/camera-radar-fusion
     uv run poe static-type-check-python --project=physical-ai/autonomy/vision-based-driving
     uv run poe static-type-check-python --project=physical-ai/robotics/real-to-sim-to-real
@@ -767,8 +769,6 @@ static-type-check-python:
     uv run poe static-type-check-python --project=voice-ai/voice-activity-detection/hm-silero-vad
     uv run poe static-type-check-python --project=voice-ai/voice-activity-detection/rnnoise-vad
     uv run poe static-type-check-python --project=voice-ai/voice-activity-detection/webrtc-vad
-    uv run poe static-type-check-python --project=wireless/software-defined-radio/gnu-radio-receiver
-    uv run poe static-type-check-python --project=wireless/software-defined-radio/limesdr-transceiver
 
 static-type-check-typescript:
     cd api/api-node && just static-type-check-typescript

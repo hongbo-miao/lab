@@ -714,32 +714,6 @@ Some experiments go beyond what's practical in production. Take what works for y
 - **Verilog** - Hardware description language
 - **VHDL** - Hardware description language
 
-## wireless
-
-### software-defined radio (SDR)
-
-- **SoapySDR** - Vendor-neutral software-defined radio (SDR) hardware abstraction library
-- **SDR++** - Cross-platform software-defined radio (SDR) receiver software
-- **RTLSDR-Airband** - Multichannel AM/narrowband-FM voice demodulator and audio streamer
-- **GNU Radio** - Signal processing runtime and software development toolkit for software-defined radio (SDR)
-- **Liquid-DSP** - Digital signal processing (DSP) library for software-defined radio (SDR)
-- **redsea** - Radio data system (RDS) decoder for FM broadcast
-- **Airspy R2** - High-performance software-defined radio (SDR) receiver
-- **LimeSDR Mini 2.0** - LMS7002M-based full-duplex software-defined radio (SDR) transceiver
-- **RTL-SDR Blog V4** - RTL2832U-based software-defined radio (SDR) receiver
-
-### wireless networking standards
-
-- **1G**
-- **2G**
-- **3G**
-- **3.9G** - Long-Term Evolution (LTE)
-- **4G** - Long-Term Evolution (LTE) Advanced
-- **4.5G** - Long-Term Evolution (LTE) Advanced Pro
-- **5G** - 5G New Radio (NR)
-- **5.5G** - 5G Advanced
-- **6G**
-
 ## networking
 
 ### network programmability
@@ -815,6 +789,30 @@ Some experiments go beyond what's practical in production. Take what works for y
       - **Simple Mail Transfer Protocol (SMTP)**
       - **Internet Message Access Protocol (IMAP)**
     - **MQTT**
+
+### software-defined radio (SDR)
+
+- **SoapySDR** - Vendor-neutral software-defined radio (SDR) hardware abstraction library
+- **SDR++** - Cross-platform software-defined radio (SDR) receiver software
+- **RTLSDR-Airband** - Multichannel AM/narrowband-FM voice demodulator and audio streamer
+- **GNU Radio** - Signal processing runtime and software development toolkit for software-defined radio (SDR)
+- **Liquid-DSP** - Digital signal processing (DSP) library for software-defined radio (SDR)
+- **redsea** - Radio data system (RDS) decoder for FM broadcast
+- **Airspy R2** - High-performance software-defined radio (SDR) receiver
+- **LimeSDR Mini 2.0** - LMS7002M-based full-duplex software-defined radio (SDR) transceiver
+- **RTL-SDR Blog V4** - RTL2832U-based software-defined radio (SDR) receiver
+
+### wireless networking standards
+
+- **1G**
+- **2G**
+- **3G**
+- **3.9G** - Long-Term Evolution (LTE)
+- **4G** - Long-Term Evolution (LTE) Advanced
+- **4.5G** - Long-Term Evolution (LTE) Advanced Pro
+- **5G** - 5G New Radio (NR)
+- **5.5G** - 5G Advanced
+- **6G**
 
 ## computing
 
@@ -1462,7 +1460,7 @@ The VHDL waveforms are displayed in GTKWave.
 
 ![VHDL screenshot](https://github.com/hongbo-miao/lab/assets/3375461/8bafe459-24f5-4751-bae5-5a2b97688f2f)
 
-## wireless
+## networking
 
 ### SDR++ - software-defined radio receiver
 

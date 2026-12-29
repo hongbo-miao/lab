@@ -67,8 +67,6 @@ jobs:
               - '.github/workflows/.test-docker-image.yaml'
             workflow-test-embedded-system:
               - '.github/workflows/.test-embedded-system.yaml'
-            workflow-test-hardware-in-the-loop:
-              - '.github/workflows/.test-hardware-in-the-loop.yaml'
             workflow-test-large-language-model:
               - '.github/workflows/.test-large-language-model.yaml'
             workflow-test-machine-learning:
@@ -450,11 +448,11 @@ jobs:
             dbt-hm-postgres:
               - 'multimodal-data-platform/data-transformation/dbt/projects/dbt_hm_postgres/**'
             decode-can-blf-data:
-              - 'embedded-system/decode-can-blf-data/**'
+              - 'embedded-system/can-bus/decode-can-blf-data/**'
             decode-can-mf4-data:
-              - 'embedded-system/decode-can-mf4-data/**'
+              - 'embedded-system/can-bus/decode-can-mf4-data/**'
             decode-can-trc-data:
-              - 'embedded-system/decode-can-trc-data/**'
+              - 'embedded-system/can-bus/decode-can-trc-data/**'
             delta-lake-read-delta-lake-by-amazon-athena:
               - 'multimodal-data-platform/data-storage/delta-lake/read-delta-lake-by-amazon-athena/**'
             delta-lake-read-delta-lake-by-trino:
@@ -513,7 +511,7 @@ jobs:
             flow-matching:
               - 'generative-model/flow-matching/**'
             format-can-data:
-              - 'embedded-system/format-can-data/**'
+              - 'embedded-system/can-bus/format-can-data/**'
             gaussian-splatting:
               - 'computer-vision/gaussian-splatting/**'
             gemma:
@@ -521,7 +519,7 @@ jobs:
             genetic-algorithm:
               - 'machine-learning/evolutionary-algorithm/genetic-algorithm/**'
             gnu-radio-receiver:
-              - 'wireless/software-defined-radio/gnu-radio-receiver/**'
+              - 'network/wireless/software-defined-radio/gnu-radio-receiver/**'
             gradio-classify-image:
               - 'machine-learning/gradio/applications/classify-image/**'
             grafana-hm-dashboard:
@@ -719,7 +717,7 @@ jobs:
             lean:
               - 'formal-verification/lean/**'
             limesdr-transceiver:
-              - 'wireless/software-defined-radio/limesdr-transceiver/**'
+              - 'network/wireless/software-defined-radio/limesdr-transceiver/**'
             liquid-neural-network:
               - 'machine-learning/liquid-neural-network/**'
             livekit-web:
@@ -763,13 +761,13 @@ jobs:
             multimedia-publisher:
               - 'multimodal-data-platform/media-streaming/livekit/multimedia-publisher/**'
             national-instruments-hm-pyvisa:
-              - 'hardware-in-the-loop/national-instruments/hm-pyvisa/**'
+              - 'embedded-system/hardware-in-the-loop/national-instruments/hm-pyvisa/**'
             national-instruments-hm-tdms:
-              - 'hardware-in-the-loop/national-instruments/hm-tdms/**'
+              - 'embedded-system/hardware-in-the-loop/national-instruments/hm-tdms/**'
             national-instruments-veristand:
-              - 'hardware-in-the-loop/national-instruments/veristand/veristand/**'
+              - 'embedded-system/hardware-in-the-loop/national-instruments/veristand/veristand/**'
             national-instruments-veristand-zeromq-bridge:
-              - 'hardware-in-the-loop/national-instruments/veristand/VeriStandZeroMQBridge/**'
+              - 'embedded-system/hardware-in-the-loop/national-instruments/veristand/VeriStandZeroMQBridge/**'
             nats-audio-stream-publisher:
               - 'multimodal-data-platform/data-processing/nats/audio-stream/audio-stream-publisher/**'
             nats-audio-stream-sinker:
@@ -870,7 +868,7 @@ jobs:
             qwen3-asr:
               - 'voice-ai/automatic-speech-recognition-inference/qwen3-asr/**'
             radio-streamer:
-              - 'wireless/software-defined-radio/radio-streamer/**'
+              - 'network/wireless/software-defined-radio/radio-streamer/**'
             ray-calculate:
               - 'ai-infrastructure/ray/applications/calculate/**'
             ray-daft-analysis:
@@ -992,7 +990,7 @@ jobs:
             webrtc-vad:
               - 'voice-ai/voice-activity-detection/webrtc-vad/**'
             windows-calculator:
-              - 'system-tool/operating-system/windows/calculator/**'
+              - 'system-tool/windows/calculator/**'
             x-plane-rest-api:
               - 'aerospace/x-plane/rest-api/**'
             x-plane-udp:
@@ -1018,7 +1016,6 @@ jobs:
       workflow-test-data-visualization: ${{ steps.filter.outputs.workflow-test-data-visualization }}
       workflow-test-docker-image: ${{ steps.filter.outputs.workflow-test-docker-image }}
       workflow-test-embedded-system: ${{ steps.filter.outputs.workflow-test-embedded-system }}
-      workflow-test-hardware-in-the-loop: ${{ steps.filter.outputs.workflow-test-hardware-in-the-loop }}
       workflow-test-large-language-model: ${{ steps.filter.outputs.workflow-test-large-language-model }}
       workflow-test-machine-learning: ${{ steps.filter.outputs.workflow-test-machine-learning }}
       workflow-test-mobile: ${{ steps.filter.outputs.workflow-test-mobile }}
@@ -2189,21 +2186,10 @@ jobs:
       embassy-stm32: ${{ needs.detect-changes.outputs.embassy-stm32 == 'true' }}
       format-can-data: ${{ needs.detect-changes.outputs.format-can-data == 'true' }}
       hm-serial: ${{ needs.detect-changes.outputs.hm-serial == 'true' }}
-      pack-unpack-data: ${{ needs.detect-changes.outputs.pack-unpack-data == 'true' }}
-
-  test-hardware-in-the-loop:
-    name: Test Hardware-in-the-Loop
-    uses: ./.github/workflows/.test-hardware-in-the-loop.yaml
-    secrets:
-      CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
-    needs: detect-changes
-    with:
-      # Workflows
-      workflow: ${{ needs.detect-changes.outputs.workflow-test-hardware-in-the-loop == 'true' }}
-      # Applications
       national-instruments-hm-pyvisa: ${{ needs.detect-changes.outputs.national-instruments-hm-pyvisa == 'true' }}
       national-instruments-hm-tdms: ${{ needs.detect-changes.outputs.national-instruments-hm-tdms == 'true' }}
       national-instruments-veristand: ${{ needs.detect-changes.outputs.national-instruments-veristand == 'true' }}
+      pack-unpack-data: ${{ needs.detect-changes.outputs.pack-unpack-data == 'true' }}
 
   test-physical-ai:
     name: Test Physical AI
@@ -2319,7 +2305,6 @@ jobs:
       - test-network
       - test-other
       - test-embedded-system
-      - test-hardware-in-the-loop
       - test-physical-ai
       - test-aerospace
       - test-docker-image
