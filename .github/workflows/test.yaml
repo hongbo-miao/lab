@@ -600,7 +600,7 @@ jobs:
             langgraph-chat-pdf:
               - 'large-language-model-application/langgraph/applications/chat-pdf/**'
             hm-locust:
-              - 'load-testing/hm-locust/**'
+              - 'api/load-testing/hm-locust/**'
             hm-marimo:
               - 'data-analytics/hm-marimo/**'
             llama-index-chat-pdf:
@@ -744,7 +744,7 @@ jobs:
             ingest-flac-to-parquet:
               - 'data-processing/ingest-flac-to-parquet/**'
             k6:
-              - 'load-testing/k6/**'
+              - 'api/load-testing/k6/**'
             kafka-rust-proto-consumer:
               - 'data-processing/kafka/kafka-client/kafka-rust/proto-consumer/**'
             kafka-rust-proto-producer:

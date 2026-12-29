@@ -358,7 +358,7 @@ jobs:
           disable-analytics: true
           parallel: false
           path: |
-            load-testing/k6/src/main.js
+            api/load-testing/k6/src/main.js
 
   locust-test:
     name: Locust | Test
@@ -376,13 +376,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: load-testing/hm-locust/.python-version
+          python-version-file: api/load-testing/hm-locust/.python-version
       - name: Install dependencies
-        working-directory: load-testing/hm-locust
+        working-directory: api/load-testing/hm-locust
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: load-testing/hm-locust
+        working-directory: api/load-testing/hm-locust
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -390,5 +390,5 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: load-testing/hm-locust
+          directory: api/load-testing/hm-locust
           flags: ${{ github.job }}
