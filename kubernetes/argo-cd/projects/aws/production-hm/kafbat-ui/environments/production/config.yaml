@@ -2,4 +2,4 @@
 environment: production
 # https://artifacthub.io/packages/helm/kafka-ui/kafka-ui
 # renovate: datasource=helm depName=kafka-ui registryUrl=https://kafbat.github.io/helm-charts
-helmChartVersion: 1.4.2
+helmChartVersion: 1.6.6
