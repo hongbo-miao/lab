@@ -1,7 +1,7 @@
 [project]
 name = "audio-stream-flink-compute"
 version = "1.0.0"
-requires-python = "==3.12.16"
+requires-python = "==3.13.18"
 dependencies = [
   "apache-flink==2.4.0",
   "orjson==3.13.0",
