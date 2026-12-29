@@ -449,6 +449,15 @@
         'react-native-web',
       ],
     },
+    // Group Rust nightly updates across all projects, weekly since there is a new one every day
+    {
+      groupName: 'rust nightly',
+      matchManagers: ['rust-toolchain'],
+      matchCurrentValue: '/^nightly/',
+      schedule: ['* * * * 1'],
+      additionalBranchPrefix: '',
+      semanticCommitScope: 'deps',
+    },
     // Group sbt-related packages
     {
       groupName: 'sbt-related packages',

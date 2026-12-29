@@ -16,10 +16,9 @@ mod waiting;
 mod watcher;
 mod window;
 
-use std::env;
 use std::path::{Path, PathBuf};
 use std::sync::mpsc::channel;
-use std::thread;
+use std::{env, thread};
 
 use anyhow::{Context, Result, anyhow, bail};
 use board::Board;
