@@ -11,6 +11,6 @@ RUN apt-get update \
     && rm --recursive --force /var/lib/apt/lists/*
 
 ENV RUSTUP_HOME=/opt/rustup CARGO_HOME=/opt/cargo PATH=/opt/cargo/bin:$PATH
-RUN curl --silent --show-error --fail https://sh.rustup.rs | sh -s -- -y --profile=minimal --default-toolchain=nightly
+RUN curl --silent --show-error --fail https://sh.rustup.rs | sh -s -- -y --profile=minimal --default-toolchain=nightly-2026-12-28
 
 WORKDIR /src
