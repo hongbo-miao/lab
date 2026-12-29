@@ -103,6 +103,7 @@ jobs:
             css:
               - '**/*.css'
               - '.node-version'
+              - '.oxfmtrc.json'
               - '.stylelintignore'
               - '.stylelintrc.mjs'
               - 'package.json'
@@ -127,9 +128,17 @@ jobs:
               - '.python-version'
               - 'pyproject.toml'
               - 'uv.lock'
+            graphql:
+              - '**/*.graphql'
+              - '.node-version'
+              - '.oxfmtrc.json'
+              - 'package.json'
+              - 'pnpm-lock.yaml'
+              - 'pnpm-workspace.yaml'
             html:
               - '**/*.html'
               - '.node-version'
+              - 'biome.json'
               - 'package.json'
               - 'pnpm-lock.yaml'
               - 'pnpm-workspace.yaml'
@@ -1022,6 +1031,7 @@ jobs:
       dotenv: ${{ steps.filter.outputs.dotenv }}
       editorconfig: ${{ steps.filter.outputs.editorconfig }}
       github-actions: ${{ steps.filter.outputs.github-actions }}
+      graphql: ${{ steps.filter.outputs.graphql }}
       html: ${{ steps.filter.outputs.html }}
       json: ${{ steps.filter.outputs.json }}
       justfile: ${{ steps.filter.outputs.justfile }}
@@ -1390,6 +1400,7 @@ jobs:
       dotenv: ${{ needs.detect-changes.outputs.dotenv == 'true' }}
       editorconfig: ${{ needs.detect-changes.outputs.editorconfig == 'true' }}
       github-actions: ${{ needs.detect-changes.outputs.github-actions == 'true' }}
+      graphql: ${{ needs.detect-changes.outputs.graphql == 'true' }}
       html: ${{ needs.detect-changes.outputs.html == 'true' }}
       json: ${{ needs.detect-changes.outputs.json == 'true' }}
       justfile: ${{ needs.detect-changes.outputs.justfile == 'true' }}

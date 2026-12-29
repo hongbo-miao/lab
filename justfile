@@ -207,6 +207,12 @@ lint-editorconfig:
 lint-github-actions:
     uv run poe lint-github-actions
 
+lint-graphql:
+    pnpm run lint-graphql
+
+lint-graphql-fix:
+    pnpm run lint-graphql-fix
+
 lint-html:
     pnpm run lint-html
 
@@ -219,11 +225,11 @@ lint-json-biome:
 lint-json-biome-fix:
     pnpm run lint-json-biome-fix
 
-lint-json-prettier:
-    pnpm run lint-json-prettier
+lint-json-oxfmt:
+    pnpm run lint-json-oxfmt
 
-lint-json-prettier-fix:
-    pnpm run lint-json-prettier-fix
+lint-json-oxfmt-fix:
+    pnpm run lint-json-oxfmt-fix
 
 lint-justfile:
     uv run poe lint-justfile

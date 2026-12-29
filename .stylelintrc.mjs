@@ -7,7 +7,6 @@ export default {
   extends: [
     'stylelint-config-standard',
     'stylelint-config-recess-order',
-    'stylelint-prettier/recommended', // Make sure this is last
   ],
   plugins: ['stylelint-high-performance-animation'],
   rules: {
