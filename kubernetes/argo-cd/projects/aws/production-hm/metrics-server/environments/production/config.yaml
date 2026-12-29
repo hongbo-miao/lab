@@ -2,4 +2,4 @@
 environment: production
 # https://artifacthub.io/packages/helm/metrics-server/metrics-server
 # renovate: datasource=helm depName=metrics-server registryUrl=https://kubernetes-sigs.github.io/metrics-server
-helmChartVersion: 3.12.1
+helmChartVersion: 3.14.0
