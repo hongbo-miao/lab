@@ -105,14 +105,14 @@ jobs:
               - '.node-version'
               - '.oxfmtrc.json'
               - '.stylelintignore'
-              - '.stylelintrc.mjs'
+              - '.config/stylelintrc.mjs'
               - 'package.json'
               - 'pnpm-lock.yaml'
               - 'pnpm-workspace.yaml'
             docker-compose:
               - '**/docker-compose.*.yaml'
               - '**/docker-compose.yaml'
-              - 'dclint.config.yaml'
+              - '.config/dclintrc.yaml'
             dockerfile:
               - '**/Dockerfile*'
               - '.hadolint.yaml'
@@ -328,7 +328,7 @@ jobs:
             toml:
               - '**/*.toml'
               - '.python-version'
-              - '.tombi.toml'
+              - '.config/tombi.toml'
               - 'uv.lock'
             verilog:
               - '**/*.v'

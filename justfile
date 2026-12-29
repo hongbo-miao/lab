@@ -286,10 +286,10 @@ lint-qml:
     qmllint $(git ls-files '**/*.qml')
 
 lint-ruby:
-    bundle exec rubocop
+    bundle exec rubocop --config=.config/rubocop/config.yml
 
 lint-ruby-fix:
-    bundle exec rubocop --autocorrect-all
+    bundle exec rubocop --config=.config/rubocop/config.yml --autocorrect-all
 
 lint-rust-rustfmt:
     cd agent/agentic-physical-ai-analytics/mcp-server && just lint-rust-rustfmt
