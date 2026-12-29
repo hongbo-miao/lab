@@ -23,7 +23,7 @@ spec:
             pathType: Prefix
             backend:
               service:
-                name: hm-label-studio-ls-app
+                name: label-studio-ls-app
                 port:
                   number: 80
   tls:
