@@ -2,4 +2,4 @@
 environment: production
 # https://artifacthub.io/packages/helm/spark-kubernetes-operator/spark-kubernetes-operator
 # renovate: datasource=helm depName=spark-kubernetes-operator registryUrl=https://apache.github.io/spark-kubernetes-operator
-helmChartVersion: 1.5.0
+helmChartVersion: 1.9.0
