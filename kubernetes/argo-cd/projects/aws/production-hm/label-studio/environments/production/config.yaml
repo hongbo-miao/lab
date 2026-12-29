@@ -2,4 +2,4 @@
 environment: production
 # https://artifacthub.io/packages/helm/community-charts/label-studio
 # renovate: datasource=helm depName=label-studio registryUrl=https://charts.heartex.com
-helmChartVersion: 1.10.0
+helmChartVersion: 2.0.15
