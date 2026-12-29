@@ -86,8 +86,6 @@ data-processing/flink/applications/**/.settings/**/*
 data-processing/flink/applications/**/src/main/resources/*.properties
 data-processing/kafka/kafka-client/kafka-c/*/config.ini
 data-processing/spark/applications/*/.bsp/**/*
-data-transformation/dbt/projects/*/dbt_packages/**/*
-data-transformation/dbt/projects/*/logs/**/*
 data-visualization/grafana/panel-plugin/.config/**/*
 data-visualization/grafana/panel-plugin/playwright-report/**/*
 data-visualization/grafana/panel-plugin/playwright/**/*
@@ -137,6 +135,8 @@ mobile/mobile-ios/cobertura.xml
 mobile/mobile-ios/mobile-ios/Resources/Audio/**/*
 mobile/mobile-ios/mobile-ios/Resources/Models/**/*
 mobile/mobile-react-native/.expo/**/*
+multimodal-data-platform/data-transformation/dbt/projects/*/dbt_packages/**/*
+multimodal-data-platform/data-transformation/dbt/projects/*/logs/**/*
 reverse-engineering/*/main
 robotics/robot-operating-system/bags/**/*
 robotics/robot-operating-system/install/**/*
