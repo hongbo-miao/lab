@@ -1529,17 +1529,17 @@ jobs:
             --env=FILE_REGEX="($applications)/" \
             --env=OUTPUT_APP_MANIFESTS=true \
             dagandersen/argocd-diff-preview:v0.2.20
+      - name: Set up kubeconform
+        if: ${{ hashFiles('output/target/*.yaml') != '' }}
+        uses: bmuschko/setup-kubeconform@e5d264ec1eafe2314e750c429a9da7639dd5a003 # v1.1.0
       - name: Lint rendered manifests
         if: ${{ hashFiles('output/target/*.yaml') != '' }}
         run: |
-          docker run \
-            --rm \
-            --volume="$(pwd)/output:/output" \
-            ghcr.io/yannh/kubeconform:latest-alpine \
-              -kubernetes-version=1.34.0 \
-              -ignore-missing-schemas \
-              -summary \
-              /output/target
+          kubeconform \
+            -kubernetes-version=1.34.0 \
+            -ignore-missing-schemas \
+            -summary \
+            output/target
       - name: Comment the changes
         if: ${{ !cancelled() && hashFiles('output/diff.md') != '' }}
         env:
