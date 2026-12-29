@@ -742,7 +742,7 @@ jobs:
           require-lockfile: true
       - name: Lint JSON
         run: |
-          pnpm run lint-json-eslint
+          pnpm run lint-json-biome
           pnpm run lint-json-prettier
 
   lint-justfile:
