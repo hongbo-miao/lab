@@ -124,7 +124,7 @@ jobs:
               - '.editorconfig-checker.json'
             github-actions:
               - '.github/workflows/*.yaml'
-              - '.github/zizmor.yaml'
+              - '.config/zizmor.yaml'
               - '.python-version'
               - 'pyproject.toml'
               - 'uv.lock'
