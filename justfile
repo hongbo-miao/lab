@@ -193,7 +193,7 @@ lint-docker-compose-fix:
     pnpm run lint-docker-compose-fix
 
 lint-dockerfile:
-    hadolint $(git ls-files '**/Dockerfile*')
+    hadolint --config=.config/.hadolint.yaml $(git ls-files '**/Dockerfile*')
 
 lint-dotenv:
     dotenv-linter check $(git ls-files '**/.env*' | grep -v '^security/sops/.env.production$' || true)
@@ -438,7 +438,7 @@ lint-scala-fix:
     cd data-processing/spark/applications/ingest-from-s3-to-kafka && just lint-scala-fix
 
 lint-shell:
-    shellcheck $(git ls-files '**/*.sh')
+    shellcheck --rcfile=.config/.shellcheckrc $(git ls-files '**/*.sh')
 
 lint-solidity:
     pnpm run lint-solidity

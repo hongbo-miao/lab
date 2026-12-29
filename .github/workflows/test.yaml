@@ -104,7 +104,7 @@ jobs:
               - '**/*.css'
               - '.node-version'
               - '.oxfmtrc.json'
-              - '.stylelintignore'
+              - '.config/.stylelintignore'
               - '.config/stylelintrc.mjs'
               - 'package.json'
               - 'pnpm-lock.yaml'
@@ -115,7 +115,7 @@ jobs:
               - '.config/dclintrc.yaml'
             dockerfile:
               - '**/Dockerfile*'
-              - '.hadolint.yaml'
+              - '.config/.hadolint.yaml'
             dotenv:
               - '**/*.env*'
             editorconfig:
@@ -211,8 +211,8 @@ jobs:
               - '**/*.yaml'
               - '**/*.yml'
               - '.node-version'
-              - '.textlintignore'
-              - '.textlintrc.json'
+              - '.config/.textlintignore'
+              - '.config/.textlintrc.json'
               - 'package.json'
               - 'pnpm-lock.yaml'
               - 'pnpm-workspace.yaml'
@@ -235,8 +235,8 @@ jobs:
             solidity:
               - '**/*.sol'
               - '.node-version'
-              - '.solhint.json'
-              - '.solhintignore'
+              - '.config/.solhint.json'
+              - '.config/.solhintignore'
               - 'package.json'
               - 'pnpm-lock.yaml'
               - 'pnpm-workspace.yaml'
@@ -344,7 +344,7 @@ jobs:
               - '**/*.xml'
               - '.node-version'
               - '.prettierignore'
-              - '.prettierrc.mjs'
+              - '.config/.prettierrc.mjs'
               - 'package.json'
               - 'pnpm-lock.yaml'
               - 'pnpm-workspace.yaml'

@@ -368,6 +368,8 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Lint commit message
         uses: wagoid/commitlint-github-action@b948419dd99f3fd78a6548d48f94e3df7f6bf3ed # v6.2.1
+        with:
+          configFile: .config/commitlint.config.mjs
 
   lint-css:
     name: CSS
@@ -412,6 +414,7 @@ jobs:
       - name: Lint Dockerfile
         uses: jbergstroem/hadolint-gh-action@d2f58da7f4f242dc0b6c5ef882ad4f8e871ba96b # v1.15.0
         with:
+          config_file: .config/.hadolint.yaml
           dockerfile: '**/Dockerfile*'
 
   lint-dotenv:
@@ -1908,7 +1911,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Lint Shell
         run: |
-          shellcheck $(git ls-files '**/*.sh')
+          shellcheck --rcfile=.config/.shellcheckrc $(git ls-files '**/*.sh')
 
   lint-solidity:
     name: Solidity
