@@ -2,4 +2,4 @@
 environment: production
 # https://github.com/volcano-sh/helm-charts
 # renovate: datasource=helm depName=volcano registryUrl=https://volcano-sh.github.io/helm-charts
-helmChartVersion: 1.13.1
+helmChartVersion: 1.13.5
