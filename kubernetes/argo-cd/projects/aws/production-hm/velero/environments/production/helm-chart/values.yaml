@@ -12,7 +12,7 @@ credentials:
   useSecret: false
 initContainers:
   - name: aws-plugin
-    image: harbor.hongbomiao.com/docker-hub-proxy-cache/velero/velero-plugin-for-aws:v1.11.1
+    image: harbor.hongbomiao.com/docker-hub-proxy-cache/velero/velero-plugin-for-aws:v1.14.5
     volumeMounts:
       - mountPath: /target
         name: plugins
