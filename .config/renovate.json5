@@ -65,9 +65,9 @@
         'multimodal-data-platform/data-transport/dust-dds/**',
         'multimodal-data-platform/data-visualization/iads/iads-data-manager/**',
         'multimodal-data-platform/data-visualization/iads/iads-rtstation/**',
-        'multimodal-model/vision-language-action-model/vision-language-action/**',
         'network/udp/**',
-        'robotics/simulation/robot-simulators/**',
+        'physical-ai/robotics/simulation/robot-simulators/**',
+        'physical-ai/vision-language-action-model/vision-language-action/**',
         'system-tool/bazel/**',
         'system-tool/nix/**',
       ],
@@ -568,7 +568,7 @@
     },
     // As of Isaac Sim 5.1, it pins an older Click than newer Transformers requires through Hugging Face Hub
     {
-      matchFileNames: ['multimodal-model/vision-language-action-model/vision-language-action/infer/pyproject.toml'],
+      matchFileNames: ['physical-ai/vision-language-action-model/vision-language-action/infer/pyproject.toml'],
       matchPackageNames: ['transformers'],
       allowedVersions: '<5.18.0',
     },

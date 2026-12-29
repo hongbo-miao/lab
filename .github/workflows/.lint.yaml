@@ -332,7 +332,7 @@ jobs:
           uv run --locked poe lint-c-cpp-cpplint --repository=parallel-computing/nsight --extensions=cu,cuh --recursive parallel-computing/nsight
           uv run --locked poe lint-c-cpp-cpplint --repository=reverse-engineering/hello-c --extensions=c,h --recursive reverse-engineering/hello-c
           uv run --locked poe lint-c-cpp-cpplint --repository=reverse-engineering/hello-cpp --extensions=cpp,hpp --recursive reverse-engineering/hello-cpp
-          uv run --locked poe lint-c-cpp-cpplint --repository=robotics/robot-operating-system/src/hm_cpp_package --extensions=cpp,hpp --recursive robotics/robot-operating-system
+          uv run --locked poe lint-c-cpp-cpplint --repository=physical-ai/robotics/robot-operating-system/src/hm_cpp_package --extensions=cpp,hpp --recursive physical-ai/robotics/robot-operating-system
           uv run --locked poe lint-c-cpp-cpplint --repository=wireless/software-defined-radio/liquid-dsp-receiver --extensions=cpp,hpp --recursive wireless/software-defined-radio/liquid-dsp-receiver
 
   lint-cmake:
@@ -1177,7 +1177,7 @@ jobs:
         with:
           cache: true
           cache-save-if: ${{ github.ref == 'refs/heads/main' }}
-          rust-src-dir: autonomy/camera-radar-lidar-fusion
+          rust-src-dir: physical-ai/autonomy/camera-radar-lidar-fusion
       - name: Install system dependencies
         uses: awalsh128/cache-apt-pkgs-action@e2386ded6683564b40299d8b8e2ecd74275cd899 # v2.1.0
         with:
@@ -1199,11 +1199,11 @@ jobs:
           sudo cmake --install /tmp/opencv/build
           sudo ldconfig
       - name: Lint Rust (rustfmt)
-        working-directory: autonomy/camera-radar-lidar-fusion
+        working-directory: physical-ai/autonomy/camera-radar-lidar-fusion
         run: |
           cargo fmt --all  -- --check
       - name: Lint Rust (Clippy)
-        working-directory: autonomy/camera-radar-lidar-fusion
+        working-directory: physical-ai/autonomy/camera-radar-lidar-fusion
         run: |
           cargo clippy --locked
 

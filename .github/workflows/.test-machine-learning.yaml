@@ -2351,13 +2351,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: multimodal-model/vision-language-action-model/vision-language-action/train/.python-version
+          python-version-file: physical-ai/vision-language-action-model/vision-language-action/train/.python-version
       - name: Install dependencies
-        working-directory: multimodal-model/vision-language-action-model/vision-language-action/train
+        working-directory: physical-ai/vision-language-action-model/vision-language-action/train
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: multimodal-model/vision-language-action-model/vision-language-action/train
+        working-directory: physical-ai/vision-language-action-model/vision-language-action/train
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -2365,7 +2365,7 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: multimodal-model/vision-language-action-model/vision-language-action/train
+          directory: physical-ai/vision-language-action-model/vision-language-action/train
           flags: ${{ github.job }}
 
   vision-language-action-infer-test:
@@ -2384,13 +2384,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: multimodal-model/vision-language-action-model/vision-language-action/infer/.python-version
+          python-version-file: physical-ai/vision-language-action-model/vision-language-action/infer/.python-version
       - name: Install dependencies
-        working-directory: multimodal-model/vision-language-action-model/vision-language-action/infer
+        working-directory: physical-ai/vision-language-action-model/vision-language-action/infer
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: multimodal-model/vision-language-action-model/vision-language-action/infer
+        working-directory: physical-ai/vision-language-action-model/vision-language-action/infer
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -2398,7 +2398,7 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: multimodal-model/vision-language-action-model/vision-language-action/infer
+          directory: physical-ai/vision-language-action-model/vision-language-action/infer
           flags: ${{ github.job }}
 
   convolutional-neural-network-test:
@@ -2610,13 +2610,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: multimodal-model/vision-language-action-model/openvla/.python-version
+          python-version-file: physical-ai/vision-language-action-model/openvla/.python-version
       - name: Install dependencies
-        working-directory: multimodal-model/vision-language-action-model/openvla
+        working-directory: physical-ai/vision-language-action-model/openvla
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: multimodal-model/vision-language-action-model/openvla
+        working-directory: physical-ai/vision-language-action-model/openvla
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -2624,7 +2624,7 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: multimodal-model/vision-language-action-model/openvla
+          directory: physical-ai/vision-language-action-model/openvla
           flags: ${{ github.job }}
 
   openpi-test:
@@ -2643,13 +2643,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: multimodal-model/vision-language-action-model/hm-openpi/.python-version
+          python-version-file: physical-ai/vision-language-action-model/hm-openpi/.python-version
       - name: Install dependencies
-        working-directory: multimodal-model/vision-language-action-model/hm-openpi
+        working-directory: physical-ai/vision-language-action-model/hm-openpi
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: multimodal-model/vision-language-action-model/hm-openpi
+        working-directory: physical-ai/vision-language-action-model/hm-openpi
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -2657,7 +2657,7 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: multimodal-model/vision-language-action-model/hm-openpi
+          directory: physical-ai/vision-language-action-model/hm-openpi
           flags: ${{ github.job }}
 
   alpamayo-1-test:
@@ -2676,13 +2676,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: multimodal-model/vision-language-action-model/alpamayo-1/.python-version
+          python-version-file: physical-ai/vision-language-action-model/alpamayo-1/.python-version
       - name: Install dependencies
-        working-directory: multimodal-model/vision-language-action-model/alpamayo-1
+        working-directory: physical-ai/vision-language-action-model/alpamayo-1
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: multimodal-model/vision-language-action-model/alpamayo-1
+        working-directory: physical-ai/vision-language-action-model/alpamayo-1
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -2690,7 +2690,7 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: multimodal-model/vision-language-action-model/alpamayo-1
+          directory: physical-ai/vision-language-action-model/alpamayo-1
           flags: ${{ github.job }}
 
   q-learning-test:
@@ -2846,13 +2846,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: world-foundation-model/nvidia-cosmos/.python-version
+          python-version-file: physical-ai/world-foundation-model/nvidia-cosmos/.python-version
       - name: Install dependencies
-        working-directory: world-foundation-model/nvidia-cosmos
+        working-directory: physical-ai/world-foundation-model/nvidia-cosmos
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: world-foundation-model/nvidia-cosmos
+        working-directory: physical-ai/world-foundation-model/nvidia-cosmos
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -2860,7 +2860,7 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: world-foundation-model/nvidia-cosmos
+          directory: physical-ai/world-foundation-model/nvidia-cosmos
           flags: ${{ github.job }}
 
   movie-recommendation-test:

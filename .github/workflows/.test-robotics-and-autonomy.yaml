@@ -69,13 +69,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: robotics/simulation/hm-genesis/.python-version
+          python-version-file: physical-ai/robotics/simulation/hm-genesis/.python-version
       - name: Install dependencies
-        working-directory: robotics/simulation/hm-genesis
+        working-directory: physical-ai/robotics/simulation/hm-genesis
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: robotics/simulation/hm-genesis
+        working-directory: physical-ai/robotics/simulation/hm-genesis
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -83,7 +83,7 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: robotics/simulation/hm-genesis
+          directory: physical-ai/robotics/simulation/hm-genesis
           flags: ${{ github.job }}
 
   ros-test:
@@ -120,9 +120,9 @@ jobs:
           repository: google-deepmind/mujoco_menagerie
           ref: 0b8773ab17a2472e819ac366cd9f73d4df352435
           sparse-checkout: franka_emika_panda
-          path: robotics/simulation/mujoco-unreal/client/target
+          path: physical-ai/robotics/simulation/mujoco-unreal/client/target
       - name: Install MuJoCo
-        working-directory: robotics/simulation/mujoco-unreal/client
+        working-directory: physical-ai/robotics/simulation/mujoco-unreal/client
         run: |
           mkdir -p target/mujoco
           curl --proto '=https' --fail --silent --show-error --location https://github.com/google-deepmind/mujoco/releases/download/3.17.0/mujoco-3.17.0-linux-aarch64.tar.gz \
@@ -132,7 +132,7 @@ jobs:
         with:
           cache: true
           cache-save-if: ${{ github.ref == 'refs/heads/main' }}
-          rust-src-dir: robotics/simulation/mujoco-unreal/client
+          rust-src-dir: physical-ai/robotics/simulation/mujoco-unreal/client
       - name: Install system dependencies
         uses: awalsh128/cache-apt-pkgs-action@e2386ded6683564b40299d8b8e2ecd74275cd899 # v2.1.0
         with:
@@ -140,14 +140,14 @@ jobs:
           packages: capnproto libglib2.0-dev
           version: 2.0
       - name: Install dependencies
-        working-directory: robotics/simulation/mujoco-unreal/client
+        working-directory: physical-ai/robotics/simulation/mujoco-unreal/client
         run: |
           cargo build --locked
       # Physics only, because the runners have no Unreal Engine
       - name: Test
-        working-directory: robotics/simulation/mujoco-unreal/client
+        working-directory: physical-ai/robotics/simulation/mujoco-unreal/client
         env:
-          LD_LIBRARY_PATH: ${{ github.workspace }}/robotics/simulation/mujoco-unreal/client/target/mujoco
+          LD_LIBRARY_PATH: ${{ github.workspace }}/physical-ai/robotics/simulation/mujoco-unreal/client/target/mujoco
         run: |
           cargo test --all-features
 
@@ -167,13 +167,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: robotics/simulation/robot-simulators/genesis-world/.python-version
+          python-version-file: physical-ai/robotics/simulation/robot-simulators/genesis-world/.python-version
       - name: Install dependencies
-        working-directory: robotics/simulation/robot-simulators/genesis-world
+        working-directory: physical-ai/robotics/simulation/robot-simulators/genesis-world
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: robotics/simulation/robot-simulators/genesis-world
+        working-directory: physical-ai/robotics/simulation/robot-simulators/genesis-world
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -181,7 +181,7 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: robotics/simulation/robot-simulators/genesis-world
+          directory: physical-ai/robotics/simulation/robot-simulators/genesis-world
           flags: ${{ github.job }}
 
   robot-simulators-mujoco-test:
@@ -200,13 +200,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: robotics/simulation/robot-simulators/mujoco/.python-version
+          python-version-file: physical-ai/robotics/simulation/robot-simulators/mujoco/.python-version
       - name: Install dependencies
-        working-directory: robotics/simulation/robot-simulators/mujoco
+        working-directory: physical-ai/robotics/simulation/robot-simulators/mujoco
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: robotics/simulation/robot-simulators/mujoco
+        working-directory: physical-ai/robotics/simulation/robot-simulators/mujoco
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -214,7 +214,7 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: robotics/simulation/robot-simulators/mujoco
+          directory: physical-ai/robotics/simulation/robot-simulators/mujoco
           flags: ${{ github.job }}
 
   robot-simulators-newton-test:
@@ -233,13 +233,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: robotics/simulation/robot-simulators/newton/.python-version
+          python-version-file: physical-ai/robotics/simulation/robot-simulators/newton/.python-version
       - name: Install dependencies
-        working-directory: robotics/simulation/robot-simulators/newton
+        working-directory: physical-ai/robotics/simulation/robot-simulators/newton
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: robotics/simulation/robot-simulators/newton
+        working-directory: physical-ai/robotics/simulation/robot-simulators/newton
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -247,7 +247,7 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: robotics/simulation/robot-simulators/newton
+          directory: physical-ai/robotics/simulation/robot-simulators/newton
           flags: ${{ github.job }}
 
   robot-simulators-report-test:
@@ -266,13 +266,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: robotics/simulation/robot-simulators/report/.python-version
+          python-version-file: physical-ai/robotics/simulation/robot-simulators/report/.python-version
       - name: Install dependencies
-        working-directory: robotics/simulation/robot-simulators/report
+        working-directory: physical-ai/robotics/simulation/robot-simulators/report
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: robotics/simulation/robot-simulators/report
+        working-directory: physical-ai/robotics/simulation/robot-simulators/report
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -280,7 +280,7 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: robotics/simulation/robot-simulators/report
+          directory: physical-ai/robotics/simulation/robot-simulators/report
           flags: ${{ github.job }}
 
   robot-simulators-rerun-server-test:
@@ -299,13 +299,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: robotics/simulation/robot-simulators/rerun-server/.python-version
+          python-version-file: physical-ai/robotics/simulation/robot-simulators/rerun-server/.python-version
       - name: Install dependencies
-        working-directory: robotics/simulation/robot-simulators/rerun-server
+        working-directory: physical-ai/robotics/simulation/robot-simulators/rerun-server
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: robotics/simulation/robot-simulators/rerun-server
+        working-directory: physical-ai/robotics/simulation/robot-simulators/rerun-server
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -313,7 +313,7 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: robotics/simulation/robot-simulators/rerun-server
+          directory: physical-ai/robotics/simulation/robot-simulators/rerun-server
           flags: ${{ github.job }}
 
   camera-radar-fusion-test:
@@ -332,13 +332,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: autonomy/camera-radar-fusion/.python-version
+          python-version-file: physical-ai/autonomy/camera-radar-fusion/.python-version
       - name: Install dependencies
-        working-directory: autonomy/camera-radar-fusion
+        working-directory: physical-ai/autonomy/camera-radar-fusion
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: autonomy/camera-radar-fusion
+        working-directory: physical-ai/autonomy/camera-radar-fusion
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -346,7 +346,7 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: autonomy/camera-radar-fusion
+          directory: physical-ai/autonomy/camera-radar-fusion
           flags: ${{ github.job }}
 
   camera-radar-lidar-fusion-test:
@@ -362,7 +362,7 @@ jobs:
         with:
           cache: true
           cache-save-if: ${{ github.ref == 'refs/heads/main' }}
-          rust-src-dir: autonomy/camera-radar-lidar-fusion
+          rust-src-dir: physical-ai/autonomy/camera-radar-lidar-fusion
       - name: Install system dependencies
         uses: awalsh128/cache-apt-pkgs-action@e2386ded6683564b40299d8b8e2ecd74275cd899 # v2.1.0
         with:
@@ -384,11 +384,11 @@ jobs:
           sudo cmake --install /tmp/opencv/build
           sudo ldconfig
       - name: Install dependencies
-        working-directory: autonomy/camera-radar-lidar-fusion
+        working-directory: physical-ai/autonomy/camera-radar-lidar-fusion
         run: |
           cargo build --locked
       - name: Test
-        working-directory: autonomy/camera-radar-lidar-fusion
+        working-directory: physical-ai/autonomy/camera-radar-lidar-fusion
         run: |
           cargo test --all-features
 
@@ -408,13 +408,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: robotics/real-to-sim-to-real/.python-version
+          python-version-file: physical-ai/robotics/real-to-sim-to-real/.python-version
       - name: Install dependencies
-        working-directory: robotics/real-to-sim-to-real
+        working-directory: physical-ai/robotics/real-to-sim-to-real
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: robotics/real-to-sim-to-real
+        working-directory: physical-ai/robotics/real-to-sim-to-real
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -422,7 +422,7 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: robotics/real-to-sim-to-real
+          directory: physical-ai/robotics/real-to-sim-to-real
           flags: ${{ github.job }}
 
   towel-folding-test:
@@ -441,13 +441,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: robotics/towel-folding/.python-version
+          python-version-file: physical-ai/robotics/towel-folding/.python-version
       - name: Install dependencies
-        working-directory: robotics/towel-folding
+        working-directory: physical-ai/robotics/towel-folding
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: robotics/towel-folding
+        working-directory: physical-ai/robotics/towel-folding
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -455,7 +455,7 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: robotics/towel-folding
+          directory: physical-ai/robotics/towel-folding
           flags: ${{ github.job }}
 
   vision-based-driving-test:
@@ -474,13 +474,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: autonomy/vision-based-driving/.python-version
+          python-version-file: physical-ai/autonomy/vision-based-driving/.python-version
       - name: Install dependencies
-        working-directory: autonomy/vision-based-driving
+        working-directory: physical-ai/autonomy/vision-based-driving
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: autonomy/vision-based-driving
+        working-directory: physical-ai/autonomy/vision-based-driving
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -488,5 +488,5 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: autonomy/vision-based-driving
+          directory: physical-ai/autonomy/vision-based-driving
           flags: ${{ github.job }}
