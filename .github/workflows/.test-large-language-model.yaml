@@ -813,13 +813,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: post-training/post-training-quantization/.python-version
+          python-version-file: post-training/quantization/.python-version
       - name: Install dependencies
-        working-directory: post-training/post-training-quantization
+        working-directory: post-training/quantization
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: post-training/post-training-quantization
+        working-directory: post-training/quantization
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -827,7 +827,7 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: post-training/post-training-quantization
+          directory: post-training/quantization
           flags: ${{ github.job }}
 
   automatic-mixed-precision-test:

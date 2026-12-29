@@ -817,7 +817,7 @@ jobs:
             polars-analyze-transactions-gpu:
               - 'multimodal-data-platform/data-analytics/polars/analyze-transactions-gpu/**'
             post-training-quantization:
-              - 'post-training/post-training-quantization/**'
+              - 'post-training/quantization/**'
             production-aws-glue-spark-scripts:
               - 'ai-infrastructure/opentofu/environments/production/aws/general/files/aws-glue/spark-scripts/**'
             prometheus:

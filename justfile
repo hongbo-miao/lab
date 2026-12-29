@@ -736,7 +736,7 @@ static-type-check-python:
     uv run poe static-type-check-python --project=post-training/fine-tuning/proximal-policy-optimization/low-rank-adaptation
     uv run poe static-type-check-python --project=post-training/fine-tuning/supervised-fine-tuning/low-rank-adaptation
     uv run poe static-type-check-python --project=post-training/fine-tuning/supervised-fine-tuning/quantized-low-rank-adaptation
-    uv run poe static-type-check-python --project=post-training/post-training-quantization
+    uv run poe static-type-check-python --project=post-training/quantization
     uv run poe static-type-check-python --project=pre-training/training-optimization/automatic-mixed-precision
     uv run poe static-type-check-python --project=pre-training/training-optimization/hm-deepspeed
     uv run poe static-type-check-python --project=pre-training/training-paradigm/causal-language-model/qwen3
