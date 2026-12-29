@@ -1,6 +1,0 @@
-seal-secret:
-    cat secrets/hm-open-webui-pipelines-secret.unsealed.yaml | \
-    kubeseal \
-        --cert=https://sealed-secrets.hongbomiao.com/v1/cert.pem \
-        --format=yaml \
-        > kubernetes-manifests/hm-open-webui-pipelines-secret.yaml
