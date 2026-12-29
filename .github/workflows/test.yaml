@@ -396,7 +396,7 @@ jobs:
             arrow-flight-server:
               - 'multimodal-data-platform/data-transport/arrow-flight/arrow-flight-server/**'
             automatic-mixed-precision:
-              - 'large-language-model-pre-training/training-optimization/automatic-mixed-precision/**'
+              - 'large-language-model/pre-training/training-optimization/automatic-mixed-precision/**'
             bazel:
               - 'system-tool/bazel/**'
             bert:
@@ -420,7 +420,7 @@ jobs:
               - 'multimodal-data-platform/data-processing/convert-robot-data-to-lance/convert-mcap-to-lance/**'
               - 'multimodal-data-platform/data-processing/convert-robot-data-to-lance/recording-lance/**'
             convert-modern-bert-to-core-ml:
-              - 'large-language-model-pre-training/training-paradigm/masked-language-model/convert-modern-bert-to-core-ml/**'
+              - 'large-language-model/pre-training/training-paradigm/masked-language-model/convert-modern-bert-to-core-ml/**'
             convert-rrd-to-lance:
               - 'multimodal-data-platform/data-processing/convert-robot-data-to-lance/convert-rrd-to-lance/**'
               - 'multimodal-data-platform/data-processing/convert-robot-data-to-lance/recording-lance/**'
@@ -439,7 +439,7 @@ jobs:
             decode-can-trc-data:
               - 'embedded-system/decode-can-trc-data/**'
             dense-transformer:
-              - 'large-language-model-architecture/dense-transformer/**'
+              - 'large-language-model/architecture/dense-transformer/**'
             doris-arrow-flight-sql-client:
               - 'multimodal-data-platform/data-storage/doris/storage-compute-decoupled/arrow-flight-sql-client/**'
             duckdb-query-amazon-s3:
@@ -481,7 +481,7 @@ jobs:
             dinov3:
               - 'computer-vision/vision-transformer/dinov3/**'
             direct-preference-optimization-low-rank-adaptation:
-              - 'large-language-model-post-training/fine-tuning/direct-preference-optimization/low-rank-adaptation/**'
+              - 'large-language-model/post-training/fine-tuning/direct-preference-optimization/low-rank-adaptation/**'
             doris-storage-compute-decoupled-flink:
               - 'multimodal-data-platform/data-storage/doris/storage-compute-decoupled/flink/**'
             doris-storage-compute-decoupled-foundationdb:
@@ -516,7 +516,7 @@ jobs:
             graph-neural-network:
               - 'graph-neural-network/**'
             group-relative-policy-optimization-low-rank-adaptation:
-              - 'large-language-model-post-training/fine-tuning/group-relative-policy-optimization/low-rank-adaptation/**'
+              - 'large-language-model/post-training/fine-tuning/group-relative-policy-optimization/low-rank-adaptation/**'
             hdf5:
               - 'multimodal-data-platform/data-storage/hdf5/**'
             hm-aerosandbox:
@@ -532,7 +532,7 @@ jobs:
             hm-autogluon:
               - 'machine-learning/hm-autogluon/**'
             hm-axolotl:
-              - 'large-language-model-post-training/fine-tuning/hm-axolotl/**'
+              - 'large-language-model/post-training/fine-tuning/hm-axolotl/**'
             hm-aws-parallelcluster:
               - 'cloud-platform/aws/aws-parallelcluster/pcluster/**'
             hm-catboost:
@@ -552,13 +552,13 @@ jobs:
             hm-dbos:
               - 'multimodal-data-platform/data-orchestration/hm-dbos/**'
             hm-deepspeed:
-              - 'large-language-model-pre-training/training-optimization/hm-deepspeed/**'
+              - 'large-language-model/pre-training/training-optimization/hm-deepspeed/**'
             hm-diart:
               - 'audio/speaker-diarization/hm-diart/**'
             hm-docling:
               - 'multimodal-data-platform/data-extraction/hm-docling/**'
             hm-deepeval:
-              - 'large-language-model-evaluation/hm-deepeval/**'
+              - 'large-language-model/evaluation/hm-deepeval/**'
             hm-faster-whisper:
               - 'audio/automatic-speech-recognition-inference/hm-faster-whisper/**'
             hm-firecrawl:
@@ -598,19 +598,19 @@ jobs:
             hm-lightgbm:
               - 'ensemble-learning/boosting/hm-lightgbm/**'
             langgraph-chat-pdf:
-              - 'large-language-model-application/langgraph/applications/chat-pdf/**'
+              - 'large-language-model/application/langgraph/applications/chat-pdf/**'
             hm-locust:
               - 'api/load-testing/hm-locust/**'
             hm-marimo:
               - 'multimodal-data-platform/data-analytics/hm-marimo/**'
             llama-index-chat-pdf:
-              - 'large-language-model-application/llama-index/applications/chat-pdf/**'
+              - 'large-language-model/application/llama-index/applications/chat-pdf/**'
             hm-mineru:
               - 'multimodal-data-platform/data-extraction/hm-mineru/**'
             metaflow-greet:
               - 'machine-learning/metaflow/flows/greet/**'
             hm-mlx-lm:
-              - 'large-language-model-inference/hm-mlx-lm/**'
+              - 'large-language-model/inference/hm-mlx-lm/**'
             hm-model2vec:
               - 'embedding/hm-model2vec/**'
             hm-narwhals:
@@ -632,7 +632,7 @@ jobs:
             hm-openpi:
               - 'multimodal-model/vision-language-action-model/hm-openpi/**'
             hm-optimum:
-              - 'large-language-model-inference/hm-optimum/**'
+              - 'large-language-model/inference/hm-optimum/**'
             hm-optuna:
               - 'machine-learning/hyperparameter-optimization/hm-optuna/**'
             mlflow-classify-mnist:
@@ -668,7 +668,7 @@ jobs:
             hm-pygwalker:
               - 'multimodal-data-platform/data-visualization/hm-pygwalker/**'
             pydantic-ai-chat-pdf:
-              - 'large-language-model-application/pydantic-ai/applications/chat-pdf/**'
+              - 'large-language-model/application/pydantic-ai/applications/chat-pdf/**'
             hm-ray:
               - 'cloud-computing/ray/hm-ray/**'
             pyvista-mount-saint-helens:
@@ -682,9 +682,9 @@ jobs:
             hm-serial:
               - 'embedded-system/hm-serial/**'
             hm-sglang:
-              - 'large-language-model-inference/sglang/hm-sglang/**'
+              - 'large-language-model/inference/sglang/hm-sglang/**'
             llama-factory:
-              - 'large-language-model-post-training/fine-tuning/llama-factory/**'
+              - 'large-language-model/post-training/fine-tuning/llama-factory/**'
             national-instruments-veristand:
               - 'hardware-in-the-loop/national-instruments/veristand/veristand/**'
             ray-process-flight-data:
@@ -706,7 +706,7 @@ jobs:
             spark-spark-connect:
               - 'multimodal-data-platform/data-processing/spark/applications/spark-connect/**'
             specforge:
-              - 'large-language-model-inference/speculative-decoding/specforge/**'
+              - 'large-language-model/inference/speculative-decoding/specforge/**'
             hm-silero-vad:
               - 'audio/voice-activity-detection/hm-silero-vad/**'
             hm-skypilot:
@@ -718,17 +718,17 @@ jobs:
             streamlit-map:
               - 'multimodal-data-platform/data-visualization/streamlit/applications/map/**'
             hm-swift:
-              - 'large-language-model-post-training/fine-tuning/hm-swift/**'
+              - 'large-language-model/post-training/fine-tuning/hm-swift/**'
             hm-text-processing-rs:
               - 'audio/inverse-text-normalization/hm-text-processing-rs/**'
             hm-tinker:
-              - 'large-language-model-post-training/fine-tuning/hm-tinker/**'
+              - 'large-language-model/post-training/fine-tuning/hm-tinker/**'
             hm-transformers:
-              - 'large-language-model-inference/hm-transformers/**'
+              - 'large-language-model/inference/hm-transformers/**'
             hm-triton:
               - 'parallel-computing/hm-triton/**'
             hm-unsloth:
-              - 'large-language-model-post-training/fine-tuning/hm-unsloth/**'
+              - 'large-language-model/post-training/fine-tuning/hm-unsloth/**'
             hm-whisperx:
               - 'audio/automatic-speech-recognition-inference/hm-whisperx/**'
             hm-xgboost:
@@ -764,7 +764,7 @@ jobs:
             knowledge-distillation:
               - 'machine-learning/knowledge-distillation/**'
             kv-caching:
-              - 'large-language-model-inference/kv-caching/**'
+              - 'large-language-model/inference/kv-caching/**'
             lance:
               - 'multimodal-data-platform/data-storage/lance/**'
             lean:
@@ -776,7 +776,7 @@ jobs:
             mamba2:
               - 'state-space-model/mamba2/**'
             mixture-of-experts:
-              - 'large-language-model-architecture/mixture-of-experts/**'
+              - 'large-language-model/architecture/mixture-of-experts/**'
             mobile-android:
               - 'mobile/mobile-android/**'
             mobile-ios:
@@ -788,7 +788,7 @@ jobs:
             model-context-protocol:
               - 'agent/model-context-protocol/**'
             modern-bert:
-              - 'large-language-model-pre-training/training-paradigm/masked-language-model/modern-bert/**'
+              - 'large-language-model/pre-training/training-paradigm/masked-language-model/modern-bert/**'
             mujoco-unreal:
               - 'robotics/simulation/mujoco-unreal/client/**'
               - 'robotics/simulation/mujoco-unreal/schemas/**'
@@ -821,7 +821,7 @@ jobs:
             movie-recommendation:
               - 'recommendation-system/movie-recommendation/**'
             neo-bert:
-              - 'large-language-model-pre-training/training-paradigm/masked-language-model/neo-bert/**'
+              - 'large-language-model/pre-training/training-paradigm/masked-language-model/neo-bert/**'
             neural-forecasting-forecast-air-passenger-number:
               - 'machine-learning/neural-forecasting/forecast-air-passenger-number/**'
             neural-ordinary-differential-equation:
@@ -848,11 +848,11 @@ jobs:
             plotly-heatmap:
               - 'multimodal-data-platform/data-visualization/plotly/heatmap/**'
             post-training-quantization:
-              - 'large-language-model-post-training/post-training-quantization/**'
+              - 'large-language-model/post-training/post-training-quantization/**'
             production-aws-glue-spark-scripts:
               - 'infrastructure/opentofu/environments/production/aws/general/files/aws-glue/spark-scripts/**'
             proximal-policy-optimization-low-rank-adaptation:
-              - 'large-language-model-post-training/fine-tuning/proximal-policy-optimization/low-rank-adaptation/**'
+              - 'large-language-model/post-training/fine-tuning/proximal-policy-optimization/low-rank-adaptation/**'
             prometheus:
               - 'multimodal-data-platform/data-storage/prometheus/**'
             pulsar-audio-stream-flink-compute:
@@ -891,7 +891,7 @@ jobs:
             qwen-vl:
               - 'vision-language-model/qwen-vl/**'
             qwen3:
-              - 'large-language-model-pre-training/training-paradigm/causal-language-model/qwen3/**'
+              - 'large-language-model/pre-training/training-paradigm/causal-language-model/qwen3/**'
             radio-streamer:
               - 'wireless/software-defined-radio/radio-streamer/**'
             real-time-ai-agent:
@@ -928,7 +928,7 @@ jobs:
             rocket-landing:
               - 'reinforcement-learning/rocket-landing/**'
             speculative-decoding:
-              - 'large-language-model-inference/speculative-decoding/transformers/**'
+              - 'large-language-model/inference/speculative-decoding/transformers/**'
             stable-diffusion:
               - 'generative-model/stable-diffusion/**'
             streaming-computer-use:
@@ -938,9 +938,9 @@ jobs:
             super-mario-bros:
               - 'reinforcement-learning/super-mario-bros/**'
             supervised-fine-tuning-low-rank-adaptation:
-              - 'large-language-model-post-training/fine-tuning/supervised-fine-tuning/low-rank-adaptation/**'
+              - 'large-language-model/post-training/fine-tuning/supervised-fine-tuning/low-rank-adaptation/**'
             supervised-fine-tuning-quantized-low-rank-adaptation:
-              - 'large-language-model-post-training/fine-tuning/supervised-fine-tuning/quantized-low-rank-adaptation/**'
+              - 'large-language-model/post-training/fine-tuning/supervised-fine-tuning/quantized-low-rank-adaptation/**'
             supervision-detect-objects:
               - 'computer-vision/supervision/detect-objects/**'
             surrogate-model:

@@ -701,13 +701,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: large-language-model-architecture/dense-transformer/.python-version
+          python-version-file: large-language-model/architecture/dense-transformer/.python-version
       - name: Install dependencies
-        working-directory: large-language-model-architecture/dense-transformer
+        working-directory: large-language-model/architecture/dense-transformer
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: large-language-model-architecture/dense-transformer
+        working-directory: large-language-model/architecture/dense-transformer
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -715,7 +715,7 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: large-language-model-architecture/dense-transformer
+          directory: large-language-model/architecture/dense-transformer
           flags: ${{ github.job }}
 
   mixture-of-experts-test:
@@ -734,13 +734,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: large-language-model-architecture/mixture-of-experts/.python-version
+          python-version-file: large-language-model/architecture/mixture-of-experts/.python-version
       - name: Install dependencies
-        working-directory: large-language-model-architecture/mixture-of-experts
+        working-directory: large-language-model/architecture/mixture-of-experts
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: large-language-model-architecture/mixture-of-experts
+        working-directory: large-language-model/architecture/mixture-of-experts
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -748,7 +748,7 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: large-language-model-architecture/mixture-of-experts
+          directory: large-language-model/architecture/mixture-of-experts
           flags: ${{ github.job }}
 
   mamba2-test:
@@ -800,13 +800,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: large-language-model-pre-training/training-optimization/hm-deepspeed/.python-version
+          python-version-file: large-language-model/pre-training/training-optimization/hm-deepspeed/.python-version
       - name: Install dependencies
-        working-directory: large-language-model-pre-training/training-optimization/hm-deepspeed
+        working-directory: large-language-model/pre-training/training-optimization/hm-deepspeed
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: large-language-model-pre-training/training-optimization/hm-deepspeed
+        working-directory: large-language-model/pre-training/training-optimization/hm-deepspeed
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -814,7 +814,7 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: large-language-model-pre-training/training-optimization/hm-deepspeed
+          directory: large-language-model/pre-training/training-optimization/hm-deepspeed
           flags: ${{ github.job }}
 
   qwen3-test:
@@ -833,13 +833,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: large-language-model-pre-training/training-paradigm/causal-language-model/qwen3/.python-version
+          python-version-file: large-language-model/pre-training/training-paradigm/causal-language-model/qwen3/.python-version
       - name: Install dependencies
-        working-directory: large-language-model-pre-training/training-paradigm/causal-language-model/qwen3
+        working-directory: large-language-model/pre-training/training-paradigm/causal-language-model/qwen3
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: large-language-model-pre-training/training-paradigm/causal-language-model/qwen3
+        working-directory: large-language-model/pre-training/training-paradigm/causal-language-model/qwen3
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -847,7 +847,7 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: large-language-model-pre-training/training-paradigm/causal-language-model/qwen3
+          directory: large-language-model/pre-training/training-paradigm/causal-language-model/qwen3
           flags: ${{ github.job }}
 
   modern-bert-test:
@@ -866,13 +866,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: large-language-model-pre-training/training-paradigm/masked-language-model/modern-bert/.python-version
+          python-version-file: large-language-model/pre-training/training-paradigm/masked-language-model/modern-bert/.python-version
       - name: Install dependencies
-        working-directory: large-language-model-pre-training/training-paradigm/masked-language-model/modern-bert
+        working-directory: large-language-model/pre-training/training-paradigm/masked-language-model/modern-bert
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: large-language-model-pre-training/training-paradigm/masked-language-model/modern-bert
+        working-directory: large-language-model/pre-training/training-paradigm/masked-language-model/modern-bert
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -880,7 +880,7 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: large-language-model-pre-training/training-paradigm/masked-language-model/modern-bert
+          directory: large-language-model/pre-training/training-paradigm/masked-language-model/modern-bert
           flags: ${{ github.job }}
 
   neo-bert-test:
@@ -899,13 +899,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: large-language-model-pre-training/training-paradigm/masked-language-model/neo-bert/.python-version
+          python-version-file: large-language-model/pre-training/training-paradigm/masked-language-model/neo-bert/.python-version
       - name: Install dependencies
-        working-directory: large-language-model-pre-training/training-paradigm/masked-language-model/neo-bert
+        working-directory: large-language-model/pre-training/training-paradigm/masked-language-model/neo-bert
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: large-language-model-pre-training/training-paradigm/masked-language-model/neo-bert
+        working-directory: large-language-model/pre-training/training-paradigm/masked-language-model/neo-bert
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -913,7 +913,7 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: large-language-model-pre-training/training-paradigm/masked-language-model/neo-bert
+          directory: large-language-model/pre-training/training-paradigm/masked-language-model/neo-bert
           flags: ${{ github.job }}
 
   bert-test:
@@ -1064,13 +1064,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: large-language-model-pre-training/training-optimization/automatic-mixed-precision/.python-version
+          python-version-file: large-language-model/pre-training/training-optimization/automatic-mixed-precision/.python-version
       - name: Install dependencies
-        working-directory: large-language-model-pre-training/training-optimization/automatic-mixed-precision
+        working-directory: large-language-model/pre-training/training-optimization/automatic-mixed-precision
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: large-language-model-pre-training/training-optimization/automatic-mixed-precision
+        working-directory: large-language-model/pre-training/training-optimization/automatic-mixed-precision
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -1078,7 +1078,7 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: large-language-model-pre-training/training-optimization/automatic-mixed-precision
+          directory: large-language-model/pre-training/training-optimization/automatic-mixed-precision
           flags: ${{ github.job }}
 
   sglang-test:
@@ -1097,13 +1097,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: large-language-model-inference/sglang/hm-sglang/.python-version
+          python-version-file: large-language-model/inference/sglang/hm-sglang/.python-version
       - name: Install dependencies
-        working-directory: large-language-model-inference/sglang/hm-sglang
+        working-directory: large-language-model/inference/sglang/hm-sglang
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: large-language-model-inference/sglang/hm-sglang
+        working-directory: large-language-model/inference/sglang/hm-sglang
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -1111,7 +1111,7 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: large-language-model-inference/sglang/hm-sglang
+          directory: large-language-model/inference/sglang/hm-sglang
           flags: ${{ github.job }}
 
   specforge-test:
@@ -1130,13 +1130,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: large-language-model-inference/speculative-decoding/specforge/.python-version
+          python-version-file: large-language-model/inference/speculative-decoding/specforge/.python-version
       - name: Install dependencies
-        working-directory: large-language-model-inference/speculative-decoding/specforge
+        working-directory: large-language-model/inference/speculative-decoding/specforge
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: large-language-model-inference/speculative-decoding/specforge
+        working-directory: large-language-model/inference/speculative-decoding/specforge
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -1144,7 +1144,7 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: large-language-model-inference/speculative-decoding/specforge
+          directory: large-language-model/inference/speculative-decoding/specforge
           flags: ${{ github.job }}
 
   mlx-lm-test:
@@ -1163,13 +1163,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: large-language-model-inference/hm-mlx-lm/.python-version
+          python-version-file: large-language-model/inference/hm-mlx-lm/.python-version
       - name: Install dependencies
-        working-directory: large-language-model-inference/hm-mlx-lm
+        working-directory: large-language-model/inference/hm-mlx-lm
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: large-language-model-inference/hm-mlx-lm
+        working-directory: large-language-model/inference/hm-mlx-lm
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -1177,7 +1177,7 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: large-language-model-inference/hm-mlx-lm
+          directory: large-language-model/inference/hm-mlx-lm
           flags: ${{ github.job }}
 
   kv-caching-test:
@@ -1196,13 +1196,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: large-language-model-inference/kv-caching/.python-version
+          python-version-file: large-language-model/inference/kv-caching/.python-version
       - name: Install dependencies
-        working-directory: large-language-model-inference/kv-caching
+        working-directory: large-language-model/inference/kv-caching
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: large-language-model-inference/kv-caching
+        working-directory: large-language-model/inference/kv-caching
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -1210,7 +1210,7 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: large-language-model-inference/kv-caching
+          directory: large-language-model/inference/kv-caching
           flags: ${{ github.job }}
 
   speculative-decoding-test:
@@ -1229,13 +1229,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: large-language-model-inference/speculative-decoding/transformers/.python-version
+          python-version-file: large-language-model/inference/speculative-decoding/transformers/.python-version
       - name: Install dependencies
-        working-directory: large-language-model-inference/speculative-decoding/transformers
+        working-directory: large-language-model/inference/speculative-decoding/transformers
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: large-language-model-inference/speculative-decoding/transformers
+        working-directory: large-language-model/inference/speculative-decoding/transformers
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -1243,7 +1243,7 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: large-language-model-inference/speculative-decoding/transformers
+          directory: large-language-model/inference/speculative-decoding/transformers
           flags: ${{ github.job }}
 
   gemma-test:
@@ -1295,13 +1295,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: large-language-model-inference/hm-transformers/.python-version
+          python-version-file: large-language-model/inference/hm-transformers/.python-version
       - name: Install dependencies
-        working-directory: large-language-model-inference/hm-transformers
+        working-directory: large-language-model/inference/hm-transformers
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: large-language-model-inference/hm-transformers
+        working-directory: large-language-model/inference/hm-transformers
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -1309,7 +1309,7 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: large-language-model-inference/hm-transformers
+          directory: large-language-model/inference/hm-transformers
           flags: ${{ github.job }}
 
   hm-optimum-test:
@@ -1328,13 +1328,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: large-language-model-inference/hm-optimum/.python-version
+          python-version-file: large-language-model/inference/hm-optimum/.python-version
       - name: Install dependencies
-        working-directory: large-language-model-inference/hm-optimum
+        working-directory: large-language-model/inference/hm-optimum
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: large-language-model-inference/hm-optimum
+        working-directory: large-language-model/inference/hm-optimum
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -1342,7 +1342,7 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: large-language-model-inference/hm-optimum
+          directory: large-language-model/inference/hm-optimum
           flags: ${{ github.job }}
 
   metaflow-greet-test:
@@ -1493,13 +1493,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: large-language-model-application/pydantic-ai/applications/chat-pdf/.python-version
+          python-version-file: large-language-model/application/pydantic-ai/applications/chat-pdf/.python-version
       - name: Install dependencies
-        working-directory: large-language-model-application/pydantic-ai/applications/chat-pdf
+        working-directory: large-language-model/application/pydantic-ai/applications/chat-pdf
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: large-language-model-application/pydantic-ai/applications/chat-pdf
+        working-directory: large-language-model/application/pydantic-ai/applications/chat-pdf
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -1507,7 +1507,7 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: large-language-model-application/pydantic-ai/applications/chat-pdf
+          directory: large-language-model/application/pydantic-ai/applications/chat-pdf
           flags: ${{ github.job }}
 
   langgraph-chat-pdf-test:
@@ -1526,13 +1526,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: large-language-model-application/langgraph/applications/chat-pdf/.python-version
+          python-version-file: large-language-model/application/langgraph/applications/chat-pdf/.python-version
       - name: Install dependencies
-        working-directory: large-language-model-application/langgraph/applications/chat-pdf
+        working-directory: large-language-model/application/langgraph/applications/chat-pdf
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: large-language-model-application/langgraph/applications/chat-pdf
+        working-directory: large-language-model/application/langgraph/applications/chat-pdf
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -1540,7 +1540,7 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: large-language-model-application/langgraph/applications/chat-pdf
+          directory: large-language-model/application/langgraph/applications/chat-pdf
           flags: ${{ github.job }}
 
   llama-index-chat-pdf-test:
@@ -1559,13 +1559,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: large-language-model-application/llama-index/applications/chat-pdf/.python-version
+          python-version-file: large-language-model/application/llama-index/applications/chat-pdf/.python-version
       - name: Install dependencies
-        working-directory: large-language-model-application/llama-index/applications/chat-pdf
+        working-directory: large-language-model/application/llama-index/applications/chat-pdf
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: large-language-model-application/llama-index/applications/chat-pdf
+        working-directory: large-language-model/application/llama-index/applications/chat-pdf
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -1573,7 +1573,7 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: large-language-model-application/llama-index/applications/chat-pdf
+          directory: large-language-model/application/llama-index/applications/chat-pdf
           flags: ${{ github.job }}
 
   mlflow-classify-mnist-test:
@@ -1856,13 +1856,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: large-language-model-post-training/post-training-quantization/.python-version
+          python-version-file: large-language-model/post-training/post-training-quantization/.python-version
       - name: Install dependencies
-        working-directory: large-language-model-post-training/post-training-quantization
+        working-directory: large-language-model/post-training/post-training-quantization
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: large-language-model-post-training/post-training-quantization
+        working-directory: large-language-model/post-training/post-training-quantization
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -1870,7 +1870,7 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: large-language-model-post-training/post-training-quantization
+          directory: large-language-model/post-training/post-training-quantization
           flags: ${{ github.job }}
 
   unsloth-test:
@@ -1889,13 +1889,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: large-language-model-post-training/fine-tuning/hm-unsloth/.python-version
+          python-version-file: large-language-model/post-training/fine-tuning/hm-unsloth/.python-version
       - name: Install dependencies
-        working-directory: large-language-model-post-training/fine-tuning/hm-unsloth
+        working-directory: large-language-model/post-training/fine-tuning/hm-unsloth
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: large-language-model-post-training/fine-tuning/hm-unsloth
+        working-directory: large-language-model/post-training/fine-tuning/hm-unsloth
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -1903,7 +1903,7 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: large-language-model-post-training/fine-tuning/hm-unsloth
+          directory: large-language-model/post-training/fine-tuning/hm-unsloth
           flags: ${{ github.job }}
 
   axolotl-test:
@@ -1922,13 +1922,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: large-language-model-post-training/fine-tuning/hm-axolotl/.python-version
+          python-version-file: large-language-model/post-training/fine-tuning/hm-axolotl/.python-version
       - name: Install dependencies
-        working-directory: large-language-model-post-training/fine-tuning/hm-axolotl
+        working-directory: large-language-model/post-training/fine-tuning/hm-axolotl
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: large-language-model-post-training/fine-tuning/hm-axolotl
+        working-directory: large-language-model/post-training/fine-tuning/hm-axolotl
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -1936,7 +1936,7 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: large-language-model-post-training/fine-tuning/hm-axolotl
+          directory: large-language-model/post-training/fine-tuning/hm-axolotl
           flags: ${{ github.job }}
 
   llama-factory-test:
@@ -1955,13 +1955,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: large-language-model-post-training/fine-tuning/llama-factory/.python-version
+          python-version-file: large-language-model/post-training/fine-tuning/llama-factory/.python-version
       - name: Install dependencies
-        working-directory: large-language-model-post-training/fine-tuning/llama-factory
+        working-directory: large-language-model/post-training/fine-tuning/llama-factory
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: large-language-model-post-training/fine-tuning/llama-factory
+        working-directory: large-language-model/post-training/fine-tuning/llama-factory
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -1969,7 +1969,7 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: large-language-model-post-training/fine-tuning/llama-factory
+          directory: large-language-model/post-training/fine-tuning/llama-factory
           flags: ${{ github.job }}
 
   swift-test:
@@ -1988,13 +1988,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: large-language-model-post-training/fine-tuning/hm-swift/.python-version
+          python-version-file: large-language-model/post-training/fine-tuning/hm-swift/.python-version
       - name: Install dependencies
-        working-directory: large-language-model-post-training/fine-tuning/hm-swift
+        working-directory: large-language-model/post-training/fine-tuning/hm-swift
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: large-language-model-post-training/fine-tuning/hm-swift
+        working-directory: large-language-model/post-training/fine-tuning/hm-swift
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -2002,7 +2002,7 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: large-language-model-post-training/fine-tuning/hm-swift
+          directory: large-language-model/post-training/fine-tuning/hm-swift
           flags: ${{ github.job }}
 
   tinker-test:
@@ -2021,13 +2021,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: large-language-model-post-training/fine-tuning/hm-tinker/.python-version
+          python-version-file: large-language-model/post-training/fine-tuning/hm-tinker/.python-version
       - name: Install dependencies
-        working-directory: large-language-model-post-training/fine-tuning/hm-tinker
+        working-directory: large-language-model/post-training/fine-tuning/hm-tinker
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: large-language-model-post-training/fine-tuning/hm-tinker
+        working-directory: large-language-model/post-training/fine-tuning/hm-tinker
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -2035,7 +2035,7 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: large-language-model-post-training/fine-tuning/hm-tinker
+          directory: large-language-model/post-training/fine-tuning/hm-tinker
           flags: ${{ github.job }}
 
   supervised-fine-tuning-lora-test:
@@ -2054,13 +2054,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: large-language-model-post-training/fine-tuning/supervised-fine-tuning/low-rank-adaptation/.python-version
+          python-version-file: large-language-model/post-training/fine-tuning/supervised-fine-tuning/low-rank-adaptation/.python-version
       - name: Install dependencies
-        working-directory: large-language-model-post-training/fine-tuning/supervised-fine-tuning/low-rank-adaptation
+        working-directory: large-language-model/post-training/fine-tuning/supervised-fine-tuning/low-rank-adaptation
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: large-language-model-post-training/fine-tuning/supervised-fine-tuning/low-rank-adaptation
+        working-directory: large-language-model/post-training/fine-tuning/supervised-fine-tuning/low-rank-adaptation
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -2068,7 +2068,7 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: large-language-model-post-training/fine-tuning/supervised-fine-tuning/low-rank-adaptation
+          directory: large-language-model/post-training/fine-tuning/supervised-fine-tuning/low-rank-adaptation
           flags: ${{ github.job }}
 
   supervised-fine-tuning-qlora-test:
@@ -2087,13 +2087,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: large-language-model-post-training/fine-tuning/supervised-fine-tuning/quantized-low-rank-adaptation/.python-version
+          python-version-file: large-language-model/post-training/fine-tuning/supervised-fine-tuning/quantized-low-rank-adaptation/.python-version
       - name: Install dependencies
-        working-directory: large-language-model-post-training/fine-tuning/supervised-fine-tuning/quantized-low-rank-adaptation
+        working-directory: large-language-model/post-training/fine-tuning/supervised-fine-tuning/quantized-low-rank-adaptation
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: large-language-model-post-training/fine-tuning/supervised-fine-tuning/quantized-low-rank-adaptation
+        working-directory: large-language-model/post-training/fine-tuning/supervised-fine-tuning/quantized-low-rank-adaptation
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -2101,7 +2101,7 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: large-language-model-post-training/fine-tuning/supervised-fine-tuning/quantized-low-rank-adaptation
+          directory: large-language-model/post-training/fine-tuning/supervised-fine-tuning/quantized-low-rank-adaptation
           flags: ${{ github.job }}
 
   direct-preference-optimization-lora-test:
@@ -2120,13 +2120,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: large-language-model-post-training/fine-tuning/direct-preference-optimization/low-rank-adaptation/.python-version
+          python-version-file: large-language-model/post-training/fine-tuning/direct-preference-optimization/low-rank-adaptation/.python-version
       - name: Install dependencies
-        working-directory: large-language-model-post-training/fine-tuning/direct-preference-optimization/low-rank-adaptation
+        working-directory: large-language-model/post-training/fine-tuning/direct-preference-optimization/low-rank-adaptation
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: large-language-model-post-training/fine-tuning/direct-preference-optimization/low-rank-adaptation
+        working-directory: large-language-model/post-training/fine-tuning/direct-preference-optimization/low-rank-adaptation
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -2134,7 +2134,7 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: large-language-model-post-training/fine-tuning/direct-preference-optimization/low-rank-adaptation
+          directory: large-language-model/post-training/fine-tuning/direct-preference-optimization/low-rank-adaptation
           flags: ${{ github.job }}
 
   proximal-policy-optimization-lora-test:
@@ -2153,13 +2153,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: large-language-model-post-training/fine-tuning/proximal-policy-optimization/low-rank-adaptation/.python-version
+          python-version-file: large-language-model/post-training/fine-tuning/proximal-policy-optimization/low-rank-adaptation/.python-version
       - name: Install dependencies
-        working-directory: large-language-model-post-training/fine-tuning/proximal-policy-optimization/low-rank-adaptation
+        working-directory: large-language-model/post-training/fine-tuning/proximal-policy-optimization/low-rank-adaptation
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: large-language-model-post-training/fine-tuning/proximal-policy-optimization/low-rank-adaptation
+        working-directory: large-language-model/post-training/fine-tuning/proximal-policy-optimization/low-rank-adaptation
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -2167,7 +2167,7 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: large-language-model-post-training/fine-tuning/proximal-policy-optimization/low-rank-adaptation
+          directory: large-language-model/post-training/fine-tuning/proximal-policy-optimization/low-rank-adaptation
           flags: ${{ github.job }}
 
   group-relative-policy-optimization-lora-test:
@@ -2186,13 +2186,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: large-language-model-post-training/fine-tuning/group-relative-policy-optimization/low-rank-adaptation/.python-version
+          python-version-file: large-language-model/post-training/fine-tuning/group-relative-policy-optimization/low-rank-adaptation/.python-version
       - name: Install dependencies
-        working-directory: large-language-model-post-training/fine-tuning/group-relative-policy-optimization/low-rank-adaptation
+        working-directory: large-language-model/post-training/fine-tuning/group-relative-policy-optimization/low-rank-adaptation
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: large-language-model-post-training/fine-tuning/group-relative-policy-optimization/low-rank-adaptation
+        working-directory: large-language-model/post-training/fine-tuning/group-relative-policy-optimization/low-rank-adaptation
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -2200,7 +2200,7 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: large-language-model-post-training/fine-tuning/group-relative-policy-optimization/low-rank-adaptation
+          directory: large-language-model/post-training/fine-tuning/group-relative-policy-optimization/low-rank-adaptation
           flags: ${{ github.job }}
 
   core-ml-tools-test:
@@ -2252,13 +2252,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: large-language-model-pre-training/training-paradigm/masked-language-model/convert-modern-bert-to-core-ml/.python-version
+          python-version-file: large-language-model/pre-training/training-paradigm/masked-language-model/convert-modern-bert-to-core-ml/.python-version
       - name: Install dependencies
-        working-directory: large-language-model-pre-training/training-paradigm/masked-language-model/convert-modern-bert-to-core-ml
+        working-directory: large-language-model/pre-training/training-paradigm/masked-language-model/convert-modern-bert-to-core-ml
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: large-language-model-pre-training/training-paradigm/masked-language-model/convert-modern-bert-to-core-ml
+        working-directory: large-language-model/pre-training/training-paradigm/masked-language-model/convert-modern-bert-to-core-ml
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -2266,7 +2266,7 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: large-language-model-pre-training/training-paradigm/masked-language-model/convert-modern-bert-to-core-ml
+          directory: large-language-model/pre-training/training-paradigm/masked-language-model/convert-modern-bert-to-core-ml
           flags: ${{ github.job }}
 
   deepeval-test:
@@ -2285,13 +2285,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: large-language-model-evaluation/hm-deepeval/.python-version
+          python-version-file: large-language-model/evaluation/hm-deepeval/.python-version
       - name: Install dependencies
-        working-directory: large-language-model-evaluation/hm-deepeval
+        working-directory: large-language-model/evaluation/hm-deepeval
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: large-language-model-evaluation/hm-deepeval
+        working-directory: large-language-model/evaluation/hm-deepeval
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -2299,7 +2299,7 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: large-language-model-evaluation/hm-deepeval
+          directory: large-language-model/evaluation/hm-deepeval
           flags: ${{ github.job }}
 
   qwen-vl-test:

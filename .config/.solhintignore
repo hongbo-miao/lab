@@ -100,10 +100,10 @@ kubernetes/data/hm-kafka/hm-kafka/**/*
 kubernetes/data/hm-kafka/logging-kafka-connect/**/*
 kubernetes/data/hm-kafka/opa-kafka-connect/**/*
 kubernetes/data/opal-server/**/*
-large-language-model-post-training/fine-tuning/hm-axolotl/last_run_prepared/**/*
-large-language-model-post-training/fine-tuning/hm-unsloth/unsloth_compiled_cache/**/*
-large-language-model-post-training/fine-tuning/hm-unsloth/unsloth_training_checkpoints/**/*
-large-language-model-post-training/fine-tuning/llama-factory/saves/**/*
+large-language-model/post-training/fine-tuning/hm-axolotl/last_run_prepared/**/*
+large-language-model/post-training/fine-tuning/hm-unsloth/unsloth_compiled_cache/**/*
+large-language-model/post-training/fine-tuning/hm-unsloth/unsloth_training_checkpoints/**/*
+large-language-model/post-training/fine-tuning/llama-factory/saves/**/*
 machine-learning/configuration-management/hm-hydra-zen/outputs/**/*
 machine-learning/hm-autogluon/AutogluonModels/**/*
 machine-learning/metaflow/flows/*/.metaflow/**/*
