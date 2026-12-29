@@ -1,45 +1,11 @@
-import { NextFunction, Request, Response } from 'express';
-import logger from '../../log/utils/logger.js';
+import { STATUS_CODES } from 'node:http';
+import type { FastifyError, FastifyReply, FastifyRequest } from 'fastify';
 
-// eslint-disable-next-line @typescript-eslint/no-unused-vars
-const handleError = (err: Error, req: Request, res: Response, next: NextFunction): void => {
-  logger.error({ err }, 'handleError');
+const handleError = (err: FastifyError, request: FastifyRequest, reply: FastifyReply): void => {
+  request.log.error({ err }, 'handleError');
 
-  // eslint-disable-next-line @typescript-eslint/ban-ts-comment
-  // @ts-expect-error
-  switch (err.code) {
-    // multer
-    case 'LIMIT_FILE_SIZE': {
-      res.statusCode = 400;
-      break;
-    }
-
-    // express-jwt
-    case 'invalid_token': {
-      res.statusCode = 401;
-      break;
-    }
-
-    // express-jwt
-    case 'credentials_required': {
-      res.statusCode = 403;
-      break;
-    }
-
-    // timeout
-    case 'ETIMEDOUT': {
-      res.statusCode = 408;
-      break;
-    }
-
-    default: {
-      res.statusCode = 500;
-    }
-  }
-
-  // eslint-disable-next-line @typescript-eslint/ban-ts-comment
-  // @ts-expect-error
-  res.end(res.sentry);
+  const statusCode = err.statusCode ?? 500;
+  reply.status(statusCode).send({ error: STATUS_CODES[statusCode] });
 };
 
 export default handleError;

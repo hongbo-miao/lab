@@ -1,10 +1,10 @@
+import { FastifyOtelInstrumentation } from '@fastify/otel';
 import { context, propagation, trace } from '@opentelemetry/api';
 import { AsyncLocalStorageContextManager } from '@opentelemetry/context-async-hooks';
 import { CompositePropagator, W3CBaggagePropagator, W3CTraceContextPropagator } from '@opentelemetry/core';
 import { OTLPTraceExporter } from '@opentelemetry/exporter-trace-otlp-http';
 import { registerInstrumentations } from '@opentelemetry/instrumentation';
 import { DnsInstrumentation } from '@opentelemetry/instrumentation-dns';
-import { ExpressInstrumentation } from '@opentelemetry/instrumentation-express';
 import { GraphQLInstrumentation } from '@opentelemetry/instrumentation-graphql';
 import { HttpInstrumentation } from '@opentelemetry/instrumentation-http';
 import { IORedisInstrumentation } from '@opentelemetry/instrumentation-ioredis';
@@ -42,7 +42,7 @@ const initTracer = (): void => {
   registerInstrumentations({
     instrumentations: [
       new DnsInstrumentation(),
-      new ExpressInstrumentation(),
+      new FastifyOtelInstrumentation({ registerOnInitialization: true }),
       new GraphQLInstrumentation(),
       new HttpInstrumentation(),
       new IORedisInstrumentation(),

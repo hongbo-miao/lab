@@ -1,18 +1,22 @@
-import cors from 'cors';
-import { RequestHandler } from 'express';
+import cors from '@fastify/cors';
+import fastifyPlugin from 'fastify-plugin';
 import config from '../../config.js';
 import logger from '../../log/utils/logger.js';
 import meter from '../../reliability/utils/meter.js';
 import isProduction from '../../shared/utils/isProduction.js';
 
+type Options = {
+  allowOrigins?: ReadonlyArray<string>;
+};
+
 const ALLOW_LIST = isProduction() ? config.productionCorsAllowOrigins : config.developmentCorsAllowOrigins;
 
-const corsMiddleware = (allowOrigins: ReadonlyArray<string> = ALLOW_LIST): RequestHandler => {
+const corsPlugin = fastifyPlugin<Options>(async (app, { allowOrigins = ALLOW_LIST }) => {
   const corsViolationCounter = meter.createCounter('corsViolationCounter', {
     description: 'Count CORS violations',
   });
 
-  return cors({
+  await app.register(cors, {
     allowedHeaders: ['Authorization', 'Content-Type'],
     credentials: true,
     methods: ['GET', 'HEAD', 'PUT', 'POST', 'PATCH'],
@@ -28,10 +32,10 @@ const corsMiddleware = (allowOrigins: ReadonlyArray<string> = ALLOW_LIST): Reque
         corsViolationCounter.add(1, labels);
         const errMsg = `${origin} is not allowed by CORS.`;
         logger.warn({ errMsg }, 'cors');
-        callback(new Error(errMsg));
+        callback(new Error(errMsg), false);
       }
     },
   });
-};
+});
 
-export default corsMiddleware;
+export default corsPlugin;

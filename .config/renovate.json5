@@ -294,7 +294,6 @@
         '@opentelemetry/instrumentation',
         '@opentelemetry/instrumentation-dns',
         '@opentelemetry/instrumentation-document-load',
-        '@opentelemetry/instrumentation-express',
         '@opentelemetry/instrumentation-graphql',
         '@opentelemetry/instrumentation-http',
         '@opentelemetry/instrumentation-ioredis',

@@ -1,4 +1,4 @@
-import { NextFunction, Request, RequestHandler, Response } from 'express';
+import fastifyPlugin from 'fastify-plugin';
 import helmet from 'helmet';
 import lodashUniq from 'lodash.uniq';
 import config from '../../config.js';
@@ -8,15 +8,14 @@ import createCSPNonce from '../utils/createCSPNonce.js';
 const CSP_CONNECT_SRC = isProduction() ? config.productionCspConnectSrc : config.developmentCspConnectSrc;
 const CSP_REPORT_URI = isProduction() ? config.reportUri.cspReportURI : '/api/violation/report-csp-violation';
 
-const helmetMiddleware = (
-  cspConnectSrc: ReadonlyArray<string> = CSP_CONNECT_SRC,
-  cspReportURI: string = CSP_REPORT_URI,
-): RequestHandler => {
-  return (req: Request, res: Response, next: NextFunction) => {
-    const cspNonce = createCSPNonce();
-    res.locals.cspNonce = cspNonce;
+type Options = {
+  cspConnectSrc?: ReadonlyArray<string>;
+  cspReportURI?: string;
+};
 
-    return helmet({
+const helmetPlugin = fastifyPlugin<Options>(
+  async (app, { cspConnectSrc = CSP_CONNECT_SRC, cspReportURI = CSP_REPORT_URI }) => {
+    const setSecurityHeaders = helmet({
       // Set header 'Content-Security-Policy'
       contentSecurityPolicy: {
         directives: {
@@ -44,7 +43,7 @@ const helmetMiddleware = (
           scriptSrc: lodashUniq([
             /* Content Security Policy Level 3 */
             "'strict-dynamic'",
-            `'nonce-${cspNonce}'`,
+            () => `'nonce-${createCSPNonce()}'`,
 
             /* Content Security Policy Level 2 (backward compatible) */
             "'self'",
@@ -125,8 +124,12 @@ const helmetMiddleware = (
 
       // Set header 'X-XSS-Protection: 0'
       xssFilter: undefined,
-    })(req, res, next);
-  };
-};
+    });
 
-export default helmetMiddleware;
+    app.addHook('onRequest', (request, reply, done) => {
+      setSecurityHeaders(request.raw, reply.raw, (err) => done(err as Error | undefined));
+    });
+  },
+);
+
+export default helmetPlugin;

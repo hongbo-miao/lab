@@ -1,16 +1,18 @@
-import { Request, Response } from 'express';
-import logger from '../../log/utils/logger.js';
+import type { Attributes } from '@opentelemetry/api';
+import type { FastifyReply, FastifyRequest } from 'fastify';
 import meter from '../../reliability/utils/meter.js';
 
 const cspViolationCounter = meter.createCounter('cspViolationCounter', {
   description: 'Count CSP violations',
 });
 
-const reportCSPViolation = (req: Request, res: Response): void => {
-  logger.warn(req.body, 'reportCSPViolation');
-  const labels = req.body['csp-report'];
-  cspViolationCounter.add(1, labels);
-  res.sendStatus(200);
+const reportCSPViolation = async (
+  request: FastifyRequest<{ Body: { 'csp-report'?: Attributes } }>,
+  reply: FastifyReply,
+): Promise<void> => {
+  request.log.warn(request.body, 'reportCSPViolation');
+  cspViolationCounter.add(1, request.body['csp-report']);
+  return reply.send('OK');
 };
 
 export default reportCSPViolation;
