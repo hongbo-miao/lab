@@ -613,7 +613,7 @@ jobs:
             hm-numba:
               - 'multimodal-data-platform/data-analytics/hm-numba/**'
             hm-nvidia-modulus:
-              - 'machine-learning/hm-nvidia-modulus/**'
+              - 'scientific-computing/hm-nvidia-modulus/**'
             hm-olmocr:
               - 'multimodal-data-platform/data-extraction/hm-olmocr/**'
             hm-opal-client:
@@ -1936,6 +1936,7 @@ jobs:
       # Applications
       call-matlab-function-in-python: ${{ needs.detect-changes.outputs.call-matlab-function-in-python == 'true' }}
       hm-jax: ${{ needs.detect-changes.outputs.hm-jax == 'true' }}
+      hm-nvidia-modulus: ${{ needs.detect-changes.outputs.hm-nvidia-modulus == 'true' }}
       hm-sunpy: ${{ needs.detect-changes.outputs.hm-sunpy == 'true' }}
       hm-triton: ${{ needs.detect-changes.outputs.hm-triton == 'true' }}
       quantum-computing: ${{ needs.detect-changes.outputs.quantum-computing == 'true' }}
@@ -2061,7 +2062,6 @@ jobs:
       hm-imagebind: ${{ needs.detect-changes.outputs.hm-imagebind == 'true' }}
       hm-lightgbm: ${{ needs.detect-changes.outputs.hm-lightgbm == 'true' }}
       hm-model2vec: ${{ needs.detect-changes.outputs.hm-model2vec == 'true' }}
-      hm-nvidia-modulus: ${{ needs.detect-changes.outputs.hm-nvidia-modulus == 'true' }}
       hm-optuna: ${{ needs.detect-changes.outputs.hm-optuna == 'true' }}
       hm-scikit-learn: ${{ needs.detect-changes.outputs.hm-scikit-learn == 'true' }}
       hm-xgboost: ${{ needs.detect-changes.outputs.hm-xgboost == 'true' }}
