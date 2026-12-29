@@ -83,7 +83,7 @@ jobs:
               - '.github/workflows/.test-web.yaml'
             # Languages
             ansible:
-              - 'infrastructure/ansible/**'
+              - 'ai-infrastructure/ansible/**'
             argo-cd:
               - 'kubernetes/argo-cd/projects/**'
             c-cpp:
@@ -247,84 +247,84 @@ jobs:
               - 'pyproject.toml'
               - 'uv.lock'
             opentofu-production-airbyte:
-              - 'infrastructure/opentofu/environments/production/airbyte/**'
-              - 'infrastructure/opentofu/modules/**'
+              - 'ai-infrastructure/opentofu/environments/production/airbyte/**'
+              - 'ai-infrastructure/opentofu/modules/**'
             opentofu-production-apicurio-registry:
-              - 'infrastructure/opentofu/environments/production/apicurio-registry/**'
-              - 'infrastructure/opentofu/modules/**'
+              - 'ai-infrastructure/opentofu/environments/production/apicurio-registry/**'
+              - 'ai-infrastructure/opentofu/modules/**'
             opentofu-production-argo-cd:
-              - 'infrastructure/opentofu/environments/production/argo-cd/**'
-              - 'infrastructure/opentofu/modules/**'
+              - 'ai-infrastructure/opentofu/environments/production/argo-cd/**'
+              - 'ai-infrastructure/opentofu/modules/**'
             opentofu-production-aws-general:
-              - 'infrastructure/opentofu/environments/production/aws/general/**'
-              - 'infrastructure/opentofu/modules/**'
+              - 'ai-infrastructure/opentofu/environments/production/aws/general/**'
+              - 'ai-infrastructure/opentofu/modules/**'
             opentofu-production-aws-kubernetes:
-              - 'infrastructure/opentofu/environments/production/aws/kubernetes/**'
-              - 'infrastructure/opentofu/modules/**'
+              - 'ai-infrastructure/opentofu/environments/production/aws/kubernetes/**'
+              - 'ai-infrastructure/opentofu/modules/**'
             opentofu-production-aws-network:
-              - 'infrastructure/opentofu/environments/production/aws/network/**'
-              - 'infrastructure/opentofu/modules/**'
+              - 'ai-infrastructure/opentofu/environments/production/aws/network/**'
+              - 'ai-infrastructure/opentofu/modules/**'
             opentofu-production-aws-storage:
-              - 'infrastructure/opentofu/environments/production/aws/storage/**'
-              - 'infrastructure/opentofu/modules/**'
+              - 'ai-infrastructure/opentofu/environments/production/aws/storage/**'
+              - 'ai-infrastructure/opentofu/modules/**'
             opentofu-production-cloudflare:
-              - 'infrastructure/opentofu/environments/production/cloudflare/**'
-              - 'infrastructure/opentofu/modules/**'
+              - 'ai-infrastructure/opentofu/environments/production/cloudflare/**'
+              - 'ai-infrastructure/opentofu/modules/**'
             opentofu-production-github:
-              - 'infrastructure/opentofu/environments/production/github/**'
-              - 'infrastructure/opentofu/modules/**'
+              - 'ai-infrastructure/opentofu/environments/production/github/**'
+              - 'ai-infrastructure/opentofu/modules/**'
             opentofu-production-grafana:
-              - 'infrastructure/opentofu/environments/production/grafana/**'
-              - 'infrastructure/opentofu/modules/**'
+              - 'ai-infrastructure/opentofu/environments/production/grafana/**'
+              - 'ai-infrastructure/opentofu/modules/**'
             opentofu-production-grafana-cloud:
-              - 'infrastructure/opentofu/environments/production/grafana-cloud/**'
-              - 'infrastructure/opentofu/modules/**'
+              - 'ai-infrastructure/opentofu/environments/production/grafana-cloud/**'
+              - 'ai-infrastructure/opentofu/modules/**'
             opentofu-production-harbor:
-              - 'infrastructure/opentofu/environments/production/harbor/**'
-              - 'infrastructure/opentofu/modules/**'
+              - 'ai-infrastructure/opentofu/environments/production/harbor/**'
+              - 'ai-infrastructure/opentofu/modules/**'
             opentofu-production-nebius-applications:
-              - 'infrastructure/opentofu/environments/production/nebius/applications/**'
-              - 'infrastructure/opentofu/modules/**'
+              - 'ai-infrastructure/opentofu/environments/production/nebius/applications/**'
+              - 'ai-infrastructure/opentofu/modules/**'
             opentofu-production-nebius-general:
-              - 'infrastructure/opentofu/environments/production/nebius/general/**'
-              - 'infrastructure/opentofu/modules/**'
+              - 'ai-infrastructure/opentofu/environments/production/nebius/general/**'
+              - 'ai-infrastructure/opentofu/modules/**'
             opentofu-production-nebius-kubernetes:
-              - 'infrastructure/opentofu/environments/production/nebius/kubernetes/**'
-              - 'infrastructure/opentofu/modules/**'
+              - 'ai-infrastructure/opentofu/environments/production/nebius/kubernetes/**'
+              - 'ai-infrastructure/opentofu/modules/**'
             opentofu-production-nebius-network:
-              - 'infrastructure/opentofu/environments/production/nebius/network/**'
-              - 'infrastructure/opentofu/modules/**'
+              - 'ai-infrastructure/opentofu/environments/production/nebius/network/**'
+              - 'ai-infrastructure/opentofu/modules/**'
             opentofu-production-nebius-storage:
-              - 'infrastructure/opentofu/environments/production/nebius/storage/**'
-              - 'infrastructure/opentofu/modules/**'
+              - 'ai-infrastructure/opentofu/environments/production/nebius/storage/**'
+              - 'ai-infrastructure/opentofu/modules/**'
             opentofu-production-posthog:
-              - 'infrastructure/opentofu/environments/production/posthog/**'
-              - 'infrastructure/opentofu/modules/**'
+              - 'ai-infrastructure/opentofu/environments/production/posthog/**'
+              - 'ai-infrastructure/opentofu/modules/**'
             opentofu-production-sentry:
-              - 'infrastructure/opentofu/environments/production/sentry/**'
-              - 'infrastructure/opentofu/modules/**'
+              - 'ai-infrastructure/opentofu/environments/production/sentry/**'
+              - 'ai-infrastructure/opentofu/modules/**'
             opentofu-production-snowflake-account:
-              - 'infrastructure/opentofu/environments/production/snowflake/account/**'
-              - 'infrastructure/opentofu/modules/**'
+              - 'ai-infrastructure/opentofu/environments/production/snowflake/account/**'
+              - 'ai-infrastructure/opentofu/modules/**'
             opentofu-production-snowflake-data:
-              - 'infrastructure/opentofu/environments/production/snowflake/storage/**'
-              - 'infrastructure/opentofu/modules/**'
+              - 'ai-infrastructure/opentofu/environments/production/snowflake/storage/**'
+              - 'ai-infrastructure/opentofu/modules/**'
             opentofu-production-snowflake-general:
-              - 'infrastructure/opentofu/environments/production/snowflake/general/**'
-              - 'infrastructure/opentofu/modules/**'
+              - 'ai-infrastructure/opentofu/environments/production/snowflake/general/**'
+              - 'ai-infrastructure/opentofu/modules/**'
             opentofu-production-trino-gateway:
-              - 'infrastructure/opentofu/environments/production/trino-gateway/**'
-              - 'infrastructure/opentofu/modules/**'
+              - 'ai-infrastructure/opentofu/environments/production/trino-gateway/**'
+              - 'ai-infrastructure/opentofu/modules/**'
             opentofu-production-zitadel:
-              - 'infrastructure/opentofu/environments/production/zitadel/**'
-              - 'infrastructure/opentofu/modules/**'
+              - 'ai-infrastructure/opentofu/environments/production/zitadel/**'
+              - 'ai-infrastructure/opentofu/modules/**'
             opentofu:
               - '**/*.tfvars'
               - '**/*.tofu'
               - '**/.terraform.lock.hcl'
-              - 'infrastructure/opentofu/**'
+              - 'ai-infrastructure/opentofu/**'
             packer:
-              - 'infrastructure/packer/**'
+              - 'ai-infrastructure/packer/**'
             toml:
               - '**/*.toml'
               - '.python-version'
@@ -366,7 +366,7 @@ jobs:
             alpine:
               - 'kubernetes/alpine/**'
             amazon-sagemaker-pytorch-mnist:
-              - 'cloud-platform/aws/amazon-sagemaker/pytorch-mnist/**'
+              - 'ai-infrastructure/cloud-platform/aws/amazon-sagemaker/pytorch-mnist/**'
             amazon-sagemaker-triton-resnet-50-deploy:
               - 'ai-infrastructure/nvidia-triton-inference-server/amazon-sagemaker-triton-resnet-50/deploy/**'
             amazon-sagemaker-triton-resnet-50-infer:
@@ -406,7 +406,7 @@ jobs:
             byte-pair-encoding:
               - 'large-language-model/tokenization/byte-pair-encoding/**'
             call-matlab-function-in-python:
-              - 'matlab/call-matlab-function-in-python/**'
+              - 'scientific-computing/matlab/call-matlab-function-in-python/**'
             camera-radar-fusion:
               - 'physical-ai/autonomy/camera-radar-fusion/**'
             camera-radar-lidar-fusion:
@@ -502,7 +502,7 @@ jobs:
             gaussian-splatting:
               - 'computer-vision/gaussian-splatting/**'
             gemma:
-              - 'small-language-model/gemma/**'
+              - 'large-language-model/small-language-model/gemma/**'
             genetic-algorithm:
               - 'machine-learning/evolutionary-algorithm/genetic-algorithm/**'
             gnu-radio-receiver:
@@ -534,7 +534,7 @@ jobs:
             hm-axolotl:
               - 'large-language-model/post-training/fine-tuning/hm-axolotl/**'
             hm-aws-parallelcluster:
-              - 'cloud-platform/aws/aws-parallelcluster/pcluster/**'
+              - 'ai-infrastructure/cloud-platform/aws/aws-parallelcluster/pcluster/**'
             hm-catboost:
               - 'machine-learning/ensemble-learning/boosting/hm-catboost/**'
             flink-postgres-to-paimon:
@@ -662,7 +662,7 @@ jobs:
             hm-prowler:
               - 'security/hm-prowler/**'
             hm-pulumi:
-              - 'infrastructure/hm-pulumi/**'
+              - 'ai-infrastructure/hm-pulumi/**'
             polars-analyze-transactions-gpu:
               - 'multimodal-data-platform/data-analytics/polars/analyze-transactions-gpu/**'
             hm-pygwalker:
@@ -850,7 +850,7 @@ jobs:
             post-training-quantization:
               - 'large-language-model/post-training/post-training-quantization/**'
             production-aws-glue-spark-scripts:
-              - 'infrastructure/opentofu/environments/production/aws/general/files/aws-glue/spark-scripts/**'
+              - 'ai-infrastructure/opentofu/environments/production/aws/general/files/aws-glue/spark-scripts/**'
             proximal-policy-optimization-low-rank-adaptation:
               - 'large-language-model/post-training/fine-tuning/proximal-policy-optimization/low-rank-adaptation/**'
             prometheus:
@@ -1646,7 +1646,7 @@ jobs:
     defaults:
       run:
         shell: bash
-        working-directory: infrastructure/opentofu/environments/production/${{ matrix.project }}
+        working-directory: ai-infrastructure/opentofu/environments/production/${{ matrix.project }}
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1

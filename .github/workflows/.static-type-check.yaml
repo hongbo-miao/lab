@@ -170,8 +170,8 @@ jobs:
           uv run --locked poe static-type-check-python --project=ai-infrastructure/ray/applications/calculate
           uv run --locked poe static-type-check-python --project=ai-infrastructure/ray/applications/process-flight-data
           uv run --locked poe static-type-check-python --project=ai-infrastructure/ray/hm-ray
-          uv run --locked poe static-type-check-python --project=cloud-platform/aws/amazon-sagemaker/pytorch-mnist
-          uv run --locked poe static-type-check-python --project=cloud-platform/aws/aws-parallelcluster/pcluster
+          uv run --locked poe static-type-check-python --project=ai-infrastructure/cloud-platform/aws/amazon-sagemaker/pytorch-mnist
+          uv run --locked poe static-type-check-python --project=ai-infrastructure/cloud-platform/aws/aws-parallelcluster/pcluster
           uv run --locked poe static-type-check-python --project=computer-vision/anyup
           uv run --locked poe static-type-check-python --project=computer-vision/gaussian-splatting
           uv run --locked poe static-type-check-python --project=computer-vision/hm-open3d
@@ -341,7 +341,7 @@ jobs:
           uv run --locked poe static-type-check-python --project=scientific-computing/hm-sunpy
           uv run --locked poe static-type-check-python --project=scientific-computing/surrogate-model
           uv run --locked poe static-type-check-python --project=security/hm-opal-client
-          uv run --locked poe static-type-check-python --project=small-language-model/gemma
+          uv run --locked poe static-type-check-python --project=large-language-model/small-language-model/gemma
           uv run --locked poe static-type-check-python --project=large-language-model/architecture/state-space-model/mamba2
           uv run --locked poe static-type-check-python --project=system-tool/bazel/apps/guest-list
           uv run --locked poe static-type-check-python --project=system-tool/bazel/libs/guest-schema/python
@@ -375,11 +375,11 @@ jobs:
       - name: Set up OpenTofu
         uses: opentofu/setup-opentofu@a1320f892987e89d278cc92dc5adc984fb93aca4 # v2.0.2
       - name: Initialize OpenTofu
-        working-directory: infrastructure/opentofu/environments/production/airbyte
+        working-directory: ai-infrastructure/opentofu/environments/production/airbyte
         run: |
           tofu init -backend=false
       - name: Static type check OpenTofu
-        working-directory: infrastructure/opentofu/environments/production/airbyte
+        working-directory: ai-infrastructure/opentofu/environments/production/airbyte
         run: |
           tofu validate
 
@@ -394,11 +394,11 @@ jobs:
       - name: Set up OpenTofu
         uses: opentofu/setup-opentofu@a1320f892987e89d278cc92dc5adc984fb93aca4 # v2.0.2
       - name: Initialize OpenTofu
-        working-directory: infrastructure/opentofu/environments/production/apicurio-registry
+        working-directory: ai-infrastructure/opentofu/environments/production/apicurio-registry
         run: |
           tofu init -backend=false
       - name: Static type check OpenTofu
-        working-directory: infrastructure/opentofu/environments/production/apicurio-registry
+        working-directory: ai-infrastructure/opentofu/environments/production/apicurio-registry
         run: |
           tofu validate
 
@@ -413,11 +413,11 @@ jobs:
       - name: Set up OpenTofu
         uses: opentofu/setup-opentofu@a1320f892987e89d278cc92dc5adc984fb93aca4 # v2.0.2
       - name: Initialize OpenTofu
-        working-directory: infrastructure/opentofu/environments/production/argo-cd
+        working-directory: ai-infrastructure/opentofu/environments/production/argo-cd
         run: |
           tofu init -backend=false
       - name: Static type check OpenTofu
-        working-directory: infrastructure/opentofu/environments/production/argo-cd
+        working-directory: ai-infrastructure/opentofu/environments/production/argo-cd
         run: |
           tofu validate
 
@@ -432,11 +432,11 @@ jobs:
       - name: Set up OpenTofu
         uses: opentofu/setup-opentofu@a1320f892987e89d278cc92dc5adc984fb93aca4 # v2.0.2
       - name: Initialize OpenTofu
-        working-directory: infrastructure/opentofu/environments/production/aws/general
+        working-directory: ai-infrastructure/opentofu/environments/production/aws/general
         run: |
           tofu init -backend=false
       - name: Static type check OpenTofu
-        working-directory: infrastructure/opentofu/environments/production/aws/general
+        working-directory: ai-infrastructure/opentofu/environments/production/aws/general
         run: |
           tofu validate
 
@@ -451,11 +451,11 @@ jobs:
       - name: Set up OpenTofu
         uses: opentofu/setup-opentofu@a1320f892987e89d278cc92dc5adc984fb93aca4 # v2.0.2
       - name: Initialize OpenTofu
-        working-directory: infrastructure/opentofu/environments/production/aws/kubernetes
+        working-directory: ai-infrastructure/opentofu/environments/production/aws/kubernetes
         run: |
           tofu init -backend=false
       - name: Static type check OpenTofu
-        working-directory: infrastructure/opentofu/environments/production/aws/kubernetes
+        working-directory: ai-infrastructure/opentofu/environments/production/aws/kubernetes
         run: |
           tofu validate
 
@@ -470,11 +470,11 @@ jobs:
       - name: Set up OpenTofu
         uses: opentofu/setup-opentofu@a1320f892987e89d278cc92dc5adc984fb93aca4 # v2.0.2
       - name: Initialize OpenTofu
-        working-directory: infrastructure/opentofu/environments/production/aws/network
+        working-directory: ai-infrastructure/opentofu/environments/production/aws/network
         run: |
           tofu init -backend=false
       - name: Static type check OpenTofu
-        working-directory: infrastructure/opentofu/environments/production/aws/network
+        working-directory: ai-infrastructure/opentofu/environments/production/aws/network
         run: |
           tofu validate
 
@@ -489,11 +489,11 @@ jobs:
       - name: Set up OpenTofu
         uses: opentofu/setup-opentofu@a1320f892987e89d278cc92dc5adc984fb93aca4 # v2.0.2
       - name: Initialize OpenTofu
-        working-directory: infrastructure/opentofu/environments/production/aws/storage
+        working-directory: ai-infrastructure/opentofu/environments/production/aws/storage
         run: |
           tofu init -backend=false
       - name: Static type check OpenTofu
-        working-directory: infrastructure/opentofu/environments/production/aws/storage
+        working-directory: ai-infrastructure/opentofu/environments/production/aws/storage
         run: |
           tofu validate
 
@@ -508,11 +508,11 @@ jobs:
       - name: Set up OpenTofu
         uses: opentofu/setup-opentofu@a1320f892987e89d278cc92dc5adc984fb93aca4 # v2.0.2
       - name: Initialize OpenTofu
-        working-directory: infrastructure/opentofu/environments/production/harbor
+        working-directory: ai-infrastructure/opentofu/environments/production/harbor
         run: |
           tofu init -backend=false
       - name: Static type check OpenTofu
-        working-directory: infrastructure/opentofu/environments/production/harbor
+        working-directory: ai-infrastructure/opentofu/environments/production/harbor
         run: |
           tofu validate
 
@@ -527,11 +527,11 @@ jobs:
       - name: Set up OpenTofu
         uses: opentofu/setup-opentofu@a1320f892987e89d278cc92dc5adc984fb93aca4 # v2.0.2
       - name: Initialize OpenTofu
-        working-directory: infrastructure/opentofu/environments/production/cloudflare
+        working-directory: ai-infrastructure/opentofu/environments/production/cloudflare
         run: |
           tofu init -backend=false
       - name: Static type check OpenTofu
-        working-directory: infrastructure/opentofu/environments/production/cloudflare
+        working-directory: ai-infrastructure/opentofu/environments/production/cloudflare
         run: |
           tofu validate
 
@@ -546,11 +546,11 @@ jobs:
       - name: Set up OpenTofu
         uses: opentofu/setup-opentofu@a1320f892987e89d278cc92dc5adc984fb93aca4 # v2.0.2
       - name: Initialize OpenTofu
-        working-directory: infrastructure/opentofu/environments/production/github
+        working-directory: ai-infrastructure/opentofu/environments/production/github
         run: |
           tofu init -backend=false
       - name: Static type check OpenTofu
-        working-directory: infrastructure/opentofu/environments/production/github
+        working-directory: ai-infrastructure/opentofu/environments/production/github
         run: |
           tofu validate
 
@@ -565,11 +565,11 @@ jobs:
       - name: Set up OpenTofu
         uses: opentofu/setup-opentofu@a1320f892987e89d278cc92dc5adc984fb93aca4 # v2.0.2
       - name: Initialize OpenTofu
-        working-directory: infrastructure/opentofu/environments/production/grafana
+        working-directory: ai-infrastructure/opentofu/environments/production/grafana
         run: |
           tofu init -backend=false
       - name: Static type check OpenTofu
-        working-directory: infrastructure/opentofu/environments/production/grafana
+        working-directory: ai-infrastructure/opentofu/environments/production/grafana
         run: |
           tofu validate
 
@@ -584,11 +584,11 @@ jobs:
       - name: Set up OpenTofu
         uses: opentofu/setup-opentofu@a1320f892987e89d278cc92dc5adc984fb93aca4 # v2.0.2
       - name: Initialize OpenTofu
-        working-directory: infrastructure/opentofu/environments/production/grafana-cloud
+        working-directory: ai-infrastructure/opentofu/environments/production/grafana-cloud
         run: |
           tofu init -backend=false
       - name: Static type check OpenTofu
-        working-directory: infrastructure/opentofu/environments/production/grafana-cloud
+        working-directory: ai-infrastructure/opentofu/environments/production/grafana-cloud
         run: |
           tofu validate
 
@@ -603,11 +603,11 @@ jobs:
       - name: Set up OpenTofu
         uses: opentofu/setup-opentofu@a1320f892987e89d278cc92dc5adc984fb93aca4 # v2.0.2
       - name: Initialize OpenTofu
-        working-directory: infrastructure/opentofu/environments/production/nebius/applications
+        working-directory: ai-infrastructure/opentofu/environments/production/nebius/applications
         run: |
           tofu init -backend=false
       - name: Static type check OpenTofu
-        working-directory: infrastructure/opentofu/environments/production/nebius/applications
+        working-directory: ai-infrastructure/opentofu/environments/production/nebius/applications
         run: |
           tofu validate
 
@@ -622,11 +622,11 @@ jobs:
       - name: Set up OpenTofu
         uses: opentofu/setup-opentofu@a1320f892987e89d278cc92dc5adc984fb93aca4 # v2.0.2
       - name: Initialize OpenTofu
-        working-directory: infrastructure/opentofu/environments/production/nebius/general
+        working-directory: ai-infrastructure/opentofu/environments/production/nebius/general
         run: |
           tofu init -backend=false
       - name: Static type check OpenTofu
-        working-directory: infrastructure/opentofu/environments/production/nebius/general
+        working-directory: ai-infrastructure/opentofu/environments/production/nebius/general
         run: |
           tofu validate
 
@@ -641,11 +641,11 @@ jobs:
       - name: Set up OpenTofu
         uses: opentofu/setup-opentofu@a1320f892987e89d278cc92dc5adc984fb93aca4 # v2.0.2
       - name: Initialize OpenTofu
-        working-directory: infrastructure/opentofu/environments/production/nebius/kubernetes
+        working-directory: ai-infrastructure/opentofu/environments/production/nebius/kubernetes
         run: |
           tofu init -backend=false
       - name: Static type check OpenTofu
-        working-directory: infrastructure/opentofu/environments/production/nebius/kubernetes
+        working-directory: ai-infrastructure/opentofu/environments/production/nebius/kubernetes
         run: |
           tofu validate
 
@@ -660,11 +660,11 @@ jobs:
       - name: Set up OpenTofu
         uses: opentofu/setup-opentofu@a1320f892987e89d278cc92dc5adc984fb93aca4 # v2.0.2
       - name: Initialize OpenTofu
-        working-directory: infrastructure/opentofu/environments/production/nebius/network
+        working-directory: ai-infrastructure/opentofu/environments/production/nebius/network
         run: |
           tofu init -backend=false
       - name: Static type check OpenTofu
-        working-directory: infrastructure/opentofu/environments/production/nebius/network
+        working-directory: ai-infrastructure/opentofu/environments/production/nebius/network
         run: |
           tofu validate
 
@@ -679,11 +679,11 @@ jobs:
       - name: Set up OpenTofu
         uses: opentofu/setup-opentofu@a1320f892987e89d278cc92dc5adc984fb93aca4 # v2.0.2
       - name: Initialize OpenTofu
-        working-directory: infrastructure/opentofu/environments/production/nebius/storage
+        working-directory: ai-infrastructure/opentofu/environments/production/nebius/storage
         run: |
           tofu init -backend=false
       - name: Static type check OpenTofu
-        working-directory: infrastructure/opentofu/environments/production/nebius/storage
+        working-directory: ai-infrastructure/opentofu/environments/production/nebius/storage
         run: |
           tofu validate
 
@@ -698,11 +698,11 @@ jobs:
       - name: Set up OpenTofu
         uses: opentofu/setup-opentofu@a1320f892987e89d278cc92dc5adc984fb93aca4 # v2.0.2
       - name: Initialize OpenTofu
-        working-directory: infrastructure/opentofu/environments/production/posthog
+        working-directory: ai-infrastructure/opentofu/environments/production/posthog
         run: |
           tofu init -backend=false
       - name: Static type check OpenTofu
-        working-directory: infrastructure/opentofu/environments/production/posthog
+        working-directory: ai-infrastructure/opentofu/environments/production/posthog
         run: |
           tofu validate
 
@@ -717,11 +717,11 @@ jobs:
       - name: Set up OpenTofu
         uses: opentofu/setup-opentofu@a1320f892987e89d278cc92dc5adc984fb93aca4 # v2.0.2
       - name: Initialize OpenTofu
-        working-directory: infrastructure/opentofu/environments/production/sentry
+        working-directory: ai-infrastructure/opentofu/environments/production/sentry
         run: |
           tofu init -backend=false
       - name: Static type check OpenTofu
-        working-directory: infrastructure/opentofu/environments/production/sentry
+        working-directory: ai-infrastructure/opentofu/environments/production/sentry
         run: |
           tofu validate
 
@@ -736,11 +736,11 @@ jobs:
       - name: Set up OpenTofu
         uses: opentofu/setup-opentofu@a1320f892987e89d278cc92dc5adc984fb93aca4 # v2.0.2
       - name: Initialize OpenTofu
-        working-directory: infrastructure/opentofu/environments/production/snowflake/account
+        working-directory: ai-infrastructure/opentofu/environments/production/snowflake/account
         run: |
           tofu init -backend=false
       - name: Static type check OpenTofu
-        working-directory: infrastructure/opentofu/environments/production/snowflake/account
+        working-directory: ai-infrastructure/opentofu/environments/production/snowflake/account
         run: |
           tofu validate
 
@@ -755,11 +755,11 @@ jobs:
       - name: Set up OpenTofu
         uses: opentofu/setup-opentofu@a1320f892987e89d278cc92dc5adc984fb93aca4 # v2.0.2
       - name: Initialize OpenTofu
-        working-directory: infrastructure/opentofu/environments/production/snowflake/general
+        working-directory: ai-infrastructure/opentofu/environments/production/snowflake/general
         run: |
           tofu init -backend=false
       - name: Static type check OpenTofu
-        working-directory: infrastructure/opentofu/environments/production/snowflake/general
+        working-directory: ai-infrastructure/opentofu/environments/production/snowflake/general
         run: |
           tofu validate
 
@@ -774,11 +774,11 @@ jobs:
       - name: Set up OpenTofu
         uses: opentofu/setup-opentofu@a1320f892987e89d278cc92dc5adc984fb93aca4 # v2.0.2
       - name: Initialize OpenTofu
-        working-directory: infrastructure/opentofu/environments/production/snowflake/storage
+        working-directory: ai-infrastructure/opentofu/environments/production/snowflake/storage
         run: |
           tofu init -backend=false
       - name: Static type check OpenTofu
-        working-directory: infrastructure/opentofu/environments/production/snowflake/storage
+        working-directory: ai-infrastructure/opentofu/environments/production/snowflake/storage
         run: |
           tofu validate
 
@@ -793,11 +793,11 @@ jobs:
       - name: Set up OpenTofu
         uses: opentofu/setup-opentofu@a1320f892987e89d278cc92dc5adc984fb93aca4 # v2.0.2
       - name: Initialize OpenTofu
-        working-directory: infrastructure/opentofu/environments/production/trino-gateway
+        working-directory: ai-infrastructure/opentofu/environments/production/trino-gateway
         run: |
           tofu init -backend=false
       - name: Static type check OpenTofu
-        working-directory: infrastructure/opentofu/environments/production/trino-gateway
+        working-directory: ai-infrastructure/opentofu/environments/production/trino-gateway
         run: |
           tofu validate
 
@@ -812,11 +812,11 @@ jobs:
       - name: Set up OpenTofu
         uses: opentofu/setup-opentofu@a1320f892987e89d278cc92dc5adc984fb93aca4 # v2.0.2
       - name: Initialize OpenTofu
-        working-directory: infrastructure/opentofu/environments/production/zitadel
+        working-directory: ai-infrastructure/opentofu/environments/production/zitadel
         run: |
           tofu init -backend=false
       - name: Static type check OpenTofu
-        working-directory: infrastructure/opentofu/environments/production/zitadel
+        working-directory: ai-infrastructure/opentofu/environments/production/zitadel
         run: |
           tofu validate
 

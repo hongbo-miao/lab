@@ -159,14 +159,14 @@ sqruff-list-dialects:
 
 # Lint
 lint-ansible:
-    cd infrastructure/ansible && just lint-ansible
+    cd ai-infrastructure/ansible && just lint-ansible
 
 lint-c-cpp-cpplint:
-    uv run poe lint-c-cpp-cpplint --repository=compiler-infrastructure/llvm --extensions=cpp,hpp --recursive compiler-infrastructure/llvm
+    uv run poe lint-c-cpp-cpplint --repository=high-performance-computing/compiler-infrastructure/llvm --extensions=cpp,hpp --recursive high-performance-computing/compiler-infrastructure/llvm
     uv run poe lint-c-cpp-cpplint --repository=multimodal-data-platform/data-processing/kafka/kafka-client/kafka-c/avro-producer --extensions=c,h --recursive multimodal-data-platform/data-processing/kafka/kafka-client/kafka-c/avro-producer
     uv run poe lint-c-cpp-cpplint --repository=embedded-system/asterios/led-blinker --extensions=c,h --recursive embedded-system/asterios/led-blinker
     uv run poe lint-c-cpp-cpplint --repository=embedded-system/freertos --extensions=ino --recursive embedded-system/freertos
-    uv run poe lint-c-cpp-cpplint --repository=matlab/call-c-function-in-matlab --extensions=c,h --recursive matlab/call-c-function-in-matlab
+    uv run poe lint-c-cpp-cpplint --repository=scientific-computing/matlab/call-c-function-in-matlab --extensions=c,h --recursive scientific-computing/matlab/call-c-function-in-matlab
     uv run poe lint-c-cpp-cpplint --repository=high-performance-computing/parallel-computing/cuda --extensions=cu,cuh --recursive high-performance-computing/parallel-computing/cuda
     uv run poe lint-c-cpp-cpplint --repository=high-performance-computing/parallel-computing/nsight --extensions=cu,cuh --recursive high-performance-computing/parallel-computing/nsight
     uv run poe lint-c-cpp-cpplint --repository=security/reverse-engineering/hello-c --extensions=c,h --recursive security/reverse-engineering/hello-c
@@ -447,9 +447,9 @@ lint-solidity-fix:
     pnpm run lint-solidity-fix
 
 lint-sql:
-    uv run poe lint-sql --dialect=athena cloud-platform/aws/amazon-athena/queries
-    uv run poe lint-sql --dialect=bigquery cloud-platform/google-cloud/bigquery/bigquery-ml/detect_sales_anomalies
-    uv run poe lint-sql --dialect=bigquery cloud-platform/google-cloud/bigquery/bigquery-ml/predict_taxi_fare
+    uv run poe lint-sql --dialect=athena ai-infrastructure/cloud-platform/aws/amazon-athena/queries
+    uv run poe lint-sql --dialect=bigquery ai-infrastructure/cloud-platform/google-cloud/bigquery/bigquery-ml/detect_sales_anomalies
+    uv run poe lint-sql --dialect=bigquery ai-infrastructure/cloud-platform/google-cloud/bigquery/bigquery-ml/predict_taxi_fare
     uv run poe lint-sql --dialect=clickhouse multimodal-data-platform/data-storage/clickhouse/cpu_metrics
     uv run poe lint-sql --dialect=postgres api/api-rust/migrations
     uv run poe lint-sql --dialect=postgres api/hasura-graphql-engine/migrations
@@ -466,9 +466,9 @@ lint-sql:
     uv run poe lint-sql --dialect=tsql multimodal-data-platform/data-storage/microsoft-sql-server/queries
 
 lint-sql-fix:
-    uv run poe lint-sql-fix --dialect=athena cloud-platform/aws/amazon-athena/queries
-    uv run poe lint-sql-fix --dialect=bigquery cloud-platform/google-cloud/bigquery/bigquery-ml/detect_sales_anomalies
-    uv run poe lint-sql-fix --dialect=bigquery cloud-platform/google-cloud/bigquery/bigquery-ml/predict_taxi_fare
+    uv run poe lint-sql-fix --dialect=athena ai-infrastructure/cloud-platform/aws/amazon-athena/queries
+    uv run poe lint-sql-fix --dialect=bigquery ai-infrastructure/cloud-platform/google-cloud/bigquery/bigquery-ml/detect_sales_anomalies
+    uv run poe lint-sql-fix --dialect=bigquery ai-infrastructure/cloud-platform/google-cloud/bigquery/bigquery-ml/predict_taxi_fare
     uv run poe lint-sql-fix --dialect=clickhouse multimodal-data-platform/data-storage/clickhouse/cpu_metrics
     uv run poe lint-sql-fix --dialect=postgres api/api-rust/migrations
     uv run poe lint-sql-fix --dialect=postgres api/hasura-graphql-engine/migrations
@@ -491,10 +491,10 @@ lint-opentofu-fix:
     tofu fmt -recursive
 
 lint-packer:
-    cd infrastructure/packer/nebius-ubuntu && just lint-packer
+    cd ai-infrastructure/packer/nebius-ubuntu && just lint-packer
 
 lint-packer-fix:
-    cd infrastructure/packer/nebius-ubuntu && just lint-packer-fix
+    cd ai-infrastructure/packer/nebius-ubuntu && just lint-packer-fix
 
 lint-swift-format:
     cd mobile/mobile-ios && just lint-swift-format
@@ -534,28 +534,28 @@ lint-yaml:
 
 # Static type check
 static-type-check-opentofu:
-    cd infrastructure/opentofu/environments/production/airbyte && just static-type-check-opentofu
-    cd infrastructure/opentofu/environments/production/argo-cd && just static-type-check-opentofu
-    cd infrastructure/opentofu/environments/production/aws/general && just static-type-check-opentofu
-    cd infrastructure/opentofu/environments/production/aws/kubernetes && just static-type-check-opentofu
-    cd infrastructure/opentofu/environments/production/aws/network && just static-type-check-opentofu
-    cd infrastructure/opentofu/environments/production/aws/storage && just static-type-check-opentofu
-    cd infrastructure/opentofu/environments/production/cloudflare && just static-type-check-opentofu
-    cd infrastructure/opentofu/environments/production/github && just static-type-check-opentofu
-    cd infrastructure/opentofu/environments/production/grafana && just static-type-check-opentofu
-    cd infrastructure/opentofu/environments/production/grafana-cloud && just static-type-check-opentofu
-    cd infrastructure/opentofu/environments/production/harbor && just static-type-check-opentofu
-    cd infrastructure/opentofu/environments/production/nebius/applications && just static-type-check-opentofu
-    cd infrastructure/opentofu/environments/production/nebius/general && just static-type-check-opentofu
-    cd infrastructure/opentofu/environments/production/nebius/kubernetes && just static-type-check-opentofu
-    cd infrastructure/opentofu/environments/production/nebius/network && just static-type-check-opentofu
-    cd infrastructure/opentofu/environments/production/nebius/storage && just static-type-check-opentofu
-    cd infrastructure/opentofu/environments/production/posthog && just static-type-check-opentofu
-    cd infrastructure/opentofu/environments/production/sentry && just static-type-check-opentofu
-    cd infrastructure/opentofu/environments/production/snowflake/account && just static-type-check-opentofu
-    cd infrastructure/opentofu/environments/production/snowflake/general && just static-type-check-opentofu
-    cd infrastructure/opentofu/environments/production/snowflake/storage && just static-type-check-opentofu
-    cd infrastructure/opentofu/environments/production/trino-gateway && just static-type-check-opentofu
+    cd ai-infrastructure/opentofu/environments/production/airbyte && just static-type-check-opentofu
+    cd ai-infrastructure/opentofu/environments/production/argo-cd && just static-type-check-opentofu
+    cd ai-infrastructure/opentofu/environments/production/aws/general && just static-type-check-opentofu
+    cd ai-infrastructure/opentofu/environments/production/aws/kubernetes && just static-type-check-opentofu
+    cd ai-infrastructure/opentofu/environments/production/aws/network && just static-type-check-opentofu
+    cd ai-infrastructure/opentofu/environments/production/aws/storage && just static-type-check-opentofu
+    cd ai-infrastructure/opentofu/environments/production/cloudflare && just static-type-check-opentofu
+    cd ai-infrastructure/opentofu/environments/production/github && just static-type-check-opentofu
+    cd ai-infrastructure/opentofu/environments/production/grafana && just static-type-check-opentofu
+    cd ai-infrastructure/opentofu/environments/production/grafana-cloud && just static-type-check-opentofu
+    cd ai-infrastructure/opentofu/environments/production/harbor && just static-type-check-opentofu
+    cd ai-infrastructure/opentofu/environments/production/nebius/applications && just static-type-check-opentofu
+    cd ai-infrastructure/opentofu/environments/production/nebius/general && just static-type-check-opentofu
+    cd ai-infrastructure/opentofu/environments/production/nebius/kubernetes && just static-type-check-opentofu
+    cd ai-infrastructure/opentofu/environments/production/nebius/network && just static-type-check-opentofu
+    cd ai-infrastructure/opentofu/environments/production/nebius/storage && just static-type-check-opentofu
+    cd ai-infrastructure/opentofu/environments/production/posthog && just static-type-check-opentofu
+    cd ai-infrastructure/opentofu/environments/production/sentry && just static-type-check-opentofu
+    cd ai-infrastructure/opentofu/environments/production/snowflake/account && just static-type-check-opentofu
+    cd ai-infrastructure/opentofu/environments/production/snowflake/general && just static-type-check-opentofu
+    cd ai-infrastructure/opentofu/environments/production/snowflake/storage && just static-type-check-opentofu
+    cd ai-infrastructure/opentofu/environments/production/trino-gateway && just static-type-check-opentofu
 
 static-type-check-python:
     uv run poe static-type-check-python --project=aerospace/flightradar24
@@ -576,8 +576,8 @@ static-type-check-python:
     uv run poe static-type-check-python --project=ai-infrastructure/ray/applications/calculate
     uv run poe static-type-check-python --project=ai-infrastructure/ray/applications/process-flight-data
     uv run poe static-type-check-python --project=ai-infrastructure/ray/hm-ray
-    uv run poe static-type-check-python --project=cloud-platform/aws/amazon-sagemaker/pytorch-mnist
-    uv run poe static-type-check-python --project=cloud-platform/aws/aws-parallelcluster/pcluster
+    uv run poe static-type-check-python --project=ai-infrastructure/cloud-platform/aws/amazon-sagemaker/pytorch-mnist
+    uv run poe static-type-check-python --project=ai-infrastructure/cloud-platform/aws/aws-parallelcluster/pcluster
     uv run poe static-type-check-python --project=computer-vision/anyup
     uv run poe static-type-check-python --project=computer-vision/gaussian-splatting
     uv run poe static-type-check-python --project=computer-vision/hm-open3d
@@ -747,7 +747,7 @@ static-type-check-python:
     uv run poe static-type-check-python --project=scientific-computing/hm-sunpy
     uv run poe static-type-check-python --project=scientific-computing/surrogate-model
     uv run poe static-type-check-python --project=security/hm-opal-client
-    uv run poe static-type-check-python --project=small-language-model/gemma
+    uv run poe static-type-check-python --project=large-language-model/small-language-model/gemma
     uv run poe static-type-check-python --project=large-language-model/architecture/state-space-model/mamba2
     uv run poe static-type-check-python --project=system-tool/bazel/apps/guest-list
     uv run poe static-type-check-python --project=system-tool/bazel/libs/guest-schema/python

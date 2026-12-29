@@ -29,7 +29,7 @@ jobs:
     defaults:
       run:
         shell: bash
-        working-directory: infrastructure/opentofu/environments/production/cloudflare
+        working-directory: ai-infrastructure/opentofu/environments/production/cloudflare
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -93,7 +93,7 @@ jobs:
     defaults:
       run:
         shell: bash
-        working-directory: infrastructure/opentofu/environments/production/github
+        working-directory: ai-infrastructure/opentofu/environments/production/github
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -157,7 +157,7 @@ jobs:
     defaults:
       run:
         shell: bash
-        working-directory: infrastructure/opentofu/environments/production/grafana-cloud
+        working-directory: ai-infrastructure/opentofu/environments/production/grafana-cloud
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -222,7 +222,7 @@ jobs:
     defaults:
       run:
         shell: bash
-        working-directory: infrastructure/opentofu/environments/production/posthog
+        working-directory: ai-infrastructure/opentofu/environments/production/posthog
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -286,7 +286,7 @@ jobs:
     defaults:
       run:
         shell: bash
-        working-directory: infrastructure/opentofu/environments/production/sentry
+        working-directory: ai-infrastructure/opentofu/environments/production/sentry
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1

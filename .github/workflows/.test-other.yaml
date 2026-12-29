@@ -68,14 +68,14 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: matlab/call-matlab-function-in-python/.python-version
+          python-version-file: scientific-computing/matlab/call-matlab-function-in-python/.python-version
       - name: Install dependencies
-        working-directory: matlab/call-matlab-function-in-python
+        working-directory: scientific-computing/matlab/call-matlab-function-in-python
         run: |
           export LD_LIBRARY_PATH="$(dirname "$(readlink --canonicalize "$(command -v matlab)")")/glnxa64"
           uv sync --locked --dev
       - name: Test
-        working-directory: matlab/call-matlab-function-in-python
+        working-directory: scientific-computing/matlab/call-matlab-function-in-python
         run: |
           export LD_LIBRARY_PATH="$(dirname "$(readlink --canonicalize "$(command -v matlab)")")/glnxa64"
           uv run --locked poe test-coverage
@@ -84,7 +84,7 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: matlab/call-matlab-function-in-python
+          directory: scientific-computing/matlab/call-matlab-function-in-python
           flags: ${{ github.job }}
 
   lean-test:

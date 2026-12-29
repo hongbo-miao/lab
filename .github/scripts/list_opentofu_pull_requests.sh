@@ -31,7 +31,7 @@ gh api graphql --paginate \
   jq --raw-output --arg project "$project" --arg module "$module" '
     .data.repository.pullRequests.nodes[]
     | select(any(.files.nodes[]?.path;
-        startswith("infrastructure/opentofu/environments/production/\($project)/")
-        or startswith("infrastructure/opentofu/modules/\($module)/")))
+        startswith("ai-infrastructure/opentofu/environments/production/\($project)/")
+        or startswith("ai-infrastructure/opentofu/modules/\($module)/")))
     | .number' |
   sort --numeric-sort
