@@ -31,10 +31,7 @@ dependencies = [
 ]
 wheels = [
     { url = "https://files.pythonhosted.org/packages/6c/90/b165a96d2c8917f23fbba72a02e97975539b7c388743b1b405d8f45eb64c/ai_edge_litert-2.5.0-cp314-cp314-macosx_12_0_arm64.whl", hash = "sha256:b50642ed899b8e2f7284ac022babe695e6be06b6c14cc2cf835b6471f1624937", size = 11179305, upload-time = "2026-12-17T04:11:38.822Z" },
-    { url = "https://files.pythonhosted.org/packages/d4/dc/4068fe15a470db3ff4a524bcf79e37e6418dfd46012833b6a2cbe368d000/ai_edge_litert-2.5.0-cp314-cp314-manylinux_2_27_aarch64.whl", hash = "sha256:3284a9a8b6936f730c1b7b803c52025660639f08e8150a8a5f1027298155647e", size = 17537253, upload-time = "2026-12-17T04:03:57.729Z" },
     { url = "https://files.pythonhosted.org/packages/16/84/57824dde615cbbf161ad0ccd9c360148c7f3698ae6855b31ac1fb72e98d8/ai_edge_litert-2.5.0-cp314-cp314-manylinux_2_27_x86_64.whl", hash = "sha256:da58ebd084b14d9fdffc0aede7e8a8cb4dc3cf859b2a9996a7b75d89b3d34b98", size = 20433552, upload-time = "2026-12-17T04:03:26.681Z" },
-    { url = "https://files.pythonhosted.org/packages/56/96/1d853fcc648fe2fbcd83b4cd9ba7bb69adc5adfc886f2515bb79a4126e7f/ai_edge_litert-2.5.0-cp314-cp314-win_amd64.whl", hash = "sha256:5f10bf78e3f8e66bc5302e8d904e2328910c4736b07cc1e09caca884b6e31aba", size = 20117461, upload-time = "2026-12-17T07:04:00.257Z" },
-    { url = "https://files.pythonhosted.org/packages/67/40/4a8e89346bdb12fb28799fa9437d55df757f31b1bdbd7780b4ba7d773df2/ai_edge_litert-2.5.0-cp314-cp314-win_arm64.whl", hash = "sha256:a781c3b8de8518381157825a84f5b784950cecae9bb4e4a93e0ce971cd5de958", size = 10570465, upload-time = "2026-12-17T07:04:07.161Z" },
 ]
 
 [package.optional-dependencies]
@@ -1145,28 +1142,6 @@ wheels = [
 ]
 
 [[package]]
-name = "onnx-graphsurgeon"
-version = "0.6.1"
-source = { registry = "https://pypi.org/simple" }
-dependencies = [
-    { name = "ml-dtypes" },
-    { name = "numpy" },
-    { name = "onnx" },
-]
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/35/da/aae4506866bdd18612be95bdd95150714dc14c70ed9d83561b00bc7bd29f/onnx_graphsurgeon-0.6.1-py2.py3-none-any.whl", hash = "sha256:fabc53fc60909dd032cfd889016dd5d4139ab566af4a9039002818f552c73547", size = 59337, upload-time = "2026-04-08T19:29:29.678Z" },
-]
-
-[[package]]
-name = "onnx2tf"
-version = "1.28.8"
-source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/4b/d5/5395094d968387cdd1c9aa977f8cb679aaf6513bbdbe491f08b149c3d8c9/onnx2tf-1.28.8.tar.gz", hash = "sha256:6e51c2de4f7ea5c326a152fa7abfc0b4e4164e10e5b843a7e63501644414e868", size = 361970, upload-time = "2025-12-28T13:42:05.991Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/c3/0b/332cb01941fbbebc76efc965e6ca3118b02672cf443f19c4107d917b7d0a/onnx2tf-1.28.8-py3-none-any.whl", hash = "sha256:a332ae4c8d9c23636c4ccdb3ae1c9537075c0fe8d81b33f031b9bdc7cd36f878", size = 469211, upload-time = "2025-12-28T13:42:04.384Z" },
-]
-
-[[package]]
 name = "onnxruntime"
 version = "1.32.0"
 source = { registry = "https://pypi.org/simple" }
@@ -1654,15 +1629,6 @@ wheels = [
 ]
 
 [[package]]
-name = "sng4onnx"
-version = "2.0.1"
-source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/ff/b2/7ecba71e1639b4e6e17abf52d1f9632c48dd64629e49b9d2524ea6b8ecaa/sng4onnx-2.0.1.tar.gz", hash = "sha256:698269a4315c5e8ae242f5d54df7ecdf1b1b07317b15e0e91257893b473e7409", size = 11630, upload-time = "2026-02-24T12:52:18.815Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/b8/51/3811b2e41946dade6f7c79d015b37d6dcbb867bfcb7551ab844b3f88d4bf/sng4onnx-2.0.1-py3-none-any.whl", hash = "sha256:3bcbdaf79c8c4f107a340802f9562620ac5b3c83b3b8e8d08a553276d754168f", size = 11084, upload-time = "2026-02-24T12:52:17.811Z" },
-]
-
-[[package]]
 name = "sympy"
 version = "1.14.0"
 source = { registry = "https://pypi.org/simple" }
@@ -1716,39 +1682,12 @@ wheels = [
 ]
 
 [[package]]
-name = "tensorstore"
-version = "0.1.87"
-source = { registry = "https://pypi.org/simple" }
-dependencies = [
-    { name = "ml-dtypes", marker = "sys_platform != 'darwin'" },
-    { name = "numpy", marker = "sys_platform != 'darwin'" },
-]
-sdist = { url = "https://files.pythonhosted.org/packages/29/df/0259ce51258d1175d68f505116bb00a40d6406c5647c02925400c90e45db/tensorstore-0.1.87.tar.gz", hash = "sha256:c8c67567de76e0980cac70455661296fe8212f1f48b2d9f1d311e118a13e2ed9", size = 7635730, upload-time = "2026-11-26T00:43:26.02Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/d0/03/e6e2f6c9f4e0e703f5c0cac668196eaa2cdc82fb2a9596902ecc541e4756/tensorstore-0.1.87-cp314-cp314-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:3208eeb128f8ddf25700321c00d43ba46b71ef8870c1090f6fe8a5b812bad60e", size = 20223743, upload-time = "2026-11-26T00:42:46.341Z" },
-    { url = "https://files.pythonhosted.org/packages/f2/04/a6575a480d533bf2277d433fcd77dd4ab6f4ee3d3ca96f03c237b5da56ae/tensorstore-0.1.87-cp314-cp314-win_amd64.whl", hash = "sha256:f38b86ee67f3fd74cef254ebcba409c31c2846059a8120988782779cc67d01ee", size = 14834694, upload-time = "2026-11-26T00:42:50.626Z" },
-    { url = "https://files.pythonhosted.org/packages/3a/e9/a02004c4b85cea03b29c8dacf68b0eddb67bd6fa4f6820f864dc5190d322/tensorstore-0.1.87-cp314-cp314t-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:86ac3d38c1a99fe79591cccdcfe92305cb6f6ba561894a3864ff46ed54bd51cd", size = 20239321, upload-time = "2026-11-26T00:42:58.057Z" },
-]
-
-[[package]]
 name = "termcolor"
 version = "3.4.0"
 source = { registry = "https://pypi.org/simple" }
 sdist = { url = "https://files.pythonhosted.org/packages/ec/5c/8e81131dd555c64be29dd764533d6ad6ea716416f0c8818bf11d2ab87516/termcolor-3.4.0.tar.gz", hash = "sha256:06089fbd67abe6b4b3547771a2119880ddec0da03b2649c4462d2b9a94b05af5", size = 21903, upload-time = "2026-12-06T09:26:45.834Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/af/8c/27924909b4745a90d931978b76d182b9fb3372e5b88dea6f0221e647ab7b/termcolor-3.4.0-py3-none-any.whl", hash = "sha256:eacb73868bc126e423bce347b91a8bbe437851dd2ac6adaf917bfcb087b44d76", size = 11620, upload-time = "2026-12-06T09:26:44.775Z" },
-]
-
-[[package]]
-name = "tf-keras"
-version = "2.22.0"
-source = { registry = "https://pypi.org/simple" }
-dependencies = [
-    { name = "tensorflow" },
-]
-sdist = { url = "https://files.pythonhosted.org/packages/9a/90/df620dec5652c633632bb6f540d61b810a5c16b41be81e89984163b7c958/tf_keras-2.22.0.tar.gz", hash = "sha256:6f7fddb64358ddd7cdd0f68cdfdf7f0882c43fc89857169b2e4220c9ae2f8be2", size = 1257545, upload-time = "2026-12-01T22:48:19.426Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/bb/c6/03c871061ab79cc97541991e3a39a3565560e4cc8326d1b457bd81ccddce/tf_keras-2.22.0-py3-none-any.whl", hash = "sha256:e091d0459e0f1a3bbbd5d596dd245a4fa81e3ab01c15a7d6c0467b76ea52dc22", size = 1697970, upload-time = "2026-12-01T22:48:17.988Z" },
 ]
 
 [[package]]
@@ -1850,9 +1789,6 @@ wheels = [
 name = "tqdm"
 version = "4.70.2"
 source = { registry = "https://pypi.org/simple" }
-dependencies = [
-    { name = "colorama", marker = "sys_platform == 'win32'" },
-]
 sdist = { url = "https://files.pythonhosted.org/packages/68/5d/76f17d96e65e5f163a14e16be5e52e6b86aab549c9fd36a016e731256081/tqdm-4.70.2.tar.gz", hash = "sha256:ade66c02b42aad5b97ae4ac56d6a3811e1bba404be081ae325e95d510f39079c", size = 167685, upload-time = "2026-12-15T20:49:40.688Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/62/3b/1be88874b4a3ba59026e1eb28bf3a1e9b56641162e86cbfd38baeb3282d9/tqdm-4.70.2-py3-none-any.whl", hash = "sha256:5420da0446299e28e4ffacbf567e78f76c304202c830ce2d8333284137ec592e", size = 80326, upload-time = "2026-12-15T20:49:39.306Z" },
@@ -1924,7 +1860,7 @@ wheels = [
 
 [[package]]
 name = "ultralytics"
-version = "8.4.251"
+version = "8.4.252"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "numpy" },
@@ -1938,28 +1874,22 @@ dependencies = [
     { name = "ultralytics-platform" },
     { name = "ultralytics-thop" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/e7/c7/4a32ade7dcab0e1379317616fc47372d33227c263b5a195bef5181a5a092/ultralytics-8.4.251.tar.gz", hash = "sha256:fc34e6787ff0c0ea9af79a11b13dca6f9c50b6581bd73bbb7251ec7b367b516d", size = 1381221, upload-time = "2026-12-20T20:56:20.108Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/2f/66/b5c533f4d8f0591724afb6d8858181ad7f0189252b445da8cf76b92e123f/ultralytics-8.4.252.tar.gz", hash = "sha256:95d430d3d7139e4341e939a4227388862639efc7328b9b4276e08aa5fd3235f9", size = 1387333, upload-time = "2026-12-21T22:52:59.079Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/f9/57/6ee5defaaa180c3022a1e8695b397e86fbcef7a4fd878295b1ecd0dff3fc/ultralytics-8.4.251-py3-none-any.whl", hash = "sha256:a769f5f15b5f77923f8c03e21585532c0ead069d89fce4c6e726275dde39106e", size = 1523785, upload-time = "2026-12-20T20:56:16.03Z" },
+    { url = "https://files.pythonhosted.org/packages/a8/a1/43fea86c53ec29402544c28b9a85d4bd13f37e1d524b14edaa96945efb08/ultralytics-8.4.252-py3-none-any.whl", hash = "sha256:e89822014e98239918d47315625977eb805de8cc8b188c2aec4b8b88784c144e", size = 1530112, upload-time = "2026-12-21T22:52:54.949Z" },
 ]
 
 [package.optional-dependencies]
 export = [
-    { name = "ai-edge-litert" },
     { name = "h5py", marker = "platform_machine == 'aarch64'" },
     { name = "litert-torch", marker = "(platform_machine == 'x86_64' and sys_platform == 'linux') or sys_platform == 'darwin'" },
     { name = "nncf" },
     { name = "onnx" },
-    { name = "onnx-graphsurgeon" },
-    { name = "onnx2tf" },
     { name = "onnxruntime" },
     { name = "onnxslim" },
     { name = "openvino" },
     { name = "packaging", marker = "platform_machine == 'aarch64' and sys_platform == 'linux'" },
-    { name = "sng4onnx" },
     { name = "tensorflow" },
-    { name = "tensorstore", marker = "platform_machine == 'aarch64'" },
-    { name = "tf-keras" },
 ]
 
 [[package]]
@@ -2077,7 +2007,7 @@ dev = [
 ]
 
 [package.metadata]
-requires-dist = [{ name = "ultralytics", extras = ["export"], specifier = "==8.4.251" }]
+requires-dist = [{ name = "ultralytics", extras = ["export"], specifier = "==8.4.252" }]
 
 [package.metadata.requires-dev]
 dev = [
