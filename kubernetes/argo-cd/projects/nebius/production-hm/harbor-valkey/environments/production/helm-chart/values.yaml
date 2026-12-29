@@ -11,12 +11,13 @@ auth:
       passwordKey: VALKEY_PASSWORD
 replica:
   enabled: true
-  replicas: 2
-  persistence:
-    size: 1Gi
-    storageClass: production-hm-harbor-valkey-storage-class
-    accessModes:
-      - ReadWriteOnce
+  replicas: 3
+persistence:
+  enabled: true
+  size: 1Gi
+  storageClass: production-hm-harbor-valkey-storage-class
+  accessModes:
+    - ReadWriteOnce
 topologySpreadConstraints:
   - maxSkew: 1
     topologyKey: kubernetes.io/hostname
