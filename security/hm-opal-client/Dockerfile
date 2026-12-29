@@ -1,4 +1,4 @@
-FROM docker.io/permitio/opal-client:0.9.9
+FROM docker.io/permitio/opal-client:0.10.0
 USER root
 WORKDIR /opal
 

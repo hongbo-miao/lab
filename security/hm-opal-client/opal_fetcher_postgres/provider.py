@@ -2,7 +2,7 @@
 
 import json
 from types import TracebackType
-from typing import TYPE_CHECKING, Any, ClassVar
+from typing import Any, ClassVar, Self
 
 import asyncpg
 from asyncpg.exceptions import DataError
@@ -13,17 +13,13 @@ from opal_common.logger import logger
 from pydantic import BaseModel, Field
 from tenacity import retry_unless_exception_type, stop, wait
 
-if TYPE_CHECKING:
-    # typing.Self is missing from the Python version in the opal-client image
-    from typing_extensions import Self  # noqa: UP035
-
 
 class PostgresConnectionParams(BaseModel):
     database: str | None = Field(None, description="PostgreSQL database")
     user: str | None = Field(None, description="PostgreSQL user")
     password: str | None = Field(None, description="PostgreSQL password")
     host: str | None = Field(None, description="PostgreSQL host")
-    port: str | None = Field(None, description="PostgreSQL port")
+    port: int | None = Field(None, description="PostgreSQL port")
 
 
 class PostgresFetcherConfig(FetcherConfig):
@@ -62,16 +58,19 @@ class PostgresFetchProvider(BaseFetchProvider):
         self._transaction: Transaction | None = None
 
     def parse_event(self, event: FetchEvent) -> PostgresFetchEvent:
-        return PostgresFetchEvent(**event.dict(exclude={"config"}), config=event.config)
+        return PostgresFetchEvent(
+            **event.model_dump(exclude={"config"}),
+            config=event.config,
+        )
 
-    async def __aenter__(self) -> "Self":
+    async def __aenter__(self) -> Self:
         # self._event: PostgresFetchEvent  # type casting
 
         dsn: str = self._event.url
         connection_params: dict = (
             {}
             if self._event.config.connection_params is None
-            else self._event.config.connection_params.dict(exclude_none=True)
+            else self._event.config.connection_params.model_dump(exclude_none=True)
         )
 
         self._connection = await asyncpg.connect(
