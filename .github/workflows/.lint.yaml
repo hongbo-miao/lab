@@ -743,7 +743,7 @@ jobs:
       - name: Lint JSON
         run: |
           pnpm run lint-json-biome
-          pnpm run lint-json-prettier
+          pnpm run lint-json-oxfmt
 
   lint-justfile:
     name: justfile

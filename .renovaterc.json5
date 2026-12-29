@@ -502,7 +502,6 @@
         'stylelint-config-standard',
         'stylelint-high-performance-animation',
         'stylelint-order',
-        'stylelint-prettier',
       ],
     },
     // Group TanStack-related packages

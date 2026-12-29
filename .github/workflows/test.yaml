@@ -103,6 +103,7 @@ jobs:
             css:
               - '**/*.css'
               - '.node-version'
+              - '.oxfmtrc.json'
               - '.stylelintignore'
               - '.stylelintrc.mjs'
               - 'package.json'
@@ -130,6 +131,7 @@ jobs:
             html:
               - '**/*.html'
               - '.node-version'
+              - 'biome.json'
               - 'package.json'
               - 'pnpm-lock.yaml'
               - 'pnpm-workspace.yaml'

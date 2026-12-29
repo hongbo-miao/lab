@@ -1209,9 +1209,8 @@ Some experiments go beyond what's practical in production. Take what works for y
 - **golangci-lint** - Go linter
 - **Biome** - HTML and JSON linter
 - **ESLint** - JavaScript linter
-- **Oxfmt** - JavaScript formatter
+- **Oxfmt** - JavaScript, JSON and CSS formatter
 - **Oxlint** - JavaScript linter
-- **Prettier** - JSON formatter
 - **Just** - justfile formatter
 - **Ktlint** - Kotlin formatter and linter
 - **detekt** - Kotlin static type checker
