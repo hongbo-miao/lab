@@ -10,9 +10,9 @@ publish = false
 # One Arrow version across the stack: the one the lance crate uses, so the core's schemas are the
 # types lance reads and writes
 [workspace.dependencies]
-arrow-array = "=59.3.3"
-arrow-buffer = "=59.3.3"
-arrow-schema = "=59.3.3"
+arrow-array = "=60.2.0"
+arrow-buffer = "=60.2.0"
+arrow-schema = "=60.2.0"
 lance = { version = "=15.0.0", default-features = false }
 
 [profile.release]
