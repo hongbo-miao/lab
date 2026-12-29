@@ -1207,12 +1207,11 @@ Some experiments go beyond what's practical in production. Take what works for y
 - **zizmor** - GitHub Actions linter
 - **gofmt** - Go formatter
 - **golangci-lint** - Go linter
-- **@html-eslint** - HTML linter
+- **Biome** - HTML and JSON linter
 - **ESLint** - JavaScript linter
 - **Oxfmt** - JavaScript formatter
 - **Oxlint** - JavaScript linter
 - **Prettier** - JSON formatter
-- **@eslint/json** - JSON linter
 - **Just** - justfile formatter
 - **Ktlint** - Kotlin formatter and linter
 - **detekt** - Kotlin static type checker

@@ -213,11 +213,11 @@ lint-html:
 lint-html-fix:
     pnpm run lint-html-fix
 
-lint-json-eslint:
-    pnpm run lint-json-eslint
+lint-json-biome:
+    pnpm run lint-json-biome
 
-lint-json-eslint-fix:
-    pnpm run lint-json-eslint-fix
+lint-json-biome-fix:
+    pnpm run lint-json-biome-fix
 
 lint-json-prettier:
     pnpm run lint-json-prettier

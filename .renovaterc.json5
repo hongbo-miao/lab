@@ -173,9 +173,7 @@
       groupName: 'eslint-related packages',
       matchPackageNames: [
         '@eslint/compat',
-        '@eslint/json',
         '@grafana/eslint-config',
-        '@html-eslint/eslint-plugin',
         '@stylistic/eslint-plugin',
         '@typescript-eslint/eslint-plugin',
         '@typescript-eslint/parser',
