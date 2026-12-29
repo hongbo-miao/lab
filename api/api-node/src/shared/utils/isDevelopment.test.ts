@@ -1,5 +1,5 @@
-import NodeEnv from './NodeEnv.js';
 import isDevelopment from './isDevelopment.js';
+import NodeEnv from './NodeEnv.js';
 
 describe('isDevelopment', () => {
   test('return true for development', () => {

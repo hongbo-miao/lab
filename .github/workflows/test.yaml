@@ -374,6 +374,8 @@ jobs:
               - 'api/api-go/grpc-server/**'
             api-node:
               - 'api/api-node/**'
+              - '.oxfmtrc.json'
+              - 'oxlint.config.ts'
             api-python:
               - 'api/api-python/**'
             api-rust:

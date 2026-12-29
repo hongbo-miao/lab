@@ -1,5 +1,5 @@
-import NodeEnv from './NodeEnv.js';
 import isProduction from './isProduction.js';
+import NodeEnv from './NodeEnv.js';
 
 describe('isProduction', () => {
   test('return true for production', () => {
