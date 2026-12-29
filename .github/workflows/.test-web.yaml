@@ -137,8 +137,10 @@ jobs:
           pnpm run storybook-build
       - name: Visual Test
         working-directory: web/app
+        env:
+          CHROMATIC_PROJECT_TOKEN: ${{ secrets.CHROMATIC_PROJECT_TOKEN }}
         run: |
-          pnpm run storybook-publish --project-token=${{ secrets.CHROMATIC_PROJECT_TOKEN }} --exit-zero-on-changes
+          pnpm run storybook-publish --exit-zero-on-changes
 
   web-server-test:
     name: Web Server | Test
