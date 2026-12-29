@@ -1637,6 +1637,7 @@ jobs:
           REFRESH: ${{ matrix.project != 'github' }}
           GITHUB_TOKEN: ${{ github.token }}
           TF_VAR_cloudflare_api_token: ${{ secrets.CLOUDFLARE_READ_API_TOKEN }}
+          TF_VAR_grafana_cloud_access_policy_token: ${{ secrets.GRAFANA_CLOUD_READ_ACCESS_POLICY_TOKEN }}
           TF_VAR_grafana_cloud_service_account_token: ${{ secrets.GRAFANA_CLOUD_READ_SERVICE_ACCOUNT_TOKEN }}
           TF_VAR_posthog_api_key: ${{ secrets.POSTHOG_READ_SERVICE_ACCOUNT_API_KEY }}
           TF_VAR_sentry_auth_token: ${{ secrets.SENTRY_READ_AUTH_TOKEN }}
