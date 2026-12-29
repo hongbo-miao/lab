@@ -37,7 +37,6 @@ jobs:
         uses: pnpm/setup@731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1 # v3.2.0
         with:
           working-directory: web/app
-          cache: true
           require-lockfile: true
       - name: Test
         working-directory: web/app
@@ -63,7 +62,6 @@ jobs:
         uses: pnpm/setup@731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1 # v3.2.0
         with:
           working-directory: web/playwright
-          cache: true
           require-lockfile: true
       - name: Start Docker Compose
         working-directory: web/server
@@ -101,7 +99,6 @@ jobs:
         uses: pnpm/setup@731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1 # v3.2.0
         with:
           working-directory: web/app
-          cache: true
           require-lockfile: true
       - name: Build
         working-directory: web/app
@@ -128,7 +125,6 @@ jobs:
         uses: pnpm/setup@731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1 # v3.2.0
         with:
           working-directory: web/app
-          cache: true
           require-lockfile: true
       - name: Build
         working-directory: web/app

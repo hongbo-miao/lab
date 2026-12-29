@@ -95,7 +95,6 @@ jobs:
         uses: pnpm/setup@731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1 # v3.2.0
         with:
           working-directory: data-visualization/grafana/panel-plugin
-          cache: true
           require-lockfile: true
       - name: Test
         working-directory: data-visualization/grafana/panel-plugin
@@ -121,7 +120,6 @@ jobs:
         uses: pnpm/setup@731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1 # v3.2.0
         with:
           working-directory: data-visualization/grafana/panel-plugin
-          cache: true
           require-lockfile: true
       - name: Install Playwright browser
         working-directory: data-visualization/grafana/panel-plugin

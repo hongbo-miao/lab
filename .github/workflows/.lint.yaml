@@ -380,7 +380,6 @@ jobs:
       - name: Set up pnpm
         uses: pnpm/setup@731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1 # v3.2.0
         with:
-          cache: true
           require-lockfile: true
       - name: Lint CSS
         run: |
@@ -397,7 +396,6 @@ jobs:
       - name: Set up pnpm
         uses: pnpm/setup@731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1 # v3.2.0
         with:
-          cache: true
           require-lockfile: true
       - name: Lint Docker Compose
         run: |
@@ -572,7 +570,6 @@ jobs:
       - name: Set up pnpm
         uses: pnpm/setup@731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1 # v3.2.0
         with:
-          cache: true
           require-lockfile: true
       - name: Lint GraphQL
         run: |
@@ -589,7 +586,6 @@ jobs:
       - name: Set up pnpm
         uses: pnpm/setup@731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1 # v3.2.0
         with:
-          cache: true
           require-lockfile: true
       - name: Lint HTML
         run: |
@@ -607,7 +603,6 @@ jobs:
         uses: pnpm/setup@731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1 # v3.2.0
         with:
           working-directory: api/api-node
-          cache: true
           require-lockfile: true
       - name: Lint JavaScript
         working-directory: api/api-node
@@ -626,7 +621,6 @@ jobs:
         uses: pnpm/setup@731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1 # v3.2.0
         with:
           working-directory: ethereum
-          cache: true
           require-lockfile: true
       - name: Lint JavaScript
         working-directory: ethereum
@@ -645,7 +639,6 @@ jobs:
         uses: pnpm/setup@731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1 # v3.2.0
         with:
           working-directory: data-visualization/grafana/panel-plugin
-          cache: true
           require-lockfile: true
       - name: Lint JavaScript
         working-directory: data-visualization/grafana/panel-plugin
@@ -664,7 +657,6 @@ jobs:
         uses: pnpm/setup@731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1 # v3.2.0
         with:
           working-directory: video/media-streaming-server/livekit/web
-          cache: true
           require-lockfile: true
       - name: Lint JavaScript
         working-directory: video/media-streaming-server/livekit/web
@@ -683,7 +675,6 @@ jobs:
         uses: pnpm/setup@731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1 # v3.2.0
         with:
           working-directory: mobile/mobile-react-native
-          cache: true
           require-lockfile: true
       - name: Lint JavaScript
         working-directory: mobile/mobile-react-native
@@ -702,7 +693,6 @@ jobs:
         uses: pnpm/setup@731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1 # v3.2.0
         with:
           working-directory: data-processing/pulsar/audio-stream/audio-stream-web
-          cache: true
           require-lockfile: true
       - name: Lint JavaScript
         working-directory: data-processing/pulsar/audio-stream/audio-stream-web
@@ -721,7 +711,6 @@ jobs:
         uses: pnpm/setup@731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1 # v3.2.0
         with:
           working-directory: web/app
-          cache: true
           require-lockfile: true
       - name: Lint JavaScript
         working-directory: web/app
@@ -740,7 +729,6 @@ jobs:
         uses: pnpm/setup@731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1 # v3.2.0
         with:
           working-directory: web/playwright
-          cache: true
           require-lockfile: true
       - name: Lint JavaScript
         working-directory: web/playwright
@@ -758,7 +746,6 @@ jobs:
       - name: Set up pnpm
         uses: pnpm/setup@731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1 # v3.2.0
         with:
-          cache: true
           require-lockfile: true
       - name: Lint JSON
         run: |
@@ -842,7 +829,6 @@ jobs:
       - name: Set up pnpm
         uses: pnpm/setup@731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1 # v3.2.0
         with:
-          cache: true
           require-lockfile: true
       - name: Lint Markdown
         run: |
@@ -883,7 +869,6 @@ jobs:
       - name: Set up pnpm
         uses: pnpm/setup@731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1 # v3.2.0
         with:
-          cache: true
           require-lockfile: true
       - name: Lint natural language
         run: |
@@ -1936,7 +1921,6 @@ jobs:
       - name: Set up pnpm
         uses: pnpm/setup@731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1 # v3.2.0
         with:
-          cache: true
           require-lockfile: true
       - name: Lint Solidity
         run: |
@@ -2084,7 +2068,6 @@ jobs:
       - name: Set up pnpm
         uses: pnpm/setup@731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1 # v3.2.0
         with:
-          cache: true
           require-lockfile: true
       - name: Lint XML
         run: |
