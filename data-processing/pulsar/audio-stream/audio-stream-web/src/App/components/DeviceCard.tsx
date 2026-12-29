@@ -79,11 +79,14 @@ export default function DeviceCard({ deviceId, trackRef, isActive, onSelect }: D
     const track = trackRef.publication?.track as RemoteAudioTrack | undefined;
     if (!track || !canvasRef.current) return;
 
+    const audioContext = getAudioContext();
+
     // Minimize WebRTC jitter buffer
     let statsIntervalId: ReturnType<typeof setInterval> | null = null;
     if (track.mediaStreamTrack) {
       try {
-        const engine = (room as unknown as { engine: { pcManager?: { publisher?: { pc: RTCPeerConnection } } } }).engine;
+        const engine = (room as unknown as { engine: { pcManager?: { publisher?: { pc: RTCPeerConnection } } } })
+          .engine;
         const peerConnection: RTCPeerConnection | undefined = engine?.pcManager?.publisher?.pc;
         if (peerConnection) {
           const receiver = peerConnection.getReceivers().find((r) => r.track.id === track.mediaStreamTrack.id);
@@ -101,27 +104,39 @@ export default function DeviceCard({ deviceId, trackRef, isActive, onSelect }: D
             let prevTotalProcessingDelay = 0;
             statsIntervalId = setInterval(() => {
               setAudioOutputLatencyMs(Math.round((audioContext.outputLatency || audioContext.baseLatency) * 1000));
-              receiver.getStats().then((statsReport) => {
-                statsReport.forEach((report) => {
-                  if (report.type !== 'inbound-rtp') return;
-                  const inbound = report as RTCInboundRtpStreamStats & { jitterBufferDelay?: number; jitterBufferEmittedCount?: number; totalProcessingDelay?: number };
-                  const currentDelay = inbound.jitterBufferDelay ?? 0;
-                  const currentEmittedCount = inbound.jitterBufferEmittedCount ?? 0;
-                  const currentTotalProcessingDelay = inbound.totalProcessingDelay ?? 0;
-                  const deltaDelay = currentDelay - prevJitterBufferDelay;
-                  const deltaEmittedCount = currentEmittedCount - prevJitterBufferEmittedCount;
-                  const deltaTotalProcessingDelay = currentTotalProcessingDelay - prevTotalProcessingDelay;
-                  prevJitterBufferDelay = currentDelay;
-                  prevJitterBufferEmittedCount = currentEmittedCount;
-                  prevTotalProcessingDelay = currentTotalProcessingDelay;
-                  if (deltaEmittedCount > 0) {
-                    setJitterBufferMs(Math.round((deltaDelay / deltaEmittedCount) * 1000));
-                    if (inbound.totalProcessingDelay !== undefined) {
-                      setOpusDecodeMs(Math.max(0, Math.round(((deltaTotalProcessingDelay - deltaDelay) / deltaEmittedCount) * 1000)));
+              receiver
+                .getStats()
+                .then((statsReport) => {
+                  statsReport.forEach((report) => {
+                    if (report.type !== 'inbound-rtp') return;
+                    const inbound = report as RTCInboundRtpStreamStats & {
+                      jitterBufferDelay?: number;
+                      jitterBufferEmittedCount?: number;
+                      totalProcessingDelay?: number;
+                    };
+                    const currentDelay = inbound.jitterBufferDelay ?? 0;
+                    const currentEmittedCount = inbound.jitterBufferEmittedCount ?? 0;
+                    const currentTotalProcessingDelay = inbound.totalProcessingDelay ?? 0;
+                    const deltaDelay = currentDelay - prevJitterBufferDelay;
+                    const deltaEmittedCount = currentEmittedCount - prevJitterBufferEmittedCount;
+                    const deltaTotalProcessingDelay = currentTotalProcessingDelay - prevTotalProcessingDelay;
+                    prevJitterBufferDelay = currentDelay;
+                    prevJitterBufferEmittedCount = currentEmittedCount;
+                    prevTotalProcessingDelay = currentTotalProcessingDelay;
+                    if (deltaEmittedCount > 0) {
+                      setJitterBufferMs(Math.round((deltaDelay / deltaEmittedCount) * 1000));
+                      if (inbound.totalProcessingDelay !== undefined) {
+                        setOpusDecodeMs(
+                          Math.max(
+                            0,
+                            Math.round(((deltaTotalProcessingDelay - deltaDelay) / deltaEmittedCount) * 1000),
+                          ),
+                        );
+                      }
                     }
-                  }
-                });
-              }).catch(() => undefined);
+                  });
+                })
+                .catch(() => undefined);
             }, 1000);
           }
         }
@@ -130,7 +145,6 @@ export default function DeviceCard({ deviceId, trackRef, isActive, onSelect }: D
       }
     }
 
-    const audioContext = getAudioContext();
     const analyser = audioContext.createAnalyser();
     analyser.fftSize = FAST_FOURIER_TRANSFORM_SIZE;
 
@@ -164,7 +178,7 @@ export default function DeviceCard({ deviceId, trackRef, isActive, onSelect }: D
       const sliceWidth = CANVAS_WIDTH / buffer.length;
       let x = 0;
       for (let i = 0; i < buffer.length; i++) {
-        const y = ((buffer[i]! / 128.0) - 1.0) * (CANVAS_HEIGHT / 2) + CANVAS_HEIGHT / 2;
+        const y = (buffer[i]! / 128.0 - 1.0) * (CANVAS_HEIGHT / 2) + CANVAS_HEIGHT / 2;
         if (i === 0) ctx.moveTo(x, y);
         else ctx.lineTo(x, y);
         x += sliceWidth;
@@ -178,7 +192,10 @@ export default function DeviceCard({ deviceId, trackRef, isActive, onSelect }: D
       }
     }
     audioContext.addEventListener('statechange', handleStateChange);
-    audioContext.resume().then(() => drawWaveform()).catch(() => undefined);
+    audioContext
+      .resume()
+      .then(() => drawWaveform())
+      .catch(() => undefined);
 
     return () => {
       if (statsIntervalId !== null) clearInterval(statsIntervalId);
@@ -203,20 +220,28 @@ export default function DeviceCard({ deviceId, trackRef, isActive, onSelect }: D
 
   return (
     <div style={cardStyle} onClick={isActive ? undefined : onSelect}>
-      <div style={{ marginBottom: '4px', fontSize: '12px', display: 'flex', justifyContent: 'space-between', alignItems: 'stretch' }}>
+      <div
+        style={{
+          marginBottom: '4px',
+          fontSize: '12px',
+          display: 'flex',
+          justifyContent: 'space-between',
+          alignItems: 'stretch',
+        }}
+      >
         <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
-          <span style={{ color: isActive ? '#00aa00' : '#aaa' }}>
-            {deviceId}
-          </span>
+          <span style={{ color: isActive ? '#00aa00' : '#aaa' }}>{deviceId}</span>
           {isActive && (
-            <div style={{
-              display: 'inline-flex',
-              flexDirection: 'column',
-              border: `1px solid ${isNoiseCancellationEnabled ? '#00aa00' : '#555'}`,
-              borderRadius: '3px',
-              overflow: 'hidden',
-              alignSelf: 'flex-start',
-            }}>
+            <div
+              style={{
+                display: 'inline-flex',
+                flexDirection: 'column',
+                border: `1px solid ${isNoiseCancellationEnabled ? '#00aa00' : '#555'}`,
+                borderRadius: '3px',
+                overflow: 'hidden',
+                alignSelf: 'flex-start',
+              }}
+            >
               <button
                 onClick={() => setIsNoiseCancellationEnabled((prev) => !prev)}
                 disabled={!isRnnoiseReady}
@@ -236,15 +261,17 @@ export default function DeviceCard({ deviceId, trackRef, isActive, onSelect }: D
                   : 'Noise cancellation: loading…'}
               </button>
               {isRnnoiseReady && (
-                <div style={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: '6px',
-                  padding: '2px 8px',
-                  background: isNoiseCancellationEnabled ? '#004400' : '#1a1a1a',
-                  borderTop: `1px solid ${isNoiseCancellationEnabled ? '#00aa00' : '#555'}`,
-                  opacity: isNoiseCancellationEnabled ? 1 : 0.4,
-                }}>
+                <div
+                  style={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: '6px',
+                    padding: '2px 8px',
+                    background: isNoiseCancellationEnabled ? '#004400' : '#1a1a1a',
+                    borderTop: `1px solid ${isNoiseCancellationEnabled ? '#00aa00' : '#555'}`,
+                    opacity: isNoiseCancellationEnabled ? 1 : 0.4,
+                  }}
+                >
                   <input
                     type="range"
                     min={0}
@@ -255,24 +282,60 @@ export default function DeviceCard({ deviceId, trackRef, isActive, onSelect }: D
                     disabled={!isNoiseCancellationEnabled}
                     style={{ width: '100px', accentColor: '#00aa00' }}
                   />
-                  <span style={{ fontSize: '10px', color: '#888', width: '28px' }}>{Math.round(denoiseStrength * 100)}%</span>
+                  <span style={{ fontSize: '10px', color: '#888', width: '28px' }}>
+                    {Math.round(denoiseStrength * 100)}%
+                  </span>
                 </div>
               )}
             </div>
           )}
         </div>
         {isActive && (
-          <span style={{ color: '#888', display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: '2px', fontSize: '10px' }}>
-            <span title="data channel transit time (floor + variance)">{latencyMs !== null ? `Network transit: ${Math.max(0, Math.round(minRawLatencyRef.current)) + latencyMs}ms` : 'Network transit: —'}</span>
-            <span title="WebRTC receiver jitter buffer delay">{jitterBufferMs !== null ? `WebRTC jitter buffer: ${jitterBufferMs}ms` : 'WebRTC jitter buffer: —'}</span>
-            <span title="Opus decode time (totalProcessingDelay - jitterBufferDelay); only available in Chrome">{opusDecodeMs !== null ? `Opus decode: ${opusDecodeMs}ms` : 'Opus decode: —'}</span>
-            <span title="Web Audio hardware output latency (AudioContext.outputLatency)">{audioOutputLatencyMs !== null ? `Speaker output latency: ${audioOutputLatencyMs}ms` : 'Speaker output latency: —'}</span>
+          <span
+            style={{
+              color: '#888',
+              display: 'flex',
+              flexDirection: 'column',
+              alignItems: 'flex-end',
+              gap: '2px',
+              fontSize: '10px',
+            }}
+          >
+            <span title="data channel transit time (floor + variance)">
+              {latencyMs !== null
+                ? `Network transit: ${Math.max(0, Math.round(minRawLatencyRef.current)) + latencyMs}ms`
+                : 'Network transit: —'}
+            </span>
+            <span title="WebRTC receiver jitter buffer delay">
+              {jitterBufferMs !== null ? `WebRTC jitter buffer: ${jitterBufferMs}ms` : 'WebRTC jitter buffer: —'}
+            </span>
+            <span title="Opus decode time (totalProcessingDelay - jitterBufferDelay); only available in Chrome">
+              {opusDecodeMs !== null ? `Opus decode: ${opusDecodeMs}ms` : 'Opus decode: —'}
+            </span>
+            <span title="Web Audio hardware output latency (AudioContext.outputLatency)">
+              {audioOutputLatencyMs !== null
+                ? `Speaker output latency: ${audioOutputLatencyMs}ms`
+                : 'Speaker output latency: —'}
+            </span>
             <span title="sound travel time from speaker to ear at 1 meter (343 m/s)">{`Sound propagation (1m): ${SOUND_PROPAGATION_MS}ms`}</span>
-            {latencyMs !== null && jitterBufferMs !== null && audioOutputLatencyMs !== null && minRawLatencyRef.current !== Infinity && (
-              <span title="total estimated latency from publish to ear" style={{ color: '#aaa', borderTop: '1px solid #444', paddingTop: '2px', marginTop: '2px' }}>
-                Total: {Math.max(0, Math.round(minRawLatencyRef.current)) + latencyMs + jitterBufferMs + (opusDecodeMs ?? 0) + audioOutputLatencyMs + SOUND_PROPAGATION_MS}ms
-              </span>
-            )}
+            {latencyMs !== null &&
+              jitterBufferMs !== null &&
+              audioOutputLatencyMs !== null &&
+              minRawLatencyRef.current !== Infinity && (
+                <span
+                  title="total estimated latency from publish to ear"
+                  style={{ color: '#aaa', borderTop: '1px solid #444', paddingTop: '2px', marginTop: '2px' }}
+                >
+                  Total:{' '}
+                  {Math.max(0, Math.round(minRawLatencyRef.current)) +
+                    latencyMs +
+                    jitterBufferMs +
+                    (opusDecodeMs ?? 0) +
+                    audioOutputLatencyMs +
+                    SOUND_PROPAGATION_MS}
+                  ms
+                </span>
+              )}
           </span>
         )}
       </div>
@@ -286,7 +349,9 @@ export default function DeviceCard({ deviceId, trackRef, isActive, onSelect }: D
           />
           <div style={{ maxHeight: '1000px', overflowY: 'auto', fontSize: '11px', color: '#aaa', marginTop: '4px' }}>
             {transcriptLines.map((line, index) => (
-              <div key={index} style={{ marginBottom: '8px' }}>{line}</div>
+              <div key={index} style={{ marginBottom: '8px' }}>
+                {line}
+              </div>
             ))}
             {interimText && (
               <div style={{ color: '#555', fontStyle: 'italic', marginBottom: '8px' }}>{interimText}</div>

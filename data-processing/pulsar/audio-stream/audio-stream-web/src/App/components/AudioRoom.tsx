@@ -45,18 +45,14 @@ function TrackGrid() {
   }
 
   const trackByDeviceId = new Map(
-    tracks.map((trackRef) => [
-      trackRef.publication.trackName?.replace(/^audio-/, '') ?? 'unknown',
-      trackRef,
-    ])
+    tracks.map((trackRef) => [trackRef.publication.trackName?.replace(/^audio-/, '') ?? 'unknown', trackRef]),
   );
   const uniqueTracks = [...trackByDeviceId.values()];
 
   return (
     <div style={{ display: 'flex', flexWrap: 'wrap', gap: '16px' }}>
       {uniqueTracks.map((trackRef) => {
-        const deviceId =
-          trackRef.publication.trackName?.replace(/^audio-/, '') ?? 'unknown';
+        const deviceId = trackRef.publication.trackName?.replace(/^audio-/, '') ?? 'unknown';
         return (
           <DeviceCard
             key={trackRef.publication.trackSid}
