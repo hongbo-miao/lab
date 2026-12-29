@@ -30,6 +30,8 @@
 **/package-lock.json
 **/package.json
 **/plugins.sbt
+**/pnpm-lock.yaml
+**/pnpm-workspace.yaml
 **/pom.xml
 **/pyproject.toml
 **/requirements.txt
