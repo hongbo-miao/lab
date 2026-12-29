@@ -659,10 +659,10 @@ jobs:
       - name: Set up pnpm
         uses: pnpm/setup@731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1 # v3.2.0
         with:
-          working-directory: video/media-streaming-server/livekit/web
+          working-directory: media-streaming/livekit/web
           require-lockfile: true
       - name: Lint JavaScript
-        working-directory: video/media-streaming-server/livekit/web
+        working-directory: media-streaming/livekit/web
         run: |
           pnpm run lint-javascript
 
@@ -1154,13 +1154,13 @@ jobs:
         with:
           cache: true
           cache-save-if: ${{ github.ref == 'refs/heads/main' }}
-          rust-src-dir: audio/inverse-text-normalization/hm-text-processing-rs
+          rust-src-dir: voice-ai/inverse-text-normalization/hm-text-processing-rs
       - name: Lint Rust (rustfmt)
-        working-directory: audio/inverse-text-normalization/hm-text-processing-rs
+        working-directory: voice-ai/inverse-text-normalization/hm-text-processing-rs
         run: |
           cargo fmt --all  -- --check
       - name: Lint Rust (Clippy)
-        working-directory: audio/inverse-text-normalization/hm-text-processing-rs
+        working-directory: voice-ai/inverse-text-normalization/hm-text-processing-rs
         run: |
           cargo clippy --locked
 
@@ -1492,13 +1492,13 @@ jobs:
         with:
           cache: true
           cache-save-if: ${{ github.ref == 'refs/heads/main' }}
-          rust-src-dir: video/media-streaming-server/livekit/multimedia-publisher
+          rust-src-dir: media-streaming/livekit/multimedia-publisher
       - name: Lint Rust (rustfmt)
-        working-directory: video/media-streaming-server/livekit/multimedia-publisher
+        working-directory: media-streaming/livekit/multimedia-publisher
         run: |
           cargo fmt --all -- --check
       - name: Lint Rust (Clippy)
-        working-directory: video/media-streaming-server/livekit/multimedia-publisher
+        working-directory: media-streaming/livekit/multimedia-publisher
         run: |
           cargo clippy --locked
 

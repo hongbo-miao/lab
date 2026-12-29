@@ -75,13 +75,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: audio/voice-activity-detection/webrtc-vad/.python-version
+          python-version-file: voice-ai/voice-activity-detection/webrtc-vad/.python-version
       - name: Install dependencies
-        working-directory: audio/voice-activity-detection/webrtc-vad
+        working-directory: voice-ai/voice-activity-detection/webrtc-vad
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: audio/voice-activity-detection/webrtc-vad
+        working-directory: voice-ai/voice-activity-detection/webrtc-vad
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -89,7 +89,7 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: audio/voice-activity-detection/webrtc-vad
+          directory: voice-ai/voice-activity-detection/webrtc-vad
           flags: ${{ github.job }}
 
   rnnoise-vad-test:
@@ -108,13 +108,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: audio/voice-activity-detection/rnnoise-vad/.python-version
+          python-version-file: voice-ai/voice-activity-detection/rnnoise-vad/.python-version
       - name: Install dependencies
-        working-directory: audio/voice-activity-detection/rnnoise-vad
+        working-directory: voice-ai/voice-activity-detection/rnnoise-vad
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: audio/voice-activity-detection/rnnoise-vad
+        working-directory: voice-ai/voice-activity-detection/rnnoise-vad
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -122,7 +122,7 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: audio/voice-activity-detection/rnnoise-vad
+          directory: voice-ai/voice-activity-detection/rnnoise-vad
           flags: ${{ github.job }}
 
   silero-vad-test:
@@ -141,13 +141,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: audio/voice-activity-detection/hm-silero-vad/.python-version
+          python-version-file: voice-ai/voice-activity-detection/hm-silero-vad/.python-version
       - name: Install dependencies
-        working-directory: audio/voice-activity-detection/hm-silero-vad
+        working-directory: voice-ai/voice-activity-detection/hm-silero-vad
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: audio/voice-activity-detection/hm-silero-vad
+        working-directory: voice-ai/voice-activity-detection/hm-silero-vad
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -155,7 +155,7 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: audio/voice-activity-detection/hm-silero-vad
+          directory: voice-ai/voice-activity-detection/hm-silero-vad
           flags: ${{ github.job }}
 
   diart-test:
@@ -174,13 +174,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: audio/speaker-diarization/hm-diart/.python-version
+          python-version-file: voice-ai/speaker-diarization/hm-diart/.python-version
       - name: Install dependencies
-        working-directory: audio/speaker-diarization/hm-diart
+        working-directory: voice-ai/speaker-diarization/hm-diart
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: audio/speaker-diarization/hm-diart
+        working-directory: voice-ai/speaker-diarization/hm-diart
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -188,7 +188,7 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: audio/speaker-diarization/hm-diart
+          directory: voice-ai/speaker-diarization/hm-diart
           flags: ${{ github.job }}
 
   streaming-sortformer-diarizer-test:
@@ -210,13 +210,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: audio/speaker-diarization/streaming-sortformer-diarizer/.python-version
+          python-version-file: voice-ai/speaker-diarization/streaming-sortformer-diarizer/.python-version
       - name: Install dependencies
-        working-directory: audio/speaker-diarization/streaming-sortformer-diarizer
+        working-directory: voice-ai/speaker-diarization/streaming-sortformer-diarizer
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: audio/speaker-diarization/streaming-sortformer-diarizer
+        working-directory: voice-ai/speaker-diarization/streaming-sortformer-diarizer
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -224,7 +224,7 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: audio/speaker-diarization/streaming-sortformer-diarizer
+          directory: voice-ai/speaker-diarization/streaming-sortformer-diarizer
           flags: ${{ github.job }}
 
   librosa-test:
@@ -243,13 +243,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: audio/audio-signal-analysis/hm-librosa/.python-version
+          python-version-file: voice-ai/audio-signal-analysis/hm-librosa/.python-version
       - name: Install dependencies
-        working-directory: audio/audio-signal-analysis/hm-librosa
+        working-directory: voice-ai/audio-signal-analysis/hm-librosa
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: audio/audio-signal-analysis/hm-librosa
+        working-directory: voice-ai/audio-signal-analysis/hm-librosa
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -257,7 +257,7 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: audio/audio-signal-analysis/hm-librosa
+          directory: voice-ai/audio-signal-analysis/hm-librosa
           flags: ${{ github.job }}
 
   torchaudio-squim-test:
@@ -276,13 +276,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: audio/speech-quality-assessment/torchaudio-squim/.python-version
+          python-version-file: voice-ai/speech-quality-assessment/torchaudio-squim/.python-version
       - name: Install dependencies
-        working-directory: audio/speech-quality-assessment/torchaudio-squim
+        working-directory: voice-ai/speech-quality-assessment/torchaudio-squim
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: audio/speech-quality-assessment/torchaudio-squim
+        working-directory: voice-ai/speech-quality-assessment/torchaudio-squim
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -290,7 +290,7 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: audio/speech-quality-assessment/torchaudio-squim
+          directory: voice-ai/speech-quality-assessment/torchaudio-squim
           flags: ${{ github.job }}
 
   faster-whisper-test:
@@ -309,13 +309,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: audio/automatic-speech-recognition-inference/hm-faster-whisper/.python-version
+          python-version-file: voice-ai/automatic-speech-recognition-inference/hm-faster-whisper/.python-version
       - name: Install dependencies
-        working-directory: audio/automatic-speech-recognition-inference/hm-faster-whisper
+        working-directory: voice-ai/automatic-speech-recognition-inference/hm-faster-whisper
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: audio/automatic-speech-recognition-inference/hm-faster-whisper
+        working-directory: voice-ai/automatic-speech-recognition-inference/hm-faster-whisper
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -323,7 +323,7 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: audio/automatic-speech-recognition-inference/hm-faster-whisper
+          directory: voice-ai/automatic-speech-recognition-inference/hm-faster-whisper
           flags: ${{ github.job }}
 
   whisperx-test:
@@ -342,13 +342,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: audio/automatic-speech-recognition-inference/hm-whisperx/.python-version
+          python-version-file: voice-ai/automatic-speech-recognition-inference/hm-whisperx/.python-version
       - name: Install dependencies
-        working-directory: audio/automatic-speech-recognition-inference/hm-whisperx
+        working-directory: voice-ai/automatic-speech-recognition-inference/hm-whisperx
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: audio/automatic-speech-recognition-inference/hm-whisperx
+        working-directory: voice-ai/automatic-speech-recognition-inference/hm-whisperx
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -356,7 +356,7 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: audio/automatic-speech-recognition-inference/hm-whisperx
+          directory: voice-ai/automatic-speech-recognition-inference/hm-whisperx
           flags: ${{ github.job }}
 
   nvidia-nemo-test:
@@ -378,13 +378,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: audio/automatic-speech-recognition-inference/nvidia-nemo/.python-version
+          python-version-file: voice-ai/automatic-speech-recognition-inference/nvidia-nemo/.python-version
       - name: Install dependencies
-        working-directory: audio/automatic-speech-recognition-inference/nvidia-nemo
+        working-directory: voice-ai/automatic-speech-recognition-inference/nvidia-nemo
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: audio/automatic-speech-recognition-inference/nvidia-nemo
+        working-directory: voice-ai/automatic-speech-recognition-inference/nvidia-nemo
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -392,7 +392,7 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: audio/automatic-speech-recognition-inference/nvidia-nemo
+          directory: voice-ai/automatic-speech-recognition-inference/nvidia-nemo
           flags: ${{ github.job }}
 
   qwen3-asr-test:
@@ -411,13 +411,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: audio/automatic-speech-recognition-inference/qwen3-asr/.python-version
+          python-version-file: voice-ai/automatic-speech-recognition-inference/qwen3-asr/.python-version
       - name: Install dependencies
-        working-directory: audio/automatic-speech-recognition-inference/qwen3-asr
+        working-directory: voice-ai/automatic-speech-recognition-inference/qwen3-asr
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: audio/automatic-speech-recognition-inference/qwen3-asr
+        working-directory: voice-ai/automatic-speech-recognition-inference/qwen3-asr
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -425,7 +425,7 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: audio/automatic-speech-recognition-inference/qwen3-asr
+          directory: voice-ai/automatic-speech-recognition-inference/qwen3-asr
           flags: ${{ github.job }}
 
   jiwer-test:
@@ -444,13 +444,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: audio/automatic-speech-recognition-evaluation/hm-jiwer/.python-version
+          python-version-file: voice-ai/automatic-speech-recognition-evaluation/hm-jiwer/.python-version
       - name: Install dependencies
-        working-directory: audio/automatic-speech-recognition-evaluation/hm-jiwer
+        working-directory: voice-ai/automatic-speech-recognition-evaluation/hm-jiwer
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: audio/automatic-speech-recognition-evaluation/hm-jiwer
+        working-directory: voice-ai/automatic-speech-recognition-evaluation/hm-jiwer
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -458,7 +458,7 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: audio/automatic-speech-recognition-evaluation/hm-jiwer
+          directory: voice-ai/automatic-speech-recognition-evaluation/hm-jiwer
           flags: ${{ github.job }}
 
   text-processing-rs-test:
@@ -474,13 +474,13 @@ jobs:
         with:
           cache: true
           cache-save-if: ${{ github.ref == 'refs/heads/main' }}
-          rust-src-dir: audio/inverse-text-normalization/hm-text-processing-rs
+          rust-src-dir: voice-ai/inverse-text-normalization/hm-text-processing-rs
       - name: Install dependencies
-        working-directory: audio/inverse-text-normalization/hm-text-processing-rs
+        working-directory: voice-ai/inverse-text-normalization/hm-text-processing-rs
         run: |
           cargo build --locked
       - name: Test
-        working-directory: audio/inverse-text-normalization/hm-text-processing-rs
+        working-directory: voice-ai/inverse-text-normalization/hm-text-processing-rs
         run: |
           cargo test --all-features
 
@@ -500,13 +500,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: audio/automatic-speech-recognition-fine-tuning/fine-tune-whisper/.python-version
+          python-version-file: voice-ai/automatic-speech-recognition-fine-tuning/fine-tune-whisper/.python-version
       - name: Install dependencies
-        working-directory: audio/automatic-speech-recognition-fine-tuning/fine-tune-whisper
+        working-directory: voice-ai/automatic-speech-recognition-fine-tuning/fine-tune-whisper
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: audio/automatic-speech-recognition-fine-tuning/fine-tune-whisper
+        working-directory: voice-ai/automatic-speech-recognition-fine-tuning/fine-tune-whisper
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -514,7 +514,7 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: audio/automatic-speech-recognition-fine-tuning/fine-tune-whisper
+          directory: voice-ai/automatic-speech-recognition-fine-tuning/fine-tune-whisper
           flags: ${{ github.job }}
 
   multimedia-publisher-test:
@@ -542,12 +542,12 @@ jobs:
         with:
           cache: true
           cache-save-if: ${{ github.ref == 'refs/heads/main' }}
-          rust-src-dir: video/media-streaming-server/livekit/multimedia-publisher
+          rust-src-dir: media-streaming/livekit/multimedia-publisher
       - name: Install dependencies
-        working-directory: video/media-streaming-server/livekit/multimedia-publisher
+        working-directory: media-streaming/livekit/multimedia-publisher
         run: |
           cargo build --locked
       - name: Test
-        working-directory: video/media-streaming-server/livekit/multimedia-publisher
+        working-directory: media-streaming/livekit/multimedia-publisher
         run: |
           cargo test --all-features
