@@ -38,6 +38,10 @@ indent_style = space
 indent_size = 4
 indent_style = tab
 
+[{*.gd,*.gdshader}]
+indent_size = 4
+indent_style = tab
+
 [{*.geojson,*.json,*.kp}]
 indent_size = 2
 indent_style = space

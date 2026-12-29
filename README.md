@@ -362,6 +362,7 @@ Some experiments go beyond what's practical in production. Take what works for y
 
 ## simulation
 
+- **Godot** - Game engine for 2D and 3D games
 - **Renode** - Multi-node embedded systems simulation and virtual development framework
 - **Surrogate Modeling Toolbox (SMT)** - Surrogate modeling
 - **AnyLogic** - Simulation modeling tool

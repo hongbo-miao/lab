@@ -1,0 +1,20 @@
+update-lock-file:
+    uv lock
+
+install-dependencies:
+    uv sync --dev
+
+dev:
+    uv run poe dev
+
+play:
+    uv run poe play
+
+play-yourself:
+    uv run poe play-yourself
+
+test:
+    uv run poe test
+
+test-coverage:
+    uv run poe test-coverage

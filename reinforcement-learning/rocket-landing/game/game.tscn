@@ -1,0 +1,61 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game.gd" id="game_script"]
+[ext_resource type="Script" path="res://follow_camera.gd" id="camera_script"]
+[ext_resource type="Shader" path="res://ocean.gdshader" id="ocean_shader"]
+
+[sub_resource type="ProceduralSkyMaterial" id="sky_material"]
+sky_top_color = Color(0.16, 0.24, 0.45, 1)
+sky_horizon_color = Color(0.95, 0.62, 0.42, 1)
+ground_bottom_color = Color(0.03, 0.08, 0.13, 1)
+ground_horizon_color = Color(0.95, 0.62, 0.42, 1)
+
+[sub_resource type="Sky" id="sky"]
+sky_material = SubResource("sky_material")
+
+[sub_resource type="Environment" id="environment"]
+background_mode = 2
+sky = SubResource("sky")
+tonemap_mode = 2
+glow_enabled = true
+fog_enabled = true
+fog_light_color = Color(0.8, 0.55, 0.42, 1)
+fog_density = 0.0012
+fog_sky_affect = 0.0
+
+[sub_resource type="ShaderMaterial" id="ocean_material"]
+shader = ExtResource("ocean_shader")
+
+[sub_resource type="PlaneMesh" id="ocean_mesh"]
+material = SubResource("ocean_material")
+size = Vector2(4000, 4000)
+
+[node name="Game" type="Node3D"]
+script = ExtResource("game_script")
+
+[node name="Environment" type="WorldEnvironment" parent="."]
+environment = SubResource("environment")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+rotation_degrees = Vector3(-22, 55, 0)
+light_color = Color(1, 0.82, 0.65, 1)
+light_energy = 1.6
+shadow_enabled = true
+directional_shadow_max_distance = 200.0
+
+[node name="Ocean" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2, 0)
+mesh = SubResource("ocean_mesh")
+
+[node name="Camera" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40, 40, 80)
+fov = 55.0
+far = 2500.0
+script = ExtResource("camera_script")
+
+[node name="Interface" type="CanvasLayer" parent="."]
+
+[node name="Status" type="Label" parent="Interface"]
+offset_left = 24.0
+offset_top = 20.0
+theme_override_font_sizes/font_size = 24
