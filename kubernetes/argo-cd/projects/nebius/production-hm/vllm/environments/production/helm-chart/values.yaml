@@ -115,6 +115,7 @@ routerSpec:
   enableRouter: true
   repository: harbor.hongbomiao.com/docker-hub-proxy-cache/lmcache/lmstack-router
   # https://hub.docker.com/r/lmcache/lmstack-router/tags
+  # renovate: datasource=docker depName=docker.io/lmcache/lmstack-router
   tag: v0.1.10
   replicaCount: 3
   serviceDiscovery: k8s

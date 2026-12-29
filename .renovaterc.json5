@@ -31,12 +31,15 @@
     },
   ],
   customManagers: [
-    // Update Helm chart versions in Argo CD config files
+    // Update Helm chart versions and image tags in Argo CD files
     {
       customType: 'regex',
-      managerFilePatterns: ['kubernetes/argo-cd/projects/**/config.yaml'],
+      managerFilePatterns: [
+        'kubernetes/argo-cd/projects/**/config.yaml',
+        'kubernetes/argo-cd/projects/**/values.yaml',
+      ],
       matchStrings: [
-        '# renovate: datasource=(?<datasource>\\S+) depName=(?<depName>\\S+)(?: registryUrl=(?<registryUrl>\\S+))?\\nhelmChartVersion: (?<currentValue>\\S+)',
+        '# renovate: datasource=(?<datasource>\\S+) depName=(?<depName>\\S+)(?: registryUrl=(?<registryUrl>\\S+))?\\n\\s*(?:helmChartVersion|tag): (?<currentValue>\\S+)',
       ],
     },
   ],
@@ -555,6 +558,17 @@
       minimumReleaseAge: null,
       additionalBranchPrefix: '',
       semanticCommitScope: 'deps',
+    },
+    // Group vLLM-related packages
+    {
+      groupName: 'vllm-related packages',
+      matchPackageNames: [
+        'docker.io/lmcache/lmstack-router',
+        'vllm-stack',
+      ],
+      minimumGroupSize: 2,
+      additionalBranchPrefix: '',
+      semanticCommitScope: 'vllm',
     },
     // As of Isaac Sim 5.1, it pins an older Click than newer Transformers requires through Hugging Face Hub
     {
