@@ -1047,7 +1047,7 @@ Some experiments go beyond what's practical in production. Take what works for y
 - **SuperTest** - HTTP testing
 - **autocannon** - HTTP benchmarking
 - **Node.js** - JavaScript runtime
-- **npm** - JavaScript package management
+- **pnpm** - JavaScript package management
 
 ### GraphQL engine
 
