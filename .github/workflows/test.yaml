@@ -598,13 +598,13 @@ jobs:
             hm-lightgbm:
               - 'ensemble-learning/boosting/hm-lightgbm/**'
             langgraph-chat-pdf:
-              - 'large-language-model/application/langgraph/applications/chat-pdf/**'
+              - 'agent/agent-framework/langgraph/applications/chat-pdf/**'
             hm-locust:
               - 'api/load-testing/hm-locust/**'
             hm-marimo:
               - 'multimodal-data-platform/data-analytics/hm-marimo/**'
             llama-index-chat-pdf:
-              - 'large-language-model/application/llama-index/applications/chat-pdf/**'
+              - 'agent/agent-framework/llama-index/applications/chat-pdf/**'
             hm-mineru:
               - 'multimodal-data-platform/data-extraction/hm-mineru/**'
             metaflow-greet:
@@ -668,7 +668,7 @@ jobs:
             hm-pygwalker:
               - 'multimodal-data-platform/data-visualization/hm-pygwalker/**'
             pydantic-ai-chat-pdf:
-              - 'large-language-model/application/pydantic-ai/applications/chat-pdf/**'
+              - 'agent/agent-framework/pydantic-ai/applications/chat-pdf/**'
             hm-ray:
               - 'cloud-computing/ray/hm-ray/**'
             pyvista-mount-saint-helens:

@@ -1493,13 +1493,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: large-language-model/application/pydantic-ai/applications/chat-pdf/.python-version
+          python-version-file: agent/agent-framework/pydantic-ai/applications/chat-pdf/.python-version
       - name: Install dependencies
-        working-directory: large-language-model/application/pydantic-ai/applications/chat-pdf
+        working-directory: agent/agent-framework/pydantic-ai/applications/chat-pdf
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: large-language-model/application/pydantic-ai/applications/chat-pdf
+        working-directory: agent/agent-framework/pydantic-ai/applications/chat-pdf
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -1507,7 +1507,7 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: large-language-model/application/pydantic-ai/applications/chat-pdf
+          directory: agent/agent-framework/pydantic-ai/applications/chat-pdf
           flags: ${{ github.job }}
 
   langgraph-chat-pdf-test:
@@ -1526,13 +1526,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: large-language-model/application/langgraph/applications/chat-pdf/.python-version
+          python-version-file: agent/agent-framework/langgraph/applications/chat-pdf/.python-version
       - name: Install dependencies
-        working-directory: large-language-model/application/langgraph/applications/chat-pdf
+        working-directory: agent/agent-framework/langgraph/applications/chat-pdf
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: large-language-model/application/langgraph/applications/chat-pdf
+        working-directory: agent/agent-framework/langgraph/applications/chat-pdf
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -1540,7 +1540,7 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: large-language-model/application/langgraph/applications/chat-pdf
+          directory: agent/agent-framework/langgraph/applications/chat-pdf
           flags: ${{ github.job }}
 
   llama-index-chat-pdf-test:
@@ -1559,13 +1559,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: large-language-model/application/llama-index/applications/chat-pdf/.python-version
+          python-version-file: agent/agent-framework/llama-index/applications/chat-pdf/.python-version
       - name: Install dependencies
-        working-directory: large-language-model/application/llama-index/applications/chat-pdf
+        working-directory: agent/agent-framework/llama-index/applications/chat-pdf
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: large-language-model/application/llama-index/applications/chat-pdf
+        working-directory: agent/agent-framework/llama-index/applications/chat-pdf
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -1573,7 +1573,7 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: large-language-model/application/llama-index/applications/chat-pdf
+          directory: agent/agent-framework/llama-index/applications/chat-pdf
           flags: ${{ github.job }}
 
   mlflow-classify-mnist-test:

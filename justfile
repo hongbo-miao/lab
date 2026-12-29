@@ -563,6 +563,9 @@ static-type-check-python:
     uv run poe static-type-check-python --project=aerospace/hm-openaerostruct
     uv run poe static-type-check-python --project=aerospace/x-plane/rest-api
     uv run poe static-type-check-python --project=aerospace/x-plane/udp
+    uv run poe static-type-check-python --project=agent/agent-framework/langgraph/applications/chat-pdf
+    uv run poe static-type-check-python --project=agent/agent-framework/llama-index/applications/chat-pdf
+    uv run poe static-type-check-python --project=agent/agent-framework/pydantic-ai/applications/chat-pdf
     uv run poe static-type-check-python --project=agent/agentic-physical-ai-analytics/dagster-workflows/store-build
     uv run poe static-type-check-python --project=agent/agentic-physical-ai-analytics/dagster-workflows/store-maintenance
     uv run poe static-type-check-python --project=agent/robot-use-agent/fast-rua
@@ -617,9 +620,6 @@ static-type-check-python:
     uv run poe static-type-check-python --project=hardware-in-the-loop/national-instruments/hm-pyvisa
     uv run poe static-type-check-python --project=hardware-in-the-loop/national-instruments/hm-tdms
     uv run poe static-type-check-python --project=hardware-in-the-loop/national-instruments/veristand/veristand
-    uv run poe static-type-check-python --project=large-language-model/application/langgraph/applications/chat-pdf
-    uv run poe static-type-check-python --project=large-language-model/application/llama-index/applications/chat-pdf
-    uv run poe static-type-check-python --project=large-language-model/application/pydantic-ai/applications/chat-pdf
     uv run poe static-type-check-python --project=large-language-model/architecture/dense-transformer
     uv run poe static-type-check-python --project=large-language-model/architecture/mixture-of-experts
     uv run poe static-type-check-python --project=large-language-model/evaluation/hm-deepeval
