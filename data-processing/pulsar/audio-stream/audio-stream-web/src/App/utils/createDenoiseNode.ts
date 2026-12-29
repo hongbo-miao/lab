@@ -1,6 +1,10 @@
 import type { Rnnoise } from '@shiguredo/rnnoise-wasm';
 
-export function createDenoiseNode(audioContext: AudioContext, rnnoise: Rnnoise, denoiseStrength: number): ScriptProcessorNode {
+export function createDenoiseNode(
+  audioContext: AudioContext,
+  rnnoise: Rnnoise,
+  denoiseStrength: number,
+): ScriptProcessorNode {
   const FRAME_SIZE = rnnoise.frameSize;
   const denoiseState = rnnoise.createDenoiseState();
   const node = audioContext.createScriptProcessor(4096, 1, 1);
@@ -29,8 +33,7 @@ export function createDenoiseNode(audioContext: AudioContext, rnnoise: Rnnoise, 
     }
   };
 
-  (node as unknown as { _destroyDenoiseState: () => void })._destroyDenoiseState =
-    () => denoiseState.destroy();
+  (node as unknown as { _destroyDenoiseState: () => void })._destroyDenoiseState = () => denoiseState.destroy();
 
   return node;
 }
