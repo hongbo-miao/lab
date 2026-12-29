@@ -193,6 +193,16 @@ spec:
                 secretKeyRef:
                   name: hm-opal-client-secret
                   key: opal_client_token
+            - name: OPAL_AUTH_PUBLIC_KEY_FORMAT
+              valueFrom:
+                configMapKeyRef:
+                  name: graphql-server-configmap
+                  key: opal_auth_public_key_format
+            - name: OPAL_AUTH_PUBLIC_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: hm-opal-client-secret
+                  key: opal_auth_public_key
             - name: OPAL_SERVER_URL
               valueFrom:
                 configMapKeyRef:

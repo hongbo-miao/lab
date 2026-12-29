@@ -48,6 +48,7 @@ HM_OPAL_CLIENT_TOKEN=$(curl --location --request POST "http://localhost:7002/tok
 kubectl create secret generic hm-opal-client-secret \
   --namespace=hm \
   --from-literal="opal_client_token=${HM_OPAL_CLIENT_TOKEN}" \
+  --from-file="opal_auth_public_key=${OPAL_SERVER_DATA_PATH}/opal_auth_public_key.pem" \
   --from-literal="opal_default_update_callbacks={\"callbacks\":[(\"http://opal-server-service.hm-opa.svc:7002/data/callback_report\",{\"headers\":{\"Authorization\":\"Bearer ${OPAL_CLIENT_TOKEN}\"}})]}"
 echo "=================================================="
 

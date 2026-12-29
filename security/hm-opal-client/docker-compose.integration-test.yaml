@@ -21,4 +21,6 @@ services:
     build:
       context: .
     environment:
+      OPAL_AUTH_DISABLED: 'true'
+      OPAL_INLINE_OPA_CONFIG: '{"addr":"0.0.0.0:8181"}'
       OPAL_FETCH_PROVIDER_MODULES: opal_common.fetcher.providers,opal_fetcher_postgres.provider
