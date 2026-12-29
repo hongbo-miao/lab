@@ -368,9 +368,9 @@ jobs:
             amazon-sagemaker-pytorch-mnist:
               - 'cloud-platform/aws/amazon-sagemaker/pytorch-mnist/**'
             amazon-sagemaker-triton-resnet-50-deploy:
-              - 'machine-learning/nvidia-triton-inference-server/amazon-sagemaker-triton-resnet-50/deploy/**'
+              - 'ai-infrastructure/nvidia-triton-inference-server/amazon-sagemaker-triton-resnet-50/deploy/**'
             amazon-sagemaker-triton-resnet-50-infer:
-              - 'machine-learning/nvidia-triton-inference-server/amazon-sagemaker-triton-resnet-50/infer/**'
+              - 'ai-infrastructure/nvidia-triton-inference-server/amazon-sagemaker-triton-resnet-50/infer/**'
             anyup:
               - 'computer-vision/anyup/**'
             api-go-config-loader:
@@ -400,11 +400,11 @@ jobs:
             bazel:
               - 'system-tool/bazel/**'
             bert:
-              - 'named-entity-recognition/bert/**'
+              - 'machine-learning/named-entity-recognition/bert/**'
             bluesky:
               - 'aerospace/bluesky/**'
             byte-pair-encoding:
-              - 'tokenization/byte-pair-encoding/**'
+              - 'large-language-model/tokenization/byte-pair-encoding/**'
             call-matlab-function-in-python:
               - 'matlab/call-matlab-function-in-python/**'
             camera-radar-fusion:
@@ -467,7 +467,7 @@ jobs:
             format-can-data:
               - 'embedded-system/format-can-data/**'
             convolutional-neural-network:
-              - 'convolutional-neural-network/**'
+              - 'machine-learning/convolutional-neural-network/**'
             core-ml-tools:
               - 'machine-learning/core-ml-tools/**'
             dbt-hm-postgres:
@@ -504,7 +504,7 @@ jobs:
             gemma:
               - 'small-language-model/gemma/**'
             genetic-algorithm:
-              - 'evolutionary-algorithm/genetic-algorithm/**'
+              - 'machine-learning/evolutionary-algorithm/genetic-algorithm/**'
             gnu-radio-receiver:
               - 'wireless/software-defined-radio/gnu-radio-receiver/**'
             gradio-classify-image:
@@ -514,7 +514,7 @@ jobs:
             grafana-panel-plugin:
               - 'multimodal-data-platform/data-visualization/grafana/panel-plugin/**'
             graph-neural-network:
-              - 'graph-neural-network/**'
+              - 'machine-learning/graph-neural-network/**'
             group-relative-policy-optimization-low-rank-adaptation:
               - 'large-language-model/post-training/fine-tuning/group-relative-policy-optimization/low-rank-adaptation/**'
             hdf5:
@@ -536,7 +536,7 @@ jobs:
             hm-aws-parallelcluster:
               - 'cloud-platform/aws/aws-parallelcluster/pcluster/**'
             hm-catboost:
-              - 'ensemble-learning/boosting/hm-catboost/**'
+              - 'machine-learning/ensemble-learning/boosting/hm-catboost/**'
             flink-postgres-to-paimon:
               - 'multimodal-data-platform/data-processing/flink/applications/postgres-to-paimon/flink/**'
             flink-stream-ai-inference:
@@ -572,7 +572,7 @@ jobs:
             hm-gepa:
               - 'agent/prompt-optimization/hm-gepa/**'
             hm-gliner:
-              - 'named-entity-recognition/hm-gliner/**'
+              - 'machine-learning/named-entity-recognition/hm-gliner/**'
             hm-hydra-zen:
               - 'machine-learning/configuration-management/hm-hydra-zen/**'
             hm-imagebind:
@@ -588,15 +588,15 @@ jobs:
             hm-kafka-opa-kafka-connect:
               - 'multimodal-data-platform/data-processing/kafka/kafka-connect-cluster/opa-kafka-connect/**'
             kubeflow-calculate:
-              - 'machine-learning/kubeflow/pipelines/calculate/**'
+              - 'ai-infrastructure/kubeflow/pipelines/calculate/**'
             hm-lancedb:
               - 'multimodal-data-platform/data-storage/hm-lancedb/**'
             kubeflow-classify-mnist:
-              - 'machine-learning/kubeflow/pipelines/classify-mnist/**'
+              - 'ai-infrastructure/kubeflow/pipelines/classify-mnist/**'
             hm-librosa:
               - 'voice-ai/audio-signal-analysis/hm-librosa/**'
             hm-lightgbm:
-              - 'ensemble-learning/boosting/hm-lightgbm/**'
+              - 'machine-learning/ensemble-learning/boosting/hm-lightgbm/**'
             langgraph-chat-pdf:
               - 'agent/agent-framework/langgraph/applications/chat-pdf/**'
             hm-locust:
@@ -670,13 +670,13 @@ jobs:
             pydantic-ai-chat-pdf:
               - 'agent/agent-framework/pydantic-ai/applications/chat-pdf/**'
             hm-ray:
-              - 'cloud-computing/ray/hm-ray/**'
+              - 'ai-infrastructure/ray/hm-ray/**'
             pyvista-mount-saint-helens:
               - 'computer-vision/pyvista/mount-saint-helens/**'
             ray-calculate:
-              - 'cloud-computing/ray/applications/calculate/**'
+              - 'ai-infrastructure/ray/applications/calculate/**'
             ray-daft-analysis:
-              - 'cloud-computing/ray/applications/daft-analysis/**'
+              - 'ai-infrastructure/ray/applications/daft-analysis/**'
             hm-scikit-learn:
               - 'machine-learning/hm-scikit-learn/**'
             hm-serial:
@@ -688,7 +688,7 @@ jobs:
             national-instruments-veristand:
               - 'hardware-in-the-loop/national-instruments/veristand/veristand/**'
             ray-process-flight-data:
-              - 'cloud-computing/ray/applications/process-flight-data/**'
+              - 'ai-infrastructure/ray/applications/process-flight-data/**'
             spark-analyze-coffee-customers:
               - 'multimodal-data-platform/data-processing/spark/applications/analyze-coffee-customers/**'
             spark-find-retired-people-python:
@@ -710,7 +710,7 @@ jobs:
             hm-silero-vad:
               - 'voice-ai/voice-activity-detection/hm-silero-vad/**'
             hm-skypilot:
-              - 'cloud-computing/hm-skypilot/**'
+              - 'ai-infrastructure/hm-skypilot/**'
             streamlit-live-line-chart:
               - 'multimodal-data-platform/data-visualization/streamlit/applications/live-line-chart/**'
             hm-sunpy:
@@ -726,13 +726,13 @@ jobs:
             hm-transformers:
               - 'large-language-model/inference/hm-transformers/**'
             hm-triton:
-              - 'parallel-computing/hm-triton/**'
+              - 'high-performance-computing/parallel-computing/hm-triton/**'
             hm-unsloth:
               - 'large-language-model/post-training/fine-tuning/hm-unsloth/**'
             hm-whisperx:
               - 'voice-ai/automatic-speech-recognition-inference/hm-whisperx/**'
             hm-xgboost:
-              - 'ensemble-learning/boosting/hm-xgboost/**'
+              - 'machine-learning/ensemble-learning/boosting/hm-xgboost/**'
             hm-xxhash:
               - 'system-tool/hm-xxhash/**'
             iads-config-reader:
@@ -772,9 +772,9 @@ jobs:
             limesdr-transceiver:
               - 'wireless/software-defined-radio/limesdr-transceiver/**'
             liquid-neural-network:
-              - 'liquid-neural-network/**'
+              - 'machine-learning/liquid-neural-network/**'
             mamba2:
-              - 'state-space-model/mamba2/**'
+              - 'large-language-model/architecture/state-space-model/mamba2/**'
             mixture-of-experts:
               - 'large-language-model/architecture/mixture-of-experts/**'
             mobile-android:
@@ -948,9 +948,9 @@ jobs:
             swim-consumer:
               - 'multimodal-data-platform/data-ingestion/swim-consumer/**'
             taichi-count-primes:
-              - 'parallel-computing/taichi/count-primes/**'
+              - 'high-performance-computing/parallel-computing/taichi/count-primes/**'
             taichi-fluid-solver:
-              - 'parallel-computing/taichi/fluid-solver/**'
+              - 'high-performance-computing/parallel-computing/taichi/fluid-solver/**'
             temporal-api-server:
               - 'multimodal-data-platform/data-orchestration/temporal/api-server/**'
             torchaudio-squim:
@@ -987,7 +987,7 @@ jobs:
             webrtc-vad:
               - 'voice-ai/voice-activity-detection/webrtc-vad/**'
             windows-calculator:
-              - 'operating-system/windows/calculator/**'
+              - 'system-tool/operating-system/windows/calculator/**'
             x-plane-rest-api:
               - 'aerospace/x-plane/rest-api/**'
             x-plane-udp:

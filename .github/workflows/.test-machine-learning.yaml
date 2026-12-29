@@ -269,13 +269,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: machine-learning/nvidia-triton-inference-server/amazon-sagemaker-triton-resnet-50/deploy/.python-version
+          python-version-file: ai-infrastructure/nvidia-triton-inference-server/amazon-sagemaker-triton-resnet-50/deploy/.python-version
       - name: Install dependencies
-        working-directory: machine-learning/nvidia-triton-inference-server/amazon-sagemaker-triton-resnet-50/deploy
+        working-directory: ai-infrastructure/nvidia-triton-inference-server/amazon-sagemaker-triton-resnet-50/deploy
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: machine-learning/nvidia-triton-inference-server/amazon-sagemaker-triton-resnet-50/deploy
+        working-directory: ai-infrastructure/nvidia-triton-inference-server/amazon-sagemaker-triton-resnet-50/deploy
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -283,7 +283,7 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: machine-learning/nvidia-triton-inference-server/amazon-sagemaker-triton-resnet-50/deploy
+          directory: ai-infrastructure/nvidia-triton-inference-server/amazon-sagemaker-triton-resnet-50/deploy
           flags: ${{ github.job }}
 
   amazon-sagemaker-triton-resnet-50-infer-test:
@@ -302,13 +302,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: machine-learning/nvidia-triton-inference-server/amazon-sagemaker-triton-resnet-50/infer/.python-version
+          python-version-file: ai-infrastructure/nvidia-triton-inference-server/amazon-sagemaker-triton-resnet-50/infer/.python-version
       - name: Install dependencies
-        working-directory: machine-learning/nvidia-triton-inference-server/amazon-sagemaker-triton-resnet-50/infer
+        working-directory: ai-infrastructure/nvidia-triton-inference-server/amazon-sagemaker-triton-resnet-50/infer
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: machine-learning/nvidia-triton-inference-server/amazon-sagemaker-triton-resnet-50/infer
+        working-directory: ai-infrastructure/nvidia-triton-inference-server/amazon-sagemaker-triton-resnet-50/infer
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -316,7 +316,7 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: machine-learning/nvidia-triton-inference-server/amazon-sagemaker-triton-resnet-50/infer
+          directory: ai-infrastructure/nvidia-triton-inference-server/amazon-sagemaker-triton-resnet-50/infer
           flags: ${{ github.job }}
 
   scikit-learn-test:
@@ -368,13 +368,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: ensemble-learning/boosting/hm-xgboost/.python-version
+          python-version-file: machine-learning/ensemble-learning/boosting/hm-xgboost/.python-version
       - name: Install dependencies
-        working-directory: ensemble-learning/boosting/hm-xgboost
+        working-directory: machine-learning/ensemble-learning/boosting/hm-xgboost
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: ensemble-learning/boosting/hm-xgboost
+        working-directory: machine-learning/ensemble-learning/boosting/hm-xgboost
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -382,7 +382,7 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: ensemble-learning/boosting/hm-xgboost
+          directory: machine-learning/ensemble-learning/boosting/hm-xgboost
           flags: ${{ github.job }}
 
   lightgbm-test:
@@ -401,13 +401,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: ensemble-learning/boosting/hm-lightgbm/.python-version
+          python-version-file: machine-learning/ensemble-learning/boosting/hm-lightgbm/.python-version
       - name: Install dependencies
-        working-directory: ensemble-learning/boosting/hm-lightgbm
+        working-directory: machine-learning/ensemble-learning/boosting/hm-lightgbm
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: ensemble-learning/boosting/hm-lightgbm
+        working-directory: machine-learning/ensemble-learning/boosting/hm-lightgbm
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -415,7 +415,7 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: ensemble-learning/boosting/hm-lightgbm
+          directory: machine-learning/ensemble-learning/boosting/hm-lightgbm
           flags: ${{ github.job }}
 
   catboost-test:
@@ -434,13 +434,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: ensemble-learning/boosting/hm-catboost/.python-version
+          python-version-file: machine-learning/ensemble-learning/boosting/hm-catboost/.python-version
       - name: Install dependencies
-        working-directory: ensemble-learning/boosting/hm-catboost
+        working-directory: machine-learning/ensemble-learning/boosting/hm-catboost
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: ensemble-learning/boosting/hm-catboost
+        working-directory: machine-learning/ensemble-learning/boosting/hm-catboost
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -448,7 +448,7 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: ensemble-learning/boosting/hm-catboost
+          directory: machine-learning/ensemble-learning/boosting/hm-catboost
           flags: ${{ github.job }}
 
   cuml-test:
@@ -767,13 +767,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: state-space-model/mamba2/.python-version
+          python-version-file: large-language-model/architecture/state-space-model/mamba2/.python-version
       - name: Install dependencies
-        working-directory: state-space-model/mamba2
+        working-directory: large-language-model/architecture/state-space-model/mamba2
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: state-space-model/mamba2
+        working-directory: large-language-model/architecture/state-space-model/mamba2
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -781,7 +781,7 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: state-space-model/mamba2
+          directory: large-language-model/architecture/state-space-model/mamba2
           flags: ${{ github.job }}
 
   deepspeed-test:
@@ -932,13 +932,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: named-entity-recognition/bert/.python-version
+          python-version-file: machine-learning/named-entity-recognition/bert/.python-version
       - name: Install dependencies
-        working-directory: named-entity-recognition/bert
+        working-directory: machine-learning/named-entity-recognition/bert
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: named-entity-recognition/bert
+        working-directory: machine-learning/named-entity-recognition/bert
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -946,7 +946,7 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: named-entity-recognition/bert
+          directory: machine-learning/named-entity-recognition/bert
           flags: ${{ github.job }}
 
   gliner-test:
@@ -965,13 +965,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: named-entity-recognition/hm-gliner/.python-version
+          python-version-file: machine-learning/named-entity-recognition/hm-gliner/.python-version
       - name: Install dependencies
-        working-directory: named-entity-recognition/hm-gliner
+        working-directory: machine-learning/named-entity-recognition/hm-gliner
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: named-entity-recognition/hm-gliner
+        working-directory: machine-learning/named-entity-recognition/hm-gliner
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -979,7 +979,7 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: named-entity-recognition/hm-gliner
+          directory: machine-learning/named-entity-recognition/hm-gliner
           flags: ${{ github.job }}
 
   byte-pair-encoding-test:
@@ -998,13 +998,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: tokenization/byte-pair-encoding/.python-version
+          python-version-file: large-language-model/tokenization/byte-pair-encoding/.python-version
       - name: Install dependencies
-        working-directory: tokenization/byte-pair-encoding
+        working-directory: large-language-model/tokenization/byte-pair-encoding
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: tokenization/byte-pair-encoding
+        working-directory: large-language-model/tokenization/byte-pair-encoding
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -1012,7 +1012,7 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: tokenization/byte-pair-encoding
+          directory: large-language-model/tokenization/byte-pair-encoding
           flags: ${{ github.job }}
 
   model2vec-test:
@@ -1427,13 +1427,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: machine-learning/kubeflow/pipelines/calculate/.python-version
+          python-version-file: ai-infrastructure/kubeflow/pipelines/calculate/.python-version
       - name: Install dependencies
-        working-directory: machine-learning/kubeflow/pipelines/calculate
+        working-directory: ai-infrastructure/kubeflow/pipelines/calculate
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: machine-learning/kubeflow/pipelines/calculate
+        working-directory: ai-infrastructure/kubeflow/pipelines/calculate
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -1441,7 +1441,7 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: machine-learning/kubeflow/pipelines/calculate
+          directory: ai-infrastructure/kubeflow/pipelines/calculate
           flags: ${{ github.job }}
 
   kubeflow-classify-mnist-test:
@@ -1460,13 +1460,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: machine-learning/kubeflow/pipelines/classify-mnist/.python-version
+          python-version-file: ai-infrastructure/kubeflow/pipelines/classify-mnist/.python-version
       - name: Install dependencies
-        working-directory: machine-learning/kubeflow/pipelines/classify-mnist
+        working-directory: ai-infrastructure/kubeflow/pipelines/classify-mnist
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: machine-learning/kubeflow/pipelines/classify-mnist
+        working-directory: ai-infrastructure/kubeflow/pipelines/classify-mnist
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -1474,7 +1474,7 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: machine-learning/kubeflow/pipelines/classify-mnist
+          directory: ai-infrastructure/kubeflow/pipelines/classify-mnist
           flags: ${{ github.job }}
 
   pydantic-ai-chat-pdf-test:
@@ -2417,13 +2417,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: convolutional-neural-network/.python-version
+          python-version-file: machine-learning/convolutional-neural-network/.python-version
       - name: Install dependencies
-        working-directory: convolutional-neural-network
+        working-directory: machine-learning/convolutional-neural-network
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: convolutional-neural-network
+        working-directory: machine-learning/convolutional-neural-network
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -2431,7 +2431,7 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: convolutional-neural-network
+          directory: machine-learning/convolutional-neural-network
           flags: ${{ github.job }}
 
   graph-neural-network-test:
@@ -2450,13 +2450,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: graph-neural-network/.python-version
+          python-version-file: machine-learning/graph-neural-network/.python-version
       - name: Install dependencies
-        working-directory: graph-neural-network
+        working-directory: machine-learning/graph-neural-network
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: graph-neural-network
+        working-directory: machine-learning/graph-neural-network
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -2464,7 +2464,7 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: graph-neural-network
+          directory: machine-learning/graph-neural-network
           flags: ${{ github.job }}
 
   graph-neural-network-train:
@@ -2483,13 +2483,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: graph-neural-network/.python-version
+          python-version-file: machine-learning/graph-neural-network/.python-version
       - name: Install dependencies
-        working-directory: graph-neural-network
+        working-directory: machine-learning/graph-neural-network
         run: |
           uv sync --locked --dev
       - name: Train
-        working-directory: graph-neural-network
+        working-directory: machine-learning/graph-neural-network
         env:
           WANDB_API_KEY: ${{ secrets.WANDB_API_KEY }}
         run: |
@@ -2511,13 +2511,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: liquid-neural-network/.python-version
+          python-version-file: machine-learning/liquid-neural-network/.python-version
       - name: Install dependencies
-        working-directory: liquid-neural-network
+        working-directory: machine-learning/liquid-neural-network
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: liquid-neural-network
+        working-directory: machine-learning/liquid-neural-network
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -2525,7 +2525,7 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: liquid-neural-network
+          directory: machine-learning/liquid-neural-network
           flags: ${{ github.job }}
 
   open-clip-test:

@@ -77,13 +77,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: evolutionary-algorithm/genetic-algorithm/.python-version
+          python-version-file: machine-learning/evolutionary-algorithm/genetic-algorithm/.python-version
       - name: Install dependencies
-        working-directory: evolutionary-algorithm/genetic-algorithm
+        working-directory: machine-learning/evolutionary-algorithm/genetic-algorithm
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: evolutionary-algorithm/genetic-algorithm
+        working-directory: machine-learning/evolutionary-algorithm/genetic-algorithm
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -91,7 +91,7 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: evolutionary-algorithm/genetic-algorithm
+          directory: machine-learning/evolutionary-algorithm/genetic-algorithm
           flags: ${{ github.job }}
 
   # Scientific Computing
@@ -178,13 +178,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: parallel-computing/taichi/count-primes/.python-version
+          python-version-file: high-performance-computing/parallel-computing/taichi/count-primes/.python-version
       - name: Install dependencies
-        working-directory: parallel-computing/taichi/count-primes
+        working-directory: high-performance-computing/parallel-computing/taichi/count-primes
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: parallel-computing/taichi/count-primes
+        working-directory: high-performance-computing/parallel-computing/taichi/count-primes
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -192,7 +192,7 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: parallel-computing/taichi/count-primes
+          directory: high-performance-computing/parallel-computing/taichi/count-primes
           flags: ${{ github.job }}
 
   taichi-fluid-solver-test:
@@ -211,13 +211,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: parallel-computing/taichi/fluid-solver/.python-version
+          python-version-file: high-performance-computing/parallel-computing/taichi/fluid-solver/.python-version
       - name: Install dependencies
-        working-directory: parallel-computing/taichi/fluid-solver
+        working-directory: high-performance-computing/parallel-computing/taichi/fluid-solver
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: parallel-computing/taichi/fluid-solver
+        working-directory: high-performance-computing/parallel-computing/taichi/fluid-solver
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -225,7 +225,7 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: parallel-computing/taichi/fluid-solver
+          directory: high-performance-computing/parallel-computing/taichi/fluid-solver
           flags: ${{ github.job }}
 
   triton-test:
@@ -244,13 +244,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: parallel-computing/hm-triton/.python-version
+          python-version-file: high-performance-computing/parallel-computing/hm-triton/.python-version
       - name: Install dependencies
-        working-directory: parallel-computing/hm-triton
+        working-directory: high-performance-computing/parallel-computing/hm-triton
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: parallel-computing/hm-triton
+        working-directory: high-performance-computing/parallel-computing/hm-triton
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -258,7 +258,7 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: parallel-computing/hm-triton
+          directory: high-performance-computing/parallel-computing/hm-triton
           flags: ${{ github.job }}
 
   # High-Performance Computing
@@ -346,13 +346,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: cloud-computing/ray/hm-ray/.python-version
+          python-version-file: ai-infrastructure/ray/hm-ray/.python-version
       - name: Install dependencies
-        working-directory: cloud-computing/ray/hm-ray
+        working-directory: ai-infrastructure/ray/hm-ray
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: cloud-computing/ray/hm-ray
+        working-directory: ai-infrastructure/ray/hm-ray
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -360,7 +360,7 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: cloud-computing/ray/hm-ray
+          directory: ai-infrastructure/ray/hm-ray
           flags: ${{ github.job }}
 
   ray-calculate-test:
@@ -379,13 +379,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: cloud-computing/ray/applications/calculate/.python-version
+          python-version-file: ai-infrastructure/ray/applications/calculate/.python-version
       - name: Install dependencies
-        working-directory: cloud-computing/ray/applications/calculate
+        working-directory: ai-infrastructure/ray/applications/calculate
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: cloud-computing/ray/applications/calculate
+        working-directory: ai-infrastructure/ray/applications/calculate
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -393,7 +393,7 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: cloud-computing/ray/applications/calculate
+          directory: ai-infrastructure/ray/applications/calculate
           flags: ${{ github.job }}
 
   ray-daft-analysis-test:
@@ -412,13 +412,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: cloud-computing/ray/applications/daft-analysis/.python-version
+          python-version-file: ai-infrastructure/ray/applications/daft-analysis/.python-version
       - name: Install dependencies
-        working-directory: cloud-computing/ray/applications/daft-analysis
+        working-directory: ai-infrastructure/ray/applications/daft-analysis
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: cloud-computing/ray/applications/daft-analysis
+        working-directory: ai-infrastructure/ray/applications/daft-analysis
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -426,7 +426,7 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: cloud-computing/ray/applications/daft-analysis
+          directory: ai-infrastructure/ray/applications/daft-analysis
           flags: ${{ github.job }}
 
   ray-process-flight-data-test:
@@ -445,13 +445,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: cloud-computing/ray/applications/process-flight-data/.python-version
+          python-version-file: ai-infrastructure/ray/applications/process-flight-data/.python-version
       - name: Install dependencies
-        working-directory: cloud-computing/ray/applications/process-flight-data
+        working-directory: ai-infrastructure/ray/applications/process-flight-data
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: cloud-computing/ray/applications/process-flight-data
+        working-directory: ai-infrastructure/ray/applications/process-flight-data
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -459,7 +459,7 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: cloud-computing/ray/applications/process-flight-data
+          directory: ai-infrastructure/ray/applications/process-flight-data
           flags: ${{ github.job }}
 
   skypilot-test:
@@ -478,13 +478,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: cloud-computing/hm-skypilot/.python-version
+          python-version-file: ai-infrastructure/hm-skypilot/.python-version
       - name: Install dependencies
-        working-directory: cloud-computing/hm-skypilot
+        working-directory: ai-infrastructure/hm-skypilot
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: cloud-computing/hm-skypilot
+        working-directory: ai-infrastructure/hm-skypilot
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -492,5 +492,5 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: cloud-computing/hm-skypilot
+          directory: ai-infrastructure/hm-skypilot
           flags: ${{ github.job }}
