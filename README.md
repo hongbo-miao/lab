@@ -6,10 +6,10 @@
   <p>research &amp; development</p>
   <p>
     <a href="https://github.com/hongbo-miao/lab/actions"><img alt="GitHub Actions" src="https://img.shields.io/github/actions/workflow/status/hongbo-miao/lab/docker-publish.yaml?branch=main" /></a>
-    <a href="https://codecov.io/gh/hongbo-miao/lab"><img alt="Codecov" src="https://img.shields.io/codecov/c/github/hongbo-miao/lab" /></a>
     <a href="https://depfu.com/github/hongbo-miao/lab"><img alt="Depfu" src="https://img.shields.io/depfu/dependencies/github/hongbo-miao%2Flab" /></a>
     <a href="https://stats.uptimerobot.com/RoOoGTvyWN"><img alt="Uptime Robot status" src="https://img.shields.io/uptimerobot/status/m783305207-c7842815153e530df85633fe" /></a>
     <a href="https://www.http3check.net/?host=hongbomiao.com"><img alt="HTTP/3" src="https://img.shields.io/badge/http%2F3-supported-brightgreen" /></a>
+    <a href="https://codecov.io/gh/hongbo-miao/lab"><img alt="Codecov" src="https://img.shields.io/codecov/c/github/hongbo-miao/lab" /></a>
   </p>
   <p>
     <a href="https://hitsofcode.com/github/hongbo-miao/lab/view?branch=main"><img alt="Code hits" src="https://hitsofcode.com/github/hongbo-miao/lab?branch=main&label=code%20hits" /></a>
