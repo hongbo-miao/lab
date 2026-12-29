@@ -1,5 +1,5 @@
-import NodeEnv from '@/shared/utils/NodeEnv';
 import isDevelopment from '@/shared/utils/isDevelopment';
+import NodeEnv from '@/shared/utils/NodeEnv';
 
 describe('isDevelopment', () => {
   test('return true for development', () => {

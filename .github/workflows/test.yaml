@@ -958,6 +958,8 @@ jobs:
               - 'multimodal-model/vision-language-action-model/vision-language-action/train/**'
             web-app:
               - 'web/app/**'
+              - '.oxfmtrc.json'
+              - 'oxlint.config.ts'
             web-playwright:
               - 'web/playwright/**'
               - '.oxfmtrc.json'

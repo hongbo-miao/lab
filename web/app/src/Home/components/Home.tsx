@@ -1,9 +1,9 @@
+import config from '@/config';
 import springWaltzMp3 from '@/Home/audio/spring-waltz.mp3';
 import HmFooter from '@/Home/components/Footer';
 import { ThemeToggleButton } from '@/Home/components/ThemeToggleButton';
 import hatPng from '@/Home/images/hat.png';
 import magicPng from '@/Home/images/magic.png';
-import config from '@/config';
 import HmAudioPlayer from '@/shared/components/AudioPlayer';
 import HmSparkles from '@/shared/components/Sparkles';
 import '@/Home/components/Home.css';
