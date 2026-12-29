@@ -75,6 +75,7 @@ module "github_actions_repository_permissions" {
     "arduino/setup-protoc@*",
     "awalsh128/cache-apt-pkgs-action@*",
     "bazel-contrib/setup-bazel@*",
+    "bmuschko/setup-kubeconform@*",
     "dorny/paths-filter@*",
     "golangci/golangci-lint-action@*",
     "irgaly/setup-mint@*",
