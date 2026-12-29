@@ -64,7 +64,6 @@ exclude = [
   "dump.rdb",
   "logs/**/*",
   "logs.log",
-  "submodules/**/*",
   "vendor/**/*",
   "west-master-k3s.yaml",
 
