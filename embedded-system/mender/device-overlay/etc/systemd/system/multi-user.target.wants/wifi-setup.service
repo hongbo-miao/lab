@@ -1,1 +1,1 @@
-/etc/systemd/system/wifi-setup.service
+../wifi-setup.service
