@@ -21,7 +21,7 @@ module "sentry_project_api_node" {
   organization    = var.sentry_organization
   teams           = ["hongbo-miao"]
   name            = "api-node"
-  platform        = "node-express"
+  platform        = "node-fastify"
   resolve_age     = 24
   allowed_domains = ["www.hongbomiao.com"]
 }
