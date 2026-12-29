@@ -31,7 +31,7 @@ dev = [
 
 [package.metadata]
 requires-dist = [
-    { name = "deepspeed", specifier = "==0.20.3" },
+    { name = "deepspeed", specifier = "==0.20.4" },
     { name = "mpi4py", specifier = "==4.1.2" },
     { name = "torch", specifier = "==2.16.0" },
     { name = "torchvision", specifier = "==0.29.2" },
@@ -134,7 +134,7 @@ nvtx = [
 
 [[package]]
 name = "deepspeed"
-version = "0.20.3"
+version = "0.20.4"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "einops" },
@@ -149,7 +149,7 @@ dependencies = [
     { name = "torch" },
     { name = "tqdm" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/01/4f/dc4da31dda32f91f7e9c252a2204d891585ce8aa0a02547fb15d1552dd18/deepspeed-0.20.3.tar.gz", hash = "sha256:b6a69c34d728f1dca755a55607147f3a27704bc1016d6fdb377c6ee4dcfb6130", size = 2380923, upload-time = "2026-12-11T00:39:47.387Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/4c/db/367d1d5d3dbcc43cf3df30a86277ad8c920c11e67e2bb0665f669a76534c/deepspeed-0.20.4.tar.gz", hash = "sha256:28e2d1458830c52507d8ffdb4fc315e8eef9d93e9ae981f68269efaeebdf0e75", size = 2464031, upload-time = "2026-12-22T18:49:38.06Z" }
 
 [[package]]
 name = "einops"
