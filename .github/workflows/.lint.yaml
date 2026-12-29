@@ -414,7 +414,7 @@ jobs:
       - name: Lint Dockerfile
         uses: jbergstroem/hadolint-gh-action@d2f58da7f4f242dc0b6c5ef882ad4f8e871ba96b # v1.15.0
         with:
-          config_file: .config/.hadolint.yaml
+          config_file: .config/hadolint.yaml
           dockerfile: '**/Dockerfile*'
 
   lint-dotenv:
@@ -1911,7 +1911,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Lint Shell
         run: |
-          shellcheck --rcfile=.config/.shellcheckrc $(git ls-files '**/*.sh')
+          shellcheck --rcfile=.config/shellcheckrc $(git ls-files '**/*.sh')
 
   lint-solidity:
     name: Solidity
