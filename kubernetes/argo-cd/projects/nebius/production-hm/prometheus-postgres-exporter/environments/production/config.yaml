@@ -2,4 +2,4 @@
 environment: production
 # https://artifacthub.io/packages/helm/prometheus-community/prometheus-postgres-exporter
 # renovate: datasource=helm depName=prometheus-postgres-exporter registryUrl=https://prometheus-community.github.io/helm-charts
-helmChartVersion: 7.5.2
+helmChartVersion: 8.4.0
