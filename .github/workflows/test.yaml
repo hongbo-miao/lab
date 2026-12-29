@@ -167,6 +167,7 @@ jobs:
               - 'pnpm-workspace.yaml'
             matlab:
               - '**/*.m'
+              - '.config/.malt.toml'
               - '.python-version'
               - 'pyproject.toml'
               - 'uv.lock'

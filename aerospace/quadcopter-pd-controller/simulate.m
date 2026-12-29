@@ -13,7 +13,7 @@ function [t_out, s_out] = simulate(generateTrajectoryHandle, getControllerHandle
 
     %% FIGURES
     disp('Initializing figures...');
-    h_fig = figure;
+    figure;
     h_3d = gca;
     axis equal;
     grid on;
@@ -107,11 +107,11 @@ function [t_out, s_out] = simulate(generateTrajectoryHandle, getControllerHandle
     QP.TruncateHist();
 
     % Plot position
-    h_pos = figure('Name', ['Quad position']);
+    h_pos = figure('Name', 'Quad position');
     plotState(h_pos, QP.state_hist(1:3, :), QP.time_hist, 'pos', 'vic');
     plotState(h_pos, QP.state_des_hist(1:3, :), QP.time_hist, 'pos', 'des');
     % Plot velocity
-    h_vel = figure('Name', ['Quad velocity']);
+    h_vel = figure('Name', 'Quad velocity');
     plotState(h_vel, QP.state_hist(4:6, :), QP.time_hist, 'vel', 'vic');
     plotState(h_vel, QP.state_des_hist(4:6, :), QP.time_hist, 'vel', 'des');
 

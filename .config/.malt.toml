@@ -1,0 +1,6 @@
+# https://watermarkhu.nl/malt/configuration
+
+# False alarms on valid code, like x([1 end]) and checks on an argument's default value
+[lint.rules]
+SYNTAX_ERRORS_ENGINE = { disabled_checks = ["RESWD"] }
+UNUSED_ENGINE = { disabled_checks = ["UNRCH"] }

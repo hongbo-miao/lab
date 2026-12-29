@@ -42,7 +42,7 @@ dev = [
     { name = "cmakelint" },
     { name = "cpplint" },
     { name = "editorconfig-checker" },
-    { name = "miss-hit" },
+    { name = "malt" },
     { name = "nb-clean" },
     { name = "pip" },
     { name = "poethepoet" },
@@ -63,7 +63,7 @@ dev = [
     { name = "cmakelint", specifier = "==1.4.3" },
     { name = "cpplint", specifier = "==2.0.2" },
     { name = "editorconfig-checker", specifier = "==3.11.1" },
-    { name = "miss-hit", specifier = "==0.9.44" },
+    { name = "malt", specifier = "==0.4.0" },
     { name = "nb-clean", specifier = "==6.0.0" },
     { name = "pip", specifier = "==26.3.1" },
     { name = "poethepoet", specifier = "==0.49.0" },
@@ -78,24 +78,16 @@ dev = [
 ]
 
 [[package]]
-name = "miss-hit"
-version = "0.9.44"
+name = "malt"
+version = "0.4.0"
 source = { registry = "https://pypi.org/simple" }
-dependencies = [
-    { name = "miss-hit-core" },
-]
-sdist = { url = "https://files.pythonhosted.org/packages/32/d3/6abf1c9257468be7242b18cb975206780bd14c165cdb44c98d3ff0794685/miss_hit-0.9.44.tar.gz", hash = "sha256:c0705b07bc4bdb54f803889c721058871cadfe20c7dc650867818b2d45e7a4ae", size = 51991, upload-time = "2024-09-02T17:14:27.004Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/b6/61/3d32c98f109df487937db5b76bb2c8f4ce4e41776245b29741f783c13d42/malt-0.4.0.tar.gz", hash = "sha256:d598860e7575f01f3117b84d1e64b336b4710ce64ba9b50f69da78a30b1da914", size = 1366077, upload-time = "2026-11-27T10:08:19.827Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/0b/08/561a4fa4ed2e54b4dfe562727ce971fe4fcb51b82a8d36a0eedc7fb6d422/miss_hit-0.9.44-py3-none-any.whl", hash = "sha256:8416c42123960fad515f40b6129104ed09a84688e3efd07839d0fbfc2052bdde", size = 195033, upload-time = "2024-09-02T17:14:22.709Z" },
-]
-
-[[package]]
-name = "miss-hit-core"
-version = "0.9.44"
-source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/79/d7/4243116bb20234ebb47789911135acc98df66fc00f28c4df4325bcacbe5a/miss_hit_core-0.9.44.tar.gz", hash = "sha256:1c91601ff1dbf7ef217c46028fedbb940b15501d5e52fa393e91e81fc7f1b2b9", size = 145666, upload-time = "2024-09-02T17:14:28.44Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/40/3c/31a30eeccc78f0c6bc56889d2a790bcae705a733c0f4ca03f8b680c450d2/miss_hit_core-0.9.44-py3-none-any.whl", hash = "sha256:899f0b1a7d6d7a11d5435ffd5c528aa2fb9483c881cdf5ede3fcd9ea20fb8f9c", size = 162952, upload-time = "2024-09-02T17:14:24.857Z" },
+    { url = "https://files.pythonhosted.org/packages/40/54/b3833306738ae51dbc23b2ba31c403a5bf33e3289633a944c2de5bcbd5c8/malt-0.4.0-py3-none-macosx_11_0_arm64.whl", hash = "sha256:34e13c9904d6f55ff73dd1c332746e1e2089f27e98ea7db13ffafbee3ee1b67b", size = 3292669, upload-time = "2026-11-27T10:07:55.043Z" },
+    { url = "https://files.pythonhosted.org/packages/f2/e6/10d654940153bef6d2606c1c2266f21c4a28239ebaaae63cf2b694e7f651/malt-0.4.0-py3-none-manylinux_2_28_aarch64.whl", hash = "sha256:144540fcd46236fb32143f66a6b6e684d1537e1b728c70aff26db4b8214b8ab9", size = 3421551, upload-time = "2026-11-27T10:07:56.942Z" },
+    { url = "https://files.pythonhosted.org/packages/b7/40/4238c76dbbb5bf17a771cb35cb4ad714c372083daa420681b485bc31b729/malt-0.4.0-py3-none-manylinux_2_28_x86_64.whl", hash = "sha256:8b86f1f281ddc82f674f9c1cdaa3373cd374d053a30b1310a337807b9f95b7da", size = 3605469, upload-time = "2026-11-27T10:07:58.376Z" },
+    { url = "https://files.pythonhosted.org/packages/98/fe/267de025967401f91767ee804380457eeb9f960ca845e38d75694e55886f/malt-0.4.0-py3-none-musllinux_1_2_aarch64.whl", hash = "sha256:594101547f25cd113d2f1903d9085fa81b7aa74298402ad4a056a870d7db4c41", size = 3348015, upload-time = "2026-11-27T10:07:59.999Z" },
+    { url = "https://files.pythonhosted.org/packages/97/12/b4fe2839e6e71df89fe3abd002b27c3eeeb4d5dd65a96b832088d99b705d/malt-0.4.0-py3-none-musllinux_1_2_x86_64.whl", hash = "sha256:32e3c299f9dc836eb021ea0d6263e2a9d0c199be5efbbf7040206167242c82f0", size = 3710111, upload-time = "2026-11-27T10:08:02.228Z" },
 ]
 
 [[package]]

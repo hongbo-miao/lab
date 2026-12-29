@@ -1,4 +1,4 @@
-function [F, M] = getController(t, state, des_state, params)
+function [F, M] = getController(~, state, des_state, params)
     % Controller for the quadcopter
     %
     %   state: The current state of the robot with the following fields:

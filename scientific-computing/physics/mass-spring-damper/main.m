@@ -4,11 +4,11 @@ m = 1;
 b = 0.5;
 k = 1;
 
-sim('massSpringDamperSimscape.slx');
+out = sim('massSpringDamperSimscape.slx');
 figure;
-plot(ans.displacement);
+plot(out.displacement);
 hold on;
-plot(ans.F);
+plot(out.F);
 ylabel('Displacement [m]');
 xlabel('Time [sec]');
 title('One Mass Spring Damper System Response');

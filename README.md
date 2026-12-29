@@ -1212,7 +1212,7 @@ Some experiments go beyond what's practical in production. Take what works for y
 - **detekt** - Kotlin static type checker
 - **Kubeconform** - Kubernetes manifest linter
 - **markdownlint-cli2** - Markdown linter
-- **MISS_HIT** - MATLAB formatter
+- **malt** - MATLAB linter
 - **textlint** - Natural language linter
 - **tofu** - OpenTofu formatter
 - **Buf** - Protocol Buffers linter
