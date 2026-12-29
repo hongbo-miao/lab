@@ -81,57 +81,65 @@ Some experiments go beyond what's practical in production. Take what works for y
     - **Mixture of Experts (MoE)** - Sparse transformer that routes each token to top-k expert sub-networks, activating only a fraction of total parameters to scale model capacity efficiently
   - State Space Model (SSM)
     - **Mamba 2** - State space model architecture for efficient sequence modeling with linear-time complexity
-- Pre-Training
-  - Training Paradigm
-    - Causal Language Model (CLM)
-      - **Qwen3** - Decoder-only transformer model for autoregressive text generation
-      - **MiniMax M2.1** - Decoder-only sparse Mixture-of-Experts (MoE) model for autoregressive text generation
-    - Masked Language Model (MLM)
-      - **ModernBERT** - BERT-style encoder with Rotary Positional Embedding (RoPE), Flash Attention, GeGLU activations, and a context length of 8,192 tokens.
-      - **NeoBERT** - BERT-style encoder with Rotary Positional Embedding (RoPE), RMSNorm, SwiGLU activations, and a context length of 4,096 tokens.
-  - Training Optimization
-    - **Automatic Mixed Precision** - Mixed precision FP16/FP32 training
-    - **Accelerate** - Hugging Face library for distributed training across CPU, multi-GPU, and TPU with mixed precision (FP16/BFloat16/FP8) and DeepSpeed, Fully Sharded Data Parallel (FSDP), Megatron-LM integration
-    - **DeepSpeed** - Deep learning optimization library for easy, efficient, and effective distributed training and inference
-      - **Zero Redundancy Optimizer (ZeRO)** - Memory optimization through partitioning optimizer states, gradients, and parameters
-      - **ZeRO-Infinity** - CPU/Non-Volatile Memory Express (NVMe) offloading for training models beyond GPU memory limits
-      - **3D Parallelism** - Combined data, pipeline, and tensor parallelism strategy
-      - **Ulysses Sequence Parallelism** - Sequence splitting for efficient long-context processing
-      - **DeepSpeed-MoE** - Optimized training and inference for Mixture of Experts (MoE) models
-- Post-Training
-  - Fine-Tuning
-    - **Supervised Fine-Tuning (SFT)** - Training technique that updates all model parameters using labeled instruction-response pairs
-    - **Direct Preference Optimization (DPO)** - Alignment technique that directly optimizes language models on human preference data without requiring a separate reward model
-    - **Proximal Policy Optimization (PPO)** - Reinforcement learning algorithm that uses a clipped surrogate objective to enable stable policy updates while preventing destructively large parameter changes
-    - **Group Relative Policy Optimization (GRPO)** - Reinforcement learning algorithm that estimates baselines from group scores instead of critic models, reducing memory usage while maintaining training effectiveness
-    - **Low-Rank Adaptation (LoRA)** - Parameter-efficient fine-tuning method that trains low-rank decomposition matrices instead of full model weights
-    - **Quantized Low-Rank Adaptation (QLoRA)** - Memory-efficient fine-tuning method that combines 4-bit quantization with Low-Rank Adaptation (LoRA) to enable training large models on limited GPU memory
-    - **PEFT** - Hugging Face library implementing parameter-efficient fine-tuning methods including Low-Rank Adaptation (LoRA), prefix tuning, and adapters
-    - **TRL** - Hugging Face library for training large language models with reinforcement learning including Supervised Fine-Tuning (SFT), Proximal Policy Optimization (PPO), and Direct Preference Optimization (DPO)
-    - **Unsloth** - Efficient large language model (LLM) fine-tuning on single GPU via custom Triton kernels
-    - **Axolotl** - YAML-driven distributed large language model (LLM) fine-tuning
-    - **LLaMA-Factory** - Distributed large language model (LLM) fine-tuning with optional web interface
-    - **SWIFT** - Distributed large language model (LLM) fine-tuning with support for multiple algorithms and optimization techniques
-    - **Tinker** - Managed distributed training API with low-level control
-  - Quantization
-    - **torchao** - PyTorch-native quantization and sparsification
-- Inference
-  - **Ollama** - Local large language model (LLM) inference
-  - **LM Studio** - Local large language model (LLM) inference
-  - **Transformers** - Model-definition framework for machine learning models
-    - **Optimum** - Hardware-acceleration toolkit for optimizing model training and inference across specific backends (e.g., ONNX Runtime, Intel, AMD, AWS Trainium)
-  - **llama.cpp** - High-performance large language model (LLM) inference in C/C++
-  - **MLX LM** - Large language model (LLM) inference for Apple silicon
-  - **PMetal** - Large language model (LLM) and vision language model (VLM) inference and fine-tuning in Rust for Apple silicon
-  - **vLLM** - High-throughput large language model (LLM) inference
-    - **vLLM Production Stack** - Kubernetes-native reference system for cluster-wide vLLM deployment, request routing, and observability
-    - **LMCache** - Distributed key-value (KV) cache layer that enables cache sharing and offloading across instances to reduce Time to First Token (TTFT)
-  - **SGLang** - High-throughput large language model (LLM) and vision language model (VLM) inference
-    - **SpecForge** - Training framework for speculative decoding draft models served by SGLang (e.g., DFlash2)
-  - **KV Caching** - Memory optimization technique caching key/value pairs from self-attention to accelerate auto-regressive decoding
-  - **Speculative Decoding** - Acceleration technique using draft models
-- Evaluation
-  - **DeepEval** - Large language model (LLM) evaluation framework
+
+### pre-training
+
+- Training Paradigm
+  - Causal Language Model (CLM)
+    - **Qwen3** - Decoder-only transformer model for autoregressive text generation
+    - **MiniMax M2.1** - Decoder-only sparse Mixture-of-Experts (MoE) model for autoregressive text generation
+  - Masked Language Model (MLM)
+    - **ModernBERT** - BERT-style encoder with Rotary Positional Embedding (RoPE), Flash Attention, GeGLU activations, and a context length of 8,192 tokens.
+    - **NeoBERT** - BERT-style encoder with Rotary Positional Embedding (RoPE), RMSNorm, SwiGLU activations, and a context length of 4,096 tokens.
+- Training Optimization
+  - **Automatic Mixed Precision** - Mixed precision FP16/FP32 training
+  - **Accelerate** - Hugging Face library for distributed training across CPU, multi-GPU, and TPU with mixed precision (FP16/BFloat16/FP8) and DeepSpeed, Fully Sharded Data Parallel (FSDP), Megatron-LM integration
+  - **DeepSpeed** - Deep learning optimization library for easy, efficient, and effective distributed training and inference
+    - **Zero Redundancy Optimizer (ZeRO)** - Memory optimization through partitioning optimizer states, gradients, and parameters
+    - **ZeRO-Infinity** - CPU/Non-Volatile Memory Express (NVMe) offloading for training models beyond GPU memory limits
+    - **3D Parallelism** - Combined data, pipeline, and tensor parallelism strategy
+    - **Ulysses Sequence Parallelism** - Sequence splitting for efficient long-context processing
+    - **DeepSpeed-MoE** - Optimized training and inference for Mixture of Experts (MoE) models
+
+### post-training
+
+- Fine-Tuning
+  - **Supervised Fine-Tuning (SFT)** - Training technique that updates all model parameters using labeled instruction-response pairs
+  - **Direct Preference Optimization (DPO)** - Alignment technique that directly optimizes language models on human preference data without requiring a separate reward model
+  - **Proximal Policy Optimization (PPO)** - Reinforcement learning algorithm that uses a clipped surrogate objective to enable stable policy updates while preventing destructively large parameter changes
+  - **Group Relative Policy Optimization (GRPO)** - Reinforcement learning algorithm that estimates baselines from group scores instead of critic models, reducing memory usage while maintaining training effectiveness
+  - **Low-Rank Adaptation (LoRA)** - Parameter-efficient fine-tuning method that trains low-rank decomposition matrices instead of full model weights
+  - **Quantized Low-Rank Adaptation (QLoRA)** - Memory-efficient fine-tuning method that combines 4-bit quantization with Low-Rank Adaptation (LoRA) to enable training large models on limited GPU memory
+  - **PEFT** - Hugging Face library implementing parameter-efficient fine-tuning methods including Low-Rank Adaptation (LoRA), prefix tuning, and adapters
+  - **TRL** - Hugging Face library for training large language models with reinforcement learning including Supervised Fine-Tuning (SFT), Proximal Policy Optimization (PPO), and Direct Preference Optimization (DPO)
+  - **Unsloth** - Efficient large language model (LLM) fine-tuning on single GPU via custom Triton kernels
+  - **Axolotl** - YAML-driven distributed large language model (LLM) fine-tuning
+  - **LLaMA-Factory** - Distributed large language model (LLM) fine-tuning with optional web interface
+  - **SWIFT** - Distributed large language model (LLM) fine-tuning with support for multiple algorithms and optimization techniques
+  - **Tinker** - Managed distributed training API with low-level control
+- Quantization
+  - **torchao** - PyTorch-native quantization and sparsification
+
+### inference
+
+- **Ollama** - Local large language model (LLM) inference
+- **LM Studio** - Local large language model (LLM) inference
+- **Transformers** - Model-definition framework for machine learning models
+  - **Optimum** - Hardware-acceleration toolkit for optimizing model training and inference across specific backends (e.g., ONNX Runtime, Intel, AMD, AWS Trainium)
+- **llama.cpp** - High-performance large language model (LLM) inference in C/C++
+- **MLX LM** - Large language model (LLM) inference for Apple silicon
+- **PMetal** - Large language model (LLM) and vision language model (VLM) inference and fine-tuning in Rust for Apple silicon
+- **vLLM** - High-throughput large language model (LLM) inference
+  - **vLLM Production Stack** - Kubernetes-native reference system for cluster-wide vLLM deployment, request routing, and observability
+  - **LMCache** - Distributed key-value (KV) cache layer that enables cache sharing and offloading across instances to reduce Time to First Token (TTFT)
+- **SGLang** - High-throughput large language model (LLM) and vision language model (VLM) inference
+  - **SpecForge** - Training framework for speculative decoding draft models served by SGLang (e.g., DFlash2)
+- **KV Caching** - Memory optimization technique caching key/value pairs from self-attention to accelerate auto-regressive decoding
+- **Speculative Decoding** - Acceleration technique using draft models
+
+### evaluation
+
+- **DeepEval** - Large language model (LLM) evaluation framework
 
 ### small language models (SLMs)
 
