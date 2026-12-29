@@ -569,6 +569,7 @@ static-type-check-python:
     uv run poe static-type-check-python --project=agent/robot-use-agent/hm-uni-robot-agent
     uv run poe static-type-check-python --project=api/api-python
     uv run poe static-type-check-python --project=api/api-rust/scripts
+    uv run poe static-type-check-python --project=api/load-testing/hm-locust
     uv run poe static-type-check-python --project=audio/audio-signal-analysis/hm-librosa
     uv run poe static-type-check-python --project=audio/automatic-speech-recognition-evaluation/hm-jiwer
     uv run poe static-type-check-python --project=audio/automatic-speech-recognition-fine-tuning/fine-tune-whisper
@@ -719,7 +720,6 @@ static-type-check-python:
     uv run poe static-type-check-python --project=large-language-model-pre-training/training-paradigm/masked-language-model/modern-bert
     uv run poe static-type-check-python --project=large-language-model-pre-training/training-paradigm/masked-language-model/neo-bert
     uv run poe static-type-check-python --project=liquid-neural-network
-    uv run poe static-type-check-python --project=load-testing/hm-locust
     uv run poe static-type-check-python --project=machine-learning/configuration-management/hm-hydra-zen
     uv run poe static-type-check-python --project=machine-learning/core-ml-tools
     uv run poe static-type-check-python --project=machine-learning/feature-store
