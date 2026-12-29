@@ -1104,7 +1104,6 @@ Some experiments go beyond what's practical in production. Take what works for y
 - **Core ML Tools** - Core ML model conversion, editing, and validation for iOS/macOS
 - **XCTest** - Unit testing, performance testing
 - **Slather** - Code coverage report generation
-- **Mint** - Package management
 
 ### Android
 
