@@ -235,7 +235,7 @@ requires-dist = [
     { name = "numpy", specifier = "==2.5.5" },
     { name = "orjson", specifier = "==3.13.0" },
     { name = "pillow", specifier = "==13.0.0" },
-    { name = "tritonclient", specifier = "==2.75.0" },
+    { name = "tritonclient", specifier = "==2.76.0" },
 ]
 
 [package.metadata.requires-dev]
@@ -513,7 +513,7 @@ wheels = [
 
 [[package]]
 name = "tritonclient"
-version = "2.75.0"
+version = "2.76.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "ml-dtypes" },
@@ -522,7 +522,7 @@ dependencies = [
     { name = "urllib3" },
 ]
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/51/9a/ed772828209b80f4bf72db2767b5502d912e9bd5e7cd776f8b65491877f4/tritonclient-2.75.0-py3-none-any.whl", hash = "sha256:ccd947c1b9972b845db3e482d5f884fb60b2b2cef66e1c1933962a1f985ca008", size = 109216, upload-time = "2026-11-17T22:24:21.928Z" },
+    { url = "https://files.pythonhosted.org/packages/b7/50/5ec5a554fd49bffae559f2de20191ef685c7ed7ce317932d0415e50bb808/tritonclient-2.76.0-py3-none-any.whl", hash = "sha256:a12a09f9fcf520f751a7f2f30e519ad9bc47c731d597451969f56fa39dcb783d", size = 109219, upload-time = "2026-12-22T21:44:48.667Z" },
 ]
 
 [[package]]
