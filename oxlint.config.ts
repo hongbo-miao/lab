@@ -31,10 +31,4 @@ export default {
     'typescript/no-unnecessary-type-constraint': 'error',
     'typescript/no-unsafe-function-type': 'error',
   },
-  overrides: [
-    {
-      files: ['oxlint.config.ts'],
-      rules: { 'import/extensions': 'off' },
-    },
-  ],
 };

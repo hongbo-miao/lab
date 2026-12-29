@@ -12,6 +12,5 @@
     "strict": true,
     "skipLibCheck": true,
     "types": ["node"]
-  },
-  "exclude": ["node_modules", "oxlint.config.ts"]
+  }
 }
