@@ -1508,7 +1508,7 @@ jobs:
           applications=$(git -C pull-request diff --name-only HEAD^1 -- kubernetes/argo-cd/projects | cut --delimiter=/ --fields=1-6 | sort --unique | paste --serial --delimiters='|')
           # The default Redis registry limits downloads from GitHub runners
           mkdir argocd-config output
-          echo 'redis: {image: {repository: docker.io/library/redis}}' > argocd-config/values.yaml
+          printf 'redis: {image: {repository: docker.io/library/redis}}\nconfigs: {params: {reposerver.allow.oob.symlinks: true}}\n' > argocd-config/values.yaml
           docker run \
             --rm \
             --network=host \
