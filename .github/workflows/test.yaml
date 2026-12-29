@@ -84,6 +84,8 @@ jobs:
             # Languages
             ansible:
               - 'infrastructure/ansible/**'
+            argo-cd:
+              - 'kubernetes/argo-cd/projects/**'
             c-cpp:
               - '**/*.c'
               - '**/*.cpp'
@@ -989,6 +991,7 @@ jobs:
       workflow-test-web: ${{ steps.filter.outputs.workflow-test-web }}
       # Languages
       ansible: ${{ steps.filter.outputs.ansible }}
+      argo-cd: ${{ steps.filter.outputs.argo-cd }}
       c-cpp: ${{ steps.filter.outputs.c-cpp }}
       cmake: ${{ steps.filter.outputs.cmake }}
       css: ${{ steps.filter.outputs.css }}
@@ -1469,6 +1472,81 @@ jobs:
       mobile-react-native: ${{ needs.detect-changes.outputs.mobile-react-native == 'true' }}
       web-app: ${{ needs.detect-changes.outputs.web-app == 'true' }}
       web-playwright: ${{ needs.detect-changes.outputs.web-playwright == 'true' }}
+
+  preview-argo-cd:
+    name: Preview Argo CD
+    needs: detect-changes
+    if: ${{ github.event_name == 'pull_request' && needs.detect-changes.outputs.argo-cd == 'true' }}
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      pull-requests: write
+    steps:
+      - name: Checkout pull request
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 2
+          path: pull-request
+          persist-credentials: false
+      - name: Checkout main
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.base_ref }}
+          path: main
+          persist-credentials: false
+      # Argo CD in CI has no SSH key
+      - name: Use HTTPS repository URLs
+        run: |
+          grep --recursive --files-with-matches git@github.com: main/kubernetes/argo-cd pull-request/kubernetes/argo-cd |
+            xargs sed --in-place 's|git@github.com:|https://github.com/|'
+      - name: Render changed applications
+        env:
+          BASE_BRANCH: ${{ github.base_ref }}
+          TARGET_BRANCH: refs/pull/${{ github.event.pull_request.number }}/merge
+        run: |
+          applications=$(git -C pull-request diff --name-only HEAD^1 HEAD -- kubernetes/argo-cd/projects | cut --delimiter=/ --fields=1-6 | sort --unique | paste --serial --delimiters='|')
+          # The default Redis registry limits downloads from GitHub runners
+          mkdir argocd-config output
+          echo 'redis: {image: {repository: docker.io/library/redis}}' > argocd-config/values.yaml
+          docker run \
+            --rm \
+            --network=host \
+            --volume=/var/run/docker.sock:/var/run/docker.sock \
+            --volume="$(pwd)/main:/base-branch" \
+            --volume="$(pwd)/pull-request:/target-branch" \
+            --volume="$(pwd)/argocd-config:/argocd-config" \
+            --volume="$(pwd)/output:/output" \
+            --env=BASE_BRANCH \
+            --env=TARGET_BRANCH \
+            --env=REPO="$GITHUB_REPOSITORY" \
+            --env=FILE_REGEX="($applications)/" \
+            --env=OUTPUT_APP_MANIFESTS=true \
+            dagandersen/argocd-diff-preview:v0.2.20
+      - name: Lint rendered manifests
+        if: ${{ hashFiles('output/target/*.yaml') != '' }}
+        run: |
+          docker run \
+            --rm \
+            --volume="$(pwd)/output:/output" \
+            ghcr.io/yannh/kubeconform:latest-alpine \
+              -kubernetes-version=1.34.0 \
+              -ignore-missing-schemas \
+              -summary \
+              /output/target
+      - name: Comment the changes
+        if: ${{ !cancelled() && hashFiles('output/diff.md') != '' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PULL_REQUEST_NUMBER: ${{ github.event.pull_request.number }}
+        run: |
+          title=$(head --lines=1 output/diff.md)
+          comment_id=$(gh api --paginate "repos/$GITHUB_REPOSITORY/issues/$PULL_REQUEST_NUMBER/comments" --jq ".[] | select(.user.login == \"github-actions[bot]\" and (.body | startswith(\"$title\"))) | .id")
+          if [[ -n $comment_id ]]; then
+            gh api --method PATCH "repos/$GITHUB_REPOSITORY/issues/comments/$comment_id" --field body=@output/diff.md --silent
+          else
+            gh api --method POST "repos/$GITHUB_REPOSITORY/issues/$PULL_REQUEST_NUMBER/comments" --field body=@output/diff.md --silent
+          fi
 
   lock-opentofu:
     name: Lock OpenTofu
@@ -2156,6 +2234,7 @@ jobs:
       - detect-changes
       - lint
       - static-type-check
+      - preview-argo-cd
       - lock-opentofu
       - plan-opentofu
       - test-mobile
