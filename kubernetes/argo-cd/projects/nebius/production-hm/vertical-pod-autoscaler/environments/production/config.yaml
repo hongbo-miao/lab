@@ -2,4 +2,4 @@
 environment: production
 # https://artifacthub.io/packages/helm/fairwinds-stable/vpa
 # renovate: datasource=helm depName=vpa registryUrl=https://charts.fairwinds.com/stable
-helmChartVersion: 4.10.1
+helmChartVersion: 4.10.2
