@@ -108,8 +108,8 @@ locals {
       boot_disk_size_gibibytes = 500
       kubernetes_version       = "1.36"
       node_labels = {
-        # MIG profiles: all-disabled, all-1g.24gb, all-2g.48gb, all-4g.96gb, all-7g.192gb (B200)
-        "nvidia.com/mig.config" = "all-1g.24gb"
+        # MIG profiles: all-disabled, all-1g.23gb, all-2g.45gb, all-4g.90gb, all-7g.180gb (B200)
+        "nvidia.com/mig.config" = "all-1g.23gb"
         "environment"           = "staging"
       }
       node_taints = [{ key = "environment", value = "staging", effect = "NO_SCHEDULE" }]

@@ -11,12 +11,12 @@ driver:
       memory: 1400Mi
     limits:
       memory: 1800Mi
-# Device plugin with MIG strategy for exposing MIG partitions
+# Expose each MIG profile as its own resource, like nvidia.com/mig-2g.35gb
+mig:
+  strategy: mixed
+# Device plugin for exposing GPUs and MIG partitions
 devicePlugin:
   enabled: true
-  env:
-    - name: MIG_STRATEGY
-      value: mixed
   resources:
     requests:
       cpu: 30m
@@ -33,29 +33,13 @@ toolkit:
     limits:
       memory: 200Mi
 # MIG Manager - required for MIG partitioning
-# Available MIG profiles (hardware-defined by NVIDIA):
-#
-# H200 (141 GiB):
-# - all-1g.18gb (up to 7 x 18 GiB)
-# - all-2g.35gb (up to 4 x 35 GiB)
-# - all-4g.71gb (up to 2 x 71 GiB)
-# - all-7g.141gb (up to 1 x 141 GiB)
-#
-# B200 (192 GiB):
-# - all-1g.24gb (up to 7 x 24 GiB)
-# - all-2g.48gb (up to 4 x 48 GiB)
-# - all-4g.96gb (up to 2 x 96 GiB)
-# - all-7g.192gb (up to 1 x 192 GiB)
-#
+# It generates the available profiles from each node's GPUs: kubectl get configmap <node>-mig-config
 # To enable MIG on a node: kubectl label nodes <node> nvidia.com/mig.config=all-2g.35gb
 migManager:
   enabled: true
   env:
     - name: WITH_REBOOT
       value: "true"
-  config:
-    name: default-mig-parted-config
-    default: all-disabled
   resources:
     requests:
       cpu: 10m
@@ -135,7 +119,6 @@ validator:
       memory: 100Mi
     limits:
       memory: 200Mi
-# Only deploy on GPU nodes
 daemonsets:
   tolerations:
     - key: nvidia.com/gpu
@@ -144,5 +127,3 @@ daemonsets:
     - key: environment
       operator: Exists
       effect: NoSchedule
-  nodeSelector:
-    nebius.com/gpu: "true"
