@@ -1479,8 +1479,8 @@ jobs:
       web-app: ${{ needs.detect-changes.outputs.web-app == 'true' }}
       web-playwright: ${{ needs.detect-changes.outputs.web-playwright == 'true' }}
 
-  preview-argo-cd:
-    name: Preview Argo CD
+  lint-argo-cd:
+    name: Lint Argo CD
     needs: detect-changes
     if: ${{ github.event_name == 'pull_request' && needs.detect-changes.outputs.argo-cd == 'true' }}
     runs-on: ubuntu-26.04-arm
@@ -2242,7 +2242,7 @@ jobs:
       - detect-changes
       - lint
       - static-type-check
-      - preview-argo-cd
+      - lint-argo-cd
       - lock-opentofu
       - plan-opentofu
       - test-mobile
