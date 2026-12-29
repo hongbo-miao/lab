@@ -150,14 +150,6 @@ Some experiments go beyond what's practical in production. Take what works for y
   - **ImageBind** - Multimodal embedding model for images, text, audio, video, depth, thermal, and inertial measurement units (IMUs)
 - Multimodal Model
   - **Qwen3-Omni** - Omni multimodal model with text, audio, image, video understanding and real-time speech generation
-  - Vision-Language-Action (VLA) Model
-    - **OpenVLA** - Vision-language-action model for robotic manipulation that processes visual observations and language instructions to generate robot actions, fine-tuned from prism-dinosiglip-224px (DINOv2 ViT-L/14 and ViT-SO400M-14-SigLIP vision backbones, LLaMA 2 language model)
-    - **openpi** - Flow-based and autoregressive vision-language-action models (π₀, π₀-FAST, π₀.₅) pre-trained on 10k+ hours of robot data for robotic manipulation across various platforms including ALOHA, DROID, and custom robots
-    - **Alpamayo 1** - Reasoning-based vision-language-action (VLA) model
-
-### world foundation models (WFMs)
-
-- **NVIDIA Cosmos** - Platform for physical AI featuring generative world foundation models (WFMs), guardrails, and accelerated data processing pipelines
 
 ### generative models
 
@@ -169,6 +161,36 @@ Some experiments go beyond what's practical in production. Take what works for y
 - **Stable Diffusion** - Latent diffusion model (LDM) architecture designed for high-resolution text-to-image (T2I) generation by performing the diffusion process in a compressed latent space
 - **Diffusers** - Diffusion models for image, video, and audio generation
 - **ComfyUI** - Node-based interface for diffusion model workflows
+
+## physical AI
+
+### vision-language-action models (VLAs)
+
+- **OpenVLA** - Vision-language-action model for robotic manipulation that processes visual observations and language instructions to generate robot actions, fine-tuned from prism-dinosiglip-224px (DINOv2 ViT-L/14 and ViT-SO400M-14-SigLIP vision backbones, LLaMA 2 language model)
+- **openpi** - Flow-based and autoregressive vision-language-action models (π₀, π₀-FAST, π₀.₅) pre-trained on 10k+ hours of robot data for robotic manipulation across various platforms including ALOHA, DROID, and custom robots
+- **Alpamayo 1** - Reasoning-based vision-language-action (VLA) model
+
+### world foundation models (WFMs)
+
+- **NVIDIA Cosmos** - Platform for physical AI featuring generative world foundation models (WFMs), guardrails, and accelerated data processing pipelines
+
+### robotics
+
+- **ROS** - Robot operating system
+- **Domain Randomization** - Training technique that varies simulator settings so a policy transfers to the real world
+- **Genesis World** - GPU multiphysics simulator for robotics and physical AI
+- **Imitation Learning** - Robot learning technique that trains a policy to reproduce demonstrated behavior
+- **MuJoCo** - Physics engine for robotics, biomechanics, and control
+- **Newton** - Warp-based GPU physics engine for robotics
+- **NVIDIA Omniverse** - OpenUSD platform for physical AI and digital twins
+  - **NVIDIA Isaac Sim** - Robotics simulator for robot testing and synthetic data
+    - **NVIDIA Isaac Lab** - Robot learning framework for reinforcement and imitation learning
+      - **NVIDIA Dex** - Framework for training dexterous robot hands and grippers
+
+### autonomy
+
+- **MetaDrive** - Driving simulator with procedurally generated roads and traffic
+- **nuscenes-devkit** - nuScenes autonomous driving dataset toolkit
 
 ## AI applications
 
@@ -563,21 +585,6 @@ Some experiments go beyond what's practical in production. Take what works for y
   - **Icecast** - Media server primarily optimized for internet radio and live audio broadcasting (MP3, AAC, FLAC, Opus)
   - **MediaMTX** - Zero-dependency, protocol-agnostic media server and proxy used for publishing, routing, recording, and playing back streams across multiple protocols (RTSP, RTMP, HLS, WebRTC, SRT)
   - **LiveKit** - WebRTC Selective Forwarding Unit (SFU) infrastructure designed for highly scalable, sub-second latency audio, video, and data applications (e.g., video calls, voice agents, and live conferencing)
-
-## robotics and autonomy
-
-- **ROS** - Robot operating system
-- **Domain Randomization** - Training technique that varies simulator settings so a policy transfers to the real world
-- **Genesis World** - GPU multiphysics simulator for robotics and physical AI
-- **Imitation Learning** - Robot learning technique that trains a policy to reproduce demonstrated behavior
-- **MetaDrive** - Driving simulator with procedurally generated roads and traffic
-- **MuJoCo** - Physics engine for robotics, biomechanics, and control
-- **Newton** - Warp-based GPU physics engine for robotics
-- **NVIDIA Omniverse** - OpenUSD platform for physical AI and digital twins
-  - **NVIDIA Isaac Sim** - Robotics simulator for robot testing and synthetic data
-    - **NVIDIA Isaac Lab** - Robot learning framework for reinforcement and imitation learning
-      - **NVIDIA Dex** - Framework for training dexterous robot hands and grippers
-- **nuscenes-devkit** - nuScenes autonomous driving dataset toolkit
 
 ## simulation
 
@@ -1347,15 +1354,13 @@ Some experiments go beyond what's practical in production. Take what works for y
 
 ![Open3D screenshot](https://github.com/hongbo-miao/lab/assets/3375461/f4c6dca1-b0c1-4370-9c78-bef12bc70218)
 
-## robotics
+## physical AI
 
 ### ROS - Robot Operating System
 
 ![ROS screenshot](https://github.com/hongbo-miao/lab/assets/3375461/4e4ab425-53a1-428d-abb9-408eb48553da)
 
 ![ROS screenshot](https://github.com/hongbo-miao/lab/assets/3375461/6728d19c-9f04-4ec9-a603-46fd8ee0e2b0)
-
-## autonomy
 
 ### sensor fusion with cameras, radar, and lidar
 
