@@ -55,5 +55,6 @@ pub mod traces {
     }
     pub mod utils {
         pub mod create_tracer_provider;
+        pub mod get_traceparent;
     }
 }

@@ -1,3 +1,4 @@
+import type { BrowserConfig } from '@grafana/faro-web-sdk';
 import type * as Sentry from '@sentry/react';
 import type { PostHogConfig } from 'posthog-js';
 
@@ -14,6 +15,7 @@ type Config = {
   nodeEnv: 'development' | 'production' | 'test';
   githubUrl: string;
   serverWebSocketBaseUrl: string;
+  faroOptions: Pick<BrowserConfig, 'app' | 'ignoreUrls' | 'url'>;
   postHogOptions: {
     projectToken: string;
     config: Partial<PostHogConfig>;
@@ -25,6 +27,14 @@ const config: Config = {
   nodeEnv: MODE,
   githubUrl: 'https://github.com/hongbo-miao/lab',
   serverWebSocketBaseUrl: `${VITE_SERVER_WEB_SOCKET_PROTOCOL}://${window.location.host}`,
+  faroOptions: {
+    url: 'https://faro-collector-prod-us-west-0.grafana.net/collect/f166912e981485d8ef6de9387959a143',
+    app: {
+      name: 'hongbomiao-com-web-app',
+      environment: MODE,
+    },
+    ignoreUrls: [/\.posthog\.com/, /\.sentry\.io/],
+  },
   postHogOptions: {
     projectToken: 'phc_ugwZe232VAhXBu8jxW5WcNJSpVDyXNvRXZCTrmWCVGu2',
     config: {

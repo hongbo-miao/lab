@@ -37,15 +37,10 @@
     ]
   },
   "dependencies": {
-    "@opentelemetry/api": "1.10.0",
-    "@opentelemetry/core": "3.2.0",
-    "@opentelemetry/exporter-trace-otlp-http": "0.303.0",
+    "@grafana/faro-web-sdk": "2.18.0",
+    "@grafana/faro-web-tracing": "2.18.0",
     "@opentelemetry/instrumentation": "0.303.0",
     "@opentelemetry/instrumentation-document-load": "0.72.0",
-    "@opentelemetry/instrumentation-xml-http-request": "0.303.0",
-    "@opentelemetry/resources": "3.2.0",
-    "@opentelemetry/sdk-trace": "3.2.0",
-    "@opentelemetry/semantic-conventions": "1.45.0",
     "@radix-ui/react-slot": "1.5.4",
     "@sentry/react": "11.29.0",
     "@tabler/icons-react": "3.62.0",
