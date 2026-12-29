@@ -2,4 +2,4 @@
 environment: production
 # https://artifacthub.io/packages/helm/trino/trino-gateway
 # renovate: datasource=helm depName=trino-gateway registryUrl=https://trinodb.github.io/charts
-helmChartVersion: 1.17.0
+helmChartVersion: 1.23.0
