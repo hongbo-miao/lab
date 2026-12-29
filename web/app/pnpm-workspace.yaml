@@ -1,0 +1,8 @@
+---
+allowBuilds:
+  '@swc/core': false
+  core-js: false
+  esbuild: false
+  fsevents: false
+engineStrict: true
+saveExact: true

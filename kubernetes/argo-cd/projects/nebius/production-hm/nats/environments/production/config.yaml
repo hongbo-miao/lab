@@ -2,4 +2,4 @@
 environment: production
 # https://artifacthub.io/packages/helm/nats/nats
 # renovate: datasource=helm depName=nats registryUrl=https://nats-io.github.io/k8s/helm/charts/
-helmChartVersion: 2.12.3
+helmChartVersion: 2.12.11
