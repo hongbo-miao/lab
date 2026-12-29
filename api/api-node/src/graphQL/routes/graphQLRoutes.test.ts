@@ -1,3 +1,4 @@
+import websocket from '@fastify/websocket';
 import Fastify from 'fastify';
 import jsonwebtoken from 'jsonwebtoken';
 import config from '../../config.js';
@@ -32,9 +33,17 @@ describe('graphQLRoutes', () => {
   const authorization = `Bearer ${token}`;
 
   const app = Fastify();
+  app.register(websocket);
   app.register(graphQLRoutes);
 
   afterAll(() => app.close());
+
+  test('should accept WebSocket connections', async () => {
+    await app.ready();
+    const socket = await app.injectWS('/graphql', { headers: { 'sec-websocket-protocol': 'graphql-transport-ws' } });
+    expect(socket.readyState).toBe(socket.OPEN);
+    socket.terminate();
+  });
 
   test('should upload a file', async () => {
     const response = await app.inject(await upload(10, { authorization }));

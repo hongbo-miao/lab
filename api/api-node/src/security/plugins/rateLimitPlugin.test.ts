@@ -4,26 +4,22 @@ import rateLimitPlugin from './rateLimitPlugin.js';
 
 describe('rateLimitPlugin', () => {
   const app = Fastify();
-  app.register(rateLimitPlugin, {
-    redis: new MockedRedis(),
-    points: 2, // Number of points
-    duration: 60, // Per 60 seconds
-    burstPointsRate: 1.5,
-    burstDurationRate: 10,
+  app.register(rateLimitPlugin, { redis: new MockedRedis(), max: 2 });
+  app.register(async (instance) => {
+    instance.get('/', async () => 'Hello, World!');
   });
-  app.get('/', async () => 'Hello, World!');
 
   afterAll(() => app.close());
 
-  test('should limit rate', async () => {
-    // 2 requests consumed by rate limiter, then 3 by burst rate limiter
-    for (let i = 0; i < 5; i += 1) {
-      const response = await app.inject('/');
-      expect(response.statusCode).toBe(200);
+  test.each([
+    ['known', '/', 200, '192.0.2.10'],
+    ['unknown', '/unknown', 404, '192.0.2.11'],
+  ])('should limit rate on %s routes', async (_, url, statusCode, remoteAddress) => {
+    const statusCodes = [];
+    for (let i = 0; i < 3; i += 1) {
+      const response = await app.inject({ url, remoteAddress });
+      statusCodes.push(response.statusCode);
     }
-
-    const response = await app.inject('/');
-    expect(response.statusCode).toBe(429);
-    expect(response.body).toBe('Sorry, too many requests, please try again later.');
+    expect(statusCodes).toEqual([statusCode, statusCode, 429]);
   });
 });
