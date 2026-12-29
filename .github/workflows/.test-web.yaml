@@ -33,20 +33,16 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Set up Node.js
-        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+      - name: Set up pnpm
+        uses: pnpm/setup@731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1 # v3.2.0
         with:
-          node-version-file: web/app/.node-version
-          cache: npm
-          cache-dependency-path: web/app/package-lock.json
-      - name: Install dependencies
-        working-directory: web/app
-        run: |
-          npm ci
+          working-directory: web/app
+          cache: true
+          require-lockfile: true
       - name: Test
         working-directory: web/app
         run: |
-          npm run test-coverage
+          pnpm run test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
         with:
@@ -63,16 +59,12 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Set up Node.js
-        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+      - name: Set up pnpm
+        uses: pnpm/setup@731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1 # v3.2.0
         with:
-          node-version-file: web/playwright/.node-version
-          cache: npm
-          cache-dependency-path: web/playwright/package-lock.json
-      - name: Install dependencies
-        working-directory: web/playwright
-        run: |
-          npm ci
+          working-directory: web/playwright
+          cache: true
+          require-lockfile: true
       - name: Start Docker Compose
         working-directory: web/server
         run: |
@@ -80,11 +72,11 @@ jobs:
       - name: Install Playwright browser
         working-directory: web/playwright
         run: |
-          npx playwright install chromium --with-deps
+          pnpm exec playwright install chromium --with-deps
       - name: End-to-End Test
         working-directory: web/playwright
         run: |
-          npm run end-to-end-test-58136
+          pnpm run end-to-end-test-58136
       - name: Upload end-to-end test report
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -105,24 +97,20 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Set up Node.js
-        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+      - name: Set up pnpm
+        uses: pnpm/setup@731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1 # v3.2.0
         with:
-          node-version-file: web/app/.node-version
-          cache: npm
-          cache-dependency-path: web/app/package-lock.json
-      - name: Install dependencies
-        working-directory: web/app
-        run: |
-          npm ci
+          working-directory: web/app
+          cache: true
+          require-lockfile: true
       - name: Build
         working-directory: web/app
         run: |
-          npm run build
+          pnpm run build
       - name: Lighthouse
         working-directory: web/app
         run: |
-          npm run lighthouse
+          pnpm run lighthouse
 
   # https://www.chromatic.com/docs/github-actions
   web-app-visual-test:
@@ -136,25 +124,21 @@ jobs:
         with:
           # Required to retrieve git history
           fetch-depth: 0
-      - name: Set up Node.js
-        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+      - name: Set up pnpm
+        uses: pnpm/setup@731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1 # v3.2.0
         with:
-          node-version-file: web/app/.node-version
-          cache: npm
-          cache-dependency-path: web/app/package-lock.json
-      - name: Install dependencies
-        working-directory: web/app
-        run: |
-          npm ci
+          working-directory: web/app
+          cache: true
+          require-lockfile: true
       - name: Build
         working-directory: web/app
         run: |
-          npm run build
-          npm run storybook-build
+          pnpm run build
+          pnpm run storybook-build
       - name: Visual Test
         working-directory: web/app
         run: |
-          npm run storybook-publish -- --project-token=${{ secrets.CHROMATIC_PROJECT_TOKEN }} --exit-zero-on-changes
+          pnpm run storybook-publish --project-token=${{ secrets.CHROMATIC_PROJECT_TOKEN }} --exit-zero-on-changes
 
   web-server-test:
     name: Web Server | Test
