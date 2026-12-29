@@ -1210,7 +1210,6 @@ Some experiments go beyond what's practical in production. Take what works for y
 - **golangci-lint** - Go linter
 - **Oxfmt** - GraphQL formatter
 - **Biome** - HTML linter
-- **ESLint** - JavaScript linter
 - **Oxfmt** - JavaScript formatter
 - **Oxlint** - JavaScript linter
 - **Oxfmt** - JSON formatter
