@@ -319,6 +319,7 @@ jobs:
           uv run --locked poe static-type-check-python --project=machine-learning/feature-store
           uv run --locked poe static-type-check-python --project=machine-learning/gradio/applications/classify-image
           uv run --locked poe static-type-check-python --project=machine-learning/hm-cuml
+          uv run --locked poe static-type-check-python --project=machine-learning/knowledge-distillation
           uv run --locked poe static-type-check-python --project=machine-learning/kubeflow/pipelines/calculate
           uv run --locked poe static-type-check-python --project=machine-learning/kubeflow/pipelines/classify-mnist
           uv run --locked poe static-type-check-python --project=machine-learning/metaflow/flows/greet

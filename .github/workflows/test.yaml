@@ -744,6 +744,8 @@ jobs:
               - 'data-processing/kafka/kafka-client/sticky-telemetry-stream/sticky-telemetry-stream-publisher/**'
             kafka-sticky-telemetry-stream-subscriber:
               - 'data-processing/kafka/kafka-client/sticky-telemetry-stream/sticky-telemetry-stream-subscriber/**'
+            knowledge-distillation:
+              - 'machine-learning/knowledge-distillation/**'
             kv-caching:
               - 'large-language-model-inference/kv-caching/**'
             lance:
@@ -1242,6 +1244,7 @@ jobs:
       kafka-rust-zeromq-kafka-bridge: ${{ steps.filter.outputs.kafka-rust-zeromq-kafka-bridge }}
       kafka-sticky-telemetry-stream-publisher: ${{ steps.filter.outputs.kafka-sticky-telemetry-stream-publisher }}
       kafka-sticky-telemetry-stream-subscriber: ${{ steps.filter.outputs.kafka-sticky-telemetry-stream-subscriber }}
+      knowledge-distillation: ${{ steps.filter.outputs.knowledge-distillation }}
       kv-caching: ${{ steps.filter.outputs.kv-caching }}
       lance: ${{ steps.filter.outputs.lance }}
       lean: ${{ steps.filter.outputs.lean }}
@@ -2010,6 +2013,7 @@ jobs:
       hm-transformers: ${{ needs.detect-changes.outputs.hm-transformers == 'true' }}
       hm-unsloth: ${{ needs.detect-changes.outputs.hm-unsloth == 'true' }}
       hm-xgboost: ${{ needs.detect-changes.outputs.hm-xgboost == 'true' }}
+      knowledge-distillation: ${{ needs.detect-changes.outputs.knowledge-distillation == 'true' }}
       kv-caching: ${{ needs.detect-changes.outputs.kv-caching == 'true' }}
       liquid-neural-network: ${{ needs.detect-changes.outputs.liquid-neural-network == 'true' }}
       mamba2: ${{ needs.detect-changes.outputs.mamba2 == 'true' }}
