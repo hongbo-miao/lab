@@ -8,6 +8,7 @@ github:
 vcsSecretName: hm-atlantis-secret
 basicAuthSecretName: hm-atlantis-secret
 defaultTFDistribution: opentofu
+defaultTFVersion: 1.13.13
 logLevel: info
 hidePrevPlanComments: true
 enableDiffMarkdownFormat: true
