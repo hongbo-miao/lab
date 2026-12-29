@@ -12,5 +12,5 @@ export default {
   rules: {
     'plugin/no-low-performance-animation-properties': [true, { ignoreProperties: ['color'] }],
   },
-  ignoreFiles: ['web/app/src/shared/styles/shadcn.css'],
+  ignoreFiles: ['../web/app/src/shared/styles/shadcn.css'],
 };
