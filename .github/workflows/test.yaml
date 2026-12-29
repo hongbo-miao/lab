@@ -956,6 +956,8 @@ jobs:
               - 'web/app/**'
             web-playwright:
               - 'web/playwright/**'
+              - '.oxfmtrc.json'
+              - 'oxlint.config.ts'
             web-server:
               - 'web/.dockerignore'
               - 'web/server/**'
