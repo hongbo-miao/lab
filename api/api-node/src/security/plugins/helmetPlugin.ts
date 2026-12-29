@@ -1,9 +1,8 @@
+import helmet from '@fastify/helmet';
 import fastifyPlugin from 'fastify-plugin';
-import helmet from 'helmet';
 import lodashUniq from 'lodash.uniq';
 import config from '../../config.js';
 import isProduction from '../../shared/utils/isProduction.js';
-import createCSPNonce from '../utils/createCSPNonce.js';
 
 const CSP_CONNECT_SRC = isProduction() ? config.productionCspConnectSrc : config.developmentCspConnectSrc;
 const CSP_REPORT_URI = isProduction() ? config.reportUri.cspReportURI : '/api/violation/report-csp-violation';
@@ -15,7 +14,9 @@ type Options = {
 
 const helmetPlugin = fastifyPlugin<Options>(
   async (app, { cspConnectSrc = CSP_CONNECT_SRC, cspReportURI = CSP_REPORT_URI }) => {
-    const setSecurityHeaders = helmet({
+    await app.register(helmet, {
+      enableCSPNonces: true,
+
       // Set header 'Content-Security-Policy'
       contentSecurityPolicy: {
         directives: {
@@ -43,7 +44,6 @@ const helmetPlugin = fastifyPlugin<Options>(
           scriptSrc: lodashUniq([
             /* Content Security Policy Level 3 */
             "'strict-dynamic'",
-            () => `'nonce-${createCSPNonce()}'`,
 
             /* Content Security Policy Level 2 (backward compatible) */
             "'self'",
@@ -124,10 +124,6 @@ const helmetPlugin = fastifyPlugin<Options>(
 
       // Set header 'X-XSS-Protection: 0'
       xssFilter: undefined,
-    });
-
-    app.addHook('onRequest', (request, reply, done) => {
-      setSecurityHeaders(request.raw, reply.raw, (err) => done(err as Error | undefined));
     });
   },
 );

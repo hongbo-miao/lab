@@ -1,6 +1,7 @@
 import type { FastifyPluginAsync } from 'fastify';
 import processRequest from 'graphql-upload/processRequest.mjs';
 import handleGraphQL from '../controllers/handleGraphQL.js';
+import handleGraphQLWebSocket from '../controllers/handleGraphQLWebSocket.js';
 
 const graphQLRoutes: FastifyPluginAsync = async (app) => {
   app.addContentTypeParser('multipart/form-data', (request, payload, done) => done(null));
@@ -16,7 +17,8 @@ const graphQLRoutes: FastifyPluginAsync = async (app) => {
     }
   });
 
-  app.all('/graphql', handleGraphQL);
+  app.route({ method: 'GET', url: '/graphql', handler: handleGraphQL, wsHandler: handleGraphQLWebSocket });
+  app.post('/graphql', handleGraphQL);
 };
 
 export default graphQLRoutes;

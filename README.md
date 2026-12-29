@@ -1026,19 +1026,18 @@ Some experiments go beyond what's practical in production. Take what works for y
   - **graphql-upload** - GraphQL upload
   - **graphql-guard** - GraphQL permissions
   - **graphql-depth-limit** - GraphQL depth limit
-  - **graphql-query-complexity** - GraphQL complexity limit
 - **DataLoader** - Batching and caching
 - **Knex.js** - SQL query builder
 - **node-postgres** - PostgreSQL client library
 - **ioredis** - Redis client
-- **rate-limiter-flexible** - Rate limiting
+- **@fastify/rate-limit** - Rate limiting
 - **@fastify/cors** - Cross-Origin Resource Sharing (CORS)
 - **jsonwebtoken** - JSON Web Token (JWT)
 - **bcrypt** - Password hashing
-- **Helmet** - HTTP header `Content-Security-Policy`, `Referrer-Policy`, `Strict-Transport-Security`, `X-Content-Type-Options`, `X-DNS-Prefetch-Control`, `X-Download-Options`, `X-Frame-Options`, `X-Permitted-Cross-Domain-Policies`, `X-XSS-Protection`
+- **@fastify/helmet** - HTTP header `Content-Security-Policy`, `Referrer-Policy`, `Strict-Transport-Security`, `X-Content-Type-Options`, `X-DNS-Prefetch-Control`, `X-Download-Options`, `X-Frame-Options`, `X-Permitted-Cross-Domain-Policies`, `X-XSS-Protection`
 - **@fastify/multipart** - File upload
-- **request-ip** - IP address retrieving
-- **Terminus** - Health check and graceful shutdown
+- **@fastify/websocket** - WebSocket
+- **close-with-grace** - Graceful shutdown
 - **pino** - Logging
 - **dotenv-flow** - Environment variables loading
 - **Jest** - Unit testing
