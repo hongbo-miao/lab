@@ -311,6 +311,17 @@
         '@opentelemetry/semantic-conventions',
       ],
     },
+    // Group pnpm-related packages
+    {
+      groupName: 'pnpm-related packages',
+      matchPackageNames: [
+        'ghcr.io/pnpm/pnpm',
+        'pnpm',
+      ],
+      separateMinorPatch: false,
+      additionalBranchPrefix: '',
+      semanticCommitScope: 'deps',
+    },
     // Group Prefect-related packages
     {
       groupName: 'prefect-related packages',
