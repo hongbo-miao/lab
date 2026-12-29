@@ -53,7 +53,7 @@ The test questions use the same database and wording as the training questions, 
 
 ### What Makes It Agentic
 
-The [GRPO example](../../large-language-model/post-training/fine-tuning/group-relative-policy-optimization/low-rank-adaptation) uses the same algorithm and the same model, but scores a single reply.
+The [GRPO example](../../post-training/fine-tuning/group-relative-policy-optimization/low-rank-adaptation) uses the same algorithm and the same model, but scores a single reply.
 
 | | Single reply | Agentic |
 | --- | --- | --- |
