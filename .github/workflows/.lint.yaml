@@ -280,18 +280,18 @@ jobs:
       - name: Set up .NET Core
         uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
         with:
-          global-json-file: hardware-in-the-loop/national-instruments/veristand/VeriStandZeroMQBridge/global.json
+          global-json-file: embedded-system/hardware-in-the-loop/national-instruments/veristand/VeriStandZeroMQBridge/global.json
       - name: Install dependencies
-        working-directory: hardware-in-the-loop/national-instruments/veristand/VeriStandZeroMQBridge
+        working-directory: embedded-system/hardware-in-the-loop/national-instruments/veristand/VeriStandZeroMQBridge
         run: |
           dotnet restore VeriStandZeroMQBridge.sln
           dotnet tool restore
       - name: Lint C# (format)
-        working-directory: hardware-in-the-loop/national-instruments/veristand/VeriStandZeroMQBridge
+        working-directory: embedded-system/hardware-in-the-loop/national-instruments/veristand/VeriStandZeroMQBridge
         run: |
           dotnet format VeriStandZeroMQBridge.sln --verify-no-changes
       - name: Lint C# (CSharpier)
-        working-directory: hardware-in-the-loop/national-instruments/veristand/VeriStandZeroMQBridge
+        working-directory: embedded-system/hardware-in-the-loop/national-instruments/veristand/VeriStandZeroMQBridge
         run: |
           dotnet csharpier check .
 
@@ -329,11 +329,11 @@ jobs:
           uv run --locked poe lint-c-cpp-cpplint --repository=high-performance-computing/parallel-computing/cuda --extensions=cu,cuh --recursive high-performance-computing/parallel-computing/cuda
           uv run --locked poe lint-c-cpp-cpplint --repository=high-performance-computing/parallel-computing/nsight --extensions=cu,cuh --recursive high-performance-computing/parallel-computing/nsight
           uv run --locked poe lint-c-cpp-cpplint --repository=multimodal-data-platform/data-processing/kafka/kafka-client/kafka-c/avro-producer --extensions=c,h --recursive multimodal-data-platform/data-processing/kafka/kafka-client/kafka-c/avro-producer
+          uv run --locked poe lint-c-cpp-cpplint --repository=network/wireless/software-defined-radio/liquid-dsp-receiver --extensions=cpp,hpp --recursive network/wireless/software-defined-radio/liquid-dsp-receiver
           uv run --locked poe lint-c-cpp-cpplint --repository=physical-ai/robotics/robot-operating-system/src/hm_cpp_package --extensions=cpp,hpp --recursive physical-ai/robotics/robot-operating-system
           uv run --locked poe lint-c-cpp-cpplint --repository=scientific-computing/matlab/call-c-function-in-matlab --extensions=c,h --recursive scientific-computing/matlab/call-c-function-in-matlab
           uv run --locked poe lint-c-cpp-cpplint --repository=security/reverse-engineering/hello-c --extensions=c,h --recursive security/reverse-engineering/hello-c
           uv run --locked poe lint-c-cpp-cpplint --repository=security/reverse-engineering/hello-cpp --extensions=cpp,hpp --recursive security/reverse-engineering/hello-cpp
-          uv run --locked poe lint-c-cpp-cpplint --repository=wireless/software-defined-radio/liquid-dsp-receiver --extensions=cpp,hpp --recursive wireless/software-defined-radio/liquid-dsp-receiver
 
   lint-cmake:
     name: CMake
@@ -1656,13 +1656,13 @@ jobs:
         with:
           cache: true
           cache-save-if: ${{ github.ref == 'refs/heads/main' }}
-          rust-src-dir: wireless/software-defined-radio/radio-streamer
+          rust-src-dir: network/wireless/software-defined-radio/radio-streamer
       - name: Lint Rust (rustfmt)
-        working-directory: wireless/software-defined-radio/radio-streamer
+        working-directory: network/wireless/software-defined-radio/radio-streamer
         run: |
           cargo fmt --all  -- --check
       - name: Lint Rust (Clippy)
-        working-directory: wireless/software-defined-radio/radio-streamer
+        working-directory: network/wireless/software-defined-radio/radio-streamer
         run: |
           cargo clippy --locked
 
@@ -1841,13 +1841,13 @@ jobs:
         with:
           cache: true
           cache-save-if: ${{ github.ref == 'refs/heads/main' }}
-          rust-src-dir: system-tool/operating-system/windows/calculator
+          rust-src-dir: system-tool/windows/calculator
       - name: Lint Rust (rustfmt)
-        working-directory: system-tool/operating-system/windows/calculator
+        working-directory: system-tool/windows/calculator
         run: |
           cargo fmt --all  -- --check
       - name: Lint Rust (Clippy)
-        working-directory: system-tool/operating-system/windows/calculator
+        working-directory: system-tool/windows/calculator
         run: |
           cargo clippy --locked
 

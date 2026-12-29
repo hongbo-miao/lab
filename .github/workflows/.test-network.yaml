@@ -103,13 +103,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: wireless/software-defined-radio/gnu-radio-receiver/.python-version
+          python-version-file: network/wireless/software-defined-radio/gnu-radio-receiver/.python-version
       - name: Install dependencies
-        working-directory: wireless/software-defined-radio/gnu-radio-receiver
+        working-directory: network/wireless/software-defined-radio/gnu-radio-receiver
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: wireless/software-defined-radio/gnu-radio-receiver
+        working-directory: network/wireless/software-defined-radio/gnu-radio-receiver
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -117,7 +117,7 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: wireless/software-defined-radio/gnu-radio-receiver
+          directory: network/wireless/software-defined-radio/gnu-radio-receiver
           flags: ${{ github.job }}
 
   limesdr-transceiver-test:
@@ -136,13 +136,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: wireless/software-defined-radio/limesdr-transceiver/.python-version
+          python-version-file: network/wireless/software-defined-radio/limesdr-transceiver/.python-version
       - name: Install dependencies
-        working-directory: wireless/software-defined-radio/limesdr-transceiver
+        working-directory: network/wireless/software-defined-radio/limesdr-transceiver
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: wireless/software-defined-radio/limesdr-transceiver
+        working-directory: network/wireless/software-defined-radio/limesdr-transceiver
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -150,7 +150,7 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: wireless/software-defined-radio/limesdr-transceiver
+          directory: network/wireless/software-defined-radio/limesdr-transceiver
           flags: ${{ github.job }}
 
   radio-streamer-test:
@@ -172,12 +172,12 @@ jobs:
         with:
           cache: true
           cache-save-if: ${{ github.ref == 'refs/heads/main' }}
-          rust-src-dir: wireless/software-defined-radio/radio-streamer
+          rust-src-dir: network/wireless/software-defined-radio/radio-streamer
       - name: Install dependencies
-        working-directory: wireless/software-defined-radio/radio-streamer
+        working-directory: network/wireless/software-defined-radio/radio-streamer
         run: |
           cargo build --locked
       - name: Test
-        working-directory: wireless/software-defined-radio/radio-streamer
+        working-directory: network/wireless/software-defined-radio/radio-streamer
         run: |
           cargo test --all-features

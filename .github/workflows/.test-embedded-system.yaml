@@ -27,6 +27,15 @@ name: . Test Embedded System
       hm-serial:
         required: true
         type: boolean
+      national-instruments-hm-pyvisa:
+        required: true
+        type: boolean
+      national-instruments-hm-tdms:
+        required: true
+        type: boolean
+      national-instruments-veristand:
+        required: true
+        type: boolean
       pack-unpack-data:
         required: true
         type: boolean
@@ -51,13 +60,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: embedded-system/decode-can-blf-data/.python-version
+          python-version-file: embedded-system/can-bus/decode-can-blf-data/.python-version
       - name: Install dependencies
-        working-directory: embedded-system/decode-can-blf-data
+        working-directory: embedded-system/can-bus/decode-can-blf-data
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: embedded-system/decode-can-blf-data
+        working-directory: embedded-system/can-bus/decode-can-blf-data
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -65,7 +74,7 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: embedded-system/decode-can-blf-data
+          directory: embedded-system/can-bus/decode-can-blf-data
           flags: ${{ github.job }}
 
   decode-can-mf4-data-test:
@@ -84,13 +93,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: embedded-system/decode-can-mf4-data/.python-version
+          python-version-file: embedded-system/can-bus/decode-can-mf4-data/.python-version
       - name: Install dependencies
-        working-directory: embedded-system/decode-can-mf4-data
+        working-directory: embedded-system/can-bus/decode-can-mf4-data
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: embedded-system/decode-can-mf4-data
+        working-directory: embedded-system/can-bus/decode-can-mf4-data
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -98,7 +107,7 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: embedded-system/decode-can-mf4-data
+          directory: embedded-system/can-bus/decode-can-mf4-data
           flags: ${{ github.job }}
 
   decode-can-trc-data-test:
@@ -117,13 +126,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: embedded-system/decode-can-trc-data/.python-version
+          python-version-file: embedded-system/can-bus/decode-can-trc-data/.python-version
       - name: Install dependencies
-        working-directory: embedded-system/decode-can-trc-data
+        working-directory: embedded-system/can-bus/decode-can-trc-data
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: embedded-system/decode-can-trc-data
+        working-directory: embedded-system/can-bus/decode-can-trc-data
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -131,7 +140,40 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: embedded-system/decode-can-trc-data
+          directory: embedded-system/can-bus/decode-can-trc-data
+          flags: ${{ github.job }}
+
+  format-can-data-test:
+    name: Format CAN Data | Test
+    if: ${{ inputs.workflow || inputs.format-can-data }}
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Install uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: 0.14.0
+          enable-cache: false
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version-file: embedded-system/can-bus/format-can-data/.python-version
+      - name: Install dependencies
+        working-directory: embedded-system/can-bus/format-can-data
+        run: |
+          uv sync --locked --dev
+      - name: Test
+        working-directory: embedded-system/can-bus/format-can-data
+        run: |
+          uv run --locked poe test-coverage
+      - name: Upload coverage to Codecov
+        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
+        with:
+          token: ${{ secrets.CODECOV_TOKEN }}
+          slug: hongbo-miao/lab
+          directory: embedded-system/can-bus/format-can-data
           flags: ${{ github.job }}
 
   embassy-stm32-test:
@@ -162,9 +204,9 @@ jobs:
         run: |
           renode --console --disable-xwt -e 'include @renode/run-firmware-headless.resc' -e 'emulation RunFor "00:00:05"' -e 'quit'
 
-  format-can-data-test:
-    name: Format CAN Data | Test
-    if: ${{ inputs.workflow || inputs.format-can-data }}
+  national-instruments-hm-pyvisa-test:
+    name: National Instruments (pyvisa) | Test
+    if: ${{ inputs.workflow || inputs.national-instruments-hm-pyvisa }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -178,13 +220,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: embedded-system/format-can-data/.python-version
+          python-version-file: embedded-system/hardware-in-the-loop/national-instruments/hm-pyvisa/.python-version
       - name: Install dependencies
-        working-directory: embedded-system/format-can-data
+        working-directory: embedded-system/hardware-in-the-loop/national-instruments/hm-pyvisa
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: embedded-system/format-can-data
+        working-directory: embedded-system/hardware-in-the-loop/national-instruments/hm-pyvisa
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -192,7 +234,73 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: embedded-system/format-can-data
+          directory: embedded-system/hardware-in-the-loop/national-instruments/hm-pyvisa
+          flags: ${{ github.job }}
+
+  national-instruments-hm-tdms-test:
+    name: National Instruments (tdms) | Test
+    if: ${{ inputs.workflow || inputs.national-instruments-hm-tdms }}
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Install uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: 0.14.0
+          enable-cache: false
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version-file: embedded-system/hardware-in-the-loop/national-instruments/hm-tdms/.python-version
+      - name: Install dependencies
+        working-directory: embedded-system/hardware-in-the-loop/national-instruments/hm-tdms
+        run: |
+          uv sync --locked --dev
+      - name: Test
+        working-directory: embedded-system/hardware-in-the-loop/national-instruments/hm-tdms
+        run: |
+          uv run --locked poe test-coverage
+      - name: Upload coverage to Codecov
+        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
+        with:
+          token: ${{ secrets.CODECOV_TOKEN }}
+          slug: hongbo-miao/lab
+          directory: embedded-system/hardware-in-the-loop/national-instruments/hm-tdms
+          flags: ${{ github.job }}
+
+  national-instruments-veristand-test:
+    name: National Instruments (ni-veristand) | Test
+    if: ${{ inputs.workflow || inputs.national-instruments-veristand }}
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Install uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: 0.14.0
+          enable-cache: false
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version-file: embedded-system/hardware-in-the-loop/national-instruments/veristand/veristand/.python-version
+      - name: Install dependencies
+        working-directory: embedded-system/hardware-in-the-loop/national-instruments/veristand/veristand
+        run: |
+          uv sync --locked --dev
+      - name: Test
+        working-directory: embedded-system/hardware-in-the-loop/national-instruments/veristand/veristand
+        run: |
+          uv run --locked poe test-coverage
+      - name: Upload coverage to Codecov
+        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
+        with:
+          token: ${{ secrets.CODECOV_TOKEN }}
+          slug: hongbo-miao/lab
+          directory: embedded-system/hardware-in-the-loop/national-instruments/veristand/veristand
           flags: ${{ github.job }}
 
   serial-test:
