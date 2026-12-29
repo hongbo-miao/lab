@@ -59,7 +59,7 @@ class PostgresFetchProvider(BaseFetchProvider):
 
     def parse_event(self, event: FetchEvent) -> PostgresFetchEvent:
         return PostgresFetchEvent(
-            **event.model_dump(exclude={"config"}), config=event.config
+            **event.model_dump(exclude={"config"}), config=event.config,
         )
 
     async def __aenter__(self) -> Self:
