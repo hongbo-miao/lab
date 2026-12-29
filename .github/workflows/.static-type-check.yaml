@@ -226,7 +226,6 @@ jobs:
           uv run --locked poe static-type-check-python --project=machine-learning/gradio/applications/classify-image
           uv run --locked poe static-type-check-python --project=machine-learning/graph-neural-network
           uv run --locked poe static-type-check-python --project=machine-learning/hm-cuml
-          uv run --locked poe static-type-check-python --project=machine-learning/hm-nvidia-modulus
           uv run --locked poe static-type-check-python --project=machine-learning/hm-scikit-learn
           uv run --locked poe static-type-check-python --project=machine-learning/hyperparameter-optimization/hm-optuna
           uv run --locked poe static-type-check-python --project=machine-learning/knowledge-distillation
@@ -343,6 +342,7 @@ jobs:
           uv run --locked poe static-type-check-python --project=reinforcement-learning/q-learning
           uv run --locked poe static-type-check-python --project=reinforcement-learning/rocket-landing
           uv run --locked poe static-type-check-python --project=reinforcement-learning/super-mario-bros
+          uv run --locked poe static-type-check-python --project=scientific-computing/hm-nvidia-modulus
           uv run --locked poe static-type-check-python --project=scientific-computing/hm-sunpy
           uv run --locked poe static-type-check-python --project=scientific-computing/surrogate-model
           uv run --locked poe static-type-check-python --project=security/hm-opal-client

@@ -300,7 +300,6 @@ Some experiments go beyond what's practical in production. Take what works for y
 - **AutoGluon** - Automated machine learning (AutoML) library
 - **OGB** - Open graph benchmark
 - **NVIDIA Data Loading Library (DALI)** - GPU-accelerated data loading and preprocessing pipeline
-- **NVIDIA Modulus** - Physics-informed machine learning framework
 - **Optuna** - Hyperparameter optimization framework
 - **hydra-zen** - Pythonic configuration management built on Hydra
 
@@ -464,6 +463,7 @@ Some experiments go beyond what's practical in production. Take what works for y
 - **Icecast** - Media server primarily optimized for internet radio and live audio broadcasting (MP3, AAC, FLAC, Opus)
 - **MediaMTX** - Zero-dependency, protocol-agnostic media server and proxy used for publishing, routing, recording, and playing back streams across multiple protocols (RTSP, RTMP, HLS, WebRTC, SRT)
 - **LiveKit** - WebRTC Selective Forwarding Unit (SFU) infrastructure designed for highly scalable, sub-second latency audio, video, and data applications (e.g., video calls, voice agents, and live conferencing)
+- **GStreamer** - Pipeline-based multimedia framework
 
 ### data formats
 
@@ -615,7 +615,6 @@ Some experiments go beyond what's practical in production. Take what works for y
 - **3D Gaussian Splatting (3DGS)** - 3D scene reconstruction from photos, using millions of small Gaussians that render in real time
 - **PyVista** - 3D plotting and mesh analysis
 - **Visualization Toolkit (VTK)** - Image processing, 3D graphics, volume rendering and visualization
-- **GStreamer** - Pipeline-based multimedia framework
 - **AnyUp** - Universal feature upsampling
 - Vision Transformer (ViT)
   - **DINOv3** - Self-supervised vision transformer (ViT) model
@@ -851,6 +850,7 @@ Some experiments go beyond what's practical in production. Take what works for y
 ### scientific computing
 
 - **SunPy** - Solar physics data analysis
+- **NVIDIA Modulus** - Physics-informed machine learning framework
 
 ### quantum computing
 
