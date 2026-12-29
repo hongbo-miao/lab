@@ -1,9 +1,11 @@
 use opentelemetry::KeyValue;
 use opentelemetry_sdk::Resource;
 
+use crate::shared::telemetry::constants::service_name::SERVICE_NAME;
+
 pub fn create_resource() -> Resource {
     let mut resource = Resource::builder()
-        .with_service_name("hongbomiao-com-web-server")
+        .with_service_name(SERVICE_NAME)
         .with_attribute(KeyValue::new(
             "service.instance.id",
             format!("{:032x}", rand::random::<u128>()),

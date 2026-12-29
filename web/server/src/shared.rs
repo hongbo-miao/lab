@@ -29,6 +29,11 @@ pub mod metrics {
         pub mod observe_process;
     }
 }
+pub mod profiles {
+    pub mod utils {
+        pub mod start_profiler;
+    }
+}
 pub mod security {
     pub mod constants {
         pub mod security_headers;
@@ -44,8 +49,12 @@ pub mod security {
     }
 }
 pub mod telemetry {
+    pub mod constants {
+        pub mod service_name;
+    }
     pub mod utils {
         pub mod create_resource;
+        pub mod get_export_headers;
         pub mod is_export_enabled;
     }
 }

@@ -2,4 +2,4 @@
 environment: production
 # https://artifacthub.io/packages/helm/grafana/alloy
 # renovate: datasource=helm depName=alloy registryUrl=https://grafana.github.io/helm-charts
-helmChartVersion: 1.6.1
+helmChartVersion: 1.6.2
