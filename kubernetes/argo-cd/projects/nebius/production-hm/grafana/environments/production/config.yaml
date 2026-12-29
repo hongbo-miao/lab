@@ -2,4 +2,4 @@
 environment: production
 # https://artifacthub.io/packages/helm/grafana-community/grafana
 # renovate: datasource=helm depName=grafana registryUrl=https://grafana-community.github.io/helm-charts
-helmChartVersion: 11.2.3
+helmChartVersion: 11.6.1
