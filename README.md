@@ -25,8 +25,8 @@
     <a href="https://github.com/hongbo-miao/lab/releases"><img alt="Release" src="https://img.shields.io/github/v/release/hongbo-miao/lab" /></a>
   </p>
   <p>
-    <a href="https://github.com/prettier/prettier"><img alt="Code style" src="https://img.shields.io/badge/code_style-prettier-ff69b4.svg" /></a>
     <a href="https://github.com/astral-sh/ruff"><img alt="Code style" src="https://img.shields.io/badge/code%20style-ruff-261230.svg" /></a>
+    <a href="https://github.com/oxc-project/oxc"><img alt="Code style" src="https://img.shields.io/badge/code%20style-oxfmt-32f3e9.svg" /></a>
     <a href="https://github.com/hongbo-miao/lab/blob/main/LICENSE"><img alt="License" src="https://img.shields.io/github/license/hongbo-miao/lab" /></a>
   </p>
   <p>
