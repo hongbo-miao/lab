@@ -27,7 +27,6 @@
 **/gradlew.bat
 **/kustomization.yaml
 **/main.tofu
-**/package-lock.json
 **/package.json
 **/plugins.sbt
 **/pnpm-lock.yaml

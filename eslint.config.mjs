@@ -165,7 +165,6 @@ export default defineConfig([
 
       // eslint.config.mjs specific
       '**/*.mjs',
-      '**/package-lock.json',
       '**/tsconfig.json',
     ],
   },
