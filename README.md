@@ -1078,7 +1078,7 @@ Some experiments go beyond what's practical in production. Take what works for y
 - **Playwright** - End-to-end testing
 - **Lighthouse CI** - Performance, accessibility, search engine optimization (SEO), progressive web app (PWA) analysis
 - **Grafana Faro** - Real user monitoring, browser-to-server tracing
-- **Grafana Pyroscope** - Continuous profiling of the web server
+- **Grafana Pyroscope** - Continuous profiling
 - **Sentry** - Error tracking
 - **Report URI** - Security reporting
 - **PostHog** - Web analytics, session replay, heatmaps
