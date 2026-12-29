@@ -2,4 +2,4 @@
 environment: production
 # https://artifacthub.io/packages/helm/prometheus-community/prometheus-nats-exporter
 # renovate: datasource=helm depName=prometheus-nats-exporter registryUrl=https://prometheus-community.github.io/helm-charts
-helmChartVersion: 2.21.1
+helmChartVersion: 2.23.4
