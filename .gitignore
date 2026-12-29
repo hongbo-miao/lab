@@ -4,7 +4,6 @@
 **/*.DotSettings.user
 **/*.aliases
 **/*.asv
-# **/.gitkeep
 **/*.cache
 **/*.cf
 **/*.ghw
@@ -26,6 +25,7 @@
 **/.deepeval/**/*
 **/.env.*.local
 **/.generated/**/*
+# **/.gitkeep
 **/.idea/**/*
 **/.lake/**/*
 **/.pytest_cache/**/*

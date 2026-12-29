@@ -39,7 +39,7 @@ name: . Test Computing
       quantum-computing:
         required: true
         type: boolean
-      # Cloud Computing
+      # AI Infrastructure
       hm-ray:
         required: true
         type: boolean
@@ -329,7 +329,7 @@ jobs:
           directory: quantum-computing
           flags: ${{ github.job }}
 
-  # Cloud Computing
+  # AI Infrastructure
   ray-test:
     name: Ray | Test
     if: ${{ inputs.workflow || inputs.hm-ray }}

@@ -62,8 +62,8 @@ exclude = [
   ".github/**/*",
   "build-desktop-qt-Qt_*-Debug/**/*",
   "dump.rdb",
-  "logs/**/*",
   "logs.log",
+  "logs/**/*",
   "vendor/**/*",
   "west-master-k3s.yaml",
 

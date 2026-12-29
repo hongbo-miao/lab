@@ -391,6 +391,12 @@ jobs:
               - 'api/api-rust/**'
             api-rust-scripts:
               - 'api/api-rust/scripts/**'
+            argo-workflows-cycle-counter:
+              - 'multimodal-data-platform/data-orchestration/argo-workflows/cycle-counter/**'
+            argo-workflows-digit-classifier:
+              - 'multimodal-data-platform/data-orchestration/argo-workflows/digit-classifier/**'
+            argo-workflows-flight-inspector:
+              - 'multimodal-data-platform/data-orchestration/argo-workflows/flight-inspector/**'
             arrow-flight-client:
               - 'multimodal-data-platform/data-transport/arrow-flight/arrow-flight-client/**'
             arrow-flight-server:
@@ -424,6 +430,10 @@ jobs:
             convert-rrd-to-lance:
               - 'multimodal-data-platform/data-processing/convert-robot-data-to-lance/convert-rrd-to-lance/**'
               - 'multimodal-data-platform/data-processing/convert-robot-data-to-lance/recording-lance/**'
+            convolutional-neural-network:
+              - 'machine-learning/convolutional-neural-network/**'
+            core-ml-tools:
+              - 'machine-learning/core-ml-tools/**'
             cudf-analyze-transactions:
               - 'multimodal-data-platform/data-analytics/cudf/analyze-transactions/**'
             daft-analyze-transactions:
@@ -432,16 +442,35 @@ jobs:
               - 'multimodal-data-platform/data-visualization/dash/csv-visualizer/**'
             dash-parquet-visualizer:
               - 'multimodal-data-platform/data-visualization/dash/parquet-visualizer/**'
+            dbt-hm-postgres:
+              - 'multimodal-data-platform/data-transformation/dbt/projects/dbt_hm_postgres/**'
             decode-can-blf-data:
               - 'embedded-system/decode-can-blf-data/**'
             decode-can-mf4-data:
               - 'embedded-system/decode-can-mf4-data/**'
             decode-can-trc-data:
               - 'embedded-system/decode-can-trc-data/**'
+            delta-lake-read-delta-lake-by-amazon-athena:
+              - 'multimodal-data-platform/data-storage/delta-lake/read-delta-lake-by-amazon-athena/**'
+            delta-lake-read-delta-lake-by-trino:
+              - 'multimodal-data-platform/data-storage/delta-lake/read-delta-lake-by-trino/**'
+            delta-lake-write-to-delta-lake:
+              - 'multimodal-data-platform/data-storage/delta-lake/write-to-delta-lake/**'
             dense-transformer:
               - 'large-language-model/architecture/dense-transformer/**'
+            dinov3:
+              - 'computer-vision/vision-transformer/dinov3/**'
+            direct-preference-optimization-low-rank-adaptation:
+              - 'large-language-model/post-training/fine-tuning/direct-preference-optimization/low-rank-adaptation/**'
             doris-arrow-flight-sql-client:
               - 'multimodal-data-platform/data-storage/doris/storage-compute-decoupled/arrow-flight-sql-client/**'
+            doris-storage-compute-decoupled-flink:
+              - 'multimodal-data-platform/data-storage/doris/storage-compute-decoupled/flink/**'
+            doris-storage-compute-decoupled-foundationdb:
+              - 'multimodal-data-platform/data-storage/doris/storage-compute-decoupled/kubernetes/doris/**'
+              - 'multimodal-data-platform/data-storage/doris/storage-compute-decoupled/kubernetes/foundationdb/**'
+            doris-storage-compute-decoupled-ranger:
+              - 'multimodal-data-platform/data-storage/doris/storage-compute-decoupled/ranger/**'
             duckdb-query-amazon-s3:
               - 'multimodal-data-platform/data-storage/duckdb/query-amazon-s3/**'
             duckdb-query-duckdb:
@@ -462,33 +491,6 @@ jobs:
               - 'ethereum/**'
               - '.oxfmtrc.json'
               - '.config/oxlint.config.ts'
-            flightradar24:
-              - 'aerospace/flightradar24/**'
-            format-can-data:
-              - 'embedded-system/format-can-data/**'
-            convolutional-neural-network:
-              - 'machine-learning/convolutional-neural-network/**'
-            core-ml-tools:
-              - 'machine-learning/core-ml-tools/**'
-            dbt-hm-postgres:
-              - 'multimodal-data-platform/data-transformation/dbt/projects/dbt_hm_postgres/**'
-            delta-lake-read-delta-lake-by-amazon-athena:
-              - 'multimodal-data-platform/data-storage/delta-lake/read-delta-lake-by-amazon-athena/**'
-            delta-lake-read-delta-lake-by-trino:
-              - 'multimodal-data-platform/data-storage/delta-lake/read-delta-lake-by-trino/**'
-            delta-lake-write-to-delta-lake:
-              - 'multimodal-data-platform/data-storage/delta-lake/write-to-delta-lake/**'
-            dinov3:
-              - 'computer-vision/vision-transformer/dinov3/**'
-            direct-preference-optimization-low-rank-adaptation:
-              - 'large-language-model/post-training/fine-tuning/direct-preference-optimization/low-rank-adaptation/**'
-            doris-storage-compute-decoupled-flink:
-              - 'multimodal-data-platform/data-storage/doris/storage-compute-decoupled/flink/**'
-            doris-storage-compute-decoupled-foundationdb:
-              - 'multimodal-data-platform/data-storage/doris/storage-compute-decoupled/kubernetes/doris/**'
-              - 'multimodal-data-platform/data-storage/doris/storage-compute-decoupled/kubernetes/foundationdb/**'
-            doris-storage-compute-decoupled-ranger:
-              - 'multimodal-data-platform/data-storage/doris/storage-compute-decoupled/ranger/**'
             export-yolo-to-onnx:
               - 'computer-vision/export-yolo-to-onnx/**'
             feature-store:
@@ -497,8 +499,16 @@ jobs:
               - 'api/foreign-function-interface/ffi-rust-calculator/**'
             fine-tune-whisper:
               - 'voice-ai/automatic-speech-recognition-fine-tuning/fine-tune-whisper/**'
+            flightradar24:
+              - 'aerospace/flightradar24/**'
+            flink-postgres-to-paimon:
+              - 'multimodal-data-platform/data-processing/flink/applications/postgres-to-paimon/flink/**'
+            flink-stream-ai-inference:
+              - 'multimodal-data-platform/data-processing/flink/applications/stream-ai-inference/triage-and-answer-support-ticket/**'
             flow-matching:
               - 'generative-model/flow-matching/**'
+            format-can-data:
+              - 'embedded-system/format-can-data/**'
             gaussian-splatting:
               - 'computer-vision/gaussian-splatting/**'
             gemma:
@@ -521,26 +531,16 @@ jobs:
               - 'multimodal-data-platform/data-storage/hdf5/**'
             hm-aerosandbox:
               - 'aerospace/hm-aerosandbox/**'
-            argo-workflows-cycle-counter:
-              - 'multimodal-data-platform/data-orchestration/argo-workflows/cycle-counter/**'
-            argo-workflows-digit-classifier:
-              - 'multimodal-data-platform/data-orchestration/argo-workflows/digit-classifier/**'
-            argo-workflows-flight-inspector:
-              - 'multimodal-data-platform/data-orchestration/argo-workflows/flight-inspector/**'
             hm-airflow:
               - 'multimodal-data-platform/data-orchestration/hm-airflow/**'
             hm-autogluon:
               - 'machine-learning/hm-autogluon/**'
-            hm-axolotl:
-              - 'large-language-model/post-training/fine-tuning/hm-axolotl/**'
             hm-aws-parallelcluster:
               - 'ai-infrastructure/cloud-platform/aws/aws-parallelcluster/pcluster/**'
+            hm-axolotl:
+              - 'large-language-model/post-training/fine-tuning/hm-axolotl/**'
             hm-catboost:
               - 'machine-learning/ensemble-learning/boosting/hm-catboost/**'
-            flink-postgres-to-paimon:
-              - 'multimodal-data-platform/data-processing/flink/applications/postgres-to-paimon/flink/**'
-            flink-stream-ai-inference:
-              - 'multimodal-data-platform/data-processing/flink/applications/stream-ai-inference/triage-and-answer-support-ticket/**'
             hm-confluent-schema-registry:
               - 'kubernetes/argo-cd/projects/aws/production-hm/confluent-schema-registry/environments/production/image/**'
             hm-crawl4ai:
@@ -551,14 +551,14 @@ jobs:
               - 'multimodal-data-platform/data-analytics/hm-cupy/**'
             hm-dbos:
               - 'multimodal-data-platform/data-orchestration/hm-dbos/**'
+            hm-deepeval:
+              - 'large-language-model/evaluation/hm-deepeval/**'
             hm-deepspeed:
               - 'large-language-model/pre-training/training-optimization/hm-deepspeed/**'
             hm-diart:
               - 'voice-ai/speaker-diarization/hm-diart/**'
             hm-docling:
               - 'multimodal-data-platform/data-extraction/hm-docling/**'
-            hm-deepeval:
-              - 'large-language-model/evaluation/hm-deepeval/**'
             hm-faster-whisper:
               - 'voice-ai/automatic-speech-recognition-inference/hm-faster-whisper/**'
             hm-firecrawl:
@@ -587,28 +587,18 @@ jobs:
               - 'multimodal-data-platform/data-processing/kafka/kafka-connect-cluster/logging-kafka-connect/**'
             hm-kafka-opa-kafka-connect:
               - 'multimodal-data-platform/data-processing/kafka/kafka-connect-cluster/opa-kafka-connect/**'
-            kubeflow-calculate:
-              - 'ai-infrastructure/kubeflow/pipelines/calculate/**'
             hm-lancedb:
               - 'multimodal-data-platform/data-storage/hm-lancedb/**'
-            kubeflow-classify-mnist:
-              - 'ai-infrastructure/kubeflow/pipelines/classify-mnist/**'
             hm-librosa:
               - 'voice-ai/audio-signal-analysis/hm-librosa/**'
             hm-lightgbm:
               - 'machine-learning/ensemble-learning/boosting/hm-lightgbm/**'
-            langgraph-chat-pdf:
-              - 'agent/agent-framework/langgraph/applications/chat-pdf/**'
             hm-locust:
               - 'api/load-testing/hm-locust/**'
             hm-marimo:
               - 'multimodal-data-platform/data-analytics/hm-marimo/**'
-            llama-index-chat-pdf:
-              - 'agent/agent-framework/llama-index/applications/chat-pdf/**'
             hm-mineru:
               - 'multimodal-data-platform/data-extraction/hm-mineru/**'
-            metaflow-greet:
-              - 'machine-learning/metaflow/flows/greet/**'
             hm-mlx-lm:
               - 'large-language-model/inference/hm-mlx-lm/**'
             hm-model2vec:
@@ -635,16 +625,6 @@ jobs:
               - 'large-language-model/inference/hm-optimum/**'
             hm-optuna:
               - 'machine-learning/hyperparameter-optimization/hm-optuna/**'
-            mlflow-classify-mnist:
-              - 'machine-learning/mlflow/experiments/classify-mnist/**'
-            pandas-analyze-transactions:
-              - 'multimodal-data-platform/data-analytics/pandas/analyze-transactions/**'
-            pathway-aggregate-hourly-events:
-              - 'multimodal-data-platform/data-processing/pathway/pipelines/aggregate-hourly-events/**'
-            pgbackrest:
-              - 'multimodal-data-platform/data-storage/pgbackrest/**'
-            polars-analyze-transactions-cpu:
-              - 'multimodal-data-platform/data-analytics/polars/analyze-transactions-cpu/**'
             hm-prefect-calculate:
               - 'multimodal-data-platform/data-orchestration/hm-prefect/workflows/calculate/**'
             hm-prefect-daft-analysis:
@@ -655,68 +635,26 @@ jobs:
               - 'multimodal-data-platform/data-orchestration/hm-prefect/workflows/ingest-parquet-to-iceberg/**'
             hm-protobuf:
               - 'multimodal-data-platform/data-storage/hm-protobuf/**'
-            hm-vortex:
-              - 'multimodal-data-platform/data-storage/hm-vortex/**'
-            hm-zipnn:
-              - 'multimodal-data-platform/data-storage/hm-zipnn/**'
             hm-prowler:
               - 'security/hm-prowler/**'
             hm-pulumi:
               - 'ai-infrastructure/hm-pulumi/**'
-            polars-analyze-transactions-gpu:
-              - 'multimodal-data-platform/data-analytics/polars/analyze-transactions-gpu/**'
             hm-pygwalker:
               - 'multimodal-data-platform/data-visualization/hm-pygwalker/**'
-            pydantic-ai-chat-pdf:
-              - 'agent/agent-framework/pydantic-ai/applications/chat-pdf/**'
             hm-ray:
               - 'ai-infrastructure/ray/hm-ray/**'
-            pyvista-mount-saint-helens:
-              - 'computer-vision/pyvista/mount-saint-helens/**'
-            ray-calculate:
-              - 'ai-infrastructure/ray/applications/calculate/**'
-            ray-daft-analysis:
-              - 'ai-infrastructure/ray/applications/daft-analysis/**'
             hm-scikit-learn:
               - 'machine-learning/hm-scikit-learn/**'
             hm-serial:
               - 'embedded-system/hm-serial/**'
             hm-sglang:
               - 'large-language-model/inference/sglang/hm-sglang/**'
-            llama-factory:
-              - 'large-language-model/post-training/fine-tuning/llama-factory/**'
-            national-instruments-veristand:
-              - 'hardware-in-the-loop/national-instruments/veristand/veristand/**'
-            ray-process-flight-data:
-              - 'ai-infrastructure/ray/applications/process-flight-data/**'
-            spark-analyze-coffee-customers:
-              - 'multimodal-data-platform/data-processing/spark/applications/analyze-coffee-customers/**'
-            spark-find-retired-people-python:
-              - 'multimodal-data-platform/data-processing/spark/applications/find-retired-people-python/**'
-            spark-find-retired-people-scala:
-              - 'multimodal-data-platform/data-processing/spark/applications/find-retired-people-scala/**'
-            spark-find-taxi-top-routes:
-              - 'multimodal-data-platform/data-processing/spark/applications/find-taxi-top-routes/**'
-            spark-find-taxi-top-routes-sql:
-              - 'multimodal-data-platform/data-processing/spark/applications/find-taxi-top-routes-sql/**'
-            spark-ingest-from-s3-to-kafka:
-              - 'multimodal-data-platform/data-processing/spark/applications/ingest-from-s3-to-kafka/**'
-            spark-recommend-movies:
-              - 'multimodal-data-platform/data-processing/spark/applications/recommend-movies/**'
-            spark-spark-connect:
-              - 'multimodal-data-platform/data-processing/spark/applications/spark-connect/**'
-            specforge:
-              - 'large-language-model/inference/speculative-decoding/specforge/**'
             hm-silero-vad:
               - 'voice-ai/voice-activity-detection/hm-silero-vad/**'
             hm-skypilot:
               - 'ai-infrastructure/hm-skypilot/**'
-            streamlit-live-line-chart:
-              - 'multimodal-data-platform/data-visualization/streamlit/applications/live-line-chart/**'
             hm-sunpy:
               - 'scientific-computing/hm-sunpy/**'
-            streamlit-map:
-              - 'multimodal-data-platform/data-visualization/streamlit/applications/map/**'
             hm-swift:
               - 'large-language-model/post-training/fine-tuning/hm-swift/**'
             hm-text-processing-rs:
@@ -729,12 +667,16 @@ jobs:
               - 'high-performance-computing/parallel-computing/hm-triton/**'
             hm-unsloth:
               - 'large-language-model/post-training/fine-tuning/hm-unsloth/**'
+            hm-vortex:
+              - 'multimodal-data-platform/data-storage/hm-vortex/**'
             hm-whisperx:
               - 'voice-ai/automatic-speech-recognition-inference/hm-whisperx/**'
             hm-xgboost:
               - 'machine-learning/ensemble-learning/boosting/hm-xgboost/**'
             hm-xxhash:
               - 'system-tool/hm-xxhash/**'
+            hm-zipnn:
+              - 'multimodal-data-platform/data-storage/hm-zipnn/**'
             iads-config-reader:
               - 'multimodal-data-platform/data-visualization/iads/iads-data-manager/iads-config-reader/**'
             iads-data-producer:
@@ -753,30 +695,44 @@ jobs:
               - 'multimodal-data-platform/data-processing/kafka/kafka-client/kafka-rust/udp-kafka-bridge/**'
             kafka-rust-zeromq-kafka-bridge:
               - 'multimodal-data-platform/data-processing/kafka/kafka-client/kafka-rust/zeromq-kafka-bridge/**'
-            livekit-web:
-              - 'multimodal-data-platform/media-streaming/livekit/web/**'
-              - '.oxfmtrc.json'
-              - '.config/oxlint.config.ts'
             kafka-sticky-telemetry-stream-publisher:
               - 'multimodal-data-platform/data-processing/kafka/kafka-client/sticky-telemetry-stream/sticky-telemetry-stream-publisher/**'
             kafka-sticky-telemetry-stream-subscriber:
               - 'multimodal-data-platform/data-processing/kafka/kafka-client/sticky-telemetry-stream/sticky-telemetry-stream-subscriber/**'
             knowledge-distillation:
               - 'machine-learning/knowledge-distillation/**'
+            kubeflow-calculate:
+              - 'ai-infrastructure/kubeflow/pipelines/calculate/**'
+            kubeflow-classify-mnist:
+              - 'ai-infrastructure/kubeflow/pipelines/classify-mnist/**'
             kv-caching:
               - 'large-language-model/inference/kv-caching/**'
             lance:
               - 'multimodal-data-platform/data-storage/lance/**'
+            langgraph-chat-pdf:
+              - 'agent/agent-framework/langgraph/applications/chat-pdf/**'
             lean:
               - 'formal-verification/lean/**'
             limesdr-transceiver:
               - 'wireless/software-defined-radio/limesdr-transceiver/**'
             liquid-neural-network:
               - 'machine-learning/liquid-neural-network/**'
+            livekit-web:
+              - 'multimodal-data-platform/media-streaming/livekit/web/**'
+              - '.oxfmtrc.json'
+              - '.config/oxlint.config.ts'
+            llama-factory:
+              - 'large-language-model/post-training/fine-tuning/llama-factory/**'
+            llama-index-chat-pdf:
+              - 'agent/agent-framework/llama-index/applications/chat-pdf/**'
             mamba2:
               - 'large-language-model/architecture/state-space-model/mamba2/**'
+            metaflow-greet:
+              - 'machine-learning/metaflow/flows/greet/**'
             mixture-of-experts:
               - 'large-language-model/architecture/mixture-of-experts/**'
+            mlflow-classify-mnist:
+              - 'machine-learning/mlflow/experiments/classify-mnist/**'
             mobile-android:
               - 'mobile/mobile-android/**'
             mobile-ios:
@@ -789,15 +745,24 @@ jobs:
               - 'agent/model-context-protocol/**'
             modern-bert:
               - 'large-language-model/pre-training/training-paradigm/masked-language-model/modern-bert/**'
+            movie-recommendation:
+              - 'recommendation-system/movie-recommendation/**'
             mujoco-unreal:
               - 'physical-ai/robotics/simulation/mujoco-unreal/client/**'
               - 'physical-ai/robotics/simulation/mujoco-unreal/schemas/**'
+            multi-cloud-data-pipeline-flink:
+              - 'kubernetes/cilium/multi-cloud-data-pipeline/flink/**'
+            multi-cloud-data-pipeline-foundationdb:
+              - 'kubernetes/cilium/multi-cloud-data-pipeline/kubernetes/doris/**'
+              - 'kubernetes/cilium/multi-cloud-data-pipeline/kubernetes/foundationdb/**'
             multimedia-publisher:
               - 'multimodal-data-platform/media-streaming/livekit/multimedia-publisher/**'
             national-instruments-hm-pyvisa:
               - 'hardware-in-the-loop/national-instruments/hm-pyvisa/**'
             national-instruments-hm-tdms:
               - 'hardware-in-the-loop/national-instruments/hm-tdms/**'
+            national-instruments-veristand:
+              - 'hardware-in-the-loop/national-instruments/veristand/veristand/**'
             national-instruments-veristand-zeromq-bridge:
               - 'hardware-in-the-loop/national-instruments/veristand/VeriStandZeroMQBridge/**'
             nats-audio-stream-publisher:
@@ -806,20 +771,16 @@ jobs:
               - 'multimodal-data-platform/data-processing/nats/audio-stream/audio-stream-sinker/**'
             nats-audio-stream-transcriber:
               - 'multimodal-data-platform/data-processing/nats/audio-stream/audio-stream-transcriber/**'
+            nats-postgres-bridge:
+              - 'multimodal-data-platform/data-processing/nats/audio-stream/nats-postgres-bridge/**'
             nats-sticky-telemetry-stream-publisher:
               - 'multimodal-data-platform/data-processing/nats/sticky-telemetry-stream/sticky-telemetry-stream-publisher/**'
             nats-sticky-telemetry-stream-subscriber:
               - 'multimodal-data-platform/data-processing/nats/sticky-telemetry-stream/sticky-telemetry-stream-subscriber/**'
-            nats-postgres-bridge:
-              - 'multimodal-data-platform/data-processing/nats/audio-stream/nats-postgres-bridge/**'
-            multi-cloud-data-pipeline-flink:
-              - 'kubernetes/cilium/multi-cloud-data-pipeline/flink/**'
             nats-telemetry-stream-publisher:
               - 'multimodal-data-platform/data-processing/nats/telemetry-stream/telemetry-stream-publisher/**'
             nats-telemetry-stream-subscriber:
               - 'multimodal-data-platform/data-processing/nats/telemetry-stream/telemetry-stream-subscriber/**'
-            movie-recommendation:
-              - 'recommendation-system/movie-recommendation/**'
             neo-bert:
               - 'large-language-model/pre-training/training-paradigm/masked-language-model/neo-bert/**'
             neural-forecasting-forecast-air-passenger-number:
@@ -832,39 +793,44 @@ jobs:
               - 'machine-learning/nvidia-dali/**'
             nvidia-nemo:
               - 'voice-ai/automatic-speech-recognition-inference/nvidia-nemo/**'
-            qwen3-asr:
-              - 'voice-ai/automatic-speech-recognition-inference/qwen3-asr/**'
             open-clip:
               - 'embedding/open-clip/**'
             openvla:
               - 'physical-ai/vision-language-action-model/openvla/**'
             pack-unpack-data:
               - 'embedded-system/pack-unpack-data/**'
-            multi-cloud-data-pipeline-foundationdb:
-              - 'kubernetes/cilium/multi-cloud-data-pipeline/kubernetes/doris/**'
-              - 'kubernetes/cilium/multi-cloud-data-pipeline/kubernetes/foundationdb/**'
             paimon-postgres-to-paimon-flink:
               - 'multimodal-data-platform/data-storage/paimon/postgres-to-paimon/flink/**'
+            pandas-analyze-transactions:
+              - 'multimodal-data-platform/data-analytics/pandas/analyze-transactions/**'
+            pathway-aggregate-hourly-events:
+              - 'multimodal-data-platform/data-processing/pathway/pipelines/aggregate-hourly-events/**'
+            pgbackrest:
+              - 'multimodal-data-platform/data-storage/pgbackrest/**'
             plotly-heatmap:
               - 'multimodal-data-platform/data-visualization/plotly/heatmap/**'
+            polars-analyze-transactions-cpu:
+              - 'multimodal-data-platform/data-analytics/polars/analyze-transactions-cpu/**'
+            polars-analyze-transactions-gpu:
+              - 'multimodal-data-platform/data-analytics/polars/analyze-transactions-gpu/**'
             post-training-quantization:
               - 'large-language-model/post-training/post-training-quantization/**'
             production-aws-glue-spark-scripts:
               - 'ai-infrastructure/opentofu/environments/production/aws/general/files/aws-glue/spark-scripts/**'
-            proximal-policy-optimization-low-rank-adaptation:
-              - 'large-language-model/post-training/fine-tuning/proximal-policy-optimization/low-rank-adaptation/**'
             prometheus:
               - 'multimodal-data-platform/data-storage/prometheus/**'
+            proximal-policy-optimization-low-rank-adaptation:
+              - 'large-language-model/post-training/fine-tuning/proximal-policy-optimization/low-rank-adaptation/**'
             pulsar-audio-stream-flink-compute:
               - 'multimodal-data-platform/data-processing/pulsar/audio-stream/audio-stream-flink-compute/**'
             pulsar-audio-stream-grpc-server:
               - 'multimodal-data-platform/data-processing/pulsar/audio-stream/grpc-server/**'
             pulsar-audio-stream-publisher:
               - 'multimodal-data-platform/data-processing/pulsar/audio-stream/audio-stream-publisher/**'
-            pulsar-audio-stream-transcriber:
-              - 'multimodal-data-platform/data-processing/pulsar/audio-stream/audio-stream-transcriber/**'
             pulsar-audio-stream-pulsar-livekit-bridge:
               - 'multimodal-data-platform/data-processing/pulsar/audio-stream/pulsar-livekit-bridge/**'
+            pulsar-audio-stream-transcriber:
+              - 'multimodal-data-platform/data-processing/pulsar/audio-stream/audio-stream-transcriber/**'
             pulsar-audio-stream-web:
               - 'multimodal-data-platform/data-processing/pulsar/audio-stream/audio-stream-web/**'
               - '.oxfmtrc.json'
@@ -884,6 +850,10 @@ jobs:
             pulsar-sticky-telemetry-stream-validate-function:
               - 'multimodal-data-platform/data-processing/pulsar/sticky-telemetry-stream/sticky-telemetry-stream-validate-function/**'
               - 'multimodal-data-platform/data-processing/pulsar/sticky-telemetry-stream/sticky-telemetry-stream-schema/**'
+            pydantic-ai-chat-pdf:
+              - 'agent/agent-framework/pydantic-ai/applications/chat-pdf/**'
+            pyvista-mount-saint-helens:
+              - 'computer-vision/pyvista/mount-saint-helens/**'
             q-learning:
               - 'reinforcement-learning/q-learning/**'
             quantum-computing:
@@ -892,14 +862,22 @@ jobs:
               - 'vision-language-model/qwen-vl/**'
             qwen3:
               - 'large-language-model/pre-training/training-paradigm/causal-language-model/qwen3/**'
+            qwen3-asr:
+              - 'voice-ai/automatic-speech-recognition-inference/qwen3-asr/**'
             radio-streamer:
               - 'wireless/software-defined-radio/radio-streamer/**'
+            ray-calculate:
+              - 'ai-infrastructure/ray/applications/calculate/**'
+            ray-daft-analysis:
+              - 'ai-infrastructure/ray/applications/daft-analysis/**'
+            ray-process-flight-data:
+              - 'ai-infrastructure/ray/applications/process-flight-data/**'
             real-time-ai-agent:
               - 'agent/real-time-ai-agent/**'
-            recording-lance:
-              - 'multimodal-data-platform/data-processing/convert-robot-data-to-lance/**'
             real-to-sim-to-real:
               - 'physical-ai/robotics/real-to-sim-to-real/**'
+            recording-lance:
+              - 'multimodal-data-platform/data-processing/convert-robot-data-to-lance/**'
             relate:
               - 'multimodal-data-platform/data-storage/relate/**'
             rnnoise-vad:
@@ -927,6 +905,24 @@ jobs:
               - 'agent/robot-use-agent/hm-uni-robot-agent/**'
             rocket-landing:
               - 'reinforcement-learning/rocket-landing/**'
+            spark-analyze-coffee-customers:
+              - 'multimodal-data-platform/data-processing/spark/applications/analyze-coffee-customers/**'
+            spark-find-retired-people-python:
+              - 'multimodal-data-platform/data-processing/spark/applications/find-retired-people-python/**'
+            spark-find-retired-people-scala:
+              - 'multimodal-data-platform/data-processing/spark/applications/find-retired-people-scala/**'
+            spark-find-taxi-top-routes:
+              - 'multimodal-data-platform/data-processing/spark/applications/find-taxi-top-routes/**'
+            spark-find-taxi-top-routes-sql:
+              - 'multimodal-data-platform/data-processing/spark/applications/find-taxi-top-routes-sql/**'
+            spark-ingest-from-s3-to-kafka:
+              - 'multimodal-data-platform/data-processing/spark/applications/ingest-from-s3-to-kafka/**'
+            spark-recommend-movies:
+              - 'multimodal-data-platform/data-processing/spark/applications/recommend-movies/**'
+            spark-spark-connect:
+              - 'multimodal-data-platform/data-processing/spark/applications/spark-connect/**'
+            specforge:
+              - 'large-language-model/inference/speculative-decoding/specforge/**'
             speculative-decoding:
               - 'large-language-model/inference/speculative-decoding/transformers/**'
             stable-diffusion:
@@ -935,6 +931,10 @@ jobs:
               - 'agent/computer-use-agent/streaming-computer-use/**'
             streaming-sortformer-diarizer:
               - 'voice-ai/speaker-diarization/streaming-sortformer-diarizer/**'
+            streamlit-live-line-chart:
+              - 'multimodal-data-platform/data-visualization/streamlit/applications/live-line-chart/**'
+            streamlit-map:
+              - 'multimodal-data-platform/data-visualization/streamlit/applications/map/**'
             super-mario-bros:
               - 'reinforcement-learning/super-mario-bros/**'
             supervised-fine-tuning-low-rank-adaptation:
@@ -1092,8 +1092,11 @@ jobs:
       api-go-grpc-server: ${{ steps.filter.outputs.api-go-grpc-server }}
       api-node: ${{ steps.filter.outputs.api-node }}
       api-python: ${{ steps.filter.outputs.api-python }}
-      api-rust-scripts: ${{ steps.filter.outputs.api-rust-scripts }}
       api-rust: ${{ steps.filter.outputs.api-rust }}
+      api-rust-scripts: ${{ steps.filter.outputs.api-rust-scripts }}
+      argo-workflows-cycle-counter: ${{ steps.filter.outputs.argo-workflows-cycle-counter }}
+      argo-workflows-digit-classifier: ${{ steps.filter.outputs.argo-workflows-digit-classifier }}
+      argo-workflows-flight-inspector: ${{ steps.filter.outputs.argo-workflows-flight-inspector }}
       arrow-flight-client: ${{ steps.filter.outputs.arrow-flight-client }}
       arrow-flight-server: ${{ steps.filter.outputs.arrow-flight-server }}
       automatic-mixed-precision: ${{ steps.filter.outputs.automatic-mixed-precision }}
@@ -1143,6 +1146,8 @@ jobs:
       ffi-rust-calculator: ${{ steps.filter.outputs.ffi-rust-calculator }}
       fine-tune-whisper: ${{ steps.filter.outputs.fine-tune-whisper }}
       flightradar24: ${{ steps.filter.outputs.flightradar24 }}
+      flink-postgres-to-paimon: ${{ steps.filter.outputs.flink-postgres-to-paimon }}
+      flink-stream-ai-inference: ${{ steps.filter.outputs.flink-stream-ai-inference }}
       flow-matching: ${{ steps.filter.outputs.flow-matching }}
       format-can-data: ${{ steps.filter.outputs.format-can-data }}
       gaussian-splatting: ${{ steps.filter.outputs.gaussian-splatting }}
@@ -1156,16 +1161,11 @@ jobs:
       group-relative-policy-optimization-low-rank-adaptation: ${{ steps.filter.outputs.group-relative-policy-optimization-low-rank-adaptation }}
       hdf5: ${{ steps.filter.outputs.hdf5 }}
       hm-aerosandbox: ${{ steps.filter.outputs.hm-aerosandbox }}
-      argo-workflows-cycle-counter: ${{ steps.filter.outputs.argo-workflows-cycle-counter }}
-      argo-workflows-digit-classifier: ${{ steps.filter.outputs.argo-workflows-digit-classifier }}
-      argo-workflows-flight-inspector: ${{ steps.filter.outputs.argo-workflows-flight-inspector }}
       hm-airflow: ${{ steps.filter.outputs.hm-airflow }}
       hm-autogluon: ${{ steps.filter.outputs.hm-autogluon }}
       hm-aws-parallelcluster: ${{ steps.filter.outputs.hm-aws-parallelcluster }}
       hm-axolotl: ${{ steps.filter.outputs.hm-axolotl }}
       hm-catboost: ${{ steps.filter.outputs.hm-catboost }}
-      flink-postgres-to-paimon: ${{ steps.filter.outputs.flink-postgres-to-paimon }}
-      flink-stream-ai-inference: ${{ steps.filter.outputs.flink-stream-ai-inference }}
       hm-confluent-schema-registry: ${{ steps.filter.outputs.hm-confluent-schema-registry }}
       hm-crawl4ai: ${{ steps.filter.outputs.hm-crawl4ai }}
       hm-cuml: ${{ steps.filter.outputs.hm-cuml }}
@@ -1189,17 +1189,12 @@ jobs:
       hm-kafka-iot-kafka-connect: ${{ steps.filter.outputs.hm-kafka-iot-kafka-connect }}
       hm-kafka-logging-kafka-connect: ${{ steps.filter.outputs.hm-kafka-logging-kafka-connect }}
       hm-kafka-opa-kafka-connect: ${{ steps.filter.outputs.hm-kafka-opa-kafka-connect }}
-      kubeflow-calculate: ${{ steps.filter.outputs.kubeflow-calculate }}
       hm-lancedb: ${{ steps.filter.outputs.hm-lancedb }}
-      kubeflow-classify-mnist: ${{ steps.filter.outputs.kubeflow-classify-mnist }}
       hm-librosa: ${{ steps.filter.outputs.hm-librosa }}
       hm-lightgbm: ${{ steps.filter.outputs.hm-lightgbm }}
-      langgraph-chat-pdf: ${{ steps.filter.outputs.langgraph-chat-pdf }}
       hm-locust: ${{ steps.filter.outputs.hm-locust }}
       hm-marimo: ${{ steps.filter.outputs.hm-marimo }}
-      llama-index-chat-pdf: ${{ steps.filter.outputs.llama-index-chat-pdf }}
       hm-mineru: ${{ steps.filter.outputs.hm-mineru }}
-      metaflow-greet: ${{ steps.filter.outputs.metaflow-greet }}
       hm-mlx-lm: ${{ steps.filter.outputs.hm-mlx-lm }}
       hm-model2vec: ${{ steps.filter.outputs.hm-model2vec }}
       hm-narwhals: ${{ steps.filter.outputs.hm-narwhals }}
@@ -1213,11 +1208,6 @@ jobs:
       hm-openpi: ${{ steps.filter.outputs.hm-openpi }}
       hm-optimum: ${{ steps.filter.outputs.hm-optimum }}
       hm-optuna: ${{ steps.filter.outputs.hm-optuna }}
-      mlflow-classify-mnist: ${{ steps.filter.outputs.mlflow-classify-mnist }}
-      pandas-analyze-transactions: ${{ steps.filter.outputs.pandas-analyze-transactions }}
-      pathway-aggregate-hourly-events: ${{ steps.filter.outputs.pathway-aggregate-hourly-events }}
-      pgbackrest: ${{ steps.filter.outputs.pgbackrest }}
-      polars-analyze-transactions-cpu: ${{ steps.filter.outputs.polars-analyze-transactions-cpu }}
       hm-prefect-calculate: ${{ steps.filter.outputs.hm-prefect-calculate }}
       hm-prefect-daft-analysis: ${{ steps.filter.outputs.hm-prefect-daft-analysis }}
       hm-prefect-greet: ${{ steps.filter.outputs.hm-prefect-greet }}
@@ -1225,33 +1215,14 @@ jobs:
       hm-protobuf: ${{ steps.filter.outputs.hm-protobuf }}
       hm-prowler: ${{ steps.filter.outputs.hm-prowler }}
       hm-pulumi: ${{ steps.filter.outputs.hm-pulumi }}
-      polars-analyze-transactions-gpu: ${{ steps.filter.outputs.polars-analyze-transactions-gpu }}
       hm-pygwalker: ${{ steps.filter.outputs.hm-pygwalker }}
-      pydantic-ai-chat-pdf: ${{ steps.filter.outputs.pydantic-ai-chat-pdf }}
-      pyvista-mount-saint-helens: ${{ steps.filter.outputs.pyvista-mount-saint-helens }}
-      ray-calculate: ${{ steps.filter.outputs.ray-calculate }}
-      ray-daft-analysis: ${{ steps.filter.outputs.ray-daft-analysis }}
       hm-ray: ${{ steps.filter.outputs.hm-ray }}
       hm-scikit-learn: ${{ steps.filter.outputs.hm-scikit-learn }}
       hm-serial: ${{ steps.filter.outputs.hm-serial }}
       hm-sglang: ${{ steps.filter.outputs.hm-sglang }}
-      llama-factory: ${{ steps.filter.outputs.llama-factory }}
-      national-instruments-veristand: ${{ steps.filter.outputs.national-instruments-veristand }}
-      ray-process-flight-data: ${{ steps.filter.outputs.ray-process-flight-data }}
-      spark-analyze-coffee-customers: ${{ steps.filter.outputs.spark-analyze-coffee-customers }}
-      spark-find-retired-people-python: ${{ steps.filter.outputs.spark-find-retired-people-python }}
-      spark-find-retired-people-scala: ${{ steps.filter.outputs.spark-find-retired-people-scala }}
-      spark-find-taxi-top-routes: ${{ steps.filter.outputs.spark-find-taxi-top-routes }}
-      spark-find-taxi-top-routes-sql: ${{ steps.filter.outputs.spark-find-taxi-top-routes-sql }}
-      spark-ingest-from-s3-to-kafka: ${{ steps.filter.outputs.spark-ingest-from-s3-to-kafka }}
-      spark-recommend-movies: ${{ steps.filter.outputs.spark-recommend-movies }}
-      spark-spark-connect: ${{ steps.filter.outputs.spark-spark-connect }}
-      specforge: ${{ steps.filter.outputs.specforge }}
       hm-silero-vad: ${{ steps.filter.outputs.hm-silero-vad }}
       hm-skypilot: ${{ steps.filter.outputs.hm-skypilot }}
-      streamlit-live-line-chart: ${{ steps.filter.outputs.streamlit-live-line-chart }}
       hm-sunpy: ${{ steps.filter.outputs.hm-sunpy }}
-      streamlit-map: ${{ steps.filter.outputs.streamlit-map }}
       hm-swift: ${{ steps.filter.outputs.hm-swift }}
       hm-text-processing-rs: ${{ steps.filter.outputs.hm-text-processing-rs }}
       hm-tinker: ${{ steps.filter.outputs.hm-tinker }}
@@ -1272,58 +1243,71 @@ jobs:
       kafka-rust-proto-producer: ${{ steps.filter.outputs.kafka-rust-proto-producer }}
       kafka-rust-udp-kafka-bridge: ${{ steps.filter.outputs.kafka-rust-udp-kafka-bridge }}
       kafka-rust-zeromq-kafka-bridge: ${{ steps.filter.outputs.kafka-rust-zeromq-kafka-bridge }}
-      livekit-web: ${{ steps.filter.outputs.livekit-web }}
       kafka-sticky-telemetry-stream-publisher: ${{ steps.filter.outputs.kafka-sticky-telemetry-stream-publisher }}
       kafka-sticky-telemetry-stream-subscriber: ${{ steps.filter.outputs.kafka-sticky-telemetry-stream-subscriber }}
       knowledge-distillation: ${{ steps.filter.outputs.knowledge-distillation }}
+      kubeflow-calculate: ${{ steps.filter.outputs.kubeflow-calculate }}
+      kubeflow-classify-mnist: ${{ steps.filter.outputs.kubeflow-classify-mnist }}
       kv-caching: ${{ steps.filter.outputs.kv-caching }}
       lance: ${{ steps.filter.outputs.lance }}
+      langgraph-chat-pdf: ${{ steps.filter.outputs.langgraph-chat-pdf }}
       lean: ${{ steps.filter.outputs.lean }}
       limesdr-transceiver: ${{ steps.filter.outputs.limesdr-transceiver }}
       liquid-neural-network: ${{ steps.filter.outputs.liquid-neural-network }}
+      livekit-web: ${{ steps.filter.outputs.livekit-web }}
+      llama-factory: ${{ steps.filter.outputs.llama-factory }}
+      llama-index-chat-pdf: ${{ steps.filter.outputs.llama-index-chat-pdf }}
       mamba2: ${{ steps.filter.outputs.mamba2 }}
+      metaflow-greet: ${{ steps.filter.outputs.metaflow-greet }}
       mixture-of-experts: ${{ steps.filter.outputs.mixture-of-experts }}
+      mlflow-classify-mnist: ${{ steps.filter.outputs.mlflow-classify-mnist }}
       mobile-android: ${{ steps.filter.outputs.mobile-android }}
       mobile-ios: ${{ steps.filter.outputs.mobile-ios }}
       mobile-react-native: ${{ steps.filter.outputs.mobile-react-native }}
       model-context-protocol: ${{ steps.filter.outputs.model-context-protocol }}
       modern-bert: ${{ steps.filter.outputs.modern-bert }}
+      movie-recommendation: ${{ steps.filter.outputs.movie-recommendation }}
       mujoco-unreal: ${{ steps.filter.outputs.mujoco-unreal }}
+      multi-cloud-data-pipeline-flink: ${{ steps.filter.outputs.multi-cloud-data-pipeline-flink }}
+      multi-cloud-data-pipeline-foundationdb: ${{ steps.filter.outputs.multi-cloud-data-pipeline-foundationdb }}
       multimedia-publisher: ${{ steps.filter.outputs.multimedia-publisher }}
       national-instruments-hm-pyvisa: ${{ steps.filter.outputs.national-instruments-hm-pyvisa }}
       national-instruments-hm-tdms: ${{ steps.filter.outputs.national-instruments-hm-tdms }}
+      national-instruments-veristand: ${{ steps.filter.outputs.national-instruments-veristand }}
       national-instruments-veristand-zeromq-bridge: ${{ steps.filter.outputs.national-instruments-veristand-zeromq-bridge }}
       nats-audio-stream-publisher: ${{ steps.filter.outputs.nats-audio-stream-publisher }}
       nats-audio-stream-sinker: ${{ steps.filter.outputs.nats-audio-stream-sinker }}
       nats-audio-stream-transcriber: ${{ steps.filter.outputs.nats-audio-stream-transcriber }}
+      nats-postgres-bridge: ${{ steps.filter.outputs.nats-postgres-bridge }}
       nats-sticky-telemetry-stream-publisher: ${{ steps.filter.outputs.nats-sticky-telemetry-stream-publisher }}
       nats-sticky-telemetry-stream-subscriber: ${{ steps.filter.outputs.nats-sticky-telemetry-stream-subscriber }}
-      nats-postgres-bridge: ${{ steps.filter.outputs.nats-postgres-bridge }}
-      multi-cloud-data-pipeline-flink: ${{ steps.filter.outputs.multi-cloud-data-pipeline-flink }}
       nats-telemetry-stream-publisher: ${{ steps.filter.outputs.nats-telemetry-stream-publisher }}
       nats-telemetry-stream-subscriber: ${{ steps.filter.outputs.nats-telemetry-stream-subscriber }}
-      movie-recommendation: ${{ steps.filter.outputs.movie-recommendation }}
       neo-bert: ${{ steps.filter.outputs.neo-bert }}
       neural-forecasting-forecast-air-passenger-number: ${{ steps.filter.outputs.neural-forecasting-forecast-air-passenger-number }}
       neural-ordinary-differential-equation: ${{ steps.filter.outputs.neural-ordinary-differential-equation }}
       nvidia-cosmos: ${{ steps.filter.outputs.nvidia-cosmos }}
       nvidia-dali: ${{ steps.filter.outputs.nvidia-dali }}
       nvidia-nemo: ${{ steps.filter.outputs.nvidia-nemo }}
-      qwen3-asr: ${{ steps.filter.outputs.qwen3-asr }}
       open-clip: ${{ steps.filter.outputs.open-clip }}
       openvla: ${{ steps.filter.outputs.openvla }}
       pack-unpack-data: ${{ steps.filter.outputs.pack-unpack-data }}
-      multi-cloud-data-pipeline-foundationdb: ${{ steps.filter.outputs.multi-cloud-data-pipeline-foundationdb }}
       paimon-postgres-to-paimon-flink: ${{ steps.filter.outputs.paimon-postgres-to-paimon-flink }}
+      pandas-analyze-transactions: ${{ steps.filter.outputs.pandas-analyze-transactions }}
+      pathway-aggregate-hourly-events: ${{ steps.filter.outputs.pathway-aggregate-hourly-events }}
+      pgbackrest: ${{ steps.filter.outputs.pgbackrest }}
       plotly-heatmap: ${{ steps.filter.outputs.plotly-heatmap }}
+      polars-analyze-transactions-cpu: ${{ steps.filter.outputs.polars-analyze-transactions-cpu }}
+      polars-analyze-transactions-gpu: ${{ steps.filter.outputs.polars-analyze-transactions-gpu }}
       post-training-quantization: ${{ steps.filter.outputs.post-training-quantization }}
       production-aws-glue-spark-scripts: ${{ steps.filter.outputs.production-aws-glue-spark-scripts }}
       prometheus: ${{ steps.filter.outputs.prometheus }}
+      proximal-policy-optimization-low-rank-adaptation: ${{ steps.filter.outputs.proximal-policy-optimization-low-rank-adaptation }}
       pulsar-audio-stream-flink-compute: ${{ steps.filter.outputs.pulsar-audio-stream-flink-compute }}
       pulsar-audio-stream-grpc-server: ${{ steps.filter.outputs.pulsar-audio-stream-grpc-server }}
       pulsar-audio-stream-publisher: ${{ steps.filter.outputs.pulsar-audio-stream-publisher }}
-      pulsar-audio-stream-transcriber: ${{ steps.filter.outputs.pulsar-audio-stream-transcriber }}
       pulsar-audio-stream-pulsar-livekit-bridge: ${{ steps.filter.outputs.pulsar-audio-stream-pulsar-livekit-bridge }}
+      pulsar-audio-stream-transcriber: ${{ steps.filter.outputs.pulsar-audio-stream-transcriber }}
       pulsar-audio-stream-web: ${{ steps.filter.outputs.pulsar-audio-stream-web }}
       pulsar-sticky-telemetry-stream-flink-compute: ${{ steps.filter.outputs.pulsar-sticky-telemetry-stream-flink-compute }}
       pulsar-sticky-telemetry-stream-integration-test: ${{ steps.filter.outputs.pulsar-sticky-telemetry-stream-integration-test }}
@@ -1331,15 +1315,20 @@ jobs:
       pulsar-sticky-telemetry-stream-pulsar-publisher: ${{ steps.filter.outputs.pulsar-sticky-telemetry-stream-pulsar-publisher }}
       pulsar-sticky-telemetry-stream-subscriber: ${{ steps.filter.outputs.pulsar-sticky-telemetry-stream-subscriber }}
       pulsar-sticky-telemetry-stream-validate-function: ${{ steps.filter.outputs.pulsar-sticky-telemetry-stream-validate-function }}
-      proximal-policy-optimization-low-rank-adaptation: ${{ steps.filter.outputs.proximal-policy-optimization-low-rank-adaptation }}
+      pydantic-ai-chat-pdf: ${{ steps.filter.outputs.pydantic-ai-chat-pdf }}
+      pyvista-mount-saint-helens: ${{ steps.filter.outputs.pyvista-mount-saint-helens }}
       q-learning: ${{ steps.filter.outputs.q-learning }}
       quantum-computing: ${{ steps.filter.outputs.quantum-computing }}
       qwen-vl: ${{ steps.filter.outputs.qwen-vl }}
       qwen3: ${{ steps.filter.outputs.qwen3 }}
+      qwen3-asr: ${{ steps.filter.outputs.qwen3-asr }}
       radio-streamer: ${{ steps.filter.outputs.radio-streamer }}
+      ray-calculate: ${{ steps.filter.outputs.ray-calculate }}
+      ray-daft-analysis: ${{ steps.filter.outputs.ray-daft-analysis }}
+      ray-process-flight-data: ${{ steps.filter.outputs.ray-process-flight-data }}
       real-time-ai-agent: ${{ steps.filter.outputs.real-time-ai-agent }}
-      recording-lance: ${{ steps.filter.outputs.recording-lance }}
       real-to-sim-to-real: ${{ steps.filter.outputs.real-to-sim-to-real }}
+      recording-lance: ${{ steps.filter.outputs.recording-lance }}
       relate: ${{ steps.filter.outputs.relate }}
       rnnoise-vad: ${{ steps.filter.outputs.rnnoise-vad }}
       robot-operating-system: ${{ steps.filter.outputs.robot-operating-system }}
@@ -1351,10 +1340,21 @@ jobs:
       robot-use-agent-fast-rua: ${{ steps.filter.outputs.robot-use-agent-fast-rua }}
       robot-use-agent-uni-robot-agent: ${{ steps.filter.outputs.robot-use-agent-uni-robot-agent }}
       rocket-landing: ${{ steps.filter.outputs.rocket-landing }}
+      spark-analyze-coffee-customers: ${{ steps.filter.outputs.spark-analyze-coffee-customers }}
+      spark-find-retired-people-python: ${{ steps.filter.outputs.spark-find-retired-people-python }}
+      spark-find-retired-people-scala: ${{ steps.filter.outputs.spark-find-retired-people-scala }}
+      spark-find-taxi-top-routes: ${{ steps.filter.outputs.spark-find-taxi-top-routes }}
+      spark-find-taxi-top-routes-sql: ${{ steps.filter.outputs.spark-find-taxi-top-routes-sql }}
+      spark-ingest-from-s3-to-kafka: ${{ steps.filter.outputs.spark-ingest-from-s3-to-kafka }}
+      spark-recommend-movies: ${{ steps.filter.outputs.spark-recommend-movies }}
+      spark-spark-connect: ${{ steps.filter.outputs.spark-spark-connect }}
+      specforge: ${{ steps.filter.outputs.specforge }}
       speculative-decoding: ${{ steps.filter.outputs.speculative-decoding }}
       stable-diffusion: ${{ steps.filter.outputs.stable-diffusion }}
       streaming-computer-use: ${{ steps.filter.outputs.streaming-computer-use }}
       streaming-sortformer-diarizer: ${{ steps.filter.outputs.streaming-sortformer-diarizer }}
+      streamlit-live-line-chart: ${{ steps.filter.outputs.streamlit-live-line-chart }}
+      streamlit-map: ${{ steps.filter.outputs.streamlit-map }}
       super-mario-bros: ${{ steps.filter.outputs.super-mario-bros }}
       supervised-fine-tuning-low-rank-adaptation: ${{ steps.filter.outputs.supervised-fine-tuning-low-rank-adaptation }}
       supervised-fine-tuning-quantized-low-rank-adaptation: ${{ steps.filter.outputs.supervised-fine-tuning-quantized-low-rank-adaptation }}
@@ -1943,7 +1943,7 @@ jobs:
       hm-jax: ${{ needs.detect-changes.outputs.hm-jax == 'true' }}
       # Quantum Computing
       quantum-computing: ${{ needs.detect-changes.outputs.quantum-computing == 'true' }}
-      # Cloud Computing
+      # AI Infrastructure
       hm-ray: ${{ needs.detect-changes.outputs.hm-ray == 'true' }}
       hm-skypilot: ${{ needs.detect-changes.outputs.hm-skypilot == 'true' }}
       ray-calculate: ${{ needs.detect-changes.outputs.ray-calculate == 'true' }}
