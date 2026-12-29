@@ -1,7 +1,7 @@
 // https://oxc.rs/docs/guide/usage/linter/config.html
 
 import { defineConfig } from 'oxlint';
-import baseConfig from '../../oxlint.config.ts';
+import baseConfig from '../../.config/oxlint.config.ts';
 
 export default defineConfig({
   extends: [baseConfig],
