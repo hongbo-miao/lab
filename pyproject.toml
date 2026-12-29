@@ -33,7 +33,7 @@ sqruff-list-dialects = "sqruff dialects"
 lint-c-cpp-cpplint = "cpplint"
 lint-cmake = { shell = "cmakelint $(git ls-files '**/CMakeLists.txt')" }
 lint-editorconfig = "ec"
-lint-github-actions = "zizmor --offline .github/workflows"
+lint-github-actions = "zizmor --offline --config=.config/zizmor.yaml .github/workflows"
 lint-justfile = { shell = "git ls-files '**/justfile' justfile | xargs --verbose -I {} just --fmt --check --unstable --justfile={}" }
 lint-justfile-fix = { shell = "git ls-files '**/justfile' justfile | xargs --verbose -I {} just --fmt --unstable --justfile={}" }
 lint-matlab = { shell = "mh_style $(git ls-files '**/*.m')" }
