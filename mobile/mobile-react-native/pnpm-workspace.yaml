@@ -1,0 +1,6 @@
+---
+allowBuilds:
+  '@parcel/watcher': false
+  fsevents: false
+engineStrict: true
+saveExact: true
