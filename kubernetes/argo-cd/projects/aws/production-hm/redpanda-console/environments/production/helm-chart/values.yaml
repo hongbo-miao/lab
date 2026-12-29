@@ -1,5 +1,6 @@
 # https://artifacthub.io/packages/helm/redpanda-data/console?modal=values
 ---
+fullnameOverride: redpanda-console
 image:
   registry: docker.redpanda.com
   repository: redpandadata/console
