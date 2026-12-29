@@ -157,6 +157,3 @@ web/server/public/**/*
 # .gitignore specific
 !**/.gitkeep
 !security/sops/secrets.unsealed.yaml
-cloud-platform/aws/aws-secrets-manager/secrets/*-credentials.json
-infrastructure/ansible/secrets/**/*
-infrastructure/hm-pulumi/passphrase.txt
