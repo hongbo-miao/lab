@@ -497,7 +497,7 @@ jobs:
             export-yolo-to-onnx:
               - 'computer-vision/export-yolo-to-onnx/**'
             feature-store:
-              - 'machine-learning/feature-store/**'
+              - 'ai-infrastructure/mlops/feature-store/**'
             ffi-rust-calculator:
               - 'api/foreign-function-interface/ffi-rust-calculator/**'
             fine-tune-whisper:
@@ -705,9 +705,9 @@ jobs:
             knowledge-distillation:
               - 'machine-learning/knowledge-distillation/**'
             kubeflow-calculate:
-              - 'ai-infrastructure/kubeflow/pipelines/calculate/**'
+              - 'ai-infrastructure/mlops/kubeflow/pipelines/calculate/**'
             kubeflow-classify-mnist:
-              - 'ai-infrastructure/kubeflow/pipelines/classify-mnist/**'
+              - 'ai-infrastructure/mlops/kubeflow/pipelines/classify-mnist/**'
             kv-caching:
               - 'inference/kv-caching/**'
             lance:
@@ -731,11 +731,11 @@ jobs:
             mamba2:
               - 'large-language-model/architecture/state-space-model/mamba2/**'
             metaflow-greet:
-              - 'machine-learning/metaflow/flows/greet/**'
+              - 'ai-infrastructure/mlops/metaflow/flows/greet/**'
             mixture-of-experts:
               - 'large-language-model/architecture/mixture-of-experts/**'
             mlflow-classify-mnist:
-              - 'machine-learning/mlflow/experiments/classify-mnist/**'
+              - 'ai-infrastructure/mlops/mlflow/experiments/classify-mnist/**'
             mobile-android:
               - 'mobile/mobile-android/**'
             mobile-ios:
@@ -1956,12 +1956,15 @@ jobs:
       amazon-sagemaker-pytorch-mnist: ${{ needs.detect-changes.outputs.amazon-sagemaker-pytorch-mnist == 'true' }}
       amazon-sagemaker-triton-resnet-50-deploy: ${{ needs.detect-changes.outputs.amazon-sagemaker-triton-resnet-50-deploy == 'true' }}
       amazon-sagemaker-triton-resnet-50-infer: ${{ needs.detect-changes.outputs.amazon-sagemaker-triton-resnet-50-infer == 'true' }}
+      feature-store: ${{ needs.detect-changes.outputs.feature-store == 'true' }}
       hm-aws-parallelcluster: ${{ needs.detect-changes.outputs.hm-aws-parallelcluster == 'true' }}
       hm-pulumi: ${{ needs.detect-changes.outputs.hm-pulumi == 'true' }}
       hm-ray: ${{ needs.detect-changes.outputs.hm-ray == 'true' }}
       hm-skypilot: ${{ needs.detect-changes.outputs.hm-skypilot == 'true' }}
       kubeflow-calculate: ${{ needs.detect-changes.outputs.kubeflow-calculate == 'true' }}
       kubeflow-classify-mnist: ${{ needs.detect-changes.outputs.kubeflow-classify-mnist == 'true' }}
+      metaflow-greet: ${{ needs.detect-changes.outputs.metaflow-greet == 'true' }}
+      mlflow-classify-mnist: ${{ needs.detect-changes.outputs.mlflow-classify-mnist == 'true' }}
       production-aws-glue-spark-scripts: ${{ needs.detect-changes.outputs.production-aws-glue-spark-scripts == 'true' }}
       ray-calculate: ${{ needs.detect-changes.outputs.ray-calculate == 'true' }}
       ray-daft-analysis: ${{ needs.detect-changes.outputs.ray-daft-analysis == 'true' }}
@@ -2045,7 +2048,6 @@ jobs:
       bert: ${{ needs.detect-changes.outputs.bert == 'true' }}
       convolutional-neural-network: ${{ needs.detect-changes.outputs.convolutional-neural-network == 'true' }}
       core-ml-tools: ${{ needs.detect-changes.outputs.core-ml-tools == 'true' }}
-      feature-store: ${{ needs.detect-changes.outputs.feature-store == 'true' }}
       flow-matching: ${{ needs.detect-changes.outputs.flow-matching == 'true' }}
       genetic-algorithm: ${{ needs.detect-changes.outputs.genetic-algorithm == 'true' }}
       gradio-classify-image: ${{ needs.detect-changes.outputs.gradio-classify-image == 'true' }}
@@ -2065,8 +2067,6 @@ jobs:
       hm-xgboost: ${{ needs.detect-changes.outputs.hm-xgboost == 'true' }}
       knowledge-distillation: ${{ needs.detect-changes.outputs.knowledge-distillation == 'true' }}
       liquid-neural-network: ${{ needs.detect-changes.outputs.liquid-neural-network == 'true' }}
-      metaflow-greet: ${{ needs.detect-changes.outputs.metaflow-greet == 'true' }}
-      mlflow-classify-mnist: ${{ needs.detect-changes.outputs.mlflow-classify-mnist == 'true' }}
       movie-recommendation: ${{ needs.detect-changes.outputs.movie-recommendation == 'true' }}
       neural-forecasting-forecast-air-passenger-number: ${{ needs.detect-changes.outputs.neural-forecasting-forecast-air-passenger-number == 'true' }}
       neural-ordinary-differential-equation: ${{ needs.detect-changes.outputs.neural-ordinary-differential-equation == 'true' }}

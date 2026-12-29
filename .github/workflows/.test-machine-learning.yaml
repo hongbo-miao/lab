@@ -21,9 +21,6 @@ name: . Test Machine Learning
       core-ml-tools:
         required: true
         type: boolean
-      feature-store:
-        required: true
-        type: boolean
       flow-matching:
         required: true
         type: boolean
@@ -79,12 +76,6 @@ name: . Test Machine Learning
         required: true
         type: boolean
       liquid-neural-network:
-        required: true
-        type: boolean
-      metaflow-greet:
-        required: true
-        type: boolean
-      mlflow-classify-mnist:
         required: true
         type: boolean
       movie-recommendation:
@@ -589,39 +580,6 @@ jobs:
           directory: machine-learning/evolutionary-algorithm/genetic-algorithm
           flags: ${{ github.job }}
 
-  feature-store-test:
-    name: Feature Store | Test
-    if: ${{ inputs.workflow || inputs.feature-store }}
-    runs-on: ubuntu-26.04-arm
-    timeout-minutes: 30
-    steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Install uv
-        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
-        with:
-          version: 0.14.0
-          enable-cache: false
-      - name: Set up Python
-        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
-        with:
-          python-version-file: machine-learning/feature-store/.python-version
-      - name: Install dependencies
-        working-directory: machine-learning/feature-store
-        run: |
-          uv sync --locked --dev
-      - name: Test
-        working-directory: machine-learning/feature-store
-        run: |
-          uv run --locked poe test-coverage
-      - name: Upload coverage to Codecov
-        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
-        with:
-          token: ${{ secrets.CODECOV_TOKEN }}
-          slug: hongbo-miao/lab
-          directory: machine-learning/feature-store
-          flags: ${{ github.job }}
-
   gradio-classify-image-test:
     name: Gradio (classify-image) | Test
     if: ${{ inputs.workflow || inputs.gradio-classify-image }}
@@ -981,72 +939,6 @@ jobs:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
           directory: machine-learning/liquid-neural-network
-          flags: ${{ github.job }}
-
-  metaflow-greet-test:
-    name: Metaflow (greet) | Test
-    if: ${{ inputs.workflow || inputs.metaflow-greet }}
-    runs-on: ubuntu-26.04-arm
-    timeout-minutes: 30
-    steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Install uv
-        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
-        with:
-          version: 0.14.0
-          enable-cache: false
-      - name: Set up Python
-        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
-        with:
-          python-version-file: machine-learning/metaflow/flows/greet/.python-version
-      - name: Install dependencies
-        working-directory: machine-learning/metaflow/flows/greet
-        run: |
-          uv sync --locked --dev
-      - name: Test
-        working-directory: machine-learning/metaflow/flows/greet
-        run: |
-          uv run --locked poe test-coverage
-      - name: Upload coverage to Codecov
-        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
-        with:
-          token: ${{ secrets.CODECOV_TOKEN }}
-          slug: hongbo-miao/lab
-          directory: machine-learning/metaflow/flows/greet
-          flags: ${{ github.job }}
-
-  mlflow-classify-mnist-test:
-    name: MLflow (classify-mnist) | Test
-    if: ${{ inputs.workflow || inputs.mlflow-classify-mnist }}
-    runs-on: ubuntu-26.04-arm
-    timeout-minutes: 30
-    steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Install uv
-        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
-        with:
-          version: 0.14.0
-          enable-cache: false
-      - name: Set up Python
-        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
-        with:
-          python-version-file: machine-learning/mlflow/experiments/classify-mnist/.python-version
-      - name: Install dependencies
-        working-directory: machine-learning/mlflow/experiments/classify-mnist
-        run: |
-          uv sync --locked --dev
-      - name: Test
-        working-directory: machine-learning/mlflow/experiments/classify-mnist
-        run: |
-          uv run --locked poe test-coverage
-      - name: Upload coverage to Codecov
-        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
-        with:
-          token: ${{ secrets.CODECOV_TOKEN }}
-          slug: hongbo-miao/lab
-          directory: machine-learning/mlflow/experiments/classify-mnist
           flags: ${{ github.job }}
 
   bert-test:

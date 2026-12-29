@@ -18,6 +18,9 @@ name: . Test AI Infrastructure
       amazon-sagemaker-triton-resnet-50-infer:
         required: true
         type: boolean
+      feature-store:
+        required: true
+        type: boolean
       hm-aws-parallelcluster:
         required: true
         type: boolean
@@ -34,6 +37,12 @@ name: . Test AI Infrastructure
         required: true
         type: boolean
       kubeflow-classify-mnist:
+        required: true
+        type: boolean
+      metaflow-greet:
+        required: true
+        type: boolean
+      mlflow-classify-mnist:
         required: true
         type: boolean
       production-aws-glue-spark-scripts:
@@ -185,6 +194,39 @@ jobs:
           directory: ai-infrastructure/hm-skypilot
           flags: ${{ github.job }}
 
+  feature-store-test:
+    name: Feature Store | Test
+    if: ${{ inputs.workflow || inputs.feature-store }}
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Install uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: 0.14.0
+          enable-cache: false
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version-file: ai-infrastructure/mlops/feature-store/.python-version
+      - name: Install dependencies
+        working-directory: ai-infrastructure/mlops/feature-store
+        run: |
+          uv sync --locked --dev
+      - name: Test
+        working-directory: ai-infrastructure/mlops/feature-store
+        run: |
+          uv run --locked poe test-coverage
+      - name: Upload coverage to Codecov
+        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
+        with:
+          token: ${{ secrets.CODECOV_TOKEN }}
+          slug: hongbo-miao/lab
+          directory: ai-infrastructure/mlops/feature-store
+          flags: ${{ github.job }}
+
   kubeflow-calculate-test:
     name: Kubeflow (calculate) | Test
     if: ${{ inputs.workflow || inputs.kubeflow-calculate }}
@@ -201,13 +243,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: ai-infrastructure/kubeflow/pipelines/calculate/.python-version
+          python-version-file: ai-infrastructure/mlops/kubeflow/pipelines/calculate/.python-version
       - name: Install dependencies
-        working-directory: ai-infrastructure/kubeflow/pipelines/calculate
+        working-directory: ai-infrastructure/mlops/kubeflow/pipelines/calculate
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: ai-infrastructure/kubeflow/pipelines/calculate
+        working-directory: ai-infrastructure/mlops/kubeflow/pipelines/calculate
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -215,7 +257,7 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: ai-infrastructure/kubeflow/pipelines/calculate
+          directory: ai-infrastructure/mlops/kubeflow/pipelines/calculate
           flags: ${{ github.job }}
 
   kubeflow-classify-mnist-test:
@@ -234,13 +276,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: ai-infrastructure/kubeflow/pipelines/classify-mnist/.python-version
+          python-version-file: ai-infrastructure/mlops/kubeflow/pipelines/classify-mnist/.python-version
       - name: Install dependencies
-        working-directory: ai-infrastructure/kubeflow/pipelines/classify-mnist
+        working-directory: ai-infrastructure/mlops/kubeflow/pipelines/classify-mnist
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: ai-infrastructure/kubeflow/pipelines/classify-mnist
+        working-directory: ai-infrastructure/mlops/kubeflow/pipelines/classify-mnist
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -248,7 +290,73 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: ai-infrastructure/kubeflow/pipelines/classify-mnist
+          directory: ai-infrastructure/mlops/kubeflow/pipelines/classify-mnist
+          flags: ${{ github.job }}
+
+  metaflow-greet-test:
+    name: Metaflow (greet) | Test
+    if: ${{ inputs.workflow || inputs.metaflow-greet }}
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Install uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: 0.14.0
+          enable-cache: false
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version-file: ai-infrastructure/mlops/metaflow/flows/greet/.python-version
+      - name: Install dependencies
+        working-directory: ai-infrastructure/mlops/metaflow/flows/greet
+        run: |
+          uv sync --locked --dev
+      - name: Test
+        working-directory: ai-infrastructure/mlops/metaflow/flows/greet
+        run: |
+          uv run --locked poe test-coverage
+      - name: Upload coverage to Codecov
+        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
+        with:
+          token: ${{ secrets.CODECOV_TOKEN }}
+          slug: hongbo-miao/lab
+          directory: ai-infrastructure/mlops/metaflow/flows/greet
+          flags: ${{ github.job }}
+
+  mlflow-classify-mnist-test:
+    name: MLflow (classify-mnist) | Test
+    if: ${{ inputs.workflow || inputs.mlflow-classify-mnist }}
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Install uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: 0.14.0
+          enable-cache: false
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version-file: ai-infrastructure/mlops/mlflow/experiments/classify-mnist/.python-version
+      - name: Install dependencies
+        working-directory: ai-infrastructure/mlops/mlflow/experiments/classify-mnist
+        run: |
+          uv sync --locked --dev
+      - name: Test
+        working-directory: ai-infrastructure/mlops/mlflow/experiments/classify-mnist
+        run: |
+          uv run --locked poe test-coverage
+      - name: Upload coverage to Codecov
+        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
+        with:
+          token: ${{ secrets.CODECOV_TOKEN }}
+          slug: hongbo-miao/lab
+          directory: ai-infrastructure/mlops/mlflow/experiments/classify-mnist
           flags: ${{ github.job }}
 
   amazon-sagemaker-triton-resnet-50-deploy-test:
