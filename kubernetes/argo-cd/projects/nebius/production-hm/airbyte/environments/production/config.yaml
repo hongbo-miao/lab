@@ -2,4 +2,4 @@
 environment: production
 # https://artifacthub.io/packages/helm/airbyte/airbyte
 # renovate: datasource=helm depName=airbyte registryUrl=https://airbytehq.github.io/helm-charts
-helmChartVersion: 1.9.2
+helmChartVersion: 1.9.3
