@@ -1199,6 +1199,7 @@ Some experiments go beyond what's practical in production. Take what works for y
 - **cpplint** - C/C++ linter
 - **CMakeLint** - CMake linter
 - **commitlint** - Commit message linter
+- **Oxfmt** - CSS formatter
 - **Stylelint** - CSS linter
 - **DCLint** - Docker Compose linter
 - **hadolint** - Dockerfile linter
@@ -1207,10 +1208,13 @@ Some experiments go beyond what's practical in production. Take what works for y
 - **zizmor** - GitHub Actions linter
 - **gofmt** - Go formatter
 - **golangci-lint** - Go linter
-- **Biome** - HTML and JSON linter
+- **Oxfmt** - GraphQL formatter
+- **Biome** - HTML linter
 - **ESLint** - JavaScript linter
-- **Oxfmt** - JavaScript, JSON, CSS and GraphQL formatter
+- **Oxfmt** - JavaScript formatter
 - **Oxlint** - JavaScript linter
+- **Oxfmt** - JSON formatter
+- **Biome** - JSON linter
 - **Just** - justfile formatter
 - **Ktlint** - Kotlin formatter and linter
 - **detekt** - Kotlin static type checker
