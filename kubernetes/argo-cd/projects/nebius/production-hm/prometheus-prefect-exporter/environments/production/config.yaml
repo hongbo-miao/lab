@@ -2,4 +2,4 @@
 environment: production
 # https://artifacthub.io/packages/helm/prefect/prometheus-prefect-exporter
 # renovate: datasource=helm depName=prometheus-prefect-exporter registryUrl=https://prefecthq.github.io/prefect-helm
-helmChartVersion: 2026.3.19164739
+helmChartVersion: 2026.3.23170102

@@ -103,11 +103,11 @@ jobs:
             css:
               - '**/*.css'
               - '.node-version'
-              - '.npmrc'
               - '.stylelintignore'
               - '.stylelintrc.mjs'
-              - 'package-lock.json'
               - 'package.json'
+              - 'pnpm-lock.yaml'
+              - 'pnpm-workspace.yaml'
             docker-compose:
               - '**/docker-compose.*.yaml'
               - '**/docker-compose.yaml'
@@ -130,15 +130,15 @@ jobs:
             html:
               - '**/*.html'
               - '.node-version'
-              - '.npmrc'
-              - 'package-lock.json'
               - 'package.json'
+              - 'pnpm-lock.yaml'
+              - 'pnpm-workspace.yaml'
             json:
               - '**/*.json'
               - '.node-version'
-              - '.npmrc'
-              - 'package-lock.json'
               - 'package.json'
+              - 'pnpm-lock.yaml'
+              - 'pnpm-workspace.yaml'
             justfile:
               - '**/justfile'
               - '.python-version'
@@ -149,9 +149,9 @@ jobs:
             markdown:
               - '**/*.md'
               - '.node-version'
-              - '.npmrc'
-              - 'package-lock.json'
               - 'package.json'
+              - 'pnpm-lock.yaml'
+              - 'pnpm-workspace.yaml'
             matlab:
               - '**/*.m'
               - '.python-version'
@@ -202,11 +202,11 @@ jobs:
               - '**/*.yaml'
               - '**/*.yml'
               - '.node-version'
-              - '.npmrc'
               - '.textlintignore'
               - '.textlintrc.json'
-              - 'package-lock.json'
               - 'package.json'
+              - 'pnpm-lock.yaml'
+              - 'pnpm-workspace.yaml'
             ruby:
               # https://github.com/rubocop/rubocop/blob/master/config/default.yml
               - '**/Vagrantfile'
@@ -226,11 +226,11 @@ jobs:
             solidity:
               - '**/*.sol'
               - '.node-version'
-              - '.npmrc'
               - '.solhint.json'
               - '.solhintignore'
-              - 'package-lock.json'
               - 'package.json'
+              - 'pnpm-lock.yaml'
+              - 'pnpm-workspace.yaml'
             sql:
               - '**/*.sql'
               - '.python-version'
@@ -334,11 +334,11 @@ jobs:
             xml:
               - '**/*.xml'
               - '.node-version'
-              - '.npmrc'
               - '.prettierignore'
               - '.prettierrc.mjs'
-              - 'package-lock.json'
               - 'package.json'
+              - 'pnpm-lock.yaml'
+              - 'pnpm-workspace.yaml'
             yaml:
               - '**/*.yaml'
               - '.python-version'
