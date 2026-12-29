@@ -22,7 +22,6 @@ function main
     hx = lx / nx;
     y = linspace(0, ly, ny + 1);
     hy = ly / ny;
-    [X, Y] = meshgrid(y, x);
     % -----------------------------------------------------------------------
     % Initial conditions
     U = zeros(nx - 1, ny);
@@ -64,9 +63,9 @@ function main
         % Treat nonlinear terms
         gamma = min(1.2 * dt * max(max(max(abs(U))) / hx, max(max(abs(V))) / hy), 1);
         Ue = [uW; U; uE];
-        Ue = [2 * uS' - Ue(:, 1) Ue 2 * uN' - Ue(:, end)];
+        Ue = [2 * uS' - Ue(:, 1) Ue 2 * uN' - Ue(:, end)]; %#ok<AGROW>
         Ve = [vS' V vN'];
-        Ve = [2 * vW - Ve(1, :); Ve; 2 * vE - Ve(end, :)];
+        Ve = [2 * vW - Ve(1, :); Ve; 2 * vE - Ve(end, :)]; %#ok<AGROW>
         Ua = avg(Ue')';
         Ud = diff(Ue')' / 2;
         Va = avg(Ve);
@@ -101,7 +100,7 @@ function main
         if floor(25 * k / nt) > floor(25 * (k - 1) / nt)
             fprintf('.');
         end
-        if k == 1 | floor(nsteps * k / nt) > floor(nsteps * (k - 1) / nt)
+        if k == 1 || floor(nsteps * k / nt) > floor(nsteps * (k - 1) / nt)
             % Stream function
             rhs = reshape(diff(U')' / hy - diff(V) / hx, [], 1);
             q(perq) = Rq \ (Rqt \ rhs(perq));
@@ -119,7 +118,7 @@ function main
             axis equal;
             axis([0 lx 0 ly]);
             p = sort(p);
-            caxis(p([8 end - 7]));
+            clim(p([8 end - 7]));
             title(sprintf('Re = %0.1g   t = %0.2g', Re, k * dt));
             drawnow;
         end

@@ -1,9 +1,9 @@
-function sdot = calculateQuadEOM(t, s, F, M, params)
+function sdot = calculateQuadEOM(~, s, F, M, params)
     % Solve quadcopter equation of motion
     %   calculateQuadEOM calculate the derivative of the state vector
     %
     % INPUTS:
-    % t      - 1 x 1, time
+    % ~      - 1 x 1, time (unused)
     % s      - 13 x 1, state vector = [x, y, z, xd, yd, zd, qw, qx, qy, qz, p, q, r]
     % F      - 1 x 1, thrust output from controller (only used in simulation)
     % M      - 3 x 1, moments output from controller (only used in simulation)
@@ -32,9 +32,6 @@ function sdot = calculateQuadEOM(t, s, F, M, params)
     M = [B(2:3, :) * prop_thrusts_clamped; M(3)];
 
     % Assign states
-    x = s(1);
-    y = s(2);
-    z = s(3);
     xdot = s(4);
     ydot = s(5);
     zdot = s(6);

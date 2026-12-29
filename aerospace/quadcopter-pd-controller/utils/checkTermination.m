@@ -4,12 +4,10 @@ function [terminate_cond] = checkTermination(x, time, stop, pos_tol, vel_tol, ti
     % Initialize
     pos_check = true;
     vel_check = true;
-    pos_col_check = zeros(1, 3);
 
     % Check position and velocity and still time for each quad
     pos_check = pos_check && (norm(x(1:3) - stop) < pos_tol);
     vel_check = vel_check && (norm(x(4:6)) < vel_tol);
-    pos_col_check(1, :) = x(1:3)';
 
     % Check total simulation time
     time_check = time > time_tol;

@@ -46,8 +46,6 @@ function detectedLanePoints = detectLanes(ptCloud, horizontalBinResolution, numV
                     tmpPc = select(ptCloud, findPointsInROI(ptCloud, roi));
                     zmean = mean(tmpPc.Location(:, 3));
                     verticalBins(i, :, j) = [xval, yval, zmean];
-                else
-                    roi(3:4) = [startLanePoints(j) - horizontalBinResolution, startLanePoints(j) + horizontalBinResolution];
                 end
             end
         end
