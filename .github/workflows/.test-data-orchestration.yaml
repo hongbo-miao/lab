@@ -60,13 +60,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: data-orchestration/hm-airflow/.python-version
+          python-version-file: multimodal-data-platform/data-orchestration/hm-airflow/.python-version
       - name: Install dependencies
-        working-directory: data-orchestration/hm-airflow
+        working-directory: multimodal-data-platform/data-orchestration/hm-airflow
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: data-orchestration/hm-airflow
+        working-directory: multimodal-data-platform/data-orchestration/hm-airflow
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -74,7 +74,7 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: data-orchestration/hm-airflow
+          directory: multimodal-data-platform/data-orchestration/hm-airflow
           flags: ${{ github.job }}
 
   argo-workflows-cycle-counter-test:
@@ -90,13 +90,13 @@ jobs:
         with:
           cache: true
           cache-save-if: ${{ github.ref == 'refs/heads/main' }}
-          rust-src-dir: data-orchestration/argo-workflows/cycle-counter
+          rust-src-dir: multimodal-data-platform/data-orchestration/argo-workflows/cycle-counter
       - name: Install dependencies
-        working-directory: data-orchestration/argo-workflows/cycle-counter
+        working-directory: multimodal-data-platform/data-orchestration/argo-workflows/cycle-counter
         run: |
           cargo build --locked
       - name: Test
-        working-directory: data-orchestration/argo-workflows/cycle-counter
+        working-directory: multimodal-data-platform/data-orchestration/argo-workflows/cycle-counter
         run: |
           cargo test --all-features
 
@@ -116,13 +116,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: data-orchestration/argo-workflows/digit-classifier/.python-version
+          python-version-file: multimodal-data-platform/data-orchestration/argo-workflows/digit-classifier/.python-version
       - name: Install dependencies
-        working-directory: data-orchestration/argo-workflows/digit-classifier
+        working-directory: multimodal-data-platform/data-orchestration/argo-workflows/digit-classifier
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: data-orchestration/argo-workflows/digit-classifier
+        working-directory: multimodal-data-platform/data-orchestration/argo-workflows/digit-classifier
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -130,7 +130,7 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: data-orchestration/argo-workflows/digit-classifier
+          directory: multimodal-data-platform/data-orchestration/argo-workflows/digit-classifier
           flags: ${{ github.job }}
 
   argo-workflows-flight-inspector-test:
@@ -149,13 +149,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: data-orchestration/argo-workflows/flight-inspector/.python-version
+          python-version-file: multimodal-data-platform/data-orchestration/argo-workflows/flight-inspector/.python-version
       - name: Install dependencies
-        working-directory: data-orchestration/argo-workflows/flight-inspector
+        working-directory: multimodal-data-platform/data-orchestration/argo-workflows/flight-inspector
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: data-orchestration/argo-workflows/flight-inspector
+        working-directory: multimodal-data-platform/data-orchestration/argo-workflows/flight-inspector
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -163,7 +163,7 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: data-orchestration/argo-workflows/flight-inspector
+          directory: multimodal-data-platform/data-orchestration/argo-workflows/flight-inspector
           flags: ${{ github.job }}
 
   dbos-test:
@@ -182,13 +182,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: data-orchestration/hm-dbos/.python-version
+          python-version-file: multimodal-data-platform/data-orchestration/hm-dbos/.python-version
       - name: Install dependencies
-        working-directory: data-orchestration/hm-dbos
+        working-directory: multimodal-data-platform/data-orchestration/hm-dbos
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: data-orchestration/hm-dbos
+        working-directory: multimodal-data-platform/data-orchestration/hm-dbos
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -196,7 +196,7 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: data-orchestration/hm-dbos
+          directory: multimodal-data-platform/data-orchestration/hm-dbos
           flags: ${{ github.job }}
 
   temporal-api-server-test:
@@ -218,13 +218,13 @@ jobs:
         with:
           cache: true
           cache-save-if: ${{ github.ref == 'refs/heads/main' }}
-          rust-src-dir: data-orchestration/temporal/api-server
+          rust-src-dir: multimodal-data-platform/data-orchestration/temporal/api-server
       - name: Install dependencies
-        working-directory: data-orchestration/temporal/api-server
+        working-directory: multimodal-data-platform/data-orchestration/temporal/api-server
         run: |
           cargo build --locked
       - name: Test
-        working-directory: data-orchestration/temporal/api-server
+        working-directory: multimodal-data-platform/data-orchestration/temporal/api-server
         run: |
           cargo test --all-features
 
@@ -244,13 +244,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: data-orchestration/hm-prefect/workflows/calculate/.python-version
+          python-version-file: multimodal-data-platform/data-orchestration/hm-prefect/workflows/calculate/.python-version
       - name: Install dependencies
-        working-directory: data-orchestration/hm-prefect/workflows/calculate
+        working-directory: multimodal-data-platform/data-orchestration/hm-prefect/workflows/calculate
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: data-orchestration/hm-prefect/workflows/calculate
+        working-directory: multimodal-data-platform/data-orchestration/hm-prefect/workflows/calculate
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -258,7 +258,7 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: data-orchestration/hm-prefect/workflows/calculate
+          directory: multimodal-data-platform/data-orchestration/hm-prefect/workflows/calculate
           flags: ${{ github.job }}
 
   prefect-daft-analysis-test:
@@ -277,13 +277,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: data-orchestration/hm-prefect/workflows/daft-analysis/.python-version
+          python-version-file: multimodal-data-platform/data-orchestration/hm-prefect/workflows/daft-analysis/.python-version
       - name: Install dependencies
-        working-directory: data-orchestration/hm-prefect/workflows/daft-analysis
+        working-directory: multimodal-data-platform/data-orchestration/hm-prefect/workflows/daft-analysis
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: data-orchestration/hm-prefect/workflows/daft-analysis
+        working-directory: multimodal-data-platform/data-orchestration/hm-prefect/workflows/daft-analysis
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -291,7 +291,7 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: data-orchestration/hm-prefect/workflows/daft-analysis
+          directory: multimodal-data-platform/data-orchestration/hm-prefect/workflows/daft-analysis
           flags: ${{ github.job }}
 
   prefect-greet-test:
@@ -310,13 +310,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: data-orchestration/hm-prefect/workflows/greet/.python-version
+          python-version-file: multimodal-data-platform/data-orchestration/hm-prefect/workflows/greet/.python-version
       - name: Install dependencies
-        working-directory: data-orchestration/hm-prefect/workflows/greet
+        working-directory: multimodal-data-platform/data-orchestration/hm-prefect/workflows/greet
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: data-orchestration/hm-prefect/workflows/greet
+        working-directory: multimodal-data-platform/data-orchestration/hm-prefect/workflows/greet
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -324,7 +324,7 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: data-orchestration/hm-prefect/workflows/greet
+          directory: multimodal-data-platform/data-orchestration/hm-prefect/workflows/greet
           flags: ${{ github.job }}
 
   prefect-ingest-parquet-to-iceberg-test:
@@ -343,13 +343,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: data-orchestration/hm-prefect/workflows/ingest-parquet-to-iceberg/.python-version
+          python-version-file: multimodal-data-platform/data-orchestration/hm-prefect/workflows/ingest-parquet-to-iceberg/.python-version
       - name: Install dependencies
-        working-directory: data-orchestration/hm-prefect/workflows/ingest-parquet-to-iceberg
+        working-directory: multimodal-data-platform/data-orchestration/hm-prefect/workflows/ingest-parquet-to-iceberg
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: data-orchestration/hm-prefect/workflows/ingest-parquet-to-iceberg
+        working-directory: multimodal-data-platform/data-orchestration/hm-prefect/workflows/ingest-parquet-to-iceberg
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -357,5 +357,5 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: data-orchestration/hm-prefect/workflows/ingest-parquet-to-iceberg
+          directory: multimodal-data-platform/data-orchestration/hm-prefect/workflows/ingest-parquet-to-iceberg
           flags: ${{ github.job }}

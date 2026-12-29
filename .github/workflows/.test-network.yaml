@@ -115,13 +115,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: data-transport/arrow-flight/arrow-flight-client/.python-version
+          python-version-file: multimodal-data-platform/data-transport/arrow-flight/arrow-flight-client/.python-version
       - name: Install dependencies
-        working-directory: data-transport/arrow-flight/arrow-flight-client
+        working-directory: multimodal-data-platform/data-transport/arrow-flight/arrow-flight-client
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: data-transport/arrow-flight/arrow-flight-client
+        working-directory: multimodal-data-platform/data-transport/arrow-flight/arrow-flight-client
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -129,7 +129,7 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: data-transport/arrow-flight/arrow-flight-client
+          directory: multimodal-data-platform/data-transport/arrow-flight/arrow-flight-client
           flags: ${{ github.job }}
 
   arrow-flight-server-test:
@@ -145,13 +145,13 @@ jobs:
         with:
           cache: true
           cache-save-if: ${{ github.ref == 'refs/heads/main' }}
-          rust-src-dir: data-transport/arrow-flight/arrow-flight-server
+          rust-src-dir: multimodal-data-platform/data-transport/arrow-flight/arrow-flight-server
       - name: Install dependencies
-        working-directory: data-transport/arrow-flight/arrow-flight-server
+        working-directory: multimodal-data-platform/data-transport/arrow-flight/arrow-flight-server
         run: |
           cargo build --locked
       - name: Test
-        working-directory: data-transport/arrow-flight/arrow-flight-server
+        working-directory: multimodal-data-platform/data-transport/arrow-flight/arrow-flight-server
         run: |
           cargo test --all-features
 
@@ -168,13 +168,13 @@ jobs:
         with:
           cache: true
           cache-save-if: ${{ github.ref == 'refs/heads/main' }}
-          rust-src-dir: data-transport/dust-dds/dust-dds-publisher
+          rust-src-dir: multimodal-data-platform/data-transport/dust-dds/dust-dds-publisher
       - name: Install dependencies
-        working-directory: data-transport/dust-dds/dust-dds-publisher
+        working-directory: multimodal-data-platform/data-transport/dust-dds/dust-dds-publisher
         run: |
           cargo build --locked
       - name: Test
-        working-directory: data-transport/dust-dds/dust-dds-publisher
+        working-directory: multimodal-data-platform/data-transport/dust-dds/dust-dds-publisher
         run: |
           cargo test --all-features
 
@@ -191,13 +191,13 @@ jobs:
         with:
           cache: true
           cache-save-if: ${{ github.ref == 'refs/heads/main' }}
-          rust-src-dir: data-transport/dust-dds/dust-dds-subscriber
+          rust-src-dir: multimodal-data-platform/data-transport/dust-dds/dust-dds-subscriber
       - name: Install dependencies
-        working-directory: data-transport/dust-dds/dust-dds-subscriber
+        working-directory: multimodal-data-platform/data-transport/dust-dds/dust-dds-subscriber
         run: |
           cargo build --locked
       - name: Test
-        working-directory: data-transport/dust-dds/dust-dds-subscriber
+        working-directory: multimodal-data-platform/data-transport/dust-dds/dust-dds-subscriber
         run: |
           cargo test --all-features
 

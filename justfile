@@ -163,7 +163,7 @@ lint-ansible:
 
 lint-c-cpp-cpplint:
     uv run poe lint-c-cpp-cpplint --repository=compiler-infrastructure/llvm --extensions=cpp,hpp --recursive compiler-infrastructure/llvm
-    uv run poe lint-c-cpp-cpplint --repository=data-processing/kafka/kafka-client/kafka-c/avro-producer --extensions=c,h --recursive data-processing/kafka/kafka-client/kafka-c/avro-producer
+    uv run poe lint-c-cpp-cpplint --repository=multimodal-data-platform/data-processing/kafka/kafka-client/kafka-c/avro-producer --extensions=c,h --recursive multimodal-data-platform/data-processing/kafka/kafka-client/kafka-c/avro-producer
     uv run poe lint-c-cpp-cpplint --repository=embedded-system/asterios/led-blinker --extensions=c,h --recursive embedded-system/asterios/led-blinker
     uv run poe lint-c-cpp-cpplint --repository=embedded-system/freertos --extensions=ino --recursive embedded-system/freertos
     uv run poe lint-c-cpp-cpplint --repository=matlab/call-c-function-in-matlab --extensions=c,h --recursive matlab/call-c-function-in-matlab
@@ -299,28 +299,28 @@ lint-rust-rustfmt:
     cd api/api-rust && just lint-rust-rustfmt
     cd api/foreign-function-interface/ffi-rust-calculator && just lint-rust-rustfmt
     cd audio/inverse-text-normalization/hm-text-processing-rs && just lint-rust-rustfmt
-    cd data-processing/convert-robot-data-to-lance/recording-lance && just lint-rust-rustfmt
-    cd data-processing/kafka/kafka-client/kafka-rust/proto-consumer && just lint-rust-rustfmt
-    cd data-processing/kafka/kafka-client/kafka-rust/proto-consumer && just lint-rust-rustfmt
-    cd data-processing/kafka/kafka-client/kafka-rust/proto-producer && just lint-rust-rustfmt
-    cd data-processing/kafka/kafka-client/kafka-rust/udp-kafka-bridge && just lint-rust-rustfmt
-    cd data-processing/kafka/kafka-client/kafka-rust/zeromq-kafka-bridge && just lint-rust-rustfmt
-    cd data-processing/nats/audio-stream/audio-stream-publisher && just lint-rust-rustfmt
-    cd data-processing/nats/audio-stream/audio-stream-transcriber && just lint-rust-rustfmt
-    cd data-processing/nats/audio-stream/nats-postgres-bridge && just lint-rust-rustfmt
-    cd data-processing/pulsar/audio-stream/audio-stream-publisher && just lint-rust-rustfmt
-    cd data-processing/pulsar/audio-stream/audio-stream-transcriber && just lint-rust-rustfmt
-    cd data-processing/pulsar/audio-stream/grpc-server && just lint-rust-rustfmt
-    cd data-processing/pulsar/audio-stream/pulsar-livekit-bridge && just lint-rust-rustfmt
-    cd data-processing/pulsar/sticky-telemetry-stream/sticky-telemetry-stream-mqtt-publisher && just lint-rust-rustfmt
-    cd data-orchestration/argo-workflows/cycle-counter && just lint-rust-rustfmt
-    cd data-orchestration/temporal/api-server && just lint-rust-rustfmt
-    cd data-storage/relate && just lint-rust-rustfmt
-    cd data-transport/arrow-flight/arrow-flight-server && just lint-rust-rustfmt
-    cd data-transport/dust-dds/dust-dds-publisher && just lint-rust-rustfmt
-    cd data-transport/dust-dds/dust-dds-subscriber && just lint-rust-rustfmt
-    cd data-visualization/iads/iads-rtstation/iads-data-producer && just lint-rust-rustfmt
-    cd data-visualization/iads/iads-rtstation/zeromq-iads-bridge && just lint-rust-rustfmt
+    cd multimodal-data-platform/data-processing/convert-robot-data-to-lance/recording-lance && just lint-rust-rustfmt
+    cd multimodal-data-platform/data-processing/kafka/kafka-client/kafka-rust/proto-consumer && just lint-rust-rustfmt
+    cd multimodal-data-platform/data-processing/kafka/kafka-client/kafka-rust/proto-consumer && just lint-rust-rustfmt
+    cd multimodal-data-platform/data-processing/kafka/kafka-client/kafka-rust/proto-producer && just lint-rust-rustfmt
+    cd multimodal-data-platform/data-processing/kafka/kafka-client/kafka-rust/udp-kafka-bridge && just lint-rust-rustfmt
+    cd multimodal-data-platform/data-processing/kafka/kafka-client/kafka-rust/zeromq-kafka-bridge && just lint-rust-rustfmt
+    cd multimodal-data-platform/data-processing/nats/audio-stream/audio-stream-publisher && just lint-rust-rustfmt
+    cd multimodal-data-platform/data-processing/nats/audio-stream/audio-stream-transcriber && just lint-rust-rustfmt
+    cd multimodal-data-platform/data-processing/nats/audio-stream/nats-postgres-bridge && just lint-rust-rustfmt
+    cd multimodal-data-platform/data-processing/pulsar/audio-stream/audio-stream-publisher && just lint-rust-rustfmt
+    cd multimodal-data-platform/data-processing/pulsar/audio-stream/audio-stream-transcriber && just lint-rust-rustfmt
+    cd multimodal-data-platform/data-processing/pulsar/audio-stream/grpc-server && just lint-rust-rustfmt
+    cd multimodal-data-platform/data-processing/pulsar/audio-stream/pulsar-livekit-bridge && just lint-rust-rustfmt
+    cd multimodal-data-platform/data-processing/pulsar/sticky-telemetry-stream/sticky-telemetry-stream-mqtt-publisher && just lint-rust-rustfmt
+    cd multimodal-data-platform/data-orchestration/argo-workflows/cycle-counter && just lint-rust-rustfmt
+    cd multimodal-data-platform/data-orchestration/temporal/api-server && just lint-rust-rustfmt
+    cd multimodal-data-platform/data-storage/relate && just lint-rust-rustfmt
+    cd multimodal-data-platform/data-transport/arrow-flight/arrow-flight-server && just lint-rust-rustfmt
+    cd multimodal-data-platform/data-transport/dust-dds/dust-dds-publisher && just lint-rust-rustfmt
+    cd multimodal-data-platform/data-transport/dust-dds/dust-dds-subscriber && just lint-rust-rustfmt
+    cd multimodal-data-platform/data-visualization/iads/iads-rtstation/iads-data-producer && just lint-rust-rustfmt
+    cd multimodal-data-platform/data-visualization/iads/iads-rtstation/zeromq-iads-bridge && just lint-rust-rustfmt
     cd embedded-system/embassy-stm32 && just lint-rust-rustfmt
     cd network/udp/udp-receiver && just lint-rust-rustfmt
     cd network/udp/udp-sender && just lint-rust-rustfmt
@@ -332,29 +332,29 @@ lint-rust-rustfmt:
 
 lint-rust-rustfmt-fix:
     cd agent/model-context-protocol && just lint-rust-rustfmt-fix
-    cd data-orchestration/argo-workflows/cycle-counter && just lint-rust-rustfmt-fix
+    cd multimodal-data-platform/data-orchestration/argo-workflows/cycle-counter && just lint-rust-rustfmt-fix
     cd api/api-rust && just lint-rust-rustfmt-fix
     cd api/foreign-function-interface/ffi-rust-calculator && just lint-rust-rustfmt-fix
     cd audio/inverse-text-normalization/hm-text-processing-rs && just lint-rust-rustfmt-fix
-    cd data-processing/convert-robot-data-to-lance/recording-lance && just lint-rust-rustfmt-fix
-    cd data-processing/kafka/kafka-client/kafka-rust/proto-consumer && just lint-rust-rustfmt-fix
-    cd data-processing/kafka/kafka-client/kafka-rust/proto-consumer && just lint-rust-rustfmt-fix
-    cd data-processing/kafka/kafka-client/kafka-rust/proto-producer && just lint-rust-rustfmt-fix
-    cd data-processing/kafka/kafka-client/kafka-rust/udp-kafka-bridge && just lint-rust-rustfmt-fix
-    cd data-processing/kafka/kafka-client/kafka-rust/zeromq-kafka-bridge && just lint-rust-rustfmt-fix
-    cd data-processing/nats/audio-stream/audio-stream-publisher && just lint-rust-rustfmt-fix
-    cd data-processing/nats/audio-stream/audio-stream-transcriber && just lint-rust-rustfmt-fix
-    cd data-processing/nats/audio-stream/nats-postgres-bridge && just lint-rust-rustfmt-fix
-    cd data-processing/pulsar/audio-stream/audio-stream-publisher && just lint-rust-rustfmt-fix
-    cd data-processing/pulsar/audio-stream/audio-stream-transcriber && just lint-rust-rustfmt-fix
-    cd data-processing/pulsar/audio-stream/grpc-server && just lint-rust-rustfmt-fix
-    cd data-processing/pulsar/audio-stream/pulsar-livekit-bridge && just lint-rust-rustfmt-fix
-    cd data-processing/pulsar/sticky-telemetry-stream/sticky-telemetry-stream-mqtt-publisher && just lint-rust-rustfmt-fix
-    cd data-transport/arrow-flight/arrow-flight-server && just lint-rust-rustfmt-fix
-    cd data-transport/dust-dds/dust-dds-publisher && just lint-rust-rustfmt-fix
-    cd data-transport/dust-dds/dust-dds-subscriber && just lint-rust-rustfmt-fix
-    cd data-visualization/iads/iads-rtstation/iads-data-producer && just lint-rust-rustfmt-fix
-    cd data-visualization/iads/iads-rtstation/zeromq-iads-bridge && just lint-rust-rustfmt-fix
+    cd multimodal-data-platform/data-processing/convert-robot-data-to-lance/recording-lance && just lint-rust-rustfmt-fix
+    cd multimodal-data-platform/data-processing/kafka/kafka-client/kafka-rust/proto-consumer && just lint-rust-rustfmt-fix
+    cd multimodal-data-platform/data-processing/kafka/kafka-client/kafka-rust/proto-consumer && just lint-rust-rustfmt-fix
+    cd multimodal-data-platform/data-processing/kafka/kafka-client/kafka-rust/proto-producer && just lint-rust-rustfmt-fix
+    cd multimodal-data-platform/data-processing/kafka/kafka-client/kafka-rust/udp-kafka-bridge && just lint-rust-rustfmt-fix
+    cd multimodal-data-platform/data-processing/kafka/kafka-client/kafka-rust/zeromq-kafka-bridge && just lint-rust-rustfmt-fix
+    cd multimodal-data-platform/data-processing/nats/audio-stream/audio-stream-publisher && just lint-rust-rustfmt-fix
+    cd multimodal-data-platform/data-processing/nats/audio-stream/audio-stream-transcriber && just lint-rust-rustfmt-fix
+    cd multimodal-data-platform/data-processing/nats/audio-stream/nats-postgres-bridge && just lint-rust-rustfmt-fix
+    cd multimodal-data-platform/data-processing/pulsar/audio-stream/audio-stream-publisher && just lint-rust-rustfmt-fix
+    cd multimodal-data-platform/data-processing/pulsar/audio-stream/audio-stream-transcriber && just lint-rust-rustfmt-fix
+    cd multimodal-data-platform/data-processing/pulsar/audio-stream/grpc-server && just lint-rust-rustfmt-fix
+    cd multimodal-data-platform/data-processing/pulsar/audio-stream/pulsar-livekit-bridge && just lint-rust-rustfmt-fix
+    cd multimodal-data-platform/data-processing/pulsar/sticky-telemetry-stream/sticky-telemetry-stream-mqtt-publisher && just lint-rust-rustfmt-fix
+    cd multimodal-data-platform/data-transport/arrow-flight/arrow-flight-server && just lint-rust-rustfmt-fix
+    cd multimodal-data-platform/data-transport/dust-dds/dust-dds-publisher && just lint-rust-rustfmt-fix
+    cd multimodal-data-platform/data-transport/dust-dds/dust-dds-subscriber && just lint-rust-rustfmt-fix
+    cd multimodal-data-platform/data-visualization/iads/iads-rtstation/iads-data-producer && just lint-rust-rustfmt-fix
+    cd multimodal-data-platform/data-visualization/iads/iads-rtstation/zeromq-iads-bridge && just lint-rust-rustfmt-fix
     cd embedded-system/embassy-stm32 && just lint-rust-rustfmt-fix
     cd network/udp/udp-receiver && just lint-rust-rustfmt-fix
     cd network/udp/udp-sender && just lint-rust-rustfmt-fix
@@ -365,29 +365,29 @@ lint-rust-rustfmt-fix:
 
 lint-rust-clippy:
     cd agent/model-context-protocol && just lint-rust-clippy
-    cd data-orchestration/argo-workflows/cycle-counter && just lint-rust-clippy
+    cd multimodal-data-platform/data-orchestration/argo-workflows/cycle-counter && just lint-rust-clippy
     cd api/api-rust && just lint-rust-clippy
     cd api/foreign-function-interface/ffi-rust-calculator && just lint-rust-clippy
     cd audio/inverse-text-normalization/hm-text-processing-rs && just lint-rust-clippy
-    cd data-processing/convert-robot-data-to-lance/recording-lance && just lint-rust-clippy
-    cd data-processing/kafka/kafka-client/kafka-rust/proto-consumer && just lint-rust-clippy
-    cd data-processing/kafka/kafka-client/kafka-rust/proto-consumer && just lint-rust-clippy
-    cd data-processing/kafka/kafka-client/kafka-rust/proto-producer && just lint-rust-clippy
-    cd data-processing/kafka/kafka-client/kafka-rust/udp-kafka-bridge && just lint-rust-clippy
-    cd data-processing/kafka/kafka-client/kafka-rust/zeromq-kafka-bridge && just lint-rust-clippy
-    cd data-processing/nats/audio-stream/audio-stream-publisher && just lint-rust-clippy
-    cd data-processing/nats/audio-stream/audio-stream-transcriber && just lint-rust-clippy
-    cd data-processing/nats/audio-stream/nats-postgres-bridge && just lint-rust-clippy
-    cd data-processing/pulsar/audio-stream/audio-stream-publisher && just lint-rust-clippy
-    cd data-processing/pulsar/audio-stream/audio-stream-transcriber && just lint-rust-clippy
-    cd data-processing/pulsar/audio-stream/grpc-server && just lint-rust-clippy
-    cd data-processing/pulsar/audio-stream/pulsar-livekit-bridge && just lint-rust-clippy
-    cd data-processing/pulsar/sticky-telemetry-stream/sticky-telemetry-stream-mqtt-publisher && just lint-rust-clippy
-    cd data-transport/arrow-flight/arrow-flight-server && just lint-rust-clippy
-    cd data-transport/dust-dds/dust-dds-publisher && just lint-rust-clippy
-    cd data-transport/dust-dds/dust-dds-subscriber && just lint-rust-clippy
-    cd data-visualization/iads/iads-rtstation/iads-data-producer && just lint-rust-clippy
-    cd data-visualization/iads/iads-rtstation/zeromq-iads-bridge && just lint-rust-clippy
+    cd multimodal-data-platform/data-processing/convert-robot-data-to-lance/recording-lance && just lint-rust-clippy
+    cd multimodal-data-platform/data-processing/kafka/kafka-client/kafka-rust/proto-consumer && just lint-rust-clippy
+    cd multimodal-data-platform/data-processing/kafka/kafka-client/kafka-rust/proto-consumer && just lint-rust-clippy
+    cd multimodal-data-platform/data-processing/kafka/kafka-client/kafka-rust/proto-producer && just lint-rust-clippy
+    cd multimodal-data-platform/data-processing/kafka/kafka-client/kafka-rust/udp-kafka-bridge && just lint-rust-clippy
+    cd multimodal-data-platform/data-processing/kafka/kafka-client/kafka-rust/zeromq-kafka-bridge && just lint-rust-clippy
+    cd multimodal-data-platform/data-processing/nats/audio-stream/audio-stream-publisher && just lint-rust-clippy
+    cd multimodal-data-platform/data-processing/nats/audio-stream/audio-stream-transcriber && just lint-rust-clippy
+    cd multimodal-data-platform/data-processing/nats/audio-stream/nats-postgres-bridge && just lint-rust-clippy
+    cd multimodal-data-platform/data-processing/pulsar/audio-stream/audio-stream-publisher && just lint-rust-clippy
+    cd multimodal-data-platform/data-processing/pulsar/audio-stream/audio-stream-transcriber && just lint-rust-clippy
+    cd multimodal-data-platform/data-processing/pulsar/audio-stream/grpc-server && just lint-rust-clippy
+    cd multimodal-data-platform/data-processing/pulsar/audio-stream/pulsar-livekit-bridge && just lint-rust-clippy
+    cd multimodal-data-platform/data-processing/pulsar/sticky-telemetry-stream/sticky-telemetry-stream-mqtt-publisher && just lint-rust-clippy
+    cd multimodal-data-platform/data-transport/arrow-flight/arrow-flight-server && just lint-rust-clippy
+    cd multimodal-data-platform/data-transport/dust-dds/dust-dds-publisher && just lint-rust-clippy
+    cd multimodal-data-platform/data-transport/dust-dds/dust-dds-subscriber && just lint-rust-clippy
+    cd multimodal-data-platform/data-visualization/iads/iads-rtstation/iads-data-producer && just lint-rust-clippy
+    cd multimodal-data-platform/data-visualization/iads/iads-rtstation/zeromq-iads-bridge && just lint-rust-clippy
     cd embedded-system/embassy-stm32 && just lint-rust-clippy
     cd network/udp/udp-receiver && just lint-rust-clippy
     cd network/udp/udp-sender && just lint-rust-clippy
@@ -398,29 +398,29 @@ lint-rust-clippy:
 
 lint-rust-clippy-fix:
     cd agent/model-context-protocol && just lint-rust-clippy-fix
-    cd data-orchestration/argo-workflows/cycle-counter && just lint-rust-clippy-fix
+    cd multimodal-data-platform/data-orchestration/argo-workflows/cycle-counter && just lint-rust-clippy-fix
     cd api/api-rust && just lint-rust-clippy-fix
     cd api/foreign-function-interface/ffi-rust-calculator && just lint-rust-clippy-fix
     cd audio/inverse-text-normalization/hm-text-processing-rs && just lint-rust-clippy-fix
-    cd data-processing/convert-robot-data-to-lance/recording-lance && just lint-rust-clippy-fix
-    cd data-processing/kafka/kafka-client/kafka-rust/proto-consumer && just lint-rust-clippy-fix
-    cd data-processing/kafka/kafka-client/kafka-rust/proto-consumer && just lint-rust-clippy-fix
-    cd data-processing/kafka/kafka-client/kafka-rust/proto-producer && just lint-rust-clippy-fix
-    cd data-processing/kafka/kafka-client/kafka-rust/udp-kafka-bridge && just lint-rust-clippy-fix
-    cd data-processing/kafka/kafka-client/kafka-rust/zeromq-kafka-bridge && just lint-rust-clippy-fix
-    cd data-processing/nats/audio-stream/audio-stream-publisher && just lint-rust-clippy-fix
-    cd data-processing/nats/audio-stream/audio-stream-transcriber && just lint-rust-clippy-fix
-    cd data-processing/nats/audio-stream/nats-postgres-bridge && just lint-rust-clippy-fix
-    cd data-processing/pulsar/audio-stream/audio-stream-publisher && just lint-rust-clippy-fix
-    cd data-processing/pulsar/audio-stream/audio-stream-transcriber && just lint-rust-clippy-fix
-    cd data-processing/pulsar/audio-stream/grpc-server && just lint-rust-clippy-fix
-    cd data-processing/pulsar/audio-stream/pulsar-livekit-bridge && just lint-rust-clippy-fix
-    cd data-processing/pulsar/sticky-telemetry-stream/sticky-telemetry-stream-mqtt-publisher && just lint-rust-clippy-fix
-    cd data-transport/arrow-flight/arrow-flight-server && just lint-rust-clippy-fix
-    cd data-transport/dust-dds/dust-dds-publisher && just lint-rust-clippy-fix
-    cd data-transport/dust-dds/dust-dds-subscriber && just lint-rust-clippy-fix
-    cd data-visualization/iads/iads-rtstation/iads-data-producer && just lint-rust-clippy-fix
-    cd data-visualization/iads/iads-rtstation/zeromq-iads-bridge && just lint-rust-clippy-fix
+    cd multimodal-data-platform/data-processing/convert-robot-data-to-lance/recording-lance && just lint-rust-clippy-fix
+    cd multimodal-data-platform/data-processing/kafka/kafka-client/kafka-rust/proto-consumer && just lint-rust-clippy-fix
+    cd multimodal-data-platform/data-processing/kafka/kafka-client/kafka-rust/proto-consumer && just lint-rust-clippy-fix
+    cd multimodal-data-platform/data-processing/kafka/kafka-client/kafka-rust/proto-producer && just lint-rust-clippy-fix
+    cd multimodal-data-platform/data-processing/kafka/kafka-client/kafka-rust/udp-kafka-bridge && just lint-rust-clippy-fix
+    cd multimodal-data-platform/data-processing/kafka/kafka-client/kafka-rust/zeromq-kafka-bridge && just lint-rust-clippy-fix
+    cd multimodal-data-platform/data-processing/nats/audio-stream/audio-stream-publisher && just lint-rust-clippy-fix
+    cd multimodal-data-platform/data-processing/nats/audio-stream/audio-stream-transcriber && just lint-rust-clippy-fix
+    cd multimodal-data-platform/data-processing/nats/audio-stream/nats-postgres-bridge && just lint-rust-clippy-fix
+    cd multimodal-data-platform/data-processing/pulsar/audio-stream/audio-stream-publisher && just lint-rust-clippy-fix
+    cd multimodal-data-platform/data-processing/pulsar/audio-stream/audio-stream-transcriber && just lint-rust-clippy-fix
+    cd multimodal-data-platform/data-processing/pulsar/audio-stream/grpc-server && just lint-rust-clippy-fix
+    cd multimodal-data-platform/data-processing/pulsar/audio-stream/pulsar-livekit-bridge && just lint-rust-clippy-fix
+    cd multimodal-data-platform/data-processing/pulsar/sticky-telemetry-stream/sticky-telemetry-stream-mqtt-publisher && just lint-rust-clippy-fix
+    cd multimodal-data-platform/data-transport/arrow-flight/arrow-flight-server && just lint-rust-clippy-fix
+    cd multimodal-data-platform/data-transport/dust-dds/dust-dds-publisher && just lint-rust-clippy-fix
+    cd multimodal-data-platform/data-transport/dust-dds/dust-dds-subscriber && just lint-rust-clippy-fix
+    cd multimodal-data-platform/data-visualization/iads/iads-rtstation/iads-data-producer && just lint-rust-clippy-fix
+    cd multimodal-data-platform/data-visualization/iads/iads-rtstation/zeromq-iads-bridge && just lint-rust-clippy-fix
     cd embedded-system/embassy-stm32 && just lint-rust-clippy-fix
     cd network/udp/udp-receiver && just lint-rust-clippy-fix
     cd network/udp/udp-sender && just lint-rust-clippy-fix
@@ -430,12 +430,12 @@ lint-rust-clippy-fix:
     cd wireless/software-defined-radio/radio-streamer && just lint-rust-clippy-fix
 
 lint-scala:
-    cd data-processing/spark/applications/find-retired-people-scala && just lint-scala
-    cd data-processing/spark/applications/ingest-from-s3-to-kafka && just lint-scala
+    cd multimodal-data-platform/data-processing/spark/applications/find-retired-people-scala && just lint-scala
+    cd multimodal-data-platform/data-processing/spark/applications/ingest-from-s3-to-kafka && just lint-scala
 
 lint-scala-fix:
-    cd data-processing/spark/applications/find-retired-people-scala && just lint-scala-fix
-    cd data-processing/spark/applications/ingest-from-s3-to-kafka && just lint-scala-fix
+    cd multimodal-data-platform/data-processing/spark/applications/find-retired-people-scala && just lint-scala-fix
+    cd multimodal-data-platform/data-processing/spark/applications/ingest-from-s3-to-kafka && just lint-scala-fix
 
 lint-shell:
     shellcheck --rcfile=.config/shellcheckrc $(git ls-files '**/*.sh')
@@ -450,39 +450,39 @@ lint-sql:
     uv run poe lint-sql --dialect=athena cloud-platform/aws/amazon-athena/queries
     uv run poe lint-sql --dialect=bigquery cloud-platform/google-cloud/bigquery/bigquery-ml/detect_sales_anomalies
     uv run poe lint-sql --dialect=bigquery cloud-platform/google-cloud/bigquery/bigquery-ml/predict_taxi_fare
-    uv run poe lint-sql --dialect=clickhouse data-storage/clickhouse/cpu_metrics
+    uv run poe lint-sql --dialect=clickhouse multimodal-data-platform/data-storage/clickhouse/cpu_metrics
     uv run poe lint-sql --dialect=postgres api/api-rust/migrations
     uv run poe lint-sql --dialect=postgres api/hasura-graphql-engine/migrations
     uv run poe lint-sql --dialect=postgres api/hasura-graphql-engine/seeds
-    uv run poe lint-sql --dialect=postgres data-ingestion/airbyte/sources/postgres/production-iot
-    uv run poe lint-sql --dialect=postgres data-storage/pgbackrest/sql
-    uv run poe lint-sql --dialect=postgres data-storage/timescaledb/dummy_iot/migrations
-    uv run poe lint-sql --dialect=postgres data-storage/timescaledb/motor/migrations
+    uv run poe lint-sql --dialect=postgres multimodal-data-platform/data-ingestion/airbyte/sources/postgres/production-iot
+    uv run poe lint-sql --dialect=postgres multimodal-data-platform/data-storage/pgbackrest/sql
+    uv run poe lint-sql --dialect=postgres multimodal-data-platform/data-storage/timescaledb/dummy_iot/migrations
+    uv run poe lint-sql --dialect=postgres multimodal-data-platform/data-storage/timescaledb/motor/migrations
     uv run poe lint-sql --dialect=postgres kubernetes/data/postgres/opa_db/migrations
-    uv run poe lint-sql --dialect=snowflake data-storage/snowflake/queries
-    uv run poe lint-sql --dialect=sparksql data-storage/delta-lake/queries
-    uv run poe lint-sql --dialect=sqlite data-storage/sqlite/queries
-    uv run poe lint-sql --dialect=trino data-processing/trino/queries
-    uv run poe lint-sql --dialect=tsql data-storage/microsoft-sql-server/queries
+    uv run poe lint-sql --dialect=snowflake multimodal-data-platform/data-storage/snowflake/queries
+    uv run poe lint-sql --dialect=sparksql multimodal-data-platform/data-storage/delta-lake/queries
+    uv run poe lint-sql --dialect=sqlite multimodal-data-platform/data-storage/sqlite/queries
+    uv run poe lint-sql --dialect=trino multimodal-data-platform/data-processing/trino/queries
+    uv run poe lint-sql --dialect=tsql multimodal-data-platform/data-storage/microsoft-sql-server/queries
 
 lint-sql-fix:
     uv run poe lint-sql-fix --dialect=athena cloud-platform/aws/amazon-athena/queries
     uv run poe lint-sql-fix --dialect=bigquery cloud-platform/google-cloud/bigquery/bigquery-ml/detect_sales_anomalies
     uv run poe lint-sql-fix --dialect=bigquery cloud-platform/google-cloud/bigquery/bigquery-ml/predict_taxi_fare
-    uv run poe lint-sql-fix --dialect=clickhouse data-storage/clickhouse/cpu_metrics
+    uv run poe lint-sql-fix --dialect=clickhouse multimodal-data-platform/data-storage/clickhouse/cpu_metrics
     uv run poe lint-sql-fix --dialect=postgres api/api-rust/migrations
     uv run poe lint-sql-fix --dialect=postgres api/hasura-graphql-engine/migrations
     uv run poe lint-sql-fix --dialect=postgres api/hasura-graphql-engine/seeds
-    uv run poe lint-sql-fix --dialect=postgres data-ingestion/airbyte/sources/postgres/production-iot
-    uv run poe lint-sql-fix --dialect=postgres data-storage/pgbackrest/sql
-    uv run poe lint-sql-fix --dialect=postgres data-storage/timescaledb/dummy_iot/migrations
-    uv run poe lint-sql-fix --dialect=postgres data-storage/timescaledb/motor/migrations
+    uv run poe lint-sql-fix --dialect=postgres multimodal-data-platform/data-ingestion/airbyte/sources/postgres/production-iot
+    uv run poe lint-sql-fix --dialect=postgres multimodal-data-platform/data-storage/pgbackrest/sql
+    uv run poe lint-sql-fix --dialect=postgres multimodal-data-platform/data-storage/timescaledb/dummy_iot/migrations
+    uv run poe lint-sql-fix --dialect=postgres multimodal-data-platform/data-storage/timescaledb/motor/migrations
     uv run poe lint-sql-fix --dialect=postgres kubernetes/data/postgres/opa_db/migrations
-    uv run poe lint-sql-fix --dialect=snowflake data-storage/snowflake/queries
-    uv run poe lint-sql-fix --dialect=sparksql data-storage/delta-lake/queries
-    uv run poe lint-sql-fix --dialect=sqlite data-storage/sqlite/queries
-    uv run poe lint-sql-fix --dialect=trino data-processing/trino/queries
-    uv run poe lint-sql-fix --dialect=tsql data-storage/microsoft-sql-server/queries
+    uv run poe lint-sql-fix --dialect=snowflake multimodal-data-platform/data-storage/snowflake/queries
+    uv run poe lint-sql-fix --dialect=sparksql multimodal-data-platform/data-storage/delta-lake/queries
+    uv run poe lint-sql-fix --dialect=sqlite multimodal-data-platform/data-storage/sqlite/queries
+    uv run poe lint-sql-fix --dialect=trino multimodal-data-platform/data-processing/trino/queries
+    uv run poe lint-sql-fix --dialect=tsql multimodal-data-platform/data-storage/microsoft-sql-server/queries
 
 lint-opentofu:
     tofu fmt -recursive -check
@@ -596,78 +596,6 @@ static-type-check-python:
     uv run poe static-type-check-python --project=computer-vision/supervision/detect-objects
     uv run poe static-type-check-python --project=computer-vision/vision-transformer/dinov3
     uv run poe static-type-check-python --project=convolutional-neural-network
-    uv run poe static-type-check-python --project=data-analytics/cudf/analyze-transactions
-    uv run poe static-type-check-python --project=data-analytics/daft/analyze-transactions
-    uv run poe static-type-check-python --project=data-analytics/hm-cupy
-    uv run poe static-type-check-python --project=data-analytics/hm-geopandas
-    uv run poe static-type-check-python --project=data-analytics/hm-marimo
-    uv run poe static-type-check-python --project=data-analytics/hm-narwhals
-    uv run poe static-type-check-python --project=data-analytics/hm-numba
-    uv run poe static-type-check-python --project=data-analytics/pandas/analyze-transactions
-    uv run poe static-type-check-python --project=data-analytics/polars/analyze-transactions-cpu
-    uv run poe static-type-check-python --project=data-analytics/polars/analyze-transactions-gpu
-    uv run poe static-type-check-python --project=data-crawling/hm-crawl4ai
-    uv run poe static-type-check-python --project=data-crawling/hm-firecrawl
-    uv run poe static-type-check-python --project=data-extraction/hm-docling
-    uv run poe static-type-check-python --project=data-extraction/hm-mineru
-    uv run poe static-type-check-python --project=data-extraction/hm-olmocr
-    uv run poe static-type-check-python --project=data-orchestration/argo-workflows/digit-classifier
-    uv run poe static-type-check-python --project=data-orchestration/argo-workflows/flight-inspector
-    uv run poe static-type-check-python --project=data-orchestration/hm-airflow
-    uv run poe static-type-check-python --project=data-orchestration/hm-dbos
-    uv run poe static-type-check-python --project=data-orchestration/hm-prefect/workflows/calculate
-    uv run poe static-type-check-python --project=data-orchestration/hm-prefect/workflows/daft-analysis
-    uv run poe static-type-check-python --project=data-orchestration/hm-prefect/workflows/greet
-    uv run poe static-type-check-python --project=data-orchestration/hm-prefect/workflows/ingest-parquet-to-iceberg
-    uv run poe static-type-check-python --project=data-processing/cocoindex/flows/embed-markdown-to-postgres
-    uv run poe static-type-check-python --project=data-processing/convert-robot-data-to-lance/convert-lerobot-to-lance
-    uv run poe static-type-check-python --project=data-processing/convert-robot-data-to-lance/convert-mcap-to-lance
-    uv run poe static-type-check-python --project=data-processing/convert-robot-data-to-lance/convert-rrd-to-lance
-    uv run poe static-type-check-python --project=data-processing/convert-robot-data-to-lance/recording-lance
-    uv run poe static-type-check-python --project=data-processing/pathway/pipelines/aggregate-hourly-events
-    uv run poe static-type-check-python --project=data-processing/spark/applications/analyze-coffee-customers
-    uv run poe static-type-check-python --project=data-processing/spark/applications/find-retired-people-python
-    uv run poe static-type-check-python --project=data-processing/spark/applications/find-taxi-top-routes
-    uv run poe static-type-check-python --project=data-processing/spark/applications/find-taxi-top-routes-sql
-    uv run poe static-type-check-python --project=data-processing/spark/applications/recommend-movies
-    uv run poe static-type-check-python --project=data-processing/ingest-flac-to-parquet
-    uv run poe static-type-check-python --project=data-processing/kafka/kafka-client/sticky-telemetry-stream/sticky-telemetry-stream-publisher
-    uv run poe static-type-check-python --project=data-processing/kafka/kafka-client/sticky-telemetry-stream/sticky-telemetry-stream-subscriber
-    uv run poe static-type-check-python --project=data-processing/nats/sticky-telemetry-stream/sticky-telemetry-stream-publisher
-    uv run poe static-type-check-python --project=data-processing/nats/sticky-telemetry-stream/sticky-telemetry-stream-subscriber
-    uv run poe static-type-check-python --project=data-processing/nats/telemetry-stream/telemetry-stream-publisher
-    uv run poe static-type-check-python --project=data-processing/nats/telemetry-stream/telemetry-stream-subscriber
-    uv run poe static-type-check-python --project=data-processing/pulsar/audio-stream/audio-stream-flink-compute
-    uv run poe static-type-check-python --project=data-processing/pulsar/sticky-telemetry-stream/sticky-telemetry-stream-flink-compute
-    uv run poe static-type-check-python --project=data-processing/pulsar/sticky-telemetry-stream/sticky-telemetry-stream-integration-test
-    uv run poe static-type-check-python --project=data-processing/pulsar/sticky-telemetry-stream/sticky-telemetry-stream-pulsar-publisher
-    uv run poe static-type-check-python --project=data-processing/pulsar/sticky-telemetry-stream/sticky-telemetry-stream-subscriber
-    uv run poe static-type-check-python --project=data-processing/pulsar/sticky-telemetry-stream/sticky-telemetry-stream-validate-function
-    uv run poe static-type-check-python --project=data-processing/spark/applications/spark-connect
-    uv run poe static-type-check-python --project=data-storage/delta-lake/read-delta-lake-by-amazon-athena
-    uv run poe static-type-check-python --project=data-storage/delta-lake/read-delta-lake-by-trino
-    uv run poe static-type-check-python --project=data-storage/delta-lake/write-to-delta-lake
-    uv run poe static-type-check-python --project=data-storage/duckdb/query-duckdb
-    uv run poe static-type-check-python --project=data-storage/duckdb/query-lance
-    uv run poe static-type-check-python --project=data-storage/duckdb/query-parquet
-    uv run poe static-type-check-python --project=data-storage/duckdb/query-protobuf
-    uv run poe static-type-check-python --project=data-storage/hdf5
-    uv run poe static-type-check-python --project=data-storage/hm-lancedb
-    uv run poe static-type-check-python --project=data-storage/hm-protobuf
-    uv run poe static-type-check-python --project=data-storage/hm-vortex
-    uv run poe static-type-check-python --project=data-storage/hm-zipnn
-    uv run poe static-type-check-python --project=data-storage/lance
-    uv run poe static-type-check-python --project=data-storage/turso
-    uv run poe static-type-check-python --project=data-transport/arrow-flight/arrow-flight-client
-    uv run poe static-type-check-python --project=data-visualization/dash/csv-visualizer
-    uv run poe static-type-check-python --project=data-visualization/dash/parquet-visualizer
-    uv run poe static-type-check-python --project=data-visualization/grafana/hm-dashboard
-    uv run poe static-type-check-python --project=data-visualization/hm-pygwalker
-    uv run poe static-type-check-python --project=data-visualization/plotly/heatmap
-    uv run poe static-type-check-python --project=data-visualization/streamlit/applications/live-line-chart
-    uv run poe static-type-check-python --project=data-visualization/iads/iads-data-manager/iads-config-reader
-    uv run poe static-type-check-python --project=data-visualization/iads/iads-data-manager/iads-data-reader
-    uv run poe static-type-check-python --project=data-visualization/streamlit/applications/map
     uv run poe static-type-check-python --project=embedded-system/decode-can-blf-data
     uv run poe static-type-check-python --project=embedded-system/decode-can-mf4-data
     uv run poe static-type-check-python --project=embedded-system/decode-can-trc-data
@@ -737,6 +665,78 @@ static-type-check-python:
     uv run poe static-type-check-python --project=machine-learning/nvidia-dali
     uv run poe static-type-check-python --project=machine-learning/nvidia-triton-inference-server/amazon-sagemaker-triton-resnet-50/deploy
     uv run poe static-type-check-python --project=machine-learning/nvidia-triton-inference-server/amazon-sagemaker-triton-resnet-50/infer
+    uv run poe static-type-check-python --project=multimodal-data-platform/data-analytics/cudf/analyze-transactions
+    uv run poe static-type-check-python --project=multimodal-data-platform/data-analytics/daft/analyze-transactions
+    uv run poe static-type-check-python --project=multimodal-data-platform/data-analytics/hm-cupy
+    uv run poe static-type-check-python --project=multimodal-data-platform/data-analytics/hm-geopandas
+    uv run poe static-type-check-python --project=multimodal-data-platform/data-analytics/hm-marimo
+    uv run poe static-type-check-python --project=multimodal-data-platform/data-analytics/hm-narwhals
+    uv run poe static-type-check-python --project=multimodal-data-platform/data-analytics/hm-numba
+    uv run poe static-type-check-python --project=multimodal-data-platform/data-analytics/pandas/analyze-transactions
+    uv run poe static-type-check-python --project=multimodal-data-platform/data-analytics/polars/analyze-transactions-cpu
+    uv run poe static-type-check-python --project=multimodal-data-platform/data-analytics/polars/analyze-transactions-gpu
+    uv run poe static-type-check-python --project=multimodal-data-platform/data-crawling/hm-crawl4ai
+    uv run poe static-type-check-python --project=multimodal-data-platform/data-crawling/hm-firecrawl
+    uv run poe static-type-check-python --project=multimodal-data-platform/data-extraction/hm-docling
+    uv run poe static-type-check-python --project=multimodal-data-platform/data-extraction/hm-mineru
+    uv run poe static-type-check-python --project=multimodal-data-platform/data-extraction/hm-olmocr
+    uv run poe static-type-check-python --project=multimodal-data-platform/data-orchestration/argo-workflows/digit-classifier
+    uv run poe static-type-check-python --project=multimodal-data-platform/data-orchestration/argo-workflows/flight-inspector
+    uv run poe static-type-check-python --project=multimodal-data-platform/data-orchestration/hm-airflow
+    uv run poe static-type-check-python --project=multimodal-data-platform/data-orchestration/hm-dbos
+    uv run poe static-type-check-python --project=multimodal-data-platform/data-orchestration/hm-prefect/workflows/calculate
+    uv run poe static-type-check-python --project=multimodal-data-platform/data-orchestration/hm-prefect/workflows/daft-analysis
+    uv run poe static-type-check-python --project=multimodal-data-platform/data-orchestration/hm-prefect/workflows/greet
+    uv run poe static-type-check-python --project=multimodal-data-platform/data-orchestration/hm-prefect/workflows/ingest-parquet-to-iceberg
+    uv run poe static-type-check-python --project=multimodal-data-platform/data-processing/cocoindex/flows/embed-markdown-to-postgres
+    uv run poe static-type-check-python --project=multimodal-data-platform/data-processing/convert-robot-data-to-lance/convert-lerobot-to-lance
+    uv run poe static-type-check-python --project=multimodal-data-platform/data-processing/convert-robot-data-to-lance/convert-mcap-to-lance
+    uv run poe static-type-check-python --project=multimodal-data-platform/data-processing/convert-robot-data-to-lance/convert-rrd-to-lance
+    uv run poe static-type-check-python --project=multimodal-data-platform/data-processing/convert-robot-data-to-lance/recording-lance
+    uv run poe static-type-check-python --project=multimodal-data-platform/data-processing/pathway/pipelines/aggregate-hourly-events
+    uv run poe static-type-check-python --project=multimodal-data-platform/data-processing/spark/applications/analyze-coffee-customers
+    uv run poe static-type-check-python --project=multimodal-data-platform/data-processing/spark/applications/find-retired-people-python
+    uv run poe static-type-check-python --project=multimodal-data-platform/data-processing/spark/applications/find-taxi-top-routes
+    uv run poe static-type-check-python --project=multimodal-data-platform/data-processing/spark/applications/find-taxi-top-routes-sql
+    uv run poe static-type-check-python --project=multimodal-data-platform/data-processing/spark/applications/recommend-movies
+    uv run poe static-type-check-python --project=multimodal-data-platform/data-processing/ingest-flac-to-parquet
+    uv run poe static-type-check-python --project=multimodal-data-platform/data-processing/kafka/kafka-client/sticky-telemetry-stream/sticky-telemetry-stream-publisher
+    uv run poe static-type-check-python --project=multimodal-data-platform/data-processing/kafka/kafka-client/sticky-telemetry-stream/sticky-telemetry-stream-subscriber
+    uv run poe static-type-check-python --project=multimodal-data-platform/data-processing/nats/sticky-telemetry-stream/sticky-telemetry-stream-publisher
+    uv run poe static-type-check-python --project=multimodal-data-platform/data-processing/nats/sticky-telemetry-stream/sticky-telemetry-stream-subscriber
+    uv run poe static-type-check-python --project=multimodal-data-platform/data-processing/nats/telemetry-stream/telemetry-stream-publisher
+    uv run poe static-type-check-python --project=multimodal-data-platform/data-processing/nats/telemetry-stream/telemetry-stream-subscriber
+    uv run poe static-type-check-python --project=multimodal-data-platform/data-processing/pulsar/audio-stream/audio-stream-flink-compute
+    uv run poe static-type-check-python --project=multimodal-data-platform/data-processing/pulsar/sticky-telemetry-stream/sticky-telemetry-stream-flink-compute
+    uv run poe static-type-check-python --project=multimodal-data-platform/data-processing/pulsar/sticky-telemetry-stream/sticky-telemetry-stream-integration-test
+    uv run poe static-type-check-python --project=multimodal-data-platform/data-processing/pulsar/sticky-telemetry-stream/sticky-telemetry-stream-pulsar-publisher
+    uv run poe static-type-check-python --project=multimodal-data-platform/data-processing/pulsar/sticky-telemetry-stream/sticky-telemetry-stream-subscriber
+    uv run poe static-type-check-python --project=multimodal-data-platform/data-processing/pulsar/sticky-telemetry-stream/sticky-telemetry-stream-validate-function
+    uv run poe static-type-check-python --project=multimodal-data-platform/data-processing/spark/applications/spark-connect
+    uv run poe static-type-check-python --project=multimodal-data-platform/data-storage/delta-lake/read-delta-lake-by-amazon-athena
+    uv run poe static-type-check-python --project=multimodal-data-platform/data-storage/delta-lake/read-delta-lake-by-trino
+    uv run poe static-type-check-python --project=multimodal-data-platform/data-storage/delta-lake/write-to-delta-lake
+    uv run poe static-type-check-python --project=multimodal-data-platform/data-storage/duckdb/query-duckdb
+    uv run poe static-type-check-python --project=multimodal-data-platform/data-storage/duckdb/query-lance
+    uv run poe static-type-check-python --project=multimodal-data-platform/data-storage/duckdb/query-parquet
+    uv run poe static-type-check-python --project=multimodal-data-platform/data-storage/duckdb/query-protobuf
+    uv run poe static-type-check-python --project=multimodal-data-platform/data-storage/hdf5
+    uv run poe static-type-check-python --project=multimodal-data-platform/data-storage/hm-lancedb
+    uv run poe static-type-check-python --project=multimodal-data-platform/data-storage/hm-protobuf
+    uv run poe static-type-check-python --project=multimodal-data-platform/data-storage/hm-vortex
+    uv run poe static-type-check-python --project=multimodal-data-platform/data-storage/hm-zipnn
+    uv run poe static-type-check-python --project=multimodal-data-platform/data-storage/lance
+    uv run poe static-type-check-python --project=multimodal-data-platform/data-storage/turso
+    uv run poe static-type-check-python --project=multimodal-data-platform/data-transport/arrow-flight/arrow-flight-client
+    uv run poe static-type-check-python --project=multimodal-data-platform/data-visualization/dash/csv-visualizer
+    uv run poe static-type-check-python --project=multimodal-data-platform/data-visualization/dash/parquet-visualizer
+    uv run poe static-type-check-python --project=multimodal-data-platform/data-visualization/grafana/hm-dashboard
+    uv run poe static-type-check-python --project=multimodal-data-platform/data-visualization/hm-pygwalker
+    uv run poe static-type-check-python --project=multimodal-data-platform/data-visualization/plotly/heatmap
+    uv run poe static-type-check-python --project=multimodal-data-platform/data-visualization/streamlit/applications/live-line-chart
+    uv run poe static-type-check-python --project=multimodal-data-platform/data-visualization/iads/iads-data-manager/iads-config-reader
+    uv run poe static-type-check-python --project=multimodal-data-platform/data-visualization/iads/iads-data-manager/iads-data-reader
+    uv run poe static-type-check-python --project=multimodal-data-platform/data-visualization/streamlit/applications/map
     uv run poe static-type-check-python --project=multimodal-model/vision-language-action-model/alpamayo-1
     uv run poe static-type-check-python --project=multimodal-model/vision-language-action-model/hm-openpi
     uv run poe static-type-check-python --project=multimodal-model/vision-language-action-model/openvla
@@ -773,7 +773,7 @@ static-type-check-python:
 static-type-check-typescript:
     cd api/api-node && just static-type-check-typescript
     cd ethereum && just static-type-check-typescript
-    cd data-visualization/grafana/panel-plugin && just static-type-check-typescript
+    cd multimodal-data-platform/data-visualization/grafana/panel-plugin && just static-type-check-typescript
     cd mobile/mobile-react-native && just static-type-check-typescript
     cd web/app && just static-type-check-typescript
     cd web/playwright && just static-type-check-typescript

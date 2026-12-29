@@ -174,13 +174,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: data-processing/ingest-flac-to-parquet/.python-version
+          python-version-file: multimodal-data-platform/data-processing/ingest-flac-to-parquet/.python-version
       - name: Install dependencies
-        working-directory: data-processing/ingest-flac-to-parquet
+        working-directory: multimodal-data-platform/data-processing/ingest-flac-to-parquet
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: data-processing/ingest-flac-to-parquet
+        working-directory: multimodal-data-platform/data-processing/ingest-flac-to-parquet
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -188,7 +188,7 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: data-processing/ingest-flac-to-parquet
+          directory: multimodal-data-platform/data-processing/ingest-flac-to-parquet
           flags: ${{ github.job }}
 
   convert-lerobot-to-lance-test:
@@ -204,7 +204,7 @@ jobs:
         with:
           cache: true
           cache-save-if: ${{ github.ref == 'refs/heads/main' }}
-          rust-src-dir: data-processing/convert-robot-data-to-lance/recording-lance
+          rust-src-dir: multimodal-data-platform/data-processing/convert-robot-data-to-lance/recording-lance
       - name: Install uv
         uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
@@ -213,13 +213,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: data-processing/convert-robot-data-to-lance/convert-lerobot-to-lance/.python-version
+          python-version-file: multimodal-data-platform/data-processing/convert-robot-data-to-lance/convert-lerobot-to-lance/.python-version
       - name: Install dependencies
-        working-directory: data-processing/convert-robot-data-to-lance/convert-lerobot-to-lance
+        working-directory: multimodal-data-platform/data-processing/convert-robot-data-to-lance/convert-lerobot-to-lance
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: data-processing/convert-robot-data-to-lance/convert-lerobot-to-lance
+        working-directory: multimodal-data-platform/data-processing/convert-robot-data-to-lance/convert-lerobot-to-lance
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -227,7 +227,7 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: data-processing/convert-robot-data-to-lance/convert-lerobot-to-lance
+          directory: multimodal-data-platform/data-processing/convert-robot-data-to-lance/convert-lerobot-to-lance
           flags: ${{ github.job }}
 
   convert-mcap-to-lance-test:
@@ -243,7 +243,7 @@ jobs:
         with:
           cache: true
           cache-save-if: ${{ github.ref == 'refs/heads/main' }}
-          rust-src-dir: data-processing/convert-robot-data-to-lance/recording-lance
+          rust-src-dir: multimodal-data-platform/data-processing/convert-robot-data-to-lance/recording-lance
       - name: Install uv
         uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
@@ -252,13 +252,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: data-processing/convert-robot-data-to-lance/convert-mcap-to-lance/.python-version
+          python-version-file: multimodal-data-platform/data-processing/convert-robot-data-to-lance/convert-mcap-to-lance/.python-version
       - name: Install dependencies
-        working-directory: data-processing/convert-robot-data-to-lance/convert-mcap-to-lance
+        working-directory: multimodal-data-platform/data-processing/convert-robot-data-to-lance/convert-mcap-to-lance
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: data-processing/convert-robot-data-to-lance/convert-mcap-to-lance
+        working-directory: multimodal-data-platform/data-processing/convert-robot-data-to-lance/convert-mcap-to-lance
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -266,7 +266,7 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: data-processing/convert-robot-data-to-lance/convert-mcap-to-lance
+          directory: multimodal-data-platform/data-processing/convert-robot-data-to-lance/convert-mcap-to-lance
           flags: ${{ github.job }}
 
   convert-rrd-to-lance-test:
@@ -282,7 +282,7 @@ jobs:
         with:
           cache: true
           cache-save-if: ${{ github.ref == 'refs/heads/main' }}
-          rust-src-dir: data-processing/convert-robot-data-to-lance/recording-lance
+          rust-src-dir: multimodal-data-platform/data-processing/convert-robot-data-to-lance/recording-lance
       - name: Install uv
         uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
@@ -291,13 +291,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: data-processing/convert-robot-data-to-lance/convert-rrd-to-lance/.python-version
+          python-version-file: multimodal-data-platform/data-processing/convert-robot-data-to-lance/convert-rrd-to-lance/.python-version
       - name: Install dependencies
-        working-directory: data-processing/convert-robot-data-to-lance/convert-rrd-to-lance
+        working-directory: multimodal-data-platform/data-processing/convert-robot-data-to-lance/convert-rrd-to-lance
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: data-processing/convert-robot-data-to-lance/convert-rrd-to-lance
+        working-directory: multimodal-data-platform/data-processing/convert-robot-data-to-lance/convert-rrd-to-lance
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -305,7 +305,7 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: data-processing/convert-robot-data-to-lance/convert-rrd-to-lance
+          directory: multimodal-data-platform/data-processing/convert-robot-data-to-lance/convert-rrd-to-lance
           flags: ${{ github.job }}
 
   cocoindex-embed-markdown-to-postgres-test:
@@ -324,13 +324,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: data-processing/cocoindex/flows/embed-markdown-to-postgres/.python-version
+          python-version-file: multimodal-data-platform/data-processing/cocoindex/flows/embed-markdown-to-postgres/.python-version
       - name: Install dependencies
-        working-directory: data-processing/cocoindex/flows/embed-markdown-to-postgres
+        working-directory: multimodal-data-platform/data-processing/cocoindex/flows/embed-markdown-to-postgres
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: data-processing/cocoindex/flows/embed-markdown-to-postgres
+        working-directory: multimodal-data-platform/data-processing/cocoindex/flows/embed-markdown-to-postgres
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -338,7 +338,7 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: data-processing/cocoindex/flows/embed-markdown-to-postgres
+          directory: multimodal-data-platform/data-processing/cocoindex/flows/embed-markdown-to-postgres
           flags: ${{ github.job }}
 
   pathway-aggregate-hourly-events-test:
@@ -357,13 +357,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: data-processing/pathway/pipelines/aggregate-hourly-events/.python-version
+          python-version-file: multimodal-data-platform/data-processing/pathway/pipelines/aggregate-hourly-events/.python-version
       - name: Install dependencies
-        working-directory: data-processing/pathway/pipelines/aggregate-hourly-events
+        working-directory: multimodal-data-platform/data-processing/pathway/pipelines/aggregate-hourly-events
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: data-processing/pathway/pipelines/aggregate-hourly-events
+        working-directory: multimodal-data-platform/data-processing/pathway/pipelines/aggregate-hourly-events
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -371,7 +371,7 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: data-processing/pathway/pipelines/aggregate-hourly-events
+          directory: multimodal-data-platform/data-processing/pathway/pipelines/aggregate-hourly-events
           flags: ${{ github.job }}
 
   recording-lance-test:
@@ -387,7 +387,7 @@ jobs:
         with:
           cache: true
           cache-save-if: ${{ github.ref == 'refs/heads/main' }}
-          rust-src-dir: data-processing/convert-robot-data-to-lance/recording-lance
+          rust-src-dir: multimodal-data-platform/data-processing/convert-robot-data-to-lance/recording-lance
       - name: Install uv
         uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
@@ -396,23 +396,23 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: data-processing/convert-robot-data-to-lance/recording-lance/.python-version
+          python-version-file: multimodal-data-platform/data-processing/convert-robot-data-to-lance/recording-lance/.python-version
       - name: Install dependencies
-        working-directory: data-processing/convert-robot-data-to-lance/recording-lance
+        working-directory: multimodal-data-platform/data-processing/convert-robot-data-to-lance/recording-lance
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: data-processing/convert-robot-data-to-lance/recording-lance
+        working-directory: multimodal-data-platform/data-processing/convert-robot-data-to-lance/recording-lance
         run: |
           uv run --locked poe test-coverage
       # The contract test: every converter writes a store through the Python writer, and the Rust
       # core reads it back
       - name: Write contract store
-        working-directory: data-processing/convert-robot-data-to-lance/recording-lance
+        working-directory: multimodal-data-platform/data-processing/convert-robot-data-to-lance/recording-lance
         run: |
           scripts/write-contract-store.sh "${RUNNER_TEMP}/contract-store"
       - name: Test Rust
-        working-directory: data-processing/convert-robot-data-to-lance/recording-lance
+        working-directory: multimodal-data-platform/data-processing/convert-robot-data-to-lance/recording-lance
         env:
           RECORDING_LANCE_CONTRACT_STORE: ${{ runner.temp }}/contract-store
         run: |
@@ -422,7 +422,7 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: data-processing/convert-robot-data-to-lance/recording-lance
+          directory: multimodal-data-platform/data-processing/convert-robot-data-to-lance/recording-lance
           flags: ${{ github.job }}
 
   spark-analyze-coffee-customers-test:
@@ -446,13 +446,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: data-processing/spark/applications/analyze-coffee-customers/.python-version
+          python-version-file: multimodal-data-platform/data-processing/spark/applications/analyze-coffee-customers/.python-version
       - name: Install dependencies
-        working-directory: data-processing/spark/applications/analyze-coffee-customers
+        working-directory: multimodal-data-platform/data-processing/spark/applications/analyze-coffee-customers
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: data-processing/spark/applications/analyze-coffee-customers
+        working-directory: multimodal-data-platform/data-processing/spark/applications/analyze-coffee-customers
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -460,7 +460,7 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: data-processing/spark/applications/analyze-coffee-customers
+          directory: multimodal-data-platform/data-processing/spark/applications/analyze-coffee-customers
           flags: ${{ github.job }}
 
   spark-find-retired-people-python-test:
@@ -479,13 +479,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: data-processing/spark/applications/find-retired-people-python/.python-version
+          python-version-file: multimodal-data-platform/data-processing/spark/applications/find-retired-people-python/.python-version
       - name: Install dependencies
-        working-directory: data-processing/spark/applications/find-retired-people-python
+        working-directory: multimodal-data-platform/data-processing/spark/applications/find-retired-people-python
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: data-processing/spark/applications/find-retired-people-python
+        working-directory: multimodal-data-platform/data-processing/spark/applications/find-retired-people-python
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -493,7 +493,7 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: data-processing/spark/applications/find-retired-people-python
+          directory: multimodal-data-platform/data-processing/spark/applications/find-retired-people-python
           flags: ${{ github.job }}
 
   spark-find-retired-people-scala-test:
@@ -509,11 +509,11 @@ jobs:
         with:
           distribution: corretto
           cache: sbt
-          java-version-file: data-processing/spark/applications/find-retired-people-scala/.java-version
+          java-version-file: multimodal-data-platform/data-processing/spark/applications/find-retired-people-scala/.java-version
       - name: Set up sbt
         uses: sbt/setup-sbt@9491e4c02f17d1c7117b88ca1d882a6eb61c1895 # v1.6.1
       - name: Test
-        working-directory: data-processing/spark/applications/find-retired-people-scala
+        working-directory: multimodal-data-platform/data-processing/spark/applications/find-retired-people-scala
         run: |
           sbt test
 
@@ -533,13 +533,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: data-processing/spark/applications/find-taxi-top-routes/.python-version
+          python-version-file: multimodal-data-platform/data-processing/spark/applications/find-taxi-top-routes/.python-version
       - name: Install dependencies
-        working-directory: data-processing/spark/applications/find-taxi-top-routes
+        working-directory: multimodal-data-platform/data-processing/spark/applications/find-taxi-top-routes
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: data-processing/spark/applications/find-taxi-top-routes
+        working-directory: multimodal-data-platform/data-processing/spark/applications/find-taxi-top-routes
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -547,7 +547,7 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: data-processing/spark/applications/find-taxi-top-routes
+          directory: multimodal-data-platform/data-processing/spark/applications/find-taxi-top-routes
           flags: ${{ github.job }}
 
   spark-find-taxi-top-routes-sql-test:
@@ -566,13 +566,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: data-processing/spark/applications/find-taxi-top-routes-sql/.python-version
+          python-version-file: multimodal-data-platform/data-processing/spark/applications/find-taxi-top-routes-sql/.python-version
       - name: Install dependencies
-        working-directory: data-processing/spark/applications/find-taxi-top-routes-sql
+        working-directory: multimodal-data-platform/data-processing/spark/applications/find-taxi-top-routes-sql
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: data-processing/spark/applications/find-taxi-top-routes-sql
+        working-directory: multimodal-data-platform/data-processing/spark/applications/find-taxi-top-routes-sql
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -580,7 +580,7 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: data-processing/spark/applications/find-taxi-top-routes-sql
+          directory: multimodal-data-platform/data-processing/spark/applications/find-taxi-top-routes-sql
           flags: ${{ github.job }}
 
   spark-ingest-from-s3-to-kafka-test:
@@ -596,11 +596,11 @@ jobs:
         with:
           distribution: corretto
           cache: sbt
-          java-version-file: data-processing/spark/applications/ingest-from-s3-to-kafka/.java-version
+          java-version-file: multimodal-data-platform/data-processing/spark/applications/ingest-from-s3-to-kafka/.java-version
       - name: Set up sbt
         uses: sbt/setup-sbt@9491e4c02f17d1c7117b88ca1d882a6eb61c1895 # v1.6.1
       - name: Test
-        working-directory: data-processing/spark/applications/ingest-from-s3-to-kafka
+        working-directory: multimodal-data-platform/data-processing/spark/applications/ingest-from-s3-to-kafka
         run: |
           sbt test
 
@@ -620,13 +620,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: data-processing/spark/applications/recommend-movies/.python-version
+          python-version-file: multimodal-data-platform/data-processing/spark/applications/recommend-movies/.python-version
       - name: Install dependencies
-        working-directory: data-processing/spark/applications/recommend-movies
+        working-directory: multimodal-data-platform/data-processing/spark/applications/recommend-movies
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: data-processing/spark/applications/recommend-movies
+        working-directory: multimodal-data-platform/data-processing/spark/applications/recommend-movies
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -634,7 +634,7 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: data-processing/spark/applications/recommend-movies
+          directory: multimodal-data-platform/data-processing/spark/applications/recommend-movies
           flags: ${{ github.job }}
 
   spark-spark-connect-test:
@@ -653,13 +653,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: data-processing/spark/applications/spark-connect/.python-version
+          python-version-file: multimodal-data-platform/data-processing/spark/applications/spark-connect/.python-version
       - name: Install dependencies
-        working-directory: data-processing/spark/applications/spark-connect
+        working-directory: multimodal-data-platform/data-processing/spark/applications/spark-connect
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: data-processing/spark/applications/spark-connect
+        working-directory: multimodal-data-platform/data-processing/spark/applications/spark-connect
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -667,7 +667,7 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: data-processing/spark/applications/spark-connect
+          directory: multimodal-data-platform/data-processing/spark/applications/spark-connect
           flags: ${{ github.job }}
 
   kafka-sticky-telemetry-stream-publisher-test:
@@ -686,13 +686,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: data-processing/kafka/kafka-client/sticky-telemetry-stream/sticky-telemetry-stream-publisher/.python-version
+          python-version-file: multimodal-data-platform/data-processing/kafka/kafka-client/sticky-telemetry-stream/sticky-telemetry-stream-publisher/.python-version
       - name: Install dependencies
-        working-directory: data-processing/kafka/kafka-client/sticky-telemetry-stream/sticky-telemetry-stream-publisher
+        working-directory: multimodal-data-platform/data-processing/kafka/kafka-client/sticky-telemetry-stream/sticky-telemetry-stream-publisher
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: data-processing/kafka/kafka-client/sticky-telemetry-stream/sticky-telemetry-stream-publisher
+        working-directory: multimodal-data-platform/data-processing/kafka/kafka-client/sticky-telemetry-stream/sticky-telemetry-stream-publisher
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -700,7 +700,7 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: data-processing/kafka/kafka-client/sticky-telemetry-stream/sticky-telemetry-stream-publisher
+          directory: multimodal-data-platform/data-processing/kafka/kafka-client/sticky-telemetry-stream/sticky-telemetry-stream-publisher
           flags: ${{ github.job }}
 
   kafka-sticky-telemetry-stream-subscriber-test:
@@ -719,13 +719,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: data-processing/kafka/kafka-client/sticky-telemetry-stream/sticky-telemetry-stream-subscriber/.python-version
+          python-version-file: multimodal-data-platform/data-processing/kafka/kafka-client/sticky-telemetry-stream/sticky-telemetry-stream-subscriber/.python-version
       - name: Install dependencies
-        working-directory: data-processing/kafka/kafka-client/sticky-telemetry-stream/sticky-telemetry-stream-subscriber
+        working-directory: multimodal-data-platform/data-processing/kafka/kafka-client/sticky-telemetry-stream/sticky-telemetry-stream-subscriber
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: data-processing/kafka/kafka-client/sticky-telemetry-stream/sticky-telemetry-stream-subscriber
+        working-directory: multimodal-data-platform/data-processing/kafka/kafka-client/sticky-telemetry-stream/sticky-telemetry-stream-subscriber
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -733,7 +733,7 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: data-processing/kafka/kafka-client/sticky-telemetry-stream/sticky-telemetry-stream-subscriber
+          directory: multimodal-data-platform/data-processing/kafka/kafka-client/sticky-telemetry-stream/sticky-telemetry-stream-subscriber
           flags: ${{ github.job }}
 
   kafka-rust-proto-consumer-test:
@@ -755,13 +755,13 @@ jobs:
         with:
           cache: true
           cache-save-if: ${{ github.ref == 'refs/heads/main' }}
-          rust-src-dir: data-processing/kafka/kafka-client/kafka-rust/proto-consumer
+          rust-src-dir: multimodal-data-platform/data-processing/kafka/kafka-client/kafka-rust/proto-consumer
       - name: Install dependencies
-        working-directory: data-processing/kafka/kafka-client/kafka-rust/proto-consumer
+        working-directory: multimodal-data-platform/data-processing/kafka/kafka-client/kafka-rust/proto-consumer
         run: |
           cargo build --locked
       - name: Test
-        working-directory: data-processing/kafka/kafka-client/kafka-rust/proto-consumer
+        working-directory: multimodal-data-platform/data-processing/kafka/kafka-client/kafka-rust/proto-consumer
         run: |
           cargo test --all-features
 
@@ -784,13 +784,13 @@ jobs:
         with:
           cache: true
           cache-save-if: ${{ github.ref == 'refs/heads/main' }}
-          rust-src-dir: data-processing/kafka/kafka-client/kafka-rust/proto-producer
+          rust-src-dir: multimodal-data-platform/data-processing/kafka/kafka-client/kafka-rust/proto-producer
       - name: Install dependencies
-        working-directory: data-processing/kafka/kafka-client/kafka-rust/proto-producer
+        working-directory: multimodal-data-platform/data-processing/kafka/kafka-client/kafka-rust/proto-producer
         run: |
           cargo build --locked
       - name: Test
-        working-directory: data-processing/kafka/kafka-client/kafka-rust/proto-producer
+        working-directory: multimodal-data-platform/data-processing/kafka/kafka-client/kafka-rust/proto-producer
         run: |
           cargo test --all-features
 
@@ -813,13 +813,13 @@ jobs:
         with:
           cache: true
           cache-save-if: ${{ github.ref == 'refs/heads/main' }}
-          rust-src-dir: data-processing/kafka/kafka-client/kafka-rust/udp-kafka-bridge
+          rust-src-dir: multimodal-data-platform/data-processing/kafka/kafka-client/kafka-rust/udp-kafka-bridge
       - name: Install dependencies
-        working-directory: data-processing/kafka/kafka-client/kafka-rust/udp-kafka-bridge
+        working-directory: multimodal-data-platform/data-processing/kafka/kafka-client/kafka-rust/udp-kafka-bridge
         run: |
           cargo build --locked
       - name: Test
-        working-directory: data-processing/kafka/kafka-client/kafka-rust/udp-kafka-bridge
+        working-directory: multimodal-data-platform/data-processing/kafka/kafka-client/kafka-rust/udp-kafka-bridge
         run: |
           cargo test --all-features
 
@@ -842,13 +842,13 @@ jobs:
         with:
           cache: true
           cache-save-if: ${{ github.ref == 'refs/heads/main' }}
-          rust-src-dir: data-processing/kafka/kafka-client/kafka-rust/zeromq-kafka-bridge
+          rust-src-dir: multimodal-data-platform/data-processing/kafka/kafka-client/kafka-rust/zeromq-kafka-bridge
       - name: Install dependencies
-        working-directory: data-processing/kafka/kafka-client/kafka-rust/zeromq-kafka-bridge
+        working-directory: multimodal-data-platform/data-processing/kafka/kafka-client/kafka-rust/zeromq-kafka-bridge
         run: |
           cargo build --locked
       - name: Test
-        working-directory: data-processing/kafka/kafka-client/kafka-rust/zeromq-kafka-bridge
+        working-directory: multimodal-data-platform/data-processing/kafka/kafka-client/kafka-rust/zeromq-kafka-bridge
         run: |
           cargo test --all-features
 
@@ -865,7 +865,7 @@ jobs:
         with:
           cache: true
           cache-save-if: ${{ github.ref == 'refs/heads/main' }}
-          rust-src-dir: data-processing/nats/audio-stream/audio-stream-publisher
+          rust-src-dir: multimodal-data-platform/data-processing/nats/audio-stream/audio-stream-publisher
       - name: Install system dependencies
         uses: awalsh128/cache-apt-pkgs-action@e2386ded6683564b40299d8b8e2ecd74275cd899 # v2.1.0
         with:
@@ -873,11 +873,11 @@ jobs:
           packages: capnproto
           version: 2.0
       - name: Install dependencies
-        working-directory: data-processing/nats/audio-stream/audio-stream-publisher
+        working-directory: multimodal-data-platform/data-processing/nats/audio-stream/audio-stream-publisher
         run: |
           cargo build --locked
       - name: Test
-        working-directory: data-processing/nats/audio-stream/audio-stream-publisher
+        working-directory: multimodal-data-platform/data-processing/nats/audio-stream/audio-stream-publisher
         run: |
           cargo test --all-features
 
@@ -894,7 +894,7 @@ jobs:
         with:
           cache: true
           cache-save-if: ${{ github.ref == 'refs/heads/main' }}
-          rust-src-dir: data-processing/nats/audio-stream/audio-stream-sinker
+          rust-src-dir: multimodal-data-platform/data-processing/nats/audio-stream/audio-stream-sinker
       - name: Install system dependencies
         uses: awalsh128/cache-apt-pkgs-action@e2386ded6683564b40299d8b8e2ecd74275cd899 # v2.1.0
         with:
@@ -902,11 +902,11 @@ jobs:
           packages: capnproto
           version: 2.0
       - name: Install dependencies
-        working-directory: data-processing/nats/audio-stream/audio-stream-sinker
+        working-directory: multimodal-data-platform/data-processing/nats/audio-stream/audio-stream-sinker
         run: |
           cargo build --locked
       - name: Test
-        working-directory: data-processing/nats/audio-stream/audio-stream-sinker
+        working-directory: multimodal-data-platform/data-processing/nats/audio-stream/audio-stream-sinker
         run: |
           cargo test --all-features
 
@@ -923,7 +923,7 @@ jobs:
         with:
           cache: true
           cache-save-if: ${{ github.ref == 'refs/heads/main' }}
-          rust-src-dir: data-processing/nats/audio-stream/audio-stream-transcriber
+          rust-src-dir: multimodal-data-platform/data-processing/nats/audio-stream/audio-stream-transcriber
       - name: Install system dependencies
         uses: awalsh128/cache-apt-pkgs-action@e2386ded6683564b40299d8b8e2ecd74275cd899 # v2.1.0
         with:
@@ -931,11 +931,11 @@ jobs:
           packages: capnproto
           version: 2.0
       - name: Install dependencies
-        working-directory: data-processing/nats/audio-stream/audio-stream-transcriber
+        working-directory: multimodal-data-platform/data-processing/nats/audio-stream/audio-stream-transcriber
         run: |
           cargo build --locked
       - name: Test
-        working-directory: data-processing/nats/audio-stream/audio-stream-transcriber
+        working-directory: multimodal-data-platform/data-processing/nats/audio-stream/audio-stream-transcriber
         run: |
           cargo test --all-features
 
@@ -952,7 +952,7 @@ jobs:
         with:
           cache: true
           cache-save-if: ${{ github.ref == 'refs/heads/main' }}
-          rust-src-dir: data-processing/nats/audio-stream/nats-postgres-bridge
+          rust-src-dir: multimodal-data-platform/data-processing/nats/audio-stream/nats-postgres-bridge
       - name: Install system dependencies
         uses: awalsh128/cache-apt-pkgs-action@e2386ded6683564b40299d8b8e2ecd74275cd899 # v2.1.0
         with:
@@ -960,11 +960,11 @@ jobs:
           packages: capnproto
           version: 2.0
       - name: Install dependencies
-        working-directory: data-processing/nats/audio-stream/nats-postgres-bridge
+        working-directory: multimodal-data-platform/data-processing/nats/audio-stream/nats-postgres-bridge
         run: |
           cargo build --locked
       - name: Test
-        working-directory: data-processing/nats/audio-stream/nats-postgres-bridge
+        working-directory: multimodal-data-platform/data-processing/nats/audio-stream/nats-postgres-bridge
         run: |
           cargo test --all-features
 
@@ -984,13 +984,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: data-processing/nats/sticky-telemetry-stream/sticky-telemetry-stream-publisher/.python-version
+          python-version-file: multimodal-data-platform/data-processing/nats/sticky-telemetry-stream/sticky-telemetry-stream-publisher/.python-version
       - name: Install dependencies
-        working-directory: data-processing/nats/sticky-telemetry-stream/sticky-telemetry-stream-publisher
+        working-directory: multimodal-data-platform/data-processing/nats/sticky-telemetry-stream/sticky-telemetry-stream-publisher
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: data-processing/nats/sticky-telemetry-stream/sticky-telemetry-stream-publisher
+        working-directory: multimodal-data-platform/data-processing/nats/sticky-telemetry-stream/sticky-telemetry-stream-publisher
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -998,7 +998,7 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: data-processing/nats/sticky-telemetry-stream/sticky-telemetry-stream-publisher
+          directory: multimodal-data-platform/data-processing/nats/sticky-telemetry-stream/sticky-telemetry-stream-publisher
           flags: ${{ github.job }}
 
   nats-sticky-telemetry-stream-subscriber-test:
@@ -1017,13 +1017,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: data-processing/nats/sticky-telemetry-stream/sticky-telemetry-stream-subscriber/.python-version
+          python-version-file: multimodal-data-platform/data-processing/nats/sticky-telemetry-stream/sticky-telemetry-stream-subscriber/.python-version
       - name: Install dependencies
-        working-directory: data-processing/nats/sticky-telemetry-stream/sticky-telemetry-stream-subscriber
+        working-directory: multimodal-data-platform/data-processing/nats/sticky-telemetry-stream/sticky-telemetry-stream-subscriber
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: data-processing/nats/sticky-telemetry-stream/sticky-telemetry-stream-subscriber
+        working-directory: multimodal-data-platform/data-processing/nats/sticky-telemetry-stream/sticky-telemetry-stream-subscriber
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -1031,7 +1031,7 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: data-processing/nats/sticky-telemetry-stream/sticky-telemetry-stream-subscriber
+          directory: multimodal-data-platform/data-processing/nats/sticky-telemetry-stream/sticky-telemetry-stream-subscriber
           flags: ${{ github.job }}
 
   nats-telemetry-stream-publisher-test:
@@ -1050,13 +1050,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: data-processing/nats/telemetry-stream/telemetry-stream-publisher/.python-version
+          python-version-file: multimodal-data-platform/data-processing/nats/telemetry-stream/telemetry-stream-publisher/.python-version
       - name: Install dependencies
-        working-directory: data-processing/nats/telemetry-stream/telemetry-stream-publisher
+        working-directory: multimodal-data-platform/data-processing/nats/telemetry-stream/telemetry-stream-publisher
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: data-processing/nats/telemetry-stream/telemetry-stream-publisher
+        working-directory: multimodal-data-platform/data-processing/nats/telemetry-stream/telemetry-stream-publisher
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -1064,7 +1064,7 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: data-processing/nats/telemetry-stream/telemetry-stream-publisher
+          directory: multimodal-data-platform/data-processing/nats/telemetry-stream/telemetry-stream-publisher
           flags: ${{ github.job }}
 
   nats-telemetry-stream-subscriber-test:
@@ -1083,13 +1083,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: data-processing/nats/telemetry-stream/telemetry-stream-subscriber/.python-version
+          python-version-file: multimodal-data-platform/data-processing/nats/telemetry-stream/telemetry-stream-subscriber/.python-version
       - name: Install dependencies
-        working-directory: data-processing/nats/telemetry-stream/telemetry-stream-subscriber
+        working-directory: multimodal-data-platform/data-processing/nats/telemetry-stream/telemetry-stream-subscriber
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: data-processing/nats/telemetry-stream/telemetry-stream-subscriber
+        working-directory: multimodal-data-platform/data-processing/nats/telemetry-stream/telemetry-stream-subscriber
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -1097,7 +1097,7 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: data-processing/nats/telemetry-stream/telemetry-stream-subscriber
+          directory: multimodal-data-platform/data-processing/nats/telemetry-stream/telemetry-stream-subscriber
           flags: ${{ github.job }}
 
   flink-postgres-to-paimon-integration-test:
@@ -1109,7 +1109,7 @@ jobs:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Integration Test
-        working-directory: data-processing/flink/applications/postgres-to-paimon/flink
+        working-directory: multimodal-data-platform/data-processing/flink/applications/postgres-to-paimon/flink
         run: |
           docker compose --file=docker-compose.integration-test.yaml up --build --exit-code-from=integration-test
 
@@ -1122,7 +1122,7 @@ jobs:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Integration Test
-        working-directory: data-processing/flink/applications/stream-ai-inference/triage-and-answer-support-ticket
+        working-directory: multimodal-data-platform/data-processing/flink/applications/stream-ai-inference/triage-and-answer-support-ticket
         run: |
           docker compose --file=docker-compose.integration-test.yaml up --build --exit-code-from=integration-test
 
@@ -1142,13 +1142,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: data-processing/pulsar/sticky-telemetry-stream/sticky-telemetry-stream-flink-compute/.python-version
+          python-version-file: multimodal-data-platform/data-processing/pulsar/sticky-telemetry-stream/sticky-telemetry-stream-flink-compute/.python-version
       - name: Install dependencies
-        working-directory: data-processing/pulsar/sticky-telemetry-stream/sticky-telemetry-stream-flink-compute
+        working-directory: multimodal-data-platform/data-processing/pulsar/sticky-telemetry-stream/sticky-telemetry-stream-flink-compute
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: data-processing/pulsar/sticky-telemetry-stream/sticky-telemetry-stream-flink-compute
+        working-directory: multimodal-data-platform/data-processing/pulsar/sticky-telemetry-stream/sticky-telemetry-stream-flink-compute
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -1156,7 +1156,7 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: data-processing/pulsar/sticky-telemetry-stream/sticky-telemetry-stream-flink-compute
+          directory: multimodal-data-platform/data-processing/pulsar/sticky-telemetry-stream/sticky-telemetry-stream-flink-compute
           flags: ${{ github.job }}
 
   pulsar-sticky-telemetry-stream-integration-test:
@@ -1168,13 +1168,13 @@ jobs:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Integration Test
-        working-directory: data-processing/pulsar/sticky-telemetry-stream/docker-compose
+        working-directory: multimodal-data-platform/data-processing/pulsar/sticky-telemetry-stream/docker-compose
         run: |
           docker compose --file=docker-compose.development.yaml --file=docker-compose.development.overrides.integration-test.yaml --profile=integration-test up --detach --build
           docker compose --file=docker-compose.development.yaml --file=docker-compose.development.overrides.integration-test.yaml --profile=integration-test wait integration-test-runner
       - name: Print logs
         if: always()
-        working-directory: data-processing/pulsar/sticky-telemetry-stream/docker-compose
+        working-directory: multimodal-data-platform/data-processing/pulsar/sticky-telemetry-stream/docker-compose
         run: |
           docker compose --file=docker-compose.development.yaml --file=docker-compose.development.overrides.integration-test.yaml --profile=integration-test logs
 
@@ -1197,13 +1197,13 @@ jobs:
         with:
           cache: true
           cache-save-if: ${{ github.ref == 'refs/heads/main' }}
-          rust-src-dir: data-processing/pulsar/sticky-telemetry-stream/sticky-telemetry-stream-mqtt-publisher
+          rust-src-dir: multimodal-data-platform/data-processing/pulsar/sticky-telemetry-stream/sticky-telemetry-stream-mqtt-publisher
       - name: Install dependencies
-        working-directory: data-processing/pulsar/sticky-telemetry-stream/sticky-telemetry-stream-mqtt-publisher
+        working-directory: multimodal-data-platform/data-processing/pulsar/sticky-telemetry-stream/sticky-telemetry-stream-mqtt-publisher
         run: |
           cargo build --locked
       - name: Test
-        working-directory: data-processing/pulsar/sticky-telemetry-stream/sticky-telemetry-stream-mqtt-publisher
+        working-directory: multimodal-data-platform/data-processing/pulsar/sticky-telemetry-stream/sticky-telemetry-stream-mqtt-publisher
         run: |
           cargo test --all-features
 
@@ -1223,13 +1223,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: data-processing/pulsar/sticky-telemetry-stream/sticky-telemetry-stream-pulsar-publisher/.python-version
+          python-version-file: multimodal-data-platform/data-processing/pulsar/sticky-telemetry-stream/sticky-telemetry-stream-pulsar-publisher/.python-version
       - name: Install dependencies
-        working-directory: data-processing/pulsar/sticky-telemetry-stream/sticky-telemetry-stream-pulsar-publisher
+        working-directory: multimodal-data-platform/data-processing/pulsar/sticky-telemetry-stream/sticky-telemetry-stream-pulsar-publisher
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: data-processing/pulsar/sticky-telemetry-stream/sticky-telemetry-stream-pulsar-publisher
+        working-directory: multimodal-data-platform/data-processing/pulsar/sticky-telemetry-stream/sticky-telemetry-stream-pulsar-publisher
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -1237,7 +1237,7 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: data-processing/pulsar/sticky-telemetry-stream/sticky-telemetry-stream-pulsar-publisher
+          directory: multimodal-data-platform/data-processing/pulsar/sticky-telemetry-stream/sticky-telemetry-stream-pulsar-publisher
           flags: ${{ github.job }}
 
   pulsar-sticky-stream-subscriber-test:
@@ -1256,13 +1256,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: data-processing/pulsar/sticky-telemetry-stream/sticky-telemetry-stream-subscriber/.python-version
+          python-version-file: multimodal-data-platform/data-processing/pulsar/sticky-telemetry-stream/sticky-telemetry-stream-subscriber/.python-version
       - name: Install dependencies
-        working-directory: data-processing/pulsar/sticky-telemetry-stream/sticky-telemetry-stream-subscriber
+        working-directory: multimodal-data-platform/data-processing/pulsar/sticky-telemetry-stream/sticky-telemetry-stream-subscriber
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: data-processing/pulsar/sticky-telemetry-stream/sticky-telemetry-stream-subscriber
+        working-directory: multimodal-data-platform/data-processing/pulsar/sticky-telemetry-stream/sticky-telemetry-stream-subscriber
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -1270,7 +1270,7 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: data-processing/pulsar/sticky-telemetry-stream/sticky-telemetry-stream-subscriber
+          directory: multimodal-data-platform/data-processing/pulsar/sticky-telemetry-stream/sticky-telemetry-stream-subscriber
           flags: ${{ github.job }}
 
   pulsar-sticky-stream-validate-function-test:
@@ -1289,13 +1289,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: data-processing/pulsar/sticky-telemetry-stream/sticky-telemetry-stream-validate-function/.python-version
+          python-version-file: multimodal-data-platform/data-processing/pulsar/sticky-telemetry-stream/sticky-telemetry-stream-validate-function/.python-version
       - name: Install dependencies
-        working-directory: data-processing/pulsar/sticky-telemetry-stream/sticky-telemetry-stream-validate-function
+        working-directory: multimodal-data-platform/data-processing/pulsar/sticky-telemetry-stream/sticky-telemetry-stream-validate-function
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: data-processing/pulsar/sticky-telemetry-stream/sticky-telemetry-stream-validate-function
+        working-directory: multimodal-data-platform/data-processing/pulsar/sticky-telemetry-stream/sticky-telemetry-stream-validate-function
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -1303,7 +1303,7 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: data-processing/pulsar/sticky-telemetry-stream/sticky-telemetry-stream-validate-function
+          directory: multimodal-data-platform/data-processing/pulsar/sticky-telemetry-stream/sticky-telemetry-stream-validate-function
           flags: ${{ github.job }}
 
   pulsar-audio-stream-flink-compute-test:
@@ -1322,13 +1322,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: data-processing/pulsar/audio-stream/audio-stream-flink-compute/.python-version
+          python-version-file: multimodal-data-platform/data-processing/pulsar/audio-stream/audio-stream-flink-compute/.python-version
       - name: Install dependencies
-        working-directory: data-processing/pulsar/audio-stream/audio-stream-flink-compute
+        working-directory: multimodal-data-platform/data-processing/pulsar/audio-stream/audio-stream-flink-compute
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: data-processing/pulsar/audio-stream/audio-stream-flink-compute
+        working-directory: multimodal-data-platform/data-processing/pulsar/audio-stream/audio-stream-flink-compute
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -1336,7 +1336,7 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: data-processing/pulsar/audio-stream/audio-stream-flink-compute
+          directory: multimodal-data-platform/data-processing/pulsar/audio-stream/audio-stream-flink-compute
           flags: ${{ github.job }}
 
   pulsar-audio-stream-grpc-server-test:
@@ -1361,13 +1361,13 @@ jobs:
         with:
           cache: true
           cache-save-if: ${{ github.ref == 'refs/heads/main' }}
-          rust-src-dir: data-processing/pulsar/audio-stream/grpc-server
+          rust-src-dir: multimodal-data-platform/data-processing/pulsar/audio-stream/grpc-server
       - name: Install dependencies
-        working-directory: data-processing/pulsar/audio-stream/grpc-server
+        working-directory: multimodal-data-platform/data-processing/pulsar/audio-stream/grpc-server
         run: |
           cargo build --locked
       - name: Test
-        working-directory: data-processing/pulsar/audio-stream/grpc-server
+        working-directory: multimodal-data-platform/data-processing/pulsar/audio-stream/grpc-server
         run: |
           cargo test --all-features
 
@@ -1390,13 +1390,13 @@ jobs:
         with:
           cache: true
           cache-save-if: ${{ github.ref == 'refs/heads/main' }}
-          rust-src-dir: data-processing/pulsar/audio-stream/audio-stream-publisher
+          rust-src-dir: multimodal-data-platform/data-processing/pulsar/audio-stream/audio-stream-publisher
       - name: Install dependencies
-        working-directory: data-processing/pulsar/audio-stream/audio-stream-publisher
+        working-directory: multimodal-data-platform/data-processing/pulsar/audio-stream/audio-stream-publisher
         run: |
           cargo build --locked
       - name: Test
-        working-directory: data-processing/pulsar/audio-stream/audio-stream-publisher
+        working-directory: multimodal-data-platform/data-processing/pulsar/audio-stream/audio-stream-publisher
         run: |
           cargo test --all-features
 
@@ -1428,13 +1428,13 @@ jobs:
         with:
           cache: true
           cache-save-if: ${{ github.ref == 'refs/heads/main' }}
-          rust-src-dir: data-processing/pulsar/audio-stream/pulsar-livekit-bridge
+          rust-src-dir: multimodal-data-platform/data-processing/pulsar/audio-stream/pulsar-livekit-bridge
       - name: Install dependencies
-        working-directory: data-processing/pulsar/audio-stream/pulsar-livekit-bridge
+        working-directory: multimodal-data-platform/data-processing/pulsar/audio-stream/pulsar-livekit-bridge
         run: |
           cargo build --locked
       - name: Test
-        working-directory: data-processing/pulsar/audio-stream/pulsar-livekit-bridge
+        working-directory: multimodal-data-platform/data-processing/pulsar/audio-stream/pulsar-livekit-bridge
         run: |
           cargo test --all-features
 
@@ -1466,16 +1466,16 @@ jobs:
         with:
           cache: true
           cache-save-if: ${{ github.ref == 'refs/heads/main' }}
-          rust-src-dir: data-processing/pulsar/audio-stream/audio-stream-transcriber
+          rust-src-dir: multimodal-data-platform/data-processing/pulsar/audio-stream/audio-stream-transcriber
       - name: Install dependencies
-        working-directory: data-processing/pulsar/audio-stream/audio-stream-transcriber
+        working-directory: multimodal-data-platform/data-processing/pulsar/audio-stream/audio-stream-transcriber
         run: |
           # The Rust cache keeps the sherpa-onnx folder but drops its libraries
           rm -rf target/sherpa-onnx-prebuilt
           cargo clean --package=sherpa-onnx-sys
           cargo build --locked
       - name: Test
-        working-directory: data-processing/pulsar/audio-stream/audio-stream-transcriber
+        working-directory: multimodal-data-platform/data-processing/pulsar/audio-stream/audio-stream-transcriber
         run: |
           cargo test --all-features
 
@@ -1492,9 +1492,9 @@ jobs:
         with:
           distribution: corretto
           cache: maven
-          java-version-file: data-ingestion/swim-consumer/.java-version
+          java-version-file: multimodal-data-platform/data-ingestion/swim-consumer/.java-version
       - name: Test
-        working-directory: data-ingestion/swim-consumer
+        working-directory: multimodal-data-platform/data-ingestion/swim-consumer
         run: |
           mvn test
 
@@ -1514,13 +1514,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: data-crawling/hm-crawl4ai/.python-version
+          python-version-file: multimodal-data-platform/data-crawling/hm-crawl4ai/.python-version
       - name: Install dependencies
-        working-directory: data-crawling/hm-crawl4ai
+        working-directory: multimodal-data-platform/data-crawling/hm-crawl4ai
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: data-crawling/hm-crawl4ai
+        working-directory: multimodal-data-platform/data-crawling/hm-crawl4ai
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -1528,7 +1528,7 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: data-crawling/hm-crawl4ai
+          directory: multimodal-data-platform/data-crawling/hm-crawl4ai
           flags: ${{ github.job }}
 
   firecrawl-test:
@@ -1547,13 +1547,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: data-crawling/hm-firecrawl/.python-version
+          python-version-file: multimodal-data-platform/data-crawling/hm-firecrawl/.python-version
       - name: Install dependencies
-        working-directory: data-crawling/hm-firecrawl
+        working-directory: multimodal-data-platform/data-crawling/hm-firecrawl
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: data-crawling/hm-firecrawl
+        working-directory: multimodal-data-platform/data-crawling/hm-firecrawl
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -1561,7 +1561,7 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: data-crawling/hm-firecrawl
+          directory: multimodal-data-platform/data-crawling/hm-firecrawl
           flags: ${{ github.job }}
 
   mineru-test:
@@ -1580,13 +1580,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: data-extraction/hm-mineru/.python-version
+          python-version-file: multimodal-data-platform/data-extraction/hm-mineru/.python-version
       - name: Install dependencies
-        working-directory: data-extraction/hm-mineru
+        working-directory: multimodal-data-platform/data-extraction/hm-mineru
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: data-extraction/hm-mineru
+        working-directory: multimodal-data-platform/data-extraction/hm-mineru
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -1594,7 +1594,7 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: data-extraction/hm-mineru
+          directory: multimodal-data-platform/data-extraction/hm-mineru
           flags: ${{ github.job }}
 
   olmocr-test:
@@ -1613,13 +1613,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: data-extraction/hm-olmocr/.python-version
+          python-version-file: multimodal-data-platform/data-extraction/hm-olmocr/.python-version
       - name: Install dependencies
-        working-directory: data-extraction/hm-olmocr
+        working-directory: multimodal-data-platform/data-extraction/hm-olmocr
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: data-extraction/hm-olmocr
+        working-directory: multimodal-data-platform/data-extraction/hm-olmocr
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -1627,7 +1627,7 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: data-extraction/hm-olmocr
+          directory: multimodal-data-platform/data-extraction/hm-olmocr
           flags: ${{ github.job }}
 
   docling-test:
@@ -1646,13 +1646,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: data-extraction/hm-docling/.python-version
+          python-version-file: multimodal-data-platform/data-extraction/hm-docling/.python-version
       - name: Install dependencies
-        working-directory: data-extraction/hm-docling
+        working-directory: multimodal-data-platform/data-extraction/hm-docling
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: data-extraction/hm-docling
+        working-directory: multimodal-data-platform/data-extraction/hm-docling
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -1660,5 +1660,5 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: data-extraction/hm-docling
+          directory: multimodal-data-platform/data-extraction/hm-docling
           flags: ${{ github.job }}

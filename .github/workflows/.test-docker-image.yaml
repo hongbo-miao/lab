@@ -167,8 +167,8 @@ jobs:
     uses: ./.github/workflows/.build-docker-image.yaml
     with:
       image: hm-dash-parquet-visualizer
-      context: ./data-visualization/dash/parquet-visualizer
-      file: ./data-visualization/dash/parquet-visualizer/Dockerfile
+      context: ./multimodal-data-platform/data-visualization/dash/parquet-visualizer
+      file: ./multimodal-data-platform/data-visualization/dash/parquet-visualizer/Dockerfile
       push: false
 
   hm-decision-logger-build:
@@ -215,8 +215,8 @@ jobs:
     uses: ./.github/workflows/.build-docker-image.yaml
     with:
       image: hm-kafka-iot-kafka-connect
-      context: ./data-processing/kafka/kafka-connect-cluster/iot-kafka-connect
-      file: ./data-processing/kafka/kafka-connect-cluster/iot-kafka-connect/Dockerfile
+      context: ./multimodal-data-platform/data-processing/kafka/kafka-connect-cluster/iot-kafka-connect
+      file: ./multimodal-data-platform/data-processing/kafka/kafka-connect-cluster/iot-kafka-connect/Dockerfile
       push: false
 
   hm-kafka-logging-kafka-connect-build:
@@ -227,8 +227,8 @@ jobs:
     uses: ./.github/workflows/.build-docker-image.yaml
     with:
       image: hm-kafka-logging-kafka-connect
-      context: ./data-processing/kafka/kafka-connect-cluster/logging-kafka-connect
-      file: ./data-processing/kafka/kafka-connect-cluster/logging-kafka-connect/Dockerfile
+      context: ./multimodal-data-platform/data-processing/kafka/kafka-connect-cluster/logging-kafka-connect
+      file: ./multimodal-data-platform/data-processing/kafka/kafka-connect-cluster/logging-kafka-connect/Dockerfile
       push: false
 
   hm-kafka-opa-kafka-connect-build:
@@ -239,8 +239,8 @@ jobs:
     uses: ./.github/workflows/.build-docker-image.yaml
     with:
       image: hm-kafka-opa-kafka-connect
-      context: ./data-processing/kafka/kafka-connect-cluster/opa-kafka-connect
-      file: ./data-processing/kafka/kafka-connect-cluster/opa-kafka-connect/Dockerfile
+      context: ./multimodal-data-platform/data-processing/kafka/kafka-connect-cluster/opa-kafka-connect
+      file: ./multimodal-data-platform/data-processing/kafka/kafka-connect-cluster/opa-kafka-connect/Dockerfile
       push: false
 
   hm-opal-client-build:
@@ -263,8 +263,8 @@ jobs:
     uses: ./.github/workflows/.build-docker-image.yaml
     with:
       image: hm-pgbackrest
-      context: ./data-storage/pgbackrest
-      file: ./data-storage/pgbackrest/Dockerfile
+      context: ./multimodal-data-platform/data-storage/pgbackrest
+      file: ./multimodal-data-platform/data-storage/pgbackrest/Dockerfile
       push: false
 
   hm-spark-find-retired-people-python-build:
@@ -275,8 +275,8 @@ jobs:
     uses: ./.github/workflows/.build-docker-image.yaml
     with:
       image: hm-spark-find-retired-people-python
-      context: ./data-processing/spark/applications/find-retired-people-python
-      file: ./data-processing/spark/applications/find-retired-people-python/Dockerfile
+      context: ./multimodal-data-platform/data-processing/spark/applications/find-retired-people-python
+      file: ./multimodal-data-platform/data-processing/spark/applications/find-retired-people-python/Dockerfile
       push: false
 
   hm-spark-find-retired-people-scala-build:
@@ -287,8 +287,8 @@ jobs:
     uses: ./.github/workflows/.build-docker-image.yaml
     with:
       image: hm-spark-find-retired-people-scala
-      context: ./data-processing/spark/applications/find-retired-people-scala
-      file: ./data-processing/spark/applications/find-retired-people-scala/Dockerfile
+      context: ./multimodal-data-platform/data-processing/spark/applications/find-retired-people-scala
+      file: ./multimodal-data-platform/data-processing/spark/applications/find-retired-people-scala/Dockerfile
       push: false
 
   hm-spark-ingest-from-s3-to-kafka-build:
@@ -299,8 +299,8 @@ jobs:
     uses: ./.github/workflows/.build-docker-image.yaml
     with:
       image: hm-spark-ingest-from-s3-to-kafka
-      context: ./data-processing/spark/applications/ingest-from-s3-to-kafka
-      file: ./data-processing/spark/applications/ingest-from-s3-to-kafka/Dockerfile
+      context: ./multimodal-data-platform/data-processing/spark/applications/ingest-from-s3-to-kafka
+      file: ./multimodal-data-platform/data-processing/spark/applications/ingest-from-s3-to-kafka/Dockerfile
       push: false
 
   hm-traefik-build:
@@ -335,8 +335,8 @@ jobs:
     uses: ./.github/workflows/.build-docker-image.yaml
     with:
       image: prefect-calculate
-      context: ./data-orchestration/hm-prefect/workflows/calculate
-      file: ./data-orchestration/hm-prefect/workflows/calculate/Dockerfile
+      context: ./multimodal-data-platform/data-orchestration/hm-prefect/workflows/calculate
+      file: ./multimodal-data-platform/data-orchestration/hm-prefect/workflows/calculate/Dockerfile
       push: false
 
   prefect-daft-analysis-build:
@@ -347,8 +347,8 @@ jobs:
     uses: ./.github/workflows/.build-docker-image.yaml
     with:
       image: prefect-daft-analysis
-      context: ./data-orchestration/hm-prefect/workflows/daft-analysis
-      file: ./data-orchestration/hm-prefect/workflows/daft-analysis/Dockerfile
+      context: ./multimodal-data-platform/data-orchestration/hm-prefect/workflows/daft-analysis
+      file: ./multimodal-data-platform/data-orchestration/hm-prefect/workflows/daft-analysis/Dockerfile
       push: false
 
   prefect-greet-build:
@@ -359,8 +359,8 @@ jobs:
     uses: ./.github/workflows/.build-docker-image.yaml
     with:
       image: prefect-greet
-      context: ./data-orchestration/hm-prefect/workflows/greet
-      file: ./data-orchestration/hm-prefect/workflows/greet/Dockerfile
+      context: ./multimodal-data-platform/data-orchestration/hm-prefect/workflows/greet
+      file: ./multimodal-data-platform/data-orchestration/hm-prefect/workflows/greet/Dockerfile
       push: false
 
   prefect-ingest-parquet-to-iceberg-build:
@@ -371,8 +371,8 @@ jobs:
     uses: ./.github/workflows/.build-docker-image.yaml
     with:
       image: prefect-ingest-parquet-to-iceberg
-      context: ./data-orchestration/hm-prefect/workflows/ingest-parquet-to-iceberg
-      file: ./data-orchestration/hm-prefect/workflows/ingest-parquet-to-iceberg/Dockerfile
+      context: ./multimodal-data-platform/data-orchestration/hm-prefect/workflows/ingest-parquet-to-iceberg
+      file: ./multimodal-data-platform/data-orchestration/hm-prefect/workflows/ingest-parquet-to-iceberg/Dockerfile
       push: false
 
   hm-web-server-build:

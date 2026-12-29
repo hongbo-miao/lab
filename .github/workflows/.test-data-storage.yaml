@@ -102,13 +102,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: data-storage/turso/.python-version
+          python-version-file: multimodal-data-platform/data-storage/turso/.python-version
       - name: Install dependencies
-        working-directory: data-storage/turso
+        working-directory: multimodal-data-platform/data-storage/turso
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: data-storage/turso
+        working-directory: multimodal-data-platform/data-storage/turso
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -116,7 +116,7 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: data-storage/turso
+          directory: multimodal-data-platform/data-storage/turso
           flags: ${{ github.job }}
 
   duckdb-query-amazon-s3-test:
@@ -135,13 +135,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: data-storage/duckdb/query-amazon-s3/.python-version
+          python-version-file: multimodal-data-platform/data-storage/duckdb/query-amazon-s3/.python-version
       - name: Install dependencies
-        working-directory: data-storage/duckdb/query-amazon-s3
+        working-directory: multimodal-data-platform/data-storage/duckdb/query-amazon-s3
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: data-storage/duckdb/query-amazon-s3
+        working-directory: multimodal-data-platform/data-storage/duckdb/query-amazon-s3
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -149,7 +149,7 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: data-storage/duckdb/query-amazon-s3
+          directory: multimodal-data-platform/data-storage/duckdb/query-amazon-s3
           flags: ${{ github.job }}
 
   duckdb-query-duckdb-test:
@@ -168,13 +168,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: data-storage/duckdb/query-duckdb/.python-version
+          python-version-file: multimodal-data-platform/data-storage/duckdb/query-duckdb/.python-version
       - name: Install dependencies
-        working-directory: data-storage/duckdb/query-duckdb
+        working-directory: multimodal-data-platform/data-storage/duckdb/query-duckdb
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: data-storage/duckdb/query-duckdb
+        working-directory: multimodal-data-platform/data-storage/duckdb/query-duckdb
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -182,7 +182,7 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: data-storage/duckdb/query-duckdb
+          directory: multimodal-data-platform/data-storage/duckdb/query-duckdb
           flags: ${{ github.job }}
 
   duckdb-query-lance-test:
@@ -201,13 +201,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: data-storage/duckdb/query-lance/.python-version
+          python-version-file: multimodal-data-platform/data-storage/duckdb/query-lance/.python-version
       - name: Install dependencies
-        working-directory: data-storage/duckdb/query-lance
+        working-directory: multimodal-data-platform/data-storage/duckdb/query-lance
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: data-storage/duckdb/query-lance
+        working-directory: multimodal-data-platform/data-storage/duckdb/query-lance
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -215,7 +215,7 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: data-storage/duckdb/query-lance
+          directory: multimodal-data-platform/data-storage/duckdb/query-lance
           flags: ${{ github.job }}
 
   duckdb-query-parquet-test:
@@ -234,13 +234,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: data-storage/duckdb/query-parquet/.python-version
+          python-version-file: multimodal-data-platform/data-storage/duckdb/query-parquet/.python-version
       - name: Install dependencies
-        working-directory: data-storage/duckdb/query-parquet
+        working-directory: multimodal-data-platform/data-storage/duckdb/query-parquet
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: data-storage/duckdb/query-parquet
+        working-directory: multimodal-data-platform/data-storage/duckdb/query-parquet
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -248,7 +248,7 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: data-storage/duckdb/query-parquet
+          directory: multimodal-data-platform/data-storage/duckdb/query-parquet
           flags: ${{ github.job }}
 
   duckdb-query-protobuf-test:
@@ -267,13 +267,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: data-storage/duckdb/query-protobuf/.python-version
+          python-version-file: multimodal-data-platform/data-storage/duckdb/query-protobuf/.python-version
       - name: Install dependencies
-        working-directory: data-storage/duckdb/query-protobuf
+        working-directory: multimodal-data-platform/data-storage/duckdb/query-protobuf
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: data-storage/duckdb/query-protobuf
+        working-directory: multimodal-data-platform/data-storage/duckdb/query-protobuf
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -281,7 +281,7 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: data-storage/duckdb/query-protobuf
+          directory: multimodal-data-platform/data-storage/duckdb/query-protobuf
           flags: ${{ github.job }}
 
   delta-lake-read-by-amazon-athena-test:
@@ -300,13 +300,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: data-storage/delta-lake/read-delta-lake-by-amazon-athena/.python-version
+          python-version-file: multimodal-data-platform/data-storage/delta-lake/read-delta-lake-by-amazon-athena/.python-version
       - name: Install dependencies
-        working-directory: data-storage/delta-lake/read-delta-lake-by-amazon-athena
+        working-directory: multimodal-data-platform/data-storage/delta-lake/read-delta-lake-by-amazon-athena
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: data-storage/delta-lake/read-delta-lake-by-amazon-athena
+        working-directory: multimodal-data-platform/data-storage/delta-lake/read-delta-lake-by-amazon-athena
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -314,7 +314,7 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: data-storage/delta-lake/read-delta-lake-by-amazon-athena
+          directory: multimodal-data-platform/data-storage/delta-lake/read-delta-lake-by-amazon-athena
           flags: ${{ github.job }}
 
   delta-lake-read-delta-lake-by-trino-test:
@@ -333,13 +333,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: data-storage/delta-lake/read-delta-lake-by-trino/.python-version
+          python-version-file: multimodal-data-platform/data-storage/delta-lake/read-delta-lake-by-trino/.python-version
       - name: Install dependencies
-        working-directory: data-storage/delta-lake/read-delta-lake-by-trino
+        working-directory: multimodal-data-platform/data-storage/delta-lake/read-delta-lake-by-trino
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: data-storage/delta-lake/read-delta-lake-by-trino
+        working-directory: multimodal-data-platform/data-storage/delta-lake/read-delta-lake-by-trino
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -347,7 +347,7 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: data-storage/delta-lake/read-delta-lake-by-trino
+          directory: multimodal-data-platform/data-storage/delta-lake/read-delta-lake-by-trino
           flags: ${{ github.job }}
 
   delta-lake-write-to-delta-lake-test:
@@ -366,13 +366,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: data-storage/delta-lake/write-to-delta-lake/.python-version
+          python-version-file: multimodal-data-platform/data-storage/delta-lake/write-to-delta-lake/.python-version
       - name: Install dependencies
-        working-directory: data-storage/delta-lake/write-to-delta-lake
+        working-directory: multimodal-data-platform/data-storage/delta-lake/write-to-delta-lake
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: data-storage/delta-lake/write-to-delta-lake
+        working-directory: multimodal-data-platform/data-storage/delta-lake/write-to-delta-lake
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -380,7 +380,7 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: data-storage/delta-lake/write-to-delta-lake
+          directory: multimodal-data-platform/data-storage/delta-lake/write-to-delta-lake
           flags: ${{ github.job }}
 
   lance-test:
@@ -399,13 +399,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: data-storage/lance/.python-version
+          python-version-file: multimodal-data-platform/data-storage/lance/.python-version
       - name: Install dependencies
-        working-directory: data-storage/lance
+        working-directory: multimodal-data-platform/data-storage/lance
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: data-storage/lance
+        working-directory: multimodal-data-platform/data-storage/lance
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -413,7 +413,7 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: data-storage/lance
+          directory: multimodal-data-platform/data-storage/lance
           flags: ${{ github.job }}
 
   lancedb-test:
@@ -432,13 +432,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: data-storage/hm-lancedb/.python-version
+          python-version-file: multimodal-data-platform/data-storage/hm-lancedb/.python-version
       - name: Install dependencies
-        working-directory: data-storage/hm-lancedb
+        working-directory: multimodal-data-platform/data-storage/hm-lancedb
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: data-storage/hm-lancedb
+        working-directory: multimodal-data-platform/data-storage/hm-lancedb
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -446,7 +446,7 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: data-storage/hm-lancedb
+          directory: multimodal-data-platform/data-storage/hm-lancedb
           flags: ${{ github.job }}
 
   protobuf-test:
@@ -465,13 +465,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: data-storage/hm-protobuf/.python-version
+          python-version-file: multimodal-data-platform/data-storage/hm-protobuf/.python-version
       - name: Install dependencies
-        working-directory: data-storage/hm-protobuf
+        working-directory: multimodal-data-platform/data-storage/hm-protobuf
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: data-storage/hm-protobuf
+        working-directory: multimodal-data-platform/data-storage/hm-protobuf
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -479,7 +479,7 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: data-storage/hm-protobuf
+          directory: multimodal-data-platform/data-storage/hm-protobuf
           flags: ${{ github.job }}
 
   vortex-test:
@@ -498,13 +498,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: data-storage/hm-vortex/.python-version
+          python-version-file: multimodal-data-platform/data-storage/hm-vortex/.python-version
       - name: Install dependencies
-        working-directory: data-storage/hm-vortex
+        working-directory: multimodal-data-platform/data-storage/hm-vortex
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: data-storage/hm-vortex
+        working-directory: multimodal-data-platform/data-storage/hm-vortex
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -512,7 +512,7 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: data-storage/hm-vortex
+          directory: multimodal-data-platform/data-storage/hm-vortex
           flags: ${{ github.job }}
 
   zipnn-test:
@@ -532,13 +532,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: data-storage/hm-zipnn/.python-version
+          python-version-file: multimodal-data-platform/data-storage/hm-zipnn/.python-version
       - name: Install dependencies
-        working-directory: data-storage/hm-zipnn
+        working-directory: multimodal-data-platform/data-storage/hm-zipnn
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: data-storage/hm-zipnn
+        working-directory: multimodal-data-platform/data-storage/hm-zipnn
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -546,7 +546,7 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: data-storage/hm-zipnn
+          directory: multimodal-data-platform/data-storage/hm-zipnn
           flags: ${{ github.job }}
 
   hdf5-test:
@@ -565,13 +565,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: data-storage/hdf5/.python-version
+          python-version-file: multimodal-data-platform/data-storage/hdf5/.python-version
       - name: Install dependencies
-        working-directory: data-storage/hdf5
+        working-directory: multimodal-data-platform/data-storage/hdf5
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: data-storage/hdf5
+        working-directory: multimodal-data-platform/data-storage/hdf5
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -579,7 +579,7 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: data-storage/hdf5
+          directory: multimodal-data-platform/data-storage/hdf5
           flags: ${{ github.job }}
 
   doris-arrow-flight-sql-client-test:
@@ -595,13 +595,13 @@ jobs:
         with:
           cache: true
           cache-save-if: ${{ github.ref == 'refs/heads/main' }}
-          rust-src-dir: data-storage/doris/storage-compute-decoupled/arrow-flight-sql-client
+          rust-src-dir: multimodal-data-platform/data-storage/doris/storage-compute-decoupled/arrow-flight-sql-client
       - name: Install dependencies
-        working-directory: data-storage/doris/storage-compute-decoupled/arrow-flight-sql-client
+        working-directory: multimodal-data-platform/data-storage/doris/storage-compute-decoupled/arrow-flight-sql-client
         run: |
           cargo build --locked
       - name: Test
-        working-directory: data-storage/doris/storage-compute-decoupled/arrow-flight-sql-client
+        working-directory: multimodal-data-platform/data-storage/doris/storage-compute-decoupled/arrow-flight-sql-client
         run: |
           cargo test --all-features
 
@@ -614,7 +614,7 @@ jobs:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Integration Test
-        working-directory: data-storage/doris/storage-compute-decoupled/flink
+        working-directory: multimodal-data-platform/data-storage/doris/storage-compute-decoupled/flink
         run: |
           docker compose --file=docker-compose.integration-test.yaml up --build --exit-code-from=integration-test
 
@@ -627,7 +627,7 @@ jobs:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Integration Test
-        working-directory: data-storage/doris/storage-compute-decoupled/kubernetes/foundationdb
+        working-directory: multimodal-data-platform/data-storage/doris/storage-compute-decoupled/kubernetes/foundationdb
         run: |
           export DORIS_META_SERVICE_IMAGE="$(yq -r '.spec.metaService.image' ../doris/disaggregated-cluster.yaml)"
           export FOUNDATIONDB_TAG="$(yq -r '.foundatinondbImage.tag' helm-chart/values.yaml)"
@@ -642,7 +642,7 @@ jobs:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Integration Test
-        working-directory: data-storage/doris/storage-compute-decoupled/ranger
+        working-directory: multimodal-data-platform/data-storage/doris/storage-compute-decoupled/ranger
         run: |
           docker compose --file=docker-compose.integration-test.yaml up --build --exit-code-from=integration-test
 
@@ -683,7 +683,7 @@ jobs:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Integration Test
-        working-directory: data-storage/paimon/postgres-to-paimon/flink
+        working-directory: multimodal-data-platform/data-storage/paimon/postgres-to-paimon/flink
         run: |
           docker compose --file=docker-compose.integration-test.yaml up --build --exit-code-from=integration-test
 
@@ -697,7 +697,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Test
         run: |
-          docker build --file=data-storage/prometheus/Dockerfile.test data-storage/prometheus
+          docker build --file=multimodal-data-platform/data-storage/prometheus/Dockerfile.test multimodal-data-platform/data-storage/prometheus
 
   relate-test:
     name: Relate | Test
@@ -712,12 +712,12 @@ jobs:
         with:
           cache: true
           cache-save-if: ${{ github.ref == 'refs/heads/main' }}
-          rust-src-dir: data-storage/relate
+          rust-src-dir: multimodal-data-platform/data-storage/relate
       - name: Install dependencies
-        working-directory: data-storage/relate
+        working-directory: multimodal-data-platform/data-storage/relate
         run: |
           cargo build --locked
       - name: Test
-        working-directory: data-storage/relate
+        working-directory: multimodal-data-platform/data-storage/relate
         run: |
           cargo test --all-features

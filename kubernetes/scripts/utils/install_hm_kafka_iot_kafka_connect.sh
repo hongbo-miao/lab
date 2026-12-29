@@ -2,7 +2,7 @@
 set -e
 
 echo "# Install TimescaleDB"
-# Follow "Install TimescaleDB" in data-storage/timescaledb/dummy_iot/scripts/ubuntu/install_timescaledb.sh
+# Follow "Install TimescaleDB" in multimodal-data-platform/data-storage/timescaledb/dummy_iot/scripts/ubuntu/install_timescaledb.sh
 echo "=================================================="
 
 echo "# Create database production_hm_iot_db"
@@ -14,7 +14,7 @@ echo "=================================================="
 
 echo "# Migrate database production_hm_iot_db"
 TIMESCALEDB_URL="postgresql://admin:passw0rd@localhost:25495/production_hm_iot_db?sslmode=disable&search_path=public"
-migrate -database "${TIMESCALEDB_URL}" -path data-storage/timescaledb/motor/migrations up
+migrate -database "${TIMESCALEDB_URL}" -path multimodal-data-platform/data-storage/timescaledb/motor/migrations up
 echo "=================================================="
 
 echo "# Create secret hm-iot-db-credentials"
