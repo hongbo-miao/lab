@@ -1298,6 +1298,70 @@
         }
       },
       "interval": "5m"
+    },
+    {
+      "id": 18,
+      "type": "logs",
+      "title": "Logs",
+      "description": "Open a line to see its trace",
+      "datasource": {
+        "type": "loki",
+        "uid": "grafanacloud-logs"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 46,
+        "w": 24,
+        "h": 10
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "loki",
+            "uid": "grafanacloud-logs"
+          },
+          "refId": "A",
+          "expr": "{service_name=\"hongbomiao-com-web-server\"}",
+          "queryType": "range",
+          "maxLines": 500
+        }
+      ],
+      "options": {
+        "dedupStrategy": "none",
+        "enableLogDetails": true,
+        "showTime": true,
+        "sortOrder": "Descending",
+        "wrapLogMessage": true
+      }
+    },
+    {
+      "id": 19,
+      "type": "table",
+      "title": "Traces",
+      "description": "Latest requests",
+      "datasource": {
+        "type": "tempo",
+        "uid": "grafanacloud-traces"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 56,
+        "w": 24,
+        "h": 10
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "tempo",
+            "uid": "grafanacloud-traces"
+          },
+          "refId": "A",
+          "queryType": "traceql",
+          "query": "{resource.service.name=\"hongbomiao-com-web-server\"}",
+          "tableType": "traces",
+          "limit": 100
+        }
+      ]
     }
   ]
 }
