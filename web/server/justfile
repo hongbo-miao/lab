@@ -5,7 +5,7 @@ update:
     cargo update
 
 build-web:
-    cd ../app && npm install && npm run build
+    cd ../app && pnpm install && pnpm run build
     rm -r -f public
     cp -R ../app/dist public
 
