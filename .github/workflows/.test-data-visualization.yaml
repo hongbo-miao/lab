@@ -91,20 +91,16 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Set up Node.js
-        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+      - name: Set up pnpm
+        uses: pnpm/setup@731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1 # v3.2.0
         with:
-          node-version-file: data-visualization/grafana/panel-plugin/.node-version
-          cache: npm
-          cache-dependency-path: data-visualization/grafana/panel-plugin/package-lock.json
-      - name: Install dependencies
-        working-directory: data-visualization/grafana/panel-plugin
-        run: |
-          npm ci
+          working-directory: data-visualization/grafana/panel-plugin
+          cache: true
+          require-lockfile: true
       - name: Test
         working-directory: data-visualization/grafana/panel-plugin
         run: |
-          npm run test-coverage
+          pnpm run test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
         with:
@@ -121,24 +117,20 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Set up Node.js
-        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+      - name: Set up pnpm
+        uses: pnpm/setup@731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1 # v3.2.0
         with:
-          node-version-file: data-visualization/grafana/panel-plugin/.node-version
-          cache: npm
-          cache-dependency-path: data-visualization/grafana/panel-plugin/package-lock.json
-      - name: Install dependencies
-        working-directory: data-visualization/grafana/panel-plugin
-        run: |
-          npm ci
+          working-directory: data-visualization/grafana/panel-plugin
+          cache: true
+          require-lockfile: true
       - name: Install Playwright browser
         working-directory: data-visualization/grafana/panel-plugin
         run: |
-          npx playwright install chromium --with-deps
+          pnpm exec playwright install chromium --with-deps
       - name: Build plugin
         working-directory: data-visualization/grafana/panel-plugin
         run: |
-          npm run build
+          pnpm run build
       - name: Start Grafana
         working-directory: data-visualization/grafana/panel-plugin
         run: |
@@ -146,7 +138,7 @@ jobs:
       - name: End-to-End Test
         working-directory: data-visualization/grafana/panel-plugin
         run: |
-          npm run end-to-end-test
+          pnpm run end-to-end-test
       - name: Upload end-to-end test report
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

@@ -1,5 +1,5 @@
 grafana-plugin-create:
-    npx @grafana/create-plugin
+    pnpm dlx @grafana/create-plugin
 
 grafana-cli-plugins-list:
     grafana cli plugins list-remote
