@@ -28,7 +28,7 @@
     "lint-xml-fix": "prettier --config=.config/prettier.config.mjs --write '**/*.{lvproj,xml}' --plugin=@prettier/plugin-xml"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.6.11",
+    "@biomejs/biome": "2.6.12",
     "@prettier/plugin-xml": "3.4.2",
     "commitizen": "6.1.0",
     "dclint": "3.1.0",
