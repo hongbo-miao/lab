@@ -12,7 +12,7 @@ use std::sync::mpsc::{Sender, channel};
 use std::thread;
 
 use anyhow::Result;
-use tauri::{Manager, WindowEvent};
+use tauri::{Manager, RunEvent, WindowEvent};
 use tauri_plugin_global_shortcut::{GlobalShortcutExt, ShortcutState};
 
 use crate::shared::dictation::types::dictation_command::DictationCommand;
@@ -33,7 +33,7 @@ fn main() -> Result<()> {
         .manage(Mutex::new(DictationStatus::Loading))
         .invoke_handler(tauri::generate_handler![
             handlers::copy_text::copy_text,
-            handlers::download_model::download_model,
+            handlers::download_models::download_models,
             handlers::get_status::get_status,
         ])
         .setup(move |app| {
@@ -60,12 +60,13 @@ fn main() -> Result<()> {
             }
         })
         .build(tauri::generate_context!())?
-        .run(|_app, _event| {
+        .run(|_app, event| match event {
+            // Skips the GPU library's own exit code, which crashes while models are loaded
+            RunEvent::Exit => signal_hook::low_level::exit(0),
             // A click on the Dock icon brings back the closed window
             #[cfg(target_os = "macos")]
-            if let tauri::RunEvent::Reopen { .. } = _event {
-                show_window(_app);
-            }
+            RunEvent::Reopen { .. } => show_window(_app),
+            _ => {}
         });
     Ok(())
 }

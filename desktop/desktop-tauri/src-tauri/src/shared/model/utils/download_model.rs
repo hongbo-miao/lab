@@ -8,14 +8,12 @@ use sha2::{Digest, Sha256};
 use ureq::Agent;
 use ureq::tls::{RootCerts, TlsConfig};
 
-use crate::shared::speech_model::constants::speech_model::{
-    SPEECH_MODEL_BYTES, SPEECH_MODEL_SHA256, SPEECH_MODEL_URL,
-};
+use crate::shared::model::types::model_file::ModelFile;
 
 const BUFFER_BYTES: usize = 1024 * 1024;
 const NETWORK_TIMEOUT: Duration = Duration::from_secs(30);
 
-pub fn download_speech_model(path: &Path, on_progress: impl FnMut(f64)) -> Result<()> {
+pub fn download_model(model: &ModelFile, path: &Path, on_progress: impl FnMut(f64)) -> Result<()> {
     let tls_config = TlsConfig::builder()
         .root_certs(RootCerts::PlatformVerifier)
         .build();
@@ -28,14 +26,14 @@ pub fn download_speech_model(path: &Path, on_progress: impl FnMut(f64)) -> Resul
             .build(),
     );
     let response = agent
-        .get(SPEECH_MODEL_URL)
+        .get(model.url)
         .call()
-        .context("Failed to download the speech model")?;
+        .context("Failed to download the model")?;
     save_verified(
         response.into_body().into_reader(),
         path,
-        SPEECH_MODEL_BYTES,
-        SPEECH_MODEL_SHA256,
+        model.bytes,
+        model.sha256,
         on_progress,
     )
 }
@@ -77,7 +75,7 @@ fn save_verified(
         .collect::<String>();
     ensure!(
         sha256 == expected_sha256,
-        "The downloaded speech model is damaged, please try again"
+        "The downloaded model is damaged, please try again"
     );
     file.sync_all()?;
     fs::rename(&partial_path, path)?;
@@ -85,5 +83,5 @@ fn save_verified(
 }
 
 #[cfg(test)]
-#[path = "download_speech_model_test.rs"]
+#[path = "download_model_test.rs"]
 mod tests;

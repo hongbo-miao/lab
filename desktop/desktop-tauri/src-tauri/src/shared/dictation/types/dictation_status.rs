@@ -3,7 +3,7 @@ use serde::Serialize;
 #[derive(Clone, Debug, Serialize)]
 #[serde(rename_all = "camelCase", tag = "kind")]
 pub enum DictationStatus {
-    NeedsModel { error: Option<String> },
+    NeedsModels { bytes: u64, error: Option<String> },
     Downloading { progress: f64 },
     Loading,
     Ready { error: Option<String> },

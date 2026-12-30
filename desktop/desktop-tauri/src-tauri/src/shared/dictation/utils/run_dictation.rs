@@ -1,51 +1,41 @@
-use std::path::Path;
 use std::sync::mpsc::Receiver;
 
 use anyhow::{Result, bail};
 use tauri::{AppHandle, Emitter};
 use tauri_plugin_clipboard_manager::ClipboardExt;
-use transcribe_cpp::{Model, Session};
 
 use crate::shared::audio::types::recorder::Recording;
 use crate::shared::dictation::types::dictation_command::DictationCommand;
+use crate::shared::dictation::types::dictation_models::DictationModels;
 use crate::shared::dictation::types::dictation_status::DictationStatus;
 use crate::shared::dictation::utils::paste::paste;
 use crate::shared::dictation::utils::record::record;
 use crate::shared::dictation::utils::set_status::set_status;
 use crate::shared::dictation::utils::transcribe::transcribe;
-use crate::shared::speech_model::utils::download_speech_model::download_speech_model;
-use crate::shared::speech_model::utils::get_speech_model_path::get_speech_model_path;
+use crate::shared::model::utils::download_missing_models::download_missing_models;
+use crate::shared::model::utils::get_missing_models::get_missing_models;
 use crate::shared::window::utils::hide_preview::hide_preview;
 use crate::shared::window::utils::show_preview::show_preview;
 
-/// Runs on its own thread, which owns the microphone stream and the speech model.
+/// Runs on its own thread, which owns the microphone stream and the models.
 pub fn run_dictation(app: &AppHandle, commands: &Receiver<DictationCommand>) {
-    let model_path = match get_speech_model_path(app) {
-        Ok(model_path) => model_path,
-        Err(error) => return set_status(app, needs_model(Some(error))),
-    };
-    let mut session = None;
-    if model_path.exists() {
-        session = load_session(app, &model_path);
-        discard_waiting(commands);
-    } else {
-        set_status(app, needs_model(None));
-    }
+    let mut models = load_models(app);
+    discard_waiting(commands);
 
     while let Ok(command) = commands.recv() {
-        match (command, &mut session) {
-            (DictationCommand::DownloadModel, None) => {
+        match (command, &mut models) {
+            (DictationCommand::DownloadModels, None) => {
                 set_status(app, DictationStatus::Downloading { progress: 0.0 });
                 let on_progress =
                     |progress| set_status(app, DictationStatus::Downloading { progress });
-                match download_speech_model(&model_path, on_progress) {
-                    Ok(()) => session = load_session(app, &model_path),
-                    Err(error) => set_status(app, needs_model(Some(error))),
+                match download_missing_models(app, on_progress) {
+                    Ok(()) => models = load_models(app),
+                    Err(error) => set_status(app, needs_models(app, Some(error))),
                 }
                 discard_waiting(commands);
             }
-            (DictationCommand::StartRecording, Some(session)) => {
-                let result = dictate(app, session, commands);
+            (DictationCommand::StartRecording, Some(models)) => {
+                let result = dictate(app, models, commands);
                 hide_preview(app);
                 set_status(app, ready(result.err()));
                 discard_waiting(commands);
@@ -60,15 +50,19 @@ fn discard_waiting(commands: &Receiver<DictationCommand>) {
     while commands.try_recv().is_ok() {}
 }
 
-fn load_session(app: &AppHandle, model_path: &Path) -> Option<Session> {
+fn load_models(app: &AppHandle) -> Option<DictationModels> {
+    if !matches!(get_missing_models(app), Ok(models) if models.is_empty()) {
+        set_status(app, needs_models(app, None));
+        return None;
+    }
     set_status(app, DictationStatus::Loading);
-    match Model::load(model_path).and_then(|model| model.session()) {
-        Ok(session) => {
+    match DictationModels::load(app) {
+        Ok(models) => {
             set_status(app, ready(None));
-            Some(session)
+            Some(models)
         }
         Err(error) => {
-            set_status(app, needs_model(Some(error.into())));
+            set_status(app, needs_models(app, Some(error)));
             None
         }
     }
@@ -76,27 +70,29 @@ fn load_session(app: &AppHandle, model_path: &Path) -> Option<Session> {
 
 fn dictate(
     app: &AppHandle,
-    session: &mut Session,
+    models: &mut DictationModels,
     commands: &Receiver<DictationCommand>,
 ) -> Result<()> {
     show_preview(app)?;
-    let recording = record(app, session, commands)?;
-    let result = deliver(app, session, &recording);
+    let recording = record(app, &mut models.preview, commands)?;
+    let result = deliver(app, models, &recording);
     match recording.interruption {
         Some(interruption) => bail!(interruption),
         None => result,
     }
 }
 
-fn deliver(app: &AppHandle, session: &mut Session, recording: &Recording) -> Result<()> {
-    let transcript = transcribe(session, recording)?;
+fn deliver(app: &AppHandle, models: &mut DictationModels, recording: &Recording) -> Result<()> {
+    let transcript = transcribe(models, recording)?;
     app.emit("transcript", &transcript)?;
     app.clipboard().write_text(transcript.text)?;
     paste(app)
 }
 
-fn needs_model(error: Option<anyhow::Error>) -> DictationStatus {
-    DictationStatus::NeedsModel {
+fn needs_models(app: &AppHandle, error: Option<anyhow::Error>) -> DictationStatus {
+    let missing_models = get_missing_models(app).unwrap_or_default();
+    DictationStatus::NeedsModels {
+        bytes: missing_models.iter().map(|model| model.bytes).sum(),
         error: error.map(|error| format!("{error:#}")),
     }
 }

@@ -13,6 +13,9 @@
   {#each transcripts as transcript (transcript)}
     <li>
       <p>{transcript.text}</p>
+      {#if transcript.spokenText !== transcript.text}
+        <p class="spoken">You said: {transcript.spokenText}</p>
+      {/if}
       <footer>
         <span>
           {transcript.audioSeconds.toFixed(1)} s of speech, written in {transcript.transcribeSeconds.toFixed(1)} s
@@ -45,6 +48,11 @@
     line-height: 1.5;
     overflow-wrap: anywhere;
     user-select: text;
+  }
+
+  .spoken {
+    font-size: 12px;
+    color: var(--text-muted);
   }
 
   footer {
