@@ -18,6 +18,11 @@ pub mod clean_up {
     pub mod types {
         pub mod cleaner;
     }
+    pub mod utils {
+        pub mod get_weight_name;
+        pub mod guess_tokens;
+        pub mod load_clean_up_model;
+    }
 }
 pub mod dictation {
     pub mod types {

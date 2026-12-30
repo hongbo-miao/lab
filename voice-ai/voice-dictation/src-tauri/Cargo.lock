@@ -5131,6 +5131,7 @@ version = "1.0.0"
 dependencies = [
  "anyhow",
  "candle-core",
+ "candle-nn",
  "candle-transformers",
  "cpal",
  "enigo",
