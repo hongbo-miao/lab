@@ -1002,7 +1002,7 @@ wheels = [
 
 [[package]]
 name = "prefect"
-version = "3.9.8"
+version = "3.9.9"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "aiosqlite" },
@@ -1062,14 +1062,14 @@ dependencies = [
     { name = "websockets" },
     { name = "whenever" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/6e/a3/071b66237c66e21cff4c87b2901359342716116724170959b465289c9562/prefect-3.9.8.tar.gz", hash = "sha256:b54b24e12d6672e24895300f94b714bf59f11a06056e060a1eb1e9f36c35cd17", size = 6398836, upload-time = "2026-12-10T23:59:33.831Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/bc/70/b8e22dbd43890618ca3547ad12226c9fec1897436274c781b4c652ca1097/prefect-3.9.9.tar.gz", hash = "sha256:00dc00a34580fe92089d373fb5d02afb84b3b04ae82f01d34ea9ba85db993a92", size = 6413802, upload-time = "2026-12-22T19:02:43.398Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/be/5b/d8853a0528b4f200d2119f952bf77718038d5a32ceecae4e3611411e5400/prefect-3.9.8-py3-none-any.whl", hash = "sha256:c262001230a21a19879bab3e89b7afdf087b355c3d822a93e6f5d2fb723f7f68", size = 7050044, upload-time = "2026-12-10T23:59:30.734Z" },
+    { url = "https://files.pythonhosted.org/packages/0a/e2/81a8f07ea00f7936f80c5265b71d690860165426b479720288af999cb5c6/prefect-3.9.9-py3-none-any.whl", hash = "sha256:96f798ac70cf1a58d5e849025dce0bca522d7fc5a11b5497be93f38daec570c5", size = 7062376, upload-time = "2026-12-22T19:02:40.683Z" },
 ]
 
 [[package]]
 name = "prefect-client"
-version = "3.9.8"
+version = "3.9.9"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "amplitude-analytics" },
@@ -1113,9 +1113,9 @@ dependencies = [
     { name = "websockets" },
     { name = "whenever" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/4d/5c/82ce609da302ad7fd1f9cfa559d2a9ef8ecb429a6adc07b40e0326c72dc2/prefect_client-3.9.8.tar.gz", hash = "sha256:8f68e950468ecbcb23c229cf7d85937f8cef85aeabcb5a233cafffd0b3b66f5f", size = 981139, upload-time = "2026-12-10T23:59:41.377Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/7b/82/2ce1eaa5483053f8d491a768a0fa8e420cf1bc2b5a0cbf8e9bfda2f9ab2f/prefect_client-3.9.9.tar.gz", hash = "sha256:bdfcea6d46965091b36f09d0d1ae505096049958b3de6865eb9df100d7015942", size = 990896, upload-time = "2026-12-22T19:02:30.673Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/44/37/868a35edbe06bfd3178f2226e483d1be3864bd71ec9cbd6f77ba437d5db3/prefect_client-3.9.8-py3-none-any.whl", hash = "sha256:8978732b6980ae949944ae98dba98ac8f34ef766bc936ae6eca6cbe6bc804a16", size = 1206454, upload-time = "2026-12-10T23:59:39.663Z" },
+    { url = "https://files.pythonhosted.org/packages/41/72/112b4f384644e5c2fcbbaf068ddb599700c73e98f26b1e35d1561de801b3/prefect_client-3.9.9-py3-none-any.whl", hash = "sha256:96a298d7d84263f7b28d160ae86e57b03806dfd81f6e8b638d9955479b14fe3e", size = 1215256, upload-time = "2026-12-22T19:02:28.365Z" },
 ]
 
 [[package]]
@@ -1137,8 +1137,8 @@ dev = [
 
 [package.metadata]
 requires-dist = [
-    { name = "prefect", specifier = "==3.9.8" },
-    { name = "prefect-client", specifier = "==3.9.8" },
+    { name = "prefect", specifier = "==3.9.9" },
+    { name = "prefect-client", specifier = "==3.9.9" },
     { name = "pyspark-client", specifier = "==4.3.0" },
 ]
 
