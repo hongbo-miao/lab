@@ -645,6 +645,7 @@ Some experiments go beyond what's practical in production. Take what works for y
     - **Zipformer** - Multi-scale U-Net-like Transformer-based automatic speech recognition (ASR) model
     - **Qwen3-ASR** - Large language model (LLM)-based automatic speech recognition (ASR) model
     - **Parakeet TDT** - Fast Conformer-based Token-and-Duration Transducer (TDT) automatic speech recognition (ASR) model
+    - **Nemotron Unified ASR** - FastConformer-based Transducer for both streaming and offline automatic speech recognition (ASR)
     - **Cohere Transcribe** - Conformer encoder + Transformer decoder automatic speech recognition (ASR) model
   - Automatic Speech Recognition (ASR) Inference
     - **Faster Whisper** - Fast Whisper inference using CTranslate2
@@ -652,6 +653,7 @@ Some experiments go beyond what's practical in production. Take what works for y
     - **WhisperKit** - On-device Whisper for Apple
     - **whisper.cpp** - High-performance Whisper inference in C/C++
     - **NVIDIA NeMo** - Conversational AI toolkit for building, training, and fine-tuning speech AI models (automatic speech recognition (ASR), text-to-speech (TTS)) and large language models (LLMs)
+    - **transcribe.cpp** - High-performance inference for many automatic speech recognition (ASR) models in C/C++
     - **sherpa-onnx** - Real-time, on-device voice activity detector (VAD), speaker diarization, speech recognition (ASR), and text-to-speech (TTS) using ONNX models
   - Automatic Speech Recognition (ASR) Evaluation
     - **JiWER** - Automatic speech recognition evaluation, including word error rate (WER), match error rate (MER), word information lost (WIL), word information preserved (WIP), and character error rate (CER)
@@ -1121,7 +1123,8 @@ Some experiments go beyond what's practical in production. Take what works for y
 
 - **Tauri** - Cross-platform desktop application framework with a Rust backend and web frontend
 - **Svelte** - Web framework
-- **transcribe.cpp** - On-device automatic speech recognition (ASR), running NVIDIA Nemotron
+- **transcribe.cpp** - On-device automatic speech recognition (ASR), running NVIDIA Nemotron and Cohere Transcribe
+- **Candle** - Machine learning framework in Rust, running a small language model (SLM) that applies spoken corrections
 - **CPAL** - Cross-platform audio input and output
 
 ## Ethereum
