@@ -2174,6 +2174,7 @@ jobs:
       workflow: ${{ needs.detect-changes.outputs.workflow-test-other == 'true' }}
       # Applications
       bazel: ${{ needs.detect-changes.outputs.bazel == 'true' }}
+      ethereum: ${{ needs.detect-changes.outputs.ethereum == 'true' }}
       hm-prowler: ${{ needs.detect-changes.outputs.hm-prowler == 'true' }}
       hm-xxhash: ${{ needs.detect-changes.outputs.hm-xxhash == 'true' }}
       lean: ${{ needs.detect-changes.outputs.lean == 'true' }}
