@@ -35,7 +35,8 @@ pub mod dictation {
     }
     pub mod utils {
         pub mod clean;
-        pub mod find_pause;
+        pub mod find_pauses;
+        pub mod find_repeat;
         pub mod finish_part;
         pub mod get_agreed_text;
         pub mod join_text;
@@ -44,6 +45,7 @@ pub mod dictation {
         pub mod run_dictation;
         pub mod set_status;
         pub mod split_last_sentence;
+        pub mod strip_last_words;
         pub mod transcribe;
         pub mod transcribe_speech;
     }

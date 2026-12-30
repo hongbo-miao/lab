@@ -8,6 +8,8 @@ pub struct FinishedSpeech {
     pub waiting_text: String,
     pub spoken_text: String,
     pub sample_count: usize,
+    /// The seconds after `sample_count` that were transcribed and are only heard again.
+    pub repeated_seconds: f64,
 }
 
 impl FinishedSpeech {
