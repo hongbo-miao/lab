@@ -20,11 +20,6 @@ terraform {
       source  = "hashicorp/helm"
       version = "3.3.0"
     }
-    # https://search.opentofu.org/provider/gavinbunney/kubectl/latest
-    kubectl = {
-      source  = "gavinbunney/kubectl"
-      version = "1.19.0"
-    }
     # https://search.opentofu.org/provider/hashicorp/kubernetes/latest
     kubernetes = {
       source  = "hashicorp/kubernetes"
