@@ -29,6 +29,7 @@ func VerifyPassword(ctx context.Context, uid string, password string) (bool, err
 		}
 	}(conn)
 
+	//nolint:staticcheck // dgo.NewClient is the replacement, but its Close leaks the connection
 	dgraphClient := dgo.NewDgraphClient(api.NewDgraphClient(conn))
 	txn := dgraphClient.NewTxn()
 	defer func(txn *dgo.Txn, ctx context.Context) {

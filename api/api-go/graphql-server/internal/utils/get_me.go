@@ -38,6 +38,7 @@ func GetMe(ctx context.Context, id string) (*Me, error) {
 		}
 	}(conn)
 
+	//nolint:staticcheck // dgo.NewClient is the replacement, but its Close leaks the connection
 	dgraphClient := dgo.NewDgraphClient(api.NewDgraphClient(conn))
 	txn := dgraphClient.NewTxn()
 	defer func(txn *dgo.Txn, ctx context.Context) {
