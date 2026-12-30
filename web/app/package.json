@@ -23,18 +23,6 @@
     "storybook-publish": "chromatic --build-script-name storybook-build",
     "lighthouse": "lhci autorun"
   },
-  "browserslist": {
-    "production": [
-      ">0.2%",
-      "not dead",
-      "not op_mini all"
-    ],
-    "development": [
-      "last 1 chrome version",
-      "last 1 firefox version",
-      "last 1 safari version"
-    ]
-  },
   "dependencies": {
     "@grafana/faro-web-sdk": "2.18.0",
     "@grafana/faro-web-tracing": "2.18.0",
