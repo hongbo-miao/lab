@@ -9,11 +9,14 @@ use transcribe_cpp::{Model, Session};
 use crate::shared::audio::types::recorder::Recording;
 use crate::shared::dictation::types::dictation_command::DictationCommand;
 use crate::shared::dictation::types::dictation_status::DictationStatus;
+use crate::shared::dictation::utils::paste::paste;
 use crate::shared::dictation::utils::record::record;
 use crate::shared::dictation::utils::set_status::set_status;
 use crate::shared::dictation::utils::transcribe::transcribe;
 use crate::shared::speech_model::utils::download_speech_model::download_speech_model;
 use crate::shared::speech_model::utils::get_speech_model_path::get_speech_model_path;
+use crate::shared::window::utils::hide_preview::hide_preview;
+use crate::shared::window::utils::show_preview::show_preview;
 
 /// Runs on its own thread, which owns the microphone stream and the speech model.
 pub fn run_dictation(app: &AppHandle, commands: &Receiver<DictationCommand>) {
@@ -43,6 +46,7 @@ pub fn run_dictation(app: &AppHandle, commands: &Receiver<DictationCommand>) {
             }
             (DictationCommand::StartRecording, Some(session)) => {
                 let result = dictate(app, session, commands);
+                hide_preview(app);
                 set_status(app, ready(result.err()));
                 discard_waiting(commands);
             }
@@ -75,6 +79,7 @@ fn dictate(
     session: &mut Session,
     commands: &Receiver<DictationCommand>,
 ) -> Result<()> {
+    show_preview(app)?;
     let recording = record(app, session, commands)?;
     let result = deliver(app, session, &recording);
     match recording.interruption {
@@ -87,7 +92,7 @@ fn deliver(app: &AppHandle, session: &mut Session, recording: &Recording) -> Res
     let transcript = transcribe(session, recording)?;
     app.emit("transcript", &transcript)?;
     app.clipboard().write_text(transcript.text)?;
-    Ok(())
+    paste(app)
 }
 
 fn needs_model(error: Option<anyhow::Error>) -> DictationStatus {

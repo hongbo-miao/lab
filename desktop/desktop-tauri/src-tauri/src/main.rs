@@ -19,6 +19,7 @@ use crate::shared::dictation::types::dictation_command::DictationCommand;
 use crate::shared::dictation::types::dictation_status::DictationStatus;
 use crate::shared::dictation::utils::run_dictation::run_dictation;
 use crate::shared::tray::utils::create_tray::create_tray;
+use crate::shared::window::utils::create_preview::create_preview;
 use crate::shared::window::utils::show_window::show_window;
 
 const SHORTCUT: &str = "Alt+Shift+Space";
@@ -37,6 +38,7 @@ fn main() -> Result<()> {
         ])
         .setup(move |app| {
             create_tray(app.handle())?;
+            create_preview(app.handle())?;
             let handle = app.handle().clone();
             thread::spawn(move || run_dictation(&handle, &received_commands));
             app.global_shortcut()

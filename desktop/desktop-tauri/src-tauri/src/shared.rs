@@ -16,6 +16,7 @@ pub mod dictation {
         pub mod dictation_transcript;
     }
     pub mod utils {
+        pub mod paste;
         pub mod record;
         pub mod run_dictation;
         pub mod set_status;
@@ -40,7 +41,13 @@ pub mod tray {
     }
 }
 pub mod window {
+    pub mod constants {
+        pub mod preview_window;
+    }
     pub mod utils {
+        pub mod create_preview;
+        pub mod hide_preview;
+        pub mod show_preview;
         pub mod show_window;
     }
 }
