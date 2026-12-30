@@ -246,6 +246,8 @@ lint-kotlin-fix:
 lint-kubernetes-manifest:
     kubeconform \
         -kubernetes-version=1.34.0 \
+        -schema-location=default \
+        -schema-location='https://raw.githubusercontent.com/datreeio/CRDs-catalog/main/{{{{.Group}}/{{{{.ResourceKind}}_{{{{.ResourceAPIVersion}}.json' \
         -ignore-filename-pattern='.*my-values.yaml' \
         -ignore-filename-pattern=kubernetes/manifests/argocd/ \
         -ignore-filename-pattern=kubernetes/manifests/elastic/ \

@@ -17,7 +17,11 @@ if [ $is_debug = false ]; then
 fi
 
 for cluster in "${CLUSTERS[@]}"; do
-  echo "# Install Ingress on: k3d-${cluster}"
+  echo "# Install Traefik on: k3d-${cluster}"
+  kubectl apply \
+    --context="k3d-${cluster}" \
+    --server-side \
+    --filename=https://github.com/kubernetes-sigs/gateway-api/releases/download/v1.7.0/standard-install.yaml
   helm upgrade \
     traefik \
     traefik \
@@ -25,7 +29,11 @@ for cluster in "${CLUSTERS[@]}"; do
     --repo=https://traefik.github.io/charts \
     --kube-context="k3d-${cluster}" \
     --namespace=hm-traefik \
-    --create-namespace
+    --create-namespace \
+    --set=providers.kubernetesGateway.enabled=true \
+    --set=providers.kubernetesIngress.enabled=false \
+    --set=ingressClass.enabled=false \
+    --set=gateway.listeners.web.namespacePolicy.from=All
   echo "=================================================="
 done
 if [ $is_debug = false ]; then
