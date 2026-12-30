@@ -40,7 +40,6 @@ pub fn run_dictation(app: &AppHandle, commands: &Receiver<DictationCommand>) {
                 set_status(app, ready(result.err()));
                 discard_waiting(commands);
             }
-            (DictationCommand::Quit, _) => break,
             _ => {}
         }
     }

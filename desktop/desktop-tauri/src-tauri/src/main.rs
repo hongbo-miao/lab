@@ -10,7 +10,6 @@ mod shared;
 use std::sync::Mutex;
 use std::sync::mpsc::{Sender, channel};
 use std::thread;
-use std::time::Duration;
 
 use anyhow::Result;
 use tauri::{Manager, RunEvent, WindowEvent};
@@ -24,11 +23,9 @@ use crate::shared::window::utils::create_preview::create_preview;
 use crate::shared::window::utils::show_window::show_window;
 
 const SHORTCUT: &str = "Alt+Shift+Space";
-const QUIT_TIMEOUT: Duration = Duration::from_secs(3);
 
 fn main() -> Result<()> {
     let (commands, received_commands) = channel();
-    let (finished, wait_for_finish) = channel::<()>();
     tauri::Builder::default()
         .plugin(tauri_plugin_clipboard_manager::init())
         .plugin(tauri_plugin_global_shortcut::Builder::new().build())
@@ -43,10 +40,7 @@ fn main() -> Result<()> {
             create_tray(app.handle())?;
             create_preview(app.handle())?;
             let handle = app.handle().clone();
-            thread::spawn(move || {
-                run_dictation(&handle, &received_commands);
-                drop(finished);
-            });
+            thread::spawn(move || run_dictation(&handle, &received_commands));
             app.global_shortcut()
                 .on_shortcut(SHORTCUT, |app, _, event| {
                     let command = match event.state {
@@ -66,17 +60,12 @@ fn main() -> Result<()> {
             }
         })
         .build(tauri::generate_context!())?
-        .run(move |app, event| match event {
-            // The GPU library crashes at exit while models are still loaded
-            RunEvent::Exit => {
-                let _ = app
-                    .state::<Sender<DictationCommand>>()
-                    .send(DictationCommand::Quit);
-                let _ = wait_for_finish.recv_timeout(QUIT_TIMEOUT);
-            }
+        .run(|_app, event| match event {
+            // Skips the GPU library's own exit code, which crashes while models are loaded
+            RunEvent::Exit => signal_hook::low_level::exit(0),
             // A click on the Dock icon brings back the closed window
             #[cfg(target_os = "macos")]
-            RunEvent::Reopen { .. } => show_window(app),
+            RunEvent::Reopen { .. } => show_window(_app),
             _ => {}
         });
     Ok(())
