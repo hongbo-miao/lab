@@ -16,9 +16,9 @@ spec:
         - matchLabels:
             app: internal-client
             io.cilium.k8s.policy.cluster: west
-    # North-south: the ingress controller terminates external traffic and must be allowed
+    # North-south: the gateway terminates external traffic and must be allowed
     # explicitly. Without this rule Traefik is itself an unauthorized client and every
-    # request through the ingress hangs on a blocked backend.
+    # request through the gateway hangs on a blocked backend.
     - fromEndpoints:
         - matchLabels:
             io.kubernetes.pod.namespace: traefik

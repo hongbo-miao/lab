@@ -26,8 +26,8 @@ just test-failover
 just apply-network-policy
 just test-connectivity
 
-just install-ingress
-just deploy-ingress-route
+just install-gateway
+just deploy-http-route
 just edge-up
 just test-edge
 just external-client-up

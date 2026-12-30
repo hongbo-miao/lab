@@ -12,6 +12,7 @@ EDGE_HOST := "127.0.0.1"
 EDGE_PORT := "8080"
 EDGE_STATS_PORT := "8404"
 CILIUM_VERSION := "1.19.7"
+GATEWAY_API_VERSION := "v1.7.0"
 HELM_RELEASE_NAME := "cilium"
 
 kind-up:
@@ -76,13 +77,14 @@ test-failover:
 apply-network-policy:
     kubectl --context={{ EAST_CONTEXT }} apply -f kubernetes/manifests/allow-west-client-network-policy.yaml
 
-install-ingress: add-traefik-helm-repository install-ingress-west install-ingress-east
+install-gateway: add-traefik-helm-repository install-gateway-west install-gateway-east
 
 add-traefik-helm-repository:
     helm repo add traefik https://traefik.github.io/charts
     helm repo update traefik
 
-install-ingress-west:
+install-gateway-west:
+    kubectl --context={{ WEST_CONTEXT }} apply --server-side -f https://github.com/kubernetes-sigs/gateway-api/releases/download/{{ GATEWAY_API_VERSION }}/standard-install.yaml
     helm install traefik traefik/traefik \
         --namespace=traefik \
         --create-namespace \
@@ -90,7 +92,8 @@ install-ingress-west:
         --values=kubernetes/traefik/traefik-values.yaml
     kubectl --context={{ WEST_CONTEXT }} --namespace=traefik rollout status deployment/traefik
 
-install-ingress-east:
+install-gateway-east:
+    kubectl --context={{ EAST_CONTEXT }} apply --server-side -f https://github.com/kubernetes-sigs/gateway-api/releases/download/{{ GATEWAY_API_VERSION }}/standard-install.yaml
     helm install traefik traefik/traefik \
         --namespace=traefik \
         --create-namespace \
@@ -98,9 +101,9 @@ install-ingress-east:
         --values=kubernetes/traefik/traefik-values.yaml
     kubectl --context={{ EAST_CONTEXT }} --namespace=traefik rollout status deployment/traefik
 
-deploy-ingress-route:
-    kubectl --context={{ WEST_CONTEXT }} apply -f kubernetes/manifests/echo-server-ingress.yaml
-    kubectl --context={{ EAST_CONTEXT }} apply -f kubernetes/manifests/echo-server-ingress.yaml
+deploy-http-route:
+    kubectl --context={{ WEST_CONTEXT }} apply -f kubernetes/manifests/echo-server-http-route.yaml
+    kubectl --context={{ EAST_CONTEXT }} apply -f kubernetes/manifests/echo-server-http-route.yaml
 
 # Stands in for a Cloudflare Load Balancer sitting in front of both clusters.
 edge-up:
@@ -119,7 +122,7 @@ edge-down:
 test-edge:
     for i in $(seq 1 20); do curl -s http://{{ EDGE_HOST }}:{{ EDGE_PORT }}; echo; done | sort | uniq -c
 
-# Cilium-tier failure: local pods disappear but the cluster ingress stays healthy, so the
+# Cilium-tier failure: local pods disappear but the cluster gateway stays healthy, so the
 # edge keeps both clusters in rotation and the mesh silently serves from the remote cluster.
 test-mesh-failover:
     kubectl --context={{ WEST_CONTEXT }} --namespace={{ NAMESPACE }} scale deployment/echo-server --replicas=0
@@ -128,7 +131,7 @@ test-mesh-failover:
     kubectl --context={{ WEST_CONTEXT }} --namespace={{ NAMESPACE }} scale deployment/echo-server --replicas=2
     kubectl --context={{ WEST_CONTEXT }} --namespace={{ NAMESPACE }} rollout status deployment/echo-server
 
-# Edge-tier failure: the whole west ingress goes away, so the edge health check ejects
+# Edge-tier failure: the whole west gateway goes away, so the edge health check ejects
 # that cluster from the pool after ~6 seconds.
 test-edge-failover:
     kubectl --context={{ WEST_CONTEXT }} --namespace=traefik scale deployment/traefik --replicas=0
