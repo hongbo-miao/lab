@@ -997,7 +997,7 @@ Some experiments go beyond what's practical in production. Take what works for y
 
 - **Gin** - Web framework
 - **gRPC** - Remote procedure call (RPC) framework
-- **graphql-go** - GraphQL
+- **gqlgen** - GraphQL
 - **jwt-go** - JSON Web Token (JWT)
 - **gin-contrib/cors** - Cross-Origin Resource Sharing (CORS)
 - **opa** - Open Policy Agent
