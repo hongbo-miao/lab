@@ -33,6 +33,6 @@ var signInGraphQLField = graphql.Field{
 	Resolve: func(p graphql.ResolveParams) (interface{}, error) {
 		email := p.Args["email"].(string)
 		password := p.Args["password"].(string)
-		return utils.SignIn(email, password)
+		return utils.SignIn(p.Context, email, password)
 	},
 }

@@ -27,6 +27,6 @@ var greetingGraphQLField = graphql.Field{
 	Resolve: func(p graphql.ResolveParams) (interface{}, error) {
 		firstName := p.Args["firstName"].(string)
 		lastName := p.Args["lastName"].(string)
-		return utils.GetGreeting(firstName, lastName)
+		return utils.GetGreeting(p.Context, firstName, lastName)
 	},
 }

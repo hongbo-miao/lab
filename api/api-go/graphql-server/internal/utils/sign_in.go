@@ -1,7 +1,9 @@
 package utils
 
 import (
+	"context"
 	"errors"
+
 	"github.com/rs/zerolog/log"
 )
 
@@ -9,14 +11,14 @@ type JWT struct {
 	JWTToken string `json:"jwtToken"`
 }
 
-func SignIn(email string, password string) (*JWT, error) {
-	user, err := GetUserByEmail(email)
+func SignIn(ctx context.Context, email string, password string) (*JWT, error) {
+	user, err := GetUserByEmail(ctx, email)
 	if err != nil {
 		log.Error().Err(err).Msg("GetUserByEmail")
 		return nil, err
 	}
 
-	isPasswordValid, err := VerifyPassword(user.ID, password)
+	isPasswordValid, err := VerifyPassword(ctx, user.ID, password)
 	if err != nil {
 		log.Error().Err(err).Msg("VerifyPassword")
 		return nil, err

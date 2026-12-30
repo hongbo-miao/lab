@@ -36,6 +36,6 @@ var opaGraphQLField = graphql.Field{
 		myID := p.Context.Value(types.ContextKey("myID")).(string)
 		action := p.Args["action"].(string)
 		resource := p.Args["resource"].(string)
-		return utils.GetOPADecision(myID, action, resource)
+		return utils.GetOPADecision(p.Context, myID, action, resource)
 	},
 }

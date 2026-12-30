@@ -40,64 +40,28 @@ spec:
                 configMapKeyRef:
                   name: decision-logger-configmap
                   key: port
-
-            # ---- ELASTIC APM BEGIN ----
-            - name: ELASTIC_APM_SERVICE_NAME
+            - name: OTEL_SERVICE_NAME
               valueFrom:
                 configMapKeyRef:
                   name: decision-logger-configmap
-                  key: elastic_apm_service_name
-            - name: ELASTIC_APM_SERVER_URL
+                  key: otel_service_name
+            - name: OTEL_EXPORTER_OTLP_ENDPOINT
               valueFrom:
                 configMapKeyRef:
-                  name: elastic-apm-configmap
-                  key: elastic_apm_server_url
-            - name: ELASTIC_APM_ENVIRONMENT
+                  name: decision-logger-configmap
+                  key: otel_exporter_otlp_endpoint
+            - name: OTEL_EXPORTER_OTLP_HEADERS
               valueFrom:
                 configMapKeyRef:
-                  name: elastic-apm-configmap
-                  key: elastic_apm_environment
-            - name: ELASTIC_APM_SECRET_TOKEN
-              valueFrom:
-                secretKeyRef:
-                  name: hm-elastic-apm
-                  key: token
-            - name: ELASTIC_APM_VERIFY_SERVER_CERT
+                  name: decision-logger-configmap
+                  key: otel_exporter_otlp_headers
+            - name: OTEL_RESOURCE_ATTRIBUTES
               valueFrom:
                 configMapKeyRef:
-                  name: elastic-apm-configmap
-                  key: elastic_apm_verify_server_cert
-            - name: ELASTIC_APM_SERVER_CERT
-              valueFrom:
-                configMapKeyRef:
-                  name: elastic-apm-configmap
-                  key: elastic_apm_server_cert
-            - name: ELASTIC_APM_LOG_LEVEL
-              valueFrom:
-                configMapKeyRef:
-                  name: elastic-apm-configmap
-                  key: elastic_apm_log_level
-            - name: ELASTIC_APM_LOG_FILE
-              valueFrom:
-                configMapKeyRef:
-                  name: elastic-apm-configmap
-                  key: elastic_apm_log_file
-                  # ---- ELASTIC APM END ----
+                  name: decision-logger-configmap
+                  key: otel_resource_attributes
 
           ports:
             - name: decision-logger
               protocol: TCP
               containerPort: 41797
-
-          # ---- ELASTIC APM BEGIN ----
-          volumeMounts:
-            - name: elastic-apm-volume
-              mountPath: /data/elastic-apm
-              # ---- ELASTIC APM END ----
-
-      # ---- ELASTIC APM BEGIN ----
-      volumes:
-        - name: elastic-apm-volume
-          persistentVolumeClaim:
-            claimName: elastic-apm-pvc
-            # ---- ELASTIC APM END ----

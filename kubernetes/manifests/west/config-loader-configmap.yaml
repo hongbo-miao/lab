@@ -20,4 +20,7 @@ data:
   postgres_db: "opa_db"
   postgres_user: "admin"
   postgres_password: "passw0rd"
-  elastic_apm_service_name: "hm-config-loader"
+  otel_service_name: "hm-config-loader"
+  otel_exporter_otlp_endpoint: "http://tempo-distributor.production-hm-tempo.svc:4318"
+  otel_exporter_otlp_headers: "X-Scope-OrgID=hm"
+  otel_resource_attributes: "deployment.environment.name=production"

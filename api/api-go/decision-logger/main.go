@@ -8,19 +8,21 @@ import (
 	"github.com/hongbo-miao/lab/api/api-go/decision-logger/internal/handlers"
 	"github.com/hongbo-miao/lab/api/api-go/decision-logger/internal/utils"
 	"github.com/rs/zerolog/log"
-	"go.elastic.co/apm/module/apmgin/v2"
+	"go.opentelemetry.io/contrib/instrumentation/github.com/gin-gonic/gin/otelgin"
 )
 
 func main() {
 	utils.InitLogger()
 	config := utils.GetConfig()
+	utils.InitTracer()
 	log.Info().
 		Str("AppEnv", config.AppEnv).
 		Str("Port", config.Port).
 		Msg("main")
 
 	r := gin.New()
-	r.Use(apmgin.Middleware(r))
+	r.Use(otelgin.Middleware("hm-decision-logger"))
+	r.Use(gin.Recovery())
 	r.Use(logger.SetLogger())
 	r.GET("/", controllers.Health)
 	r.GET("/metrics", handlers.PrometheusHandler())

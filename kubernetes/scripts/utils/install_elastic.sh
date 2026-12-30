@@ -16,12 +16,10 @@ echo "=================================================="
 # kubectl logs --namespace=hm-elastic-system statefulset.apps/elastic-operator --follow
 
 # Deploy Elasticsearch
-echo "# Deploy Elasticsearch, Kibana, APM"
+echo "# Deploy Elasticsearch, Kibana"
 kubectl apply --filename=kubernetes/manifests/elastic/hm-elastic-namespace.yaml
 kubectl apply --filename=kubernetes/manifests/elastic/hm-elasticsearch.yaml
 kubectl apply --filename=kubernetes/manifests/elastic/hm-kibana.yaml
-kubectl apply --filename=kubernetes/manifests/elastic/hm-apm.yaml
-# kubectl delete --filename=kubernetes/manifests/elastic/hm-apm.yaml
 # kubectl delete --filename=kubernetes/manifests/elastic/hm-kibana.yaml
 # kubectl delete --filename=kubernetes/manifests/elastic/hm-elasticsearch.yaml
 # kubectl delete --filename=kubernetes/manifests/elastic/hm-elastic-namespace.yaml
@@ -29,9 +27,7 @@ sleep 60
 echo "=================================================="
 
 echo "# Check Elastic"
-for d in hm-apm-apm-server hm-kibana-kb; do
-  kubectl rollout status deployment/${d} --namespace=hm-elastic
-done
+kubectl rollout status deployment/hm-kibana-kb --namespace=hm-elastic
 echo "=================================================="
 
 # Elasticsearch
@@ -48,22 +44,3 @@ echo "=================================================="
 # kubectl get secret hm-elasticsearch-es-elastic-user \
 #   --namespace=hm-elastic \
 #   --output=jsonpath="{.data.elastic}" | base64 --decode; echo
-
-# Elastic APM
-echo "# Save Elastic APM tls.crt locally"
-rm -f kubernetes/data/elastic-apm/tls.crt
-kubectl get secret hm-apm-apm-http-certs-public \
-  --namespace=hm-elastic \
-  --output=go-template='{{index .data "tls.crt" | base64decode }}' \
-  > kubernetes/data/elastic-apm/tls.crt
-echo "=================================================="
-
-echo "# Save Elastic APM token in Kubernetes secret"
-kubectl apply --filename=kubernetes/manifests/west/hm-namespace.yaml
-ELASTIC_APM_TOKEN=$(kubectl get secret hm-apm-apm-token \
-  --namespace=hm-elastic \
-  --output=go-template='{{index .data "secret-token" | base64decode}}')
-kubectl create secret generic hm-elastic-apm \
-  --namespace=hm \
-  --from-literal="token=${ELASTIC_APM_TOKEN}"
-echo "=================================================="

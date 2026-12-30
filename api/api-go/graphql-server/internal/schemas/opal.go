@@ -36,6 +36,6 @@ var opalGraphQLField = graphql.Field{
 		myID := p.Context.Value(types.ContextKey("myID")).(string)
 		action := p.Args["action"].(string)
 		resource := p.Args["resource"].(string)
-		return utils.GetOPALDecision(myID, action, resource)
+		return utils.GetOPALDecision(p.Context, myID, action, resource)
 	},
 }

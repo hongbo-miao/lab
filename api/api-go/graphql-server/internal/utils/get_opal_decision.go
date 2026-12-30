@@ -1,6 +1,8 @@
 package utils
 
 import (
+	"context"
+
 	"github.com/buger/jsonparser"
 	"github.com/go-resty/resty/v2"
 	"github.com/rs/zerolog/log"
@@ -10,11 +12,11 @@ type OPAL struct {
 	Decision bool `json:"decision"`
 }
 
-func GetOPALDecision(uid string, action string, resource string) (*OPAL, error) {
+func GetOPALDecision(ctx context.Context, uid string, action string, resource string) (*OPAL, error) {
 	config := GetConfig()
 	restyClient := resty.New()
 
-	me, err := GetMe(uid)
+	me, err := GetMe(ctx, uid)
 	if err != nil {
 		log.Error().Err(err).Msg("GetMe")
 		return nil, err
@@ -28,6 +30,7 @@ func GetOPALDecision(uid string, action string, resource string) (*OPAL, error) 
 		},
 	}
 	res, err := restyClient.R().
+		SetContext(ctx).
 		SetHeader("Content-Type", "application/json").
 		SetBody(body).
 		Post("http://" + config.OPAHost + ":" + config.OPAPort + "/v1/data/app/rbac/allow")

@@ -24,8 +24,8 @@ func getResult(ctx context.Context, query rego.PreparedEvalQuery, input map[stri
 	return results[0].Bindings["x"].(bool)
 }
 
-func GetOPADecision(uid string, action string, resource string) (*OPA, error) {
-	me, err := GetMe(uid)
+func GetOPADecision(ctx context.Context, uid string, action string, resource string) (*OPA, error) {
+	me, err := GetMe(ctx, uid)
 	if err != nil {
 		log.Error().Err(err).Msg("GetMe")
 		return nil, err
@@ -46,7 +46,6 @@ func GetOPADecision(uid string, action string, resource string) (*OPA, error) {
 	}
 	store := inmem.NewFromObject(json)
 	policy := policies.ReadPolicy()
-	ctx := context.TODO()
 
 	query, err := rego.New(
 		rego.Query(defaultQuery),

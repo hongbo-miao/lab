@@ -4,7 +4,7 @@ import (
 	"context"
 	greet "github.com/hongbo-miao/lab/api/api-go/graphql-server/proto/greet/v1"
 	"github.com/rs/zerolog/log"
-	"go.elastic.co/apm/module/apmgrpc/v2"
+	"go.opentelemetry.io/contrib/instrumentation/google.golang.org/grpc/otelgrpc"
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/credentials/insecure"
 )
@@ -13,7 +13,7 @@ type Greeting struct {
 	Content string `json:"content"`
 }
 
-func GetGreeting(firstName string, lastName string) (*Greeting, error) {
+func GetGreeting(ctx context.Context, firstName string, lastName string) (*Greeting, error) {
 	req := &greet.GreetRequest{
 		FirstName: firstName,
 		LastName:  lastName,
@@ -22,7 +22,7 @@ func GetGreeting(firstName string, lastName string) (*Greeting, error) {
 	config := GetConfig()
 	conn, err := grpc.NewClient(
 		config.GRPCServerHost+":"+config.GRPCServerPort,
-		grpc.WithUnaryInterceptor(apmgrpc.NewUnaryClientInterceptor()),
+		grpc.WithStatsHandler(otelgrpc.NewClientHandler()),
 		grpc.WithTransportCredentials(insecure.NewCredentials()))
 	if err != nil {
 		log.Error().Err(err).Msg("grpc.NewClient")
@@ -36,7 +36,7 @@ func GetGreeting(firstName string, lastName string) (*Greeting, error) {
 	}(conn)
 
 	c := greet.NewGreetServiceClient(conn)
-	res, err := c.Greet(context.Background(), req)
+	res, err := c.Greet(ctx, req)
 	if err != nil {
 		log.Error().Err(err).Msg("c.Greet")
 		return nil, err

@@ -15,6 +15,7 @@ import (
 func main() {
 	utils.InitLogger()
 	config := utils.GetConfig()
+	utils.InitTracer()
 	log.Info().
 		Str("AppEnv", config.AppEnv).
 		Str("Port", config.Port).
@@ -30,7 +31,6 @@ func main() {
 		Str("S3EndpointURL", config.S3EndpointURL).
 		Str("S3Region", config.S3Region).
 		Str("S3AccessKeyID", config.S3AccessKeyID).
-		Str("EnableOpenTelemetryStdoutLog", config.EnableOpenTelemetryStdoutLog).
 		Msg("main")
 
 	valkeyDB, err := strconv.Atoi(config.ValkeyDB)

@@ -33,6 +33,6 @@ var userGraphQLField = graphql.Field{
 		}
 
 		id := p.Args["id"].(string)
-		return utils.GetUser(id)
+		return utils.GetUser(p.Context, id)
 	},
 }

@@ -38,6 +38,6 @@ var meGraphQLField = graphql.Field{
 		}
 
 		myID := p.Context.Value(types.ContextKey("myID")).(string)
-		return utils.GetMe(myID)
+		return utils.GetMe(p.Context, myID)
 	},
 }

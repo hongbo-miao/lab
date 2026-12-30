@@ -7,12 +7,13 @@ import (
 	"github.com/hongbo-miao/lab/api/api-go/config-loader/internal/handlers"
 	"github.com/hongbo-miao/lab/api/api-go/config-loader/internal/utils"
 	"github.com/rs/zerolog/log"
-	"go.elastic.co/apm/module/apmgin/v2"
+	"go.opentelemetry.io/contrib/instrumentation/github.com/gin-gonic/gin/otelgin"
 )
 
 func main() {
 	utils.InitLogger()
 	config := utils.GetConfig()
+	utils.InitTracer()
 	log.Info().
 		Str("AppEnv", config.AppEnv).
 		Str("Port", config.Port).
@@ -35,7 +36,8 @@ func main() {
 	defer pg.Close()
 
 	r := gin.New()
-	r.Use(apmgin.Middleware(r))
+	r.Use(otelgin.Middleware("hm-config-loader"))
+	r.Use(gin.Recovery())
 	r.Use(logger.SetLogger())
 	r.GET("/", controllers.Health)
 	r.GET("/metrics", handlers.PrometheusHandler())
