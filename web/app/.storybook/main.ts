@@ -1,14 +1,11 @@
-import type { StorybookConfig } from '@storybook/react-vite';
+import type { StorybookConfig } from '@storybook/svelte-vite';
 
 const config: StorybookConfig = {
-  stories: ['../src/**/*.stories.tsx'],
+  stories: ['../src/**/*.stories.ts'],
   addons: ['@chromatic-com/storybook'],
   framework: {
-    name: '@storybook/react-vite',
+    name: '@storybook/svelte-vite',
     options: {},
-  },
-  typescript: {
-    reactDocgen: 'react-docgen-typescript',
   },
 };
 

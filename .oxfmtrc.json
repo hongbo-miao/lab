@@ -1,5 +1,5 @@
 {
-  "ignorePatterns": ["**/*.html", "**/components/ui/**", "**/routeTree.gen.ts"],
+  "ignorePatterns": ["**/*.html", "**/components/ui/**"],
   "singleQuote": true,
   "printWidth": 120,
   "sortPackageJson": false,

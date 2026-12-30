@@ -1,4 +1,7 @@
-import { IconBrandGithub, IconBrandLinkedin, IconBrandPinterest, IconBrandX } from '@tabler/icons-react';
+import IconBrandGithub from '@tabler/icons-svelte-runes/icons/brand-github';
+import IconBrandLinkedin from '@tabler/icons-svelte-runes/icons/brand-linkedin';
+import IconBrandPinterest from '@tabler/icons-svelte-runes/icons/brand-pinterest';
+import IconBrandX from '@tabler/icons-svelte-runes/icons/brand-x';
 import type { Website } from '@/App/types/Website';
 
 const WEBSITES: ReadonlyArray<Website> = [

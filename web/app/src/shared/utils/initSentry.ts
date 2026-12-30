@@ -1,4 +1,4 @@
-import * as Sentry from '@sentry/react';
+import * as Sentry from '@sentry/svelte';
 import config from '@/config';
 
 const initSentry = (): void => {

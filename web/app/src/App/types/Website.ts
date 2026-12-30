@@ -1,7 +1,7 @@
-import type { TablerIcon } from '@tabler/icons-react';
+import type { IconBrandGithub } from '@tabler/icons-svelte-runes';
 
 export type Website = {
   name: string;
-  icon: TablerIcon;
+  icon: typeof IconBrandGithub;
   url: string;
 };

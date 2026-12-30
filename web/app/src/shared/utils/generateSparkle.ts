@@ -2,7 +2,7 @@ import random from '@/shared/utils/random';
 
 const SPARKLE_COLOR = '#FFC700';
 
-type Sparkle = {
+export type Sparkle = {
   id: string;
   createdAt: number;
   color: string;
@@ -13,9 +13,13 @@ type Sparkle = {
   };
 };
 
+// Svelte throws on duplicate keys, so ids can't be random
+let sparkleCount = 0;
+
 const generateSparkle = (): Sparkle => {
+  sparkleCount += 1;
   return {
-    id: String(random(10000, 99999)),
+    id: String(sparkleCount),
     createdAt: Date.now(),
     color: SPARKLE_COLOR,
     size: random(10, 20),
