@@ -16,6 +16,7 @@
   "Exclude": [
     "\\.c$",
     "\\.cpp$",
+    "\\.h$",
     "\\.ipynb$",
     "\\.m$",
     "\\.vi$",
@@ -24,7 +25,6 @@
     "agent/robot-use-agent/fast-rua/src/prompts/*",
     "ai-infrastructure/opentofu/environments/production/aws/kubernetes/files/cert-manager/manifests/*",
     "ai-infrastructure/opentofu/environments/production/aws/kubernetes/files/gateway-api/manifests/*",
-    "multimodal-data-platform/data-storage/geojson/united_states.geojson",
-    "physical-ai/robotics/simulation/mujoco-unreal/renderer/Source/.*\\.h$"
+    "multimodal-data-platform/data-storage/geojson/united_states.geojson"
   ]
 }
