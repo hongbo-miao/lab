@@ -2,6 +2,14 @@
 
 The screen behind a car's steering wheel, built with Qt Quick. It shows speed, motor power, battery, range and warning lights for a small simulated electric car that you drive with the keyboard.
 
+The video shows one short drive:
+
+<VIDEO_URL>
+
+- **Start:** the seat belt light is on, then goes off when the belt is fastened.
+- **Speeding up:** the car goes past 160 km/h. The speed warning comes on, and then the low battery light.
+- **Braking:** the left gauge turns green while the battery charges, and the car comes to a stop.
+
 ```mermaid
 flowchart LR
     A[Keyboard] --> B[Vehicle, C++<br>Simulates speed and battery]
