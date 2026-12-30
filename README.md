@@ -1114,6 +1114,7 @@ Some experiments go beyond what's practical in production. Take what works for y
 ### Android
 
 - **AndroidX** - Android Jetpack
+- **Jetpack Compose** - Declarative UI framework
 - **JUnit** - Unit testing, instrumented testing
 
 ### React Native
