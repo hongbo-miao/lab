@@ -62,6 +62,7 @@ module "cloudflare_zone_dnssec" {
 module "cloudflare_zone_setting" {
   source = "../../../modules/cloudflare/zone_setting"
   for_each = {
+    "0rtt"             = "on"
     always_online      = "on"
     always_use_https   = "on"
     browser_cache_ttl  = 0
