@@ -1060,9 +1060,6 @@ Some experiments go beyond what's practical in production. Take what works for y
 
 - **Svelte** - Web framework
 - **Vite** - JavaScript build tool and development server
-- **TanStack Query** - Fetching, caching and updating asynchronous data
-- **sv-router** - Router
-- **shadcn-svelte** - UI component library
 - **Tailwind CSS** - Utility-first CSS framework
 - **Tabler Icons** - Icon library
 - **@shiguredo/rnnoise-wasm** - WebAssembly build of RNNoise for real-time browser audio noise suppression

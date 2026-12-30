@@ -7,7 +7,6 @@ export default defineConfig({
   extends: [baseConfig],
   plugins: ['eslint', 'import', 'oxc', 'typescript', 'unicorn', 'vitest'],
   env: { browser: true, node: true },
-  ignorePatterns: ['src/components/ui/**'],
   rules: {
     'vitest/expect-expect': 'off',
     'vitest/no-commented-out-tests': 'error',

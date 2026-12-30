@@ -20,11 +20,10 @@
     "skipLibCheck": true,
     "strict": true,
     "target": "esnext",
-    "types": ["jest"],
+    "types": ["vitest/globals"],
     "useDefineForClassFields": true,
     "verbatimModuleSyntax": true,
 
-    // https://www.shadcn-svelte.com/docs/installation/manual
     "paths": {
       "@/*": ["./src/*"]
     }

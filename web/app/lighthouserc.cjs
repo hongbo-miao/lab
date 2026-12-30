@@ -2,8 +2,6 @@ module.exports = {
   ci: {
     collect: {
       staticDistDir: './dist',
-      // The default is /index.html, which the router shows as "Not Found"
-      url: ['http://localhost/'],
     },
     assert: {
       preset: 'lighthouse:recommended',
