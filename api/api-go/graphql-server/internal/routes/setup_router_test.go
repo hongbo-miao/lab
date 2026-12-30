@@ -42,6 +42,6 @@ func TestGraphQLRoute(t *testing.T) {
 	assert.Equal(t, 200, w.Code)
 	assert.JSONEq(t, `{
 		"data": {"seed": {"seedNumber": 42}, "me": null},
-		"errors": [{"message": "no myID", "path": ["me"]}]
+		"errors": [{"locations": [{"line": 1, "column": 23}], "message": "no myID", "path": ["me"]}]
 	}`, w.Body.String())
 }

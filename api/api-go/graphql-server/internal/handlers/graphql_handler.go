@@ -8,7 +8,7 @@ import (
 	"github.com/99designs/gqlgen/graphql/handler/lru"
 	"github.com/99designs/gqlgen/graphql/handler/transport"
 	"github.com/gin-gonic/gin"
-	"github.com/hongbo-miao/lab/api/api-go/graphql-server/internal/generated"
+	"github.com/hongbo-miao/lab/api/api-go/graphql-server/internal/graph"
 	"github.com/hongbo-miao/lab/api/api-go/graphql-server/internal/resolvers"
 	"github.com/hongbo-miao/lab/api/api-go/graphql-server/internal/types"
 	"github.com/hongbo-miao/lab/api/api-go/graphql-server/internal/utils"
@@ -32,7 +32,7 @@ func addContext(next http.Handler, valkeyClient valkey.Client) http.Handler {
 }
 
 func GraphQLHandler(valkeyClient valkey.Client) gin.HandlerFunc {
-	h := handler.New(generated.NewExecutableSchema(generated.Config{
+	h := handler.New(graph.NewExecutableSchema(graph.Config{
 		Resolvers: &resolvers.Resolver{},
 	}))
 	h.AddTransport(transport.POST{})

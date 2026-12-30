@@ -8,7 +8,7 @@ package resolvers
 import (
 	"context"
 
-	"github.com/hongbo-miao/lab/api/api-go/graphql-server/internal/generated"
+	"github.com/hongbo-miao/lab/api/api-go/graphql-server/internal/graph"
 	"github.com/hongbo-miao/lab/api/api-go/graphql-server/internal/types"
 	"github.com/hongbo-miao/lab/api/api-go/graphql-server/internal/utils"
 )
@@ -97,11 +97,11 @@ func (r *queryResolver) Dog(ctx context.Context, id string) (*types.Dog, error) 
 	return utils.GetDog(myID, id)
 }
 
-// Mutation returns generated.MutationResolver implementation.
-func (r *Resolver) Mutation() generated.MutationResolver { return &mutationResolver{r} }
+// Mutation returns graph.MutationResolver implementation.
+func (r *Resolver) Mutation() graph.MutationResolver { return &mutationResolver{r} }
 
-// Query returns generated.QueryResolver implementation.
-func (r *Resolver) Query() generated.QueryResolver { return &queryResolver{r} }
+// Query returns graph.QueryResolver implementation.
+func (r *Resolver) Query() graph.QueryResolver { return &queryResolver{r} }
 
 type (
 	mutationResolver struct{ *Resolver }
