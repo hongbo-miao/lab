@@ -3,7 +3,7 @@ use std::sync::Arc;
 
 use anyhow::{Context, Result};
 use axum::http::{HeaderValue, header};
-use axum::response::{Redirect, Response};
+use axum::response::Response;
 use axum::routing::get;
 use axum::{Router, middleware};
 use opentelemetry_sdk::trace::SdkTracer;
@@ -39,9 +39,7 @@ pub fn create_app(
     let index_path = public_path.join("index.html");
     let index_html = std::fs::read_to_string(&index_path)
         .with_context(|| format!("Failed to read {}", index_path.display()))?;
-    let files = ServeDir::new(public_path)
-        .append_index_html_on_directories(false)
-        .fallback(get(|| async { Redirect::to("/") }));
+    let files = ServeDir::new(public_path).append_index_html_on_directories(false);
 
     // File names in assets contain a hash
     let assets = Router::new()

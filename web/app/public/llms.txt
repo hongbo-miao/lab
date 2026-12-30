@@ -1,0 +1,11 @@
+# Hongbo Miao
+
+> Personal website of Hongbo Miao. Making magic happen.
+
+## Links
+
+- [Lab](https://github.com/hongbo-miao/lab): Research and development, with a focus on AI agents and AI models
+- [GitHub](https://github.com/hongbo-miao)
+- [LinkedIn](https://www.linkedin.com/in/hongbomiao)
+- [X](https://x.com/hongbo_miao)
+- [Pinterest](https://www.pinterest.com/hongbo_miao)
