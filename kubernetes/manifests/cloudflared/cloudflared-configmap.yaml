@@ -40,7 +40,7 @@ data:
       service: http://grafana.hm-grafana.svc:80
     # InfluxDB
     - hostname: influxdb.hongbomiao.com
-      service: http://influxdb.hm-influxdb.svc:8086
+      service: http://influxdb.hm-influxdb.svc:8181
     # Kibana
     - hostname: kibana.hongbomiao.com
       service: https://kibana-kb-http.hm-elastic.svc:5601

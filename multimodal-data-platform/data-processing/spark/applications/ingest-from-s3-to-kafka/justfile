@@ -81,18 +81,13 @@ kubectl-apply-telegraf:
     cd ../../../../.. && \
     kubectl apply --filename=kubernetes/manifests/telegraf
 
-influx-measurement-count:
-    export INFLUX_TOKEN=xxx && \
-    echo 'from(bucket: "primary") |> range(start: 2010-01-01T00:00:00Z, stop: 2030-01-01T00:00:00Z) |> filter(fn: (r) => r["_measurement"] == "motor") |> count() |> yield(name: "count")' | \
-        influx query --org=primary -
+influxdb-table-count:
+    INFLUXDB3_AUTH_TOKEN=xxx \
+    influxdb3 query --host=https://influxdb.hongbomiao.com --database=primary "select count(*) from motor"
 
-influx-measurement-truncate:
-    export INFLUX_TOKEN=xxx && \
-    influx delete \
-        --org=primary \
-        --bucket=primary \
-        --start=2010-01-01T00:00:00Z \
-        --stop=2030-01-01T00:00:00Z
+influxdb-table-delete:
+    INFLUXDB3_AUTH_TOKEN=xxx \
+    influxdb3 delete table --host=https://influxdb.hongbomiao.com --database=primary motor
 
 kubectl-apply-hm-kafka-iot-kafka-connect:
     cd ../../../../.. && \
