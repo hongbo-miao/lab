@@ -12,6 +12,9 @@ name: . Test Other
       bazel:
         required: true
         type: boolean
+      ethereum:
+        required: true
+        type: boolean
       hm-prowler:
         required: true
         type: boolean
@@ -51,6 +54,31 @@ jobs:
         working-directory: formal-verification/lean
         run: |
           lake exe lean
+
+  ethereum-test:
+    name: Ethereum | Test
+    if: ${{ inputs.workflow || inputs.ethereum }}
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Set up pnpm
+        uses: pnpm/setup@731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1 # v3.2.0
+        with:
+          working-directory: ethereum
+          require-lockfile: true
+      - name: Test
+        working-directory: ethereum
+        run: |
+          pnpm run test-coverage
+      - name: Upload coverage to Codecov
+        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
+        with:
+          token: ${{ secrets.CODECOV_TOKEN }}
+          slug: hongbo-miao/lab
+          directory: ethereum
+          flags: ${{ github.job }}
 
   prowler-test:
     name: Prowler | Test

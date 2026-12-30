@@ -6,6 +6,7 @@
     "moduleResolution": "bundler",
     "noEmit": true,
     "isolatedModules": true,
+    "resolveJsonModule": true,
     "allowSyntheticDefaultImports": true,
     "esModuleInterop": true,
     "forceConsistentCasingInFileNames": true,

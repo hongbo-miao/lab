@@ -4,6 +4,15 @@ update-lock-file:
 install-dependencies:
     pnpm install
 
+dev:
+    pnpm run dev
+
+test:
+    pnpm run test
+
+test-coverage:
+    pnpm run test-coverage
+
 lint-javascript:
     pnpm run lint-javascript
 

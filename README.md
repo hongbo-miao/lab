@@ -1130,6 +1130,8 @@ Some experiments go beyond what's practical in production. Take what works for y
 ## Ethereum
 
 - **Solidity** - Contract-oriented programming language
+- **Hardhat** - Ethereum development environment with a local blockchain
+- **viem** - TypeScript interface for Ethereum
 - **solc-js** - JavaScript bindings for the Solidity compiler
 
 ## design
