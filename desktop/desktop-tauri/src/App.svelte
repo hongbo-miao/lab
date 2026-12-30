@@ -10,6 +10,8 @@
   let status = $state.raw<DictationStatus>({ kind: 'loading' });
   let transcripts = $state.raw<DictationTranscript[]>([]);
 
+  let copyError = $state('');
+
   const message = $derived.by(() => {
     switch (status.kind) {
       case 'needsModel':
@@ -27,9 +29,20 @@
     }
   });
 
+  const copyText = async (text: string) => {
+    try {
+      await invoke('copy_text', { text });
+      copyError = '';
+    } catch (error) {
+      copyError = String(error);
+    }
+  };
+
   $effect(() => {
+    let hasStatusEvent = false;
     const unlisteners = [
       listen<DictationStatus>('status', ({ payload }) => {
+        hasStatusEvent = true;
         status = payload;
       }),
       listen<DictationTranscript>('transcript', ({ payload }) => {
@@ -38,7 +51,8 @@
     ];
     // Ask only after listening, so that no change in between is missed
     void Promise.all(unlisteners).then(async () => {
-      status = await invoke<DictationStatus>('get_status');
+      const initialStatus = await invoke<DictationStatus>('get_status');
+      if (!hasStatusEvent) status = initialStatus;
     });
     return () => {
       for (const unlistener of unlisteners) void unlistener.then((unlisten) => unlisten());
@@ -58,8 +72,11 @@
   {#if 'error' in status && status.error}
     <p class="error" role="alert">{status.error}</p>
   {/if}
+  {#if copyError}
+    <p class="error" role="alert">{copyError}</p>
+  {/if}
   <section aria-label="Transcripts">
-    <TranscriptList {transcripts} onCopy={(text) => invoke('copy_text', { text })} />
+    <TranscriptList {transcripts} onCopy={copyText} />
   </section>
 </main>
 

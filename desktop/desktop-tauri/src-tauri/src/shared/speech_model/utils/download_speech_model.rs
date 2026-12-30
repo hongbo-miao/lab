@@ -1,6 +1,7 @@
 use std::fs::{self, File};
 use std::io::{Read, Write};
 use std::path::Path;
+use std::time::Duration;
 
 use anyhow::{Context, Result, ensure};
 use sha2::{Digest, Sha256};
@@ -12,12 +13,20 @@ use crate::shared::speech_model::constants::speech_model::{
 };
 
 const BUFFER_BYTES: usize = 1024 * 1024;
+const NETWORK_TIMEOUT: Duration = Duration::from_secs(30);
 
 pub fn download_speech_model(path: &Path, on_progress: impl FnMut(f64)) -> Result<()> {
     let tls_config = TlsConfig::builder()
         .root_certs(RootCerts::PlatformVerifier)
         .build();
-    let agent = Agent::from(Agent::config_builder().tls_config(tls_config).build());
+    let agent = Agent::from(
+        Agent::config_builder()
+            .tls_config(tls_config)
+            .timeout_connect(Some(NETWORK_TIMEOUT))
+            .timeout_recv_response(Some(NETWORK_TIMEOUT))
+            .timeout_per_read(Some(NETWORK_TIMEOUT))
+            .build(),
+    );
     let response = agent
         .get(SPEECH_MODEL_URL)
         .call()
