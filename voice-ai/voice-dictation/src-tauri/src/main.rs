@@ -10,6 +10,7 @@ mod shared;
 use std::sync::Mutex;
 use std::sync::mpsc::{Sender, channel};
 use std::thread;
+use std::time::Instant;
 
 use anyhow::Result;
 use tauri::{Manager, RunEvent, WindowEvent};
@@ -44,8 +45,10 @@ fn main() -> Result<()> {
             app.global_shortcut()
                 .on_shortcut(SHORTCUT, |app, _, event| {
                     let command = match event.state {
-                        ShortcutState::Pressed => DictationCommand::StartRecording,
-                        ShortcutState::Released => DictationCommand::StopRecording,
+                        ShortcutState::Pressed => DictationCommand::PressShortcut(Instant::now()),
+                        ShortcutState::Released => {
+                            DictationCommand::ReleaseShortcut(Instant::now())
+                        }
                     };
                     let _ = app.state::<Sender<DictationCommand>>().send(command);
                 })?;

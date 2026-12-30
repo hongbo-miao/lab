@@ -1,6 +1,6 @@
 # Voice Dictation
 
-Hold <kbd>Alt</kbd> <kbd>Shift</kbd> <kbd>Space</kbd> in any app and speak. The text goes where the cursor is. Everything runs on the computer.
+Hold <kbd>Alt</kbd> <kbd>Shift</kbd> <kbd>Space</kbd> in any app and speak, or press it once to start and once more to finish. The text goes where the cursor is. Everything runs on the computer.
 
 ```mermaid
 flowchart LR

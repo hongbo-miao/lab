@@ -1,5 +1,7 @@
+use std::time::Instant;
+
 pub enum DictationCommand {
     DownloadModels,
-    StartRecording,
-    StopRecording,
+    PressShortcut(Instant),
+    ReleaseShortcut(Instant),
 }
