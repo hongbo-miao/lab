@@ -33,7 +33,7 @@ fn main() -> Result<()> {
         .manage(Mutex::new(DictationStatus::Loading))
         .invoke_handler(tauri::generate_handler![
             handlers::copy_text::copy_text,
-            handlers::download_model::download_model,
+            handlers::download_models::download_models,
             handlers::get_status::get_status,
         ])
         .setup(move |app| {

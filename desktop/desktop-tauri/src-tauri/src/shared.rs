@@ -1,4 +1,7 @@
 pub mod audio {
+    pub mod constants {
+        pub mod speech_sample_rate;
+    }
     pub mod types {
         pub mod live_resampler;
         pub mod recorder;
@@ -9,9 +12,18 @@ pub mod audio {
         pub mod resample;
     }
 }
+pub mod clean_up {
+    pub mod constants {
+        pub mod clean_up_prompt;
+    }
+    pub mod types {
+        pub mod cleaner;
+    }
+}
 pub mod dictation {
     pub mod types {
         pub mod dictation_command;
+        pub mod dictation_models;
         pub mod dictation_status;
         pub mod dictation_transcript;
     }
@@ -23,13 +35,20 @@ pub mod dictation {
         pub mod transcribe;
     }
 }
-pub mod speech_model {
+pub mod model {
     pub mod constants {
+        pub mod clean_up_model;
+        pub mod preview_model;
         pub mod speech_model;
     }
+    pub mod types {
+        pub mod model_file;
+    }
     pub mod utils {
-        pub mod download_speech_model;
-        pub mod get_speech_model_path;
+        pub mod download_missing_models;
+        pub mod download_model;
+        pub mod get_missing_models;
+        pub mod get_model_path;
     }
 }
 pub mod tray {

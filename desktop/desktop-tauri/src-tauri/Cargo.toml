@@ -8,6 +8,8 @@ tauri-build = { version = "=2.8.1", features = [] }
 
 [dependencies]
 anyhow = "=1.0.105"
+candle-core = "=0.11.1"
+candle-transformers = "=0.11.1"
 cpal = "=0.18.2"
 enigo = "=0.6.1"
 rubato = "=5.2.0"
@@ -16,8 +18,13 @@ sha2 = "=0.11.3"
 tauri = { version = "=2.13.1", features = ["macos-private-api", "tray-icon"] }
 tauri-plugin-clipboard-manager = "=2.5.0"
 tauri-plugin-global-shortcut = "=2.4.1"
+tokenizers = { version = "=0.23.1", default-features = false, features = ["fancy-regex"] }
 transcribe-cpp = "=0.6.0"
 ureq = { version = "=3.6.1", features = ["platform-verifier"] }
+
+[target.'cfg(target_os = "macos")'.dependencies]
+candle-core = { version = "=0.11.1", features = ["metal"] }
+candle-transformers = { version = "=0.11.1", features = ["metal"] }
 
 [dev-dependencies]
 tempfile = "=3.27.0"

@@ -1,5 +1,5 @@
 export type DictationStatus =
-  | { kind: 'needsModel'; error: string | null }
+  | { kind: 'needsModels'; bytes: number; error: string | null }
   | { kind: 'downloading'; progress: number }
   | { kind: 'loading' }
   | { kind: 'ready'; error: string | null }
@@ -8,6 +8,7 @@ export type DictationStatus =
 
 export type DictationTranscript = {
   text: string;
+  spokenText: string;
   audioSeconds: number;
   transcribeSeconds: number;
 };

@@ -7,12 +7,12 @@ use transcribe_cpp::{
     ParakeetBufferedStreamOptions, RunOptions, Session, Stream, StreamExtension, StreamOptions,
 };
 
+use crate::shared::audio::constants::speech_sample_rate::SPEECH_SAMPLE_RATE;
 use crate::shared::audio::types::live_resampler::LiveResampler;
 use crate::shared::audio::types::recorder::{Recorder, Recording};
 use crate::shared::dictation::types::dictation_command::DictationCommand;
 use crate::shared::dictation::types::dictation_status::DictationStatus;
 use crate::shared::dictation::utils::set_status::set_status;
-use crate::shared::speech_model::constants::speech_model::SPEECH_MODEL_SAMPLE_RATE;
 
 const UPDATE_INTERVAL: Duration = Duration::from_millis(50);
 const LEFT_MS: i32 = 5_600;
@@ -27,7 +27,7 @@ pub fn record(
 ) -> Result<Recording> {
     let recorder = Recorder::start()?;
     let sample_rate = recorder.sample_rate();
-    let mut resampler = LiveResampler::new(sample_rate, SPEECH_MODEL_SAMPLE_RATE)?;
+    let mut resampler = LiveResampler::new(sample_rate, SPEECH_SAMPLE_RATE)?;
     let options = StreamOptions {
         family: Some(StreamExtension::ParakeetBuffered(
             ParakeetBufferedStreamOptions {

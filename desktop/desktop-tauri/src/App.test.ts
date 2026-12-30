@@ -26,11 +26,11 @@ describe('App', () => {
     clearMocks();
   });
 
-  test('download the speech model', async () => {
-    const onCommand = renderApp({ kind: 'needsModel', error: 'The download was interrupted' });
+  test('download the models', async () => {
+    const onCommand = renderApp({ kind: 'needsModels', bytes: 2_044_158_624, error: 'The download was interrupted' });
     expect((await screen.findByRole('alert')).textContent).toBe('The download was interrupted');
-    await fireEvent.click(screen.getByRole('button', { name: /^Download speech model/ }));
-    expect(onCommand).toHaveBeenCalledExactlyOnceWith('download_model', {});
+    await fireEvent.click(screen.getByRole('button', { name: 'Download models (2.0 GB)' }));
+    expect(onCommand).toHaveBeenCalledExactlyOnceWith('download_models', {});
   });
 
   test('keep a newer status than the first reply', async () => {
@@ -40,11 +40,11 @@ describe('App', () => {
     });
     renderApp(initialStatus);
     await tick();
-    await emit('status', { kind: 'needsModel', error: null } satisfies DictationStatus);
+    await emit('status', { kind: 'needsModels', bytes: 2_044_158_624, error: null } satisfies DictationStatus);
     reply({ kind: 'loading' });
     await initialStatus;
     await tick();
-    expect(await screen.findByRole('button', { name: /^Download speech model/ })).toBeTruthy();
+    expect(await screen.findByRole('button', { name: 'Download models (2.0 GB)' })).toBeTruthy();
   });
 
   test('show the words while speaking', async () => {
@@ -57,10 +57,16 @@ describe('App', () => {
   test('show and copy a transcript', async () => {
     const onCommand = renderApp({ kind: 'ready', error: null });
     await screen.findByText(/^Hold the shortcut/);
-    const transcript: DictationTranscript = { text: 'Hello world', audioSeconds: 2, transcribeSeconds: 0.1 };
+    const transcript: DictationTranscript = {
+      text: 'Hello me.',
+      spokenText: 'Hello world, no, hello me.',
+      audioSeconds: 2,
+      transcribeSeconds: 0.1,
+    };
     await emit('transcript', transcript);
-    expect(await screen.findByText('Hello world')).toBeTruthy();
+    expect(await screen.findByText('Hello me.')).toBeTruthy();
+    expect(screen.getByText('You said: Hello world, no, hello me.')).toBeTruthy();
     await fireEvent.click(screen.getByRole('button', { name: 'Copy' }));
-    expect(onCommand).toHaveBeenCalledExactlyOnceWith('copy_text', { text: 'Hello world' });
+    expect(onCommand).toHaveBeenCalledExactlyOnceWith('copy_text', { text: 'Hello me.' });
   });
 });

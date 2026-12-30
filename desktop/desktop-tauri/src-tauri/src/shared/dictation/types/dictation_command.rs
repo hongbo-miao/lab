@@ -1,5 +1,5 @@
 pub enum DictationCommand {
-    DownloadModel,
+    DownloadModels,
     StartRecording,
     StopRecording,
 }

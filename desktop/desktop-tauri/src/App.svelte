@@ -14,12 +14,12 @@
 
   const message = $derived.by(() => {
     switch (status.kind) {
-      case 'needsModel':
-        return 'The speech model runs on this computer, so your voice never leaves it.';
+      case 'needsModels':
+        return 'The models run on this computer, so your voice never leaves it.';
       case 'downloading':
-        return `Downloading the speech model, ${Math.floor(status.progress * 100)}%`;
+        return `Downloading the models, ${Math.floor(status.progress * 100)}%`;
       case 'loading':
-        return 'Loading the speech model…';
+        return 'Loading the models…';
       case 'ready':
         return 'Hold the shortcut in any app and speak. The text goes where your cursor is.';
       case 'recording':
@@ -64,8 +64,10 @@
   <StatusOrb {status} />
   <kbd>{shortcut}</kbd>
   <p class="message" role="status">{message}</p>
-  {#if status.kind === 'needsModel'}
-    <button type="button" onclick={() => invoke('download_model')}>Download speech model (485 MB)</button>
+  {#if status.kind === 'needsModels'}
+    <button type="button" onclick={() => invoke('download_models')}>
+      Download models ({(status.bytes / 1e9).toFixed(1)} GB)
+    </button>
   {:else if status.kind === 'downloading'}
     <progress value={status.progress} aria-label="Download progress"></progress>
   {/if}
