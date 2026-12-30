@@ -1005,7 +1005,6 @@ Some experiments go beyond what's practical in production. Take what works for y
 - **valkey-go** - Valkey client
 - **AWS SDK for Go** - Amazon Web Services (AWS) SDK
 - **Resty** - HTTP client
-- **Squirrel** - SQL query builder
 - **OpenTelemetry Go** - OpenTelemetry
 - **Prometheus Go** - Prometheus
 - **Testify** - Unit testing
