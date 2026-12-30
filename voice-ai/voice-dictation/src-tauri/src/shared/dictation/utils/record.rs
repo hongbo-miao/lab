@@ -5,11 +5,11 @@ use anyhow::Result;
 use tauri::AppHandle;
 
 use crate::shared::audio::types::recorder::Recorder;
-use crate::shared::dictation::types::cleaned_speech::CleanedSpeech;
 use crate::shared::dictation::types::dictation_command::DictationCommand;
 use crate::shared::dictation::types::dictation_models::DictationModels;
 use crate::shared::dictation::types::dictation_recording::DictationRecording;
 use crate::shared::dictation::types::dictation_status::DictationStatus;
+use crate::shared::dictation::types::finished_speech::FinishedSpeech;
 use crate::shared::dictation::utils::finish_part::finish_part;
 use crate::shared::dictation::utils::get_agreed_text::get_agreed_text;
 use crate::shared::dictation::utils::join_text::join_text;
@@ -28,8 +28,8 @@ pub fn record(
 ) -> Result<DictationRecording> {
     let recorder = Recorder::start()?;
     let mut previewed_at = Instant::now();
-    let mut finished_speech = CleanedSpeech::default();
-    let mut finished_count = 0;
+    let mut finished_speech = FinishedSpeech::default();
+    let mut finished_text = String::new();
     let mut heard_text = String::new();
     let mut text = String::new();
     loop {
@@ -38,7 +38,7 @@ pub fn record(
             app,
             DictationStatus::Recording {
                 level,
-                text: join_text(&finished_speech.text, &text),
+                text: join_text(&finished_text, &text),
             },
         );
         match commands.recv_timeout(UPDATE_INTERVAL) {
@@ -52,18 +52,22 @@ pub fn record(
         if previewed_at.elapsed() < PREVIEW_INTERVAL {
             continue;
         }
-        let mut samples = recorder.read(finished_count);
-        let mut is_new_part = false;
-        match finish_part(models, &samples, recorder.sample_rate()) {
-            Ok(Some((speech, count))) => {
-                finished_speech.append(&speech);
-                finished_count += count;
-                samples.drain(..count);
-                text.clear();
-                is_new_part = true;
-            }
-            Ok(None) => {}
-            Err(error) => eprintln!("Long dictation error: {error:#}"),
+        let mut samples = recorder.read(finished_speech.sample_count);
+        let finished_count = finished_speech.sample_count;
+        let is_new_part = finish_part(
+            models,
+            &samples,
+            recorder.sample_rate(),
+            &mut finished_speech,
+        )
+        .unwrap_or_else(|error| {
+            eprintln!("Long dictation error: {error:#}");
+            false
+        });
+        if is_new_part {
+            samples.drain(..finished_speech.sample_count - finished_count);
+            finished_text = join_text(&finished_speech.text, &finished_speech.waiting_text);
+            text.clear();
         }
         match transcribe_speech(&mut models.speech, &samples, recorder.sample_rate()) {
             Ok(new_text) => {
@@ -82,11 +86,10 @@ pub fn record(
         }
         previewed_at = Instant::now();
     }
-    let text = join_text(&finished_speech.text, &text);
+    let text = join_text(&finished_text, &text);
     set_status(app, DictationStatus::Transcribing { text });
     Ok(DictationRecording {
         recording: recorder.finish(),
         finished_speech,
-        finished_count,
     })
 }

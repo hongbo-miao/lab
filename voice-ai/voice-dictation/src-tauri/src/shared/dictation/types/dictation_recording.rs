@@ -1,9 +1,7 @@
 use crate::shared::audio::types::recorder::Recording;
-use crate::shared::dictation::types::cleaned_speech::CleanedSpeech;
+use crate::shared::dictation::types::finished_speech::FinishedSpeech;
 
 pub struct DictationRecording {
     pub recording: Recording,
-    /// The speech before `finished_count`, which was handled while recording.
-    pub finished_speech: CleanedSpeech,
-    pub finished_count: usize,
+    pub finished_speech: FinishedSpeech,
 }
