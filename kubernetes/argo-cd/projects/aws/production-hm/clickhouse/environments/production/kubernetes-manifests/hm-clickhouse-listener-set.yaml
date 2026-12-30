@@ -1,0 +1,23 @@
+# https://gateway-api.sigs.k8s.io/reference/api-types/listenerset
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: ListenerSet
+metadata:
+  name: hm-clickhouse-listener-set
+  namespace: production-hm-clickhouse
+  labels:
+    app.kubernetes.io/name: clickhouse
+    app.kubernetes.io/part-of: production-hm-clickhouse
+spec:
+  parentRef:
+    name: traefik-gateway
+    namespace: production-hm-traefik
+  listeners:
+    - name: websecure
+      # Must match the websecure container port of Traefik
+      port: 8443
+      protocol: HTTPS
+      hostname: clickhouse.hongbomiao.com
+      tls:
+        certificateRefs:
+          - name: hm-clickhouse-certificate

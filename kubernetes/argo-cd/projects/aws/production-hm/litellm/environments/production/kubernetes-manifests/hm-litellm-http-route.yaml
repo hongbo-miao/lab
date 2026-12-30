@@ -1,0 +1,21 @@
+# https://gateway-api.sigs.k8s.io/reference/api-types/httproute
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: hm-litellm-http-route
+  namespace: production-hm-litellm
+  labels:
+    app.kubernetes.io/name: litellm
+    app.kubernetes.io/part-of: production-hm-litellm
+spec:
+  parentRefs:
+    - group: gateway.networking.k8s.io
+      kind: ListenerSet
+      name: hm-litellm-listener-set
+  hostnames:
+    - litellm.hongbomiao.com
+  rules:
+    - backendRefs:
+        - name: hm-litellm-service
+          port: 80

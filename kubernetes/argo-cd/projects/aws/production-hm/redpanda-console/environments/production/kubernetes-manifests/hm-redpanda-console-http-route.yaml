@@ -1,0 +1,21 @@
+# https://gateway-api.sigs.k8s.io/reference/api-types/httproute
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: hm-redpanda-console-http-route
+  namespace: production-hm-redpanda-console
+  labels:
+    app.kubernetes.io/name: redpanda-console
+    app.kubernetes.io/part-of: production-hm-redpanda-console
+spec:
+  parentRefs:
+    - group: gateway.networking.k8s.io
+      kind: ListenerSet
+      name: hm-redpanda-console-listener-set
+  hostnames:
+    - redpanda-console.hongbomiao.com
+  rules:
+    - backendRefs:
+        - name: hm-redpanda-console
+          port: 8080

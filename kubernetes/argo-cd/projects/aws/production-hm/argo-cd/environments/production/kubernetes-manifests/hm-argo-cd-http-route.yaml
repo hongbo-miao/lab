@@ -1,0 +1,21 @@
+# https://gateway-api.sigs.k8s.io/reference/api-types/httproute
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: hm-argo-cd-http-route
+  namespace: production-hm-argo-cd
+  labels:
+    app.kubernetes.io/name: argo-cd
+    app.kubernetes.io/part-of: production-hm-argo-cd
+spec:
+  parentRefs:
+    - group: gateway.networking.k8s.io
+      kind: ListenerSet
+      name: hm-argo-cd-listener-set
+  hostnames:
+    - argo-cd.hongbomiao.com
+  rules:
+    - backendRefs:
+        - name: hm-argo-cd-argocd-server
+          port: 80
