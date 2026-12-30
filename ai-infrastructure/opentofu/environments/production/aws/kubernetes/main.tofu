@@ -219,14 +219,6 @@ module "s3_bucket_eks_cluster_network_load_balancer_policy" {
   source         = "../../../../modules/amazon-eks/aws_network_load_balancer_s3_bucket_policy"
   s3_bucket_name = module.s3_bucket_eks_cluster_elastic_load_balancer.name
 }
-# Gateway API - CRDs
-module "kubernetes_manifest_gateway_api" {
-  source            = "../../../../modules/kubernetes/kubernetes_manifest"
-  manifest_dir_path = "files/gateway-api/manifests"
-  depends_on = [
-    module.amazon_eks_cluster
-  ]
-}
 
 # Argo CD
 # Argo CD - Kubernetes namespace
