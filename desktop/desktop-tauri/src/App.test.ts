@@ -47,6 +47,13 @@ describe('App', () => {
     expect(await screen.findByRole('button', { name: /^Download speech model/ })).toBeTruthy();
   });
 
+  test('show the words while speaking', async () => {
+    renderApp({ kind: 'ready', error: null });
+    await screen.findByText(/^Hold the shortcut/);
+    await emit('status', { kind: 'recording', level: 0.1, text: 'Hello' } satisfies DictationStatus);
+    expect(await screen.findByText('Hello')).toBeTruthy();
+  });
+
   test('show and copy a transcript', async () => {
     const onCommand = renderApp({ kind: 'ready', error: null });
     await screen.findByText(/^Hold the shortcut/);

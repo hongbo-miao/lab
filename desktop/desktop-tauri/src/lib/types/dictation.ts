@@ -3,8 +3,8 @@ export type DictationStatus =
   | { kind: 'downloading'; progress: number }
   | { kind: 'loading' }
   | { kind: 'ready'; error: string | null }
-  | { kind: 'recording'; level: number }
-  | { kind: 'transcribing' };
+  | { kind: 'recording'; level: number; text: string }
+  | { kind: 'transcribing'; text: string };
 
 export type DictationTranscript = {
   text: string;

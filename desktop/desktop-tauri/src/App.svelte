@@ -75,6 +75,9 @@
   {#if copyError}
     <p class="error" role="alert">{copyError}</p>
   {/if}
+  {#if 'text' in status && status.text}
+    <p class="preview">{status.text}</p>
+  {/if}
   <section aria-label="Transcripts">
     <TranscriptList {transcripts} onCopy={copyText} />
   </section>
@@ -107,6 +110,14 @@
     margin: 0;
     line-height: 1.5;
     text-align: center;
+  }
+
+  .preview {
+    align-self: stretch;
+    margin: 0;
+    font-size: 16px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
   }
 
   .message {

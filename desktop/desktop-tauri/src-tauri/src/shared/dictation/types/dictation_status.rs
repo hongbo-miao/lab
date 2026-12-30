@@ -7,6 +7,6 @@ pub enum DictationStatus {
     Downloading { progress: f64 },
     Loading,
     Ready { error: Option<String> },
-    Recording { level: f32 },
-    Transcribing,
+    Recording { level: f32, text: String },
+    Transcribing { text: String },
 }
