@@ -58,15 +58,15 @@ describe('App', () => {
     const onCommand = renderApp({ kind: 'ready', error: null });
     await screen.findByText(/^Hold the shortcut/);
     const transcript: DictationTranscript = {
-      text: 'Hello me.',
-      spokenText: 'Hello world, no, hello me.',
+      text: 'Send the report to David by Friday.',
+      spokenText: 'Send the report to Anna, no, to David by Friday.',
       audioSeconds: 2,
       transcribeSeconds: 0.1,
     };
     await emit('transcript', transcript);
-    expect(await screen.findByText('Hello me.')).toBeTruthy();
-    expect(screen.getByText('You said: Hello world, no, hello me.')).toBeTruthy();
+    expect(await screen.findByText('Send the report to David by Friday.')).toBeTruthy();
+    expect(screen.getByText('You said: Send the report to Anna, no, to David by Friday.')).toBeTruthy();
     await fireEvent.click(screen.getByRole('button', { name: 'Copy' }));
-    expect(onCommand).toHaveBeenCalledExactlyOnceWith('copy_text', { text: 'Hello me.' });
+    expect(onCommand).toHaveBeenCalledExactlyOnceWith('copy_text', { text: 'Send the report to David by Friday.' });
   });
 });
