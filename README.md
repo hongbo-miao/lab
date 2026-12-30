@@ -209,7 +209,6 @@ Some experiments go beyond what's practical in production. Take what works for y
   - **DDoS Protection** - Distributed denial-of-service (DDoS) protection
   - **DNS** - Domain Name System (DNS) web service
   - **R2** - Object storage
-  - **Redirect Rules** - URL redirects
   - **Tunnel** - Tunneling
 - **Amazon Web Services**
   - **Amazon Athena** - Serverless query service
