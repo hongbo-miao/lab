@@ -633,7 +633,7 @@ dev = [
 ]
 
 [package.metadata]
-requires-dist = [{ name = "unsloth", specifier = "==2026.12.14" }]
+requires-dist = [{ name = "unsloth", specifier = "==2026.12.15" }]
 
 [package.metadata.requires-dev]
 dev = [
@@ -2086,7 +2086,7 @@ wheels = [
 
 [[package]]
 name = "unsloth"
-version = "2026.12.14"
+version = "2026.12.15"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "accelerate" },
@@ -2123,7 +2123,7 @@ dependencies = [
     { name = "xformers", marker = "(platform_machine == 'AMD64' or platform_machine == 'x86_64') and (sys_platform == 'win32' or 'linux' in sys_platform)" },
 ]
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/f9/3b/3e1ec46c34db41b80dd279eb8a800ce8f14dcfd96c630c6a1b9bc99bcad2/unsloth-2026.12.14-py3-none-any.whl", hash = "sha256:cc5a4a2a8b797ce0349337849bcac09a4477c05df1dd78f9b7fade685baffc93", size = 39676225, upload-time = "2026-12-21T13:07:36.167Z" },
+    { url = "https://files.pythonhosted.org/packages/2c/7e/8468c56c77b49f28ecd93a7d977ed2d0150c7d9af4c5f701857abbb44cb2/unsloth-2026.12.15-py3-none-any.whl", hash = "sha256:8781849a7c697ed2682a2d9f745b7592012eca253fb5bded02413d294c0ef851", size = 41516753, upload-time = "2026-12-23T14:12:34.906Z" },
 ]
 
 [[package]]
