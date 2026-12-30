@@ -17,7 +17,7 @@ aws = ["reader", "lance/aws"]
 [dependencies]
 arrow-schema = { workspace = true }
 lance = { workspace = true, optional = true }
-thiserror = { version = "=2.0.23", optional = true }
+thiserror = { version = "=2.0.24", optional = true }
 
 [dev-dependencies]
 arrow-array = { workspace = true }
