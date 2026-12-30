@@ -8,16 +8,16 @@ import (
 	"github.com/dgraph-io/dgo/v230/protos/api"
 	"github.com/hongbo-miao/lab/api/api-go/graphql-server/internal/types"
 	"github.com/rs/zerolog/log"
-	"go.elastic.co/apm/module/apmgrpc/v2"
+	"go.opentelemetry.io/contrib/instrumentation/google.golang.org/grpc/otelgrpc"
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/credentials/insecure"
 )
 
-func GetUser(id string) (*types.User, error) {
+func GetUser(ctx context.Context, id string) (*types.User, error) {
 	config := GetConfig()
 	conn, err := grpc.NewClient(
 		config.DgraphHost+":"+config.DgraphGRPCPort,
-		grpc.WithUnaryInterceptor(apmgrpc.NewUnaryClientInterceptor()),
+		grpc.WithStatsHandler(otelgrpc.NewClientHandler()),
 		grpc.WithTransportCredentials(insecure.NewCredentials()))
 	if err != nil {
 		log.Error().Err(err).Msg("grpc.NewClient")
@@ -31,7 +31,6 @@ func GetUser(id string) (*types.User, error) {
 	}(conn)
 
 	dgraphClient := dgo.NewDgraphClient(api.NewDgraphClient(conn))
-	ctx := context.Background()
 	txn := dgraphClient.NewTxn()
 	defer func(txn *dgo.Txn, ctx context.Context) {
 		err := txn.Discard(ctx)

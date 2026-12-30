@@ -7,7 +7,7 @@ import (
 	"github.com/dgraph-io/dgo/v230"
 	"github.com/dgraph-io/dgo/v230/protos/api"
 	"github.com/rs/zerolog/log"
-	"go.elastic.co/apm/module/apmgrpc/v2"
+	"go.opentelemetry.io/contrib/instrumentation/google.golang.org/grpc/otelgrpc"
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/credentials/insecure"
 )
@@ -21,11 +21,11 @@ type Me struct {
 	JWTToken string   `json:"jwtToken"`
 }
 
-func GetMe(id string) (*Me, error) {
+func GetMe(ctx context.Context, id string) (*Me, error) {
 	config := GetConfig()
 	conn, err := grpc.NewClient(
 		config.DgraphHost+":"+config.DgraphGRPCPort,
-		grpc.WithUnaryInterceptor(apmgrpc.NewUnaryClientInterceptor()),
+		grpc.WithStatsHandler(otelgrpc.NewClientHandler()),
 		grpc.WithTransportCredentials(insecure.NewCredentials()))
 	if err != nil {
 		log.Error().Err(err).Msg("grpc.NewClient")
@@ -39,7 +39,6 @@ func GetMe(id string) (*Me, error) {
 	}(conn)
 
 	dgraphClient := dgo.NewDgraphClient(api.NewDgraphClient(conn))
-	ctx := context.Background()
 	txn := dgraphClient.NewTxn()
 	defer func(txn *dgo.Txn, ctx context.Context) {
 		err := txn.Discard(ctx)

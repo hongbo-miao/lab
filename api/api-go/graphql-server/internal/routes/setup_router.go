@@ -7,18 +7,17 @@ import (
 	"github.com/hongbo-miao/lab/api/api-go/graphql-server/internal/controllers"
 	"github.com/hongbo-miao/lab/api/api-go/graphql-server/internal/handlers"
 	"github.com/valkey-io/valkey-go"
-	"go.elastic.co/apm/module/apmgin/v2"
 	"go.opentelemetry.io/contrib/instrumentation/github.com/gin-gonic/gin/otelgin"
 )
 
 func SetupRouter(env string, valkeyClient valkey.Client, s3Client *s3.Client) *gin.Engine {
 	r := gin.New()
-	r.Use(apmgin.Middleware(r))
+	r.Use(otelgin.Middleware("hm-graphql-server"))
+	r.Use(gin.Recovery())
 	if env == "development" {
 		r.Use(handlers.CORSHandler())
 	}
 	r.Use(logger.SetLogger())
-	r.Use(otelgin.Middleware("hm-graphql-server"))
 	r.GET("/", controllers.Health)
 	r.GET("/metrics", handlers.PrometheusHandler())
 	r.POST("/graphql", handlers.GraphQLHandler(valkeyClient))

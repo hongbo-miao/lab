@@ -919,7 +919,6 @@ Some experiments go beyond what's practical in production. Take what works for y
 - **Pixie** - Kubernetes application observability tool
 - **Netdata** - Distributed monitoring platform
 - **Gatus** - Health dashboard
-- **Elastic APM** - Application performance monitoring
 - **Kibana** - Elasticsearch visualization
 - **Metrics Server** - Kubernetes metrics
 - **Telegraf** - Plugin-driven server agent
@@ -1007,7 +1006,6 @@ Some experiments go beyond what's practical in production. Take what works for y
 - **AWS SDK for Go** - Amazon Web Services (AWS) SDK
 - **Resty** - HTTP client
 - **Squirrel** - SQL query builder
-- **apm-agent-go** - Application performance monitoring (APM) agent
 - **OpenTelemetry Go** - OpenTelemetry
 - **Prometheus Go** - Prometheus
 - **Testify** - Unit testing

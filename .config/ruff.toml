@@ -91,7 +91,6 @@ exclude = [
   "kubernetes/caddy/public/**/*",
   "kubernetes/certificates/**/*",
   "kubernetes/data/config-loader/**/*",
-  "kubernetes/data/elastic-apm/**/*",
   "kubernetes/data/hasura/hasura-graphql-engine/**/*",
   "kubernetes/data/hm-alpine/**/*",
   "kubernetes/data/hm-kafka/hm-kafka/**/*",
