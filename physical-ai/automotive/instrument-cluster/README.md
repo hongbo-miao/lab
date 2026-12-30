@@ -4,7 +4,7 @@ The screen behind a car's steering wheel, built with Qt Quick. It shows speed, m
 
 The video shows one short drive:
 
-<VIDEO_URL>
+<https://github.com/user-attachments/assets/168c4730-129b-4a7b-9e86-16fd8088bb8f>
 
 - **Start:** the seat belt light is on, then goes off when the belt is fastened.
 - **Speeding up:** the car goes past 160 km/h. The speed warning comes on, and then the low battery light.
