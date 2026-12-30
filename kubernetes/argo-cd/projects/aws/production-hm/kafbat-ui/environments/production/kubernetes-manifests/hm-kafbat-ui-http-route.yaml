@@ -17,5 +17,5 @@ spec:
     - kafbat-ui.hongbomiao.com
   rules:
     - backendRefs:
-        - name: hm-kafbat-ui-kafka-ui
+        - name: kafbat-ui-kafka-ui
           port: 80

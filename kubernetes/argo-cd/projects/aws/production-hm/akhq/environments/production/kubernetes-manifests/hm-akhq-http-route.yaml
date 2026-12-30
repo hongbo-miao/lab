@@ -17,5 +17,5 @@ spec:
     - akhq.hongbomiao.com
   rules:
     - backendRefs:
-        - name: hm-akhq
+        - name: akhq
           port: 80

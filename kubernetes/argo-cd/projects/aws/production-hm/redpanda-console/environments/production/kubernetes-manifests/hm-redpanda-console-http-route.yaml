@@ -17,5 +17,5 @@ spec:
     - redpanda-console.hongbomiao.com
   rules:
     - backendRefs:
-        - name: hm-redpanda-console
+        - name: redpanda-console
           port: 8080
