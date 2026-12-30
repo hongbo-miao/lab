@@ -67,6 +67,7 @@ module "github_repository_ruleset_main" {
 module "github_actions_repository_permissions" {
   source               = "../../../modules/github/actions_repository_permissions"
   repository           = module.github_repository_lab.name
+  sha_pinning_required = true
   github_owned_allowed = true
   verified_allowed     = true
   patterns_allowed = [
@@ -104,7 +105,7 @@ module "github_workflow_repository_permissions" {
   source                           = "../../../modules/github/workflow_repository_permissions"
   repository                       = module.github_repository_lab.name
   default_workflow_permissions     = "read"
-  can_approve_pull_request_reviews = true
+  can_approve_pull_request_reviews = false
 }
 
 # Pull requests plan with read-only secrets

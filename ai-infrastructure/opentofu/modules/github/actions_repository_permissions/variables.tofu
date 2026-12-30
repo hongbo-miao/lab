@@ -10,3 +10,6 @@ variable "verified_allowed" {
 variable "patterns_allowed" {
   type = set(string)
 }
+variable "sha_pinning_required" {
+  type = bool
+}
