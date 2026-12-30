@@ -1,4 +1,5 @@
 use std::sync::mpsc::Receiver;
+use std::time::Instant;
 
 use anyhow::{Result, bail};
 use tauri::{AppHandle, Emitter};
@@ -34,8 +35,8 @@ pub fn run_dictation(app: &AppHandle, commands: &Receiver<DictationCommand>) {
                 }
                 discard_waiting(commands);
             }
-            (DictationCommand::StartRecording, Some(models)) => {
-                let result = dictate(app, models, commands);
+            (DictationCommand::PressShortcut(pressed_at), Some(models)) => {
+                let result = dictate(app, models, commands, pressed_at);
                 hide_preview(app);
                 set_status(app, ready(result.err()));
                 discard_waiting(commands);
@@ -72,9 +73,10 @@ fn dictate(
     app: &AppHandle,
     models: &mut DictationModels,
     commands: &Receiver<DictationCommand>,
+    pressed_at: Instant,
 ) -> Result<()> {
     show_preview(app)?;
-    let recording = record(app, models, commands)?;
+    let recording = record(app, models, commands, pressed_at)?;
     let interruption = recording.recording.interruption.clone();
     let result = deliver(app, models, recording);
     match interruption {

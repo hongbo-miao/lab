@@ -17,14 +17,16 @@ use crate::shared::dictation::utils::set_status::set_status;
 use crate::shared::dictation::utils::transcribe_speech::transcribe_speech;
 
 const UPDATE_INTERVAL: Duration = Duration::from_millis(50);
+const MAX_SHORT_PRESS: Duration = Duration::from_millis(400);
 const PREVIEW_INTERVAL: Duration = Duration::from_millis(400);
 
-/// Records until the shortcut is released, shows a live preview of the words, and finishes long
-/// speech in parts, so that little is left to do on release.
+/// Records until the shortcut is released, or pressed again after a short press. Shows a live
+/// preview of the words, and finishes long speech in parts, so that little is left to do at the end.
 pub fn record(
     app: &AppHandle,
     models: &mut DictationModels,
     commands: &Receiver<DictationCommand>,
+    pressed_at: Instant,
 ) -> Result<DictationRecording> {
     let recorder = Recorder::start()?;
     let mut previewed_at = Instant::now();
@@ -42,8 +44,14 @@ pub fn record(
             },
         );
         match commands.recv_timeout(UPDATE_INTERVAL) {
-            Ok(DictationCommand::StopRecording) | Err(RecvTimeoutError::Disconnected) => break,
-            Ok(_) => continue,
+            Ok(DictationCommand::ReleaseShortcut(released_at))
+                if released_at.duration_since(pressed_at) < MAX_SHORT_PRESS =>
+            {
+                continue;
+            }
+            Ok(DictationCommand::PressShortcut(_) | DictationCommand::ReleaseShortcut(_))
+            | Err(RecvTimeoutError::Disconnected) => break,
+            Ok(DictationCommand::DownloadModels) => continue,
             Err(RecvTimeoutError::Timeout) => {}
         }
         if recorder.get_interruption().is_some() {

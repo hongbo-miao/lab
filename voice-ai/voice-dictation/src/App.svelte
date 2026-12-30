@@ -21,7 +21,7 @@
       case 'loading':
         return 'Loading the models…';
       case 'ready':
-        return 'Hold the shortcut in any app and speak. The text goes where your cursor is.';
+        return 'Hold the shortcut in any app and speak, or press it to start and again to finish. The text goes where your cursor is.';
       case 'recording':
         return 'Listening…';
       case 'transcribing':
