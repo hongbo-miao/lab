@@ -143,7 +143,6 @@ exclude = [
   "post-training/fine-tuning/llama-factory/saves/**/*",
   "scientific-computing/computational-fluid-dynamics/openfoam/simulations/*/0.*/**/*",
   "scientific-computing/computational-fluid-dynamics/openfoam/simulations/*/constant/polyMesh/**/*",
-  "scientific-computing/hm-nvidia-modulus/launch.log",
   "security/reverse-engineering/*/main",
   "security/sops/age-key.txt",
   "system-tool/bazel/bazel-*",

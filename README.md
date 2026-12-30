@@ -863,7 +863,7 @@ Some experiments go beyond what's practical in production. Take what works for y
 ### scientific computing
 
 - **SunPy** - Solar physics data analysis
-- **NVIDIA Modulus** - Physics-informed machine learning framework
+- **NVIDIA PhysicsNeMo** - Physics-informed machine learning framework
 
 ### quantum computing
 

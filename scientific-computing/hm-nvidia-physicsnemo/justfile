@@ -2,9 +2,7 @@ update-lock-file:
     uv lock
 
 install-dependencies:
-    uv sync --extra=build
-    uv sync --extra=build --extra=compile
-    uv sync --extra=build --extra=compile --dev
+    uv sync --dev
 
 dev:
     uv run poe dev
