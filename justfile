@@ -282,9 +282,6 @@ lint-python:
 lint-python-fix:
     uv run poe lint-python-fix
 
-lint-qml:
-    qmllint $(git ls-files '**/*.qml')
-
 lint-ruby:
     bundle exec rubocop --config=.config/rubocop/config.yml
 

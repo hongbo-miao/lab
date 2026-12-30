@@ -1114,11 +1114,6 @@ Some experiments go beyond what's practical in production. Take what works for y
 
 ## desktop
 
-### Qt
-
-- **Qt Quick** - Cross-platform application development framework
-- **QML** - Qt modeling language
-
 ### Tauri
 
 - **Tauri** - Cross-platform desktop application framework with a Rust backend and web frontend
@@ -1224,7 +1219,6 @@ Some experiments go beyond what's practical in production. Take what works for y
 - **action-semantic-pull-request** - Pull request title linter
 - **Ruff** - Python formatter and linter
 - **ty** - Python static type checker
-- **qmllint** - QML linter
 - **opa** - Rego formatter
 - **RuboCop** - Ruby formatter and linter
 - **rustfmt** - Rust formatter
@@ -1312,7 +1306,6 @@ Some experiments go beyond what's practical in production. Take what works for y
 - **Python**
   - **Taichi**
   - **Triton**
-- **QML**
 - **Rego**
 - **Ruby**
 - **Rust**

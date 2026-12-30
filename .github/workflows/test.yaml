@@ -234,8 +234,6 @@ jobs:
               - 'pyproject.toml'
               - '.config/ty.toml'
               - 'uv.lock'
-            qml:
-              - '**/*.qml'
             shell:
               - '**/*.sh'
             solidity:
@@ -1079,7 +1077,6 @@ jobs:
       opentofu: ${{ steps.filter.outputs.opentofu }}
       packer: ${{ steps.filter.outputs.packer }}
       python: ${{ steps.filter.outputs.python }}
-      qml: ${{ steps.filter.outputs.qml }}
       ruby: ${{ steps.filter.outputs.ruby }}
       shell: ${{ steps.filter.outputs.shell }}
       solidity: ${{ steps.filter.outputs.solidity }}
@@ -1424,7 +1421,6 @@ jobs:
       opentofu: ${{ needs.detect-changes.outputs.opentofu == 'true' }}
       packer: ${{ needs.detect-changes.outputs.packer == 'true' }}
       python: ${{ needs.detect-changes.outputs.python == 'true' }}
-      qml: ${{ needs.detect-changes.outputs.qml == 'true' }}
       ruby: ${{ needs.detect-changes.outputs.ruby == 'true' }}
       shell: ${{ needs.detect-changes.outputs.shell == 'true' }}
       solidity: ${{ needs.detect-changes.outputs.solidity == 'true' }}

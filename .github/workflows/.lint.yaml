@@ -63,9 +63,6 @@ name: . Lint
       python:
         required: true
         type: boolean
-      qml:
-        required: true
-        type: boolean
       ruby:
         required: true
         type: boolean
@@ -986,23 +983,6 @@ jobs:
       - name: Lint Python
         run: |
           uv run --locked poe lint-python
-
-  lint-qml:
-    name: QML
-    if: ${{ inputs.workflow || inputs.qml }}
-    runs-on: ubuntu-26.04
-    timeout-minutes: 30
-    steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Set up Qt
-        uses: jurplel/install-qt-action@b344308e4483fc892e0d27b3cd1b173ebdd95f06 # v4.5.0
-        with:
-          version: 6.6.1
-          cache: true
-      - name: Lint QML
-        run: |
-          qmllint $(git ls-files '**/*.qml')
 
   lint-ruby:
     name: Ruby
