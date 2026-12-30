@@ -12,6 +12,7 @@ services:
     dockerContext: web
     dockerfilePath: web/server/Dockerfile
     healthCheckPath: /health
+    renderSubdomainPolicy: disabled
     domains:
       - hongbomiao.com
       - www.hongbomiao.com
