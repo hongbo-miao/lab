@@ -9,7 +9,7 @@ resolution-markers = [
 
 [[package]]
 name = "aerosandbox"
-version = "4.2.10"
+version = "4.2.11"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "casadi" },
@@ -23,9 +23,9 @@ dependencies = [
     { name = "sortedcontainers" },
     { name = "tqdm" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/32/12/02ffe5a802843bc8c97c664f1d1de2ed51739c4a4312ca43c5b5237c5001/aerosandbox-4.2.10.tar.gz", hash = "sha256:bac51fd45773d21d2b76848b8fc366f7ce0a2d9f3c128f91a13040ee9a499323", size = 6193312, upload-time = "2026-07-05T14:53:24.225Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/43/31/d9b489abf6e04e030dcfece88de2ac8a6d8b23b8ba778f9235ac56138dd1/aerosandbox-4.2.11.tar.gz", hash = "sha256:20b19e11a96910ab078f5c4e765ec1e6be1a028e29c992c1d9d2c67f9d0cebd2", size = 6201254, upload-time = "2026-12-23T15:55:15.339Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/6a/86/c0c71c27ac4deef5c6a9bb0c5c1c51da36a6e7b8b7ed2d3c45944fd306ef/aerosandbox-4.2.10-py3-none-any.whl", hash = "sha256:42f4b5b4a67f828f8b893033baa909384c3d7bc3be700d5b3c55ab6a18c1f35d", size = 7038573, upload-time = "2026-07-05T14:53:22.127Z" },
+    { url = "https://files.pythonhosted.org/packages/40/4f/7b986a1b38272c896db6a54b11573e1863f1b5eada63f3a3a33307f7586f/aerosandbox-4.2.11-py3-none-any.whl", hash = "sha256:6f9db6cb3617aeefacba2bc0edb2ea4c7ad692bb0b0b3a4ff728a0fe03eb4935", size = 7048505, upload-time = "2026-12-23T15:55:13.048Z" },
 ]
 
 [[package]]
@@ -296,7 +296,7 @@ dev = [
 
 [package.metadata]
 requires-dist = [
-    { name = "aerosandbox", specifier = "==4.2.10" },
+    { name = "aerosandbox", specifier = "==4.2.11" },
     { name = "matplotlib", specifier = "==3.11.2" },
     { name = "pyvista", specifier = "==0.49.3" },
 ]
