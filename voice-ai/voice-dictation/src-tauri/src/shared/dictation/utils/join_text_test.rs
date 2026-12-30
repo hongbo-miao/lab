@@ -9,8 +9,9 @@ fn adds_a_space_between_sentences() {
 }
 
 #[test]
-fn adds_no_space_after_chinese() {
+fn adds_no_space_next_to_chinese() {
     assert_eq!(join_text("今天很好。", "明天见。"), "今天很好。明天见。");
+    assert_eq!(join_text("价格是100", "元。"), "价格是100元。");
 }
 
 #[test]

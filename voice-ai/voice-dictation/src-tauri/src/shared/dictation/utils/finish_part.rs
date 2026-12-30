@@ -5,7 +5,6 @@ use crate::shared::audio::constants::speech_sample_rate::SPEECH_SAMPLE_RATE;
 use crate::shared::audio::utils::resample::resample;
 use crate::shared::dictation::types::dictation_models::DictationModels;
 use crate::shared::dictation::types::finished_speech::FinishedSpeech;
-use crate::shared::dictation::utils::clean::clean;
 use crate::shared::dictation::utils::find_pause::find_pause;
 use crate::shared::dictation::utils::join_text::join_text;
 use crate::shared::dictation::utils::split_last_sentence::split_last_sentence;
@@ -44,9 +43,12 @@ pub fn finish_part(
     speech.sample_count += count;
 
     let (start, last_sentence) = split_last_sentence(&speech.waiting_text);
-    let cleaned_start = clean(&mut models.cleaner, start);
     // When the last sentence corrects the text before it, both wait for the next part
-    if clean(&mut models.cleaner, &speech.waiting_text).starts_with(&cleaned_start) {
+    if !start.is_empty()
+        && let Ok(cleaned_start) = models.cleaner.clean(start)
+        && let Ok(cleaned_text) = models.cleaner.clean(&speech.waiting_text)
+        && cleaned_text.starts_with(&cleaned_start)
+    {
         speech.text = join_text(&speech.text, &cleaned_start);
         speech.waiting_text = last_sentence.to_owned();
     }
