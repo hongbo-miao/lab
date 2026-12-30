@@ -873,7 +873,7 @@ Some experiments go beyond what's practical in production. Take what works for y
 ## cloud native
 
 - **CoreDNS** - DNS server
-- **ExternalDNS** - Kubernetes services and Ingresses with external DNS providers synchronizing
+- **ExternalDNS** - Kubernetes services and Gateway API routes with external DNS providers synchronizing
 - **cert-manager** - Kubernetes X.509 certificate management
 - **Harbor** - Container image registry
 - **Velero** - Kubernetes backup and disaster recovery
@@ -997,7 +997,7 @@ Some experiments go beyond what's practical in production. Take what works for y
 
 - **Gin** - Web framework
 - **gRPC** - Remote procedure call (RPC) framework
-- **gqlgen** - GraphQL
+- **graphql-go** - GraphQL
 - **jwt-go** - JSON Web Token (JWT)
 - **gin-contrib/cors** - Cross-Origin Resource Sharing (CORS)
 - **opa** - Open Policy Agent
@@ -1114,7 +1114,6 @@ Some experiments go beyond what's practical in production. Take what works for y
 ### Android
 
 - **AndroidX** - Android Jetpack
-- **Jetpack Compose** - Declarative UI framework
 - **JUnit** - Unit testing, instrumented testing
 
 ### React Native

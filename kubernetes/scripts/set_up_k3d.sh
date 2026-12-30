@@ -11,12 +11,19 @@ kubectl config use-context k3d-west
 # kubectl config use-context k3d-dev
 echo "=================================================="
 
-echo "# Install Ingress"
+echo "# Install Traefik"
+kubectl apply \
+  --server-side \
+  --filename=https://github.com/kubernetes-sigs/gateway-api/releases/download/v1.7.0/standard-install.yaml
 helm upgrade \
   traefik \
   traefik \
   --install \
   --repo=https://traefik.github.io/charts \
   --namespace=hm-traefik \
-  --create-namespace
+  --create-namespace \
+  --set=providers.kubernetesGateway.enabled=true \
+  --set=providers.kubernetesIngress.enabled=false \
+  --set=ingressClass.enabled=false \
+  --set=gateway.listeners.web.namespacePolicy.from=All
 echo "=================================================="
