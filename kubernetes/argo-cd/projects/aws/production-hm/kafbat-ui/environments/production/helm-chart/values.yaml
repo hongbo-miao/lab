@@ -18,6 +18,7 @@ yamlApplicationConfig:
         enabled: false
 serviceAccount:
   create: true
+  name: hm-kafbat-ui
   annotations:
     eks.amazonaws.com/role-arn: arn:aws:iam::272394222652:role/KafbatUIRole-hm-kafbat-ui
 resources:
