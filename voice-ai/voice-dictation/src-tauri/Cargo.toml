@@ -9,6 +9,7 @@ tauri-build = { version = "=2.8.1", features = [] }
 [dependencies]
 anyhow = "=1.0.105"
 candle-core = "=0.11.1"
+candle-nn = "=0.11.1"
 candle-transformers = "=0.11.1"
 cpal = "=0.18.2"
 enigo = "=0.6.1"

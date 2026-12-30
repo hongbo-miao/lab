@@ -1,7 +1,7 @@
 use crate::shared::clean_up::types::cleaner::Cleaner;
 
 /// Falls back to the spoken text when the clean-up fails.
-pub fn clean(cleaner: &mut Cleaner, spoken_text: &str) -> String {
+pub fn clean(cleaner: &Cleaner, spoken_text: &str) -> String {
     if spoken_text.is_empty() {
         return String::new();
     }

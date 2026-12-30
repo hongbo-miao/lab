@@ -32,10 +32,7 @@ pub fn transcribe(
     speech.add_spoken_text(&spoken_text);
     ensure!(!speech.spoken_text.is_empty(), "No speech was heard");
     Ok(DictationTranscript {
-        text: join_text(
-            &speech.text,
-            &clean(&mut models.cleaner, &speech.waiting_text),
-        ),
+        text: join_text(&speech.text, &clean(&models.cleaner, &speech.waiting_text)),
         spoken_text: speech.spoken_text,
         audio_seconds,
         transcribe_seconds: started_at.elapsed().as_secs_f64(),
