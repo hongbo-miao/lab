@@ -4,9 +4,9 @@ use anyhow::{Result, bail};
 use tauri::{AppHandle, Emitter};
 use tauri_plugin_clipboard_manager::ClipboardExt;
 
-use crate::shared::audio::types::recorder::Recording;
 use crate::shared::dictation::types::dictation_command::DictationCommand;
 use crate::shared::dictation::types::dictation_models::DictationModels;
+use crate::shared::dictation::types::dictation_recording::DictationRecording;
 use crate::shared::dictation::types::dictation_status::DictationStatus;
 use crate::shared::dictation::utils::paste::paste;
 use crate::shared::dictation::utils::record::record;
@@ -74,15 +74,20 @@ fn dictate(
     commands: &Receiver<DictationCommand>,
 ) -> Result<()> {
     show_preview(app)?;
-    let recording = record(app, &mut models.speech, commands)?;
-    let result = deliver(app, models, &recording);
-    match recording.interruption {
+    let recording = record(app, models, commands)?;
+    let interruption = recording.recording.interruption.clone();
+    let result = deliver(app, models, recording);
+    match interruption {
         Some(interruption) => bail!(interruption),
         None => result,
     }
 }
 
-fn deliver(app: &AppHandle, models: &mut DictationModels, recording: &Recording) -> Result<()> {
+fn deliver(
+    app: &AppHandle,
+    models: &mut DictationModels,
+    recording: DictationRecording,
+) -> Result<()> {
     let transcript = transcribe(models, recording)?;
     app.emit("transcript", &transcript)?;
     app.clipboard().write_text(transcript.text)?;

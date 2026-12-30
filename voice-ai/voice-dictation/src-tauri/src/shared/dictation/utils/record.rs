@@ -3,26 +3,33 @@ use std::time::{Duration, Instant};
 
 use anyhow::Result;
 use tauri::AppHandle;
-use transcribe_cpp::Session;
 
-use crate::shared::audio::types::recorder::{Recorder, Recording};
+use crate::shared::audio::types::recorder::Recorder;
+use crate::shared::dictation::types::cleaned_speech::CleanedSpeech;
 use crate::shared::dictation::types::dictation_command::DictationCommand;
+use crate::shared::dictation::types::dictation_models::DictationModels;
+use crate::shared::dictation::types::dictation_recording::DictationRecording;
 use crate::shared::dictation::types::dictation_status::DictationStatus;
+use crate::shared::dictation::utils::finish_part::finish_part;
 use crate::shared::dictation::utils::get_agreed_text::get_agreed_text;
+use crate::shared::dictation::utils::join_text::join_text;
 use crate::shared::dictation::utils::set_status::set_status;
 use crate::shared::dictation::utils::transcribe_speech::transcribe_speech;
 
 const UPDATE_INTERVAL: Duration = Duration::from_millis(50);
 const PREVIEW_INTERVAL: Duration = Duration::from_millis(400);
 
-/// Records until the shortcut is released, and shows a live preview of the words.
+/// Records until the shortcut is released, shows a live preview of the words, and finishes long
+/// speech in parts, so that little is left to do on release.
 pub fn record(
     app: &AppHandle,
-    session: &mut Session,
+    models: &mut DictationModels,
     commands: &Receiver<DictationCommand>,
-) -> Result<Recording> {
+) -> Result<DictationRecording> {
     let recorder = Recorder::start()?;
     let mut previewed_at = Instant::now();
+    let mut finished_speech = CleanedSpeech::default();
+    let mut finished_count = 0;
     let mut heard_text = String::new();
     let mut text = String::new();
     loop {
@@ -31,7 +38,7 @@ pub fn record(
             app,
             DictationStatus::Recording {
                 level,
-                text: text.clone(),
+                text: join_text(&finished_speech.text, &text),
             },
         );
         match commands.recv_timeout(UPDATE_INTERVAL) {
@@ -45,10 +52,27 @@ pub fn record(
         if previewed_at.elapsed() < PREVIEW_INTERVAL {
             continue;
         }
-        match transcribe_speech(session, &recorder.read(), recorder.sample_rate()) {
+        let mut samples = recorder.read(finished_count);
+        let mut is_new_part = false;
+        match finish_part(models, &samples, recorder.sample_rate()) {
+            Ok(Some((speech, count))) => {
+                finished_speech.append(&speech);
+                finished_count += count;
+                samples.drain(..count);
+                text.clear();
+                is_new_part = true;
+            }
+            Ok(None) => {}
+            Err(error) => eprintln!("Long dictation error: {error:#}"),
+        }
+        match transcribe_speech(&mut models.speech, &samples, recorder.sample_rate()) {
             Ok(new_text) => {
                 // The newest words can still change, so only words heard twice are shown
-                let agreed_text = get_agreed_text(&heard_text, &new_text);
+                let agreed_text = if is_new_part {
+                    &new_text
+                } else {
+                    get_agreed_text(&heard_text, &new_text)
+                };
                 if agreed_text.len() > text.len() {
                     text = agreed_text.to_owned();
                 }
@@ -58,6 +82,11 @@ pub fn record(
         }
         previewed_at = Instant::now();
     }
+    let text = join_text(&finished_speech.text, &text);
     set_status(app, DictationStatus::Transcribing { text });
-    Ok(recorder.finish())
+    Ok(DictationRecording {
+        recording: recorder.finish(),
+        finished_speech,
+        finished_count,
+    })
 }
