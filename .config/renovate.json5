@@ -575,6 +575,11 @@
       matchPackageNames: ['transformers'],
       allowedVersions: '<5.18.0',
     },
+    // Old releases use an epoch, so they sort above newer ones
+    {
+      matchPackageNames: ['grafana-foundation-sdk'],
+      allowedVersions: '<1000',
+    },
     // Only allow Node.js to upgrade to LTS versions
     {
       allowedVersions: '/^(\\d*[02468])\\..+$/',
