@@ -5386,9 +5386,9 @@ dependencies = [
 
 [[package]]
 name = "zuoer"
-version = "0.3.3"
+version = "0.3.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "1f11fac94f68e66dd038f3d6d9420e0ad088b0cd4d2cb2b57252012d1f00d95a"
+checksum = "46daf7f4547c00709c566e8662b3b1282ca35915792dfc88e904e1357a261c22"
 dependencies = [
  "humantime",
  "thiserror 2.0.27",
