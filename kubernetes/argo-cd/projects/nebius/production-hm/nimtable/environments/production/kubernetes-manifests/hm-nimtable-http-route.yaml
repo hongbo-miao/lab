@@ -1,0 +1,21 @@
+# https://gateway-api.sigs.k8s.io/reference/api-types/httproute
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: hm-nimtable-http-route
+  namespace: production-hm-nimtable
+  labels:
+    app.kubernetes.io/name: nimtable
+    app.kubernetes.io/part-of: production-hm-nimtable
+spec:
+  parentRefs:
+    - group: gateway.networking.k8s.io
+      kind: ListenerSet
+      name: hm-nimtable-listener-set
+  hostnames:
+    - nimtable.hongbomiao.com
+  rules:
+    - backendRefs:
+        - name: hm-nimtable-web-service
+          port: 3000

@@ -1,0 +1,21 @@
+# https://gateway-api.sigs.k8s.io/reference/api-types/httproute
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: hm-goldilocks-http-route
+  namespace: production-hm-goldilocks
+  labels:
+    app.kubernetes.io/name: goldilocks
+    app.kubernetes.io/part-of: production-hm-goldilocks
+spec:
+  parentRefs:
+    - group: gateway.networking.k8s.io
+      kind: ListenerSet
+      name: hm-goldilocks-listener-set
+  hostnames:
+    - goldilocks.hongbomiao.com
+  rules:
+    - backendRefs:
+        - name: goldilocks-dashboard
+          port: 80

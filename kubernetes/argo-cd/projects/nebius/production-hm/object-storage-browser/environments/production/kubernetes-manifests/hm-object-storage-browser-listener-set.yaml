@@ -1,0 +1,23 @@
+# https://gateway-api.sigs.k8s.io/reference/api-types/listenerset
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: ListenerSet
+metadata:
+  name: hm-object-storage-browser-listener-set
+  namespace: production-hm-object-storage-browser
+  labels:
+    app.kubernetes.io/name: object-storage-browser
+    app.kubernetes.io/part-of: production-hm-object-storage-browser
+spec:
+  parentRef:
+    name: traefik-gateway
+    namespace: production-hm-traefik
+  listeners:
+    - name: websecure
+      # Must match the websecure container port of Traefik
+      port: 8443
+      protocol: HTTPS
+      hostname: object-storage-browser.hongbomiao.com
+      tls:
+        certificateRefs:
+          - name: hm-object-storage-browser-certificate

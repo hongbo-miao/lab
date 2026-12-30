@@ -5,11 +5,9 @@ image:
   repository: registry.k8s.io/external-dns/external-dns
 sources:
   - service
-  - ingress
-  - traefik-proxy
-extraArgs:
-  # https://kubernetes-sigs.github.io/external-dns/v0.14.1/tutorials/traefik-proxy/#disabling-resource-listeners
-  - --traefik-disable-legacy
+  - gateway-httproute
+  - gateway-grpcroute
+enableGatewayListenerSets: true
 provider:
   name: cloudflare
 env:

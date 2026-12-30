@@ -13,9 +13,16 @@ tolerations:
     value: production
     effect: NoSchedule
 providers:
+  kubernetesGateway:
+    enabled: true
   kubernetesIngress:
-    publishedService:
-      enabled: true
+    enabled: false
+ingressClass:
+  enabled: false
+gateway:
+  allowedListeners:
+    namespaces:
+      from: All
 service:
   enabled: true
   spec:

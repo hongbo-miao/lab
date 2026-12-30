@@ -1,0 +1,21 @@
+# https://gateway-api.sigs.k8s.io/reference/api-types/grpcroute
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: GRPCRoute
+metadata:
+  name: hm-spark-connect-server-large-grpc-route
+  namespace: production-hm-spark-connect-server-large
+  labels:
+    app.kubernetes.io/name: spark-connect-server-large
+    app.kubernetes.io/part-of: production-hm-spark-connect-server-large
+spec:
+  parentRefs:
+    - group: gateway.networking.k8s.io
+      kind: ListenerSet
+      name: hm-spark-connect-server-large-listener-set
+  hostnames:
+    - spark-connect-large.hongbomiao.com
+  rules:
+    - backendRefs:
+        - name: hm-spark-connect-server-large-service
+          port: 15002

@@ -30,16 +30,7 @@ auth:
     session-store-type: redis
     redis-secret: hm-skypilot-secret
 ingress:
-  enabled: true
-  host: skypilot.hongbomiao.com
-  ingressClassName: traefik
-  annotations:
-    # https://kubernetes-sigs.github.io/external-dns/latest/docs/annotations/annotations
-    external-dns.alpha.kubernetes.io/hostname: skypilot.hongbomiao.com
-  tls:
-    enabled: true
-  oauth2-proxy:
-    enabled: false
+  enabled: false
 ingress-nginx:
   enabled: false
 storage:

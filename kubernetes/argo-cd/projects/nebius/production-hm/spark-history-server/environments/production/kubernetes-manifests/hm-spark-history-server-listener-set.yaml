@@ -1,0 +1,23 @@
+# https://gateway-api.sigs.k8s.io/reference/api-types/listenerset
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: ListenerSet
+metadata:
+  name: hm-spark-history-server-listener-set
+  namespace: production-hm-spark-history-server
+  labels:
+    app.kubernetes.io/name: spark-history-server
+    app.kubernetes.io/part-of: production-hm-spark-history-server
+spec:
+  parentRef:
+    name: traefik-gateway
+    namespace: production-hm-traefik
+  listeners:
+    - name: websecure
+      # Must match the websecure container port of Traefik
+      port: 8443
+      protocol: HTTPS
+      hostname: spark.hongbomiao.com
+      tls:
+        certificateRefs:
+          - name: hm-spark-history-server-certificate
