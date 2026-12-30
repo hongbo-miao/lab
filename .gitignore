@@ -82,7 +82,6 @@ api/api-go/config-loader/config/server.crt
 api/api-go/config-loader/config/server.key
 api/api-node/.stryker-tmp/**/*
 api/api-node/reports/**/*
-desktop/desktop-tauri/src-tauri/gen/schemas/**/*
 embedded-system/hardware-in-the-loop/national-instruments/veristand/VeriStandZeroMQBridge/VeriStandZeroMQBridge/bin/**/*
 embedded-system/hardware-in-the-loop/national-instruments/veristand/VeriStandZeroMQBridge/VeriStandZeroMQBridge/obj/**/*
 embedded-system/hardware-in-the-loop/national-instruments/veristand/VeriStandZeroMQBridge/packages/**/*
@@ -147,6 +146,7 @@ scientific-computing/hm-nvidia-modulus/launch.log
 security/reverse-engineering/*/main
 security/sops/age-key.txt
 system-tool/bazel/bazel-*
+voice-ai/voice-dictation/src-tauri/gen/schemas/**/*
 web/app/.lighthouseci/**/*
 web/app/public/sitemap.xml
 web/app/storybook-static/**/*

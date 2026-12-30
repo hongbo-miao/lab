@@ -127,9 +127,6 @@ name: . Lint
       camera-radar-lidar-fusion:
         required: true
         type: boolean
-      desktop-tauri:
-        required: true
-        type: boolean
       embassy-stm32:
         required: true
         type: boolean
@@ -224,6 +221,9 @@ name: . Lint
         required: true
         type: boolean
       udp-sender:
+        required: true
+        type: boolean
+      voice-dictation:
         required: true
         type: boolean
       web-app:
@@ -615,24 +615,6 @@ jobs:
         run: |
           pnpm run lint-javascript
 
-  lint-javascript-desktop-tauri:
-    name: JavaScript (desktop-tauri)
-    if: ${{ inputs.workflow || inputs.desktop-tauri }}
-    runs-on: ubuntu-26.04-arm
-    timeout-minutes: 30
-    steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Set up pnpm
-        uses: pnpm/setup@731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1 # v3.2.0
-        with:
-          working-directory: desktop/desktop-tauri
-          require-lockfile: true
-      - name: Lint JavaScript
-        working-directory: desktop/desktop-tauri
-        run: |
-          pnpm run lint-javascript
-
   lint-javascript-ethereum:
     name: JavaScript (ethereum)
     if: ${{ inputs.workflow || inputs.ethereum }}
@@ -720,6 +702,24 @@ jobs:
           require-lockfile: true
       - name: Lint JavaScript
         working-directory: multimodal-data-platform/data-processing/pulsar/audio-stream/audio-stream-web
+        run: |
+          pnpm run lint-javascript
+
+  lint-javascript-voice-dictation:
+    name: JavaScript (voice-dictation)
+    if: ${{ inputs.workflow || inputs.voice-dictation }}
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Set up pnpm
+        uses: pnpm/setup@731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1 # v3.2.0
+        with:
+          working-directory: voice-ai/voice-dictation
+          require-lockfile: true
+      - name: Lint JavaScript
+        working-directory: voice-ai/voice-dictation
         run: |
           pnpm run lint-javascript
 
@@ -1138,33 +1138,6 @@ jobs:
         working-directory: system-tool/bazel
         run: |
           bazel build --config=clippy //...
-
-  lint-rust-desktop-tauri:
-    name: Rust (desktop-tauri)
-    if: ${{ inputs.workflow || inputs.desktop-tauri }}
-    runs-on: ubuntu-26.04-arm
-    timeout-minutes: 30
-    steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Install Linux packages
-        run: |
-          sudo apt-get update
-          sudo apt-get install --yes libasound2-dev libwebkit2gtk-4.1-dev
-      - name: Set up Rust
-        uses: actions-rust-lang/setup-rust-toolchain@3f76200202540b8520e0c156f4476e06c333d410 # v2.0.2
-        with:
-          cache: true
-          cache-save-if: ${{ github.ref == 'refs/heads/main' }}
-          rust-src-dir: desktop/desktop-tauri/src-tauri
-      - name: Lint Rust (rustfmt)
-        working-directory: desktop/desktop-tauri/src-tauri
-        run: |
-          cargo fmt --all  -- --check
-      - name: Lint Rust (Clippy)
-        working-directory: desktop/desktop-tauri/src-tauri
-        run: |
-          cargo clippy --locked
 
   lint-rust-ffi-rust-calculator:
     name: Rust (ffi-rust-calculator)
@@ -1850,6 +1823,33 @@ jobs:
           cargo fmt --all  -- --check
       - name: Lint Rust (Clippy)
         working-directory: network/udp/udp-sender
+        run: |
+          cargo clippy --locked
+
+  lint-rust-voice-dictation:
+    name: Rust (voice-dictation)
+    if: ${{ inputs.workflow || inputs.voice-dictation }}
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Install Linux packages
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes libasound2-dev libwebkit2gtk-4.1-dev
+      - name: Set up Rust
+        uses: actions-rust-lang/setup-rust-toolchain@3f76200202540b8520e0c156f4476e06c333d410 # v2.0.2
+        with:
+          cache: true
+          cache-save-if: ${{ github.ref == 'refs/heads/main' }}
+          rust-src-dir: voice-ai/voice-dictation/src-tauri
+      - name: Lint Rust (rustfmt)
+        working-directory: voice-ai/voice-dictation/src-tauri
+        run: |
+          cargo fmt --all  -- --check
+      - name: Lint Rust (Clippy)
+        working-directory: voice-ai/voice-dictation/src-tauri
         run: |
           cargo clippy --locked
 
