@@ -74,7 +74,7 @@ fn dictate(
     commands: &Receiver<DictationCommand>,
 ) -> Result<()> {
     show_preview(app)?;
-    let recording = record(app, &mut models.preview, commands)?;
+    let recording = record(app, &mut models.speech, commands)?;
     let result = deliver(app, models, &recording);
     match recording.interruption {
         Some(interruption) => bail!(interruption),

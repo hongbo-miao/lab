@@ -103,10 +103,11 @@ impl Recorder {
         self.sample_rate
     }
 
-    pub fn read(&self, start: usize, max_count: usize) -> Vec<f32> {
-        let samples = self.samples.lock().unwrap_or_else(PoisonError::into_inner);
-        let end = samples.len().min(start + max_count);
-        samples[start..end].to_vec()
+    pub fn read(&self) -> Vec<f32> {
+        self.samples
+            .lock()
+            .unwrap_or_else(PoisonError::into_inner)
+            .clone()
     }
 
     pub fn finish(self) -> Recording {

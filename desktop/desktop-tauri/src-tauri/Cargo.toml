@@ -21,6 +21,7 @@ tauri-plugin-clipboard-manager = "=2.5.0"
 tauri-plugin-global-shortcut = "=2.4.1"
 tokenizers = { version = "=0.23.1", default-features = false, features = ["fancy-regex"] }
 transcribe-cpp = "=0.6.0"
+unicode-segmentation = "=1.14.0"
 ureq = { version = "=3.6.1", features = ["platform-verifier"] }
 
 [target.'cfg(target_os = "macos")'.dependencies]
