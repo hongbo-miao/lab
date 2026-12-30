@@ -17,7 +17,7 @@ flowchart LR
 
 - On first use, press **Download models** in the main window. The models come from Hugging Face, and the shortcut works once they are ready.
 - While you speak, Cohere Transcribe hears the recording again about twice a second. The bar shows the words that two runs agree on.
-- Speech longer than 20 seconds is split at the longest pause, and the part before it is finished while you speak. So the wait on release stays short.
+- Speech longer than 20 seconds is split at the longest pause, and the part before it is finished while you speak. So the wait on release stays short. Cohere Transcribe hears at most 35 seconds at once, so longer speech has to be split anyway.
 - Whispy Cleanup removes filler words and applies spoken corrections: "Send the report to Anna, no, to David" becomes "Send the report to David".
 - macOS asks for the microphone and Accessibility permissions. Without Accessibility, the text stays on the clipboard.
 
@@ -53,12 +53,13 @@ Measured on an Apple M5 Pro with our own recordings of the computer voices of ma
 | ------ | ------------------------ | ---------------- |
 | 4 s    | 110 ms                   | 184 ms           |
 | 15 s   | 266 ms                   | 314 ms           |
-| 30 s   | 457 ms                   | 238 ms           |
-| 58 s   | 867 ms                   | 315 ms           |
+| 30 s   | 457 ms                   | 369 ms           |
+| 58 s   | 867 ms                   | 288 ms           |
 
 - The text was the same with and without splitting.
 - "Finish at pauses" is what the app does, so it also shows live words while the person speaks. Short speech is not split, and takes up to 0.1 s longer, partly because the last run for the live words has to end first.
-- While a part is finished, the live words stand still for about 0.5 s.
+- The "Finish at pauses" times for 30 s and 58 s are the median of 3 runs.
+- While a part is finished, the live words stand still for about 0.6 s. "Hear the last sentence twice" adds 0.1 to 0.2 s to that. It also adds 0.1 s to the wait after 30 s of speech, and nothing after 58 s.
 
 ### Where the time goes
 
@@ -80,7 +81,7 @@ Everything after release, without live words:
 | --------------------------------------------- | --------------------------------------- | ------- | ------ |
 | **Guess and check**, **Read the prompt once** | Clean up 58 s of speech                 | 1618 ms | 221 ms |
 | **Guess and check**, **Read the prompt once** | Clean up a short sentence, median of 58 | 80 ms   | 19 ms  |
-| **Finish at pauses**                          | 58 s of speech                          | 867 ms  | 315 ms |
+| **Finish at pauses**                          | 58 s of speech                          | 867 ms  | 288 ms |
 | **Ready before you speak**                    | Load the clean-up model                 | 1.2 s   | 0 s    |
 | **On the GPU**                                | Transcribe 15 s of speech               | 1559 ms | 197 ms |
 
@@ -90,13 +91,13 @@ Everything after release, without live words:
 
 ### Accuracy
 
-| Test                         | Data                                                                                                  | Result                                                                                          |
-| ---------------------------- | ----------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
-| Speech model                 | 120 clips: 40 each from AMI (meetings), Earnings22 (business calls) and Common Voice (read sentences) | 9.0 wrong words per 100 with Cohere Transcribe, 12.3 with Nemotron, a model made for live words |
-| Clean-up model               | 58 sentences written for this test                                                                    | 57 right                                                                                        |
-| Hold the last sentence       | 4 recordings and 7 texts with a correction near the split                                             | 11 of 11 right                                                                                  |
-| Hear the last sentence twice | One recording with "No, to David by Friday" right after a split, started at 27 and 13 points          | 13 of 27 wrong without the sentence before, such as "today" for "to David", 0 of 13 with it     |
-| Silero VAD                   | The 30 labeled recordings of the TEN VAD test set, 262 s                                              | Scores a moment of speech above a moment of silence in 95.7% of cases, TEN VAD in 94.9%         |
-| The same with noise          | The same recordings with noise 10 dB below the speech                                                 | 94.1%, TEN VAD 90.5%                                                                            |
+| Test                         | Data                                                                                                  | Result                                                                                                                                                              |
+| ---------------------------- | ----------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Speech model                 | 120 clips: 40 each from AMI (meetings), Earnings22 (business calls) and Common Voice (read sentences) | 9.0 wrong words per 100 with Cohere Transcribe, 12.3 with Nemotron, a model made for live words                                                                     |
+| Clean-up model               | 58 sentences written for this test                                                                    | 57 right                                                                                                                                                            |
+| Hold the last sentence       | 4 recordings and 7 texts with a correction near the split                                             | 11 of 11 right                                                                                                                                                      |
+| Hear the last sentence twice | One recording with "No, to David by Friday" right after a split, started at 27 and 13 points          | 13 of 27 wrong without the sentence before, such as "today" for "to David", 0 of 13 with it. In 45 runs with 5 other recordings, all were right with and without it |
+| Silero VAD                   | The 30 labeled recordings of the TEN VAD test set, 262 s                                              | Scores a moment of speech above a moment of silence in 95.7% of cases, TEN VAD in 94.9%                                                                             |
+| The same with noise          | The same recordings with noise 10 dB below the speech                                                 | 94.1%, TEN VAD 90.5%                                                                                                                                                |
 
 These sets are small, and none of them has the voice or the microphone of the person who uses the app.
