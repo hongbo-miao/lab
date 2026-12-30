@@ -45,6 +45,7 @@ pub mod dictation {
         pub mod run_dictation;
         pub mod set_status;
         pub mod split_last_sentence;
+        pub mod strip_last_words;
         pub mod transcribe;
         pub mod transcribe_speech;
     }
