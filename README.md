@@ -38,7 +38,7 @@ Some experiments go beyond what's practical in production. Take what works for y
 > [!NOTE]
 > The diagram may take a moment to load.
 
-![Architecture](https://github.com/user-attachments/assets/9d04bdb2-4874-4fbf-8957-6d90ddb6c643)
+![Architecture](https://github.com/user-attachments/assets/32b36516-7c1f-43ea-bf65-5d18823a8843)
 
 # 🐚 tech stack
 
@@ -390,6 +390,7 @@ Some experiments go beyond what's practical in production. Take what works for y
 
 ### data orchestration
 
+- **Dagster** - Asset-based data orchestration platform
 - **Prefect** - Python-native workflow orchestration platform
 - **DBOS** - Database-backed durable execution framework
 - **Temporal** - Durable execution platform for stateful workflows
