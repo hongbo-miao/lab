@@ -118,7 +118,3 @@ impl Cleaner {
         Ok(encoding.get_ids().to_vec())
     }
 }
-
-#[cfg(test)]
-#[path = "tmp_clean_test.rs"]
-mod tests;

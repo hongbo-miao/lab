@@ -23,22 +23,24 @@ flowchart LR
 
 ## How each approach works
 
-| Approach                        | In plain words                                                                                                                                                             |
-| ------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **On this computer**            | Ask someone in the room instead of calling abroad. No sound is sent over the internet, so there is no network wait.                                                        |
-| **Ready before you speak**      | Keep the kitchen open instead of unlocking it for every order. The models stay loaded, and the floating bar is only hidden.                                                |
-| **Warm-up**                     | Start the engine before the passenger gets in. The first run prepares the GPU, so the app cleans up "Hello." once while it starts.                                         |
-| **On the GPU**                  | Many cooks instead of a few. Both big models run on the GPU of the Mac through Metal.                                                                                      |
-| **Packed models**               | Round the numbers in the models to 4 or 8 bits. There is less to move through memory for every word.                                                                       |
-| **Small specialist**            | Ask a proofreader, not a professor. The clean-up model is small and was only trained to clean up dictated text.                                                            |
-| **Listen while you speak**      | Take notes during the talk, not after it. The app hears the recording again 400 ms after the last time, although Cohere Transcribe can only read finished recordings.      |
-| **Show what two runs agree on** | The newest word can still change, because the rest of it was not spoken yet. Waiting for a second opinion keeps the words from flickering.                                 |
-| **One model for both**          | The live words and the final text come from the same model, so the text hardly changes on release.                                                                         |
-| **Finish at pauses**            | Wash the dishes while you cook. After 20 seconds, the part before the longest pause is transcribed and cleaned while you still speak, so only the rest is left on release. |
-| **Cut at the longest pause**    | Cut the cake between the slices. Silero VAD finds where nobody speaks, so that no word is cut in half.                                                                     |
-| **Hold the last sentence**      | Do not seal the envelope yet. People pause before they correct themselves, so the last sentence of a part waits for the next one.                                          |
-| **Check before finishing**      | Clean the part with and without its last sentence. If the start comes out differently, the last sentence corrects it, and both wait.                                       |
-| **Paste, not type**             | Put down the whole page instead of writing it letter by letter.                                                                                                            |
+| Approach                        | In plain words                                                                                                                                                                                                                                                         |
+| ------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **On this computer**            | Ask someone in the room instead of calling abroad. No sound is sent over the internet, so there is no network wait.                                                                                                                                                    |
+| **Ready before you speak**      | Keep the kitchen open instead of unlocking it for every order. The models stay loaded, and the floating bar is only hidden.                                                                                                                                            |
+| **Warm-up**                     | Start the engine before the passenger gets in. The first run prepares the GPU, so the app cleans up "Hello." once while it starts.                                                                                                                                     |
+| **On the GPU**                  | Many cooks instead of a few. Both big models run on the GPU of the Mac through Metal.                                                                                                                                                                                  |
+| **Packed models**               | Round the numbers in the speech model to 4 bits. There is less to move through memory for every word.                                                                                                                                                                  |
+| **Small specialist**            | Ask a proofreader, not a professor. The clean-up model is small and was only trained to clean up dictated text.                                                                                                                                                        |
+| **Read the prompt once**        | Remember the house rules instead of reading them before every job. The instructions for the clean-up are always the same, so the model reads them once when the app starts.                                                                                            |
+| **Guess and check**             | Mark a copied page instead of writing it again. The cleaned text is mostly the spoken text, so the app guesses that the next 32 pieces stay the same, and the model checks them all at once. It keeps the pieces that are right, so guessing does not change the text. |
+| **Listen while you speak**      | Take notes during the talk, not after it. The app hears the recording again 400 ms after the last time, although Cohere Transcribe can only read finished recordings.                                                                                                  |
+| **Show what two runs agree on** | The newest word can still change, because the rest of it was not spoken yet. Waiting for a second opinion keeps the words from flickering.                                                                                                                             |
+| **One model for both**          | The live words and the final text come from the same model, so the text hardly changes on release.                                                                                                                                                                     |
+| **Finish at pauses**            | Wash the dishes while you cook. After 20 seconds, the part before the longest pause is transcribed and cleaned while you still speak, so only the rest is left on release.                                                                                             |
+| **Cut at the longest pause**    | Cut the cake between the slices. Silero VAD finds where nobody speaks, so that no word is cut in half.                                                                                                                                                                 |
+| **Hold the last sentence**      | Do not seal the envelope yet. People pause before they correct themselves, so the last sentence of a part waits for the next one.                                                                                                                                      |
+| **Check before finishing**      | Clean the part with and without its last sentence. If the start comes out differently, the last sentence corrects it, and both wait.                                                                                                                                   |
+| **Paste, not type**             | Put down the whole page instead of writing it letter by letter.                                                                                                                                                                                                        |
 
 ## Results
 
@@ -48,42 +50,42 @@ Measured on an Apple M5 Pro with our own recordings of the computer voices of ma
 
 | Speech | Everything after release | Finish at pauses |
 | ------ | ------------------------ | ---------------- |
-| 4 s    | 213 ms                   | 319 ms           |
-| 15 s   | 578 ms                   | 665 ms           |
-| 30 s   | 1141 ms                  | 539 ms           |
-| 58 s   | 2250 ms                  | 903 ms           |
+| 4 s    | 110 ms                   | 184 ms           |
+| 15 s   | 266 ms                   | 314 ms           |
+| 30 s   | 457 ms                   | 238 ms           |
+| 58 s   | 867 ms                   | 315 ms           |
 
-- The text was the same in all 20 runs.
-- "Finish at pauses" is what the app does, so it also shows live words while the person speaks. Short speech is not split, and takes about 0.1 s longer, partly because the last run for the live words has to end first.
-- While a part is finished, the live words stand still for about 1 s.
+- The text was the same with and without splitting.
+- "Finish at pauses" is what the app does, so it also shows live words while the person speaks. Short speech is not split, and takes up to 0.1 s longer, partly because the last run for the live words has to end first.
+- While a part is finished, the live words stand still for about 0.5 s.
 
 ### Where the time goes
 
 Everything after release, without live words:
 
-| Speech | Transcribe | Read the text to clean | Write the cleaned text | Total   |
-| ------ | ---------- | ---------------------- | ---------------------- | ------- |
-| 4 s    | 91 ms      | 35 ms                  | 92 ms                  | 219 ms  |
-| 15 s   | 197 ms     | 50 ms                  | 330 ms                 | 575 ms  |
-| 30 s   | 349 ms     | 60 ms                  | 718 ms                 | 1127 ms |
-| 58 s   | 667 ms     | 91 ms                  | 1655 ms                | 2398 ms |
+| Speech | Transcribe | Clean up | Total  |
+| ------ | ---------- | -------- | ------ |
+| 4 s    | 90 ms      | 20 ms    | 110 ms |
+| 15 s   | 194 ms     | 71 ms    | 266 ms |
+| 30 s   | 352 ms     | 121 ms   | 457 ms |
+| 58 s   | 648 ms     | 221 ms   | 867 ms |
 
 - Each number is its own median, so a row does not add up exactly.
-- Writing the cleaned text takes the longest, because the model writes it piece by piece. Reading it takes much less, because the model reads all of it at once.
+- Before "Guess and check", the clean-up was the slowest step.
 
 ### What each trick saves
 
-| Trick                      | Test                                   | Without | With   |
-| -------------------------- | -------------------------------------- | ------- | ------ |
-| **Finish at pauses**       | 58 s of speech                         | 2250 ms | 903 ms |
-| **Ready before you speak** | Load both models                       | 771 ms  | 0 ms   |
-| **On the GPU**             | Transcribe 15 s of speech              | 1559 ms | 197 ms |
-| **On the GPU**             | Read the text to clean, 15 s of speech | 297 ms  | 50 ms  |
-| **On the GPU**             | Write the cleaned text, 15 s of speech | 335 ms  | 330 ms |
-| **Warm-up**                | Clean up 4 s of speech                 | 136 ms  | 126 ms |
+| Trick                                         | Test                                    | Without | With   |
+| --------------------------------------------- | --------------------------------------- | ------- | ------ |
+| **Guess and check**, **Read the prompt once** | Clean up 58 s of speech                 | 1618 ms | 221 ms |
+| **Guess and check**, **Read the prompt once** | Clean up a short sentence, median of 58 | 80 ms   | 19 ms  |
+| **Finish at pauses**                          | 58 s of speech                          | 867 ms  | 315 ms |
+| **Ready before you speak**                    | Load the clean-up model                 | 1.2 s   | 0 s    |
+| **On the GPU**                                | Transcribe 15 s of speech               | 1559 ms | 197 ms |
 
+- "Guess and check" gave the same text in all 63 test texts. Nearly all of the gain comes from it: with the prompt read once but no guesses, the clean-up was not faster overall.
+- The model has to be unpacked for it, so the app needs about 0.7 GB more memory (one run).
 - The warm-up matters most when a new version starts for the first time. Then the first clean-up took 5.3 s, seen once.
-- The GPU does not write faster than the CPU, because each piece of text is little work and has to wait for the one before it.
 
 ### Accuracy
 
