@@ -73,13 +73,12 @@ async fn test_static_files() {
 }
 
 #[tokio::test]
-async fn test_unknown_path_redirects_to_index() {
+async fn test_unknown_path_is_not_found() {
     let server = create_server(&SdkMeterProvider::default());
 
     for path in ["/unknown", "/assets/unknown.js", "/../Cargo.toml"] {
         let response = server.get(path).await;
-        response.assert_status_see_other();
-        response.assert_header("location", "/");
+        response.assert_status_not_found();
         assert!(response.maybe_header("cache-control").is_none());
     }
 }
