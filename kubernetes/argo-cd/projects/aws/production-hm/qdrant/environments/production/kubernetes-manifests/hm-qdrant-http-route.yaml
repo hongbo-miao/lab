@@ -17,5 +17,5 @@ spec:
     - qdrant.hongbomiao.com
   rules:
     - backendRefs:
-        - name: hm-qdrant
+        - name: qdrant
           port: 6333

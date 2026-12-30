@@ -17,5 +17,5 @@ spec:
     - argo-cd.hongbomiao.com
   rules:
     - backendRefs:
-        - name: hm-argo-cd-argocd-server
+        - name: argo-cd-argocd-server
           port: 80

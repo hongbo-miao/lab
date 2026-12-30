@@ -17,5 +17,5 @@ spec:
     - nessie.hongbomiao.com
   rules:
     - backendRefs:
-        - name: hm-nessie
+        - name: nessie
           port: 19120

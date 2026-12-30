@@ -17,5 +17,5 @@ spec:
     - ray.hongbomiao.com
   rules:
     - backendRefs:
-        - name: ray-cluster-head-svc
+        - name: hm-ray-cluster-head-svc
           port: 8265
