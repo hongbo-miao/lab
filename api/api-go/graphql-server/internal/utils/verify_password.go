@@ -4,8 +4,8 @@ import (
 	"context"
 
 	"github.com/buger/jsonparser"
-	"github.com/dgraph-io/dgo/v230"
-	"github.com/dgraph-io/dgo/v230/protos/api"
+	"github.com/dgraph-io/dgo/v250"
+	"github.com/dgraph-io/dgo/v250/protos/api"
 	"github.com/rs/zerolog/log"
 	"go.opentelemetry.io/contrib/instrumentation/google.golang.org/grpc/otelgrpc"
 	"google.golang.org/grpc"
@@ -29,6 +29,7 @@ func VerifyPassword(ctx context.Context, uid string, password string) (bool, err
 		}
 	}(conn)
 
+	//nolint:staticcheck // dgo.NewClient is the replacement, but its Close leaks the connection
 	dgraphClient := dgo.NewDgraphClient(api.NewDgraphClient(conn))
 	txn := dgraphClient.NewTxn()
 	defer func(txn *dgo.Txn, ctx context.Context) {

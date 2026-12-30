@@ -4,8 +4,8 @@ import (
 	"context"
 
 	"github.com/buger/jsonparser"
-	"github.com/dgraph-io/dgo/v230"
-	"github.com/dgraph-io/dgo/v230/protos/api"
+	"github.com/dgraph-io/dgo/v250"
+	"github.com/dgraph-io/dgo/v250/protos/api"
 	"github.com/hongbo-miao/lab/api/api-go/graphql-server/internal/types"
 	"github.com/rs/zerolog/log"
 	"go.opentelemetry.io/contrib/instrumentation/google.golang.org/grpc/otelgrpc"
@@ -30,6 +30,7 @@ func GetUser(ctx context.Context, id string) (*types.User, error) {
 		}
 	}(conn)
 
+	//nolint:staticcheck // dgo.NewClient is the replacement, but its Close leaks the connection
 	dgraphClient := dgo.NewDgraphClient(api.NewDgraphClient(conn))
 	txn := dgraphClient.NewTxn()
 	defer func(txn *dgo.Txn, ctx context.Context) {
