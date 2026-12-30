@@ -54,7 +54,7 @@ def sample_points(mesh: Mesh, point_count: int) -> torch.Tensor:
     return sample_random_points_on_cells(mesh, cell_indices)
 
 
-def main() -> None:
+def main(step_count: int = 10000) -> None:
     output_dir = Path("output")
     output_dir.mkdir(exist_ok=True)
 
@@ -103,7 +103,7 @@ def main() -> None:
         np.stack([xx.ravel(), yy.ravel()], axis=1),
     ).to(dist.device, torch.float)
 
-    for i in range(10000):
+    for i in range(step_count):
         optimizer.zero_grad()
 
         boundary_coords = sample_points(boundary_mesh, 2000)

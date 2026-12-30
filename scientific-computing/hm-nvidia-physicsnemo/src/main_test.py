@@ -1,5 +1,8 @@
+from pathlib import Path
+
+import pytest
 import torch
-from main import NavierStokes
+from main import NavierStokes, main
 from physicsnemo.sym.eq.phy_informer import PhysicsInformer
 
 
@@ -28,3 +31,16 @@ class TestNavierStokes:
 
         for residual in residuals.values():
             assert torch.allclose(residual, torch.zeros_like(residual), atol=1e-4)
+
+
+class TestMain:
+    def test_first_step_saves_plot(
+        self,
+        tmp_path: Path,
+        monkeypatch: pytest.MonkeyPatch,
+    ) -> None:
+        monkeypatch.chdir(tmp_path)
+
+        main(step_count=1)
+
+        assert (tmp_path / "output" / "output_pc_0.png").exists()
