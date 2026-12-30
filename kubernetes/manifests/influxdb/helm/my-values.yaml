@@ -1,14 +1,8 @@
-# https://github.com/influxdata/helm-charts/blob/master/charts/influxdb2/values.yaml
+# https://github.com/influxdata/helm-charts/blob/master/charts/influxdb3-core/values.yaml
 ---
 fullnameOverride: influxdb
-image:
-  tag: 2.10.3-alpine
-adminUser:
-  organization: primary
-  bucket: primary
-  user: admin
-  password: passw0rd
-persistence:
-  size: 8Gi
-service:
-  port: 8086
+objectStorage:
+  type: file
+  file:
+    persistence:
+      size: 8Gi

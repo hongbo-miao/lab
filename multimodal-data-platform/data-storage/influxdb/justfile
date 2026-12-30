@@ -1,64 +1,45 @@
 # InfluxDB
-influx-install:
-    brew install influxdb-cli
+export INFLUXDB3_HOST_URL := "https://influxdb.hongbomiao.com"
+export INFLUXDB3_AUTH_TOKEN := "xxx"
 
-influx-config-list:
-    influx config list
+influxdb-install:
+    brew install influxdb
 
-influx-config-create:
-    influx config create \
-        --org=primary \
-        --config-name=hm-influxdb \
-        --host-url=https://influxdb.hongbomiao.com
+influxdb-version:
+    influxdb3 --version
 
-influx-config-delete:
-    influx config rm hm-influxdb
+influxdb-ping:
+    curl --header "Authorization: Bearer ${INFLUXDB3_AUTH_TOKEN}" "${INFLUXDB3_HOST_URL}/ping"
 
-influx-config-activate:
-    influx config hm-influxdb
+influxdb-database-list:
+    influxdb3 show databases
 
-influx-ping:
-    influx ping
+influxdb-database-create:
+    influxdb3 create database production-hm-sensor-data
 
-influx-version:
-    influx version
-
-influx-org-list:
-    INFLUX_TOKEN=xxx \
-    influx org list
-
-influx-bucket-list:
-    INFLUX_TOKEN=xxx \
-    influx bucket list \
-        --org=primary
-
-influx-bucket-create:
-    INFLUX_TOKEN=xxx \
-    influx bucket create \
-        --org=primary \
-        --name=production-hm-sensor-data
-
-influx-delete:
-    INFLUX_TOKEN=xxx \
-    influx delete \
-        --org=primary \
-        --bucket=production-hm-sensor-data \
-        --start=2010-01-01T00:00:00Z \
-        --stop=2030-01-01T00:00:00Z
+influxdb-database-delete:
+    influxdb3 delete database production-hm-sensor-data
 
 # hm-grinding-wheel-station
-influx-query-generate-grinding-wheel-station-data:
-    INFLUX_TOKEN=xxx \
-    influx query \
-        --org=primary \
-        --file=queries/hm-grinding-wheel-station/000001_generate_grinding_wheel_station_data.flux
+influxdb-create-grinding-wheel-station-database:
+    influxdb3 create database hm-grinding-wheel-station
 
-influx-query-query-machinery:
-    INFLUX_TOKEN=xxx \
-    influx query \
-        --org=primary \
-        --file=queries/hm-grinding-wheel-station/000002_query_machinery.flux
+influxdb-write-grinding-wheel-station-data:
+    curl --fail --silent --show-error --location https://influx-testdata.s3.amazonaws.com/machine-production.csv | \
+        awk -f queries/hm-grinding-wheel-station/000001_convert_machine_production_to_line_protocol.awk | \
+        influxdb3 write --database=hm-grinding-wheel-station --precision=ms
 
-# Chronograf
-chronograf:
-    docker run --publish=0.0.0.0:8888:8888 chronograf
+influxdb-query-machinery:
+    influxdb3 query \
+        --database=hm-grinding-wheel-station \
+        --file=queries/hm-grinding-wheel-station/000002_query_machinery.sql
+
+influxdb-query-tag-values:
+    influxdb3 query \
+        --database=hm-grinding-wheel-station \
+        --language=influxql \
+        --file=queries/explore/tag_values.influxql
+
+# InfluxDB 3 Explorer
+influxdb-explorer:
+    docker run --publish=127.0.0.1:8888:8080 docker.io/influxdata/influxdb3-ui:latest
