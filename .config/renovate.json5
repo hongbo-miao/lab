@@ -503,14 +503,6 @@
         'stylelint-order',
       ],
     },
-    // Group TanStack-related packages
-    {
-      groupName: 'tanstack-related packages',
-      matchPackageNames: [
-        '@tanstack/svelte-query',
-        '@tanstack/svelte-query-devtools',
-      ],
-    },
     // Group Temporal-related packages
     {
       groupName: 'temporal-related packages',

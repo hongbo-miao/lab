@@ -1,5 +1,5 @@
 {
-  "ignorePatterns": ["**/*.html", "**/components/ui/**"],
+  "ignorePatterns": ["**/*.html"],
   "singleQuote": true,
   "printWidth": 120,
   "sortPackageJson": false,

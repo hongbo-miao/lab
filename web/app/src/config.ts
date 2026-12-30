@@ -2,19 +2,15 @@ import type { BrowserConfig } from '@grafana/faro-web-sdk';
 import type * as Sentry from '@sentry/svelte';
 import type { PostHogConfig } from 'posthog-js';
 
-const { MODE, VITE_SERVER_WEB_SOCKET_PROTOCOL } = import.meta.env;
+const { MODE } = import.meta.env;
 
 if (MODE !== 'development' && MODE !== 'production' && MODE !== 'test') {
   throw new Error('Failed to read MODE.');
-}
-if (VITE_SERVER_WEB_SOCKET_PROTOCOL == null || VITE_SERVER_WEB_SOCKET_PROTOCOL === '') {
-  throw new Error('Failed to read VITE_SERVER_WEB_SOCKET_PROTOCOL.');
 }
 
 type Config = {
   nodeEnv: 'development' | 'production' | 'test';
   githubUrl: string;
-  serverWebSocketBaseUrl: string;
   faroOptions: Pick<BrowserConfig, 'app' | 'ignoreUrls' | 'url'>;
   postHogOptions: {
     projectToken: string;
@@ -26,7 +22,6 @@ type Config = {
 const config: Config = {
   nodeEnv: MODE,
   githubUrl: 'https://github.com/hongbo-miao/lab',
-  serverWebSocketBaseUrl: `${VITE_SERVER_WEB_SOCKET_PROTOCOL}://${window.location.host}`,
   faroOptions: {
     url: 'https://faro-collector-prod-us-west-0.grafana.net/collect/f166912e981485d8ef6de9387959a143',
     app: {

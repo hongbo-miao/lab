@@ -1,10 +1,10 @@
 import '@/index.css';
-import '@/shared/styles/shadcn.css';
+import '@/shared/styles/tailwind.css';
 import { mount } from 'svelte';
-import HmApp from '@/App/components/App.svelte';
+import HmHome from '@/Home/components/Home.svelte';
 import isProduction from '@/shared/utils/isProduction';
 
-mount(HmApp, { target: document.getElementById('root')! });
+mount(HmHome, { target: document.getElementById('root')! });
 
 const { default: initSentry } = await import('@/shared/utils/initSentry');
 initSentry();
