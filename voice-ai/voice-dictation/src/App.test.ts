@@ -27,9 +27,9 @@ describe('App', () => {
   });
 
   test('download the models', async () => {
-    const onCommand = renderApp({ kind: 'needsModels', bytes: 2_044_158_624, error: 'The download was interrupted' });
+    const onCommand = renderApp({ kind: 'needsModels', bytes: 2_045_399_680, error: 'The download was interrupted' });
     expect((await screen.findByRole('alert')).textContent).toBe('The download was interrupted');
-    await fireEvent.click(screen.getByRole('button', { name: 'Download models (2.0 GB)' }));
+    await fireEvent.click(screen.getByRole('button', { name: 'Download models (2046 MB)' }));
     expect(onCommand).toHaveBeenCalledExactlyOnceWith('download_models', {});
   });
 
@@ -40,11 +40,11 @@ describe('App', () => {
     });
     renderApp(initialStatus);
     await tick();
-    await emit('status', { kind: 'needsModels', bytes: 2_044_158_624, error: null } satisfies DictationStatus);
+    await emit('status', { kind: 'needsModels', bytes: 2_045_399_680, error: null } satisfies DictationStatus);
     reply({ kind: 'loading' });
     await initialStatus;
     await tick();
-    expect(await screen.findByRole('button', { name: 'Download models (2.0 GB)' })).toBeTruthy();
+    expect(await screen.findByRole('button', { name: 'Download models (2046 MB)' })).toBeTruthy();
   });
 
   test('show the words while speaking', async () => {

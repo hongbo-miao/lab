@@ -66,7 +66,7 @@
   <p class="message" role="status">{message}</p>
   {#if status.kind === 'needsModels'}
     <button type="button" onclick={() => invoke('download_models')}>
-      Download models ({(status.bytes / 1e9).toFixed(1)} GB)
+      Download models ({Math.ceil(status.bytes / 1e6)} MB)
     </button>
   {:else if status.kind === 'downloading'}
     <progress value={status.progress} aria-label="Download progress"></progress>
