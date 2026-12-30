@@ -89,15 +89,11 @@ pub mod server_sent_event {
         pub mod server_sent_event_manager;
     }
 }
-pub mod webrtc_vad {
+pub mod silero_vad {
     pub mod services {
-        pub mod webrtc_vad_processor;
-    }
-    pub mod states {
-        pub mod speech_state;
+        pub mod silero_vad_processor;
     }
     pub mod types {
         pub mod speech_segment;
-        pub mod webrtc_vad_process_result;
     }
 }

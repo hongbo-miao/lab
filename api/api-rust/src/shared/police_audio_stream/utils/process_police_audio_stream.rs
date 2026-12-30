@@ -1,4 +1,3 @@
-use std::collections::VecDeque;
 use std::time::Duration;
 
 use ffmpeg_sidecar::command::FfmpegCommand;
@@ -6,12 +5,48 @@ use tokio::io::AsyncReadExt;
 use tokio::process::ChildStdout;
 use tokio::sync::broadcast;
 use tracing::{error, info};
-use webrtc_vad::{SampleRate, Vad, VadMode};
 
 use crate::config::AppConfig;
+use crate::shared::audio::utils::convert_pcm_bytes_to_wav::convert_pcm_bytes_to_wav;
 use crate::shared::police_audio_stream::utils::spawn_transcription_and_broadcast::spawn_transcription_and_broadcast;
-use crate::shared::webrtc_vad::services::webrtc_vad_processor::WebRtcVadProcessor;
-use crate::shared::webrtc_vad::states::speech_state::SpeechState;
+use crate::shared::silero_vad::services::silero_vad_processor::SileroVadProcessor;
+use crate::shared::silero_vad::types::speech_segment::SpeechSegment;
+
+fn transcribe_segment(
+    reqwest_client: &reqwest::Client,
+    config: &AppConfig,
+    server_sent_event_sender: &broadcast::Sender<String>,
+    police_stream_id: &str,
+    segment: SpeechSegment,
+) {
+    let pcm_bytes: Vec<u8> = segment
+        .pcm_samples
+        .iter()
+        .flat_map(|sample| sample.to_le_bytes())
+        .collect();
+    let wav_data = match convert_pcm_bytes_to_wav(&pcm_bytes) {
+        Ok(data) => data,
+        Err(error) => {
+            error!("Failed to convert PCM to WAV (police_stream_id={police_stream_id}): {error}");
+            return;
+        }
+    };
+
+    info!(
+        "Silero VAD segment finalized; sending for transcription (police_stream_id={police_stream_id}, start={:.2}s, end={:.2}s, wav_size={})",
+        segment.start_s,
+        segment.end_s,
+        wav_data.len()
+    );
+
+    spawn_transcription_and_broadcast(
+        reqwest_client.clone(),
+        config,
+        server_sent_event_sender.clone(),
+        police_stream_id.to_string(),
+        wav_data,
+    );
+}
 
 pub async fn process_police_audio_stream(
     police_stream_id: String,
@@ -27,6 +62,16 @@ pub async fn process_police_audio_stream(
     );
 
     loop {
+        let mut silero_vad_processor =
+            match SileroVadProcessor::new(SileroVadProcessor::build_speech_options(config)) {
+                Ok(processor) => processor,
+                Err(error) => {
+                    error!("Failed to initialize Silero VAD for {police_stream_id}: {error}");
+                    tokio::time::sleep(tokio::time::Duration::from_secs(5)).await;
+                    continue;
+                }
+            };
+
         let mut ffmpeg_child = match FfmpegCommand::new()
             .input(&stream_url)
             .arg("-nostdin")
@@ -68,15 +113,6 @@ pub async fn process_police_audio_stream(
             }
         };
 
-        // Initialize WebRTC VAD processor
-        let mut speech_state = SpeechState::new();
-        let mut frame_buffer = VecDeque::new();
-        let samples_per_chunk = WebRtcVadProcessor::samples_per_frame(config);
-        let frame_bytes = samples_per_chunk * 2; // s16le
-
-        // Byte accumulator to split arbitrary read sizes into exact 20ms frames
-        let mut frame_byte_accumulator: Vec<u8> = Vec::with_capacity(frame_bytes * 4);
-
         loop {
             let mut buffer = vec![0u8; 6400];
             let mut filled = 0usize;
@@ -102,100 +138,38 @@ pub async fn process_police_audio_stream(
             // Broadcast raw audio chunk as-is for clients
             let _ = audio_sender.send(buffer.clone());
 
-            // Feed into frame byte accumulator and process WebRTC VAD per 20ms frame
-            frame_byte_accumulator.extend_from_slice(&buffer[..filled]);
-
-            while frame_byte_accumulator.len() >= frame_bytes {
-                let frame_bytes_data = frame_byte_accumulator
-                    .drain(0..frame_bytes)
-                    .collect::<Vec<u8>>();
-                // Convert frame to i16 samples for WebRTC VAD processor
-                let samples: Vec<i16> = frame_bytes_data
-                    .as_chunks::<2>()
-                    .0
-                    .iter()
-                    .map(|chunk| i16::from_le_bytes([chunk[0], chunk[1]]))
-                    .collect();
-
-                // Create Vad instance for this frame to avoid Send issues across await boundaries
-                let webrtc_vad_mode = match config.webrtc_vad_mode.as_str() {
-                    "Quality" => VadMode::Quality,
-                    "LowBitrate" => VadMode::LowBitrate,
-                    "Aggressive" => VadMode::Aggressive,
-                    "VeryAggressive" => VadMode::VeryAggressive,
-                    _ => VadMode::Aggressive,
-                };
-                let mut webrtc_vad =
-                    Vad::new_with_rate_and_mode(SampleRate::Rate16kHz, webrtc_vad_mode);
-
-                // Process frame with WebRTC VAD processor
-                let result = WebRtcVadProcessor::process_frame(
-                    config,
-                    &mut webrtc_vad,
-                    speech_state,
-                    frame_buffer,
-                    &samples,
-                );
-
-                // Update state for next iteration
-                speech_state = result.speech_state;
-                frame_buffer = result.frame_buffer;
-
-                // Handle any completed speech segments
-                for segment in result.segments {
-                    let server_sent_event_sender_clone = server_sent_event_sender.clone();
-                    let stream_id_clone = police_stream_id.clone();
-                    let config_clone = config.clone();
-                    let reqwest_client_clone = reqwest_client.clone();
-
-                    info!(
-                        "WebRTC VAD segment finalized; sending for transcription (police_stream_id={stream_id_clone}, start={}, end={}, wav_size={})",
-                        segment.start,
-                        segment.end,
-                        segment.audio_data.len()
-                    );
-
-                    spawn_transcription_and_broadcast(
-                        reqwest_client_clone,
-                        &config_clone,
-                        server_sent_event_sender_clone,
-                        stream_id_clone,
-                        segment.audio_data.clone(),
-                    );
+            let pcm_samples: Vec<i16> = buffer[..filled]
+                .as_chunks::<2>()
+                .0
+                .iter()
+                .map(|bytes| i16::from_le_bytes(*bytes))
+                .collect();
+            match silero_vad_processor.process_samples(&pcm_samples) {
+                Ok(segments) => {
+                    for segment in segments {
+                        transcribe_segment(
+                            &reqwest_client,
+                            config,
+                            &server_sent_event_sender,
+                            &police_stream_id,
+                            segment,
+                        );
+                    }
                 }
-            }
-
-            // safeguard to avoid runaway - reset WebRTC VAD processor if inactive too long
-            if WebRtcVadProcessor::should_reset_due_to_inactivity(&speech_state, 600) {
-                // 10 minutes
-                let (new_speech_state, new_frame_buffer) =
-                    WebRtcVadProcessor::create_initial_state();
-                speech_state = new_speech_state;
-                frame_buffer = new_frame_buffer;
-                info!("WebRTC VAD processor reset due to inactivity for {police_stream_id}");
+                Err(error) => {
+                    error!("Silero VAD failed to process audio for {police_stream_id}: {error}");
+                }
             }
         }
 
         // Handle any final segment when stream ends
-        if let Some(final_segment) = WebRtcVadProcessor::finalize(config, speech_state) {
-            let server_sent_event_sender_clone = server_sent_event_sender.clone();
-            let stream_id_clone = police_stream_id.clone();
-            let config_clone = config.clone();
-            let reqwest_client_clone = reqwest_client.clone();
-
-            info!(
-                "Final WebRTC VAD segment; sending for transcription (police_stream_id={stream_id_clone}, start={}, end={}, wav_size={})",
-                final_segment.start,
-                final_segment.end,
-                final_segment.audio_data.len()
-            );
-
-            spawn_transcription_and_broadcast(
-                reqwest_client_clone,
-                &config_clone,
-                server_sent_event_sender_clone,
-                stream_id_clone,
-                final_segment.audio_data.clone(),
+        if let Some(segment) = silero_vad_processor.finalize() {
+            transcribe_segment(
+                &reqwest_client,
+                config,
+                &server_sent_event_sender,
+                &police_stream_id,
+                segment,
             );
         }
 
