@@ -657,9 +657,6 @@ Some experiments go beyond what's practical in production. Take what works for y
     - **JiWER** - Automatic speech recognition evaluation, including word error rate (WER), match error rate (MER), word information lost (WIL), word information preserved (WIP), and character error rate (CER)
 - Inverse Text Normalization (ITN)
   - **text-processing-rs** - Inverse text normalization (ITN) and text normalization (TN) library
-
-## music
-
 - **Strudel** - JavaScript port of Tidal Cycles for live coding dynamic music patterns
 
 ## simulation
