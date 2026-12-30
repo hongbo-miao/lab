@@ -6,6 +6,8 @@ import (
 )
 
 type JWT struct {
+	ID       string `json:"id"`
+	Name     string `json:"name"`
 	JWTToken string `json:"jwtToken"`
 }
 
@@ -32,6 +34,8 @@ func SignIn(email string, password string) (*JWT, error) {
 	}
 
 	return &JWT{
+		ID:       user.ID,
+		Name:     user.Name,
 		JWTToken: jwtToken,
 	}, nil
 }
