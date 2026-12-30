@@ -2,7 +2,7 @@ use std::path::Path;
 use std::sync::mpsc::{Receiver, RecvTimeoutError};
 use std::time::Duration;
 
-use anyhow::Result;
+use anyhow::{Result, anyhow};
 use tauri::{AppHandle, Emitter};
 use tauri_plugin_clipboard_manager::ClipboardExt;
 use transcribe_cpp::{Model, Session};
@@ -26,6 +26,7 @@ pub fn run_dictation(app: &AppHandle, commands: &Receiver<DictationCommand>) {
     let mut session = None;
     if model_path.exists() {
         session = load_session(app, &model_path);
+        discard_waiting(commands);
     } else {
         set_status(app, needs_model(None));
     }
@@ -35,6 +36,9 @@ pub fn run_dictation(app: &AppHandle, commands: &Receiver<DictationCommand>) {
         let command = if let Some(recorder) = &recorder {
             match commands.recv_timeout(LEVEL_INTERVAL) {
                 Ok(command) => command,
+                Err(RecvTimeoutError::Timeout) if recorder.get_interruption().is_some() => {
+                    DictationCommand::StopRecording
+                }
                 Err(RecvTimeoutError::Timeout) => {
                     let level = recorder.get_level();
                     set_status(app, DictationStatus::Recording { level });
@@ -50,12 +54,14 @@ pub fn run_dictation(app: &AppHandle, commands: &Receiver<DictationCommand>) {
         };
         match command {
             DictationCommand::DownloadModel if session.is_none() => {
+                set_status(app, DictationStatus::Downloading { progress: 0.0 });
                 let on_progress =
                     |progress| set_status(app, DictationStatus::Downloading { progress });
                 match download_speech_model(&model_path, on_progress) {
                     Ok(()) => session = load_session(app, &model_path),
                     Err(error) => set_status(app, needs_model(Some(error))),
                 }
+                discard_waiting(commands);
             }
             DictationCommand::StartRecording if session.is_some() && recorder.is_none() => {
                 match Recorder::start() {
@@ -69,13 +75,20 @@ pub fn run_dictation(app: &AppHandle, commands: &Receiver<DictationCommand>) {
             DictationCommand::StopRecording => {
                 if let (Some(session), Some(recorder)) = (&mut session, recorder.take()) {
                     set_status(app, DictationStatus::Transcribing);
+                    let interruption = recorder.get_interruption().map(|reason| anyhow!(reason));
                     let result = deliver(app, session, &recorder.finish());
-                    set_status(app, ready(result.err()));
+                    set_status(app, ready(interruption.or(result.err())));
+                    discard_waiting(commands);
                 }
             }
             DictationCommand::DownloadModel | DictationCommand::StartRecording => {}
         }
     }
+}
+
+/// Drops shortcut presses made during slow work, so that recording never starts after the release.
+fn discard_waiting(commands: &Receiver<DictationCommand>) {
+    while commands.try_recv().is_ok() {}
 }
 
 fn load_session(app: &AppHandle, model_path: &Path) -> Option<Session> {
@@ -94,8 +107,8 @@ fn load_session(app: &AppHandle, model_path: &Path) -> Option<Session> {
 
 fn deliver(app: &AppHandle, session: &mut Session, recording: &Recording) -> Result<()> {
     let transcript = transcribe(session, recording)?;
-    app.clipboard().write_text(&transcript.text)?;
-    app.emit("transcript", transcript)?;
+    app.emit("transcript", &transcript)?;
+    app.clipboard().write_text(transcript.text)?;
     Ok(())
 }
 

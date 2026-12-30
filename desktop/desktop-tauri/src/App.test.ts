@@ -6,7 +6,7 @@ import { tick } from 'svelte';
 import { vi } from 'vitest';
 import App from './App.svelte';
 
-const renderApp = (status: DictationStatus) => {
+const renderApp = (status: DictationStatus | Promise<DictationStatus>) => {
   const onCommand = vi.fn<(command: string, payload: unknown) => void>();
   mockIPC(
     (command, payload) => {
@@ -31,6 +31,20 @@ describe('App', () => {
     expect((await screen.findByRole('alert')).textContent).toBe('The download was interrupted');
     await fireEvent.click(screen.getByRole('button', { name: /^Download speech model/ }));
     expect(onCommand).toHaveBeenCalledExactlyOnceWith('download_model', {});
+  });
+
+  test('keep a newer status than the first reply', async () => {
+    let reply: (status: DictationStatus) => void = () => undefined;
+    const initialStatus = new Promise<DictationStatus>((resolve) => {
+      reply = resolve;
+    });
+    renderApp(initialStatus);
+    await tick();
+    await emit('status', { kind: 'needsModel', error: null } satisfies DictationStatus);
+    reply({ kind: 'loading' });
+    await initialStatus;
+    await tick();
+    expect(await screen.findByRole('button', { name: /^Download speech model/ })).toBeTruthy();
   });
 
   test('show and copy a transcript', async () => {
