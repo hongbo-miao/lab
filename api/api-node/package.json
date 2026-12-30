@@ -16,8 +16,7 @@
     "test": "NODE_OPTIONS='--experimental-vm-modules' jest",
     "test-watch": "NODE_OPTIONS='--experimental-vm-modules' jest --watch",
     "test-coverage": "NODE_OPTIONS='--experimental-vm-modules' jest --coverage",
-    "test-stryker": "NODE_OPTIONS='--experimental-vm-modules' stryker run",
-    "autocannon": "autocannon http://localhost:58136"
+    "test-stryker": "NODE_OPTIONS='--experimental-vm-modules' stryker run"
   },
   "dependencies": {
     "@faker-js/faker": "10.6.0",
@@ -89,8 +88,5 @@
     "oxlint": "1.99.0",
     "pino-pretty": "13.2.0",
     "typescript": "7.1.2"
-  },
-  "optionalDependencies": {
-    "autocannon": "9.0.0"
   }
 }

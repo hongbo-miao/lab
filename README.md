@@ -1043,7 +1043,6 @@ Some experiments go beyond what's practical in production. Take what works for y
 - **dotenv-flow** - Environment variables loading
 - **Jest** - Unit testing
 - **Stryker** - Mutation testing
-- **autocannon** - HTTP benchmarking
 - **Node.js** - JavaScript runtime
 - **pnpm** - JavaScript package management
 
