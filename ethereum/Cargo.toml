@@ -1,0 +1,16 @@
+[package]
+name = "ethereum"
+version = "1.0.0"
+edition = "2024"
+
+[dependencies]
+alloy-sol-types = "=1.8.1"
+anyhow = "=1.0.105"
+revm = "=43.0.3"
+
+[build-dependencies]
+anyhow = "=1.0.105"
+svm-rs = { version = "=0.5.32", default-features = false, features = ["blocking", "rustls"] }
+
+[profile.release]
+strip = true

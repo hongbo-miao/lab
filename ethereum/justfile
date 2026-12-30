@@ -1,23 +1,26 @@
-update-lock-file:
-    pnpm install --lockfile-only
+install-toolchain:
+    rustup install
 
-install-dependencies:
-    pnpm install
+update:
+    cargo update
+
+check:
+    cargo check
 
 dev:
-    pnpm run dev
+    cargo run
 
 test:
-    pnpm run test
+    cargo test --all-features
 
-test-coverage:
-    pnpm run test-coverage
+lint-rust-clippy:
+    cargo clippy
 
-lint-javascript:
-    pnpm run lint-javascript
+lint-rust-clippy-fix:
+    cargo clippy --fix --allow-dirty --allow-staged
 
-lint-javascript-fix:
-    pnpm run lint-javascript-fix
+lint-rust-rustfmt:
+    cargo fmt --all -- --check
 
-static-type-check-typescript:
-    pnpm run static-type-check-typescript
+lint-rust-rustfmt-fix:
+    cargo fmt --all

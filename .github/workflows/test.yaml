@@ -493,8 +493,6 @@ jobs:
               - 'embedded-system/embassy-stm32/**'
             ethereum:
               - 'ethereum/**'
-              - '.oxfmtrc.json'
-              - '.config/oxlint.config.ts'
             export-yolo-to-onnx:
               - 'computer-vision/export-yolo-to-onnx/**'
             feature-store:
@@ -1516,7 +1514,6 @@ jobs:
       opentofu-production-zitadel: ${{ needs.detect-changes.outputs.opentofu-production-zitadel == 'true' }}
       # Applications
       api-node: ${{ needs.detect-changes.outputs.api-node == 'true' }}
-      ethereum: ${{ needs.detect-changes.outputs.ethereum == 'true' }}
       grafana-panel-plugin: ${{ needs.detect-changes.outputs.grafana-panel-plugin == 'true' }}
       mobile-android: ${{ needs.detect-changes.outputs.mobile-android == 'true' }}
       mobile-react-native: ${{ needs.detect-changes.outputs.mobile-react-native == 'true' }}
