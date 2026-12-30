@@ -3,7 +3,7 @@ name = "hm-dashboard"
 version = "1.0.0"
 requires-python = "==3.15.3"
 dependencies = [
-  "grafanalib==0.7.1",
+  "grafana-foundation-sdk==0.0.22",
   "httpx==0.29.0",
 ]
 
@@ -22,5 +22,5 @@ required-version = ">=0.14.0"
 test = "pytest --verbose --verbose"
 test-coverage = "pytest --cov=. --cov-report=xml"
 
-generate-dashboard = "generate-dashboard src/hm.dashboard.py --output=output/frontend.json"
+generate-dashboard = "python src/generate_dashboard.py"
 upload-dashboard = "python src/upload_dashboard.py"

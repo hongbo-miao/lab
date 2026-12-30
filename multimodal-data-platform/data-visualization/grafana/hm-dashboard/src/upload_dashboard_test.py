@@ -1,10 +1,9 @@
 import json
-import runpy
-from pathlib import Path
 
 import httpx
 import pytest
 import upload_dashboard
+from dashboard import build_dashboard
 
 
 class TestUploadDashboard:
@@ -17,11 +16,11 @@ class TestUploadDashboard:
 
         client = httpx.Client(transport=httpx.MockTransport(handle_request))
         monkeypatch.setattr(httpx, "Client", lambda: client)
-        dashboard_path = Path(__file__).parent / "hm.dashboard.py"
 
-        upload_dashboard.upload_to_grafana(
-            runpy.run_path(str(dashboard_path))["dashboard"],
+        upload_dashboard.upload_to_grafana(build_dashboard())
+
+        assert requests[0].method == "PUT"
+        assert requests[0].url.path == (
+            "/apis/dashboard.grafana.app/v2/namespaces/default/dashboards/python-generated-example-dashboard"
         )
-
-        assert requests[0].url.path == "/api/dashboards/db"
-        assert len(json.loads(requests[0].content)["dashboard"]["panels"]) == 3
+        assert len(json.loads(requests[0].content)["spec"]["elements"]) == 3
