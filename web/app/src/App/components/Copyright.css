@@ -1,8 +1,0 @@
-.hm-copyright {
-  font-size: 1.1rem;
-  color: var(--gray);
-}
-
-.dark .hm-copyright {
-  text-shadow: 0 0 10px var(--neon-violet);
-}

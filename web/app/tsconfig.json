@@ -20,12 +20,12 @@
     "skipLibCheck": true,
     "strict": true,
     "target": "esnext",
-    "types": ["vitest/globals"],
+    "types": ["svelte", "vite/client", "vitest/globals"],
     "useDefineForClassFields": true,
     "verbatimModuleSyntax": true,
 
     "paths": {
-      "@/*": ["./src/*"]
+      "$lib/*": ["./src/lib/*"]
     }
   },
   "contentMappers": [{ "package": "@sveltejs/ts-content-mapper" }],

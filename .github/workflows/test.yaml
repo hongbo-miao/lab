@@ -104,6 +104,7 @@ jobs:
               - 'uv.lock'
             css:
               - '**/*.css'
+              - '**/*.svelte'
               - '.node-version'
               - '.oxfmtrc.json'
               - '.config/.stylelintignore'
