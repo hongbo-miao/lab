@@ -25,6 +25,10 @@ lint-go:
 lint-go-fix:
     golangci-lint run ./... --fix
 
+# GraphQL
+graphql-generate:
+    go tool gqlgen generate
+
 # Protocol Buffers
 proto-generate:
     protoc proto/greet/v1/greet.proto --go_out=plugins=grpc:.

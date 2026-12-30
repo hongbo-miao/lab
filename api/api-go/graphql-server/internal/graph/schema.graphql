@@ -1,0 +1,69 @@
+type Query {
+  seed: Seed
+  debouncedSeed: DebouncedSeed
+  currentTime: CurrentTime
+  opa(action: String!, resource: String!): OPA
+  opal(action: String!, resource: String!): OPAL
+  me: Me
+  user(id: ID!): User
+  greeting(firstName: String!, lastName: String!): Greeting
+  dog(id: ID!): Dog
+}
+
+type Mutation {
+  setSeed(n: Int!): SetSeed
+  signIn(email: String!, password: String!): SignIn
+  adoptDog(id: ID!): Dog
+}
+
+type Seed {
+  seedNumber: Int
+}
+
+type DebouncedSeed {
+  seedNumber: Int
+}
+
+type SetSeed {
+  seedNumber: Int
+}
+
+type CurrentTime {
+  now: String
+}
+
+type OPA {
+  decision: Boolean
+}
+
+type OPAL {
+  decision: Boolean
+}
+
+type Me {
+  id: ID
+  name: String
+  age: Int
+  email: String
+  roles: [String]
+}
+
+type User {
+  id: ID
+  name: String
+}
+
+type Greeting {
+  content: String
+}
+
+type Dog {
+  id: ID
+  name: String
+}
+
+type SignIn {
+  id: ID
+  name: String
+  jwtToken: String
+}
