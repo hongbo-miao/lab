@@ -38,7 +38,7 @@ Some experiments go beyond what's practical in production. Take what works for y
 > [!NOTE]
 > The diagram may take a moment to load.
 
-![Architecture](https://github.com/user-attachments/assets/32b36516-7c1f-43ea-bf65-5d18823a8843)
+![Architecture](https://github.com/user-attachments/assets/894aa97a-8fd5-4fa2-a7a9-4fa24eef5381)
 
 # 🐚 tech stack
 
@@ -646,7 +646,6 @@ Some experiments go beyond what's practical in production. Take what works for y
     - **Zipformer** - Multi-scale U-Net-like Transformer-based automatic speech recognition (ASR) model
     - **Qwen3-ASR** - Large language model (LLM)-based automatic speech recognition (ASR) model
     - **Parakeet TDT** - Fast Conformer-based Token-and-Duration Transducer (TDT) automatic speech recognition (ASR) model
-    - **Nemotron Unified ASR** - FastConformer-based Transducer for both streaming and offline automatic speech recognition (ASR)
     - **Cohere Transcribe** - Conformer encoder + Transformer decoder automatic speech recognition (ASR) model
   - Automatic Speech Recognition (ASR) Inference
     - **Faster Whisper** - Fast Whisper inference using CTranslate2
@@ -1124,7 +1123,7 @@ Some experiments go beyond what's practical in production. Take what works for y
 
 - **Tauri** - Cross-platform desktop application framework with a Rust backend and web frontend
 - **Svelte** - Web framework
-- **transcribe.cpp** - On-device automatic speech recognition (ASR), running NVIDIA Nemotron and Cohere Transcribe
+- **transcribe.cpp** - On-device automatic speech recognition (ASR), running Cohere Transcribe
 - **Candle** - Machine learning framework in Rust, running a small language model (SLM) that applies spoken corrections
 - **CPAL** - Cross-platform audio input and output
 

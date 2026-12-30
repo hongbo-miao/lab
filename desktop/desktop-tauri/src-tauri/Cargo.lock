@@ -1010,6 +1010,7 @@ dependencies = [
  "tempfile",
  "tokenizers",
  "transcribe-cpp",
+ "unicode-segmentation",
  "ureq",
 ]
 

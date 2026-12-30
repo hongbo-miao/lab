@@ -3,7 +3,6 @@ pub mod audio {
         pub mod speech_sample_rate;
     }
     pub mod types {
-        pub mod live_resampler;
         pub mod recorder;
     }
     pub mod utils {
@@ -28,17 +27,18 @@ pub mod dictation {
         pub mod dictation_transcript;
     }
     pub mod utils {
+        pub mod get_agreed_text;
         pub mod paste;
         pub mod record;
         pub mod run_dictation;
         pub mod set_status;
         pub mod transcribe;
+        pub mod transcribe_speech;
     }
 }
 pub mod model {
     pub mod constants {
         pub mod clean_up_model;
-        pub mod preview_model;
         pub mod speech_model;
     }
     pub mod types {
