@@ -15,7 +15,7 @@ name: . Test Computing
       hm-jax:
         required: true
         type: boolean
-      hm-nvidia-modulus:
+      hm-nvidia-physicsnemo:
         required: true
         type: boolean
       hm-sunpy:
@@ -278,14 +278,11 @@ jobs:
           directory: scientific-computing/matlab/call-matlab-function-in-python
           flags: ${{ github.job }}
 
-  modulus-test:
-    name: NVIDIA Modulus | Test
-    if: ${{ inputs.workflow || inputs.hm-nvidia-modulus }}
+  physicsnemo-test:
+    name: NVIDIA PhysicsNeMo | Test
+    if: ${{ inputs.workflow || inputs.hm-nvidia-physicsnemo }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
-    env:
-      # GCC 15 defaults to C23, where bool is a keyword
-      CFLAGS: -std=gnu17
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -297,13 +294,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: scientific-computing/hm-nvidia-modulus/.python-version
+          python-version-file: scientific-computing/hm-nvidia-physicsnemo/.python-version
       - name: Install dependencies
-        working-directory: scientific-computing/hm-nvidia-modulus
+        working-directory: scientific-computing/hm-nvidia-physicsnemo
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: scientific-computing/hm-nvidia-modulus
+        working-directory: scientific-computing/hm-nvidia-physicsnemo
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -311,7 +308,7 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: scientific-computing/hm-nvidia-modulus
+          directory: scientific-computing/hm-nvidia-physicsnemo
           flags: ${{ github.job }}
 
   surrogate-model-test:

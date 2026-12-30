@@ -609,8 +609,8 @@ jobs:
               - 'multimodal-data-platform/data-analytics/hm-networkx/**'
             hm-numba:
               - 'multimodal-data-platform/data-analytics/hm-numba/**'
-            hm-nvidia-modulus:
-              - 'scientific-computing/hm-nvidia-modulus/**'
+            hm-nvidia-physicsnemo:
+              - 'scientific-computing/hm-nvidia-physicsnemo/**'
             hm-olmocr:
               - 'multimodal-data-platform/data-extraction/hm-olmocr/**'
             hm-opal-client:
@@ -1204,7 +1204,7 @@ jobs:
       hm-narwhals: ${{ steps.filter.outputs.hm-narwhals }}
       hm-networkx: ${{ steps.filter.outputs.hm-networkx }}
       hm-numba: ${{ steps.filter.outputs.hm-numba }}
-      hm-nvidia-modulus: ${{ steps.filter.outputs.hm-nvidia-modulus }}
+      hm-nvidia-physicsnemo: ${{ steps.filter.outputs.hm-nvidia-physicsnemo }}
       hm-olmocr: ${{ steps.filter.outputs.hm-olmocr }}
       hm-opal-client: ${{ steps.filter.outputs.hm-opal-client }}
       hm-open3d: ${{ steps.filter.outputs.hm-open3d }}
@@ -1938,7 +1938,7 @@ jobs:
       # Applications
       call-matlab-function-in-python: ${{ needs.detect-changes.outputs.call-matlab-function-in-python == 'true' }}
       hm-jax: ${{ needs.detect-changes.outputs.hm-jax == 'true' }}
-      hm-nvidia-modulus: ${{ needs.detect-changes.outputs.hm-nvidia-modulus == 'true' }}
+      hm-nvidia-physicsnemo: ${{ needs.detect-changes.outputs.hm-nvidia-physicsnemo == 'true' }}
       hm-sunpy: ${{ needs.detect-changes.outputs.hm-sunpy == 'true' }}
       hm-triton: ${{ needs.detect-changes.outputs.hm-triton == 'true' }}
       quantum-computing: ${{ needs.detect-changes.outputs.quantum-computing == 'true' }}
