@@ -1441,6 +1441,7 @@ jobs:
       bazel: ${{ needs.detect-changes.outputs.bazel == 'true' }}
       camera-radar-lidar-fusion: ${{ needs.detect-changes.outputs.camera-radar-lidar-fusion == 'true' }}
       embassy-stm32: ${{ needs.detect-changes.outputs.embassy-stm32 == 'true' }}
+      ethereum: ${{ needs.detect-changes.outputs.ethereum == 'true' }}
       ffi-rust-calculator: ${{ needs.detect-changes.outputs.ffi-rust-calculator == 'true' }}
       grafana-panel-plugin: ${{ needs.detect-changes.outputs.grafana-panel-plugin == 'true' }}
       spark-find-retired-people-scala: ${{ needs.detect-changes.outputs.spark-find-retired-people-scala == 'true' }}
@@ -1513,7 +1514,6 @@ jobs:
       opentofu-production-zitadel: ${{ needs.detect-changes.outputs.opentofu-production-zitadel == 'true' }}
       # Applications
       api-node: ${{ needs.detect-changes.outputs.api-node == 'true' }}
-      ethereum: ${{ needs.detect-changes.outputs.ethereum == 'true' }}
       grafana-panel-plugin: ${{ needs.detect-changes.outputs.grafana-panel-plugin == 'true' }}
       mobile-android: ${{ needs.detect-changes.outputs.mobile-android == 'true' }}
       mobile-react-native: ${{ needs.detect-changes.outputs.mobile-react-native == 'true' }}
