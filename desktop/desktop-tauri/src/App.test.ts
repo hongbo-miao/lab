@@ -1,36 +1,45 @@
+import type { DictationStatus, DictationTranscript } from '$lib/types/dictation';
+import { emit } from '@tauri-apps/api/event';
 import { clearMocks, mockIPC } from '@tauri-apps/api/mocks';
-import { fireEvent, render, screen } from '@testing-library/svelte';
+import { cleanup, fireEvent, render, screen } from '@testing-library/svelte';
+import { tick } from 'svelte';
 import { vi } from 'vitest';
 import App from './App.svelte';
 
-vi.mock('$lib/components/FieldChart.svelte', () => ({ default: () => {} }));
+const renderApp = (status: DictationStatus) => {
+  const onCommand = vi.fn<(command: string, payload: unknown) => void>();
+  mockIPC(
+    (command, payload) => {
+      if (command === 'get_status') return status;
+      return onCommand(command, payload);
+    },
+    { shouldMockEvents: true },
+  );
+  render(App);
+  return onCommand;
+};
 
 describe('App', () => {
-  afterEach(clearMocks);
-
-  test('show the opened flight log', async () => {
-    mockIPC((command) => {
-      expect(command).toBe('open_flight_log');
-      return {
-        fileName: 'flight.ulg',
-        durationSeconds: 68.9,
-        sampleCount: 5,
-        isIncomplete: true,
-        topics: [{ name: 'cpuload', sampleCount: 5, fieldNames: ['load'] }],
-        skippedTopicNames: ['commander_state'],
-      };
-    });
-    render(App);
-    await fireEvent.click(screen.getByRole('button', { name: 'Open flight log' }));
-    expect(await screen.findByText('flight.ulg')).toBeTruthy();
-    expect(screen.getByText('The end of this log is missing or damaged')).toBeTruthy();
-    expect(screen.getByText('Hidden, no usable timestamps: commander_state')).toBeTruthy();
+  afterEach(async () => {
+    cleanup();
+    await tick();
+    clearMocks();
   });
 
-  test('show why a file cannot be opened', async () => {
-    mockIPC(() => Promise.reject('Failed to read the flight log'));
-    render(App);
-    await fireEvent.click(screen.getByRole('button', { name: 'Open flight log' }));
-    expect((await screen.findByRole('alert')).textContent).toBe('Failed to read the flight log');
+  test('download the speech model', async () => {
+    const onCommand = renderApp({ kind: 'needsModel', error: 'The download was interrupted' });
+    expect((await screen.findByRole('alert')).textContent).toBe('The download was interrupted');
+    await fireEvent.click(screen.getByRole('button', { name: /^Download speech model/ }));
+    expect(onCommand).toHaveBeenCalledExactlyOnceWith('download_model', {});
+  });
+
+  test('show and copy a transcript', async () => {
+    const onCommand = renderApp({ kind: 'ready', error: null });
+    await screen.findByText(/^Hold the shortcut/);
+    const transcript: DictationTranscript = { text: 'Hello world', audioSeconds: 2, transcribeSeconds: 0.1 };
+    await emit('transcript', transcript);
+    expect(await screen.findByText('Hello world')).toBeTruthy();
+    await fireEvent.click(screen.getByRole('button', { name: 'Copy' }));
+    expect(onCommand).toHaveBeenCalledExactlyOnceWith('copy_text', { text: 'Hello world' });
   });
 });

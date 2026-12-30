@@ -1,2 +1,3 @@
-pub mod get_series;
-pub mod open_flight_log;
+pub mod copy_text;
+pub mod download_model;
+pub mod get_status;

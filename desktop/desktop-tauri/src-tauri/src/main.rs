@@ -7,18 +7,56 @@
 mod handlers;
 mod shared;
 
-use anyhow::Result;
+use std::sync::Mutex;
+use std::sync::mpsc::{Sender, channel};
+use std::thread;
 
-use crate::shared::flight_log::types::current_flight_log::CurrentFlightLog;
+use anyhow::Result;
+use tauri::{Manager, WindowEvent};
+use tauri_plugin_global_shortcut::{GlobalShortcutExt, ShortcutState};
+
+use crate::shared::dictation::types::dictation_command::DictationCommand;
+use crate::shared::dictation::types::dictation_status::DictationStatus;
+use crate::shared::dictation::utils::run_dictation::run_dictation;
+use crate::shared::tray::utils::create_tray::create_tray;
+
+const SHORTCUT: &str = "Alt+Shift+Space";
 
 fn main() -> Result<()> {
+    let (commands, received_commands) = channel();
     tauri::Builder::default()
-        .plugin(tauri_plugin_dialog::init())
-        .manage(CurrentFlightLog::default())
+        .plugin(tauri_plugin_clipboard_manager::init())
+        .plugin(tauri_plugin_global_shortcut::Builder::new().build())
+        .manage(commands)
+        .manage(Mutex::new(DictationStatus::Loading))
         .invoke_handler(tauri::generate_handler![
-            handlers::get_series::get_series,
-            handlers::open_flight_log::open_flight_log,
+            handlers::copy_text::copy_text,
+            handlers::download_model::download_model,
+            handlers::get_status::get_status,
         ])
+        .setup(move |app| {
+            #[cfg(target_os = "macos")]
+            app.set_activation_policy(tauri::ActivationPolicy::Accessory);
+            create_tray(app.handle())?;
+            let handle = app.handle().clone();
+            thread::spawn(move || run_dictation(&handle, &received_commands));
+            app.global_shortcut()
+                .on_shortcut(SHORTCUT, |app, _, event| {
+                    let command = match event.state {
+                        ShortcutState::Pressed => DictationCommand::StartRecording,
+                        ShortcutState::Released => DictationCommand::StopRecording,
+                    };
+                    let _ = app.state::<Sender<DictationCommand>>().send(command);
+                })?;
+            Ok(())
+        })
+        .on_window_event(|window, event| {
+            // The app keeps listening for the shortcut from the menu bar
+            if let WindowEvent::CloseRequested { api, .. } = event {
+                api.prevent_close();
+                let _ = window.hide();
+            }
+        })
         .run(tauri::generate_context!())?;
     Ok(())
 }

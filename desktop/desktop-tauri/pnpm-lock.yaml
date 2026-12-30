@@ -191,9 +191,6 @@ importers:
       svelte:
         specifier: 5.63.0
         version: 5.63.0
-      uplot:
-        specifier: 1.6.32
-        version: 1.6.32
     devDependencies:
       '@sveltejs/ts-content-mapper':
         specifier: 0.2.2
@@ -1334,9 +1331,6 @@ packages:
     resolution: {integrity: sha512-mZ8eZekRw1Cv94xAigmXNwZJqvLz8VSt4w61TYkf61twqjTMog818vNzOIbnnuUeyWE5VrKQHG3607WVwRHEGQ==}
     engines: {node: '>=22.19.0'}
 
-  uplot@1.6.32:
-    resolution: {integrity: sha512-KIMVnG68zvu5XXUbC4LQEPnhwOxBuLyW1AHtpm6IKTXImkbLgkMy+jabjLgSLMasNuGGzQm/ep3tOkyTxpiQIw==}
-
   vite@8.4.5:
     resolution: {integrity: sha512-D1pBGmAqvuYEVw9z3VK+O6fJfBwr5/C8DFo7oTls79y0gf3lLyXI1zGn8T1mQMenZtdcSPtsB6ag0VsX3sLAhA==}
     engines: {node: ^20.19.0 || >=22.12.0}
@@ -2287,8 +2281,6 @@ snapshots:
       '@typescript/typescript-win32-x64': 7.1.2
 
   undici@8.14.1: {}
-
-  uplot@1.6.32: {}
 
   vite@8.4.5:
     dependencies:

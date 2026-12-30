@@ -1121,8 +1121,8 @@ Some experiments go beyond what's practical in production. Take what works for y
 
 - **Tauri** - Cross-platform desktop application framework with a Rust backend and web frontend
 - **Svelte** - Web framework
-- **uPlot** - Fast time series charts
-- **px4-ulog** - PX4 flight log (ULog) parser
+- **transcribe.cpp** - On-device automatic speech recognition (ASR), running NVIDIA Parakeet
+- **CPAL** - Cross-platform audio input and output
 
 ## Ethereum
 
