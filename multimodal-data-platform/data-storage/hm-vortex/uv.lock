@@ -75,7 +75,7 @@ dev = [
 requires-dist = [
     { name = "polars", specifier = "==2.2.0" },
     { name = "pyarrow", specifier = "==27.0.0" },
-    { name = "vortex-data", specifier = "==0.98.0" },
+    { name = "vortex-data", specifier = "==0.99.0" },
 ]
 
 [package.metadata.requires-dev]
@@ -300,7 +300,7 @@ wheels = [
 
 [[package]]
 name = "vortex-data"
-version = "0.98.0"
+version = "0.99.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "pyarrow" },
@@ -308,9 +308,9 @@ dependencies = [
     { name = "typing-extensions" },
 ]
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/bf/8c/aaf6d57b6ca7ee2ab412a107afa5d8b7884fee2b244705af371fd12beaa2/vortex_data-0.98.0-cp311-abi3-macosx_10_12_x86_64.whl", hash = "sha256:db56396e55147d418131e9de28ea3488543e442a866dd1c8ac0fe4386aabeb18", size = 54790625, upload-time = "2026-12-17T14:46:10.636Z" },
-    { url = "https://files.pythonhosted.org/packages/5e/95/f1d6ef7bbaa33d877e4e4e872f554075d803fe377b873ea00c0933d09197/vortex_data-0.98.0-cp311-abi3-macosx_11_0_arm64.whl", hash = "sha256:f807b938c8457785e229bb141da1b929e40fd2bb3e63167ca62922e6bd9933d5", size = 52122505, upload-time = "2026-12-17T14:46:14.015Z" },
-    { url = "https://files.pythonhosted.org/packages/8e/48/e011346533ac445237710760002b48b84aa775e74854505608645b0fae32/vortex_data-0.98.0-cp311-abi3-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:1944b32e61bacee54f7ac56784c79c317dcd9143fa51758fbd7e782d77abdb32", size = 50791906, upload-time = "2026-12-17T14:46:17.603Z" },
-    { url = "https://files.pythonhosted.org/packages/c9/82/615c404285fe834c0582c543ca94137d551b4ebfd8a0e68a6868735544a6/vortex_data-0.98.0-cp311-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:0b971b6a1efa72d58d0cc45c909b2519b362249cef0a0aa81195e11d31f03fe5", size = 52782552, upload-time = "2026-12-17T14:46:21.308Z" },
-    { url = "https://files.pythonhosted.org/packages/3e/73/a59264462fc827925477026c8976a0d04f8ba60b250a728c964e57bb9cd1/vortex_data-0.98.0-cp311-abi3-win_amd64.whl", hash = "sha256:4efb196d6998ef8482b7c866ebe863ea4d32e92f2fbc4c3bf0e4cd104049a5c4", size = 55102042, upload-time = "2026-12-17T14:46:25.176Z" },
+    { url = "https://files.pythonhosted.org/packages/d0/1a/e0fca18a6268e0598f5410d88f74e84ccae078c851f4cdf7fc9833b0e0d9/vortex_data-0.99.0-cp311-abi3-macosx_10_12_x86_64.whl", hash = "sha256:892475657f6788531817092934d519e36424c827ebae0a7708a11ef808a5b0fc", size = 54892255, upload-time = "2026-12-23T05:15:26.25Z" },
+    { url = "https://files.pythonhosted.org/packages/cc/ed/558e673251d008992ef8af5190ae0e975c5729d31b23204a7ce98c74e576/vortex_data-0.99.0-cp311-abi3-macosx_11_0_arm64.whl", hash = "sha256:fc86c1316eb342ed365f54f456996fb34fb7136f672283aad8590ba46937dfea", size = 52198584, upload-time = "2026-12-23T05:15:29.653Z" },
+    { url = "https://files.pythonhosted.org/packages/79/44/d67770f36b702e94d755a14182ea35e2dd6dab03cbb8b89d16f72b18c506/vortex_data-0.99.0-cp311-abi3-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:162e1b71d26e491a796d130f2952d3d451861079b9e3e1339b7bd5074fc58b53", size = 50866121, upload-time = "2026-12-23T05:15:32.602Z" },
+    { url = "https://files.pythonhosted.org/packages/ae/aa/cbfdcd0e02918af98a07d5e4d59e3a2d9616c477b21ed47c4ef9c99217d4/vortex_data-0.99.0-cp311-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:25f9e79eaac6548c2ede0b16d380ffbd70578822b469dee4f875435cbe2bacbf", size = 52877862, upload-time = "2026-12-23T05:15:36.709Z" },
+    { url = "https://files.pythonhosted.org/packages/50/65/43c61e2a198e576dbb6b01d11a46517564a1efaf9e04636972f2e64a297d/vortex_data-0.99.0-cp311-abi3-win_amd64.whl", hash = "sha256:ce605814c987892b427a38e537f5b144dd73e121bb6f5ac42bf00ef42d6c9c88", size = 55199081, upload-time = "2026-12-23T05:15:39.596Z" },
 ]
