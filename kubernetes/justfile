@@ -35,9 +35,6 @@ minikube-start-hyperkit:
 minikube-start-virtualbox:
     minikube start --driver=virtualbox --cpus=4 --memory=8g
 
-minikube-enable-ingress:
-    minikube addons enable ingress
-
 minikube-mount:
     minikube mount ./data:/data
 
