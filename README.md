@@ -204,6 +204,13 @@ Some experiments go beyond what's practical in production. Take what works for y
 - **Nebius**
   - **Object Storage** - Object storage
   - **Managed Service for Kubernetes** - Kubernetes
+- **Cloudflare**
+  - **CDN** - Content delivery network (CDN)
+  - **DDoS Protection** - Distributed denial-of-service (DDoS) protection
+  - **DNS** - Domain Name System (DNS) web service
+  - **R2** - Object storage
+  - **Redirect Rules** - URL redirects
+  - **Tunnel** - Tunneling
 - **Amazon Web Services**
   - **Amazon Athena** - Serverless query service
   - **Amazon Bedrock** - Generative AI model service
