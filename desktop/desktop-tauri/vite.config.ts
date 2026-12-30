@@ -14,6 +14,11 @@ export default defineConfig({
       ignored: ['**/src-tauri/**'],
     },
   },
+  build: {
+    rolldownOptions: {
+      input: ['index.html', 'preview.html'],
+    },
+  },
   test: {
     globals: true,
     environment: 'jsdom',

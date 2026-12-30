@@ -21,7 +21,7 @@
       case 'loading':
         return 'Loading the speech model…';
       case 'ready':
-        return 'Hold the shortcut in any app and speak. The text goes to your clipboard.';
+        return 'Hold the shortcut in any app and speak. The text goes where your cursor is.';
       case 'recording':
         return 'Listening…';
       case 'transcribing':
