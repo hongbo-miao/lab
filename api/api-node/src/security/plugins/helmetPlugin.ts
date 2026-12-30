@@ -1,6 +1,5 @@
 import helmet from '@fastify/helmet';
 import fastifyPlugin from 'fastify-plugin';
-import lodashUniq from 'lodash.uniq';
 import config from '../../config.js';
 import isProduction from '../../shared/utils/isProduction.js';
 
@@ -21,27 +20,29 @@ const helmetPlugin = fastifyPlugin<Options>(
       contentSecurityPolicy: {
         directives: {
           /* Fetch directives */
-          connectSrc: lodashUniq([
-            "'self'",
+          connectSrc: [
+            ...new Set([
+              "'self'",
 
-            // Sentry
-            'https://o379185.ingest.sentry.io',
+              // Sentry
+              'https://o379185.ingest.sentry.io',
 
-            ...cspConnectSrc,
-          ]),
+              ...cspConnectSrc,
+            ]),
+          ],
           defaultSrc: ["'none'"],
-          fontSrc: lodashUniq(["'self'", 'data:']),
-          imgSrc: lodashUniq([
+          fontSrc: ["'self'", 'data:'],
+          imgSrc: [
             "'self'",
             'data:',
 
             // Favicon on bare domain
             'https://hongbomiao.com',
-          ]),
+          ],
           manifestSrc: ["'self'"],
           mediaSrc: ["'self'"],
           objectSrc: ["'none'"],
-          scriptSrc: lodashUniq([
+          scriptSrc: [
             /* Content Security Policy Level 3 */
             "'strict-dynamic'",
 
@@ -53,7 +54,7 @@ const helmetPlugin = fastifyPlugin<Options>(
 
             // Workbox
             'https://storage.googleapis.com',
-          ]),
+          ],
           styleSrc: ["'self'"],
 
           /* Document directives */
