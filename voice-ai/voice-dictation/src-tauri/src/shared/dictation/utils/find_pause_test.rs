@@ -1,4 +1,6 @@
-use super::*;
+use transcribe_cpp::VadSegment;
+
+use super::find_pause;
 
 fn segment(start_sample: i64, end_sample: i64) -> VadSegment {
     let mut segment = VadSegment::default();

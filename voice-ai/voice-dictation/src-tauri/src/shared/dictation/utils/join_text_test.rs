@@ -1,4 +1,4 @@
-use super::*;
+use super::join_text;
 
 #[test]
 fn adds_a_space_between_sentences() {
