@@ -1,7 +1,11 @@
 use transcribe_cpp::VadSegment;
 
-/// The middle of the longest pause that has at least `margin` samples on both sides.
-pub fn find_pause(segments: &[VadSegment], sample_count: usize, margin: usize) -> Option<usize> {
+/// The lengths and the middles of the pauses that have at least `margin` samples on both sides.
+pub fn find_pauses(
+    segments: &[VadSegment],
+    sample_count: usize,
+    margin: usize,
+) -> Vec<(usize, usize)> {
     segments
         .windows(2)
         .filter_map(|pair| {
@@ -10,10 +14,9 @@ pub fn find_pause(segments: &[VadSegment], sample_count: usize, margin: usize) -
             Some((end.checked_sub(start)?, start.midpoint(end)))
         })
         .filter(|(_, middle)| (margin..=sample_count.saturating_sub(margin)).contains(middle))
-        .max_by_key(|(length, _)| *length)
-        .map(|(_, middle)| middle)
+        .collect()
 }
 
 #[cfg(test)]
-#[path = "find_pause_test.rs"]
+#[path = "find_pauses_test.rs"]
 mod tests;
