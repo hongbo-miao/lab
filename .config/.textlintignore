@@ -153,3 +153,6 @@ web/app/tmp/**/*
 web/playwright/playwright-report/**/*
 web/playwright/test-results/**/*
 web/server/public/**/*
+
+# .textlintignore specific
+**/pnpm-lock.yaml
