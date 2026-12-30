@@ -38,7 +38,7 @@ Some experiments go beyond what's practical in production. Take what works for y
 > [!NOTE]
 > The diagram may take a moment to load.
 
-![Architecture](https://github.com/user-attachments/assets/32b36516-7c1f-43ea-bf65-5d18823a8843)
+![Architecture](https://github.com/user-attachments/assets/894aa97a-8fd5-4fa2-a7a9-4fa24eef5381)
 
 # 🐚 tech stack
 
