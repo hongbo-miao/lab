@@ -33,32 +33,26 @@ zitadel:
           MachineKey: null
           Pat:
             ExpirationDate: "2028-01-01T00:00:00Z"
-ingress:
-  enabled: true
-  className: traefik
-  annotations:
-    # https://doc.traefik.io/traefik/reference/routing-configuration/kubernetes/ingress/#on-ingress
-    traefik.ingress.kubernetes.io/router.entrypoints: websecure
-    traefik.ingress.kubernetes.io/router.tls: "true"
-    # https://kubernetes-sigs.github.io/external-dns/latest/docs/annotations/annotations
-    external-dns.alpha.kubernetes.io/hostname: zitadel.hongbomiao.com
-  tls:
-    - hosts:
-        - zitadel.hongbomiao.com
-      secretName: hm-zitadel-certificate
+gateway:
+  httpRoute:
+    enabled: true
+    parentRefs:
+      - group: gateway.networking.k8s.io
+        kind: ListenerSet
+        name: hm-zitadel-listener-set
 login:
   enabled: true
   replicaCount: 3
-  ingress:
-    enabled: true
-    className: traefik
-    annotations:
-      traefik.ingress.kubernetes.io/router.entrypoints: websecure
-      traefik.ingress.kubernetes.io/router.tls: "true"
-    tls:
-      - hosts:
-          - zitadel.hongbomiao.com
-        secretName: hm-zitadel-certificate
+  # Traefik rejects the default kubernetes.io/http
+  service:
+    appProtocol: http
+  gateway:
+    httpRoute:
+      enabled: true
+      parentRefs:
+        - group: gateway.networking.k8s.io
+          kind: ListenerSet
+          name: hm-zitadel-listener-set
   resources:
     requests:
       cpu: 50m

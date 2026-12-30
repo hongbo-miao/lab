@@ -1,0 +1,23 @@
+# https://gateway-api.sigs.k8s.io/reference/api-types/listenerset
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: ListenerSet
+metadata:
+  name: hm-spark-connect-server-large-listener-set
+  namespace: production-hm-spark-connect-server-large
+  labels:
+    app.kubernetes.io/name: spark-connect-server-large
+    app.kubernetes.io/part-of: production-hm-spark-connect-server-large
+spec:
+  parentRef:
+    name: traefik-gateway
+    namespace: production-hm-traefik
+  listeners:
+    - name: websecure
+      # Must match the websecure container port of Traefik
+      port: 8443
+      protocol: HTTPS
+      hostname: spark-connect-large.hongbomiao.com
+      tls:
+        certificateRefs:
+          - name: hm-spark-connect-server-large-certificate

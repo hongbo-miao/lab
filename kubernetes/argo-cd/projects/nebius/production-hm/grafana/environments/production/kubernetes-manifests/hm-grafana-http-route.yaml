@@ -1,0 +1,21 @@
+# https://gateway-api.sigs.k8s.io/reference/api-types/httproute
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: hm-grafana-http-route
+  namespace: production-hm-grafana
+  labels:
+    app.kubernetes.io/name: grafana
+    app.kubernetes.io/part-of: production-hm-grafana
+spec:
+  parentRefs:
+    - group: gateway.networking.k8s.io
+      kind: ListenerSet
+      name: hm-grafana-listener-set
+  hostnames:
+    - grafana.hongbomiao.com
+  rules:
+    - backendRefs:
+        - name: grafana
+          port: 80

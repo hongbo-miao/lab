@@ -1,0 +1,5 @@
+---
+environment: production
+# https://github.com/kubernetes-sigs/gateway-api/releases
+# renovate: datasource=github-releases depName=kubernetes-sigs/gateway-api
+tag: v1.7.0

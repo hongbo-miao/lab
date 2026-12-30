@@ -2,23 +2,16 @@
 ---
 logLevel: info
 expose:
-  type: ingress
+  type: route
   tls:
-    enabled: true
-    certSource: secret
-    secret:
-      secretName: hm-harbor-certificate
-  ingress:
+    enabled: false
+  route:
+    parentRefs:
+      - group: gateway.networking.k8s.io
+        kind: ListenerSet
+        name: hm-harbor-listener-set
     hosts:
-      core: harbor.hongbomiao.com
-    # https://serverfault.com/a/1197875/344438
-    className: traefik
-    annotations:
-      # https://doc.traefik.io/traefik/reference/routing-configuration/kubernetes/ingress/#on-ingress
-      traefik.ingress.kubernetes.io/router.entrypoints: websecure
-      traefik.ingress.kubernetes.io/router.tls: "true"
-      # https://kubernetes-sigs.github.io/external-dns/latest/docs/annotations/annotations
-      external-dns.alpha.kubernetes.io/hostname: harbor.hongbomiao.com
+      - harbor.hongbomiao.com
 externalURL: https://harbor.hongbomiao.com
 existingSecretAdminPassword: hm-harbor-secret
 existingSecretAdminPasswordKey: HARBOR_ADMIN_PASSWORD
