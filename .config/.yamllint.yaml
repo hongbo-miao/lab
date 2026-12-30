@@ -62,7 +62,7 @@ ignore: |
   /.aider.tags.cache.v3/**/*
   /.git/**/*
   /.github/**/*
-  /build-desktop-qt-Qt_*-Debug/**/*
+  /build-human-machine-interface-Qt_*-Debug/**/*
   /dump.rdb
   /logs.log
   /logs/**/*
@@ -86,7 +86,6 @@ ignore: |
   api/api-go/config-loader/config/server.key
   api/api-node/.stryker-tmp/**/*
   api/api-node/reports/**/*
-  desktop/desktop-qt/CMakeLists.txt.user
   desktop/desktop-tauri/src-tauri/gen/schemas/**/*
   embedded-system/hardware-in-the-loop/national-instruments/veristand/VeriStandZeroMQBridge/VeriStandZeroMQBridge/bin/**/*
   embedded-system/hardware-in-the-loop/national-instruments/veristand/VeriStandZeroMQBridge/VeriStandZeroMQBridge/obj/**/*
@@ -134,6 +133,7 @@ ignore: |
   multimodal-data-platform/data-visualization/grafana/panel-plugin/playwright/**/*
   multimodal-data-platform/data-visualization/grafana/panel-plugin/test-results/**/*
   multimodal-data-platform/data-visualization/metabase/plugins/**/*
+  physical-ai/automotive/human-machine-interface/CMakeLists.txt.user
   physical-ai/robotics/robot-operating-system/bags/**/*
   physical-ai/robotics/robot-operating-system/install/**/*
   physical-ai/robotics/robot-operating-system/log/**/*

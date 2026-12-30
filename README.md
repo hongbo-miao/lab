@@ -276,6 +276,11 @@ Some experiments go beyond what's practical in production. Take what works for y
 - **MetaDrive** - Driving simulator with procedurally generated roads and traffic
 - **nuscenes-devkit** - nuScenes autonomous driving dataset toolkit
 
+### automotive
+
+- **Qt Quick** - Cross-platform application development framework
+- **QML** - Qt modeling language
+
 ## AI applications
 
 - Large Language Model (LLM) Gateway
@@ -1113,11 +1118,6 @@ Some experiments go beyond what's practical in production. Take what works for y
 - **React Native Testing Library** - React Native component testing
 
 ## desktop
-
-### Qt
-
-- **Qt Quick** - Cross-platform application development framework
-- **QML** - Qt modeling language
 
 ### Tauri
 
