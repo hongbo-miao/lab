@@ -31,7 +31,6 @@
     "@sentry/svelte": "11.29.0",
     "@tabler/icons-svelte-runes": "3.62.0",
     "@tailwindcss/vite": "4.3.5",
-    "normalize.css": "8.0.1",
     "posthog-js": "1.467.13",
     "svelte": "5.63.0",
     "tailwindcss": "4.3.5"

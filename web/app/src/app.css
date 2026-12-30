@@ -1,5 +1,3 @@
-@import url('normalize.css');
-
 /* Custom */
 @font-face {
   font-family: NeoSansPro;
@@ -23,6 +21,7 @@
 
 html {
   height: 100%;
+  line-height: 1.15;
 }
 
 body {
