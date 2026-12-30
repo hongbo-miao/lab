@@ -7,8 +7,8 @@ import {Crowdfunding} from "../Crowdfunding.sol";
 contract ReentrancyAttacker {
     Crowdfunding private immutable CROWDFUNDING;
 
-    constructor(Crowdfunding crowdfunding) {
-        CROWDFUNDING = crowdfunding;
+    constructor(address crowdfunding) {
+        CROWDFUNDING = Crowdfunding(crowdfunding);
     }
 
     receive() external payable {

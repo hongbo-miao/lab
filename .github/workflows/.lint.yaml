@@ -615,24 +615,6 @@ jobs:
         run: |
           pnpm run lint-javascript
 
-  lint-javascript-ethereum:
-    name: JavaScript (ethereum)
-    if: ${{ inputs.workflow || inputs.ethereum }}
-    runs-on: ubuntu-26.04-arm
-    timeout-minutes: 30
-    steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Set up pnpm
-        uses: pnpm/setup@731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1 # v3.2.0
-        with:
-          working-directory: ethereum
-          require-lockfile: true
-      - name: Lint JavaScript
-        working-directory: ethereum
-        run: |
-          pnpm run lint-javascript
-
   lint-javascript-grafana-panel-plugin:
     name: JavaScript (grafana-panel-plugin)
     if: ${{ inputs.workflow || inputs.grafana-panel-plugin }}
@@ -1138,6 +1120,29 @@ jobs:
         working-directory: system-tool/bazel
         run: |
           bazel build --config=clippy //...
+
+  lint-rust-ethereum:
+    name: Rust (ethereum)
+    if: ${{ inputs.workflow || inputs.ethereum }}
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Set up Rust
+        uses: actions-rust-lang/setup-rust-toolchain@3f76200202540b8520e0c156f4476e06c333d410 # v2.0.2
+        with:
+          cache: true
+          cache-save-if: ${{ github.ref == 'refs/heads/main' }}
+          rust-src-dir: ethereum
+      - name: Lint Rust (rustfmt)
+        working-directory: ethereum
+        run: |
+          cargo fmt --all  -- --check
+      - name: Lint Rust (Clippy)
+        working-directory: ethereum
+        run: |
+          cargo clippy --locked
 
   lint-rust-ffi-rust-calculator:
     name: Rust (ffi-rust-calculator)
