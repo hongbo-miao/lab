@@ -1058,19 +1058,17 @@ Some experiments go beyond what's practical in production. Take what works for y
 
 ## web
 
-- **React** - Web framework
+- **Svelte** - Web framework
 - **Vite** - JavaScript build tool and development server
-- **Zustand** - State management
-- **TanStack Query** - Hooks for fetching, caching and updating asynchronous data
-- **TanStack Router** - Router
-- **shadcn/ui** - UI component library
+- **TanStack Query** - Fetching, caching and updating asynchronous data
+- **sv-router** - Router
+- **shadcn-svelte** - UI component library
 - **Tailwind CSS** - Utility-first CSS framework
-- **Radix Primitives** - Low-level, unstyled, accessible UI primitives
 - **Tabler Icons** - Icon library
 - **@shiguredo/rnnoise-wasm** - WebAssembly build of RNNoise for real-time browser audio noise suppression
 - **Strudel** - JavaScript port of Tidal Cycles for live coding dynamic music patterns
 - **Vitest** - Unit testing, snapshot testing
-- **React Testing Library** - React component testing
+- **Svelte Testing Library** - Svelte component testing
 - **Storybook** - Visual testing
   - **[Chromatic](https://www.chromatic.com/builds?appId=5d626a63a601530020759b10)** - Storybook reviewing
 - **Playwright** - End-to-end testing

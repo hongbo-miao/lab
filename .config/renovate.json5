@@ -487,7 +487,7 @@
       groupName: 'storybook-related packages',
       matchPackageNames: [
         '@chromatic-com/storybook',
-        '@storybook/react-vite',
+        '@storybook/svelte-vite',
         'storybook',
       ],
     },
@@ -507,11 +507,8 @@
     {
       groupName: 'tanstack-related packages',
       matchPackageNames: [
-        '@tanstack/react-query',
-        '@tanstack/react-query-devtools',
-        '@tanstack/react-router',
-        '@tanstack/react-router-devtools',
-        '@tanstack/router-plugin',
+        '@tanstack/svelte-query',
+        '@tanstack/svelte-query-devtools',
       ],
     },
     // Group Temporal-related packages
@@ -531,7 +528,7 @@
       matchPackageNames: [
         '@testing-library/dom',
         '@testing-library/jest-dom',
-        '@testing-library/react',
+        '@testing-library/svelte',
         '@testing-library/user-event',
       ],
     },
