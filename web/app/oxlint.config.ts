@@ -5,19 +5,10 @@ import baseConfig from '../../.config/oxlint.config.ts';
 
 export default defineConfig({
   extends: [baseConfig],
-  plugins: ['eslint', 'import', 'jsx-a11y', 'oxc', 'react', 'typescript', 'unicorn', 'vitest'],
+  plugins: ['eslint', 'import', 'oxc', 'typescript', 'unicorn', 'vitest'],
   env: { browser: true, node: true },
-  ignorePatterns: ['src/components/ui/**', 'src/routeTree.gen.ts'],
+  ignorePatterns: ['src/components/ui/**'],
   rules: {
-    'react/display-name': 'error',
-    'react/jsx-no-comment-textnodes': 'error',
-    'react/jsx-no-target-blank': 'error',
-    'react/no-unescaped-entities': 'error',
-    'react/no-unknown-property': 'error',
-    'react/rules-of-hooks': 'error',
-    'react/unsupported-syntax': 'error',
-    'react/jsx-filename-extension': ['error', { extensions: ['.tsx'] }],
-    'react/only-export-components': 'error',
     'vitest/expect-expect': 'off',
     'vitest/no-commented-out-tests': 'error',
     'vitest/no-identical-title': 'error',

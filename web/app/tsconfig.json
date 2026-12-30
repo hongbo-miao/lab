@@ -8,7 +8,6 @@
     "esModuleInterop": true,
     "forceConsistentCasingInFileNames": true,
     "isolatedModules": true,
-    "jsx": "react-jsx",
     "lib": ["ES2022", "DOM", "DOM.Iterable"],
     "module": "esnext",
     "moduleResolution": "bundler",
@@ -25,10 +24,11 @@
     "useDefineForClassFields": true,
     "verbatimModuleSyntax": true,
 
-    // https://ui.shadcn.com/docs/installation/manual
+    // https://www.shadcn-svelte.com/docs/installation/manual
     "paths": {
       "@/*": ["./src/*"]
     }
   },
+  "contentMappers": [{ "package": "@sveltejs/ts-content-mapper" }],
   "include": ["scripts", "src"]
 }

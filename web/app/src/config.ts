@@ -1,5 +1,5 @@
 import type { BrowserConfig } from '@grafana/faro-web-sdk';
-import type * as Sentry from '@sentry/react';
+import type * as Sentry from '@sentry/svelte';
 import type { PostHogConfig } from 'posthog-js';
 
 const { MODE, VITE_SERVER_WEB_SOCKET_PROTOCOL } = import.meta.env;

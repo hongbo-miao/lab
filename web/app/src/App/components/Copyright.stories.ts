@@ -1,0 +1,17 @@
+import type { Meta, StoryObj } from '@storybook/svelte-vite';
+import HmCopyright from '@/App/components/Copyright.svelte';
+
+type Story = StoryObj<typeof HmCopyright>;
+
+export const Primary: Story = {
+  args: {
+    year: 1990,
+  },
+};
+
+const meta: Meta<typeof HmCopyright> = {
+  component: HmCopyright,
+  title: 'Copyright',
+};
+
+export default meta;
