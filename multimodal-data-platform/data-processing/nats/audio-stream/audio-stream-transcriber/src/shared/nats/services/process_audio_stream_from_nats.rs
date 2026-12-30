@@ -1,10 +1,8 @@
-use std::collections::VecDeque;
 use std::time::Duration;
 
 use async_nats::jetstream;
 use futures_util::StreamExt;
 use tracing::{error, info};
-use webrtc_vad::{SampleRate, Vad, VadMode};
 
 use crate::audio_chunk_capnp;
 use crate::config::AppConfig;
@@ -12,10 +10,11 @@ use crate::shared::audio::utils::decode_flac_bytes_to_pcm_i16::decode_flac_bytes
 use crate::shared::audio::utils::encode_pcm_i16_to_flac_bytes::encode_pcm_i16_to_flac_bytes;
 use crate::shared::nats::types::audio_metadata::AudioMetadata;
 use crate::shared::nats::utils::publish_transcription::publish_transcription;
+use crate::shared::silero_vad::services::silero_vad_processor::{
+    SAMPLE_RATE_HZ, SileroVadProcessor,
+};
+use crate::shared::silero_vad::types::speech_segment::SpeechSegment;
 use crate::shared::transcription::services::transcribe_audio::transcribe_audio;
-use crate::shared::webrtc_vad::services::webrtc_vad_processor::WebRtcVadProcessor;
-use crate::shared::webrtc_vad::states::speech_state::SpeechState;
-use crate::shared::webrtc_vad::types::speech_segment::SpeechSegment;
 
 struct DeserializedAudioChunk {
     audio_data: Vec<u8>,
@@ -32,23 +31,6 @@ fn deserialize_audio_chunk(payload: &[u8]) -> Result<DeserializedAudioChunk, cap
         sample_rate_hz: audio_chunk.get_sample_rate_hz(),
         audio_format: audio_chunk.get_audio_format()?.to_string()?,
     })
-}
-
-fn map_sample_rate_to_vad_rate(sample_rate_hz: u32) -> Option<SampleRate> {
-    match sample_rate_hz {
-        8000 => Some(SampleRate::Rate8kHz),
-        16000 => Some(SampleRate::Rate16kHz),
-        32000 => Some(SampleRate::Rate32kHz),
-        48000 => Some(SampleRate::Rate48kHz),
-        _ => None,
-    }
-}
-
-fn convert_pcm_samples_to_le_bytes(pcm_samples: &[i16]) -> Vec<u8> {
-    pcm_samples
-        .iter()
-        .flat_map(|sample| sample.to_le_bytes())
-        .collect()
 }
 
 fn spawn_transcription_task(
@@ -79,7 +61,7 @@ fn spawn_transcription_task(
     let audio_format_clone = audio_format.to_string();
 
     info!(
-        "WebRTC VAD segment finalized; sending for transcription (stream_id={stream_id}, start={:.2}s, end={:.2}s, {} samples)",
+        "Silero VAD segment finalized; sending for transcription (stream_id={stream_id}, start={:.2}s, end={:.2}s, {} samples)",
         segment.start_s,
         segment.end_s,
         segment.pcm_samples.len()
@@ -132,7 +114,7 @@ fn spawn_transcription_task(
             }
             Err(error) => {
                 error!(
-                    "Failed to transcribe WebRTC VAD audio segment (stream_id={stream_id_clone}, start={:.2}s, end={:.2}s): {error}",
+                    "Failed to transcribe Silero VAD audio segment (stream_id={stream_id_clone}, start={:.2}s, end={:.2}s): {error}",
                     segment.start_s, segment.end_s
                 );
             }
@@ -190,29 +172,12 @@ pub async fn process_audio_stream_from_nats() -> Result<(), Box<dyn std::error::
         }
     };
 
-    let mut speech_state = SpeechState::new();
-    let mut frame_buffer = VecDeque::new();
-    let mut frame_byte_accumulator: Vec<u8> = Vec::new();
-    let mut current_sample_rate_hz: u32 = 0;
+    let mut silero_vad_processor =
+        SileroVadProcessor::new(SileroVadProcessor::build_speech_options(config))?;
     let mut current_audio_format: String = String::new();
     let mut last_stream_id: Option<String> = None;
-    let mut frame_bytes: usize = 0;
 
-    let parse_vad_mode = |mode: &str| -> VadMode {
-        match mode {
-            "Quality" => VadMode::Quality,
-            "LowBitrate" => VadMode::LowBitrate,
-            "Aggressive" => VadMode::Aggressive,
-            "VeryAggressive" => VadMode::VeryAggressive,
-            _ => VadMode::Aggressive,
-        }
-    };
-    let mut webrtc_vad = Vad::new_with_rate_and_mode(
-        SampleRate::Rate16kHz,
-        parse_vad_mode(&config.webrtc_vad_mode),
-    );
-
-    info!("Starting to process audio messages with WebRTC VAD from NATS");
+    info!("Starting to process audio messages with Silero VAD from NATS");
 
     loop {
         match messages.next().await {
@@ -274,93 +239,32 @@ pub async fn process_audio_stream_from_nats() -> Result<(), Box<dyn std::error::
                     continue;
                 }
 
-                let pcm_le_bytes = convert_pcm_samples_to_le_bytes(&pcm_samples);
-
-                if chunk.sample_rate_hz != current_sample_rate_hz {
-                    if current_sample_rate_hz != 0 {
-                        info!(
-                            "Sample rate changed from {current_sample_rate_hz} to {}, reinitializing VAD",
-                            chunk.sample_rate_hz
-                        );
-                        frame_byte_accumulator.clear();
-                        let (new_speech_state, new_frame_buffer) =
-                            WebRtcVadProcessor::create_initial_state();
-                        speech_state = new_speech_state;
-                        frame_buffer = new_frame_buffer;
+                if chunk.sample_rate_hz != SAMPLE_RATE_HZ {
+                    error!(
+                        "Unsupported sample rate for Silero VAD: {} Hz. Only {SAMPLE_RATE_HZ} Hz is supported",
+                        chunk.sample_rate_hz
+                    );
+                    if let Err(error) = message.ack().await {
+                        error!("Failed to acknowledge message: {error}");
                     }
+                    continue;
+                }
 
-                    current_sample_rate_hz = chunk.sample_rate_hz;
-                    let vad_rate = match map_sample_rate_to_vad_rate(current_sample_rate_hz) {
-                        Some(rate) => rate,
-                        None => {
-                            error!(
-                                "Unsupported sample rate for WebRTC VAD: {}. Supported: 8000, 16000, 32000, 48000",
-                                current_sample_rate_hz
+                match silero_vad_processor.process_samples(&pcm_samples) {
+                    Ok(segments) => {
+                        for segment in segments {
+                            spawn_transcription_task(
+                                config,
+                                &reqwest_client,
+                                &jetstream_context,
+                                &stream_id,
+                                segment,
+                                SAMPLE_RATE_HZ,
+                                &current_audio_format,
                             );
-                            if let Err(error) = message.ack().await {
-                                error!("Failed to acknowledge message: {error}");
-                            }
-                            continue;
                         }
-                    };
-                    webrtc_vad = Vad::new_with_rate_and_mode(
-                        vad_rate,
-                        parse_vad_mode(&config.webrtc_vad_mode),
-                    );
-                    let samples_per_frame =
-                        WebRtcVadProcessor::samples_per_frame(config, current_sample_rate_hz);
-                    frame_bytes = samples_per_frame * 2;
-                    frame_byte_accumulator = Vec::with_capacity(frame_bytes * 4);
-                    info!(
-                        "VAD initialized at {current_sample_rate_hz} Hz (frame_bytes={frame_bytes})"
-                    );
-                }
-
-                frame_byte_accumulator.extend_from_slice(&pcm_le_bytes);
-
-                while frame_byte_accumulator.len() >= frame_bytes {
-                    let frame_bytes_data = frame_byte_accumulator
-                        .drain(0..frame_bytes)
-                        .collect::<Vec<u8>>();
-
-                    let samples: Vec<i16> = frame_bytes_data
-                        .as_chunks::<2>()
-                        .0
-                        .iter()
-                        .map(|chunk| i16::from_le_bytes([chunk[0], chunk[1]]))
-                        .collect();
-
-                    let result = WebRtcVadProcessor::process_frame(
-                        config,
-                        current_sample_rate_hz,
-                        &mut webrtc_vad,
-                        speech_state,
-                        frame_buffer,
-                        &samples,
-                    );
-
-                    speech_state = result.speech_state;
-                    frame_buffer = result.frame_buffer;
-
-                    for segment in result.segments {
-                        spawn_transcription_task(
-                            config,
-                            &reqwest_client,
-                            &jetstream_context,
-                            &stream_id,
-                            segment,
-                            current_sample_rate_hz,
-                            &current_audio_format,
-                        );
                     }
-                }
-
-                if WebRtcVadProcessor::should_reset_due_to_inactivity(&speech_state, 60) {
-                    let (new_speech_state, new_frame_buffer) =
-                        WebRtcVadProcessor::create_initial_state();
-                    speech_state = new_speech_state;
-                    frame_buffer = new_frame_buffer;
-                    info!("WebRTC VAD processor reset due to inactivity");
+                    Err(error) => error!("Silero VAD failed to process audio: {error}"),
                 }
 
                 if let Err(error) = message.ack().await {
@@ -378,13 +282,11 @@ pub async fn process_audio_stream_from_nats() -> Result<(), Box<dyn std::error::
         }
     }
 
-    if let Some(final_segment) =
-        WebRtcVadProcessor::finalize(config, current_sample_rate_hz, speech_state)
-    {
+    if let Some(final_segment) = silero_vad_processor.finalize() {
         match &last_stream_id {
             Some(stream_id) => {
                 info!(
-                    "Final WebRTC VAD segment (stream_id={stream_id}, start={:.2}s, end={:.2}s, {} samples)",
+                    "Final Silero VAD segment (stream_id={stream_id}, start={:.2}s, end={:.2}s, {} samples)",
                     final_segment.start_s,
                     final_segment.end_s,
                     final_segment.pcm_samples.len()
@@ -395,13 +297,13 @@ pub async fn process_audio_stream_from_nats() -> Result<(), Box<dyn std::error::
                     &jetstream_context,
                     stream_id,
                     final_segment,
-                    current_sample_rate_hz,
+                    SAMPLE_RATE_HZ,
                     &current_audio_format,
                 );
             }
             None => {
                 info!(
-                    "Skipping final WebRTC VAD segment, no stream_id available (start={:.2}s, end={:.2}s, {} samples)",
+                    "Skipping final Silero VAD segment, no stream_id available (start={:.2}s, end={:.2}s, {} samples)",
                     final_segment.start_s,
                     final_segment.end_s,
                     final_segment.pcm_samples.len()
