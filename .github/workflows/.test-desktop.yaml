@@ -1,0 +1,57 @@
+---
+name: . Test Desktop
+
+'on':
+  workflow_call:
+    inputs:
+      # Workflows
+      workflow:
+        required: true
+        type: boolean
+      # Applications
+      desktop-tauri:
+        required: true
+        type: boolean
+    secrets:
+      CODECOV_TOKEN:
+        required: true
+
+jobs:
+  desktop-tauri-test:
+    name: Desktop - Tauri | Test
+    if: ${{ inputs.workflow || inputs.desktop-tauri }}
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Set up pnpm
+        uses: pnpm/setup@731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1 # v3.2.0
+        with:
+          working-directory: desktop/desktop-tauri
+          require-lockfile: true
+      - name: Install Linux packages
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes libwebkit2gtk-4.1-dev
+      - name: Set up Rust
+        uses: actions-rust-lang/setup-rust-toolchain@3f76200202540b8520e0c156f4476e06c333d410 # v2.0.2
+        with:
+          cache: true
+          cache-save-if: ${{ github.ref == 'refs/heads/main' }}
+          rust-src-dir: desktop/desktop-tauri/src-tauri
+      - name: Test Svelte
+        working-directory: desktop/desktop-tauri
+        run: |
+          pnpm run test-coverage
+      - name: Test Rust
+        working-directory: desktop/desktop-tauri/src-tauri
+        run: |
+          cargo test --locked --all-features
+      - name: Upload coverage to Codecov
+        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
+        with:
+          token: ${{ secrets.CODECOV_TOKEN }}
+          slug: hongbo-miao/lab
+          directory: desktop/desktop-tauri
+          flags: ${{ github.job }}

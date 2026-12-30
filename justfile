@@ -298,6 +298,7 @@ lint-rust-rustfmt:
     cd agent/real-time-ai-agent/agent && just lint-rust-rustfmt
     cd api/api-rust && just lint-rust-rustfmt
     cd api/foreign-function-interface/ffi-rust-calculator && just lint-rust-rustfmt
+    cd desktop/desktop-tauri && just lint-rust-rustfmt
     cd embedded-system/embassy-stm32 && just lint-rust-rustfmt
     cd multimodal-data-platform/data-orchestration/argo-workflows/cycle-counter && just lint-rust-rustfmt
     cd multimodal-data-platform/data-orchestration/temporal/api-server && just lint-rust-rustfmt
@@ -334,6 +335,7 @@ lint-rust-rustfmt-fix:
     cd agent/model-context-protocol && just lint-rust-rustfmt-fix
     cd api/api-rust && just lint-rust-rustfmt-fix
     cd api/foreign-function-interface/ffi-rust-calculator && just lint-rust-rustfmt-fix
+    cd desktop/desktop-tauri && just lint-rust-rustfmt-fix
     cd embedded-system/embassy-stm32 && just lint-rust-rustfmt-fix
     cd multimodal-data-platform/data-orchestration/argo-workflows/cycle-counter && just lint-rust-rustfmt-fix
     cd multimodal-data-platform/data-processing/convert-robot-data-to-lance/recording-lance && just lint-rust-rustfmt-fix
@@ -367,6 +369,7 @@ lint-rust-clippy:
     cd agent/model-context-protocol && just lint-rust-clippy
     cd api/api-rust && just lint-rust-clippy
     cd api/foreign-function-interface/ffi-rust-calculator && just lint-rust-clippy
+    cd desktop/desktop-tauri && just lint-rust-clippy
     cd embedded-system/embassy-stm32 && just lint-rust-clippy
     cd multimodal-data-platform/data-orchestration/argo-workflows/cycle-counter && just lint-rust-clippy
     cd multimodal-data-platform/data-processing/convert-robot-data-to-lance/recording-lance && just lint-rust-clippy
@@ -400,6 +403,7 @@ lint-rust-clippy-fix:
     cd agent/model-context-protocol && just lint-rust-clippy-fix
     cd api/api-rust && just lint-rust-clippy-fix
     cd api/foreign-function-interface/ffi-rust-calculator && just lint-rust-clippy-fix
+    cd desktop/desktop-tauri && just lint-rust-clippy-fix
     cd embedded-system/embassy-stm32 && just lint-rust-clippy-fix
     cd multimodal-data-platform/data-orchestration/argo-workflows/cycle-counter && just lint-rust-clippy-fix
     cd multimodal-data-platform/data-processing/convert-robot-data-to-lance/recording-lance && just lint-rust-clippy-fix
@@ -772,6 +776,7 @@ static-type-check-python:
 
 static-type-check-typescript:
     cd api/api-node && just static-type-check-typescript
+    cd desktop/desktop-tauri && just static-type-check-typescript
     cd ethereum && just static-type-check-typescript
     cd mobile/mobile-react-native && just static-type-check-typescript
     cd multimodal-data-platform/data-visualization/grafana/panel-plugin && just static-type-check-typescript

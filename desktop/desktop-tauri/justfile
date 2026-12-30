@@ -1,0 +1,37 @@
+update-lock-file:
+    pnpm install --lockfile-only
+    cd src-tauri && cargo update
+
+install-dependencies:
+    pnpm install
+
+dev:
+    pnpm run tauri dev
+
+build:
+    pnpm run tauri build
+
+test:
+    pnpm run test
+    cd src-tauri && cargo test --all-features
+
+lint-javascript:
+    pnpm run lint-javascript
+
+lint-javascript-fix:
+    pnpm run lint-javascript-fix
+
+lint-rust-clippy:
+    cd src-tauri && cargo clippy
+
+lint-rust-clippy-fix:
+    cd src-tauri && cargo clippy --fix --allow-dirty --allow-staged
+
+lint-rust-rustfmt:
+    cd src-tauri && cargo fmt --all -- --check
+
+lint-rust-rustfmt-fix:
+    cd src-tauri && cargo fmt --all
+
+static-type-check-typescript:
+    pnpm run static-type-check-typescript

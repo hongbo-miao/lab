@@ -1117,6 +1117,13 @@ Some experiments go beyond what's practical in production. Take what works for y
 - **Qt Quick** - Cross-platform application development framework
 - **QML** - Qt modeling language
 
+### Tauri
+
+- **Tauri** - Cross-platform desktop application framework with a Rust backend and web frontend
+- **Svelte** - Web framework
+- **uPlot** - Fast time series charts
+- **px4-ulog** - PX4 flight log (ULog) parser
+
 ## Ethereum
 
 - **Solidity** - Contract-oriented programming language
