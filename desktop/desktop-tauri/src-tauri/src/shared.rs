@@ -37,3 +37,8 @@ pub mod tray {
         pub mod create_tray;
     }
 }
+pub mod window {
+    pub mod utils {
+        pub mod show_window;
+    }
+}
