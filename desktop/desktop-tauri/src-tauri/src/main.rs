@@ -19,6 +19,7 @@ use crate::shared::dictation::types::dictation_command::DictationCommand;
 use crate::shared::dictation::types::dictation_status::DictationStatus;
 use crate::shared::dictation::utils::run_dictation::run_dictation;
 use crate::shared::tray::utils::create_tray::create_tray;
+use crate::shared::window::utils::show_window::show_window;
 
 const SHORTCUT: &str = "Alt+Shift+Space";
 
@@ -35,8 +36,6 @@ fn main() -> Result<()> {
             handlers::get_status::get_status,
         ])
         .setup(move |app| {
-            #[cfg(target_os = "macos")]
-            app.set_activation_policy(tauri::ActivationPolicy::Accessory);
             create_tray(app.handle())?;
             let handle = app.handle().clone();
             thread::spawn(move || run_dictation(&handle, &received_commands));
@@ -48,6 +47,7 @@ fn main() -> Result<()> {
                     };
                     let _ = app.state::<Sender<DictationCommand>>().send(command);
                 })?;
+            show_window(app.handle());
             Ok(())
         })
         .on_window_event(|window, event| {
@@ -57,6 +57,13 @@ fn main() -> Result<()> {
                 let _ = window.hide();
             }
         })
-        .run(tauri::generate_context!())?;
+        .build(tauri::generate_context!())?
+        .run(|_app, _event| {
+            // A click on the Dock icon brings back the closed window
+            #[cfg(target_os = "macos")]
+            if let tauri::RunEvent::Reopen { .. } = _event {
+                show_window(_app);
+            }
+        });
     Ok(())
 }
