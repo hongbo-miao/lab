@@ -1,0 +1,32 @@
+---
+apiVersion: argoproj.io/v1alpha1
+kind: ApplicationSet
+metadata:
+  name: production-gateway-api
+  namespace: production-hm-argo-cd
+spec:
+  goTemplate: true
+  generators:
+    - git:
+        repoURL: git@github.com:hongbo-miao/lab.git
+        revision: main
+        files:
+          - path: kubernetes/argo-cd/projects/aws/production-hm/gateway-api/environments/*/config.yaml
+  template:
+    metadata:
+      name: '{{.environment}}-gateway-api'
+    spec:
+      project: production-hm
+      source:
+        repoURL: https://github.com/kubernetes-sigs/gateway-api.git
+        targetRevision: '{{.tag}}'
+        path: config/crd
+      destination:
+        namespace: '{{.environment}}-hm-gateway-api'
+        server: https://kubernetes.default.svc
+      syncPolicy:
+        syncOptions:
+          - CreateNamespace=true
+          - ServerSideApply=true
+        automated:
+          prune: true

@@ -4,12 +4,12 @@ image:
   repository: registry.k8s.io/external-dns/external-dns
 sources:
   - service
-  - ingress
   - gateway-httproute
   # - gateway-grpcroute
   # - gateway-tlsroute
   # - gateway-tcproute
   # - gateway-udproute
+enableGatewayListenerSets: true
 provider:
   name: aws
 env:

@@ -1,0 +1,21 @@
+# https://gateway-api.sigs.k8s.io/reference/api-types/httproute
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: hm-label-studio-http-route
+  namespace: production-hm-label-studio
+  labels:
+    app.kubernetes.io/name: label-studio
+    app.kubernetes.io/part-of: production-hm-label-studio
+spec:
+  parentRefs:
+    - group: gateway.networking.k8s.io
+      kind: ListenerSet
+      name: hm-label-studio-listener-set
+  hostnames:
+    - label-studio.hongbomiao.com
+  rules:
+    - backendRefs:
+        - name: label-studio-ls-app
+          port: 80

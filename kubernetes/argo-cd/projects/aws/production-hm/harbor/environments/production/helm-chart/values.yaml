@@ -1,9 +1,16 @@
 # https://github.com/goharbor/harbor-helm/blob/main/values.yaml
 ---
 expose:
-  type: clusterIP
+  type: route
   tls:
     enabled: false
+  route:
+    parentRefs:
+      - group: gateway.networking.k8s.io
+        kind: ListenerSet
+        name: hm-harbor-listener-set
+    hosts:
+      - harbor.hongbomiao.com
 externalURL: https://harbor.hongbomiao.com
 existingSecretAdminPassword: hm-harbor-secret
 existingSecretAdminPasswordKey: HARBOR_ADMIN_PASSWORD
