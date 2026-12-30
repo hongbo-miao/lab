@@ -1117,6 +1117,13 @@ Some experiments go beyond what's practical in production. Take what works for y
 - **Qt Quick** - Cross-platform application development framework
 - **QML** - Qt modeling language
 
+### Tauri
+
+- **Tauri** - Cross-platform desktop application framework with a Rust backend and web frontend
+- **Svelte** - Web framework
+- **transcribe.cpp** - On-device automatic speech recognition (ASR), running NVIDIA Parakeet
+- **CPAL** - Cross-platform audio input and output
+
 ## Ethereum
 
 - **Solidity** - Contract-oriented programming language

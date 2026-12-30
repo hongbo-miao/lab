@@ -1,0 +1,124 @@
+<script lang="ts">
+  import StatusOrb from '$lib/components/StatusOrb.svelte';
+  import TranscriptList from '$lib/components/TranscriptList.svelte';
+  import type { DictationStatus, DictationTranscript } from '$lib/types/dictation';
+  import { invoke } from '@tauri-apps/api/core';
+  import { listen } from '@tauri-apps/api/event';
+
+  const shortcut = navigator.userAgent.includes('Mac') ? '⌥ ⇧ Space' : 'Alt + Shift + Space';
+
+  let status = $state.raw<DictationStatus>({ kind: 'loading' });
+  let transcripts = $state.raw<DictationTranscript[]>([]);
+
+  const message = $derived.by(() => {
+    switch (status.kind) {
+      case 'needsModel':
+        return 'The speech model runs on this computer, so your voice never leaves it.';
+      case 'downloading':
+        return `Downloading the speech model, ${Math.floor(status.progress * 100)}%`;
+      case 'loading':
+        return 'Loading the speech model…';
+      case 'ready':
+        return 'Hold the shortcut in any app and speak. The text goes to your clipboard.';
+      case 'recording':
+        return 'Listening…';
+      case 'transcribing':
+        return 'Writing…';
+    }
+  });
+
+  $effect(() => {
+    const unlisteners = [
+      listen<DictationStatus>('status', ({ payload }) => {
+        status = payload;
+      }),
+      listen<DictationTranscript>('transcript', ({ payload }) => {
+        transcripts = [payload, ...transcripts];
+      }),
+    ];
+    // Ask only after listening, so that no change in between is missed
+    void Promise.all(unlisteners).then(async () => {
+      status = await invoke<DictationStatus>('get_status');
+    });
+    return () => {
+      for (const unlistener of unlisteners) void unlistener.then((unlisten) => unlisten());
+    };
+  });
+</script>
+
+<main>
+  <StatusOrb {status} />
+  <kbd>{shortcut}</kbd>
+  <p class="message" role="status">{message}</p>
+  {#if status.kind === 'needsModel'}
+    <button type="button" onclick={() => invoke('download_model')}>Download speech model (485 MB)</button>
+  {:else if status.kind === 'downloading'}
+    <progress value={status.progress} aria-label="Download progress"></progress>
+  {/if}
+  {#if 'error' in status && status.error}
+    <p class="error" role="alert">{status.error}</p>
+  {/if}
+  <section aria-label="Transcripts">
+    <TranscriptList {transcripts} onCopy={(text) => invoke('copy_text', { text })} />
+  </section>
+</main>
+
+<style>
+  main {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    align-items: center;
+    height: 100vh;
+    padding: 16px;
+    user-select: none;
+  }
+
+  kbd {
+    padding: 4px 10px;
+    font: inherit;
+    font-weight: 600;
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-bottom-width: 2px;
+    border-radius: 6px;
+  }
+
+  .message,
+  .error {
+    max-width: 320px;
+    margin: 0;
+    line-height: 1.5;
+    text-align: center;
+  }
+
+  .message {
+    color: var(--text-muted);
+  }
+
+  .error {
+    color: var(--error);
+  }
+
+  button {
+    padding: 8px 14px;
+    font: inherit;
+    color: #fff;
+    cursor: pointer;
+    background-color: var(--accent);
+    border: none;
+    border-radius: 8px;
+  }
+
+  progress {
+    width: 240px;
+    accent-color: var(--accent);
+  }
+
+  section {
+    flex: 1;
+    align-self: stretch;
+    min-height: 0;
+    overflow-y: auto;
+  }
+</style>

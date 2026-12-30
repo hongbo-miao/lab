@@ -1,0 +1,12 @@
+use serde::Serialize;
+
+#[derive(Clone, Debug, Serialize)]
+#[serde(rename_all = "camelCase", tag = "kind")]
+pub enum DictationStatus {
+    NeedsModel { error: Option<String> },
+    Downloading { progress: f64 },
+    Loading,
+    Ready { error: Option<String> },
+    Recording { level: f32 },
+    Transcribing,
+}

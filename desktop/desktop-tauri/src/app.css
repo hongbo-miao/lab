@@ -1,0 +1,24 @@
+:root {
+  font-family: system-ui, sans-serif;
+  font-size: 14px;
+  color: var(--text);
+  color-scheme: light dark;
+  background-color: var(--background);
+
+  --background: light-dark(#f7f7f8, #161618);
+  --surface: light-dark(#fff, #212124);
+  --border: light-dark(#e3e3e6, #35353a);
+  --text: light-dark(#1b1b1f, #f0f0f2);
+  --text-muted: light-dark(#65656d, #a0a0a8);
+  --accent: #4f46e5;
+  --recording: #dc2626;
+  --error: light-dark(#b3261e, #ff8a80);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}

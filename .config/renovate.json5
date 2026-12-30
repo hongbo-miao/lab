@@ -503,6 +503,21 @@
         'stylelint-order',
       ],
     },
+    // Group Tauri-related packages
+    {
+      groupName: 'tauri-related packages',
+      matchPackageNames: [
+        '@tauri-apps/api',
+        '@tauri-apps/cli',
+        'tauri',
+        'tauri-build',
+        'tauri-plugin-clipboard-manager',
+        'tauri-plugin-global-shortcut',
+      ],
+      separateMinorPatch: false,
+      additionalBranchPrefix: '',
+      semanticCommitScope: 'deps',
+    },
     // Group Temporal-related packages
     {
       groupName: 'temporal-related packages',

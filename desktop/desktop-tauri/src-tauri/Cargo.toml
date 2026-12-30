@@ -1,0 +1,22 @@
+[package]
+name = "desktop-tauri"
+version = "1.0.0"
+edition = "2024"
+
+[build-dependencies]
+tauri-build = { version = "=2.8.1", features = [] }
+
+[dependencies]
+anyhow = "=1.0.105"
+cpal = "=0.18.2"
+rubato = "=5.2.0"
+serde = { version = "=1.0.230", features = ["derive"] }
+sha2 = "=0.11.3"
+tauri = { version = "=2.13.1", features = ["tray-icon"] }
+tauri-plugin-clipboard-manager = "=2.5.0"
+tauri-plugin-global-shortcut = "=2.4.1"
+transcribe-cpp = "=0.6.0"
+ureq = { version = "=3.6.1", features = ["platform-verifier"] }
+
+[dev-dependencies]
+tempfile = "=3.27.0"

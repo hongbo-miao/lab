@@ -87,6 +87,7 @@ ignore: |
   api/api-node/.stryker-tmp/**/*
   api/api-node/reports/**/*
   desktop/desktop-qt/CMakeLists.txt.user
+  desktop/desktop-tauri/src-tauri/gen/schemas/**/*
   embedded-system/hardware-in-the-loop/national-instruments/veristand/VeriStandZeroMQBridge/VeriStandZeroMQBridge/bin/**/*
   embedded-system/hardware-in-the-loop/national-instruments/veristand/VeriStandZeroMQBridge/VeriStandZeroMQBridge/obj/**/*
   embedded-system/hardware-in-the-loop/national-instruments/veristand/VeriStandZeroMQBridge/packages/**/*
