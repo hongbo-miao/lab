@@ -29,3 +29,7 @@ candle-transformers = { version = "=0.11.1", features = ["metal"] }
 
 [dev-dependencies]
 tempfile = "=3.27.0"
+
+# Its half-precision ARM code only builds with optimization on
+[profile.dev.package.gemm-f16]
+opt-level = 1
