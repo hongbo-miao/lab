@@ -27,17 +27,11 @@ pub mod transcription {
     }
 }
 
-pub mod webrtc_vad {
+pub mod silero_vad {
+    pub mod services {
+        pub mod silero_vad_processor;
+    }
     pub mod types {
         pub mod speech_segment;
-        pub mod webrtc_vad_process_result;
-    }
-
-    pub mod states {
-        pub mod speech_state;
-    }
-
-    pub mod services {
-        pub mod webrtc_vad_processor;
     }
 }

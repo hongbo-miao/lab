@@ -82,6 +82,7 @@ dependencies = [
  "flacenc",
  "futures-util",
  "reqwest",
+ "rustvani-vad",
  "serde",
  "serde_json",
  "serde_with",
@@ -89,7 +90,7 @@ dependencies = [
  "tracing",
  "tracing-subscriber",
  "uuid",
- "webrtc-vad",
+ "zuoer",
 ]
 
 [[package]]
@@ -769,6 +770,12 @@ name = "httparse"
 version = "1.10.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "6dbf3de79e51f3d586ab4cb9d5c3e2c14aa28ed23d180cf89b4df0454a69cc87"
+
+[[package]]
+name = "humantime"
+version = "2.4.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "15cdd26707701c53297e2fa6afb323d55fbc1d0810c3aec078ae3ef0424c3c15"
 
 [[package]]
 name = "hyper"
@@ -1754,6 +1761,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "rustvani-vad"
+version = "0.1.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "2cc210439bd4e6a512ea0bdd78e24cdcb69af13dfadc71fe7f07ad96e955303c"
+dependencies = [
+ "log",
+]
+
+[[package]]
 name = "rustversion"
 version = "1.0.23"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -2570,15 +2586,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "webrtc-vad"
-version = "0.4.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "39a1e40fd6ca90be95459152a2537f2ba4286ee1b13073f7ebcaa74fc94e3008"
-dependencies = [
- "cc",
-]
-
-[[package]]
 name = "windows-core"
 version = "0.62.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -2874,3 +2881,13 @@ name = "zmij"
 version = "1.0.23"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "29666d0abbfad1e3dc4dcf6144730dd3a3ab225bbbdac83319345b1b44ccfc1b"
+
+[[package]]
+name = "zuoer"
+version = "0.3.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "46daf7f4547c00709c566e8662b3b1282ca35915792dfc88e904e1357a261c22"
+dependencies = [
+ "humantime",
+ "thiserror",
+]

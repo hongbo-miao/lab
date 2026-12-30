@@ -20,13 +20,10 @@ pub struct AppConfig {
     pub server_sent_event_keep_alive_interval_s: u16,
     pub webtransport_certificate_path: String,
     pub webtransport_private_key_path: String,
-    pub webrtc_vad_sample_rate_number: u32,
-    pub webrtc_vad_frame_duration_ms: u32,
-    pub webrtc_vad_mode: String,
-    pub webrtc_vad_debounce_frame_number: usize,
-    pub webrtc_vad_min_speech_duration_ms: u32,
-    pub webrtc_vad_min_silence_duration_ms: u32,
-    pub webrtc_vad_padding_duration_ms: u32,
+    pub silero_vad_min_silence_duration_ms: u64,
+    pub silero_vad_min_speech_duration_ms: u64,
+    pub silero_vad_padding_duration_ms: u64,
+    pub silero_vad_speech_threshold: f32,
 }
 
 impl AppConfig {
@@ -109,32 +106,22 @@ impl AppConfig {
                 .context("WEBTRANSPORT_CERTIFICATE_PATH must be set")?,
             webtransport_private_key_path: std::env::var("WEBTRANSPORT_PRIVATE_KEY_PATH")
                 .context("WEBTRANSPORT_PRIVATE_KEY_PATH must be set")?,
-            webrtc_vad_min_silence_duration_ms: std::env::var("WEBRTC_VAD_MIN_SILENCE_DURATION_MS")
-                .context("WEBRTC_VAD_MIN_SILENCE_DURATION_MS must be set")?
+            silero_vad_min_silence_duration_ms: std::env::var("SILERO_VAD_MIN_SILENCE_DURATION_MS")
+                .context("SILERO_VAD_MIN_SILENCE_DURATION_MS must be set")?
                 .parse()
-                .context("WEBRTC_VAD_MIN_SILENCE_DURATION_MS must be a valid positive integer")?,
-            webrtc_vad_min_speech_duration_ms: std::env::var("WEBRTC_VAD_MIN_SPEECH_DURATION_MS")
-                .context("WEBRTC_VAD_MIN_SPEECH_DURATION_MS must be set")?
+                .context("SILERO_VAD_MIN_SILENCE_DURATION_MS must be a valid positive integer")?,
+            silero_vad_min_speech_duration_ms: std::env::var("SILERO_VAD_MIN_SPEECH_DURATION_MS")
+                .context("SILERO_VAD_MIN_SPEECH_DURATION_MS must be set")?
                 .parse()
-                .context("WEBRTC_VAD_MIN_SPEECH_DURATION_MS must be a valid positive integer")?,
-            webrtc_vad_padding_duration_ms: std::env::var("WEBRTC_VAD_PADDING_DURATION_MS")
-                .context("WEBRTC_VAD_PADDING_DURATION_MS must be set")?
+                .context("SILERO_VAD_MIN_SPEECH_DURATION_MS must be a valid positive integer")?,
+            silero_vad_padding_duration_ms: std::env::var("SILERO_VAD_PADDING_DURATION_MS")
+                .context("SILERO_VAD_PADDING_DURATION_MS must be set")?
                 .parse()
-                .context("WEBRTC_VAD_PADDING_DURATION_MS must be a valid positive integer")?,
-            webrtc_vad_frame_duration_ms: std::env::var("WEBRTC_VAD_FRAME_DURATION_MS")
-                .context("WEBRTC_VAD_FRAME_DURATION_MS must be set")?
+                .context("SILERO_VAD_PADDING_DURATION_MS must be a valid positive integer")?,
+            silero_vad_speech_threshold: std::env::var("SILERO_VAD_SPEECH_THRESHOLD")
+                .context("SILERO_VAD_SPEECH_THRESHOLD must be set")?
                 .parse()
-                .context("WEBRTC_VAD_FRAME_DURATION_MS must be a valid positive integer")?,
-            webrtc_vad_sample_rate_number: std::env::var("WEBRTC_VAD_SAMPLE_RATE_NUMBER")
-                .context("WEBRTC_VAD_SAMPLE_RATE_NUMBER must be set")?
-                .parse()
-                .context("WEBRTC_VAD_SAMPLE_RATE_NUMBER must be a valid positive integer")?,
-            webrtc_vad_mode: std::env::var("WEBRTC_VAD_MODE")
-                .context("WEBRTC_VAD_MODE must be set")?,
-            webrtc_vad_debounce_frame_number: std::env::var("WEBRTC_VAD_DEBOUNCE_FRAME_NUMBER")
-                .context("WEBRTC_VAD_DEBOUNCE_FRAME_NUMBER must be set")?
-                .parse()
-                .context("WEBRTC_VAD_DEBOUNCE_FRAME_NUMBER must be a valid positive integer")?,
+                .context("SILERO_VAD_SPEECH_THRESHOLD must be a valid number")?,
         };
         Ok(app_config)
     }
