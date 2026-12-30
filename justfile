@@ -298,7 +298,6 @@ lint-rust-rustfmt:
     cd agent/real-time-ai-agent/agent && just lint-rust-rustfmt
     cd api/api-rust && just lint-rust-rustfmt
     cd api/foreign-function-interface/ffi-rust-calculator && just lint-rust-rustfmt
-    cd desktop/desktop-tauri && just lint-rust-rustfmt
     cd embedded-system/embassy-stm32 && just lint-rust-rustfmt
     cd multimodal-data-platform/data-orchestration/argo-workflows/cycle-counter && just lint-rust-rustfmt
     cd multimodal-data-platform/data-orchestration/temporal/api-server && just lint-rust-rustfmt
@@ -329,13 +328,13 @@ lint-rust-rustfmt:
     cd system-tool/bazel && just lint-rust-rustfmt
     cd system-tool/windows/calculator && just lint-rust-rustfmt
     cd voice-ai/inverse-text-normalization/hm-text-processing-rs && just lint-rust-rustfmt
+    cd voice-ai/voice-dictation && just lint-rust-rustfmt
     cd web/server && just lint-rust-rustfmt
 
 lint-rust-rustfmt-fix:
     cd agent/model-context-protocol && just lint-rust-rustfmt-fix
     cd api/api-rust && just lint-rust-rustfmt-fix
     cd api/foreign-function-interface/ffi-rust-calculator && just lint-rust-rustfmt-fix
-    cd desktop/desktop-tauri && just lint-rust-rustfmt-fix
     cd embedded-system/embassy-stm32 && just lint-rust-rustfmt-fix
     cd multimodal-data-platform/data-orchestration/argo-workflows/cycle-counter && just lint-rust-rustfmt-fix
     cd multimodal-data-platform/data-processing/convert-robot-data-to-lance/recording-lance && just lint-rust-rustfmt-fix
@@ -363,13 +362,13 @@ lint-rust-rustfmt-fix:
     cd network/wireless/software-defined-radio/radio-streamer && just lint-rust-rustfmt-fix
     cd system-tool/windows/calculator && just lint-rust-rustfmt-fix
     cd voice-ai/inverse-text-normalization/hm-text-processing-rs && just lint-rust-rustfmt-fix
+    cd voice-ai/voice-dictation && just lint-rust-rustfmt-fix
     cd web/server && just lint-rust-rustfmt-fix
 
 lint-rust-clippy:
     cd agent/model-context-protocol && just lint-rust-clippy
     cd api/api-rust && just lint-rust-clippy
     cd api/foreign-function-interface/ffi-rust-calculator && just lint-rust-clippy
-    cd desktop/desktop-tauri && just lint-rust-clippy
     cd embedded-system/embassy-stm32 && just lint-rust-clippy
     cd multimodal-data-platform/data-orchestration/argo-workflows/cycle-counter && just lint-rust-clippy
     cd multimodal-data-platform/data-processing/convert-robot-data-to-lance/recording-lance && just lint-rust-clippy
@@ -397,13 +396,13 @@ lint-rust-clippy:
     cd network/wireless/software-defined-radio/radio-streamer && just lint-rust-clippy
     cd system-tool/windows/calculator && just lint-rust-clippy
     cd voice-ai/inverse-text-normalization/hm-text-processing-rs && just lint-rust-clippy
+    cd voice-ai/voice-dictation && just lint-rust-clippy
     cd web/server && just lint-rust-clippy
 
 lint-rust-clippy-fix:
     cd agent/model-context-protocol && just lint-rust-clippy-fix
     cd api/api-rust && just lint-rust-clippy-fix
     cd api/foreign-function-interface/ffi-rust-calculator && just lint-rust-clippy-fix
-    cd desktop/desktop-tauri && just lint-rust-clippy-fix
     cd embedded-system/embassy-stm32 && just lint-rust-clippy-fix
     cd multimodal-data-platform/data-orchestration/argo-workflows/cycle-counter && just lint-rust-clippy-fix
     cd multimodal-data-platform/data-processing/convert-robot-data-to-lance/recording-lance && just lint-rust-clippy-fix
@@ -431,6 +430,7 @@ lint-rust-clippy-fix:
     cd network/wireless/software-defined-radio/radio-streamer && just lint-rust-clippy-fix
     cd system-tool/windows/calculator && just lint-rust-clippy-fix
     cd voice-ai/inverse-text-normalization/hm-text-processing-rs && just lint-rust-clippy-fix
+    cd voice-ai/voice-dictation && just lint-rust-clippy-fix
     cd web/server && just lint-rust-clippy-fix
 
 lint-scala:
@@ -776,9 +776,9 @@ static-type-check-python:
 
 static-type-check-typescript:
     cd api/api-node && just static-type-check-typescript
-    cd desktop/desktop-tauri && just static-type-check-typescript
     cd ethereum && just static-type-check-typescript
     cd mobile/mobile-react-native && just static-type-check-typescript
     cd multimodal-data-platform/data-visualization/grafana/panel-plugin && just static-type-check-typescript
+    cd voice-ai/voice-dictation && just static-type-check-typescript
     cd web/app && just static-type-check-typescript
     cd web/playwright && just static-type-check-typescript

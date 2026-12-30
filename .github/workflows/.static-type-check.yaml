@@ -88,9 +88,6 @@ name: . Static Type Check
       api-node:
         required: true
         type: boolean
-      desktop-tauri:
-        required: true
-        type: boolean
       ethereum:
         required: true
         type: boolean
@@ -101,6 +98,9 @@ name: . Static Type Check
         required: true
         type: boolean
       mobile-react-native:
+        required: true
+        type: boolean
+      voice-dictation:
         required: true
         type: boolean
       web-app:
@@ -841,24 +841,6 @@ jobs:
         run: |
           pnpm run static-type-check-typescript
 
-  static-type-check-typescript-desktop-tauri:
-    name: TypeScript (desktop-tauri)
-    if: ${{ inputs.workflow || inputs.desktop-tauri }}
-    runs-on: ubuntu-26.04-arm
-    timeout-minutes: 30
-    steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Set up pnpm
-        uses: pnpm/setup@731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1 # v3.2.0
-        with:
-          working-directory: desktop/desktop-tauri
-          require-lockfile: true
-      - name: Static type check TypeScript
-        working-directory: desktop/desktop-tauri
-        run: |
-          pnpm run static-type-check-typescript
-
   static-type-check-typescript-ethereum:
     name: TypeScript (ethereum)
     if: ${{ inputs.workflow || inputs.ethereum }}
@@ -910,6 +892,24 @@ jobs:
           require-lockfile: true
       - name: Static type check TypeScript
         working-directory: mobile/mobile-react-native
+        run: |
+          pnpm run static-type-check-typescript
+
+  static-type-check-typescript-voice-dictation:
+    name: TypeScript (voice-dictation)
+    if: ${{ inputs.workflow || inputs.voice-dictation }}
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Set up pnpm
+        uses: pnpm/setup@731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1 # v3.2.0
+        with:
+          working-directory: voice-ai/voice-dictation
+          require-lockfile: true
+      - name: Static type check TypeScript
+        working-directory: voice-ai/voice-dictation
         run: |
           pnpm run static-type-check-typescript
 

@@ -62,8 +62,6 @@ jobs:
               - '.github/workflows/.test-data-transport.yaml'
             workflow-test-data-visualization:
               - '.github/workflows/.test-data-visualization.yaml'
-            workflow-test-desktop:
-              - '.github/workflows/.test-desktop.yaml'
             workflow-test-docker-image:
               - '.github/workflows/.build-docker-image.yaml'
               - '.github/workflows/.test-docker-image.yaml'
@@ -464,10 +462,6 @@ jobs:
               - 'multimodal-data-platform/data-storage/delta-lake/write-to-delta-lake/**'
             dense-transformer:
               - 'large-language-model/architecture/dense-transformer/**'
-            desktop-tauri:
-              - 'desktop/desktop-tauri/**'
-              - '.oxfmtrc.json'
-              - '.config/oxlint.config.ts'
             dinov3:
               - 'computer-vision/vision-transformer/dinov3/**'
             direct-preference-optimization-low-rank-adaptation:
@@ -983,6 +977,10 @@ jobs:
               - 'physical-ai/vision-language-action-model/vision-language-action/infer/**'
             vision-language-action-train:
               - 'physical-ai/vision-language-action-model/vision-language-action/train/**'
+            voice-dictation:
+              - 'voice-ai/voice-dictation/**'
+              - '.oxfmtrc.json'
+              - '.config/oxlint.config.ts'
             web-app:
               - 'web/app/**'
               - '.oxfmtrc.json'
@@ -1006,7 +1004,6 @@ jobs:
               - 'multimodal-data-platform/data-visualization/iads/iads-rtstation/zeromq-iads-bridge/**'
     outputs:
       # Workflows
-      desktop-tauri: ${{ steps.filter.outputs.desktop-tauri }}
       workflow-lint: ${{ steps.filter.outputs.workflow-lint }}
       workflow-static-type-check: ${{ steps.filter.outputs.workflow-static-type-check }}
       workflow-test-aerospace: ${{ steps.filter.outputs.workflow-test-aerospace }}
@@ -1022,7 +1019,6 @@ jobs:
       workflow-test-data-transformation: ${{ steps.filter.outputs.workflow-test-data-transformation }}
       workflow-test-data-transport: ${{ steps.filter.outputs.workflow-test-data-transport }}
       workflow-test-data-visualization: ${{ steps.filter.outputs.workflow-test-data-visualization }}
-      workflow-test-desktop: ${{ steps.filter.outputs.workflow-test-desktop }}
       workflow-test-docker-image: ${{ steps.filter.outputs.workflow-test-docker-image }}
       workflow-test-embedded-system: ${{ steps.filter.outputs.workflow-test-embedded-system }}
       workflow-test-large-language-model: ${{ steps.filter.outputs.workflow-test-large-language-model }}
@@ -1387,6 +1383,7 @@ jobs:
       vision-based-driving: ${{ steps.filter.outputs.vision-based-driving }}
       vision-language-action-infer: ${{ steps.filter.outputs.vision-language-action-infer }}
       vision-language-action-train: ${{ steps.filter.outputs.vision-language-action-train }}
+      voice-dictation: ${{ steps.filter.outputs.voice-dictation }}
       web-app: ${{ steps.filter.outputs.web-app }}
       web-playwright: ${{ steps.filter.outputs.web-playwright }}
       web-server: ${{ steps.filter.outputs.web-server }}
@@ -1445,7 +1442,6 @@ jobs:
       argo-workflows-cycle-counter: ${{ needs.detect-changes.outputs.argo-workflows-cycle-counter == 'true' }}
       bazel: ${{ needs.detect-changes.outputs.bazel == 'true' }}
       camera-radar-lidar-fusion: ${{ needs.detect-changes.outputs.camera-radar-lidar-fusion == 'true' }}
-      desktop-tauri: ${{ needs.detect-changes.outputs.desktop-tauri == 'true' }}
       embassy-stm32: ${{ needs.detect-changes.outputs.embassy-stm32 == 'true' }}
       ethereum: ${{ needs.detect-changes.outputs.ethereum == 'true' }}
       ffi-rust-calculator: ${{ needs.detect-changes.outputs.ffi-rust-calculator == 'true' }}
@@ -1477,6 +1473,7 @@ jobs:
       temporal-api-server: ${{ needs.detect-changes.outputs.temporal-api-server == 'true' }}
       udp-receiver: ${{ needs.detect-changes.outputs.udp-receiver == 'true' }}
       udp-sender: ${{ needs.detect-changes.outputs.udp-sender == 'true' }}
+      voice-dictation: ${{ needs.detect-changes.outputs.voice-dictation == 'true' }}
       web-app: ${{ needs.detect-changes.outputs.web-app == 'true' }}
       web-playwright: ${{ needs.detect-changes.outputs.web-playwright == 'true' }}
       web-server: ${{ needs.detect-changes.outputs.web-server == 'true' }}
@@ -1519,11 +1516,11 @@ jobs:
       opentofu-production-zitadel: ${{ needs.detect-changes.outputs.opentofu-production-zitadel == 'true' }}
       # Applications
       api-node: ${{ needs.detect-changes.outputs.api-node == 'true' }}
-      desktop-tauri: ${{ needs.detect-changes.outputs.desktop-tauri == 'true' }}
       ethereum: ${{ needs.detect-changes.outputs.ethereum == 'true' }}
       grafana-panel-plugin: ${{ needs.detect-changes.outputs.grafana-panel-plugin == 'true' }}
       mobile-android: ${{ needs.detect-changes.outputs.mobile-android == 'true' }}
       mobile-react-native: ${{ needs.detect-changes.outputs.mobile-react-native == 'true' }}
+      voice-dictation: ${{ needs.detect-changes.outputs.voice-dictation == 'true' }}
       web-app: ${{ needs.detect-changes.outputs.web-app == 'true' }}
       web-playwright: ${{ needs.detect-changes.outputs.web-playwright == 'true' }}
 
@@ -1723,18 +1720,6 @@ jobs:
       mobile-android: ${{ needs.detect-changes.outputs.mobile-android == 'true' }}
       mobile-ios: ${{ needs.detect-changes.outputs.mobile-ios == 'true' }}
       mobile-react-native: ${{ needs.detect-changes.outputs.mobile-react-native == 'true' }}
-
-  test-desktop:
-    name: Test Desktop
-    uses: ./.github/workflows/.test-desktop.yaml
-    secrets:
-      CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
-    needs: detect-changes
-    with:
-      # Workflows
-      workflow: ${{ needs.detect-changes.outputs.workflow-test-desktop == 'true' }}
-      # Applications
-      desktop-tauri: ${{ needs.detect-changes.outputs.desktop-tauri == 'true' }}
 
   test-web:
     name: Test Web
@@ -2125,6 +2110,7 @@ jobs:
       rnnoise-vad: ${{ needs.detect-changes.outputs.rnnoise-vad == 'true' }}
       streaming-sortformer-diarizer: ${{ needs.detect-changes.outputs.streaming-sortformer-diarizer == 'true' }}
       torchaudio-squim: ${{ needs.detect-changes.outputs.torchaudio-squim == 'true' }}
+      voice-dictation: ${{ needs.detect-changes.outputs.voice-dictation == 'true' }}
       webrtc-vad: ${{ needs.detect-changes.outputs.webrtc-vad == 'true' }}
 
   test-computer-vision:
@@ -2309,7 +2295,6 @@ jobs:
       - lock-opentofu
       - plan-opentofu
       - test-mobile
-      - test-desktop
       - test-web
       - test-api
       - test-data-orchestration
