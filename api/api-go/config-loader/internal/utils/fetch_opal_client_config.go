@@ -3,7 +3,6 @@ package utils
 import (
 	"context"
 	"encoding/json"
-	sq "github.com/Masterminds/squirrel"
 	"github.com/jackc/pgx/v5/pgxpool"
 	"github.com/rs/zerolog/log"
 )
@@ -34,23 +33,8 @@ type OPALClient struct {
 func FetchOPALClientConfig(pg *pgxpool.Pool, opalClientID string) (*OPALClientConfig, error) {
 	log.Info().Str("opalClientID", opalClientID).Msg("FetchOPALClientConfig")
 
-	psql := sq.StatementBuilder.PlaceholderFormat(sq.Dollar)
-	sql, args, err := psql.
-		Select("config").
-		From("opal_client").
-		Where("id = ?", opalClientID).
-		ToSql()
-	if err != nil {
-		log.Error().
-			Err(err).
-			Str("sql", sql).
-			Interface("args", args).
-			Msg("ToSql")
-		return nil, err
-	}
-
 	opalClient := new(OPALClient)
-	err = pg.QueryRow(context.Background(), sql, args...).Scan(&opalClient.Config)
+	err := pg.QueryRow(context.Background(), "SELECT config FROM opal_client WHERE id = $1", opalClientID).Scan(&opalClient.Config)
 	if err != nil {
 		log.Error().Err(err).Msg("pg.QueryRow")
 		return nil, err
