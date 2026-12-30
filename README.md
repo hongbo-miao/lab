@@ -38,7 +38,7 @@ Some experiments go beyond what's practical in production. Take what works for y
 > [!NOTE]
 > The diagram may take a moment to load.
 
-![Architecture](https://github.com/user-attachments/assets/894aa97a-8fd5-4fa2-a7a9-4fa24eef5381)
+![Architecture](https://github.com/user-attachments/assets/2e1609d5-45af-42ca-8c0b-5ff040ca7796)
 
 # 🐚 tech stack
 
@@ -641,7 +641,6 @@ Some experiments go beyond what's practical in production. Take what works for y
   - **Silero VAD** - Pre-trained LSTM-based deep neural network voice activity detector providing high accuracy and robustness across noisy conditions
   - **TEN VAD** - Lightweight streaming neural VAD optimized for high precision and extremely low latency in real-time conversational systems
 - Speaker Diarization
-  - **Diart** - Real-time speaker diarization
   - **Streaming Sortformer Diarizer 4spk** - Real-time speaker diarization model for up to 4 speakers using a streaming Transformer-based architecture
 - Audio Signal Analysis
   - **Librosa** - Audio signal analysis
