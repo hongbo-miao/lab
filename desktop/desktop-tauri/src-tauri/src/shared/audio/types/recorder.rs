@@ -13,6 +13,7 @@ const LEVELS_PER_SECOND: usize = 20;
 pub struct Recording {
     pub samples: Vec<f32>,
     pub sample_rate: u32,
+    pub interruption: Option<String>,
 }
 
 pub struct Recorder {
@@ -98,13 +99,25 @@ impl Recorder {
         get_level(&samples[samples.len().saturating_sub(count)..])
     }
 
+    pub fn sample_rate(&self) -> u32 {
+        self.sample_rate
+    }
+
+    pub fn read(&self, start: usize, max_count: usize) -> Vec<f32> {
+        let samples = self.samples.lock().unwrap_or_else(PoisonError::into_inner);
+        let end = samples.len().min(start + max_count);
+        samples[start..end].to_vec()
+    }
+
     pub fn finish(self) -> Recording {
+        let interruption = self.get_interruption();
         drop(self.stream);
         let samples =
             std::mem::take(&mut *self.samples.lock().unwrap_or_else(PoisonError::into_inner));
         Recording {
             samples,
             sample_rate: self.sample_rate,
+            interruption,
         }
     }
 }

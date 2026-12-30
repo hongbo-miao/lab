@@ -1,5 +1,6 @@
 pub mod audio {
     pub mod types {
+        pub mod live_resampler;
         pub mod recorder;
     }
     pub mod utils {
@@ -15,6 +16,7 @@ pub mod dictation {
         pub mod dictation_transcript;
     }
     pub mod utils {
+        pub mod record;
         pub mod run_dictation;
         pub mod set_status;
         pub mod transcribe;

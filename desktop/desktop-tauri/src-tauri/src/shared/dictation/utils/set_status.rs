@@ -8,7 +8,7 @@ use crate::shared::tray::constants::tray_id::TRAY_ID;
 pub fn set_status(app: &AppHandle, status: DictationStatus) {
     let title = match status {
         DictationStatus::Recording { .. } => Some("Listening"),
-        DictationStatus::Transcribing => Some("Writing"),
+        DictationStatus::Transcribing { .. } => Some("Writing"),
         _ => None,
     };
     if let Some(tray) = app.tray_by_id(TRAY_ID) {
