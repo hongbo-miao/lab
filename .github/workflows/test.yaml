@@ -557,8 +557,6 @@ jobs:
               - 'evaluation/hm-deepeval/**'
             hm-deepspeed:
               - 'pre-training/training-optimization/hm-deepspeed/**'
-            hm-diart:
-              - 'voice-ai/speaker-diarization/hm-diart/**'
             hm-docling:
               - 'multimodal-data-platform/data-extraction/hm-docling/**'
             hm-faster-whisper:
@@ -1180,7 +1178,6 @@ jobs:
       hm-dbos: ${{ steps.filter.outputs.hm-dbos }}
       hm-deepeval: ${{ steps.filter.outputs.hm-deepeval }}
       hm-deepspeed: ${{ steps.filter.outputs.hm-deepspeed }}
-      hm-diart: ${{ steps.filter.outputs.hm-diart }}
       hm-docling: ${{ steps.filter.outputs.hm-docling }}
       hm-faster-whisper: ${{ steps.filter.outputs.hm-faster-whisper }}
       hm-firecrawl: ${{ steps.filter.outputs.hm-firecrawl }}
@@ -2095,7 +2092,6 @@ jobs:
       workflow: ${{ needs.detect-changes.outputs.workflow-test-voice-ai == 'true' }}
       # Applications
       fine-tune-whisper: ${{ needs.detect-changes.outputs.fine-tune-whisper == 'true' }}
-      hm-diart: ${{ needs.detect-changes.outputs.hm-diart == 'true' }}
       hm-faster-whisper: ${{ needs.detect-changes.outputs.hm-faster-whisper == 'true' }}
       hm-jiwer: ${{ needs.detect-changes.outputs.hm-jiwer == 'true' }}
       hm-librosa: ${{ needs.detect-changes.outputs.hm-librosa == 'true' }}

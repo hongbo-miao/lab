@@ -771,7 +771,6 @@ static-type-check-python:
     uv run poe static-type-check-python --project=voice-ai/automatic-speech-recognition-inference/hm-whisperx
     uv run poe static-type-check-python --project=voice-ai/automatic-speech-recognition-inference/nvidia-nemo
     uv run poe static-type-check-python --project=voice-ai/automatic-speech-recognition-inference/qwen3-asr
-    uv run poe static-type-check-python --project=voice-ai/speaker-diarization/hm-diart
     uv run poe static-type-check-python --project=voice-ai/speaker-diarization/streaming-sortformer-diarizer
     uv run poe static-type-check-python --project=voice-ai/speech-quality-assessment/torchaudio-squim
     uv run poe static-type-check-python --project=voice-ai/voice-activity-detection/hm-silero-vad
