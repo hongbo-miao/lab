@@ -9,7 +9,7 @@ metadata:
     # Traefik resolves services to pod endpoint IPs by default, which bypasses the
     # ClusterIP and therefore bypasses the Cilium global service entirely. Native LB
     # makes Traefik send traffic to the ClusterIP so cluster mesh can do the failover.
-    traefik.ingress.kubernetes.io/service.nativelb: "true"
+    traefik.io/service.nativelb: "true"
 spec:
   selector:
     app: echo-server

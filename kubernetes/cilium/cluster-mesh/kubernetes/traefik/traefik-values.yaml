@@ -14,7 +14,14 @@ ports:
     expose:
       default: false
 providers:
+  kubernetesGateway:
+    enabled: true
   kubernetesIngress:
-    enabled: true
-  kubernetesCRD:
-    enabled: true
+    enabled: false
+ingressClass:
+  enabled: false
+gateway:
+  listeners:
+    web:
+      namespacePolicy:
+        from: All
