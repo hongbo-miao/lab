@@ -18,6 +18,9 @@ name: . Test Agent
       hm-gepa:
         required: true
         type: boolean
+      hm-inspect-ai:
+        required: true
+        type: boolean
       hm-promptfoo:
         required: true
         type: boolean
@@ -413,6 +416,39 @@ jobs:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
           directory: agent/prompt-optimization/hm-gepa
+          flags: ${{ github.job }}
+
+  inspect-ai-test:
+    name: Inspect AI | Test
+    if: ${{ inputs.workflow || inputs.hm-inspect-ai }}
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Install uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: 0.14.0
+          enable-cache: false
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version-file: agent/evaluation/hm-inspect-ai/.python-version
+      - name: Install dependencies
+        working-directory: agent/evaluation/hm-inspect-ai
+        run: |
+          uv sync --locked --dev
+      - name: Test
+        working-directory: agent/evaluation/hm-inspect-ai
+        run: |
+          uv run --locked poe test-coverage
+      - name: Upload coverage to Codecov
+        uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
+        with:
+          token: ${{ secrets.CODECOV_TOKEN }}
+          slug: hongbo-miao/lab
+          directory: agent/evaluation/hm-inspect-ai
           flags: ${{ github.job }}
 
   promptfoo-test:

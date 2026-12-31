@@ -576,6 +576,8 @@ jobs:
               - 'machine-learning/configuration-management/hm-hydra-zen/**'
             hm-imagebind:
               - 'embedding/hm-imagebind/**'
+            hm-inspect-ai:
+              - 'agent/evaluation/hm-inspect-ai/**'
             hm-jax:
               - 'high-performance-computing/hm-jax/**'
             hm-jiwer:
@@ -1189,6 +1191,7 @@ jobs:
       hm-gliner: ${{ steps.filter.outputs.hm-gliner }}
       hm-hydra-zen: ${{ steps.filter.outputs.hm-hydra-zen }}
       hm-imagebind: ${{ steps.filter.outputs.hm-imagebind }}
+      hm-inspect-ai: ${{ steps.filter.outputs.hm-inspect-ai }}
       hm-jax: ${{ steps.filter.outputs.hm-jax }}
       hm-jiwer: ${{ steps.filter.outputs.hm-jiwer }}
       hm-kafka-iot-kafka-connect: ${{ steps.filter.outputs.hm-kafka-iot-kafka-connect }}
@@ -1990,6 +1993,7 @@ jobs:
       agentic-physical-ai-analytics: ${{ needs.detect-changes.outputs.agentic-physical-ai-analytics == 'true' }}
       agentic-reinforcement-learning: ${{ needs.detect-changes.outputs.agentic-reinforcement-learning == 'true' }}
       hm-gepa: ${{ needs.detect-changes.outputs.hm-gepa == 'true' }}
+      hm-inspect-ai: ${{ needs.detect-changes.outputs.hm-inspect-ai == 'true' }}
       hm-promptfoo: ${{ needs.detect-changes.outputs.hm-promptfoo == 'true' }}
       langgraph-chat-pdf: ${{ needs.detect-changes.outputs.langgraph-chat-pdf == 'true' }}
       llama-index-chat-pdf: ${{ needs.detect-changes.outputs.llama-index-chat-pdf == 'true' }}
