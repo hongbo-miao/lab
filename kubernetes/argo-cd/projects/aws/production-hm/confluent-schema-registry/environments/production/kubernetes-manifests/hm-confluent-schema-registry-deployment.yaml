@@ -21,28 +21,9 @@ spec:
         seccompProfile:
           type: RuntimeDefault
       serviceAccountName: hm-confluent-schema-registry-service-account
-      initContainers:
-        - name: download-jars
-          image: docker.io/curlimages/curl:8.21.0
-          securityContext:
-            runAsNonRoot: true
-            runAsUser: 101
-            runAsGroup: 102
-            allowPrivilegeEscalation: false
-            capabilities:
-              drop: ["ALL"]
-          command:
-            - /bin/sh
-            - -c
-            - |
-              # https://github.com/aws/aws-msk-iam-auth/releases
-              curl --silent --fail --show-error --location --output /jars/aws-msk-iam-auth.jar https://github.com/aws/aws-msk-iam-auth/releases/download/v2.2.0/aws-msk-iam-auth-2.2.0-all.jar
-          volumeMounts:
-            - name: jars
-              mountPath: /jars
       containers:
         - name: confluent-schema-registry
-          image: docker.io/confluentinc/cp-schema-registry:8.4.1
+          image: ghcr.io/hongbo-miao/hm-confluent-schema-registry:c675337ef751d3bdd31beae3f7c241702bcdc044
           securityContext:
             runAsNonRoot: true
             runAsUser: 1000
@@ -83,33 +64,3 @@ spec:
                 configMapKeyRef:
                   name: hm-confluent-schema-registry-config-map
                   key: schema_registry_schema_compatibility_level
-            - name: SCHEMA_REGISTRY_KAFKASTORE_SECURITY_PROTOCOL
-              valueFrom:
-                configMapKeyRef:
-                  name: hm-confluent-schema-registry-config-map
-                  key: schema_registry_kafkastore_security_protocol
-            - name: SCHEMA_REGISTRY_KAFKASTORE_SASL_MECHANISM
-              valueFrom:
-                configMapKeyRef:
-                  name: hm-confluent-schema-registry-config-map
-                  key: schema_registry_kafkastore_sasl_mechanism
-            - name: SCHEMA_REGISTRY_KAFKASTORE_SASL_JAAS_CONFIG
-              valueFrom:
-                configMapKeyRef:
-                  name: hm-confluent-schema-registry-config-map
-                  key: schema_registry_kafkastore_sasl_jaas_config
-            - name: SCHEMA_REGISTRY_KAFKASTORE_SASL_CLIENT_CALLBACK_HANDLER_CLASS
-              valueFrom:
-                configMapKeyRef:
-                  name: hm-confluent-schema-registry-config-map
-                  key: schema_registry_kafkastore_sasl_client_callback_handler_class
-          volumeMounts:
-            - name: jars
-              mountPath: /usr/share/java/cp-base-new/aws-msk-iam-auth.jar
-              subPath: aws-msk-iam-auth.jar
-            - name: jars
-              mountPath: /usr/share/java/schema-registry/aws-msk-iam-auth.jar
-              subPath: aws-msk-iam-auth.jar
-      volumes:
-        - name: jars
-          emptyDir: {}
