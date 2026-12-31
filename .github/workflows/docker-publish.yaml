@@ -57,6 +57,10 @@ jobs:
               - '.github/workflows/.build-docker-image.yaml'
               - '.github/workflows/docker-publish.yaml'
               - 'kubernetes/alpine/**'
+            hm-confluent-schema-registry:
+              - '.github/workflows/.build-docker-image.yaml'
+              - '.github/workflows/docker-publish.yaml'
+              - 'kubernetes/argo-cd/projects/aws/production-hm/confluent-schema-registry/environments/production/image/**'
             hm-dash-parquet-visualizer:
               - 'multimodal-data-platform/data-visualization/dash/parquet-visualizer/**'
             hm-kafka-iot-kafka-connect:
@@ -129,6 +133,7 @@ jobs:
       api-python: ${{ steps.filter.outputs.api-python }}
       api-rust: ${{ steps.filter.outputs.api-rust }}
       hm-alpine: ${{ steps.filter.outputs.hm-alpine }}
+      hm-confluent-schema-registry: ${{ steps.filter.outputs.hm-confluent-schema-registry }}
       hm-dash-parquet-visualizer: ${{ steps.filter.outputs.hm-dash-parquet-visualizer }}
       hm-kafka-iot-kafka-connect: ${{ steps.filter.outputs.hm-kafka-iot-kafka-connect }}
       hm-kafka-logging-kafka-connect: ${{ steps.filter.outputs.hm-kafka-logging-kafka-connect }}
@@ -410,6 +415,20 @@ jobs:
       image: hm-kafka-opa-kafka-connect
       context: ./multimodal-data-platform/data-processing/kafka/kafka-connect-cluster/opa-kafka-connect
       file: ./multimodal-data-platform/data-processing/kafka/kafka-connect-cluster/opa-kafka-connect/Dockerfile
+      push: true
+
+  build-hm-confluent-schema-registry:
+    name: Build hm-confluent-schema-registry
+    needs: detect-changes
+    if: ${{ needs.detect-changes.outputs.hm-confluent-schema-registry == 'true' }}
+    permissions:
+      contents: read
+      packages: write
+    uses: ./.github/workflows/.build-docker-image.yaml
+    with:
+      image: hm-confluent-schema-registry
+      context: ./kubernetes/argo-cd/projects/aws/production-hm/confluent-schema-registry/environments/production/image
+      file: ./kubernetes/argo-cd/projects/aws/production-hm/confluent-schema-registry/environments/production/image/Dockerfile
       push: true
 
   build-hm-dash-parquet-visualizer:

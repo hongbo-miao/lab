@@ -17,6 +17,10 @@ name: . Build Docker Image
         required: true
         type: boolean
 
+env:
+  # Scheduled rebuilds only refresh latest, so a commit tag stays the same
+  TAG: ${{ github.event_name == 'push' && github.sha || 'latest' }}
+
 concurrency:
   group: build-docker-image-${{ inputs.image }}-${{ github.ref }}
   cancel-in-progress: true
@@ -55,7 +59,7 @@ jobs:
           push: ${{ inputs.push }}
           # Without provenance, each architecture is a tagged image that docker-prune.yaml keeps
           provenance: false
-          tags: ghcr.io/hongbo-miao/${{ inputs.image }}:latest-${{ matrix.architecture }}
+          tags: ghcr.io/hongbo-miao/${{ inputs.image }}:${{ env.TAG }}-${{ matrix.architecture }}
 
   publish:
     name: ${{ inputs.image }} | Publish
@@ -75,4 +79,4 @@ jobs:
         env:
           IMAGE: ghcr.io/hongbo-miao/${{ inputs.image }}
         run: |
-          docker buildx imagetools create --tag "$IMAGE:latest" "$IMAGE:latest-amd64" "$IMAGE:latest-arm64"
+          docker buildx imagetools create --tag "$IMAGE:latest" --tag "$IMAGE:$TAG" "$IMAGE:$TAG-amd64" "$IMAGE:$TAG-arm64"

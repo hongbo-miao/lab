@@ -542,6 +542,8 @@ jobs:
               - 'post-training/fine-tuning/hm-axolotl/**'
             hm-catboost:
               - 'machine-learning/ensemble-learning/boosting/hm-catboost/**'
+            hm-confluent-schema-registry:
+              - 'kubernetes/argo-cd/projects/aws/production-hm/confluent-schema-registry/environments/production/image/**'
             hm-crawl4ai:
               - 'multimodal-data-platform/data-crawling/hm-crawl4ai/**'
             hm-cuml:
@@ -1170,6 +1172,7 @@ jobs:
       hm-aws-parallelcluster: ${{ steps.filter.outputs.hm-aws-parallelcluster }}
       hm-axolotl: ${{ steps.filter.outputs.hm-axolotl }}
       hm-catboost: ${{ steps.filter.outputs.hm-catboost }}
+      hm-confluent-schema-registry: ${{ steps.filter.outputs.hm-confluent-schema-registry }}
       hm-crawl4ai: ${{ steps.filter.outputs.hm-crawl4ai }}
       hm-cuml: ${{ steps.filter.outputs.hm-cuml }}
       hm-cupy: ${{ steps.filter.outputs.hm-cupy }}
@@ -2264,6 +2267,7 @@ jobs:
       api-python: ${{ needs.detect-changes.outputs.api-python == 'true' }}
       api-rust: ${{ needs.detect-changes.outputs.api-rust == 'true' }}
       dash-parquet-visualizer: ${{ needs.detect-changes.outputs.dash-parquet-visualizer == 'true' }}
+      hm-confluent-schema-registry: ${{ needs.detect-changes.outputs.hm-confluent-schema-registry == 'true' }}
       hm-kafka-iot-kafka-connect: ${{ needs.detect-changes.outputs.hm-kafka-iot-kafka-connect == 'true' }}
       hm-kafka-logging-kafka-connect: ${{ needs.detect-changes.outputs.hm-kafka-logging-kafka-connect == 'true' }}
       hm-kafka-opa-kafka-connect: ${{ needs.detect-changes.outputs.hm-kafka-opa-kafka-connect == 'true' }}
