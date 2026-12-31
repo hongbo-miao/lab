@@ -35,6 +35,8 @@ class CollisionMonitorNode(Node):
         )
         if is_blocked != self._is_blocked:
             self.get_logger().info("Path blocked" if is_blocked else "Path clear")
+            if is_blocked:
+                self._command_publisher.publish(Twist())
         self._is_blocked = is_blocked
         self.publish_stop_zone()
 

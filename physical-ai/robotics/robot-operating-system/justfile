@@ -90,7 +90,7 @@ ros2-topic-health:
     ros2 topic hz /cmd_vel
 
 ros2-topic-publish:
-    ros2 topic pub -r 10 /cmd_vel geometry_msgs/msg/Twist "{linear: {x: 1.0, y: 0.0, z: 0.0}, angular: {x: 0.0,y: 0.0,z: 0.0}}"
+    ros2 topic pub -r 10 /cmd_vel_raw geometry_msgs/msg/Twist "{linear: {x: 1.0, y: 0.0, z: 0.0}, angular: {x: 0.0,y: 0.0,z: 0.0}}"
 
 ros2-bag-record:
     ros2 bag record /cmd_vel --output my_bag
