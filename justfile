@@ -38,13 +38,13 @@ rbenv-install-list-latest-stable-versions:
     rbenv install --list
 
 rbenv-install:
-    rbenv install 4.0.0
+    rbenv install
 
 rbenv-list-versions:
     rbenv versions
 
 rbenv-uninstall:
-    rbenv uninstall --force 4.0.0
+    rbenv uninstall --force xxx
 
 bundle-initialize:
     bundle init
