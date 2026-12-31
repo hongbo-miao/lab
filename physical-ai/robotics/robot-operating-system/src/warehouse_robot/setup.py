@@ -21,7 +21,6 @@ setup(
     extras_require={"test": ["pytest"]},
     entry_points={
         "console_scripts": [
-            "collision_monitor_node = warehouse_robot.collision_monitor_node:main",
             "delivery_node = warehouse_robot.delivery_node:main",
             "warehouse_simulator_node = warehouse_robot.warehouse_simulator_node:main",
         ],

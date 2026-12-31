@@ -23,7 +23,9 @@ echo "=================================================="
 
 echo "# Install colcon"
 # https://docs.ros.org/en/humble/Tutorials/Beginner-Client-Libraries/Colcon-Tutorial.html
-sudo apt-get install --yes python3-colcon-common-extensions
+sudo apt-get install --yes python3-colcon-common-extensions python3-pip
+# Rust support, needs Rust from https://rustup.rs
+pip3 install --break-system-packages colcon-cargo colcon-ros-cargo
 echo "source /usr/share/colcon_argcomplete/hook/colcon-argcomplete.bash" >> ~/.bashrc
 echo "=================================================="
 

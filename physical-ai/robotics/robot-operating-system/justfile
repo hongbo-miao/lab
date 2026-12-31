@@ -10,6 +10,7 @@ colcon-build:
     colcon build
 
 colcon-build-package:
+    colcon build --packages-select=collision_monitor
     colcon build --packages-select=warehouse_robot
 
 colcon-build-package-python-debug:
@@ -17,7 +18,7 @@ colcon-build-package-python-debug:
 
 ros2-run:
     ros2 run warehouse_robot warehouse_simulator_node
-    ros2 run warehouse_robot collision_monitor_node
+    ros2 run collision_monitor collision_monitor_node
     ros2 run warehouse_robot delivery_node
 
 ros2-run-remap:
@@ -36,6 +37,7 @@ colcon-test:
     colcon test --return-code-on-test-failure
 
 colcon-test-package:
+    colcon test --packages-select=collision_monitor --return-code-on-test-failure
     # Log: physical-ai/robotics/robot-operating-system/log/latest_test/warehouse_robot/stdout_stderr.log
     colcon test --packages-select=warehouse_robot --return-code-on-test-failure
 
@@ -97,3 +99,15 @@ ros2-param-list:
 
 ros2-param-get:
     ros2 param get /collision_monitor_node stop_distance_m
+
+lint-rust-clippy:
+    cd src/collision_monitor && cargo clippy
+
+lint-rust-clippy-fix:
+    cd src/collision_monitor && cargo clippy --fix --allow-dirty --allow-staged
+
+lint-rust-rustfmt:
+    cd src/collision_monitor && cargo fmt --all -- --check
+
+lint-rust-rustfmt-fix:
+    cd src/collision_monitor && cargo fmt --all
