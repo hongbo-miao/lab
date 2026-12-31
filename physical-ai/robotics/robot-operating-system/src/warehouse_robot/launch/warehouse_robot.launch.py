@@ -17,7 +17,7 @@ def generate_launch_description() -> LaunchDescription:
                 description="Open RViz",
             ),
             Node(package=PACKAGE_NAME, executable="warehouse_simulator_node"),
-            Node(package=PACKAGE_NAME, executable="collision_monitor_node"),
+            Node(package="collision_monitor", executable="collision_monitor_node"),
             Node(package=PACKAGE_NAME, executable="delivery_node"),
             Node(
                 package="rviz2",

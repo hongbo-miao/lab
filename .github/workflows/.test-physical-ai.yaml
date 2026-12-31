@@ -226,10 +226,32 @@ jobs:
         uses: ros-tooling/setup-ros@2d60e14bc521d89ecbf9b5a9703159fdae7b993e # 0.7.22
         with:
           required-ros-distributions: lyrical
+      - name: Set up Rust
+        uses: actions-rust-lang/setup-rust-toolchain@3f76200202540b8520e0c156f4476e06c333d410 # v2.0.2
+        with:
+          cache: true
+          cache-save-if: ${{ github.ref == 'refs/heads/main' }}
+          rust-src-dir: physical-ai/robotics/robot-operating-system/src/collision_monitor
+      - name: Install uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: 0.14.0
+          enable-cache: false
+      - name: Set up colcon for Rust
+        working-directory: physical-ai/robotics/robot-operating-system/src/collision_monitor
+        run: |
+          # colcon also runs cargo outside the project folder
+          rustup default "$(rustup show active-toolchain | cut -d ' ' -f 1)"
+          uv pip install --system --break-system-packages --no-build --no-deps cargo-ament-build==0.1.11 colcon-cargo==0.2.0 colcon-ros-cargo==0.2.0 toml==0.10.2
+      - name: Lint Rust (Clippy)
+        working-directory: physical-ai/robotics/robot-operating-system/src/collision_monitor
+        run: |
+          . /opt/ros/lyrical/setup.sh
+          cargo clippy --locked --all-targets
       - name: Test
         uses: ros-tooling/action-ros-ci@3a640b10f09b756dabe556dac5413aba369f71b0 # 0.4.8
         with:
-          package-name: warehouse_robot
+          package-name: collision_monitor warehouse_robot
           target-ros2-distro: lyrical
 
   genesis-test:

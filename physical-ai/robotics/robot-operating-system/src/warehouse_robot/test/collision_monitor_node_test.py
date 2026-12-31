@@ -18,7 +18,7 @@ SPEED_M_S = 0.5
 def generate_test_description() -> LaunchDescription:
     return LaunchDescription(
         [
-            Node(package="warehouse_robot", executable="collision_monitor_node"),
+            Node(package="collision_monitor", executable="collision_monitor_node"),
             ReadyToTest(),
         ],
     )

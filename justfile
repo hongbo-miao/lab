@@ -326,6 +326,7 @@ lint-rust-rustfmt:
     cd network/udp/udp-receiver && just lint-rust-rustfmt
     cd network/udp/udp-sender && just lint-rust-rustfmt
     cd network/wireless/software-defined-radio/radio-streamer && just lint-rust-rustfmt
+    cd physical-ai/robotics/robot-operating-system && just lint-rust-rustfmt
     cd system-tool/bazel && just lint-rust-rustfmt
     cd system-tool/windows/calculator && just lint-rust-rustfmt
     cd voice-ai/inverse-text-normalization/hm-text-processing-rs && just lint-rust-rustfmt
@@ -361,6 +362,7 @@ lint-rust-rustfmt-fix:
     cd network/udp/udp-receiver && just lint-rust-rustfmt-fix
     cd network/udp/udp-sender && just lint-rust-rustfmt-fix
     cd network/wireless/software-defined-radio/radio-streamer && just lint-rust-rustfmt-fix
+    cd physical-ai/robotics/robot-operating-system && just lint-rust-rustfmt-fix
     cd system-tool/windows/calculator && just lint-rust-rustfmt-fix
     cd voice-ai/inverse-text-normalization/hm-text-processing-rs && just lint-rust-rustfmt-fix
     cd voice-ai/voice-dictation && just lint-rust-rustfmt-fix
