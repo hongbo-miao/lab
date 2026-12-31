@@ -6,7 +6,7 @@ edition = "2024"
 [dependencies]
 anyhow = "=1.0.105"
 dotenvy = "=0.15.7"
-flate2 = "=1.1.11"
+flate2 = "=1.2.0"
 nalgebra = { version = "=0.35.0", features = ["serde-serialize"] }
 opencv = "=0.102.0"
 ort = "=2.0.0-rc.15"
