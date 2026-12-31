@@ -5,7 +5,6 @@
   "type": "module",
   "packageManager": "pnpm@12.31.0",
   "scripts": {
-    "commit": "commit",
     "lint-css": "stylelint --config=.config/stylelintrc.mjs --ignore-path=.config/.stylelintignore '**/*.{css,svelte}' && oxfmt --check '**/*.css'",
     "lint-css-fix": "stylelint --config=.config/stylelintrc.mjs --ignore-path=.config/.stylelintignore --fix '**/*.{css,svelte}' && oxfmt '**/*.css'",
     "lint-docker-compose": "dclint . --recursive --config=.config/dclintrc.yaml",
@@ -30,7 +29,6 @@
   "devDependencies": {
     "@biomejs/biome": "2.6.12",
     "@dprint/tidy": "0.2.5",
-    "commitizen": "6.1.1",
     "dclint": "3.1.0",
     "dprint": "0.67.2",
     "markdownlint-cli2": "0.25.0",
