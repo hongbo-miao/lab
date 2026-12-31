@@ -13,7 +13,11 @@ func Config(pg *pgxpool.Pool) gin.HandlerFunc {
 		token := c.Request.URL.Query().Get("token")
 		opalClientID, err := utils.VerifyJWTTokenAndExtractOPALClientID(token)
 		if err != nil {
-			log.Error().Err(err).Msg("VerifyJWTTokenAndExtractMyID")
+			log.Error().Err(err).Msg("VerifyJWTTokenAndExtractOPALClientID")
+			c.JSON(http.StatusUnauthorized, gin.H{
+				"error": "invalid token",
+			})
+			return
 		}
 
 		opalClientConfig, err := utils.FetchOPALClientConfig(pg, opalClientID)
