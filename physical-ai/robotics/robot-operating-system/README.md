@@ -14,9 +14,14 @@ flowchart LR
     C -- cmd_vel --> S
 ```
 
-- `warehouse_simulator_node` stands in for the real world: it moves the robot and the person, and publishes the position and lidar scan
-- `delivery_node` drives along the route and handles the goods
-- `collision_monitor_node` checks every command before it reaches the wheels. It stops the robot when something is in the stop zone or when lidar scans stop arriving. It is written in Rust with [`rclrs`](https://github.com/ros2-rust/ros2_rust), the other nodes are in Python
+`warehouse_simulator_node` stands in for the real world, and the nodes run the usual robot loop:
+
+- **Sense**: the simulator publishes the lidar scan (`scan`) and the robot's position (`odom`)
+- **Perceive**: `collision_monitor_node` turns the lidar points into one fact: is something in the stop zone? It doesn't recognize what it is
+- **Decide**: `delivery_node` picks the direction and speed to the next stop. `collision_monitor_node` then blocks driving forward when something is in the stop zone, and all movement when lidar scans stop arriving
+- **Act**: the final speed (`cmd_vel`) goes to the simulator, which moves the robot. On a real robot, that would be the motors
+
+`collision_monitor_node` is written in Rust with [`rclrs`](https://github.com/ros2-rust/ros2_rust), the other nodes are in Python.
 
 The safety check is its own node, so it works no matter which node sends the commands. [Nav2](https://docs.nav2.org) has a collision monitor for the same reason.
 
