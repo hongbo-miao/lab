@@ -5,18 +5,16 @@ import baseConfig from '../../.config/oxlint.config.ts';
 
 export default defineConfig({
   extends: [baseConfig],
-  plugins: ['eslint', 'import', 'jest', 'oxc', 'typescript', 'unicorn'],
-  env: { jest: true, node: true },
+  plugins: ['eslint', 'import', 'oxc', 'typescript', 'unicorn', 'vitest'],
+  env: { node: true },
   rules: {
-    'jest/expect-expect': 'off',
-    'jest/no-alias-methods': 'error',
-    'jest/no-commented-out-tests': 'error',
-    'jest/no-deprecated-functions': 'error',
-    'jest/no-done-callback': 'error',
-    'jest/no-identical-title': 'error',
-    'jest/no-interpolation-in-snapshots': 'error',
-    'jest/no-jasmine-globals': 'error',
-    'jest/no-mocks-import': 'error',
-    'jest/no-test-prefixes': 'error',
+    'vitest/expect-expect': 'off',
+    'vitest/no-commented-out-tests': 'error',
+    'vitest/no-identical-title': 'error',
+    'vitest/no-import-node-test': 'error',
+    'vitest/no-interpolation-in-snapshots': 'error',
+    'vitest/no-mocks-import': 'error',
+    'vitest/no-unneeded-async-expect-function': 'error',
+    'vitest/prefer-called-exactly-once-with': 'error',
   },
 });

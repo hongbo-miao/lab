@@ -1052,7 +1052,7 @@ Some experiments go beyond what's practical in production. Take what works for y
 - **close-with-grace** - Graceful shutdown
 - **pino** - Logging
 - **dotenv-flow** - Environment variables loading
-- **Jest** - Unit testing
+- **Vitest** - Unit testing
 - **Stryker** - Mutation testing
 - **autocannon** - HTTP benchmarking
 - **Node.js** - JavaScript runtime

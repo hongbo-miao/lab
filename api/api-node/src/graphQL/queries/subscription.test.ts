@@ -5,6 +5,6 @@ describe('subscription', () => {
   test('ping returns a stream of events', async () => {
     const result = await subscribe({ schema: subscriptionSchema, document: parse('subscription { ping }') });
     expect(result).not.toHaveProperty('errors');
-    expect(result).toHaveProperty([Symbol.asyncIterator]);
+    expect(Symbol.asyncIterator in result).toBe(true);
   });
 });
