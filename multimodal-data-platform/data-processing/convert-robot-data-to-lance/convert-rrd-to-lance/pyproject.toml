@@ -20,7 +20,7 @@ dev = [
 [tool.uv]
 package = false
 required-version = ">=0.14.0"
-exclude-newer = "7 days"
+exclude-newer = "3 days"
 
 [tool.uv.sources]
 recording-lance = { path = "../recording-lance", editable = true }

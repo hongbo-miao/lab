@@ -18,7 +18,7 @@ dev = [
 [tool.uv]
 package = false
 required-version = ">=0.14.0"
-exclude-newer = "7 days"
+exclude-newer = "3 days"
 
 [tool.uv.sources]
 sticky-telemetry-stream-schema = { path = "../sticky-telemetry-stream-schema" }
