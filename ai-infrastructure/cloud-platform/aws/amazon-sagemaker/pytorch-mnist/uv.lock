@@ -2017,7 +2017,7 @@ dev = [
     { name = "poethepoet", specifier = "==0.49.0" },
     { name = "pytest", specifier = "==9.2.0" },
     { name = "pytest-cov", specifier = "==7.1.0" },
-    { name = "sagemaker", specifier = "==3.33.0" },
+    { name = "sagemaker", specifier = "==3.34.0" },
 ]
 
 [[package]]
@@ -2157,7 +2157,7 @@ wheels = [
 
 [[package]]
 name = "sagemaker"
-version = "3.33.0"
+version = "3.34.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "sagemaker-core" },
@@ -2165,9 +2165,9 @@ dependencies = [
     { name = "sagemaker-serve" },
     { name = "sagemaker-train" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/6b/0d/af753465cb75365838c56ed4bb4a2f3423406260677307f4a7c9f0a59822/sagemaker-3.33.0.tar.gz", hash = "sha256:865b73fab7a21c4c31f7712ac0ae776ef208e466ca7372d54046c8fa3b068440", size = 12521, upload-time = "2026-12-17T01:47:20.037Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/b2/84/5bcd59f3b7fae2c9eab3e57a20967fa9faeccffab779ff118b3657f4c539/sagemaker-3.34.0.tar.gz", hash = "sha256:ef969cf2e80d71335ae89759f236e901b4e298073be992ca6cd4f4f7c3aa88a1", size = 12484, upload-time = "2026-12-24T04:44:29.858Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/81/06/9a8edd951bafc2ce71b6b4e692f5829de52081b20aeb4b8ed135a0ead594/sagemaker-3.33.0-py3-none-any.whl", hash = "sha256:e7d01e786364f1dd7077c0d634cfe31bb7384edde271b147e45ed0ba1977614f", size = 11314, upload-time = "2026-12-17T01:47:18.591Z" },
+    { url = "https://files.pythonhosted.org/packages/17/0a/daf642f1db1dde7fc332bfbe5b9f8326d3d09eefe5d93ed4c75b35f678ca/sagemaker-3.34.0-py3-none-any.whl", hash = "sha256:0ea137be98d9f72917d2f47ab1498fb62861816e226ba178d3cd51e54b4093a6", size = 11315, upload-time = "2026-12-24T04:44:28.884Z" },
 ]
 
 [[package]]
@@ -2220,7 +2220,7 @@ wheels = [
 
 [[package]]
 name = "sagemaker-mlops"
-version = "1.33.0"
+version = "1.34.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "boto3" },
@@ -2232,9 +2232,9 @@ dependencies = [
     { name = "sagemaker-serve" },
     { name = "sagemaker-train" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/ab/a3/2d17ed2522361dad5e38ba4fe7ea2f69cc40f85d3ad4ec1ed8b3ca297ade/sagemaker_mlops-1.33.0.tar.gz", hash = "sha256:4fae8dfb17b56d6723955993b96f771a056345d2d47dbc1d6d58af41951d4c9e", size = 194993, upload-time = "2026-12-17T01:43:20.484Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/9d/ee/cc84eb005cfb7857f25315fefba7bd2ab42ac1a493ab1d2343df37c06906/sagemaker_mlops-1.34.0.tar.gz", hash = "sha256:636524758b038ab89645eb9ca62b00118f9bc68ca4649aea539f83ef258c9e20", size = 194410, upload-time = "2026-12-24T04:10:42.306Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/99/12/6ae8d13bfb5d08406e870fb5e174f93b53a20223b76ff763d42e1f0c2a89/sagemaker_mlops-1.33.0-py3-none-any.whl", hash = "sha256:2eb8641ae0aefb82a16ad5310738c06b64adb3b5f8a45156fad61a4ffb74e9b1", size = 261089, upload-time = "2026-12-17T01:43:19.104Z" },
+    { url = "https://files.pythonhosted.org/packages/c7/a1/a2bd1b1e16b29e72bb7ebadd30286187bbbf4b2a93c4df7569d718cf631b/sagemaker_mlops-1.34.0-py3-none-any.whl", hash = "sha256:80cb04c529a940613da400730f15517f854ca95c8aea22fe0bb360c240779361", size = 261337, upload-time = "2026-12-24T04:10:41.221Z" },
 ]
 
 [[package]]
@@ -2250,7 +2250,7 @@ wheels = [
 
 [[package]]
 name = "sagemaker-serve"
-version = "1.33.0"
+version = "1.34.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "boto3" },
@@ -2262,14 +2262,14 @@ dependencies = [
     { name = "sagemaker-train" },
     { name = "tqdm" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/66/b3/059d02be212a1158e1da260025752d64caf9ac5427328e828151a96f0582/sagemaker_serve-1.33.0.tar.gz", hash = "sha256:b32ebac511337f5722b42151b8bd395b7a86ca6fd0a287e0ef8b0f3d1c582a1f", size = 287798, upload-time = "2026-12-17T01:13:57.986Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/e4/6e/9d83defe778655c888c17192f892d702066755888306ec0e6cfe69d27bf6/sagemaker_serve-1.34.0.tar.gz", hash = "sha256:e22b6fa01ba734451b5dc6051b7cf28b0b69325942af37e021fb8be7854385ca", size = 286880, upload-time = "2026-12-24T03:30:55.424Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/26/72/4a92d5103e1364134c06f47b0cd2c3108088d8df5f07069b9d456cfac8e8/sagemaker_serve-1.33.0-py3-none-any.whl", hash = "sha256:f7c9d64a1ca498af404020ea43e19f62954e70b4cd7e9c295247505cc66b5d38", size = 346555, upload-time = "2026-12-17T01:13:56.711Z" },
+    { url = "https://files.pythonhosted.org/packages/81/1c/e5af9df4ab355ad41bc71c4f12dee3f9cdfcd43362484325d4c6f8438bff/sagemaker_serve-1.34.0-py3-none-any.whl", hash = "sha256:15b2a88c8537459292da009a90542ee463643f023b4d5a87c0d27eb79dc94d3a", size = 347001, upload-time = "2026-12-24T03:30:54.202Z" },
 ]
 
 [[package]]
 name = "sagemaker-train"
-version = "1.33.0"
+version = "1.34.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "graphene" },
@@ -2285,9 +2285,9 @@ dependencies = [
     { name = "tblib" },
     { name = "typing-extensions" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/3a/97/15994803bc4e5f1125244d45af73cb4ea82b577efc25eed0ea46a165d215/sagemaker_train-1.33.0.tar.gz", hash = "sha256:dd07f97f8e0e42b036040581370a003491c711448751e9837edb0f2e2f620a0b", size = 1151353, upload-time = "2026-12-17T00:53:52.319Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/2d/cd/3140c2ca608120556e6f8487e6982cb9f49ebb2ccfd878fd33a00fb00b86/sagemaker_train-1.34.0.tar.gz", hash = "sha256:6ccc5333b3da2f9257e0350696320c4b3e3c3eae206ac2e51a1766b40ab982e9", size = 1155423, upload-time = "2026-12-24T01:45:55.136Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/5b/4a/af6d6545a461e354c9f0264e867ef2688027edc23ac76ca949827b4a26cc/sagemaker_train-1.33.0-py3-none-any.whl", hash = "sha256:fdfece6d8b71136569c04b55ea0bb116ea8b2a2283d2ab2dd85791268d5f2fae", size = 1351918, upload-time = "2026-12-17T00:53:51.116Z" },
+    { url = "https://files.pythonhosted.org/packages/93/5d/2b578d77f1346618de8d4b28869f8a8d359a471c9cb16e8eb17a7d585ec6/sagemaker_train-1.34.0-py3-none-any.whl", hash = "sha256:882031744df28119dbba3d7542d60f1dab5bac780a7139aa53ed70e7638ca02b", size = 1360069, upload-time = "2026-12-24T01:45:53.549Z" },
 ]
 
 [[package]]
