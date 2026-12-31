@@ -244,14 +244,15 @@ jobs:
           rustup default "$(rustup show active-toolchain | cut -d ' ' -f 1)"
           uv pip install --system --break-system-packages --no-build --no-deps --requirements=../../pyproject.toml
       - name: Lint Rust (Clippy)
-        working-directory: physical-ai/robotics/robot-operating-system/src/collision_monitor
+        working-directory: physical-ai/robotics/robot-operating-system/src
         run: |
           . /opt/ros/lyrical/setup.sh
-          cargo clippy --locked --all-targets
+          (cd collision_monitor && cargo clippy --locked --all-targets)
+          (cd localization && cargo clippy --locked --all-targets)
       - name: Test
         uses: ros-tooling/action-ros-ci@3a640b10f09b756dabe556dac5413aba369f71b0 # 0.4.8
         with:
-          package-name: collision_monitor warehouse_robot
+          package-name: collision_monitor localization warehouse_robot
           target-ros2-distro: lyrical
 
   genesis-test:

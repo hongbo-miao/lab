@@ -1,0 +1,18 @@
+[package]
+name = "localization"
+version = "1.0.0"
+edition = "2024"
+
+[[bin]]
+name = "localization_node"
+path = "src/main.rs"
+
+[dependencies]
+anyhow = "=1.0.105"
+rand = "=0.10.5"
+rand_distr = "=0.6.0"
+rclrs = "=0.8.0"
+ros-env = "=0.3.0"
+
+[profile.release]
+strip = true
