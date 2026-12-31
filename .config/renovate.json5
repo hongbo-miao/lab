@@ -311,6 +311,17 @@
         '@opentelemetry/semantic-conventions',
       ],
     },
+    // Group Oxc-related packages across all projects
+    {
+      groupName: 'oxc-related packages',
+      matchPackageNames: [
+        'oxfmt',
+        'oxlint',
+      ],
+      separateMinorPatch: false,
+      additionalBranchPrefix: '',
+      semanticCommitScope: 'deps',
+    },
     // Group PMetal-related packages
     {
       groupName: 'pmetal-related packages',
