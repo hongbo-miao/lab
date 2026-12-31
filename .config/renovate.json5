@@ -437,7 +437,6 @@
         'expo-font',
         'expo-splash-screen',
         'expo-status-bar',
-        'jest-expo',
         'react-native',
         'react-native-svg',
         'react-native-web',
@@ -538,7 +537,6 @@
       groupName: 'testing-library-related packages',
       matchPackageNames: [
         '@testing-library/dom',
-        '@testing-library/jest-dom',
         '@testing-library/svelte',
         '@testing-library/user-event',
       ],
