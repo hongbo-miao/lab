@@ -65,7 +65,7 @@ services:
       start_period: 180s
 
   polaris-bootstrap:
-    image: docker.io/apache/polaris-admin-tool:1.9.1
+    image: docker.io/apache/polaris-admin-tool:1.10.0
     container_name: polaris-bootstrap
     depends_on:
       polaris-postgres:
