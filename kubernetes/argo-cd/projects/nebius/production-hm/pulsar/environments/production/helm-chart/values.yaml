@@ -1,6 +1,6 @@
 # https://github.com/apache/pulsar-helm-chart/blob/master/charts/pulsar/values.yaml
 ---
-defaultPulsarImageRepository: harbor.hongbomiao.com/docker-hub-proxy-cache/apachepulsar/pulsar-all
+defaultPulsarImageRepository: harbor.hongbomiao.com/docker-hub-proxy-cache/apachepulsar/pulsar
 initialize: true
 useReleaseStatus: false
 components:
@@ -68,7 +68,7 @@ proxy:
       cpu: 200m
       memory: 128Mi
     limits:
-      memory: 256Mi
+      memory: 512Mi
   tolerations:
     - key: environment
       operator: Equal
@@ -96,7 +96,7 @@ pulsar_metadata:
       cpu: 50m
       memory: 128Mi
     limits:
-      memory: 256Mi
+      memory: 512Mi
   tolerations:
     - key: environment
       operator: Equal

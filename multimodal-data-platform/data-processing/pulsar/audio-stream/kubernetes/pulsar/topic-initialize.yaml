@@ -14,7 +14,7 @@ spec:
       restartPolicy: OnFailure
       initContainers:
         - name: wait-for-pulsar
-          image: docker.io/apachepulsar/pulsar:4.2.0
+          image: docker.io/apachepulsar/pulsar:5.0.2
           securityContext:
             runAsNonRoot: true
             runAsUser: 10000
@@ -28,7 +28,7 @@ spec:
             - "until bin/pulsar-admin --admin-url http://pulsar-broker:8080 brokers healthcheck; do sleep 2; done"
       containers:
         - name: pulsar-topic-initialize
-          image: docker.io/apachepulsar/pulsar:4.2.0
+          image: docker.io/apachepulsar/pulsar:5.0.2
           securityContext:
             runAsNonRoot: true
             runAsUser: 10000
