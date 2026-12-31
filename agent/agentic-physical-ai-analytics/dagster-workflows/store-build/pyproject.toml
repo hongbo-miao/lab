@@ -32,6 +32,7 @@ dev = [
 [tool.uv]
 package = false
 required-version = ">=0.14.0"
+exclude-newer = "3 days"
 
 # The Recording layer's tables, in this project's own recording-lance
 [tool.uv.sources]

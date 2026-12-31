@@ -12,3 +12,4 @@ build-backend = "uv_build"
 
 [tool.uv]
 required-version = ">=0.14.0"
+exclude-newer = "3 days"

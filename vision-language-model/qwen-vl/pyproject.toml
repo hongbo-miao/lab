@@ -21,6 +21,7 @@ dev = [
 [tool.uv]
 package = false
 required-version = ">=0.14.0"
+exclude-newer = "3 days"
 
 [tool.uv.extra-build-dependencies]
 flash-attn = [{ requirement = "torch", match-runtime = true }]
