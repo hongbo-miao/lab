@@ -1,0 +1,60 @@
+# https://docs.docker.com/reference/compose-file/
+---
+name: pulsar-audio-stream-flink-compute-integration-test
+services:
+  integration-test:
+    build:
+      context: .
+    depends_on:
+      pulsar:
+        condition: service_healthy
+    configs:
+      - source: integration-test
+        target: /integration_test.py
+    environment:
+      PARALLELISM: '1'
+      PYTHONPATH: /usr/local/lib/python3.11/site-packages:/app/src
+    command:
+      - bash
+      - -c
+      - |
+        bin/start-cluster.sh
+        bin/flink run --detach --pyClientExecutable python3 --pyExecutable python3 --python /app/src/main.py && python3 /integration_test.py && exit 0
+        cat log/*
+        exit 1
+
+  pulsar:
+    image: docker.io/apachepulsar/pulsar:4.2.0
+    command: ["bin/pulsar", "standalone", "--no-functions-worker"]
+    healthcheck:
+      test: ["CMD", "bin/pulsar-admin", "brokers", "healthcheck"]
+      interval: 5s
+      timeout: 10s
+      retries: 24
+
+configs:
+  integration-test:
+    content: |
+      import pulsar
+      from pulsar.schema import AvroSchema, Long, Record, String
+      from shared.audio.types.transcript_metric_record import TranscriptMetricRecord
+
+      class Transcript(Record):
+          device_id = String(required=True)
+          text = String(required=True)
+          timestamp_ns = Long(required=True)
+
+      client = pulsar.Client("pulsar://pulsar:6650")
+      consumer = client.subscribe(
+          "persistent://public/default/audio-transcript-metrics",
+          "integration-test",
+          schema=AvroSchema(TranscriptMetricRecord),
+          initial_position=pulsar.InitialPosition.Earliest,
+      )
+      producer = client.create_producer("persistent://public/default/audio-transcript", schema=AvroSchema(Transcript))
+      # The last message moves the watermark past the first window
+      for second in (1, 3, 60):
+          producer.send(Transcript(device_id="device-1", text="hello", timestamp_ns=second * 10**9), partition_key="device-1")
+      metric = consumer.receive(timeout_millis=120_000).value()
+      assert metric.device_id == "device-1"
+      assert metric.avg_length_chars == 5.0
