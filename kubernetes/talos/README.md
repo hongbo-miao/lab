@@ -1,6 +1,6 @@
 # Talos
 
-Kubernetes cluster on [Talos Linux](https://docs.siderolabs.com/talos/), with Cilium as the network and WireGuard encryption between nodes.
+Kubernetes cluster on [Talos Linux](https://docs.siderolabs.com/talos/), with Cilium as the network and WireGuard encryption for pod traffic between nodes.
 
 ## Usage
 
