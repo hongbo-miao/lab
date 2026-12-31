@@ -142,6 +142,9 @@ name: . Lint
       spark-find-retired-people-scala:
         required: true
         type: boolean
+      hm-promptfoo:
+        required: true
+        type: boolean
       hm-text-processing-rs:
         required: true
         type: boolean
@@ -630,6 +633,24 @@ jobs:
           require-lockfile: true
       - name: Lint JavaScript
         working-directory: multimodal-data-platform/data-visualization/grafana/panel-plugin
+        run: |
+          pnpm run lint-javascript
+
+  lint-javascript-hm-promptfoo:
+    name: JavaScript (hm-promptfoo)
+    if: ${{ inputs.workflow || inputs.hm-promptfoo }}
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Set up pnpm
+        uses: pnpm/setup@731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1 # v3.2.0
+        with:
+          working-directory: agent/red-teaming/hm-promptfoo
+          require-lockfile: true
+      - name: Lint JavaScript
+        working-directory: agent/red-teaming/hm-promptfoo
         run: |
           pnpm run lint-javascript
 
