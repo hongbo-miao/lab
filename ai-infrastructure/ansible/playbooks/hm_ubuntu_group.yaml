@@ -167,7 +167,7 @@
         ollama_gpu_devices: "'\"device=0\"'"
     - role: vllm
       vars:
-        vllm_docker_image: docker.io/vllm/vllm-openai:v0.34.0
+        vllm_docker_image: docker.io/vllm/vllm-openai:v0.36.0
         vllm_port: 44194
         vllm_model: Qwen/Qwen3-14B-AWQ
         vllm_max_model_len: 8192
@@ -183,8 +183,8 @@
   roles:
     - role: nvidia_cuda_toolkit
       vars:
-        nvidia_cuda_toolkit_version: 13.0.2
-        nvidia_cuda_toolkit_driver_version: 580.95.05
+        nvidia_cuda_toolkit_version: 13.2.1
+        nvidia_cuda_toolkit_driver_version: 595.58.03
     - role: nvidia_container_toolkit
       vars:
         nvidia_container_toolkit_version: 1.17.8-1
