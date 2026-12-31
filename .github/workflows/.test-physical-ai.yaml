@@ -232,12 +232,17 @@ jobs:
           cache: true
           cache-save-if: ${{ github.ref == 'refs/heads/main' }}
           rust-src-dir: physical-ai/robotics/robot-operating-system/src/collision_monitor
+      - name: Install uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: 0.14.0
+          enable-cache: false
       - name: Set up colcon for Rust
         working-directory: physical-ai/robotics/robot-operating-system/src/collision_monitor
         run: |
           # colcon also runs cargo outside the project folder
           rustup default "$(rustup show active-toolchain | cut -d ' ' -f 1)"
-          pip3 install --break-system-packages --only-binary :all: colcon-cargo==0.2.0 colcon-ros-cargo==0.2.0
+          uv pip install --system --break-system-packages --no-build --no-deps cargo-ament-build==0.1.11 colcon-cargo==0.2.0 colcon-ros-cargo==0.2.0 toml==0.10.2
       - name: Lint Rust (Clippy)
         working-directory: physical-ai/robotics/robot-operating-system/src/collision_monitor
         run: |
