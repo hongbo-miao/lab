@@ -3,7 +3,7 @@ FROM docker.io/confluentinc/cp-schema-registry:8.4.1
 USER root
 
 # renovate: datasource=github-tags depName=aws/aws-msk-iam-auth extractVersion=^v(?<version>.+)$
-ARG AWS_MSK_IAM_AUTH_VERSION=2.2.0
+ARG AWS_MSK_IAM_AUTH_VERSION=2.4.1
 ADD --chmod=644 https://github.com/aws/aws-msk-iam-auth/releases/download/v${AWS_MSK_IAM_AUTH_VERSION}/aws-msk-iam-auth-${AWS_MSK_IAM_AUTH_VERSION}-all.jar /usr/share/java/cp-base-new/
 ADD --chmod=644 https://github.com/aws/aws-msk-iam-auth/releases/download/v${AWS_MSK_IAM_AUTH_VERSION}/aws-msk-iam-auth-${AWS_MSK_IAM_AUTH_VERSION}-all.jar /usr/share/java/schema-registry/
 
