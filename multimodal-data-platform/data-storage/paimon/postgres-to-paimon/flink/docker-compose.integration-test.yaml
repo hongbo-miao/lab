@@ -10,8 +10,14 @@ services:
     command:
       - bash
       - -c
-      # The SQL client exits with 0 even when a statement fails
-      - bin/sql-client.sh -f /test.sql | tee /tmp/output.txt && grep --quiet '2 rows in set' /tmp/output.txt
+      - |
+        flink_minor_version=$$(ls lib/flink-dist-*.jar | sed 's|.*flink-dist-\([0-9]*\.[0-9]*\)\..*|\1|')
+        if ! ls lib/flink-sql-connector-postgres-cdc-*-"$$flink_minor_version".jar; then
+          echo "The image has Flink $$flink_minor_version, but $$(ls lib/flink-sql-connector-postgres-cdc-*.jar)"
+          exit 1
+        fi
+        # The SQL client exits with 0 even when a statement fails
+        bin/sql-client.sh -f /test.sql | tee /tmp/output.txt && grep --quiet '2 rows in set' /tmp/output.txt
 
 configs:
   test-sql:
