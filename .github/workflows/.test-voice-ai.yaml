@@ -301,8 +301,7 @@ jobs:
       - name: Set up Rust
         uses: actions-rust-lang/setup-rust-toolchain@3f76200202540b8520e0c156f4476e06c333d410 # v2.0.2
         with:
-          cache: true
-          cache-save-if: ${{ github.ref == 'refs/heads/main' }}
+          cache: false
           rust-src-dir: voice-ai/inverse-text-normalization/hm-text-processing-rs
       - name: Install dependencies
         working-directory: voice-ai/inverse-text-normalization/hm-text-processing-rs
@@ -502,8 +501,7 @@ jobs:
       - name: Set up Rust
         uses: actions-rust-lang/setup-rust-toolchain@3f76200202540b8520e0c156f4476e06c333d410 # v2.0.2
         with:
-          cache: true
-          cache-save-if: ${{ github.ref == 'refs/heads/main' }}
+          cache: false
           rust-src-dir: voice-ai/voice-dictation/src-tauri
       - name: Test Svelte
         working-directory: voice-ai/voice-dictation

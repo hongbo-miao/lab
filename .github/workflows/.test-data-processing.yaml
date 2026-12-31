@@ -202,8 +202,7 @@ jobs:
       - name: Set up Rust
         uses: actions-rust-lang/setup-rust-toolchain@3f76200202540b8520e0c156f4476e06c333d410 # v2.0.2
         with:
-          cache: true
-          cache-save-if: ${{ github.ref == 'refs/heads/main' }}
+          cache: false
           rust-src-dir: multimodal-data-platform/data-processing/convert-robot-data-to-lance/recording-lance
       - name: Install uv
         uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
@@ -241,8 +240,7 @@ jobs:
       - name: Set up Rust
         uses: actions-rust-lang/setup-rust-toolchain@3f76200202540b8520e0c156f4476e06c333d410 # v2.0.2
         with:
-          cache: true
-          cache-save-if: ${{ github.ref == 'refs/heads/main' }}
+          cache: false
           rust-src-dir: multimodal-data-platform/data-processing/convert-robot-data-to-lance/recording-lance
       - name: Install uv
         uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
@@ -280,8 +278,7 @@ jobs:
       - name: Set up Rust
         uses: actions-rust-lang/setup-rust-toolchain@3f76200202540b8520e0c156f4476e06c333d410 # v2.0.2
         with:
-          cache: true
-          cache-save-if: ${{ github.ref == 'refs/heads/main' }}
+          cache: false
           rust-src-dir: multimodal-data-platform/data-processing/convert-robot-data-to-lance/recording-lance
       - name: Install uv
         uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
@@ -385,8 +382,7 @@ jobs:
       - name: Set up Rust
         uses: actions-rust-lang/setup-rust-toolchain@3f76200202540b8520e0c156f4476e06c333d410 # v2.0.2
         with:
-          cache: true
-          cache-save-if: ${{ github.ref == 'refs/heads/main' }}
+          cache: false
           rust-src-dir: multimodal-data-platform/data-processing/convert-robot-data-to-lance/recording-lance
       - name: Install uv
         uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
@@ -753,8 +749,7 @@ jobs:
       - name: Set up Rust
         uses: actions-rust-lang/setup-rust-toolchain@3f76200202540b8520e0c156f4476e06c333d410 # v2.0.2
         with:
-          cache: true
-          cache-save-if: ${{ github.ref == 'refs/heads/main' }}
+          cache: false
           rust-src-dir: multimodal-data-platform/data-processing/kafka/kafka-client/kafka-rust/proto-consumer
       - name: Install dependencies
         working-directory: multimodal-data-platform/data-processing/kafka/kafka-client/kafka-rust/proto-consumer
@@ -782,8 +777,7 @@ jobs:
       - name: Set up Rust
         uses: actions-rust-lang/setup-rust-toolchain@3f76200202540b8520e0c156f4476e06c333d410 # v2.0.2
         with:
-          cache: true
-          cache-save-if: ${{ github.ref == 'refs/heads/main' }}
+          cache: false
           rust-src-dir: multimodal-data-platform/data-processing/kafka/kafka-client/kafka-rust/proto-producer
       - name: Install dependencies
         working-directory: multimodal-data-platform/data-processing/kafka/kafka-client/kafka-rust/proto-producer
@@ -811,8 +805,7 @@ jobs:
       - name: Set up Rust
         uses: actions-rust-lang/setup-rust-toolchain@3f76200202540b8520e0c156f4476e06c333d410 # v2.0.2
         with:
-          cache: true
-          cache-save-if: ${{ github.ref == 'refs/heads/main' }}
+          cache: false
           rust-src-dir: multimodal-data-platform/data-processing/kafka/kafka-client/kafka-rust/udp-kafka-bridge
       - name: Install dependencies
         working-directory: multimodal-data-platform/data-processing/kafka/kafka-client/kafka-rust/udp-kafka-bridge
@@ -840,8 +833,7 @@ jobs:
       - name: Set up Rust
         uses: actions-rust-lang/setup-rust-toolchain@3f76200202540b8520e0c156f4476e06c333d410 # v2.0.2
         with:
-          cache: true
-          cache-save-if: ${{ github.ref == 'refs/heads/main' }}
+          cache: false
           rust-src-dir: multimodal-data-platform/data-processing/kafka/kafka-client/kafka-rust/zeromq-kafka-bridge
       - name: Install dependencies
         working-directory: multimodal-data-platform/data-processing/kafka/kafka-client/kafka-rust/zeromq-kafka-bridge
@@ -863,8 +855,7 @@ jobs:
       - name: Set up Rust
         uses: actions-rust-lang/setup-rust-toolchain@3f76200202540b8520e0c156f4476e06c333d410 # v2.0.2
         with:
-          cache: true
-          cache-save-if: ${{ github.ref == 'refs/heads/main' }}
+          cache: false
           rust-src-dir: multimodal-data-platform/data-processing/nats/audio-stream/audio-stream-publisher
       - name: Install system dependencies
         uses: awalsh128/cache-apt-pkgs-action@e2386ded6683564b40299d8b8e2ecd74275cd899 # v2.1.0
@@ -892,8 +883,7 @@ jobs:
       - name: Set up Rust
         uses: actions-rust-lang/setup-rust-toolchain@3f76200202540b8520e0c156f4476e06c333d410 # v2.0.2
         with:
-          cache: true
-          cache-save-if: ${{ github.ref == 'refs/heads/main' }}
+          cache: false
           rust-src-dir: multimodal-data-platform/data-processing/nats/audio-stream/audio-stream-sinker
       - name: Install system dependencies
         uses: awalsh128/cache-apt-pkgs-action@e2386ded6683564b40299d8b8e2ecd74275cd899 # v2.1.0
@@ -921,8 +911,7 @@ jobs:
       - name: Set up Rust
         uses: actions-rust-lang/setup-rust-toolchain@3f76200202540b8520e0c156f4476e06c333d410 # v2.0.2
         with:
-          cache: true
-          cache-save-if: ${{ github.ref == 'refs/heads/main' }}
+          cache: false
           rust-src-dir: multimodal-data-platform/data-processing/nats/audio-stream/audio-stream-transcriber
       - name: Install system dependencies
         uses: awalsh128/cache-apt-pkgs-action@e2386ded6683564b40299d8b8e2ecd74275cd899 # v2.1.0
@@ -950,8 +939,7 @@ jobs:
       - name: Set up Rust
         uses: actions-rust-lang/setup-rust-toolchain@3f76200202540b8520e0c156f4476e06c333d410 # v2.0.2
         with:
-          cache: true
-          cache-save-if: ${{ github.ref == 'refs/heads/main' }}
+          cache: false
           rust-src-dir: multimodal-data-platform/data-processing/nats/audio-stream/nats-postgres-bridge
       - name: Install system dependencies
         uses: awalsh128/cache-apt-pkgs-action@e2386ded6683564b40299d8b8e2ecd74275cd899 # v2.1.0
@@ -1195,8 +1183,7 @@ jobs:
       - name: Set up Rust
         uses: actions-rust-lang/setup-rust-toolchain@3f76200202540b8520e0c156f4476e06c333d410 # v2.0.2
         with:
-          cache: true
-          cache-save-if: ${{ github.ref == 'refs/heads/main' }}
+          cache: false
           rust-src-dir: multimodal-data-platform/data-processing/pulsar/sticky-telemetry-stream/sticky-telemetry-stream-mqtt-publisher
       - name: Install dependencies
         working-directory: multimodal-data-platform/data-processing/pulsar/sticky-telemetry-stream/sticky-telemetry-stream-mqtt-publisher
@@ -1359,8 +1346,7 @@ jobs:
       - name: Set up Rust
         uses: actions-rust-lang/setup-rust-toolchain@3f76200202540b8520e0c156f4476e06c333d410 # v2.0.2
         with:
-          cache: true
-          cache-save-if: ${{ github.ref == 'refs/heads/main' }}
+          cache: false
           rust-src-dir: multimodal-data-platform/data-processing/pulsar/audio-stream/grpc-server
       - name: Install dependencies
         working-directory: multimodal-data-platform/data-processing/pulsar/audio-stream/grpc-server
@@ -1388,8 +1374,7 @@ jobs:
       - name: Set up Rust
         uses: actions-rust-lang/setup-rust-toolchain@3f76200202540b8520e0c156f4476e06c333d410 # v2.0.2
         with:
-          cache: true
-          cache-save-if: ${{ github.ref == 'refs/heads/main' }}
+          cache: false
           rust-src-dir: multimodal-data-platform/data-processing/pulsar/audio-stream/audio-stream-publisher
       - name: Install dependencies
         working-directory: multimodal-data-platform/data-processing/pulsar/audio-stream/audio-stream-publisher
@@ -1426,8 +1411,7 @@ jobs:
       - name: Set up Rust
         uses: actions-rust-lang/setup-rust-toolchain@3f76200202540b8520e0c156f4476e06c333d410 # v2.0.2
         with:
-          cache: true
-          cache-save-if: ${{ github.ref == 'refs/heads/main' }}
+          cache: false
           rust-src-dir: multimodal-data-platform/data-processing/pulsar/audio-stream/pulsar-livekit-bridge
       - name: Install dependencies
         working-directory: multimodal-data-platform/data-processing/pulsar/audio-stream/pulsar-livekit-bridge
@@ -1464,15 +1448,11 @@ jobs:
       - name: Set up Rust
         uses: actions-rust-lang/setup-rust-toolchain@3f76200202540b8520e0c156f4476e06c333d410 # v2.0.2
         with:
-          cache: true
-          cache-save-if: ${{ github.ref == 'refs/heads/main' }}
+          cache: false
           rust-src-dir: multimodal-data-platform/data-processing/pulsar/audio-stream/audio-stream-transcriber
       - name: Install dependencies
         working-directory: multimodal-data-platform/data-processing/pulsar/audio-stream/audio-stream-transcriber
         run: |
-          # The Rust cache keeps the sherpa-onnx folder but drops its libraries
-          rm -rf target/sherpa-onnx-prebuilt
-          cargo clean --package=sherpa-onnx-sys
           cargo build --locked
       - name: Test
         working-directory: multimodal-data-platform/data-processing/pulsar/audio-stream/audio-stream-transcriber

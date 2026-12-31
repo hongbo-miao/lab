@@ -500,7 +500,7 @@ jobs:
         uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
           go-version-file: api/api-go/config-loader/go.mod
-          cache-dependency-path: api/api-go/config-loader/go.sum
+          cache: false
       - name: Lint Go
         uses: golangci/golangci-lint-action@7ea8a6a1a5d2fe712d3dd4b2c555144a110eb5b6 # v10.0.0
         with:
@@ -520,7 +520,7 @@ jobs:
         uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
           go-version-file: api/api-go/decision-logger/go.mod
-          cache-dependency-path: api/api-go/decision-logger/go.sum
+          cache: false
       - name: Lint Go
         uses: golangci/golangci-lint-action@7ea8a6a1a5d2fe712d3dd4b2c555144a110eb5b6 # v10.0.0
         with:
@@ -540,7 +540,7 @@ jobs:
         uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
           go-version-file: api/api-go/graphql-server/go.mod
-          cache-dependency-path: api/api-go/graphql-server/go.sum
+          cache: false
       - name: Lint Go
         uses: golangci/golangci-lint-action@7ea8a6a1a5d2fe712d3dd4b2c555144a110eb5b6 # v10.0.0
         with:
@@ -560,7 +560,7 @@ jobs:
         uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
           go-version-file: api/api-go/grpc-server/go.mod
-          cache-dependency-path: api/api-go/grpc-server/go.sum
+          cache: false
       - name: Lint Go
         uses: golangci/golangci-lint-action@7ea8a6a1a5d2fe712d3dd4b2c555144a110eb5b6 # v10.0.0
         with:
@@ -1132,10 +1132,6 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Set up Bazel
         uses: bazel-contrib/setup-bazel@f34d6a05eae3c24acab7fa54587492daeaeffdab # 0.19.2
-        with:
-          bazelisk-cache: true
-          disk-cache: ${{ github.workflow }}-bazel
-          repository-cache: true
       - name: Lint Rust (rustfmt)
         working-directory: system-tool/bazel
         run: |

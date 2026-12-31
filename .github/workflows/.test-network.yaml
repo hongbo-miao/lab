@@ -46,8 +46,7 @@ jobs:
       - name: Set up Rust
         uses: actions-rust-lang/setup-rust-toolchain@3f76200202540b8520e0c156f4476e06c333d410 # v2.0.2
         with:
-          cache: true
-          cache-save-if: ${{ github.ref == 'refs/heads/main' }}
+          cache: false
           rust-src-dir: network/udp/udp-receiver
       - name: Install dependencies
         working-directory: network/udp/udp-receiver
@@ -75,8 +74,7 @@ jobs:
       - name: Set up Rust
         uses: actions-rust-lang/setup-rust-toolchain@3f76200202540b8520e0c156f4476e06c333d410 # v2.0.2
         with:
-          cache: true
-          cache-save-if: ${{ github.ref == 'refs/heads/main' }}
+          cache: false
           rust-src-dir: network/udp/udp-sender
       - name: Install dependencies
         working-directory: network/udp/udp-sender
@@ -170,8 +168,7 @@ jobs:
       - name: Set up Rust
         uses: actions-rust-lang/setup-rust-toolchain@3f76200202540b8520e0c156f4476e06c333d410 # v2.0.2
         with:
-          cache: true
-          cache-save-if: ${{ github.ref == 'refs/heads/main' }}
+          cache: false
           rust-src-dir: network/wireless/software-defined-radio/radio-streamer
       - name: Install dependencies
         working-directory: network/wireless/software-defined-radio/radio-streamer

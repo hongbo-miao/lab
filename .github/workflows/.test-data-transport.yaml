@@ -73,8 +73,7 @@ jobs:
       - name: Set up Rust
         uses: actions-rust-lang/setup-rust-toolchain@3f76200202540b8520e0c156f4476e06c333d410 # v2.0.2
         with:
-          cache: true
-          cache-save-if: ${{ github.ref == 'refs/heads/main' }}
+          cache: false
           rust-src-dir: multimodal-data-platform/data-transport/arrow-flight/arrow-flight-server
       - name: Install dependencies
         working-directory: multimodal-data-platform/data-transport/arrow-flight/arrow-flight-server
@@ -96,8 +95,7 @@ jobs:
       - name: Set up Rust
         uses: actions-rust-lang/setup-rust-toolchain@3f76200202540b8520e0c156f4476e06c333d410 # v2.0.2
         with:
-          cache: true
-          cache-save-if: ${{ github.ref == 'refs/heads/main' }}
+          cache: false
           rust-src-dir: multimodal-data-platform/data-transport/dust-dds/dust-dds-publisher
       - name: Install dependencies
         working-directory: multimodal-data-platform/data-transport/dust-dds/dust-dds-publisher
@@ -119,8 +117,7 @@ jobs:
       - name: Set up Rust
         uses: actions-rust-lang/setup-rust-toolchain@3f76200202540b8520e0c156f4476e06c333d410 # v2.0.2
         with:
-          cache: true
-          cache-save-if: ${{ github.ref == 'refs/heads/main' }}
+          cache: false
           rust-src-dir: multimodal-data-platform/data-transport/dust-dds/dust-dds-subscriber
       - name: Install dependencies
         working-directory: multimodal-data-platform/data-transport/dust-dds/dust-dds-subscriber
@@ -154,8 +151,7 @@ jobs:
       - name: Set up Rust
         uses: actions-rust-lang/setup-rust-toolchain@3f76200202540b8520e0c156f4476e06c333d410 # v2.0.2
         with:
-          cache: true
-          cache-save-if: ${{ github.ref == 'refs/heads/main' }}
+          cache: false
           rust-src-dir: multimodal-data-platform/media-streaming/livekit/multimedia-publisher
       - name: Install dependencies
         working-directory: multimodal-data-platform/media-streaming/livekit/multimedia-publisher
