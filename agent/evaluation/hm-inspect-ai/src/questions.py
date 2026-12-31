@@ -23,7 +23,7 @@ NOTES = [
 # Ways to say that the notes don't have the answer
 MISSING = (
     r"\bno (notes?|information|mention|details?)\b"
-    r"|(\bnot|n't) (\w+ ){0,3}(have|find|see|contain|include|mention|say|specif|list|any)"
+    r"|(\bnot|n't) (\w+ ){0,3}(have|find|see|contain|include|mention|say|specify|specific|specified|list|any)"
 )
 
 
