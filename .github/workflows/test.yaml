@@ -633,6 +633,8 @@ jobs:
               - 'multimodal-data-platform/data-orchestration/hm-prefect/workflows/greet/**'
             hm-prefect-ingest-parquet-to-iceberg:
               - 'multimodal-data-platform/data-orchestration/hm-prefect/workflows/ingest-parquet-to-iceberg/**'
+            hm-promptfoo:
+              - 'agent/red-teaming/hm-promptfoo/**'
             hm-protobuf:
               - 'multimodal-data-platform/data-storage/hm-protobuf/**'
             hm-prowler:
@@ -1216,6 +1218,7 @@ jobs:
       hm-prefect-daft-analysis: ${{ steps.filter.outputs.hm-prefect-daft-analysis }}
       hm-prefect-greet: ${{ steps.filter.outputs.hm-prefect-greet }}
       hm-prefect-ingest-parquet-to-iceberg: ${{ steps.filter.outputs.hm-prefect-ingest-parquet-to-iceberg }}
+      hm-promptfoo: ${{ steps.filter.outputs.hm-promptfoo }}
       hm-protobuf: ${{ steps.filter.outputs.hm-protobuf }}
       hm-prowler: ${{ steps.filter.outputs.hm-prowler }}
       hm-pulumi: ${{ steps.filter.outputs.hm-pulumi }}
@@ -1443,6 +1446,7 @@ jobs:
       grafana-panel-plugin: ${{ needs.detect-changes.outputs.grafana-panel-plugin == 'true' }}
       spark-find-retired-people-scala: ${{ needs.detect-changes.outputs.spark-find-retired-people-scala == 'true' }}
       spark-ingest-from-s3-to-kafka: ${{ needs.detect-changes.outputs.spark-ingest-from-s3-to-kafka == 'true' }}
+      hm-promptfoo: ${{ needs.detect-changes.outputs.hm-promptfoo == 'true' }}
       hm-text-processing-rs: ${{ needs.detect-changes.outputs.hm-text-processing-rs == 'true' }}
       iads-data-producer: ${{ needs.detect-changes.outputs.iads-data-producer == 'true' }}
       kafka-rust-proto-consumer: ${{ needs.detect-changes.outputs.kafka-rust-proto-consumer == 'true' }}
@@ -1512,6 +1516,7 @@ jobs:
       # Applications
       api-node: ${{ needs.detect-changes.outputs.api-node == 'true' }}
       grafana-panel-plugin: ${{ needs.detect-changes.outputs.grafana-panel-plugin == 'true' }}
+      hm-promptfoo: ${{ needs.detect-changes.outputs.hm-promptfoo == 'true' }}
       mobile-android: ${{ needs.detect-changes.outputs.mobile-android == 'true' }}
       mobile-react-native: ${{ needs.detect-changes.outputs.mobile-react-native == 'true' }}
       voice-dictation: ${{ needs.detect-changes.outputs.voice-dictation == 'true' }}
@@ -1986,6 +1991,7 @@ jobs:
       agentic-physical-ai-analytics: ${{ needs.detect-changes.outputs.agentic-physical-ai-analytics == 'true' }}
       agentic-reinforcement-learning: ${{ needs.detect-changes.outputs.agentic-reinforcement-learning == 'true' }}
       hm-gepa: ${{ needs.detect-changes.outputs.hm-gepa == 'true' }}
+      hm-promptfoo: ${{ needs.detect-changes.outputs.hm-promptfoo == 'true' }}
       langgraph-chat-pdf: ${{ needs.detect-changes.outputs.langgraph-chat-pdf == 'true' }}
       llama-index-chat-pdf: ${{ needs.detect-changes.outputs.llama-index-chat-pdf == 'true' }}
       model-context-protocol: ${{ needs.detect-changes.outputs.model-context-protocol == 'true' }}
