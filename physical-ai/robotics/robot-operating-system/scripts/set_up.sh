@@ -27,10 +27,6 @@ sudo apt-get install --yes python3-colcon-common-extensions
 echo "source /usr/share/colcon_argcomplete/hook/colcon-argcomplete.bash" >> ~/.bashrc
 echo "=================================================="
 
-echo "# Install turtlesim"
-sudo apt-get install --yes ros-lyrical-turtlesim
-echo "=================================================="
-
 echo "# Set up"
 echo "source /media/psf/Home/Clouds/Git/hongbomiao.com/physical-ai/robotics/robot-operating-system/install/setup.bash" >> ~/.bashrc
 # source ~/.bashrc
