@@ -306,7 +306,6 @@ lint-rust-rustfmt:
     cd multimodal-data-platform/data-orchestration/temporal/api-server && just lint-rust-rustfmt
     cd multimodal-data-platform/data-processing/convert-robot-data-to-lance/recording-lance && just lint-rust-rustfmt
     cd multimodal-data-platform/data-processing/kafka/kafka-client/kafka-rust/proto-consumer && just lint-rust-rustfmt
-    cd multimodal-data-platform/data-processing/kafka/kafka-client/kafka-rust/proto-consumer && just lint-rust-rustfmt
     cd multimodal-data-platform/data-processing/kafka/kafka-client/kafka-rust/proto-producer && just lint-rust-rustfmt
     cd multimodal-data-platform/data-processing/kafka/kafka-client/kafka-rust/udp-kafka-bridge && just lint-rust-rustfmt
     cd multimodal-data-platform/data-processing/kafka/kafka-client/kafka-rust/zeromq-kafka-bridge && just lint-rust-rustfmt
@@ -343,7 +342,6 @@ lint-rust-rustfmt-fix:
     cd multimodal-data-platform/data-orchestration/argo-workflows/cycle-counter && just lint-rust-rustfmt-fix
     cd multimodal-data-platform/data-processing/convert-robot-data-to-lance/recording-lance && just lint-rust-rustfmt-fix
     cd multimodal-data-platform/data-processing/kafka/kafka-client/kafka-rust/proto-consumer && just lint-rust-rustfmt-fix
-    cd multimodal-data-platform/data-processing/kafka/kafka-client/kafka-rust/proto-consumer && just lint-rust-rustfmt-fix
     cd multimodal-data-platform/data-processing/kafka/kafka-client/kafka-rust/proto-producer && just lint-rust-rustfmt-fix
     cd multimodal-data-platform/data-processing/kafka/kafka-client/kafka-rust/udp-kafka-bridge && just lint-rust-rustfmt-fix
     cd multimodal-data-platform/data-processing/kafka/kafka-client/kafka-rust/zeromq-kafka-bridge && just lint-rust-rustfmt-fix
@@ -378,7 +376,6 @@ lint-rust-clippy:
     cd multimodal-data-platform/data-orchestration/argo-workflows/cycle-counter && just lint-rust-clippy
     cd multimodal-data-platform/data-processing/convert-robot-data-to-lance/recording-lance && just lint-rust-clippy
     cd multimodal-data-platform/data-processing/kafka/kafka-client/kafka-rust/proto-consumer && just lint-rust-clippy
-    cd multimodal-data-platform/data-processing/kafka/kafka-client/kafka-rust/proto-consumer && just lint-rust-clippy
     cd multimodal-data-platform/data-processing/kafka/kafka-client/kafka-rust/proto-producer && just lint-rust-clippy
     cd multimodal-data-platform/data-processing/kafka/kafka-client/kafka-rust/udp-kafka-bridge && just lint-rust-clippy
     cd multimodal-data-platform/data-processing/kafka/kafka-client/kafka-rust/zeromq-kafka-bridge && just lint-rust-clippy
@@ -412,7 +409,6 @@ lint-rust-clippy-fix:
     cd ethereum && just lint-rust-clippy-fix
     cd multimodal-data-platform/data-orchestration/argo-workflows/cycle-counter && just lint-rust-clippy-fix
     cd multimodal-data-platform/data-processing/convert-robot-data-to-lance/recording-lance && just lint-rust-clippy-fix
-    cd multimodal-data-platform/data-processing/kafka/kafka-client/kafka-rust/proto-consumer && just lint-rust-clippy-fix
     cd multimodal-data-platform/data-processing/kafka/kafka-client/kafka-rust/proto-consumer && just lint-rust-clippy-fix
     cd multimodal-data-platform/data-processing/kafka/kafka-client/kafka-rust/proto-producer && just lint-rust-clippy-fix
     cd multimodal-data-platform/data-processing/kafka/kafka-client/kafka-rust/udp-kafka-bridge && just lint-rust-clippy-fix
