@@ -8,7 +8,6 @@ export default defineConfig({
   plugins: ['eslint', 'import', 'oxc', 'typescript', 'unicorn', 'vitest'],
   env: { node: true },
   rules: {
-    'vitest/expect-expect': 'off',
     'vitest/no-commented-out-tests': 'error',
     'vitest/no-identical-title': 'error',
     'vitest/no-import-node-test': 'error',

@@ -8,7 +8,6 @@ export default defineConfig({
   plugins: ['eslint', 'import', 'jest', 'oxc', 'react', 'typescript', 'unicorn'],
   env: { browser: true, jest: true },
   rules: {
-    'jest/expect-expect': 'off',
     'jest/no-alias-methods': 'error',
     'jest/no-commented-out-tests': 'error',
     'jest/no-deprecated-functions': 'error',

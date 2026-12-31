@@ -3,10 +3,6 @@ import websites from '$lib/data/websites';
 import { render, screen } from '@testing-library/svelte';
 
 describe('SocialList', () => {
-  test('render SocialList', () => {
-    render(SocialList, { websites: websites });
-  });
-
   test('render a link for each website', () => {
     render(SocialList, { websites: websites });
     const links = screen.getAllByRole<HTMLAnchorElement>('link');
