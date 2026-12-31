@@ -574,7 +574,10 @@ static-type-check-python:
     uv run poe static-type-check-python --project=agent/agent-framework/pydantic-ai/applications/chat-pdf
     uv run poe static-type-check-python --project=agent/agentic-physical-ai-analytics/dagster-workflows/store-build
     uv run poe static-type-check-python --project=agent/agentic-physical-ai-analytics/dagster-workflows/store-maintenance
+    uv run poe static-type-check-python --project=agent/agentic-physical-ai-analytics/recording-lance
+    uv run poe static-type-check-python --project=agent/agentic-reinforcement-learning
     uv run poe static-type-check-python --project=agent/evaluation/hm-inspect-ai
+    uv run poe static-type-check-python --project=agent/prompt-optimization/hm-gepa
     uv run poe static-type-check-python --project=agent/robot-use-agent/fast-rua
     uv run poe static-type-check-python --project=agent/robot-use-agent/hm-uni-robot-agent
     uv run poe static-type-check-python --project=ai-infrastructure/cloud-platform/aws/amazon-sagemaker/pytorch-mnist
