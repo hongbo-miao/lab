@@ -36,6 +36,9 @@ name: . Test Docker Image
       dash-parquet-visualizer:
         required: true
         type: boolean
+      hm-confluent-schema-registry:
+        required: true
+        type: boolean
       hm-kafka-iot-kafka-connect:
         required: true
         type: boolean
@@ -142,6 +145,18 @@ jobs:
       image: hm-config-loader
       context: ./api/api-go/config-loader
       file: ./api/api-go/config-loader/Dockerfile
+      push: false
+
+  hm-confluent-schema-registry-build:
+    name: hm-confluent-schema-registry | Build
+    if: ${{ inputs.hm-confluent-schema-registry }}
+    permissions:
+      contents: read
+    uses: ./.github/workflows/.build-docker-image.yaml
+    with:
+      image: hm-confluent-schema-registry
+      context: ./kubernetes/argo-cd/projects/aws/production-hm/confluent-schema-registry/environments/production/image
+      file: ./kubernetes/argo-cd/projects/aws/production-hm/confluent-schema-registry/environments/production/image/Dockerfile
       push: false
 
   hm-dash-parquet-visualizer-build:

@@ -24,6 +24,7 @@ jobs:
           hm-api-python,
           hm-api-rust,
           hm-config-loader,
+          hm-confluent-schema-registry,
           hm-dash-parquet-visualizer,
           hm-decision-logger,
           hm-graphql-server,
