@@ -5,4 +5,5 @@ allowBuilds:
   esbuild: false
   fsevents: false
 engineStrict: true
+minimumReleaseAge: 4320
 saveExact: true

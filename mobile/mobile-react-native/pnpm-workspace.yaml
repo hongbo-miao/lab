@@ -3,4 +3,5 @@ allowBuilds:
   '@parcel/watcher': false
   fsevents: false
 engineStrict: true
+minimumReleaseAge: 4320
 saveExact: true
