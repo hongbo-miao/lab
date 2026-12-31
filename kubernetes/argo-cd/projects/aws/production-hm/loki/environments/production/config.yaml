@@ -2,4 +2,4 @@
 environment: production
 # https://artifacthub.io/packages/helm/grafana-community/loki
 # renovate: datasource=helm depName=loki registryUrl=https://grafana-community.github.io/helm-charts
-helmChartVersion: 22.6.1
+helmChartVersion: 22.6.2
