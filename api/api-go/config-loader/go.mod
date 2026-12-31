@@ -4,8 +4,8 @@ go 1.26.12
 
 require (
 	github.com/buger/jsonparser v1.8.0
-	github.com/gin-contrib/logger v1.2.13
-	github.com/gin-gonic/gin v1.12.0
+	github.com/gin-contrib/logger v1.2.14
+	github.com/gin-gonic/gin v1.13.0
 	github.com/go-resty/resty/v2 v2.17.2
 	github.com/golang-jwt/jwt/v5 v5.4.0
 	github.com/jackc/pgx/v5 v5.13.0
