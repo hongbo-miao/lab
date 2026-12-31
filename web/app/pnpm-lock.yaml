@@ -218,13 +218,13 @@ importers:
     devDependencies:
       '@chromatic-com/storybook':
         specifier: 5.6.2
-        version: 5.6.2(storybook@11.1.0(react@19.3.1))
+        version: 5.6.2(storybook@11.1.2(react@19.3.1))
       '@lhci/cli':
         specifier: 0.18.0
         version: 0.18.0(@types/node@26.6.12)(supports-color@7.2.0)(yauzl@3.4.0)
       '@storybook/svelte-vite':
-        specifier: 11.1.0
-        version: 11.1.0(@sveltejs/vite-plugin-svelte@7.4.0(svelte@5.63.0)(vite@8.4.6(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)))(storybook@11.1.0(react@19.3.1))(svelte@5.63.0)(typescript@7.1.2)(vite@8.4.6(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0))
+        specifier: 11.1.2
+        version: 11.1.2(@sveltejs/vite-plugin-svelte@7.4.0(svelte@5.63.0)(vite@8.4.6(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)))(storybook@11.1.2(react@19.3.1))(svelte@5.63.0)(typescript@7.1.2)(vite@8.4.6(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0))
       '@sveltejs/ts-content-mapper':
         specifier: 0.2.2
         version: 0.2.2(svelte@5.63.0)(typescript@7.1.2)
@@ -265,8 +265,8 @@ importers:
         specifier: 10.0.0
         version: 10.0.0
       storybook:
-        specifier: 11.1.0
-        version: 11.1.0(react@19.3.1)
+        specifier: 11.1.2
+        version: 11.1.2(react@19.3.1)
       svelte-check:
         specifier: 4.8.2
         version: 4.8.2(picomatch@4.0.7)(svelte@5.63.0)(typescript@7.1.2)
@@ -1465,10 +1465,10 @@ packages:
     resolution: {integrity: sha512-P1Cz1dWaFfR4IR+U13mqqiGsLFf1KbayybWwdd2vfctdV6hDpUkgCY0nKOLLTMSoRd/jJNjtbqzf13K8DCCXQw==}
     engines: {node: '>=18'}
 
-  '@storybook/builder-vite@11.1.0':
-    resolution: {integrity: sha512-uOc9uAMGIs6B6l5Lq9EKE5VaLHIG5hqoTXthwhChS3u/xqvNKBgNm1Vl+tJh5azPEGKYfHPJ9mBOElHY6WIgGw==}
+  '@storybook/builder-vite@11.1.2':
+    resolution: {integrity: sha512-uMA3lH7Gn5sQQIqXevBYVe/CAQ/b1bsfCI3Hl6UYiztOzqtRuBY3e/AKw4RH7cMMJD4ryyHNmr13teYQOcaGGw==}
     peerDependencies:
-      storybook: ^11.1.0
+      storybook: ^11.1.2
       vite: ^6.3.0 || ^7.0.0 || ^8.0.0
 
   '@storybook/global@5.0.0':
@@ -1479,19 +1479,19 @@ packages:
     peerDependencies:
       react: ^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0
 
-  '@storybook/svelte-vite@11.1.0':
-    resolution: {integrity: sha512-DGMSRPof7dXgMkYlOuxrjxx4rpJx75FIaFMl/237ideLDljBUO7t5k18K8XA2i7NDu9+bDtmtWQFi5H+YePABg==}
+  '@storybook/svelte-vite@11.1.2':
+    resolution: {integrity: sha512-q/oTCM3J+K+S/zcIPnU9LYAmUXZjrnL8eD7wdFLEwFOnuZsRARy3/7c8xyqOzS/yY3400sMUYgjDvOKjzyamNA==}
     peerDependencies:
       '@sveltejs/vite-plugin-svelte': ^2.0.0 || ^3.0.0 || ^4.0.0 || ^5.0.0 || ^6.0.0 || ^7.0.0
-      storybook: ^11.1.0
+      storybook: ^11.1.2
       svelte: ^5.0.0
       typescript: ^5.9.0 || ^6.0.0 || ^7.0.0
       vite: ^6.3.0 || ^7.0.0 || ^8.0.0
 
-  '@storybook/svelte@11.1.0':
-    resolution: {integrity: sha512-KNRrsk5maFMcTughxVeY3oSWd3ZK4P0ZppsoZIlD0xyZmbzVGTIGRl9WTVzPlG/9R4AuyX7+7PTfJKGAzL9EmA==}
+  '@storybook/svelte@11.1.2':
+    resolution: {integrity: sha512-TRBPDuJ6IFtshQr9McIQe0TYv9A0Cy6OeEXAu1oVb4aanRA8MCm/jmQiyNkCjXKg5KUODxF/jHlIfFkywBiUQA==}
     peerDependencies:
-      storybook: ^11.1.0
+      storybook: ^11.1.2
       svelte: ^5.0.0
       typescript: ^5.9.0 || ^6.0.0 || ^7.0.0
 
@@ -3488,8 +3488,8 @@ packages:
   std-env@4.3.0:
     resolution: {integrity: sha512-OtU/EgQ1kIm5KwqQpBC6ZEMXrZRui11w8zgfTWp8cdO9B8OaPsbA8bTHO2P+HNo1VlUTGMVBwPhydu6poeXiag==}
 
-  storybook@11.1.0:
-    resolution: {integrity: sha512-uQBtP89iLSgt19M29nQKYcBltWRjmmqIlxB0MwV4hoiqscyMNBoamHQl9Fp0CkGURIc0Vg8KEb7S8qkCOtBrlg==}
+  storybook@11.1.2:
+    resolution: {integrity: sha512-BePWfro00XNQINol4cQwCgUgUK5YlIxkKHXIV6e5HCnioBJrkygVFvKz8WGTi5RsrtDTFvV0Rm7WQygSzFMOxQ==}
     hasBin: true
     peerDependencies:
       '@types/react': ^18.0.0 || ^19.0.0
@@ -3984,12 +3984,12 @@ snapshots:
 
   '@borewit/text-codec@1.0.0': {}
 
-  '@chromatic-com/storybook@5.6.2(storybook@11.1.0(react@19.3.1))':
+  '@chromatic-com/storybook@5.6.2(storybook@11.1.2(react@19.3.1))':
     dependencies:
       '@neoconfetti/react': 1.0.0
       chromatic: 18.19.1
       jsonfile: 6.2.1
-      storybook: 11.1.0(react@19.3.1)
+      storybook: 11.1.2(react@19.3.1)
       strip-ansi: 7.2.0
     transitivePeerDependencies:
       - '@chromatic-com/cypress'
@@ -4802,9 +4802,9 @@ snapshots:
 
   '@sindresorhus/is@7.2.0': {}
 
-  '@storybook/builder-vite@11.1.0(storybook@11.1.0(react@19.3.1))(vite@8.4.6(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0))':
+  '@storybook/builder-vite@11.1.2(storybook@11.1.2(react@19.3.1))(vite@8.4.6(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0))':
     dependencies:
-      storybook: 11.1.0(react@19.3.1)
+      storybook: 11.1.2(react@19.3.1)
       vite: 8.4.6(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)
 
   '@storybook/global@5.0.0': {}
@@ -4813,21 +4813,21 @@ snapshots:
     dependencies:
       react: 19.3.1
 
-  '@storybook/svelte-vite@11.1.0(@sveltejs/vite-plugin-svelte@7.4.0(svelte@5.63.0)(vite@8.4.6(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)))(storybook@11.1.0(react@19.3.1))(svelte@5.63.0)(typescript@7.1.2)(vite@8.4.6(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0))':
+  '@storybook/svelte-vite@11.1.2(@sveltejs/vite-plugin-svelte@7.4.0(svelte@5.63.0)(vite@8.4.6(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)))(storybook@11.1.2(react@19.3.1))(svelte@5.63.0)(typescript@7.1.2)(vite@8.4.6(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0))':
     dependencies:
-      '@storybook/builder-vite': 11.1.0(storybook@11.1.0(react@19.3.1))(vite@8.4.6(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0))
-      '@storybook/svelte': 11.1.0(storybook@11.1.0(react@19.3.1))(svelte@5.63.0)(typescript@7.1.2)
+      '@storybook/builder-vite': 11.1.2(storybook@11.1.2(react@19.3.1))(vite@8.4.6(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0))
+      '@storybook/svelte': 11.1.2(storybook@11.1.2(react@19.3.1))(svelte@5.63.0)(typescript@7.1.2)
       '@sveltejs/vite-plugin-svelte': 7.4.0(svelte@5.63.0)(vite@8.4.6(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0))
       magic-string: 1.5.3
-      storybook: 11.1.0(react@19.3.1)
+      storybook: 11.1.2(react@19.3.1)
       svelte: 5.63.0
       typescript: 7.1.2
       vite: 8.4.6(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)
 
-  '@storybook/svelte@11.1.0(storybook@11.1.0(react@19.3.1))(svelte@5.63.0)(typescript@7.1.2)':
+  '@storybook/svelte@11.1.2(storybook@11.1.2(react@19.3.1))(svelte@5.63.0)(typescript@7.1.2)':
     dependencies:
       es-toolkit: 1.54.0
-      storybook: 11.1.0(react@19.3.1)
+      storybook: 11.1.2(react@19.3.1)
       svelte: 5.63.0
       svelte2tsx: 0.7.68(svelte@5.63.0)(typescript@7.1.2)
       ts-dedent: 2.3.0
@@ -6818,7 +6818,7 @@ snapshots:
 
   std-env@4.3.0: {}
 
-  storybook@11.1.0(react@19.3.1):
+  storybook@11.1.2(react@19.3.1):
     dependencies:
       '@storybook/global': 5.0.0
       '@storybook/icons': 2.2.0(react@19.3.1)
