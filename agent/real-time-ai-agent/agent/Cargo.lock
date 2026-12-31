@@ -26,7 +26,7 @@ dependencies = [
  "rig",
  "serde",
  "serde_json",
- "thiserror 2.0.25",
+ "thiserror 2.0.26",
  "tokio",
 ]
 
@@ -776,7 +776,7 @@ dependencies = [
  "num-traits",
  "pastey 0.1.1",
  "rayon",
- "thiserror 2.0.25",
+ "thiserror 2.0.26",
  "v_frame",
  "y4m",
 ]
@@ -2976,7 +2976,7 @@ dependencies = [
  "reqwest 0.12.28",
  "serde",
  "serde_json",
- "thiserror 2.0.25",
+ "thiserror 2.0.26",
  "ureq",
  "windows-sys 0.60.2",
 ]
@@ -3533,7 +3533,7 @@ dependencies = [
  "jni-sys",
  "log",
  "simd_cesu8",
- "thiserror 2.0.25",
+ "thiserror 2.0.26",
  "windows-link 0.100.0",
 ]
 
@@ -4341,7 +4341,7 @@ dependencies = [
  "serde_json",
  "strum 0.28.0",
  "strum_macros 0.28.0",
- "thiserror 2.0.25",
+ "thiserror 2.0.26",
 ]
 
 [[package]]
@@ -4893,7 +4893,7 @@ dependencies = [
  "itertools 0.14.0",
  "parking_lot",
  "percent-encoding",
- "thiserror 2.0.25",
+ "thiserror 2.0.26",
  "tokio",
  "tracing",
  "url",
@@ -5418,7 +5418,7 @@ dependencies = [
  "rustc-hash",
  "rustls",
  "socket2",
- "thiserror 2.0.25",
+ "thiserror 2.0.26",
  "tokio",
  "tracing",
  "web-time",
@@ -5441,7 +5441,7 @@ dependencies = [
  "rustls",
  "rustls-pki-types",
  "slab",
- "thiserror 2.0.25",
+ "thiserror 2.0.26",
  "tinyvec",
  "tracing",
  "web-time",
@@ -5647,7 +5647,7 @@ dependencies = [
  "rand 0.9.5",
  "rand_chacha",
  "simd_helpers",
- "thiserror 2.0.25",
+ "thiserror 2.0.26",
  "v_frame",
  "wasm-bindgen",
 ]
@@ -5720,7 +5720,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "60dc65c0ff1a7ae1294b0c67b9f14baf70b644404010370171787bfac1038fc0"
 dependencies = [
  "libredox",
- "thiserror 2.0.25",
+ "thiserror 2.0.26",
 ]
 
 [[package]]
@@ -5914,7 +5914,7 @@ dependencies = [
  "schemars 1.2.3",
  "serde",
  "serde_json",
- "thiserror 2.0.25",
+ "thiserror 2.0.26",
  "tracing",
  "tracing-futures",
 ]
@@ -5971,7 +5971,7 @@ dependencies = [
  "serde_json",
  "serde_path_to_error",
  "sha2 0.11.3",
- "thiserror 2.0.25",
+ "thiserror 2.0.26",
  "tracing",
  "url",
  "uuid",
@@ -6021,7 +6021,7 @@ dependencies = [
  "rig-core",
  "serde",
  "serde_json",
- "thiserror 2.0.25",
+ "thiserror 2.0.26",
 ]
 
 [[package]]
@@ -6035,7 +6035,7 @@ dependencies = [
  "futures-timer",
  "http",
  "mime",
- "thiserror 2.0.25",
+ "thiserror 2.0.26",
  "tokio",
  "url",
 ]
@@ -6066,7 +6066,7 @@ dependencies = [
  "rig-core",
  "serde",
  "serde_json",
- "thiserror 2.0.25",
+ "thiserror 2.0.26",
 ]
 
 [[package]]
@@ -6093,7 +6093,7 @@ dependencies = [
  "http",
  "reqwest 0.13.5",
  "rig-http",
- "thiserror 2.0.25",
+ "thiserror 2.0.26",
  "tracing",
  "url",
  "webpki-root-certs",
@@ -6107,7 +6107,7 @@ checksum = "b74b93730fb0f1a048431ae8ff8181c4fcd31b50ff8b5cdc7e64f1f9ca9b480e"
 dependencies = [
  "futures",
  "rig-http",
- "thiserror 2.0.25",
+ "thiserror 2.0.26",
  "tokio",
  "tokio-tungstenite",
 ]
@@ -6135,7 +6135,7 @@ dependencies = [
  "rig-core",
  "serde",
  "serde_json",
- "thiserror 2.0.25",
+ "thiserror 2.0.26",
  "tracing",
  "uuid",
 ]
@@ -7076,11 +7076,11 @@ dependencies = [
 
 [[package]]
 name = "thiserror"
-version = "2.0.25"
+version = "2.0.26"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "42bb9719759669f24337b13e09da6726d9cf6c1528d801f7a751f62760f25107"
+checksum = "eed097e7ea265c0cc610729d5a2542355ca5767d9611d32047dd348bb81eb622"
 dependencies = [
- "thiserror-impl 2.0.25",
+ "thiserror-impl 2.0.26",
 ]
 
 [[package]]
@@ -7096,9 +7096,9 @@ dependencies = [
 
 [[package]]
 name = "thiserror-impl"
-version = "2.0.25"
+version = "2.0.26"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "ed5b08946cafb02db38585bb7ef0bc58b735a1ae0eff9a12e13e67ed3f10fe98"
+checksum = "9123361536d497a5b4cf8fec9ff0206aeeb0279cf109811f238a64a956fa8e16"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -7219,7 +7219,7 @@ dependencies = [
  "serde",
  "serde_json",
  "spm_precompiled",
- "thiserror 2.0.25",
+ "thiserror 2.0.26",
  "unicode-normalization-alignments",
  "unicode-segmentation",
  "unicode_categories",
@@ -7486,7 +7486,7 @@ dependencies = [
  "rustls",
  "rustls-pki-types",
  "sha1",
- "thiserror 2.0.25",
+ "thiserror 2.0.26",
 ]
 
 [[package]]
