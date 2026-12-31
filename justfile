@@ -780,6 +780,7 @@ static-type-check-python:
     uv run poe static-type-check-python --project=voice-ai/voice-activity-detection/webrtc-vad
 
 static-type-check-typescript:
+    cd agent/red-teaming/hm-promptfoo && just static-type-check-typescript
     cd api/api-node && just static-type-check-typescript
     cd mobile/mobile-react-native && just static-type-check-typescript
     cd multimodal-data-platform/data-visualization/grafana/panel-plugin && just static-type-check-typescript

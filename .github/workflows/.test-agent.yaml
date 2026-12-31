@@ -18,6 +18,9 @@ name: . Test Agent
       hm-gepa:
         required: true
         type: boolean
+      hm-promptfoo:
+        required: true
+        type: boolean
       langgraph-chat-pdf:
         required: true
         type: boolean
@@ -414,6 +417,31 @@ jobs:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
           directory: agent/prompt-optimization/hm-gepa
+          flags: ${{ github.job }}
+
+  promptfoo-test:
+    name: promptfoo | Test
+    if: ${{ inputs.workflow || inputs.hm-promptfoo }}
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Set up pnpm
+        uses: pnpm/setup@731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1 # v3.2.0
+        with:
+          working-directory: agent/red-teaming/hm-promptfoo
+          require-lockfile: true
+      - name: Test
+        working-directory: agent/red-teaming/hm-promptfoo
+        run: |
+          pnpm run test-coverage
+      - name: Upload coverage to Codecov
+        uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
+        with:
+          token: ${{ secrets.CODECOV_TOKEN }}
+          slug: hongbo-miao/lab
+          directory: agent/red-teaming/hm-promptfoo
           flags: ${{ github.job }}
 
   real-time-ai-agent-test:
