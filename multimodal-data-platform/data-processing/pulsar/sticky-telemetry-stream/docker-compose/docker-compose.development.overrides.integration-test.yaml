@@ -7,12 +7,30 @@ services:
   subscriber:
     profiles: [disabled]
 
+  flink-version-check:
+    build:
+      context: ../sticky-telemetry-stream-flink-compute
+      dockerfile: Dockerfile
+    command:
+      - sh
+      - -c
+      - |
+        flink_minor_version=$$(python -c 'from importlib.metadata import version; print(version("apache-flink").rpartition(".")[0])')
+        if ! ls /app/lib/flink-sql-connector-pulsar-*-"$$flink_minor_version".jar; then
+          echo "pyproject.toml has PyFlink $$flink_minor_version, but the image has $$(ls /app/lib/flink-sql-connector-pulsar-*.jar)"
+          exit 1
+        fi
+    profiles:
+      - integration-test
+
   integration-test-runner:
     build:
       context: ../sticky-telemetry-stream-integration-test
       dockerfile: Dockerfile
     container_name: integration-test-runner
     depends_on:
+      flink-version-check:
+        condition: service_completed_successfully
       jdbc-sink-initialize:
         condition: service_completed_successfully
       jdbc-batch-results-sink-initialize:
