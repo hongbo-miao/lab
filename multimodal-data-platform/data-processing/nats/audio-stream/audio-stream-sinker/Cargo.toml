@@ -7,7 +7,7 @@ edition = "2024"
 anyhow = "=1.0.105"
 arrow = { version = "=60.2.0", features = ["prettyprint"] }
 async-nats = "=0.53.0"
-capnp = "=0.28.7"
+capnp = "=0.28.8"
 chrono = "=0.4.46"
 dotenvy = "=0.15.7"
 futures-util = "=0.3.34"

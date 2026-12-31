@@ -8,6 +8,6 @@ anyhow = "=1.0.105"
 shared = { path = "../shared" }
 temporalio-client = "=1.4.0"
 temporalio-sdk = "=1.4.0"
-tokio = { version = "=1.55.0", features = ["full"] }
+tokio = { version = "=1.55.1", features = ["full"] }
 tracing = "=0.1.45"
 tracing-subscriber = "=0.3.24"
