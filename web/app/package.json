@@ -50,7 +50,7 @@
     "chromatic": "19.0.3",
     "jsdom": "31.3.0",
     "oxfmt": "0.84.0",
-    "oxlint": "1.99.0",
+    "oxlint": "1.100.0",
     "sitemap": "10.0.0",
     "storybook": "11.1.0",
     "svelte-check": "4.8.2",
