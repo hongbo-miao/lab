@@ -20,7 +20,7 @@ flowchart LR
 
 The safety check is its own node, so it works no matter which node sends the commands. [Nav2](https://docs.nav2.org) has a collision monitor for the same reason.
 
-You need [ROS Lyrical](https://docs.ros.org/en/lyrical/Installation.html), [Rust](https://rustup.rs) and the [colcon plugins for Rust](https://github.com/ros2-rust/ros2_rust#prerequisites).
+You need [ROS Lyrical](https://docs.ros.org/en/lyrical/Get-Started/Installation.html), [Rust](https://rustup.rs) and the [colcon plugins for Rust](https://github.com/ros2-rust/ros2_rust#prerequisites).
 
 ```sh
 just ros2-launch
