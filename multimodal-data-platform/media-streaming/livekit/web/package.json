@@ -3,7 +3,7 @@
   "name": "web",
   "private": true,
   "type": "module",
-  "packageManager": "pnpm@12.30.1",
+  "packageManager": "pnpm@12.31.0",
   "scripts": {
     "dev": "vite",
     "build": "tsc && vite build",
@@ -26,6 +26,6 @@
     "oxfmt": "0.84.0",
     "oxlint": "1.99.0",
     "typescript": "7.1.2",
-    "vite": "8.4.5"
+    "vite": "8.4.6"
   }
 }

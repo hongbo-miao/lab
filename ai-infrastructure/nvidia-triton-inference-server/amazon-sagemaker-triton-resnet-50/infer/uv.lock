@@ -160,26 +160,26 @@ wheels = [
 
 [[package]]
 name = "geventhttpclient"
-version = "2.6.3"
+version = "2.7.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "brotli" },
     { name = "certifi" },
     { name = "gevent" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/00/3a/4650561ceffc7b3226c7c1f3065b038065ede3ee194ccaca85c5f07628c6/geventhttpclient-2.6.3.tar.gz", hash = "sha256:261f10aa55fde83eab4c181a20fa3c01764d8049d4010967d2593ed6b1b074b6", size = 228157, upload-time = "2026-12-20T08:20:03.593Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/f8/f5/b351cf91e145b0945464da08faedb567b75dd1b1f358776ddcfcf27799f8/geventhttpclient-2.7.1.tar.gz", hash = "sha256:6bdaf64662ec32fe687e4c427214b9bb2d705858e9aa148559c1044650983844", size = 315403, upload-time = "2026-12-26T23:44:05.548Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/dc/c6/45b8306a4b7c037242d580b3ae4e76eb4bab280fe44043ca0f3628605966/geventhttpclient-2.6.3-cp315-cp315-macosx_10_15_universal2.whl", hash = "sha256:e4b952e12fcc90519f45af688a3f450236c6f81e8f64ef4eed82f9629055f198", size = 111452, upload-time = "2026-12-20T08:19:53.212Z" },
-    { url = "https://files.pythonhosted.org/packages/48/13/0116ba1e27f51adbc5ae481646b038e91c21107e8c6910db6216ad14e555/geventhttpclient-2.6.3-cp315-cp315-macosx_10_15_x86_64.whl", hash = "sha256:d6fc1aa86bd5a514762f59b9df5c518016ef2bfd3122e0f683b1431f1b660470", size = 85984, upload-time = "2026-12-20T08:19:54.066Z" },
-    { url = "https://files.pythonhosted.org/packages/f5/f6/fe52e54cb6afdd491e0d670ce1c6c45f759deff6b8e29abc73324a137dc6/geventhttpclient-2.6.3-cp315-cp315-macosx_11_0_arm64.whl", hash = "sha256:d0de0b66d5e9994c686f242a0b906e8bb21a11677de4ebd52c46284a6603a556", size = 88173, upload-time = "2026-12-20T08:19:55.014Z" },
-    { url = "https://files.pythonhosted.org/packages/4e/be/00a698813cfe5f30bd4fa972483bdbc468a957a2f1ce77c3602768c257b6/geventhttpclient-2.6.3-cp315-cp315-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl", hash = "sha256:70418ced9b80d81e84b8ad2973c9698d60a86f3a353933c572b4553c0dcbf49f", size = 164693, upload-time = "2026-12-20T08:19:55.906Z" },
-    { url = "https://files.pythonhosted.org/packages/cc/25/a170a109ff2fa5b6fb02cec30ac7737b4e8557fe1f8ebd73ce2907894862/geventhttpclient-2.6.3-cp315-cp315-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:bd5f4f472dccf4cb0e76e3bde30040f9ad7dfae839090a9718048d3a5d9f569b", size = 167712, upload-time = "2026-12-20T08:19:56.829Z" },
-    { url = "https://files.pythonhosted.org/packages/38/cb/178a8a7bb94085fec2e879bcc214c337a62ce42f7524add4298a5a55c522/geventhttpclient-2.6.3-cp315-cp315-manylinux2014_ppc64le.manylinux_2_17_ppc64le.manylinux_2_28_ppc64le.whl", hash = "sha256:c15ff6735c2d0d52bbc81e2e94aa7815523c1d65db2f0957d8d677e9332b121f", size = 173039, upload-time = "2026-12-20T08:19:57.85Z" },
-    { url = "https://files.pythonhosted.org/packages/80/d6/18cde35dfc7e637e9b980c9a1f7ed27d700fc5e709678e84d24e638b427f/geventhttpclient-2.6.3-cp315-cp315-musllinux_1_2_aarch64.whl", hash = "sha256:5e5b26303ed9fac6ee1a6cf67a02387311b087c7e7255dd182c685ea503f8448", size = 164268, upload-time = "2026-12-20T08:19:58.808Z" },
-    { url = "https://files.pythonhosted.org/packages/8b/a4/91077b7aa805ce7cf085ab909aa3c14632a5b30f4003bbb8256b0954b9bb/geventhttpclient-2.6.3-cp315-cp315-musllinux_1_2_x86_64.whl", hash = "sha256:6ae26272be266627213e285a2f6489c5d165cd8b1e6bb456d7a677bcae7d68f3", size = 160222, upload-time = "2026-12-20T08:19:59.838Z" },
-    { url = "https://files.pythonhosted.org/packages/dc/7b/b41b3e49269470082794828689bb08f87da6935b4073792a83e659677cdb/geventhttpclient-2.6.3-cp315-cp315-win32.whl", hash = "sha256:56fb3b27c26dd63fb329217511c3c5fc528d55c67f4dd94a1ad28d86d1dc6222", size = 85675, upload-time = "2026-12-20T08:20:00.81Z" },
-    { url = "https://files.pythonhosted.org/packages/51/8f/ebeb33d0e51adbccd9fc23d5e11e00fe2377d9ace051f0af0df7d6f56454/geventhttpclient-2.6.3-cp315-cp315-win_amd64.whl", hash = "sha256:cab23bffc7ca3aa0048784a80d99107bf149e9f2100b9eb3248d8a415b8ad87e", size = 85801, upload-time = "2026-12-20T08:20:01.723Z" },
-    { url = "https://files.pythonhosted.org/packages/48/4d/f14eff9bed2709bb29d904536be3e06a03176d353f40bbe47c82187d813f/geventhttpclient-2.6.3-cp315-cp315-win_arm64.whl", hash = "sha256:07ad1140e3dda1f1560feb18a97d10bfec96d560c1932087415418c0814b5c2e", size = 85632, upload-time = "2026-12-20T08:20:02.627Z" },
+    { url = "https://files.pythonhosted.org/packages/b9/f8/620e893daef47bbe0c606d30252e84992a724b9bfb37ff46d19a8713b0d3/geventhttpclient-2.7.1-cp315-cp315-macosx_10_15_universal2.whl", hash = "sha256:c74e61d50f6bbd5a3017fafb233bb5551502a4c6aedd4879daa0c23b71d556b4", size = 152539, upload-time = "2026-12-26T23:43:54.935Z" },
+    { url = "https://files.pythonhosted.org/packages/94/b9/2039eea46a97283a209a8ee3932ced93bff4d49f79409ffb962328d273a3/geventhttpclient-2.7.1-cp315-cp315-macosx_10_15_x86_64.whl", hash = "sha256:7f020de3fe46d940aa53d9e1cddfe82c8dcc4c1e17f33beb824d71ac706d0e90", size = 127016, upload-time = "2026-12-26T23:43:56.013Z" },
+    { url = "https://files.pythonhosted.org/packages/77/4e/20e36d1a974d7c08185defd6e4e59fb2232d16b3db396156d8b8fee0fccf/geventhttpclient-2.7.1-cp315-cp315-macosx_11_0_arm64.whl", hash = "sha256:002f471a665ce87347d2e070116164495edf82f078e7ebbd21bab4569a397d95", size = 128962, upload-time = "2026-12-26T23:43:56.832Z" },
+    { url = "https://files.pythonhosted.org/packages/67/a2/0ba48bda29c76b3dd9df688859ba5035426866538cdb6fcc05da660026c0/geventhttpclient-2.7.1-cp315-cp315-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl", hash = "sha256:fcbc029d4beddd2eca8909f497140031064ed061b049cb865ab95a6901dfa041", size = 206168, upload-time = "2026-12-26T23:43:57.677Z" },
+    { url = "https://files.pythonhosted.org/packages/79/c7/cff3f5af92225e7f04296895cdda33f4a8535465baf56d19c81a0224ec4a/geventhttpclient-2.7.1-cp315-cp315-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:db86831d3d0b5b2548d64009222a86d84763f092d1b0927c3cd0228448de53df", size = 209030, upload-time = "2026-12-26T23:43:58.623Z" },
+    { url = "https://files.pythonhosted.org/packages/00/78/56eb0334266f6c4490e3f5d47086a23e294f6ae67fa0316e2245048a2e60/geventhttpclient-2.7.1-cp315-cp315-manylinux2014_ppc64le.manylinux_2_17_ppc64le.manylinux_2_28_ppc64le.whl", hash = "sha256:d2d0399c5bef02cb818347e8ecd300ba8af2098e40573dbebe43e2129864dd57", size = 214649, upload-time = "2026-12-26T23:43:59.606Z" },
+    { url = "https://files.pythonhosted.org/packages/b6/a9/b5eb772df85b4cd339487a59f4e861b2bffa44b9721c22c56096fdab0e9e/geventhttpclient-2.7.1-cp315-cp315-musllinux_1_2_aarch64.whl", hash = "sha256:1d1f9a79de4721735e45719ebd6b3c2c74ab35d8c53d03c5f212e222d8a36b3a", size = 205577, upload-time = "2026-12-26T23:44:00.475Z" },
+    { url = "https://files.pythonhosted.org/packages/29/87/1946452b62a95534538bd46459b953b741b3546d078f6b12e46aceb6172e/geventhttpclient-2.7.1-cp315-cp315-musllinux_1_2_x86_64.whl", hash = "sha256:9f53ac3b5585b28377ef99013d789cd21ab5978d8af8d92e9d6942107a3fd78c", size = 201776, upload-time = "2026-12-26T23:44:01.578Z" },
+    { url = "https://files.pythonhosted.org/packages/91/45/5027a0fca2b8c9665fbd5ce6031ecff35fccdf9c457301822b827ca38b79/geventhttpclient-2.7.1-cp315-cp315-win32.whl", hash = "sha256:13da1da61a86b6276323785fa5add2ac3053d249e137bc5e040db9c4a9730022", size = 126831, upload-time = "2026-12-26T23:44:02.719Z" },
+    { url = "https://files.pythonhosted.org/packages/92/a9/8e94911597959b9b66f7e856b680e6099d4a6c8ab2440a1d998ae642c2ad/geventhttpclient-2.7.1-cp315-cp315-win_amd64.whl", hash = "sha256:d5ecbc18ea3b285c3842664cd906a5dea2998b69477a9cceddccbf93ba3a8c36", size = 126840, upload-time = "2026-12-26T23:44:03.801Z" },
+    { url = "https://files.pythonhosted.org/packages/c2/88/3c1295a94019d8196f3c37ea37e8e96c7a5a850d0ba34a86edf74d499be0/geventhttpclient-2.7.1-cp315-cp315-win_arm64.whl", hash = "sha256:2219691a199b50c624a0ccfe41a94b301d65207da01e477770a5cd266e2700ec", size = 126776, upload-time = "2026-12-26T23:44:04.666Z" },
 ]
 
 [[package]]
@@ -235,7 +235,7 @@ dev = [
 requires-dist = [
     { name = "boto3", specifier = "==1.45.8" },
     { name = "gevent", specifier = "==26.9.0" },
-    { name = "geventhttpclient", specifier = "==2.6.3" },
+    { name = "geventhttpclient", specifier = "==2.7.1" },
     { name = "numpy", specifier = "==2.5.5" },
     { name = "orjson", specifier = "==3.13.0" },
     { name = "pillow", specifier = "==13.0.0" },

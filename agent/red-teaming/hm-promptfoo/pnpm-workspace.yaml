@@ -1,0 +1,6 @@
+---
+allowBuilds:
+  esbuild: false
+engineStrict: true
+minimumReleaseAge: 4320
+saveExact: true

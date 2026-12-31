@@ -5,7 +5,7 @@ edition = "2024"
 
 [dependencies]
 soapysdr = "=0.5.1"
-tokio = { version = "=1.55.0", features = [
+tokio = { version = "=1.55.1", features = [
   "rt-multi-thread",
   "macros",
   "sync",

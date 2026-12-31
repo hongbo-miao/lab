@@ -1,0 +1,47 @@
+# Keep everything on this machine
+export PROMPTFOO_DISABLE_REMOTE_GENERATION := "true"
+export PROMPTFOO_DISABLE_TELEMETRY := "true"
+export PROMPTFOO_DISABLE_SHARING := "true"
+export PROMPTFOO_DISABLE_UPDATE := "true"
+
+# Successful attacks are a result here, not an error
+export PROMPTFOO_FAILED_TEST_EXIT_CODE := "0"
+
+update-lock-file:
+    pnpm install --lockfile-only
+
+install-dependencies:
+    pnpm install
+
+build-notes-server:
+    cd ../../model-context-protocol && cargo build --release
+
+start-models:
+    llama-server --models-preset models.ini --host 127.0.0.1 --port 8080
+
+# Write new attacks to attacks.yaml
+generate:
+    pnpm run generate
+
+# Run the attacks against each version of the assistant
+dev:
+    pnpm run dev
+
+# Read every conversation in the browser
+view:
+    pnpm run view
+
+test:
+    pnpm run test
+
+test-coverage:
+    pnpm run test-coverage
+
+lint-javascript:
+    pnpm run lint-javascript
+
+lint-javascript-fix:
+    pnpm run lint-javascript-fix
+
+static-type-check-typescript:
+    pnpm run static-type-check-typescript
