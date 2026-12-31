@@ -193,8 +193,7 @@ jobs:
       - name: Set up Rust
         uses: actions-rust-lang/setup-rust-toolchain@3f76200202540b8520e0c156f4476e06c333d410 # v2.0.2
         with:
-          cache: true
-          cache-save-if: ${{ github.ref == 'refs/heads/main' }}
+          cache: false
           rust-src-dir: agent/agentic-physical-ai-analytics/mcp-server
       - name: Test
         working-directory: agent/agentic-physical-ai-analytics/mcp-server
@@ -213,8 +212,7 @@ jobs:
       - name: Set up Rust
         uses: actions-rust-lang/setup-rust-toolchain@3f76200202540b8520e0c156f4476e06c333d410 # v2.0.2
         with:
-          cache: true
-          cache-save-if: ${{ github.ref == 'refs/heads/main' }}
+          cache: false
           rust-src-dir: agent/agentic-physical-ai-analytics/recording-lance
       - name: Install uv
         uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
@@ -252,8 +250,7 @@ jobs:
       - name: Set up Rust
         uses: actions-rust-lang/setup-rust-toolchain@3f76200202540b8520e0c156f4476e06c333d410 # v2.0.2
         with:
-          cache: true
-          cache-save-if: ${{ github.ref == 'refs/heads/main' }}
+          cache: false
           rust-src-dir: agent/agentic-physical-ai-analytics/recording-lance
       - name: Install uv
         uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
@@ -300,8 +297,7 @@ jobs:
       - name: Set up Rust
         uses: actions-rust-lang/setup-rust-toolchain@3f76200202540b8520e0c156f4476e06c333d410 # v2.0.2
         with:
-          cache: true
-          cache-save-if: ${{ github.ref == 'refs/heads/main' }}
+          cache: false
           rust-src-dir: agent/agentic-physical-ai-analytics/rerun-exporter
       - name: Test
         working-directory: agent/agentic-physical-ai-analytics/rerun-exporter
@@ -352,8 +348,7 @@ jobs:
       - name: Set up Rust
         uses: actions-rust-lang/setup-rust-toolchain@3f76200202540b8520e0c156f4476e06c333d410 # v2.0.2
         with:
-          cache: true
-          cache-save-if: ${{ github.ref == 'refs/heads/main' }}
+          cache: false
           rust-src-dir: agent/computer-use-agent/streaming-computer-use
       - name: Install fonts
         uses: awalsh128/cache-apt-pkgs-action@e2386ded6683564b40299d8b8e2ecd74275cd899 # v2.1.0
@@ -376,8 +371,7 @@ jobs:
       - name: Set up Rust
         uses: actions-rust-lang/setup-rust-toolchain@3f76200202540b8520e0c156f4476e06c333d410 # v2.0.2
         with:
-          cache: true
-          cache-save-if: ${{ github.ref == 'refs/heads/main' }}
+          cache: false
           rust-src-dir: agent/model-context-protocol
       - name: Install dependencies
         working-directory: agent/model-context-protocol
@@ -463,8 +457,7 @@ jobs:
       - name: Set up Rust
         uses: actions-rust-lang/setup-rust-toolchain@3f76200202540b8520e0c156f4476e06c333d410 # v2.0.2
         with:
-          cache: true
-          cache-save-if: ${{ github.ref == 'refs/heads/main' }}
+          cache: false
           rust-src-dir: agent/real-time-ai-agent/agent
       - name: Install dependencies
         working-directory: agent/real-time-ai-agent/agent

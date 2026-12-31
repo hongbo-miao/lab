@@ -64,7 +64,7 @@ jobs:
         uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
           go-version-file: api/api-go/config-loader/go.mod
-          cache-dependency-path: api/api-go/config-loader/go.sum
+          cache: false
       - name: Test
         working-directory: api/api-go/config-loader
         run: |
@@ -89,7 +89,7 @@ jobs:
         uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
           go-version-file: api/api-go/decision-logger/go.mod
-          cache-dependency-path: api/api-go/decision-logger/go.sum
+          cache: false
       - name: Test
         working-directory: api/api-go/decision-logger
         run: |
@@ -130,7 +130,7 @@ jobs:
         uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
           go-version-file: api/api-go/graphql-server/go.mod
-          cache-dependency-path: api/api-go/graphql-server/go.sum
+          cache: false
       - name: Test
         working-directory: api/api-go/graphql-server
         run: |
@@ -155,7 +155,7 @@ jobs:
         uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
           go-version-file: api/api-go/grpc-server/go.mod
-          cache-dependency-path: api/api-go/grpc-server/go.sum
+          cache: false
       - name: Test
         working-directory: api/api-go/grpc-server
         run: |
@@ -257,8 +257,7 @@ jobs:
       - name: Set up Rust
         uses: actions-rust-lang/setup-rust-toolchain@3f76200202540b8520e0c156f4476e06c333d410 # v2.0.2
         with:
-          cache: true
-          cache-save-if: ${{ github.ref == 'refs/heads/main' }}
+          cache: false
           rust-src-dir: api/api-rust
       - name: Install system dependencies
         uses: awalsh128/cache-apt-pkgs-action@e2386ded6683564b40299d8b8e2ecd74275cd899 # v2.1.0
@@ -318,8 +317,7 @@ jobs:
       - name: Set up Rust
         uses: actions-rust-lang/setup-rust-toolchain@3f76200202540b8520e0c156f4476e06c333d410 # v2.0.2
         with:
-          cache: true
-          cache-save-if: ${{ github.ref == 'refs/heads/main' }}
+          cache: false
           rust-src-dir: api/foreign-function-interface/ffi-rust-calculator
       - name: Install dependencies
         working-directory: api/foreign-function-interface/ffi-rust-calculator
