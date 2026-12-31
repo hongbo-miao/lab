@@ -6,7 +6,7 @@ RUN pnpm install --frozen-lockfile
 COPY app ./
 RUN pnpm run build
 
-FROM docker.io/rust:1.100.0-slim-trixie AS server-builder
+FROM docker.io/rust:1.100.1-slim-trixie AS server-builder
 WORKDIR /usr/src/app
 COPY server/Cargo.toml server/Cargo.lock ./
 COPY server/src/ src/
