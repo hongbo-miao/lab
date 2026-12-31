@@ -8,8 +8,10 @@ WORKER_IPS := "10.100.200.1 10.100.200.2 10.100.200.3"
 FIRST_CONTROL_PLANE_IP := "10.100.100.1"
 INSTALL_DISK := "/dev/sda"
 TALOS_VERSION := "v1.15.0"
+# The default image of https://factory.talos.dev, without extensions
+INSTALL_IMAGE := "factory.talos.dev/metal-installer/376567988ad370138ad8b2698212367b8edcb69b5fd68c80be1f2ec7d603b4ba:" + TALOS_VERSION
 # Must be a version that Cilium tests against
-KUBERNETES_VERSION := "1.37.4"
+KUBERNETES_VERSION := "1.36.8"
 CILIUM_VERSION := "1.20.6"
 
 # Keep secrets.yaml safe, the cluster can't be managed without it
@@ -23,6 +25,7 @@ generate-config:
         --talos-version={{ TALOS_VERSION }} \
         --kubernetes-version={{ KUBERNETES_VERSION }} \
         --install-disk={{ INSTALL_DISK }} \
+        --install-image={{ INSTALL_IMAGE }} \
         --config-patch=@patches/all.yaml \
         --config-patch-control-plane=@patches/control-plane.yaml \
         --with-docs=false \
@@ -44,6 +47,7 @@ apply-config:
 bootstrap:
     talosctl bootstrap
     talosctl kubeconfig .generated/kubeconfig --force
+    for i in $(seq 60); do kubectl get --raw=/readyz && exit 0; sleep 5; done; exit 1
 
 install-cilium:
     helm upgrade cilium oci://quay.io/cilium/charts/cilium \
