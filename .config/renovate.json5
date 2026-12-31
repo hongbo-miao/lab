@@ -7,7 +7,7 @@
     ':disableDependencyDashboard',
     ':semanticCommitTypeAll(chore)',
   ],
-  minimumReleaseAge: '7 days',
+  minimumReleaseAge: '3 days',
   prConcurrentLimit: 0,
   prHourlyLimit: 0,
   separateMajorMinor: true,
