@@ -3,7 +3,7 @@ module github.com/hongbo-miao/lab/api/api-go/config-loader
 go 1.26.12
 
 require (
-	github.com/buger/jsonparser v1.7.0
+	github.com/buger/jsonparser v1.8.0
 	github.com/gin-contrib/logger v1.2.13
 	github.com/gin-gonic/gin v1.12.0
 	github.com/go-resty/resty/v2 v2.17.2
