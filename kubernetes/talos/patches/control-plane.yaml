@@ -1,0 +1,23 @@
+# https://docs.siderolabs.com/talos/v1.15/networking/advanced/vip
+---
+# The first network card of a node gets the alias net0
+apiVersion: v1alpha1
+kind: LinkAliasConfig
+name: net%d
+selector:
+  match: "true"
+---
+# Must match VIRTUAL_IP in the justfile
+apiVersion: v1alpha1
+kind: Layer2VIPConfig
+name: 10.100.100.100
+link: net0
+---
+# Cilium replaces Flannel and kube-proxy
+apiVersion: v1alpha1
+kind: KubeFlannelCNIConfig
+$patch: delete
+---
+apiVersion: v1alpha1
+kind: KubeProxyConfig
+enabled: false

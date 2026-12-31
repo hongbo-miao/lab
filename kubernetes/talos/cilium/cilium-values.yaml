@@ -1,0 +1,51 @@
+# https://docs.siderolabs.com/kubernetes-guides/cni/deploying-cilium
+---
+ipam:
+  mode: kubernetes
+kubeProxyReplacement: true
+# KubePrism, the API server load balancer that Talos runs on every node
+k8sServiceHost: localhost
+k8sServicePort: 7445
+# Talos already mounts cgroup v2
+cgroup:
+  autoMount:
+    enabled: false
+  hostRoot: /sys/fs/cgroup
+# Talos does not let pods load kernel modules, so SYS_MODULE is left out
+securityContext:
+  capabilities:
+    ciliumAgent:
+      - CHOWN
+      - KILL
+      - NET_ADMIN
+      - NET_RAW
+      - IPC_LOCK
+      - SYS_ADMIN
+      - SYS_RESOURCE
+      - DAC_OVERRIDE
+      - FOWNER
+      - SETGID
+      - SETUID
+    cleanCiliumState:
+      - NET_ADMIN
+      - SYS_ADMIN
+      - SYS_RESOURCE
+encryption:
+  enabled: true
+  type: wireguard
+operator:
+  replicas: 1
+hubble:
+  enabled: true
+  metrics:
+    enabled:
+      - dns:query;ignoreAAAA
+      - drop
+      - tcp
+      - flow
+      - icmp
+      - http
+  relay:
+    enabled: true
+  ui:
+    enabled: true
