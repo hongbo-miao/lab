@@ -5,12 +5,8 @@
  */
 export default {
   packageManager: 'pnpm',
-  plugins: ['@stryker-mutator/jest-runner'],
+  plugins: ['@stryker-mutator/vitest-runner'],
   reporters: ['html', 'clear-text', 'progress', 'dashboard'],
-  testRunner: 'jest',
+  testRunner: 'vitest',
   coverageAnalysis: 'perTest',
-  jest: {
-    configFile: 'jest.config.mjs',
-    enableFindRelatedTests: true,
-  },
 };

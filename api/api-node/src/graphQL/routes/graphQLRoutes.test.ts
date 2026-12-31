@@ -2,10 +2,7 @@ import websocket from '@fastify/websocket';
 import Fastify from 'fastify';
 import jsonwebtoken from 'jsonwebtoken';
 import config from '../../config.js';
-
-// graphql-depth-limit is CommonJS, so Jest needs graphql loaded before it
-await import('graphql');
-const { default: graphQLRoutes } = await import('./graphQLRoutes.js');
+import graphQLRoutes from './graphQLRoutes.js';
 
 const upload = async (size: number, headers: Record<string, string> = {}) => {
   const form = new FormData();
