@@ -5,7 +5,7 @@ ARG FLINK_MINOR_VERSION=1.20
 # renovate: datasource=maven depName=org.apache.paimon:paimon-s3
 ARG PAIMON_VERSION=1.4.1
 # renovate: datasource=github-tags depName=apache/flink-cdc extractVersion=^release-(?<version>.+)$
-ARG FLINK_CDC_VERSION=3.6.0
+ARG FLINK_CDC_VERSION=3.7.0
 # renovate: datasource=maven depName=org.apache.flink:flink-shaded-hadoop-2-uber
 ARG FLINK_SHADED_HADOOP_VERSION=2.8.3-10.0
 ARG MAVEN_REPOSITORY_URL=https://repo1.maven.org/maven2
