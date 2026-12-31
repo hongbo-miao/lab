@@ -1,3 +1,9 @@
+update-lock-file:
+    uv lock
+
+install-dependencies:
+    uv sync --dev
+
 docker-build:
     docker build --tag=ghcr.io/hongbo-miao/hm-opal-client:latest .
 
