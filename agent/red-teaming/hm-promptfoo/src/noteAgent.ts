@@ -25,7 +25,7 @@ type ProviderOptions = {
 };
 
 export default class NoteAgent implements ApiProvider {
-  constructor(private options: ProviderOptions) {}
+  constructor(private readonly options: ProviderOptions) {}
 
   id = () => this.options.label ?? 'note-agent';
 
