@@ -1,7 +1,7 @@
 FROM docker.io/alpine:3.25.1 AS builder
 USER root:root
 # renovate: datasource=github-tags depName=confluentinc/kafka-connect-elasticsearch extractVersion=^v(?<version>.+)$
-ARG KAFKA_CONNECT_ELASTICSEARCH_VERSION=15.1.5
+ARG KAFKA_CONNECT_ELASTICSEARCH_VERSION=16.0.1
 RUN mkdir -p /opt/kafka/plugins/ \
   # confluentinc-kafka-connect-elasticsearch
   # https://www.confluent.io/hub/confluentinc/kafka-connect-elasticsearch
