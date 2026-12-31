@@ -237,7 +237,7 @@ jobs:
         run: |
           # colcon also runs cargo outside the project folder
           rustup default "$(rustup show active-toolchain | cut -d ' ' -f 1)"
-          pip3 install --break-system-packages colcon-cargo==0.2.0 colcon-ros-cargo==0.2.0
+          pip3 install --break-system-packages --only-binary :all: colcon-cargo==0.2.0 colcon-ros-cargo==0.2.0
       - name: Lint Rust (Clippy)
         working-directory: physical-ai/robotics/robot-operating-system/src/collision_monitor
         run: |
