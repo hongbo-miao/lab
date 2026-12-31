@@ -31,6 +31,7 @@ module-name = "recording_lance._core"
 
 [tool.uv]
 required-version = ">=0.14.0"
+exclude-newer = "7 days"
 # Rebuild the Rust core when its sources change
 cache-keys = [
   { file = "pyproject.toml" },

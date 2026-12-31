@@ -17,6 +17,7 @@ dev = [
 [tool.uv]
 package = false
 required-version = ">=0.14.0"
+exclude-newer = "7 days"
 
 [tool.poe.tasks]
 deploy = "python src/deploy.py"
