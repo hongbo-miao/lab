@@ -33,12 +33,19 @@ services:
       - fluss-tablet
       - model
     configs:
+      - source: pom
+        target: /pom.xml
       - source: test-sql
         target: /test.sql
     command:
       - bash
       - -c
       - |
+        flink_minor_version=$$(sed -n 's|.*<flink.version>\([0-9]*\.[0-9]*\)\..*|\1|p' /pom.xml)
+        if ! ls lib/flink-dist-"$$flink_minor_version".*.jar; then
+          echo "pom.xml targets Flink $$flink_minor_version, but the image has $$(ls lib/flink-dist-*.jar)"
+          exit 1
+        fi
         bin/start-cluster.sh
         # The SQL client exits with 0 even when a statement fails
         for attempt in $$(seq 12); do
@@ -68,6 +75,8 @@ configs:
           return 200 '{"id":"1","object":"chat.completion","created":1,"model":"test","choices":[{"index":0,"finish_reason":"stop","message":{"role":"assistant","content":"urgent"}}]}';
         }
       }
+  pom:
+    file: pom.xml
   test-sql:
     content: |
       SET 'table.dml-sync' = 'true';
