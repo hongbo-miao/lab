@@ -99,7 +99,11 @@
       groupName: 'arrow-related packages',
       matchPackageNames: [
         'arrow',
+        'arrow-array',
+        'arrow-buffer',
         'arrow-flight',
+        'arrow-json',
+        'arrow-schema',
         'parquet',
       ],
     },
@@ -304,6 +308,16 @@
         '@opentelemetry/sdk-metrics',
         '@opentelemetry/sdk-trace',
         '@opentelemetry/semantic-conventions',
+      ],
+    },
+    // Group PMetal-related packages
+    {
+      groupName: 'pmetal-related packages',
+      matchPackageNames: [
+        'pmetal-cache',
+        'pmetal-data',
+        'pmetal-models',
+        'pmetal-runtime',
       ],
     },
     // Group pnpm-related packages
