@@ -155,17 +155,19 @@
   roles:
     - role: github_actions_runner
       vars:
-        github_actions_runner_docker_image: myoung34/github-runner:2.328.0-ubuntu-noble
+        # renovate: datasource=docker depName=myoung34/github-runner
+        github_actions_runner_docker_image: myoung34/github-runner:2.339.1-ubuntu-noble
         github_actions_runner_repo_url: https://github.com/hongbo-miao/lab
         github_actions_runner_access_token: "{{ hostvars[inventory_hostname]['github_actions_runner_access_token'] }}"
     - role: ollama
       vars:
-        ollama_docker_image: docker.io/ollama/ollama:0.11.10
+        # renovate: datasource=docker depName=docker.io/ollama/ollama
+        ollama_docker_image: docker.io/ollama/ollama:0.40.26
         ollama_port: 11434
         ollama_gpu_devices: "'\"device=0\"'"
     - role: vllm
       vars:
-        vllm_docker_image: docker.io/vllm/vllm-openai:v0.10.1.1
+        vllm_docker_image: docker.io/vllm/vllm-openai:v0.34.0
         vllm_port: 44194
         vllm_model: Qwen/Qwen3-14B-AWQ
         vllm_max_model_len: 8192

@@ -31,15 +31,16 @@
     },
   ],
   customManagers: [
-    // Update Helm chart versions and image tags in Argo CD files
+    // Update Helm chart versions and image tags in Ansible and Argo CD files
     {
       customType: 'regex',
       managerFilePatterns: [
+        'ai-infrastructure/ansible/playbooks/*.yaml',
         'kubernetes/argo-cd/projects/**/config.yaml',
         'kubernetes/argo-cd/projects/**/values.yaml',
       ],
       matchStrings: [
-        '# renovate: datasource=(?<datasource>\\S+) depName=(?<depName>\\S+)(?: registryUrl=(?<registryUrl>\\S+))?\\n\\s*(?:helmChartVersion|tag): (?<currentValue>\\S+)',
+        '# renovate: datasource=(?<datasource>\\S+) depName=(?<depName>\\S+)(?: registryUrl=(?<registryUrl>\\S+))?\\n\\s*(?:helmChartVersion: |tag: |\\w+_docker_image: \\S+:)(?<currentValue>\\S+)',
       ],
     },
   ],
