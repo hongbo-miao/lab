@@ -6,4 +6,12 @@ allowBuilds:
   fsevents: false
 engineStrict: true
 minimumReleaseAge: 10080
+minimumReleaseAgeExclude:
+  - '@posthog/browser-common@0.16.19'
+  - '@posthog/core@1.74.5'
+  - '@tabler/icons@3.62.0'
+  - '@tabler/icons-svelte-runes@3.62.0'
+  - 'basic-ftp@6.2.8'
+  - 'posthog-js@1.467.13'
+  - 'strtok3@10.11.0'
 saveExact: true

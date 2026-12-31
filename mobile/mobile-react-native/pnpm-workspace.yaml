@@ -4,4 +4,6 @@ allowBuilds:
   fsevents: false
 engineStrict: true
 minimumReleaseAge: 10080
+minimumReleaseAgeExclude:
+  - 'node-forge@1.5.0'
 saveExact: true
