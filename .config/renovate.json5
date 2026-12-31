@@ -185,7 +185,6 @@
         'eslint-config-prettier',
         'eslint-plugin-jsdoc',
         'eslint-plugin-playwright',
-        'eslint-plugin-prettier',
         'eslint-plugin-react',
         'eslint-plugin-react-hooks',
         'eslint-webpack-plugin',
@@ -339,14 +338,6 @@
         'prefect',
         'prefect-client',
         'prefect-kubernetes',
-      ],
-    },
-    // Group Prettier-related packages
-    {
-      groupName: 'prettier-related packages',
-      matchPackageNames: [
-        '@prettier/plugin-xml',
-        'prettier',
       ],
     },
     // Group Protobuf-related packages
@@ -510,7 +501,6 @@
       groupName: 'stylelint-related packages',
       matchPackageNames: [
         'stylelint',
-        'stylelint-config-prettier',
         'stylelint-config-recess-order',
         'stylelint-config-standard',
         'stylelint-high-performance-animation',

@@ -347,8 +347,7 @@ jobs:
             xml:
               - '**/*.xml'
               - '.node-version'
-              - '.prettierignore'
-              - '.config/prettier.config.mjs'
+              - '.config/dprint.json'
               - 'package.json'
               - 'pnpm-lock.yaml'
               - 'pnpm-workspace.yaml'
