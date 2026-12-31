@@ -5,10 +5,10 @@ edition = "2024"
 
 [dependencies]
 anyhow = "=1.0.105"
-arrow-array = { version = "=60.2.0", features = ["chrono-tz"] }
+arrow-array = { version = "=60.3.0", features = ["chrono-tz"] }
 arrow-flight = { version = "=60.3.0", features = ["flight-sql"] }
-arrow-json = "=60.2.0"
-arrow-schema = "=60.2.0"
+arrow-json = "=60.3.0"
+arrow-schema = "=60.3.0"
 axum = "=0.8.9"
 base64 = "=0.23.1"
 duckdb = { version = "=1.20001.0", features = ["bundled", "json"] }
@@ -32,7 +32,7 @@ tokio = { version = "=1.55.1", features = [
   "signal",
 ] }
 tokio-util = "=0.7.20"
-tonic = { version = "=0.14.9", default-features = false, features = [
+tonic = { version = "=0.14.10", default-features = false, features = [
   "transport",
   "codegen",
 ] }
