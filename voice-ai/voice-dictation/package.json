@@ -3,7 +3,7 @@
   "name": "voice-dictation",
   "private": true,
   "type": "module",
-  "packageManager": "pnpm@12.30.1",
+  "packageManager": "pnpm@12.31.0",
   "scripts": {
     "dev": "vite",
     "build": "svelte-check && vite build",
@@ -29,7 +29,7 @@
     "oxlint": "1.99.0",
     "svelte-check": "4.8.2",
     "typescript": "7.1.2",
-    "vite": "8.4.5",
+    "vite": "8.4.6",
     "vitest": "5.1.2"
   }
 }
