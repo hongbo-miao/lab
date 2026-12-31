@@ -1326,6 +1326,19 @@ jobs:
           directory: multimodal-data-platform/data-processing/pulsar/audio-stream/audio-stream-flink-compute
           flags: ${{ github.job }}
 
+  pulsar-audio-stream-flink-compute-integration-test:
+    name: Pulsar (audio-stream-flink-compute) | Integration Test
+    if: ${{ inputs.workflow || inputs.pulsar-audio-stream-flink-compute }}
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Integration Test
+        working-directory: multimodal-data-platform/data-processing/pulsar/audio-stream/audio-stream-flink-compute
+        run: |
+          docker compose --file=docker-compose.integration-test.yaml up --build --exit-code-from=integration-test
+
   pulsar-audio-stream-grpc-server-test:
     name: Pulsar (audio-stream-grpc-server) | Test
     if: ${{ inputs.workflow || inputs.pulsar-audio-stream-grpc-server }}
