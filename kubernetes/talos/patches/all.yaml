@@ -1,0 +1,16 @@
+# https://docs.siderolabs.com/talos/v1.15/configure-your-talos-cluster/images-container-runtime/pull-through-cache
+---
+apiVersion: v1alpha1
+kind: RegistryMirrorConfig
+name: docker.io
+endpoints:
+  - url: https://harbor.hongbomiao.com/v2/docker-hub-proxy-cache
+    overridePath: true
+---
+# The default service subnet overlaps with the node IPs
+apiVersion: v1alpha1
+kind: KubeNetworkConfig
+podSubnets:
+  - 10.42.0.0/16
+serviceSubnets:
+  - 10.43.0.0/16

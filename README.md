@@ -891,7 +891,7 @@ Some experiments go beyond what's practical in production. Take what works for y
 - **Karpenter** - Kubernetes node autoscaler
 - **KEDA** - Kubernetes event-driven autoscaler
 - **NVIDIA GPU Operator** - Kubernetes operator for GPU driver and device plugin management
-- **RKE2** - Lightweight Kubernetes
+- **Talos Linux** - Immutable operating system for Kubernetes
 - **K3s** - Lightweight Kubernetes
 - **containerd** - Container runtime
 - **Kubernetes** - Container-orchestration system
