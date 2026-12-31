@@ -61,6 +61,7 @@
   .name {
     margin: 0.67em 0;
     font-size: 45px;
+    line-height: 1.15;
     font-weight: 700;
     color: hsl(221deg 14% 21% / 100%);
     text-transform: uppercase;
