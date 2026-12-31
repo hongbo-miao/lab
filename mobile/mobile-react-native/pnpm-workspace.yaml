@@ -3,7 +3,5 @@ allowBuilds:
   '@parcel/watcher': false
   fsevents: false
 engineStrict: true
-minimumReleaseAge: 10080
-minimumReleaseAgeExclude:
-  - 'node-forge@1.5.0'
+minimumReleaseAge: 4320
 saveExact: true

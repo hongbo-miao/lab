@@ -3,8 +3,5 @@ allowBuilds:
   '@parcel/watcher': false
   '@swc/core': false
 engineStrict: true
-minimumReleaseAge: 10080
-minimumReleaseAgeExclude:
-  - '@isaacs/nonrecursive-glob-match@1.1.13'
-  - 'minimatch@11.0.28'
+minimumReleaseAge: 4320
 saveExact: true
