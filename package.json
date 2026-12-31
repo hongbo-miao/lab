@@ -34,7 +34,7 @@
     "dclint": "3.1.0",
     "dprint": "0.67.2",
     "markdownlint-cli2": "0.25.0",
-    "oxfmt": "0.84.0",
+    "oxfmt": "0.85.0",
     "postcss-html": "2.0.1",
     "semantic-release": "25.0.9",
     "solhint": "6.2.5",
