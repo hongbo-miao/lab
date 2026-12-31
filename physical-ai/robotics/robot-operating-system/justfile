@@ -6,21 +6,6 @@ ros-run-python-talker-listener:
     ros2 run demo_nodes_py talker
     ros2 run demo_nodes_py listener
 
-ros2-pkg-create-cpp-package:
-    cd src && ros2 pkg create --build-type=ament_cmake --node-name=my_cpp_node --dependencies=rclcpp my_cpp_package
-
-ros2-pkg-create-python-package:
-    cd src && ros2 pkg create --build-type=ament_python --node-name=my_python_node --dependencies=rclpy my_python_package
-
-ros2-pkg-create-launch-package:
-    cd src && ros2 pkg create my_launch_package
-
-ros2-pkg-create-interface:
-    cd src && ros2 pkg create my_interface_package
-
-ros2-set-up:
-    source install/set_up.sh
-
 colcon-build:
     colcon build
 
