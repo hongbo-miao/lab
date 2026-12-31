@@ -39,7 +39,6 @@ lance = { version = "=15.0.0", default-features = false }
 tower = { version = "=0.5.3", features = ["util"] }
 
 # The bundled DuckDB turns on its debug assertions when built with debug info, and those abort on
-# the release-built lance extension; build it as in release in tests too, which is also faster
+# the release-built lance extension
 [profile.dev.package.libduckdb-sys]
 debug = false
-opt-level = 3

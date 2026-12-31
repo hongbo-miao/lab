@@ -293,9 +293,10 @@ jobs:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Install FFmpeg
-        run: |
-          sudo apt-get update
-          sudo apt-get install --yes ffmpeg
+        uses: awalsh128/cache-apt-pkgs-action@e2386ded6683564b40299d8b8e2ecd74275cd899 # v2.1.0
+        with:
+          packages: ffmpeg
+          version: 2.0
       - name: Set up Rust
         uses: actions-rust-lang/setup-rust-toolchain@3f76200202540b8520e0c156f4476e06c333d410 # v2.0.2
         with:
@@ -355,9 +356,10 @@ jobs:
           cache-save-if: ${{ github.ref == 'refs/heads/main' }}
           rust-src-dir: agent/computer-use-agent/streaming-computer-use
       - name: Install fonts
-        run: |
-          sudo apt-get update
-          sudo apt-get install --yes fonts-liberation
+        uses: awalsh128/cache-apt-pkgs-action@e2386ded6683564b40299d8b8e2ecd74275cd899 # v2.1.0
+        with:
+          packages: fonts-liberation
+          version: 2.0
       - name: Test
         working-directory: agent/computer-use-agent/streaming-computer-use
         run: |
@@ -495,9 +497,10 @@ jobs:
         with:
           python-version-file: agent/robot-use-agent/fast-rua/.python-version
       - name: Install OSMesa
-        run: |
-          sudo apt-get update
-          sudo apt-get install --yes libosmesa6
+        uses: awalsh128/cache-apt-pkgs-action@e2386ded6683564b40299d8b8e2ecd74275cd899 # v2.1.0
+        with:
+          packages: libosmesa6
+          version: 2.0
       - name: Install dependencies
         working-directory: agent/robot-use-agent/fast-rua
         run: |
