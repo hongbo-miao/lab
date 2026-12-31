@@ -38,7 +38,7 @@ services:
     restart: "no"
 
   polaris:
-    image: docker.io/apache/polaris:1.9.1
+    image: docker.io/apache/polaris:1.10.0
     container_name: polaris
     depends_on:
       rustfs:
