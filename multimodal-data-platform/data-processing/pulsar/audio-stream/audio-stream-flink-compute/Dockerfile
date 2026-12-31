@@ -17,10 +17,14 @@ RUN apt-get update && \
   rm -rf /var/lib/apt/lists/*
 COPY --from=builder /usr/src/app/.venv/lib/python3.11/site-packages/ /usr/local/lib/python3.11/site-packages/
 ENV PYTHONPATH=/usr/local/lib/python3.11/site-packages
+# renovate: datasource=maven depName=org.apache.flink:flink-sql-connector-pulsar
+ARG FLINK_SQL_CONNECTOR_PULSAR_VERSION=4.2.0-1.20
+# renovate: datasource=pypi depName=apache-flink
+ARG FLINK_VERSION=1.20.6
 RUN curl --silent --fail --show-error --location \
-  --output /opt/flink/lib/flink-sql-connector-pulsar-4.2.0-1.20.jar \
-  https://repo1.maven.org/maven2/org/apache/flink/flink-sql-connector-pulsar/4.2.0-1.20/flink-sql-connector-pulsar-4.2.0-1.20.jar && \
+  --output /opt/flink/lib/flink-sql-connector-pulsar-${FLINK_SQL_CONNECTOR_PULSAR_VERSION}.jar \
+  https://repo1.maven.org/maven2/org/apache/flink/flink-sql-connector-pulsar/${FLINK_SQL_CONNECTOR_PULSAR_VERSION}/flink-sql-connector-pulsar-${FLINK_SQL_CONNECTOR_PULSAR_VERSION}.jar && \
   curl --silent --fail --show-error --location \
-  --output /opt/flink/lib/flink-sql-avro-1.20.6.jar \
-  https://repo1.maven.org/maven2/org/apache/flink/flink-sql-avro/1.20.6/flink-sql-avro-1.20.6.jar
+  --output /opt/flink/lib/flink-sql-avro-${FLINK_VERSION}.jar \
+  https://repo1.maven.org/maven2/org/apache/flink/flink-sql-avro/${FLINK_VERSION}/flink-sql-avro-${FLINK_VERSION}.jar
 COPY src/ /app/src/

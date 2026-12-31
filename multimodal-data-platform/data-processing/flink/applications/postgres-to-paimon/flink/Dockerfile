@@ -6,6 +6,7 @@ ARG FLINK_CDC_VERSION=3.6.0
 # Pinned to the Paimon the pipeline connector already bundles (see its paimon-bundle
 # pom.properties) so the extra filesystem jar cannot drift from the shaded core.
 ARG PAIMON_VERSION=1.3.1
+# renovate: datasource=maven depName=org.apache.flink:flink-shaded-hadoop-2-uber
 ARG FLINK_SHADED_HADOOP_VERSION=2.8.3-10.0
 ARG MAVEN_REPOSITORY_URL=https://repo1.maven.org/maven2
 ARG APACHE_CDN_URL=https://dlcdn.apache.org/flink

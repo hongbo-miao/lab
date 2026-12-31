@@ -15,7 +15,9 @@ RUN apt-get update \
     pkg-config \
     zlib1g-dev \
   && rm -r -f /var/lib/apt/lists/*
-ADD https://github.com/pgbackrest/pgbackrest/archive/release/2.43.tar.gz pgbackrest.tar.gz
+# renovate: datasource=github-tags depName=pgbackrest/pgbackrest versioning=loose extractVersion=^release/(?<version>.+)$
+ARG PGBACKREST_VERSION=2.43
+ADD https://github.com/pgbackrest/pgbackrest/archive/release/${PGBACKREST_VERSION}.tar.gz pgbackrest.tar.gz
 RUN tar -x -z -f pgbackrest.tar.gz --strip-components=1 \
   && cd src \
   && ./configure \

@@ -2,9 +2,12 @@ FROM docker.io/flink:1.20.6-java11
 
 # Flink must stay on a version that flink-sql-connector-pulsar has a build for
 ARG FLINK_MINOR_VERSION=1.20
+# renovate: datasource=maven depName=org.apache.paimon:paimon-flink-1.20
 ARG PAIMON_VERSION=1.4.1
+# renovate: datasource=maven depName=org.apache.flink:flink-shaded-hadoop-2-uber
 ARG FLINK_SHADED_HADOOP_VERSION=2.8.3-10.0
-ARG FLINK_PULSAR_CONNECTOR_VERSION=4.2.0-1.20
+# renovate: datasource=maven depName=org.apache.flink:flink-sql-connector-pulsar extractVersion=^(?<version>.+)-1\.20$
+ARG FLINK_PULSAR_CONNECTOR_VERSION=4.2.0
 ARG MAVEN_REPOSITORY_URL=https://repo1.maven.org/maven2
 
 # Paimon builds a Hadoop Configuration whenever it opens a catalog, even a filesystem one
@@ -29,8 +32,8 @@ RUN set -eu \
 # custom source code needed for this lab's ingestion side.
 RUN set -eu \
     && curl --silent --show-error --fail --location \
-      --output "/opt/flink/lib/flink-sql-connector-pulsar-${FLINK_PULSAR_CONNECTOR_VERSION}.jar" \
-      "${MAVEN_REPOSITORY_URL}/org/apache/flink/flink-sql-connector-pulsar/${FLINK_PULSAR_CONNECTOR_VERSION}/flink-sql-connector-pulsar-${FLINK_PULSAR_CONNECTOR_VERSION}.jar"
+      --output "/opt/flink/lib/flink-sql-connector-pulsar-${FLINK_PULSAR_CONNECTOR_VERSION}-${FLINK_MINOR_VERSION}.jar" \
+      "${MAVEN_REPOSITORY_URL}/org/apache/flink/flink-sql-connector-pulsar/${FLINK_PULSAR_CONNECTOR_VERSION}-${FLINK_MINOR_VERSION}/flink-sql-connector-pulsar-${FLINK_PULSAR_CONNECTOR_VERSION}-${FLINK_MINOR_VERSION}.jar"
 
 # Flink writes its checkpoints through its own filesystem stack, which paimon-s3 does not
 # plug into, so the bundled S3 plugin has to be enabled separately.
