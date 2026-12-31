@@ -23,4 +23,4 @@ jobs:
         env:
           render_deploy_hook_url: ${{ secrets.RENDER_DEPLOY_HOOK_URL }}
         run: |
-          curl "$render_deploy_hook_url"
+          curl --fail "$render_deploy_hook_url"
