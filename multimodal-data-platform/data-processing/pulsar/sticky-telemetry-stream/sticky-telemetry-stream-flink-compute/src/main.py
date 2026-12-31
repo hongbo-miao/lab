@@ -24,14 +24,8 @@ OUTPUT_TOPIC = os.environ.get(
 SUBSCRIPTION_NAME = os.environ.get("SUBSCRIPTION_NAME", "flink-compute-subscription")
 BATCH_SIZE = int(os.environ.get("BATCH_SIZE", "10"))
 PARALLELISM = int(os.environ.get("PARALLELISM", "2"))
-CONNECTOR_JAR_PATH = os.environ.get(
-    "CONNECTOR_JAR_PATH",
-    "/app/lib/flink-sql-connector-pulsar-4.2.0-1.20.jar",
-)
-AVRO_JAR_PATH = os.environ.get(
-    "AVRO_JAR_PATH",
-    "/app/lib/flink-sql-avro-1.20.6.jar",
-)
+CONNECTOR_JAR_PATH = os.environ["CONNECTOR_JAR_PATH"]
+AVRO_JAR_PATH = os.environ["AVRO_JAR_PATH"]
 
 
 def main() -> None:

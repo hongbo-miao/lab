@@ -19,8 +19,14 @@ WORKDIR /usr/src/app
 RUN useradd --create-home --uid=65532 nonroot
 COPY --from=builder /usr/src/app/.venv/lib/python3.11/site-packages/ /usr/local/lib/python3.11/site-packages/
 RUN mkdir -p /app/lib
-ADD --chmod=644 https://repo1.maven.org/maven2/org/apache/flink/flink-sql-connector-pulsar/4.2.0-1.20/flink-sql-connector-pulsar-4.2.0-1.20.jar /app/lib/
-ADD --chmod=644 https://repo1.maven.org/maven2/org/apache/flink/flink-sql-avro/1.20.6/flink-sql-avro-1.20.6.jar /app/lib/
+# renovate: datasource=maven depName=org.apache.flink:flink-sql-connector-pulsar
+ARG FLINK_SQL_CONNECTOR_PULSAR_VERSION=4.2.0-1.20
+# renovate: datasource=pypi depName=apache-flink
+ARG FLINK_VERSION=1.20.6
+ADD --chmod=644 https://repo1.maven.org/maven2/org/apache/flink/flink-sql-connector-pulsar/${FLINK_SQL_CONNECTOR_PULSAR_VERSION}/flink-sql-connector-pulsar-${FLINK_SQL_CONNECTOR_PULSAR_VERSION}.jar /app/lib/
+ADD --chmod=644 https://repo1.maven.org/maven2/org/apache/flink/flink-sql-avro/${FLINK_VERSION}/flink-sql-avro-${FLINK_VERSION}.jar /app/lib/
+ENV CONNECTOR_JAR_PATH=/app/lib/flink-sql-connector-pulsar-${FLINK_SQL_CONNECTOR_PULSAR_VERSION}.jar \
+  AVRO_JAR_PATH=/app/lib/flink-sql-avro-${FLINK_VERSION}.jar
 COPY src/ src/
 ENV JAVA_HOME=/usr/lib/jvm/default-java
 USER 65532

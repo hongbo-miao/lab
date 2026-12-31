@@ -2,8 +2,11 @@ FROM docker.io/flink:1.20.6-java11
 
 # Stays on Flink 1: as of Paimon 2.1.1, CDC actions such as postgres_sync_table are missing from its Flink 2 bundles
 ARG FLINK_MINOR_VERSION=1.20
+# renovate: datasource=maven depName=org.apache.paimon:paimon-s3
 ARG PAIMON_VERSION=1.4.1
+# renovate: datasource=github-tags depName=apache/flink-cdc extractVersion=^release-(?<version>.+)$
 ARG FLINK_CDC_VERSION=3.6.0
+# renovate: datasource=maven depName=org.apache.flink:flink-shaded-hadoop-2-uber
 ARG FLINK_SHADED_HADOOP_VERSION=2.8.3-10.0
 ARG MAVEN_REPOSITORY_URL=https://repo1.maven.org/maven2
 

@@ -23,6 +23,10 @@ services:
           echo "pyproject.toml has PyFlink $$flink_minor_version, but the image has $$(ls lib/flink-dist-*.jar)"
           exit 1
         fi
+        if ! ls lib/flink-sql-connector-pulsar-*-"$$flink_minor_version".jar; then
+          echo "pyproject.toml has PyFlink $$flink_minor_version, but the image has $$(ls lib/flink-sql-connector-pulsar-*.jar)"
+          exit 1
+        fi
         bin/start-cluster.sh
         bin/flink run --detach --pyClientExecutable python3 --pyExecutable python3 --python /app/src/main.py && python3 /integration_test.py && exit 0
         cat log/*

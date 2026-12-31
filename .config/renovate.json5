@@ -3,6 +3,7 @@
   $schema: 'https://docs.renovatebot.com/renovate-schema.json',
   extends: [
     'config:recommended',
+    'customManagers:dockerfileVersions',
     'helpers:pinGitHubActionDigests',
     ':disableDependencyDashboard',
     ':semanticCommitTypeAll(chore)',
@@ -446,7 +447,7 @@
     // Group Rust nightly updates across all projects, weekly since there is a new one every day
     {
       groupName: 'rust nightly',
-      matchManagers: ['rust-toolchain'],
+      matchManagers: ['custom.regex', 'rust-toolchain'],
       matchCurrentValue: '/^nightly/',
       schedule: ['* * * * 1'],
       additionalBranchPrefix: '',
