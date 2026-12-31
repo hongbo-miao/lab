@@ -19,8 +19,8 @@ WORKDIR /usr/src/app
 RUN useradd --create-home --uid=65532 nonroot
 COPY --from=builder /usr/src/app/.venv/lib/python3.11/site-packages/ /usr/local/lib/python3.11/site-packages/
 RUN mkdir -p /app/lib
-ADD --chmod=644 https://repo1.maven.org/maven2/org/apache/flink/flink-sql-connector-pulsar/4.1.0-1.18/flink-sql-connector-pulsar-4.1.0-1.18.jar /app/lib/
-ADD --chmod=644 https://repo1.maven.org/maven2/org/apache/flink/flink-sql-avro/1.20.3/flink-sql-avro-1.20.3.jar /app/lib/
+ADD --chmod=644 https://repo1.maven.org/maven2/org/apache/flink/flink-sql-connector-pulsar/4.2.0-1.20/flink-sql-connector-pulsar-4.2.0-1.20.jar /app/lib/
+ADD --chmod=644 https://repo1.maven.org/maven2/org/apache/flink/flink-sql-avro/1.20.6/flink-sql-avro-1.20.6.jar /app/lib/
 COPY src/ src/
 ENV JAVA_HOME=/usr/lib/jvm/default-java
 USER 65532
