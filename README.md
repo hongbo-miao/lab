@@ -1370,12 +1370,6 @@ Some experiments go beyond what's practical in production. Take what works for y
 
 ## physical AI
 
-### ROS - Robot Operating System
-
-![ROS screenshot](https://github.com/hongbo-miao/lab/assets/3375461/4e4ab425-53a1-428d-abb9-408eb48553da)
-
-![ROS screenshot](https://github.com/hongbo-miao/lab/assets/3375461/6728d19c-9f04-4ec9-a603-46fd8ee0e2b0)
-
 ### sensor fusion with cameras, radar, and lidar
 
 ![Camera-radar-lidar fusion screenshot](https://github.com/user-attachments/assets/ccd95c56-4f02-49e4-aeff-5ef42a0999aa)
