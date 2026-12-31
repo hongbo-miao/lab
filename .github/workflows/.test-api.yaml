@@ -261,9 +261,10 @@ jobs:
           cache-save-if: ${{ github.ref == 'refs/heads/main' }}
           rust-src-dir: api/api-rust
       - name: Install system dependencies
-        run: |
-          sudo apt-get update
-          sudo apt-get install --yes clang libclang-dev libopencv-dev
+        uses: awalsh128/cache-apt-pkgs-action@e2386ded6683564b40299d8b8e2ecd74275cd899 # v2.1.0
+        with:
+          packages: clang libclang-dev libopencv-dev
+          version: 2.0
       - name: Install dependencies
         working-directory: api/api-rust
         run: |
