@@ -9,19 +9,18 @@ RUN apt-get update \
     libpq-dev \
     libssl-dev \
     libxml2-dev \
-    libyaml-dev \
     libzstd-dev \
-    make \
+    meson \
     pkg-config \
+    python3-yaml \
     zlib1g-dev \
   && rm -r -f /var/lib/apt/lists/*
 # renovate: datasource=github-tags depName=pgbackrest/pgbackrest versioning=loose extractVersion=^release/(?<version>.+)$
 ARG PGBACKREST_VERSION=2.60.2
 ADD https://github.com/pgbackrest/pgbackrest/archive/release/${PGBACKREST_VERSION}.tar.gz pgbackrest.tar.gz
 RUN tar -x -z -f pgbackrest.tar.gz --strip-components=1 \
-  && cd src \
-  && ./configure \
-  && make
+  && meson setup /build \
+  && ninja -C /build
 
 FROM docker.io/ubuntu:resolute AS release
 RUN apt-get update \
@@ -32,9 +31,8 @@ RUN apt-get update \
     libpq5 \
     libssl3t64 \
     libxml2-16 \
-    libyaml-0-2 \
     libzstd1 \
     zlib1g \
   && rm -r -f /var/lib/apt/lists/*
-COPY --from=builder /usr/src/app/src/pgbackrest /usr/bin/pgbackrest
+COPY --from=builder /build/src/pgbackrest /usr/bin/pgbackrest
 USER 65532
