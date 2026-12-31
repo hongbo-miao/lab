@@ -2,13 +2,13 @@ model_repository := "mlx-community/Qwen3-VL-2B-Instruct-4bit"
 
 # These have to match the MLX that the PMetal version in Cargo.toml is made for
 
-mlx_version := "0.32.5"
-mlx_commit := "cfc675e9e59cb6ee29a647cf8fe87ef844eff879"
+mlx_version := "0.33.0"
+mlx_commit := "e3bfb83227c593f289824ee011d1e13e1f44ceb7"
 
 # PMetal looks for a folder named after the 64-bit FNV-1a hash of the build name
 
-mlx_build_name := mlx_commit + ";target=aarch64-apple-darwin;macos_deployment=14.0;metal=1;accelerate=1;static=0;os=macos"
-mlx_folder_name := "2805569e758ecbbb"
+mlx_build_name := mlx_commit + ";target=aarch64-apple-darwin;macos_deployment=14.0;metal=1;accelerate=1;static=0;os=macos;recipe=4edd77a31ae4ec22a1dd8d0b8d0476cea0cfdc13d896a0baae0a9ffd75bda9b5"
+mlx_folder_name := "bbdfc74120ccbc41"
 
 # Watch it click in a window
 dev: (run "window")
