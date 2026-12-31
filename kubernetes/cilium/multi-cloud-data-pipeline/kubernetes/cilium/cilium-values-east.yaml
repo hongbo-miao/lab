@@ -24,7 +24,7 @@ clustermesh:
       type: NodePort
       nodePort: 32382
     tls:
-      authMode: legacy
+      authMode: cluster
 hubble:
   enabled: true
   relay:
