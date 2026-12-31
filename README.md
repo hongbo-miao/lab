@@ -29,7 +29,7 @@
 
 # 🌊 introduction
 
-Exploring ideas, experimenting, and sharing knowledge. The current focus is AI agents and AI models.
+Exploring ideas, experimenting, and sharing knowledge. The current focus is AI agents and physical AI.
 
 # 🪸 architecture
 
