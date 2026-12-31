@@ -86,7 +86,7 @@ jobs:
       - name: Set up OpenTofu
         uses: opentofu/setup-opentofu@a1320f892987e89d278cc92dc5adc984fb93aca4 # v2.0.2
         with:
-          tofu_version: 1.13.13
+          tofu_version: v1.13.14
           tofu_wrapper: false
       - name: Set up R2 credentials
         env:
@@ -124,7 +124,7 @@ jobs:
       - name: Set up OpenTofu
         uses: opentofu/setup-opentofu@a1320f892987e89d278cc92dc5adc984fb93aca4 # v2.0.2
         with:
-          tofu_version: 1.13.13
+          tofu_version: v1.13.14
           tofu_wrapper: false
       - name: Set up R2 credentials
         env:
@@ -162,7 +162,7 @@ jobs:
       - name: Set up OpenTofu
         uses: opentofu/setup-opentofu@a1320f892987e89d278cc92dc5adc984fb93aca4 # v2.0.2
         with:
-          tofu_version: 1.13.13
+          tofu_version: v1.13.14
           tofu_wrapper: false
       - name: Set up R2 credentials
         env:
@@ -201,7 +201,7 @@ jobs:
       - name: Set up OpenTofu
         uses: opentofu/setup-opentofu@a1320f892987e89d278cc92dc5adc984fb93aca4 # v2.0.2
         with:
-          tofu_version: 1.13.13
+          tofu_version: v1.13.14
           tofu_wrapper: false
       - name: Set up R2 credentials
         env:
@@ -239,7 +239,7 @@ jobs:
       - name: Set up OpenTofu
         uses: opentofu/setup-opentofu@a1320f892987e89d278cc92dc5adc984fb93aca4 # v2.0.2
         with:
-          tofu_version: 1.13.13
+          tofu_version: v1.13.14
           tofu_wrapper: false
       - name: Set up R2 credentials
         env:
