@@ -24,3 +24,21 @@ services:
       OPAL_AUTH_DISABLED: 'true'
       OPAL_INLINE_OPA_CONFIG: '{"addr":"0.0.0.0:8181"}'
       OPAL_FETCH_PROVIDER_MODULES: opal_common.fetcher.providers,opal_fetcher_postgres.provider
+    configs:
+      - source: python-version
+        target: /.python-version
+    command:
+      - bash
+      - -c
+      - |
+        project_python_version=$$(cut -d. -f1,2 /.python-version)
+        image_python_version=$$(python3 -c 'import sys; print(".".join(map(str, sys.version_info[:2])))')
+        if [[ "$$project_python_version" != "$$image_python_version" ]]; then
+          echo "The project is on Python $$project_python_version, but the image has $$image_python_version"
+          exit 1
+        fi
+        exec ./start.sh
+
+configs:
+  python-version:
+    file: .python-version
