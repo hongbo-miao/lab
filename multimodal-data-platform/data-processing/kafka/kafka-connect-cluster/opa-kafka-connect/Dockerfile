@@ -3,7 +3,7 @@ USER root:root
 # renovate: datasource=maven depName=io.debezium:debezium-connector-postgres
 ARG DEBEZIUM_CONNECTOR_POSTGRES_VERSION=3.8.0.Final
 # renovate: datasource=github-tags depName=confluentinc/kafka-connect-elasticsearch extractVersion=^v(?<version>.+)$
-ARG KAFKA_CONNECT_ELASTICSEARCH_VERSION=15.1.5
+ARG KAFKA_CONNECT_ELASTICSEARCH_VERSION=16.0.1
 # renovate: datasource=github-tags depName=Aiven-Open/http-connector-for-apache-kafka extractVersion=^v(?<version>.+)$
 ARG HTTP_CONNECTOR_VERSION=0.9.0
 RUN mkdir -p /opt/kafka/plugins/ \
