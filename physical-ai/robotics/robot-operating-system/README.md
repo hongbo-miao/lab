@@ -4,7 +4,7 @@
 
 A robot carries goods from a shelf to a packing station and goes back for more. When a person steps in front of it, it stops and waits until the path is clear.
 
-<https://github.com/user-attachments/assets/62453e19-e814-4a50-b4da-ec665c7111ba>
+<https://github.com/user-attachments/assets/d94c05a3-0185-4067-8df4-b1008feae676>
 
 ```mermaid
 flowchart LR

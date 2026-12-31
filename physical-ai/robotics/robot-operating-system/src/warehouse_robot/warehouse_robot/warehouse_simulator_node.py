@@ -128,7 +128,7 @@ class WarehouseSimulatorNode(Node):
         self._x, self._y, self._yaw = ROBOT_START
         # The wheels only know how far the robot moved since it was turned on
         self._odom_x, self._odom_y, self._odom_yaw = 0.0, 0.0, 0.0
-        self._random = np.random.default_rng()
+        self._random = np.random.default_rng(seed=42)
         self._person_y = PERSON_START_Y_M
         self._person_direction = 1.0
         self._command = Twist()
