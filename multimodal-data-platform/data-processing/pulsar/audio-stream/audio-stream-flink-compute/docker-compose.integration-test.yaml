@@ -24,7 +24,7 @@ services:
         exit 1
 
   pulsar:
-    image: docker.io/apachepulsar/pulsar:4.2.6
+    image: docker.io/apachepulsar/pulsar:5.0.2
     command: ["bin/pulsar", "standalone", "--no-functions-worker"]
     healthcheck:
       test: ["CMD", "bin/pulsar-admin", "brokers", "healthcheck"]
