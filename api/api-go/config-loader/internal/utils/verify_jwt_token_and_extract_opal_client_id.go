@@ -27,8 +27,7 @@ func VerifyJWTTokenAndExtractOPALClientID(tokenString string) (string, error) {
 	}
 
 	if !token.Valid {
-		log.Error().Msg("token is not valid")
-		return "", err
+		return "", errors.New("token is not valid")
 	}
 
 	claims, ok := token.Claims.(jwt.MapClaims)
@@ -36,6 +35,9 @@ func VerifyJWTTokenAndExtractOPALClientID(tokenString string) (string, error) {
 		return "", errors.New("token.Claims")
 	}
 
-	opalClientID := claims["opal_client_id"].(string)
+	opalClientID, ok := claims["opal_client_id"].(string)
+	if !ok {
+		return "", errors.New("opal_client_id is missing or not a string")
+	}
 	return opalClientID, nil
 }
