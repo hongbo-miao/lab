@@ -3,7 +3,7 @@
   "name": "hongbomiao.com",
   "private": true,
   "type": "module",
-  "packageManager": "pnpm@12.30.1",
+  "packageManager": "pnpm@12.31.0",
   "scripts": {
     "commit": "commit",
     "lint-css": "stylelint --config=.config/stylelintrc.mjs --ignore-path=.config/.stylelintignore '**/*.{css,svelte}' && oxfmt --check '**/*.css'",
