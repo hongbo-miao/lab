@@ -28,6 +28,8 @@ ROBOT_START = (4.0, 1.2, math.pi)
 ROBOT_RADIUS_M = 0.3
 
 PERSON_X_M = 6.0
+# Meets the robot on the first trip
+PERSON_START_Y_M = 3.6
 PERSON_MIN_Y_M = 1.9
 PERSON_MAX_Y_M = 7.4
 PERSON_RADIUS_M = 0.25
@@ -127,7 +129,7 @@ class WarehouseSimulatorNode(Node):
         # The wheels only know how far the robot moved since it was turned on
         self._odom_x, self._odom_y, self._odom_yaw = 0.0, 0.0, 0.0
         self._random = np.random.default_rng()
-        self._person_y = PERSON_MIN_Y_M
+        self._person_y = PERSON_START_Y_M
         self._person_direction = 1.0
         self._command = Twist()
         self._command_time = self.get_clock().now()

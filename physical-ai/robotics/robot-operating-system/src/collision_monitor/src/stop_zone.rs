@@ -7,6 +7,13 @@ pub struct StopZone {
 }
 
 impl StopZone {
+    pub fn grow(self, margin_m: f64) -> Self {
+        Self {
+            distance_m: self.distance_m + margin_m,
+            width_m: self.width_m + 2.0 * margin_m,
+        }
+    }
+
     pub fn is_blocked(&self, scan: &LaserScan) -> bool {
         scan.ranges.iter().enumerate().any(|(index, &distance)| {
             let angle = f64::from(scan.angle_min) + index as f64 * f64::from(scan.angle_increment);
@@ -50,6 +57,13 @@ mod tests {
         assert!(STOP_ZONE.is_blocked(&get_scan([5.0, 5.0, 0.5, 5.0])));
         assert!(!STOP_ZONE.is_blocked(&get_scan([5.0, 5.0, 1.0, 5.0])));
         assert!(!STOP_ZONE.is_blocked(&get_scan([0.5, 0.5, 5.0, 0.5])));
+    }
+
+    #[test]
+    fn grows_by_margin() {
+        let scan = get_scan([5.0, 5.0, 0.95, 5.0]);
+        assert!(!STOP_ZONE.is_blocked(&scan));
+        assert!(STOP_ZONE.grow(0.1).is_blocked(&scan));
     }
 
     #[test]
