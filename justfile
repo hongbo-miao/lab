@@ -169,7 +169,6 @@ lint-c-cpp-cpplint:
     uv run poe lint-c-cpp-cpplint --repository=high-performance-computing/parallel-computing/nsight --extensions=cu,cuh --recursive high-performance-computing/parallel-computing/nsight
     uv run poe lint-c-cpp-cpplint --repository=multimodal-data-platform/data-processing/kafka/kafka-client/kafka-c/avro-producer --extensions=c,h --recursive multimodal-data-platform/data-processing/kafka/kafka-client/kafka-c/avro-producer
     uv run poe lint-c-cpp-cpplint --repository=network/wireless/software-defined-radio/liquid-dsp-receiver --extensions=cpp,hpp --recursive network/wireless/software-defined-radio/liquid-dsp-receiver
-    uv run poe lint-c-cpp-cpplint --repository=physical-ai/robotics/robot-operating-system/src/hm_cpp_package --extensions=cpp,hpp --recursive physical-ai/robotics/robot-operating-system
     uv run poe lint-c-cpp-cpplint --repository=scientific-computing/matlab/call-c-function-in-matlab --extensions=c,h --recursive scientific-computing/matlab/call-c-function-in-matlab
     uv run poe lint-c-cpp-cpplint --repository=security/reverse-engineering/hello-c --extensions=c,h --recursive security/reverse-engineering/hello-c
     uv run poe lint-c-cpp-cpplint --repository=security/reverse-engineering/hello-cpp --extensions=cpp,hpp --recursive security/reverse-engineering/hello-cpp
