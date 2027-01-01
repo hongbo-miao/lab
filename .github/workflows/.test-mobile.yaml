@@ -129,6 +129,14 @@ jobs:
             -workspace mobile-ios.xcworkspace \
             -scheme mobile-ios \
             -destination "$IOS_SIMULATOR"
+      - name: Set up simslim
+        run: |
+          brew trust mobai-app/tap
+          brew install mobai-app/tap/simslim
+      - name: Turn off simulator background services
+        run: |
+          simulator_id=$(xcrun simctl list devices available --json | jq --raw-output '.devices["com.apple.CoreSimulator.SimRuntime.iOS-26-5"][] | select(.name == "iPhone 17 Pro") | .udid')
+          simslim on "$simulator_id" --no-boot
       - name: Test
         working-directory: mobile/mobile-ios
         run: |
