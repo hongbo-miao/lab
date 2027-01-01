@@ -18,8 +18,3 @@ aws = ["reader", "lance/aws"]
 arrow-schema = { workspace = true }
 lance = { workspace = true, optional = true }
 thiserror = { version = "=2.0.27", optional = true }
-
-[dev-dependencies]
-arrow-array = { workspace = true }
-tempfile = "=3.27.0"
-tokio = { version = "=1.55.1", features = ["macros", "rt-multi-thread"] }

@@ -5027,12 +5027,9 @@ dependencies = [
 name = "recording-lance-core"
 version = "1.0.0"
 dependencies = [
- "arrow-array",
  "arrow-schema",
  "lance",
- "tempfile",
  "thiserror",
- "tokio",
 ]
 
 [[package]]
