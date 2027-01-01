@@ -36,6 +36,34 @@ The safety check is its own node, so it works no matter which node sends the com
 
 The average of the guesses is the position. A person is not on the map, so points on a person score badly for every guess and hardly change which one wins.
 
+#### Key math
+
+The filter follows Bayes' rule. The new belief in a position $x$ is how well $x$ explains the scan, times the belief after moving:
+
+```math
+\underbrace{p(x_t \mid z_{1:t})}_{\text{new belief}} \propto \underbrace{p(z_t \mid x_t)}_{\text{score}} \; \underbrace{p(x_t \mid z_{1:t-1})}_{\text{belief after moving}}
+```
+
+Here $x_t$ is the position and direction at time $t$, and $z_t$ is the lidar scan.
+
+**Score.** Each of the 36 lidar points used per scan lands $d_i$ meters from the nearest wall or shelf on the map. Assume this error follows a bell curve with width $\sigma = 0.2$ m, and that the points are independent. Then the weight $w$ of a guess is a product, which the code computes as a sum of logarithms so that it doesn't shrink to zero:
+
+```math
+w = \prod_{i=1}^{36} e^{-d_i^2 / 2\sigma^2}
+\quad\Longleftrightarrow\quad
+\log w = -\sum_{i=1}^{36} \frac{d_i^2}{2\sigma^2}
+```
+
+Small differences add up quickly. If every point is 5 cm off, $\log w \approx -1.1$. If every point is 20 cm off, $\log w = -18$. The first guess is about 20 million times more likely, so one or two scans are enough to drop the bad guesses.
+
+The distance is capped at $d_i \le 1$ m, so a person who is not on the map can only lower a score by a limited amount.
+
+**Resample.** The belief has no simple formula, so the guesses stand in for it: many guesses in one place mean a high probability there. Out of $N = 1000$ guesses, guess $j$ is copied about this many times:
+
+```math
+N \frac{w_j}{\sum_k w_k}
+```
+
 Nav2 does the same with [AMCL](https://docs.nav2.org/configuration/packages/configuring-amcl.html).
 
 ### Run
