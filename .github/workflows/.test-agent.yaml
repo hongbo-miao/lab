@@ -229,6 +229,7 @@ jobs:
       - name: Install dependencies
         working-directory: agent/agentic-physical-ai-analytics/dagster-workflows/store-build
         env:
+          # For maturin: skip Rust optimization to build faster
           MATURIN_PEP517_ARGS: --profile=dev
         run: |
           uv sync --locked --dev
@@ -269,6 +270,7 @@ jobs:
       - name: Install dependencies
         working-directory: agent/agentic-physical-ai-analytics/recording-lance
         env:
+          # For maturin: skip Rust optimization to build faster
           MATURIN_PEP517_ARGS: --profile=dev
         run: |
           uv sync --locked --dev

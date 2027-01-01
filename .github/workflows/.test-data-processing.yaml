@@ -216,6 +216,7 @@ jobs:
       - name: Install dependencies
         working-directory: multimodal-data-platform/data-processing/convert-robot-data-to-lance/convert-lerobot-to-lance
         env:
+          # For maturin: skip Rust optimization to build faster
           MATURIN_PEP517_ARGS: --profile=dev
         run: |
           uv sync --locked --dev
@@ -256,6 +257,7 @@ jobs:
       - name: Install dependencies
         working-directory: multimodal-data-platform/data-processing/convert-robot-data-to-lance/convert-mcap-to-lance
         env:
+          # For maturin: skip Rust optimization to build faster
           MATURIN_PEP517_ARGS: --profile=dev
         run: |
           uv sync --locked --dev
@@ -296,6 +298,7 @@ jobs:
       - name: Install dependencies
         working-directory: multimodal-data-platform/data-processing/convert-robot-data-to-lance/convert-rrd-to-lance
         env:
+          # For maturin: skip Rust optimization to build faster
           MATURIN_PEP517_ARGS: --profile=dev
         run: |
           uv sync --locked --dev
@@ -402,6 +405,7 @@ jobs:
       - name: Install dependencies
         working-directory: multimodal-data-platform/data-processing/convert-robot-data-to-lance/recording-lance
         env:
+          # For maturin: skip Rust optimization to build faster
           MATURIN_PEP517_ARGS: --profile=dev
         run: |
           uv sync --locked --dev
