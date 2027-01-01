@@ -174,6 +174,7 @@ pub fn detect_objects_in_camera(
         true,
         false,
         CV_32F,
+        INTER_LINEAR,
     )
     .context("Failed to create blob from image")?;
 

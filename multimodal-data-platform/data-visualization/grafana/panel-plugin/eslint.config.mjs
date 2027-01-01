@@ -37,6 +37,7 @@ export default defineConfig([
       '**/.gitkeep',
       '**/.idea/**/*',
       '**/.lake/**/*',
+      '**/.pixi/**/*',
       '**/.pytest_cache/**/*',
       '**/.ruff_cache/**/*',
       '**/.terraform/**/*',

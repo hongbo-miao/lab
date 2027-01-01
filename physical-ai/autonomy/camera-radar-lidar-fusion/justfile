@@ -1,33 +1,33 @@
-DYLD_FALLBACK_LIBRARY_PATH := "/Library/Developer/CommandLineTools/usr/lib"
-
 install-toolchain:
     rustup install
+
+install-dependencies:
+    pixi install --locked
+
+update-lock-file:
+    pixi lock
 
 update:
     cargo update
 
 check:
-    DYLD_FALLBACK_LIBRARY_PATH="{{ DYLD_FALLBACK_LIBRARY_PATH }}" \
-    cargo check
+    pixi run cargo check
 
 set-up:
     # Download nuScenes "Full dataset (v1.0) - Mini - Metadata and sensor file blobs (3.88 GB)" from https://www.nuscenes.org/download and extract to data/v1.0-mini/
     curl --silent --fail --show-error --location --output data/yolo12m.onnx https://media.githubusercontent.com/media/hongbo-miao/lab-data/refs/heads/main/camera-radar-lidar-fusion/yolo12m.onnx
 
 dev:
-    DYLD_FALLBACK_LIBRARY_PATH="{{ DYLD_FALLBACK_LIBRARY_PATH }}" \
-    ENVIRONMENT=development cargo run
+    ENVIRONMENT=development pixi run cargo run
 
 test:
-    cargo test
+    pixi run cargo test
 
 lint-rust-clippy:
-    DYLD_FALLBACK_LIBRARY_PATH="{{ DYLD_FALLBACK_LIBRARY_PATH }}" \
-    cargo clippy
+    pixi run cargo clippy
 
 lint-rust-clippy-fix:
-    DYLD_FALLBACK_LIBRARY_PATH="{{ DYLD_FALLBACK_LIBRARY_PATH }}" \
-    cargo clippy --fix --allow-dirty --allow-staged
+    pixi run cargo clippy --fix --allow-dirty --allow-staged
 
 lint-rust-rustfmt:
     cargo fmt --all -- --check
