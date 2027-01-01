@@ -6,7 +6,7 @@ dependencies = [
   "boto3==1.45.9",
   "gevent==26.9.0",
   "geventhttpclient==2.7.1",
-  "numpy==2.5.5",
+  "numpy==2.6.0",
   "orjson==3.13.0",
   "pillow==13.0.0",
   "tritonclient==2.76.0",
