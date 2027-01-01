@@ -22,6 +22,9 @@ name: . Test Mobile
       CODECOV_TOKEN:
         required: true
 
+permissions:
+  contents: read
+
 jobs:
   mobile-android-lint:
     name: Mobile - Android | Lint
@@ -93,6 +96,9 @@ jobs:
     if: ${{ inputs.workflow || inputs.mobile-ios }}
     runs-on: macos-26
     timeout-minutes: 90
+    permissions:
+      contents: read
+      id-token: write
     env:
       # To use a Gemfile which is not at the root
       # https://github.com/ruby/setup-ruby#caching-bundle-install-automatically
@@ -119,6 +125,11 @@ jobs:
         working-directory: mobile/mobile-ios
         run: |
           tuist install
+      - name: Set up Tuist cache
+        continue-on-error: true
+        working-directory: mobile/mobile-ios
+        run: |
+          tuist setup cache
       - name: Generate Xcode workspace
         working-directory: mobile/mobile-ios
         run: |
@@ -129,7 +140,8 @@ jobs:
           xcodebuild build-for-testing \
             -workspace mobile-ios.xcworkspace \
             -scheme mobile-ios \
-            -destination "platform=iOS Simulator,name=$IOS_SIMULATOR_NAME,OS=$IOS_SIMULATOR_VERSION"
+            -destination "platform=iOS Simulator,name=$IOS_SIMULATOR_NAME,OS=$IOS_SIMULATOR_VERSION" \
+            ARCHS=arm64
       - name: Set up simslim
         run: |
           brew trust mobai-app/tap
