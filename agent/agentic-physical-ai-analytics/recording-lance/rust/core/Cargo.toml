@@ -18,4 +18,3 @@ aws = ["reader", "lance/aws"]
 arrow-schema = { workspace = true }
 lance = { workspace = true, optional = true }
 thiserror = { version = "=2.0.27", optional = true }
-
