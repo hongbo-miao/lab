@@ -45,6 +45,13 @@ The KL penalty serves as a regularizer that prevents the policy from diverging t
 >
 > Set $\beta > 0$ (e.g., 0.01-0.04) if you observe degenerate outputs, reward increasing but quality decreasing, or loss of coherence.
 
+### How to Tell Whether It Converges
+
+- **Watch the accuracy on unseen questions.** `just dev` prints it before and after training.
+- **Ignore the loss.** The advantages in each group add up to 0, so the loss stays near 0 even while the model improves.
+- **Expect a noisy reward.** Each update sees one question, and questions differ in difficulty.
+- **Watch the format and length.** Lost `####` answers or ever longer answers mean that training is breaking down.
+
 ### Key Differences from PPO
 
 - No critic model needed (uses group statistics instead of value function)

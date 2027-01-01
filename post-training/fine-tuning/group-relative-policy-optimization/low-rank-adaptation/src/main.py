@@ -33,15 +33,17 @@ def build_messages(question: str) -> list[dict[str, str]]:
     ]
 
 
-def extract_answer(text: str) -> str | None:
-    """Extract final numerical answer from GSM8K format: #### NUMBER."""
-    match = re.search(r"####\s*([-+]?\d+\.?\d*)", text)
-    if match:
-        return match.group(1)
-    return None
+def parse_number(text: str) -> float:
+    return float(text.replace(",", ""))
 
 
-def extract_ground_truth_answer(text: str) -> str:
+def extract_answer(text: str) -> float | None:
+    """Extract the final answer from "#### NUMBER", also when written like $1,080 or 8.00."""
+    match = re.search(r"####\s*\$?([-+]?[\d,]*\.?\d+)", text)
+    return parse_number(match.group(1)) if match else None
+
+
+def extract_ground_truth_answer(text: str) -> float:
     """Extract answer from GSM8K ground truth. Raises error if not found."""
     answer = extract_answer(text)
     if answer is None:
@@ -50,12 +52,20 @@ def extract_ground_truth_answer(text: str) -> str:
     return answer
 
 
+def score_answer(completion: str, expected_answer: float) -> float:
+    if extract_answer(completion) == expected_answer:
+        return 1.0
+    numbers = re.findall(r"\d[\d,]*(?:\.\d+)?", completion)
+    if not numbers:
+        return -1.0
+    return 0.5 if parse_number(numbers[-1]) == abs(expected_answer) else -0.5
+
+
 def compute_reward(
     *,
     completions: list[str],
-    prompts: list[str],
     answer: list[str],
-    **kwargs: Any,  # noqa: ANN401
+    **_kwargs: Any,  # noqa: ANN401
 ) -> list[float]:
     """
     Compute rewards for generated completions with partial credit.
@@ -63,29 +73,27 @@ def compute_reward(
     GRPO requires reward variance within groups. This softer reward function
     provides variance even when the model hasn't learned the #### format yet:
     - 1.0: Correct answer with #### NUMBER format
-    - 0.5: Correct number appears somewhere in text
+    - 0.5: Ends with the correct number, but in another format
     - -0.5: Has numbers but wrong answer
     - -1.0: No numbers at all
     """
-    del prompts, kwargs  # Unused
-    rewards = []
-    for completion, ground_truth in zip(completions, answer, strict=True):
-        expected_answer = extract_ground_truth_answer(ground_truth)
-        predicted_answer = extract_answer(completion)
+    return [
+        score_answer(completion, extract_ground_truth_answer(ground_truth))
+        for completion, ground_truth in zip(completions, answer, strict=True)
+    ]
 
-        if predicted_answer is not None and predicted_answer == expected_answer:
-            # Correct answer with proper format
-            rewards.append(1.0)
-        elif expected_answer in completion:
-            # Correct number appears somewhere in text (partial credit)
-            rewards.append(0.5)
-        elif re.search(r"\d+", completion):
-            # Has numbers but wrong answer
-            rewards.append(-0.5)
-        else:
-            # No numbers at all
-            rewards.append(-1.0)
-    return rewards
+
+def compute_accuracy(
+    *,
+    completions: list[str],
+    answer: list[str],
+    **_kwargs: Any,  # noqa: ANN401
+) -> list[float]:
+    """Score 1.0 for a correct answer in the right format, else 0.0. Only reported, not trained on."""
+    return [
+        float(extract_answer(completion) == extract_ground_truth_answer(ground_truth))
+        for completion, ground_truth in zip(completions, answer, strict=True)
+    ]
 
 
 def main() -> None:
@@ -104,7 +112,8 @@ def main() -> None:
     # advantages to optimize the policy.
     # GSM8K contains grade school math problems with step-by-step solutions and final answers.
     logger.info("Loading dataset")
-    dataset = load_dataset(DATASET_NAME, "main", split="train[:1000]")
+    train_dataset = load_dataset(DATASET_NAME, "main", split="train[:1000]")
+    test_dataset = load_dataset(DATASET_NAME, "main", split="test[:200]")
 
     def format_prompt(example: dict[str, str]) -> dict[str, str]:
         """
@@ -125,7 +134,8 @@ def main() -> None:
 
     # Format prompts with system instructions and few-shot example.
     # This teaches the model the expected output format (#### NUMBER).
-    dataset = dataset.map(format_prompt, remove_columns=["question"])
+    train_dataset = train_dataset.map(format_prompt, remove_columns=["question"])
+    test_dataset = test_dataset.map(format_prompt, remove_columns=["question"])
 
     # Low-Rank Adaptation (LoRA) decomposes weight updates into two smaller matrices,
     # dramatically reducing trainable parameters while preserving model quality.
@@ -197,12 +207,14 @@ def main() -> None:
         # GSM8K requires step-by-step reasoning, so we need sufficient length for the model
         # to show its work before producing the final answer.
         max_completion_length=512,
-        # Micro-batch size $b$ per GPU. This is the number of prompts processed together.
-        # Actual samples = batch_size * num_generations per step.
+        # Micro-batch size $b$ per GPU, counted in responses, not prompts.
         per_device_train_batch_size=1,
         # Accumulate gradients over $k$ steps before updating weights.
-        # Effective batch size: $B_{eff} = b \times k \times n_{gpu}$
+        # Effective batch size: $B_{eff} = b \times k \times n_{gpu}$ responses, here one group of $G$ for one prompt.
         gradient_accumulation_steps=8,
+        # Each test question gets one response.
+        num_generations_eval=1,
+        per_device_eval_batch_size=50,
         # Number of epochs $E$ (complete passes through the dataset).
         num_train_epochs=1,
         # Learning rate $\eta$ for AdamW optimizer.
@@ -223,6 +235,8 @@ def main() -> None:
         # $P(token) \propto \exp(\text{logit} / \tau)$
         # Lower temperature (0.7-0.9) for more focused outputs, higher (1.0-1.2) for exploration.
         temperature=0.9,
+        # Train on compute_reward only, and report compute_accuracy next to it.
+        reward_weights=[1.0, 0.0],
         # Log training metrics every N steps.
         logging_steps=10,
         # Save model checkpoint every N steps.
@@ -234,14 +248,18 @@ def main() -> None:
     trainer = GRPOTrainer(
         model=model,
         args=training_config,
-        train_dataset=dataset,
+        train_dataset=train_dataset,
+        eval_dataset=test_dataset,
         processing_class=tokenizer,
         peft_config=lora_config,
-        reward_funcs=compute_reward,
+        reward_funcs=[compute_reward, compute_accuracy],
     )
 
+    accuracy_metric = "eval_rewards/compute_accuracy/mean"
+    logger.info(f"Accuracy before training: {trainer.evaluate()[accuracy_metric]}")
     logger.info("Starting GRPO training")
     trainer.train()
+    logger.info(f"Accuracy after training: {trainer.evaluate()[accuracy_metric]}")
 
     logger.info(f"Saving model to {OUTPUT_DIRECTORY}")
     trainer.save_model(str(OUTPUT_DIRECTORY))
