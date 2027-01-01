@@ -70,7 +70,7 @@ w = \prod_{i=1}^{36} e^{-d_i^2 / 2\sigma^2}
 \log w = -\sum_{i=1}^{36} \frac{d_i^2}{2\sigma^2}
 ```
 
-There are 36 points per scan, and $\sigma = 0.2$ m is how much error to expect. The code adds logarithms, because multiplying many small numbers would end up at zero.
+A scan has 360 points, and the score uses every tenth one, so 36. $\sigma = 0.2$ m is how much error to expect. The code adds logarithms, because multiplying many small numbers would end up at zero.
 
 For example:
 
