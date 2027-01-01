@@ -1,4 +1,4 @@
-FROM docker.io/rust:1.100.1-slim-trixie AS builder
+FROM docker.io/rust:1.101.0-slim-trixie AS builder
 WORKDIR /usr/src/app
 # clang 21+ is for webrtc-sys (livekit)
 ADD --chmod=644 https://apt.llvm.org/llvm-snapshot.gpg.key /usr/share/keyrings/llvm.asc
