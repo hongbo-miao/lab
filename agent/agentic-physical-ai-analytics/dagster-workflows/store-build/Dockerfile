@@ -1,5 +1,5 @@
 # recording-lance, the Recording layer's library, has a Rust core that maturin builds from source
-FROM docker.io/rust:1.100-slim-trixie AS rust
+FROM docker.io/rust:1.101-slim-trixie AS rust
 
 FROM docker.io/python:3.14.11-slim-trixie AS builder
 COPY --from=ghcr.io/astral-sh/uv:0.14.0 /uv /uvx /bin/
