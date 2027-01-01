@@ -371,7 +371,7 @@ dev = [
 
 [package.metadata]
 requires-dist = [
-    { name = "locust", specifier = "==2.48.0" },
+    { name = "locust", specifier = "==2.49.0" },
     { name = "pydantic-settings", specifier = "==2.16.4" },
     { name = "python-magic", specifier = "==0.4.27" },
 ]
@@ -424,7 +424,7 @@ wheels = [
 
 [[package]]
 name = "locust"
-version = "2.48.0"
+version = "2.49.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "certifi" },
@@ -445,9 +445,9 @@ dependencies = [
     { name = "urllib3" },
     { name = "werkzeug" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/93/af/f17cd418481f03a617a3291d0d0b8648fb6598fa90fa0b79439495e963e5/locust-2.48.0.tar.gz", hash = "sha256:04e97a9c691834c5203c12e9f3c6e91a1b64cd073809b7f238eace3bdd317ce2", size = 1482181, upload-time = "2026-12-02T11:07:29.007Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/3b/2c/76393dbef8f01fe19c39f5f8b0c9505a76f46b81cf79510dfb2d5797a5c0/locust-2.49.0.tar.gz", hash = "sha256:5dc0d86902126346663a917798c54534b732700cc1b075a3b17f03bfd2ee1f9a", size = 1485590, upload-time = "2026-12-29T11:48:05.628Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/05/17/eb6716bff9c7a527978b5607b25ded7b4d746c454bfa36b8bff95a859075/locust-2.48.0-py3-none-any.whl", hash = "sha256:b845b08e87d98100e3f7603836848b92c117938560297c1f46874ec6207d91e6", size = 1502008, upload-time = "2026-12-02T11:07:26.903Z" },
+    { url = "https://files.pythonhosted.org/packages/2d/e9/7a720e8d9e07806c0b641280fbc3850d16a0ee8a4fdecdded14d6c6ac13d/locust-2.49.0-py3-none-any.whl", hash = "sha256:8b8fda01a6332e7d720d2e3e97ba392ec43c6a5ffbc021603cc100439e067748", size = 1506464, upload-time = "2026-12-29T11:48:03.447Z" },
 ]
 
 [[package]]
