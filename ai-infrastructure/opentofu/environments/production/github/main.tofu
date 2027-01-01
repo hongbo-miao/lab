@@ -89,6 +89,7 @@ module "github_actions_repository_permissions" {
     "open-policy-agent/setup-opa@*",
     "opentofu/setup-opentofu@*",
     "pnpm/setup@*",
+    "prefix-dev/setup-pixi@*",
     "reactivecircus/android-emulator-runner@*",
     "ros-tooling/action-ros-ci@*",
     "ros-tooling/setup-ros@*",
