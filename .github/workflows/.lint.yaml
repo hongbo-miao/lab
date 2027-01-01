@@ -1226,23 +1226,8 @@ jobs:
       - name: Install system dependencies
         uses: awalsh128/cache-apt-pkgs-action@e2386ded6683564b40299d8b8e2ecd74275cd899 # v2.1.0
         with:
-          packages: build-essential clang cmake libavcodec-dev libavformat-dev libclang-dev libjpeg-dev libpng-dev libswscale-dev libtbb-dev libtiff-dev pkg-config
+          packages: clang libclang-dev libopencv-dev
           version: 2.0
-      - name: Install OpenCV
-        run: |
-          # https://docs.opencv.org/4.12.0/d2/de6/tutorial_py_setup_in_ubuntu.html
-          git clone --depth 1 --branch 4.12.0 https://github.com/opencv/opencv.git /tmp/opencv
-          mkdir /tmp/opencv/build
-          cmake -S /tmp/opencv -B /tmp/opencv/build \
-            -DCMAKE_BUILD_TYPE=Release \
-            -DBUILD_LIST=core,imgproc,imgcodecs,dnn \
-            -DBUILD_TESTS=OFF \
-            -DBUILD_PERF_TESTS=OFF \
-            -DBUILD_EXAMPLES=OFF \
-            -DBUILD_opencv_apps=OFF
-          cmake --build /tmp/opencv/build --parallel $(nproc)
-          sudo cmake --install /tmp/opencv/build
-          sudo ldconfig
       - name: Lint Rust (rustfmt)
         working-directory: physical-ai/autonomy/camera-radar-lidar-fusion
         run: |
