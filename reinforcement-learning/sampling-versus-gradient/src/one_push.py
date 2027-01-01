@@ -18,10 +18,10 @@ def calculate_cost(distance: torch.Tensor) -> torch.Tensor:
     return (distance - TARGET) ** 2
 
 
-def learn_by_trying(push: torch.Tensor) -> torch.Tensor:
-    """Try 8 random changes, and keep the best if it helped."""
-    tries = torch.cat([push.view(1), push + torch.randn(8)])
-    return tries[calculate_cost(slide(tries)).argmin()]
+def learn_by_sampling(push: torch.Tensor) -> torch.Tensor:
+    """Sample 8 random changes, and keep the best if it helped."""
+    samples = torch.cat([push.view(1), push + torch.randn(8)])
+    return samples[calculate_cost(slide(samples)).argmin()]
 
 
 def learn_from_gradient(push: torch.Tensor, slide_per_push: float) -> torch.Tensor:
@@ -37,12 +37,18 @@ def main() -> None:
     distances = slide(pushes) + torch.tensor([0.1, -0.1])
     learned_slide_per_push = (distances[1] - distances[0]).item()
     logger.info(f"Real world: {SLIDE_PER_PUSH:.1f} meters per push")
-    logger.info(f"Imagination: {learned_slide_per_push:.1f} meters per push")
+    logger.info(f"World model: {learned_slide_per_push:.1f} meters per push")
 
     for name, learn in {
-        "Trying": learn_by_trying,
-        "Real physics": lambda push: learn_from_gradient(push, SLIDE_PER_PUSH),
-        "Imagination": lambda push: learn_from_gradient(push, learned_slide_per_push),
+        "Sampling": learn_by_sampling,
+        "Gradient (real physics)": lambda push: learn_from_gradient(
+            push,
+            SLIDE_PER_PUSH,
+        ),
+        "Gradient (world model)": lambda push: learn_from_gradient(
+            push,
+            learned_slide_per_push,
+        ),
     }.items():
         push = torch.tensor(0.0)
         distances_so_far = []

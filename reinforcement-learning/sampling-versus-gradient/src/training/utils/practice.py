@@ -16,7 +16,7 @@ def practice(
     noise_scale: float,
 ) -> Memory:
     """Push the real cart with some smooth random noise, and remember what happened."""
-    episode_count = config.imagination_episode_count
+    episode_count = config.practice_episode_count
     states = create_start_states(task, episode_count)
     noise = torch.zeros(episode_count, 1)
     steps = []

@@ -22,10 +22,10 @@ def train(
     result = LearningResult(method)
     while result.seconds < max_seconds:
         start_time = time.perf_counter()
-        try_count = next(updates)
+        environment_step_count = next(updates)
         result.seconds += time.perf_counter() - start_time
 
-        result.try_counts.append(try_count)
+        result.environment_step_counts.append(environment_step_count)
         result.success_rates.append(measure_success_rate(policy, task))
         result.policies.append(copy.deepcopy(policy))
         recent_rates = result.success_rates[-SOLVED_CHECK_COUNT:]
@@ -33,6 +33,8 @@ def train(
             len(recent_rates) == SOLVED_CHECK_COUNT
             and min(recent_rates) >= SOLVED_SUCCESS_RATE
         ):
-            result.solved_try_count = result.try_counts[-SOLVED_CHECK_COUNT]
+            result.solved_step_count = result.environment_step_counts[
+                -SOLVED_CHECK_COUNT
+            ]
             break
     return result

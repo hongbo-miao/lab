@@ -7,16 +7,16 @@ from environment.types.task import Task
 from environment.utils.create_start_states import create_start_states
 from evaluation.types.learning_result import LearningResult
 from evaluation.types.scene import Scene
-from evaluation.utils.measure_imagination_error import measure_imagination_error
+from evaluation.utils.measure_world_model_error import measure_world_model_error
 from evaluation.utils.play import play
 from evaluation.utils.save_learning_curve import save_learning_curve
 from evaluation.utils.save_video import save_video
 from network.policy_network import PolicyNetwork
 from network.world_model import WorldModel
 from training.types.training_config import TrainingConfig
-from training.utils.learn_by_trying import learn_by_trying
-from training.utils.learn_from_imagination import learn_from_imagination
-from training.utils.learn_from_physics import learn_from_physics
+from training.utils.learn_by_physics_gradient import learn_by_physics_gradient
+from training.utils.learn_by_sampling import learn_by_sampling
+from training.utils.learn_by_world_model_gradient import learn_by_world_model_gradient
 from training.utils.train import train
 
 logger = logging.getLogger(__name__)
@@ -39,13 +39,15 @@ def learn_three_ways(
     world_model = WorldModel()
     results = []
     for method, learn in {
-        "Trying": learn_by_trying,
-        "Real physics": learn_from_physics,
-        "Imagination": lambda policy, task, config: learn_from_imagination(
-            policy,
-            world_model,
-            task,
-            config,
+        "Sampling (PPO)": learn_by_sampling,
+        "Gradient (real physics)": learn_by_physics_gradient,
+        "Gradient (world model)": lambda policy, task, config: (
+            learn_by_world_model_gradient(
+                policy,
+                world_model,
+                task,
+                config,
+            )
         ),
     }.items():
         torch.manual_seed(seed)
@@ -58,9 +60,9 @@ def learn_three_ways(
             config.max_training_seconds,
         )
         solved = (
-            f"solved after {result.solved_try_count:,} tries"
-            if result.solved_try_count is not None
-            else f"not solved after {result.try_counts[-1]:,} tries"
+            f"solved after {result.solved_step_count:,} steps"
+            if result.solved_step_count is not None
+            else f"not solved after {result.environment_step_counts[-1]:,} steps"
         )
         logger.info(
             f"{task}, seed {seed}, {method}: {solved}, {result.seconds:.1f} seconds",
@@ -71,16 +73,18 @@ def learn_three_ways(
 
 def log_summary(task: Task, runs: list[list[LearningResult]]) -> None:
     for results in zip(*runs, strict=True):
-        solved = [r.solved_try_count for r in results if r.solved_try_count is not None]
-        tries = (
-            f"{statistics.median_low(solved):,} tries ({min(solved):,} to {max(solved):,})"
+        solved = [
+            r.solved_step_count for r in results if r.solved_step_count is not None
+        ]
+        steps = (
+            f"{statistics.median_low(solved):,} steps ({min(solved):,} to {max(solved):,})"
             if solved
             else "-"
         )
         seconds = statistics.median(result.seconds for result in results)
         logger.info(
             f"{task}, {results[0].method}: solved {len(solved)} of {len(results)}, "
-            f"{tries}, {seconds:.1f} seconds",
+            f"{steps}, {seconds:.1f} seconds",
         )
 
 
@@ -95,14 +99,14 @@ def main(config: TrainingConfig) -> None:
             results, world_model = runs[0]
             policy = results[-1].policies[-1]
             for start in Task:
-                error = measure_imagination_error(
+                error = measure_world_model_error(
                     world_model,
                     policy,
                     start,
                     config.look_ahead,
                 )
                 logger.info(
-                    f"Imagination trained on {task}, starting from {start}: "
+                    f"World model trained on {task}, starting from {start}: "
                     f"{error:.1f} degrees off after {config.look_ahead} steps",
                 )
 
@@ -111,17 +115,17 @@ def main(config: TrainingConfig) -> None:
     start_states = {task: create_start_states(task, 1) for task in Task}
     scenes = [
         Scene(
-            f"{task.capitalize()}, after at most {try_count:,} real tries",
+            f"{task.capitalize()}, after at most {environment_step_count:,} real steps",
             {
                 result.method: play(
-                    result.get_policy_at(try_count),
+                    result.get_policy_at(environment_step_count),
                     start_states[task],
                     VIDEO_STEP_COUNT,
                 )[:, 0]
                 for result in first_results[task]
             },
         )
-        for task, try_count in VIDEO_SCENES
+        for task, environment_step_count in VIDEO_SCENES
     ]
     save_video(scenes, OUTPUT_DIRECTORY / "three-ways.gif")
     save_learning_curve(

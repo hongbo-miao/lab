@@ -9,14 +9,14 @@ def save_learning_curve(results: list[LearningResult], output_path: Path) -> Non
     figure, axis = plt.subplots(figsize=(8, 4.5), layout="constrained")
     for result in results:
         axis.plot(
-            result.try_counts,
+            result.environment_step_counts,
             [100 * rate for rate in result.success_rates],
             color=METHOD_COLORS[result.method],
             linewidth=2,
             label=result.method,
         )
     axis.set_xscale("log")
-    axis.set_xlabel("Real tries (one push each)")
+    axis.set_xlabel("Real steps (one push each)")
     axis.set_ylabel("Poles balanced (%)")
     axis.grid(alpha=0.3)
     axis.spines[["top", "right"]].set_visible(False)
