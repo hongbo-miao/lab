@@ -49,7 +49,6 @@ dependencies = [
  "async-graphql",
  "async-graphql-axum",
  "axum",
- "serde",
  "shared",
  "temporalio-client",
  "tokio",
