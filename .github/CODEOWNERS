@@ -28,6 +28,8 @@
 **/kustomization.yaml
 **/main.tofu
 **/package.json
+**/pixi.lock
+**/pixi.toml
 **/plugins.sbt
 **/pnpm-lock.yaml
 **/pnpm-workspace.yaml

@@ -1275,6 +1275,7 @@ Some experiments go beyond what's practical in production. Take what works for y
 - **Valgrind** - Memory debugging and profiling
 - **Bazel** - Multi-language build system
 - **Nix** - Package manager and reproducible build system
+- **Pixi** - Package manager for C and C++ libraries with pinned versions
 
 ## reverse engineering
 
