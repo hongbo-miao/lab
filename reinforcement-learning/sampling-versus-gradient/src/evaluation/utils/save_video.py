@@ -22,7 +22,10 @@ def save_video(scenes: list[Scene], output_path: Path) -> None:
     carts, poles, warnings = [], [], []
     for axis, method in zip(axes, methods, strict=True):
         axis.set(
-            xlim=(-TRACK_LENGTH, TRACK_LENGTH), ylim=(-1.5, 1.5), xticks=[], yticks=[]
+            xlim=(-TRACK_LENGTH, TRACK_LENGTH),
+            ylim=(-1.5, 1.5),
+            xticks=[],
+            yticks=[],
         )
         axis.set_aspect("equal")
         axis.set_title(method, color=METHOD_COLORS[method], fontsize=12)
