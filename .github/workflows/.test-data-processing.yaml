@@ -157,10 +157,6 @@ name: . Test Data Processing
       CODECOV_TOKEN:
         required: true
 
-env:
-  # Build Rust-based Python packages without optimization to save time
-  MATURIN_PEP517_ARGS: --profile=dev
-
 jobs:
   ingest-flac-to-parquet-test:
     name: ingest-flac-to-parquet | Test
@@ -219,6 +215,9 @@ jobs:
           python-version-file: multimodal-data-platform/data-processing/convert-robot-data-to-lance/convert-lerobot-to-lance/.python-version
       - name: Install dependencies
         working-directory: multimodal-data-platform/data-processing/convert-robot-data-to-lance/convert-lerobot-to-lance
+        env:
+          # maturin builds recording-lance here, skip Rust optimization to save time
+          MATURIN_PEP517_ARGS: --profile=dev
         run: |
           uv sync --locked --dev
       - name: Test
@@ -257,6 +256,9 @@ jobs:
           python-version-file: multimodal-data-platform/data-processing/convert-robot-data-to-lance/convert-mcap-to-lance/.python-version
       - name: Install dependencies
         working-directory: multimodal-data-platform/data-processing/convert-robot-data-to-lance/convert-mcap-to-lance
+        env:
+          # maturin builds recording-lance here, skip Rust optimization to save time
+          MATURIN_PEP517_ARGS: --profile=dev
         run: |
           uv sync --locked --dev
       - name: Test
@@ -295,6 +297,9 @@ jobs:
           python-version-file: multimodal-data-platform/data-processing/convert-robot-data-to-lance/convert-rrd-to-lance/.python-version
       - name: Install dependencies
         working-directory: multimodal-data-platform/data-processing/convert-robot-data-to-lance/convert-rrd-to-lance
+        env:
+          # maturin builds recording-lance here, skip Rust optimization to save time
+          MATURIN_PEP517_ARGS: --profile=dev
         run: |
           uv sync --locked --dev
       - name: Test
@@ -399,6 +404,9 @@ jobs:
           python-version-file: multimodal-data-platform/data-processing/convert-robot-data-to-lance/recording-lance/.python-version
       - name: Install dependencies
         working-directory: multimodal-data-platform/data-processing/convert-robot-data-to-lance/recording-lance
+        env:
+          # maturin builds recording-lance here, skip Rust optimization to save time
+          MATURIN_PEP517_ARGS: --profile=dev
         run: |
           uv sync --locked --dev
       - name: Test
