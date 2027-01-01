@@ -9,6 +9,9 @@ bundle-install:
 tuist-install:
     tuist install
 
+tuist-setup-cache:
+    tuist setup cache
+
 generate-xcode-workspace:
     tuist generate --no-open
 
@@ -33,8 +36,15 @@ set-up:
 open-xcode-workspace:
     open mobile-ios.xcworkspace
 
-test:
-    xcodebuild test \
+build:
+    xcodebuild build-for-testing \
+        -workspace mobile-ios.xcworkspace \
+        -scheme mobile-ios \
+        -destination "{{ IOS_SIMULATOR }}" \
+        ARCHS=arm64
+
+test: build
+    xcodebuild test-without-building \
         -workspace mobile-ios.xcworkspace \
         -scheme mobile-ios \
         -destination "{{ IOS_SIMULATOR }}"
