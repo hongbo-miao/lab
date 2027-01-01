@@ -28,7 +28,75 @@ jobs:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: dorny/paths-filter@ceb8a2b8f2d89434be7ff52d3de7ec3738c5cc9d # v4.0.3
+        id: readme-filter
+        with:
+          filters: |
+            editorconfig:
+              - '**/*'
+              - '.editorconfig'
+              - '.config/.editorconfig-checker.json'
+            markdown:
+              - '**/*.md'
+              - '.node-version'
+              - 'package.json'
+              - 'pnpm-lock.yaml'
+              - 'pnpm-workspace.yaml'
+            natural-language:
+              - '**/*.WizardFile'
+              - '**/*.c'
+              - '**/*.cjs'
+              - '**/*.cpp'
+              - '**/*.cs'
+              - '**/*.csproj'
+              - '**/*.cu'
+              - '**/*.cuh'
+              - '**/*.dbc'
+              - '**/*.go'
+              - '**/*.gradle'
+              - '**/*.h'
+              - '**/*.hpp'
+              - '**/*.ino'
+              - '**/*.ipynb'
+              - '**/*.java'
+              - '**/*.jl'
+              - '**/*.js'
+              - '**/*.json'
+              - '**/*.kt'
+              - '**/*.kts'
+              - '**/*.m'
+              - '**/*.md'
+              - '**/*.mjs'
+              - '**/*.p4'
+              - '**/*.py'
+              - '**/*.rego'
+              - '**/*.rs'
+              - '**/*.scad'
+              - '**/*.scala'
+              - '**/*.sh'
+              - '**/*.sln'
+              - '**/*.sol'
+              - '**/*.sql'
+              - '**/*.swift'
+              - '**/*.tofu'
+              - '**/*.toml'
+              - '**/*.ts'
+              - '**/*.tsx'
+              - '**/*.vhd'
+              - '**/*.xml'
+              - '**/*.yaml'
+              - '**/*.yml'
+              - '.node-version'
+              - '.config/.textlintignore'
+              - '.config/.textlintrc.json'
+              - 'package.json'
+              - 'pnpm-lock.yaml'
+              - 'pnpm-workspace.yaml'
+            other-than-readme:
+              - '!**/README.md'
+      # Skipped when only README files changed, so only the lints above run
+      - uses: dorny/paths-filter@ceb8a2b8f2d89434be7ff52d3de7ec3738c5cc9d # v4.0.3
         id: filter
+        if: ${{ steps.readme-filter.outputs.other-than-readme == 'true' }}
         with:
           filters: |
             # Workflows
@@ -121,10 +189,6 @@ jobs:
               - '.config/hadolint.yaml'
             dotenv:
               - '**/*.env*'
-            editorconfig:
-              - '**/*'
-              - '.editorconfig'
-              - '.config/.editorconfig-checker.json'
             github-actions:
               - '.github/workflows/*.yaml'
               - '.config/zizmor.yaml'
@@ -158,68 +222,12 @@ jobs:
               - 'uv.lock'
             kubernetes:
               - 'kubernetes/manifests/**'
-            markdown:
-              - '**/*.md'
-              - '.node-version'
-              - 'package.json'
-              - 'pnpm-lock.yaml'
-              - 'pnpm-workspace.yaml'
             matlab:
               - '**/*.m'
               - '.config/.malt.toml'
               - '.python-version'
               - 'pyproject.toml'
               - 'uv.lock'
-            natural-language:
-              - '**/*.WizardFile'
-              - '**/*.c'
-              - '**/*.cjs'
-              - '**/*.cpp'
-              - '**/*.cs'
-              - '**/*.csproj'
-              - '**/*.cu'
-              - '**/*.cuh'
-              - '**/*.dbc'
-              - '**/*.go'
-              - '**/*.gradle'
-              - '**/*.h'
-              - '**/*.hpp'
-              - '**/*.ino'
-              - '**/*.ipynb'
-              - '**/*.java'
-              - '**/*.jl'
-              - '**/*.js'
-              - '**/*.json'
-              - '**/*.kt'
-              - '**/*.kts'
-              - '**/*.m'
-              - '**/*.md'
-              - '**/*.mjs'
-              - '**/*.p4'
-              - '**/*.py'
-              - '**/*.rego'
-              - '**/*.rs'
-              - '**/*.scad'
-              - '**/*.scala'
-              - '**/*.sh'
-              - '**/*.sln'
-              - '**/*.sol'
-              - '**/*.sql'
-              - '**/*.swift'
-              - '**/*.tofu'
-              - '**/*.toml'
-              - '**/*.ts'
-              - '**/*.tsx'
-              - '**/*.vhd'
-              - '**/*.xml'
-              - '**/*.yaml'
-              - '**/*.yml'
-              - '.node-version'
-              - '.config/.textlintignore'
-              - '.config/.textlintrc.json'
-              - 'package.json'
-              - 'pnpm-lock.yaml'
-              - 'pnpm-workspace.yaml'
             ruby:
               # https://github.com/rubocop/rubocop/blob/master/config/default.yml
               - '**/Vagrantfile'
@@ -1037,16 +1045,16 @@ jobs:
       docker-compose: ${{ steps.filter.outputs.docker-compose }}
       dockerfile: ${{ steps.filter.outputs.dockerfile }}
       dotenv: ${{ steps.filter.outputs.dotenv }}
-      editorconfig: ${{ steps.filter.outputs.editorconfig }}
+      editorconfig: ${{ steps.readme-filter.outputs.editorconfig }}
       github-actions: ${{ steps.filter.outputs.github-actions }}
       graphql: ${{ steps.filter.outputs.graphql }}
       html: ${{ steps.filter.outputs.html }}
       json: ${{ steps.filter.outputs.json }}
       justfile: ${{ steps.filter.outputs.justfile }}
       kubernetes: ${{ steps.filter.outputs.kubernetes }}
-      markdown: ${{ steps.filter.outputs.markdown }}
+      markdown: ${{ steps.readme-filter.outputs.markdown }}
       matlab: ${{ steps.filter.outputs.matlab }}
-      natural-language: ${{ steps.filter.outputs.natural-language }}
+      natural-language: ${{ steps.readme-filter.outputs.natural-language }}
       opentofu-production-airbyte: ${{ steps.filter.outputs.opentofu-production-airbyte }}
       opentofu-production-apicurio-registry: ${{ steps.filter.outputs.opentofu-production-apicurio-registry }}
       opentofu-production-argo-cd: ${{ steps.filter.outputs.opentofu-production-argo-cd }}
