@@ -5,16 +5,30 @@
 There are two ways to improve a robot's movement:
 
 - **Sampling**: try random actions, and do more of what scored well
-- **Gradient**: calculate how each action should change to score better. This needs physics that can be differentiated: either the real equations, or a network that learned them (a world model)
+- **Gradient**: calculate how each action should change to score better. This needs physics that can be differentiated: either a simulator's equations, or a network that learned to imitate them (a world model)
 
 That makes three methods. Here, all three learn to balance a pole on a cart, by pushing the cart left or right 25 times per second:
 
-| | Sampling (PPO) | Gradient (real physics) | Gradient (world model) |
+| | Sampling (PPO) | Gradient (differentiable simulator) | Gradient (world model) |
 | --- | --- | --- | --- |
 | Type | Sampling | Gradient | Gradient |
-| Idea | Try random pushes, and do more of what went well | Calculate through the real equations | Learn the physics first, then calculate through the learned copy |
-| Needs to know the physics | No | Yes | No |
+| Idea | Try random pushes, and do more of what went well | Calculate through the simulator's equations | Learn a copy of the simulator, then calculate through the copy |
+| What is trained | Policy and critic | Policy | Policy and world model |
+| Needs to know the equations | No | Yes | No |
 | Example | PPO | [SHAC](https://arxiv.org/abs/2204.07137) | [Dreamer](https://arxiv.org/abs/2301.04104), [SuperMimic](https://arxiv.org/abs/2610.28480) |
+
+### Who Is Who
+
+| | Job | Learns? |
+| --- | --- | --- |
+| Policy | Decides what to do: sees the cart and the pole, and chooses a push | Yes, in all three methods |
+| Simulator | The world: a few physics equations written in code. The same push from the same state always gives the same result | No, it is already correct |
+| World model | Predicts what happens next. A network that imitates the simulator | Yes |
+| Critic | Guesses how good a situation is | Yes |
+
+PPO is none of these. It is a way to train a policy. After training, only the policy is needed to drive the cart.
+
+There is no real cart here, so the simulator plays the role of the real world. A real robot has no exact equations, and many simulators can't be differentiated. A network always can, which is why a world model is useful.
 
 It runs on a CPU, on macOS and Linux.
 
@@ -28,7 +42,7 @@ just dev
 
 ## The Key Math, With One Push
 
-Push a box so that it stops at 6 m. In the real world, it slides 2 m for each unit of push. The cost is how far off it is, squared:
+Push a box so that it stops at 6 m. In the simulator, it slides 2 m for each unit of push. The cost is how far off it is, squared:
 
 ```math
 \text{cost} = (2 \cdot \text{push} - 6)^2
@@ -37,7 +51,7 @@ Push a box so that it stops at 6 m. In the real world, it slides 2 m for each un
 The first push is 0, so the box stays at 0 m and the cost is 36. How should the push change?
 
 - **Sampling**: try 8 random pushes and keep the best one. It works without knowing anything, but most samples are wasted
-- **Gradient (real physics)**: the gradient is the slope of the cost. It says which way to go, and how strongly:
+- **Gradient (differentiable simulator)**: the gradient is the slope of the cost. It says which way to go, and how strongly:
 
   ```math
   \frac{d \, \text{cost}}{d \, \text{push}} = 2 \cdot (\text{distance} - 6) \cdot 2 = 2 \cdot (0 - 6) \cdot 2 = -24
@@ -51,7 +65,7 @@ This is what `just push` prints:
 | Distance after each step | 1 | 2 | 3 | 4 | 5 |
 | --- | --- | --- | --- | --- | --- |
 | Sampling, 8 samples per step | 1.32 | 2.17 | 5.36 | 6.02 | 6.02 |
-| Gradient (real physics) | 4.80 | 5.76 | 5.95 | 5.99 | 6.00 |
+| Gradient (differentiable simulator) | 4.80 | 5.76 | 5.95 | 5.99 | 6.00 |
 | Gradient (world model) | 4.32 | 5.53 | 5.87 | 5.96 | 5.99 |
 
 The gradient from a world model doesn't have to be perfect. It has to point the right way.
@@ -63,8 +77,8 @@ Now a small network (the policy) chooses every push, and each push changes every
 ```mermaid
 flowchart LR
     S[Cart and pole] --> P[Policy<br>chooses a push]
-    P --> T[Sampling, PPO<br>real cart, random pushes]
-    P --> R[Gradient, real physics<br>real equations]
+    P --> T[Sampling, PPO<br>simulator, random pushes]
+    P --> R[Gradient, differentiable simulator<br>known equations]
     P --> W[Gradient, world model<br>learned network]
     T -- "was it better than expected?" --> U[Improve the policy]
     R -- gradient --> U
@@ -75,7 +89,7 @@ flowchart LR
 
 A second network, the critic, guesses the score. If it expected 10 and the episode got 12, the advantage is $+2$, and the pushes of that episode become more likely. This is PPO, explained in [Super Mario Bros](../super-mario-bros).
 
-### Gradient (Real Physics)
+### Gradient (Differentiable Simulator)
 
 The gradient passes backward through every step, and each step multiplies it (the chain rule):
 
@@ -101,31 +115,31 @@ A falling pole makes a small change bigger at each step, so a long product explo
 
 It repeats three steps:
 
-1. Practice with the real cart for 200 pushes
+1. Practice in the simulator for 200 pushes
 2. Train a network, the world model, to guess how the state changes: $s_{t+1} \approx s_t + f(s_t, \text{push}_t)$
-3. Improve the policy inside the world model, with the same code as for the real physics
+3. Improve the policy inside the world model, with the same code as for the simulator
 
-One real push is reused in many pushes inside the world model, so it needs far fewer real ones.
+One simulator step is reused in many steps inside the world model, so it needs far fewer of them.
 
 ## Results
 
-One step is one push of the real cart (0.04 seconds). A task counts as solved when at least 99% of 200 test runs end with the pole upright for the whole last second, 3 checks in a row.
+One step is one push in the simulator (0.04 seconds). A task counts as solved when at least 99% of 200 test runs end with the pole upright for the whole last second, 3 checks in a row.
 
-| | Sampling (PPO) | Gradient (real physics) | Gradient (world model) |
+| | Sampling (PPO) | Gradient (differentiable simulator) | Gradient (world model) |
 | --- | --- | --- | --- |
-| **Balance**, real steps | 14,400 | 17,200 | 600 |
-| Practice time on a real cart | 10 minutes | 11 minutes | 24 seconds |
+| **Balance**, simulator steps | 14,400 | 17,200 | 600 |
+| The same practice on a real cart | 10 minutes | 11 minutes | 24 seconds |
 | Time to compute | 2 seconds | 4 seconds | 8 seconds |
-| **Swing up**, real steps | 97,600 | 216,800 | 3,400 |
-| Practice time on a real cart | 65 minutes | 2.4 hours | 2.3 minutes |
+| **Swing up**, simulator steps | 97,600 | 216,800 | 3,400 |
+| The same practice on a real cart | 65 minutes | 2.4 hours | 2.3 minutes |
 | Time to compute | 13 seconds | 56 seconds | 32 seconds |
 
 In the swing-up, the pole starts hanging down. Each number is the median of 3 runs on a 4-core CPU, and all runs solved the task.
 
-- **The world model needs 24 to 64 times fewer real steps**, but more computing per step. That pays off when real steps are slow or expensive. This cart is so cheap to simulate that sampling finishes first
-- **The gradient through the real physics didn't win here.** There is only one push to choose, so sampling finds a good one quickly. The gradient should matter more for a humanoid, which moves dozens of joints at once: it says what to do with each joint. This example doesn't test that
-- **A gradient only sees what is nearby.** To swing up, the pole first has to swing the wrong way. Sampling finds that by accident, while the gradient through the real physics needed the most steps
-- **The world model is only right where it practiced.** After learning to balance, its guess for the next second is off by 0.3 degrees from a nearly upright start, and by about half a turn from a hanging start that it never saw. So it has to keep practicing for real
+- **The world model needs 24 to 64 times fewer simulator steps**, but more computing per step. That pays off when steps are slow or expensive, like on a real robot. This cart is so cheap to simulate that sampling finishes first
+- **The gradient through the simulator didn't win here.** There is only one push to choose, so sampling finds a good one quickly. The gradient should matter more for a humanoid, which moves dozens of joints at once: it says what to do with each joint. This example doesn't test that
+- **A gradient only sees what is nearby.** To swing up, the pole first has to swing the wrong way. Sampling finds that by accident, while the gradient through the simulator needed the most steps
+- **The world model is only right where it practiced.** After learning to balance, its guess for the next second is off by 0.3 degrees from a nearly upright start, and by about half a turn from a hanging start that it never saw. So it has to keep practicing in the simulator
 
 ### What Bigger Recipes Add
 
@@ -135,7 +149,7 @@ Here, the gradient methods forget everything after the 25 steps. SHAC, Dreamer a
 
 ### Things to Try
 
-- Change `look_ahead` to 10 or 50, and watch the gradient through the real physics fail
+- Change `look_ahead` to 10 or 50, and watch the gradient through the simulator fail
 - Set `world_model_update_count` to 30, so that the world model is worse
 - Add a critic to `improve_policy_by_gradient.py`, and see if the swing-up gets easier
 

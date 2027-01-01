@@ -16,7 +16,7 @@ def save_learning_curve(results: list[LearningResult], output_path: Path) -> Non
             label=result.method,
         )
     axis.set_xscale("log")
-    axis.set_xlabel("Real steps (one push each)")
+    axis.set_xlabel("Simulator steps (one push each)")
     axis.set_ylabel("Poles balanced (%)")
     axis.grid(alpha=0.3)
     axis.spines[["top", "right"]].set_visible(False)
