@@ -233,9 +233,6 @@ importers:
       '@opentelemetry/instrumentation-ioredis':
         specifier: 0.75.0
         version: 0.75.0(@opentelemetry/api@1.10.0)(supports-color@5.5.0)
-      '@opentelemetry/instrumentation-pg':
-        specifier: 0.80.0
-        version: 0.80.0(@opentelemetry/api@1.10.0)(supports-color@5.5.0)
       '@opentelemetry/instrumentation-pino':
         specifier: 0.73.0
         version: 0.73.0(@opentelemetry/api@1.10.0)(supports-color@5.5.0)
@@ -357,6 +354,9 @@ importers:
       '@vitest/coverage-v8':
         specifier: 5.1.2
         version: 5.1.2(vitest@5.1.2)
+      autocannon:
+        specifier: 9.0.0
+        version: 9.0.0
       ioredis-mock:
         specifier: 9.0.0
         version: 9.0.0(@types/ioredis-mock@8.2.9(ioredis@6.2.0(supports-color@5.5.0)))(ioredis@6.2.0(supports-color@5.5.0))
@@ -378,10 +378,6 @@ importers:
       vitest:
         specifier: 5.1.2
         version: 5.1.2(@opentelemetry/api@1.10.0)(@types/node@26.6.12)(@vitest/coverage-v8@5.1.2)(vite@8.4.6(@types/node@26.6.12))
-    optionalDependencies:
-      autocannon:
-        specifier: 9.0.0
-        version: 9.0.0
 
 packages:
 
@@ -1003,12 +999,6 @@ packages:
     peerDependencies:
       '@opentelemetry/api': ^1.10.0
 
-  '@opentelemetry/instrumentation-pg@0.80.0':
-    resolution: {integrity: sha512-lTnU6Hfif0q7VV4ctFoVZ/vrOZ+CwA+xzo29CC3JkhrQCNrQwxWIePT3UfCBa/m07opy7k8CjxckcA17C/HTIg==}
-    engines: {node: '>=22.15.0'}
-    peerDependencies:
-      '@opentelemetry/api': ^1.10.0
-
   '@opentelemetry/instrumentation-pino@0.73.0':
     resolution: {integrity: sha512-8Y7Pun+bAjK0KXp4alLT2sskNt34FX6ne+jV8j7jB4WgqhgHQ4wK/62Y3Kin8XVK0WgyKkKL/6weZHpUpgp68w==}
     engines: {node: '>=22.15.0'}
@@ -1070,12 +1060,6 @@ packages:
   '@opentelemetry/semantic-conventions@1.45.0':
     resolution: {integrity: sha512-aOP45mbcOKbQVvFWfQmgoOPT8R2iwbbbgl83k4CujGV9BrJhFr3qG55MFpwFs4YLabpuW3HhzUY9eQxPlDqaZw==}
     engines: {node: '>=14'}
-
-  '@opentelemetry/sql-common@0.43.2':
-    resolution: {integrity: sha512-83JvZyt1al1igB4fkdUAq5E7OeU1gp11lcRC4SgwaWV7YBy8fB4sIBDVNPjoutbU0Mw1V3NwLl45XMjy3lP1aA==}
-    engines: {node: '>=22.15.0'}
-    peerDependencies:
-      '@opentelemetry/api': ^1.10.0
 
   '@oxc-parser/binding-android-arm-eabi@0.152.0':
     resolution: {integrity: sha512-393VtirINkae4XHBTkq/yQxhOwEr4V+r0et37P2fp+sYZSdYgZTRDPo5Um8vBh0QjMZ+RmaMy4PP0qwr4cTMwA==}
@@ -1788,12 +1772,6 @@ packages:
 
   '@types/object-path@0.11.4':
     resolution: {integrity: sha512-4tgJ1Z3elF/tOMpA8JLVuR9spt9Ynsf7+JjqsQ2IqtiPJtcLoHoXcT6qU4E10cPFqyXX5HDm9QwIzZhBSkLxsw==}
-
-  '@types/pg-pool@2.0.7':
-    resolution: {integrity: sha512-U4CwmGVQcbEuqpyju8/ptOKg6gEC+Tqsvj2xS9o1g71bUh8twxnC6ZL5rZKCsGN0iyH0CwgUyc9VR5owNQF9Ng==}
-
-  '@types/pg@8.15.6':
-    resolution: {integrity: sha512-NoaMtzhxOrubeL/7UZuNTrejB4MPAJ0RpxZqXQf2qXuVlTPuG6Y8p4u9dKRaue4yjmC7ZhzVO2/Yyyn25znrPQ==}
 
   '@types/validator@13.15.11':
     resolution: {integrity: sha512-Hpk1k5wmmbVyQSJMDrr6p0BAoXEXQGwrruN6XIINxbN2EAK5RKhajZSWs3xqSSfU4+i/NhtF3EzlHE+KQt6n0Q==}
@@ -3937,8 +3915,7 @@ packages:
 
 snapshots:
 
-  '@assemblyscript/loader@0.19.23':
-    optional: true
+  '@assemblyscript/loader@0.19.23': {}
 
   '@babel/code-frame@8.1.8':
     dependencies:
@@ -4440,7 +4417,6 @@ snapshots:
   '@minimistjs/subarg@1.0.0':
     dependencies:
       minimist: 1.2.8
-    optional: true
 
   '@napi-rs/nice-android-arm-eabi@1.1.1':
     optional: true
@@ -4568,19 +4544,6 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  '@opentelemetry/instrumentation-pg@0.80.0(@opentelemetry/api@1.10.0)(supports-color@5.5.0)':
-    dependencies:
-      '@opentelemetry/api': 1.10.0
-      '@opentelemetry/api-config': 0.303.0
-      '@opentelemetry/core': 3.2.0(@opentelemetry/api@1.10.0)
-      '@opentelemetry/instrumentation': 0.303.0(@opentelemetry/api@1.10.0)(supports-color@5.5.0)
-      '@opentelemetry/semantic-conventions': 1.45.0
-      '@opentelemetry/sql-common': 0.43.2(@opentelemetry/api@1.10.0)
-      '@types/pg': 8.15.6
-      '@types/pg-pool': 2.0.7
-    transitivePeerDependencies:
-      - supports-color
-
   '@opentelemetry/instrumentation-pino@0.73.0(@opentelemetry/api@1.10.0)(supports-color@5.5.0)':
     dependencies:
       '@opentelemetry/api': 1.10.0
@@ -4651,11 +4614,6 @@ snapshots:
       '@opentelemetry/semantic-conventions': 1.45.0
 
   '@opentelemetry/semantic-conventions@1.45.0': {}
-
-  '@opentelemetry/sql-common@0.43.2(@opentelemetry/api@1.10.0)':
-    dependencies:
-      '@opentelemetry/api': 1.10.0
-      '@opentelemetry/core': 3.2.0(@opentelemetry/api@1.10.0)
 
   '@oxc-parser/binding-android-arm-eabi@0.152.0':
     optional: true
@@ -5138,16 +5096,6 @@ snapshots:
 
   '@types/object-path@0.11.4': {}
 
-  '@types/pg-pool@2.0.7':
-    dependencies:
-      '@types/pg': 8.15.6
-
-  '@types/pg@8.15.6':
-    dependencies:
-      '@types/node': 26.6.12
-      pg-protocol: 1.16.1
-      pg-types: 2.2.0
-
   '@types/validator@13.15.11': {}
 
   '@types/ws@8.18.2':
@@ -5371,15 +5319,13 @@ snapshots:
 
   angular-html-parser@10.11.0: {}
 
-  ansi-regex@5.0.1:
-    optional: true
+  ansi-regex@5.0.1: {}
 
   ansi-regex@6.6.0: {}
 
   ansi-styles@4.3.0:
     dependencies:
       color-convert: 2.0.1
-    optional: true
 
   ansi-styles@6.2.3: {}
 
@@ -5402,8 +5348,7 @@ snapshots:
 
   async-generator-function@1.0.0: {}
 
-  asynckit@0.4.0:
-    optional: true
+  asynckit@0.4.0: {}
 
   atomic-sleep@1.0.0: {}
 
@@ -5432,7 +5377,6 @@ snapshots:
       retimer: 3.0.0
       semver: 7.8.6
       timestring: 6.0.0
-    optional: true
 
   avvio@9.3.1:
     dependencies:
@@ -5500,7 +5444,6 @@ snapshots:
     dependencies:
       base64-js: 1.5.1
       ieee754: 1.2.1
-    optional: true
 
   busboy@1.6.0:
     dependencies:
@@ -5538,12 +5481,10 @@ snapshots:
     dependencies:
       ansi-styles: 4.3.0
       supports-color: 7.2.0
-    optional: true
 
   chalk@5.6.2: {}
 
-  char-spinner@1.0.1:
-    optional: true
+  char-spinner@1.0.1: {}
 
   chardet@2.2.3: {}
 
@@ -5566,7 +5507,6 @@ snapshots:
       string-width: 4.2.3
     optionalDependencies:
       '@colors/colors': 1.5.0
-    optional: true
 
   cli-width@4.1.0: {}
 
@@ -5581,13 +5521,10 @@ snapshots:
   color-convert@2.0.1:
     dependencies:
       color-name: 1.1.4
-    optional: true
 
-  color-name@1.1.4:
-    optional: true
+  color-name@1.1.4: {}
 
-  color-support@1.1.3:
-    optional: true
+  color-support@1.1.3: {}
 
   colorette@2.0.19: {}
 
@@ -5596,7 +5533,6 @@ snapshots:
   combined-stream@1.0.8:
     dependencies:
       delayed-stream: 1.0.0
-    optional: true
 
   commander@10.0.1: {}
 
@@ -5614,8 +5550,7 @@ snapshots:
 
   cookie@2.0.2: {}
 
-  cross-argv@2.0.0:
-    optional: true
+  cross-argv@2.0.0: {}
 
   cross-spawn@7.1.2:
     dependencies:
@@ -5643,8 +5578,7 @@ snapshots:
     dependencies:
       mimic-response: 4.0.0
 
-  delayed-stream@1.0.0:
-    optional: true
+  delayed-stream@1.0.0: {}
 
   denque@2.1.0: {}
 
@@ -5688,8 +5622,7 @@ snapshots:
 
   emoji-regex@10.6.0: {}
 
-  emoji-regex@8.0.0:
-    optional: true
+  emoji-regex@8.0.0: {}
 
   empathic@2.1.0: {}
 
@@ -5715,7 +5648,6 @@ snapshots:
       get-intrinsic: 1.3.1
       has-tostringtag: 1.0.2
       hasown: 2.0.4
-    optional: true
 
   escalade@3.2.0: {}
 
@@ -5889,7 +5821,6 @@ snapshots:
       es-set-tostringtag: 2.1.0
       hasown: 2.0.4
       mime-types: 2.1.35
-    optional: true
 
   forwarded-parse@2.2.0: {}
 
@@ -6014,20 +5945,17 @@ snapshots:
 
   graphql@17.2.0: {}
 
-  has-async-hooks@1.0.0:
-    optional: true
+  has-async-hooks@1.0.0: {}
 
   has-flag@3.0.0: {}
 
-  has-flag@4.0.0:
-    optional: true
+  has-flag@4.0.0: {}
 
   has-symbols@1.1.0: {}
 
   has-tostringtag@1.0.2:
     dependencies:
       has-symbols: 1.1.0
-    optional: true
 
   hasown@2.0.4:
     dependencies:
@@ -6038,10 +5966,8 @@ snapshots:
       '@assemblyscript/loader': 0.19.23
       base64-js: 1.5.1
       pako: 1.0.11
-    optional: true
 
-  hdr-histogram-percentiles-obj@3.0.0:
-    optional: true
+  hdr-histogram-percentiles-obj@3.0.0: {}
 
   helmet@8.3.1: {}
 
@@ -6057,8 +5983,7 @@ snapshots:
       statuses: 2.0.2
       toidentifier: 1.0.1
 
-  http-parser-js@0.5.10:
-    optional: true
+  http-parser-js@0.5.10: {}
 
   http2-wrapper@2.2.4:
     dependencies:
@@ -6072,7 +5997,6 @@ snapshots:
   hyperid@4.0.0:
     dependencies:
       buffer: 6.0.3
-    optional: true
 
   iconv-lite@0.7.3:
     dependencies:
@@ -6132,8 +6056,7 @@ snapshots:
 
   is-extglob@2.1.1: {}
 
-  is-fullwidth-code-point@3.0.0:
-    optional: true
+  is-fullwidth-code-point@3.0.0: {}
 
   is-glob@4.0.3:
     dependencies:
@@ -6284,14 +6207,11 @@ snapshots:
       lightningcss-win32-arm64-msvc: 1.33.0
       lightningcss-win32-x64-msvc: 1.33.0
 
-  lodash.chunk@4.2.0:
-    optional: true
+  lodash.chunk@4.2.0: {}
 
-  lodash.clonedeep@4.5.0:
-    optional: true
+  lodash.clonedeep@4.5.0: {}
 
-  lodash.flatten@4.4.0:
-    optional: true
+  lodash.flatten@4.4.0: {}
 
   lodash.groupby@4.6.0: {}
 
@@ -6331,22 +6251,19 @@ snapshots:
       type-fest: 4.41.0
       web-worker: 1.5.0
 
-  manage-path@2.0.0:
-    optional: true
+  manage-path@2.0.0: {}
 
   math-intrinsics@1.1.0: {}
 
   merge-stream@2.0.0: {}
 
-  mime-db@1.52.0:
-    optional: true
+  mime-db@1.52.0: {}
 
   mime-db@1.54.0: {}
 
   mime-types@2.1.35:
     dependencies:
       mime-db: 1.52.0
-    optional: true
 
   mimic-fn@4.0.0: {}
 
@@ -6438,8 +6355,7 @@ snapshots:
 
   on-exit-leak-free@2.1.2: {}
 
-  on-net-listen@1.1.2:
-    optional: true
+  on-net-listen@1.1.2: {}
 
   once@1.4.0:
     dependencies:
@@ -6527,8 +6443,7 @@ snapshots:
 
   p-timeout@6.1.4: {}
 
-  pako@1.0.11:
-    optional: true
+  pako@1.0.11: {}
 
   parse-ms@4.0.0: {}
 
@@ -6644,8 +6559,7 @@ snapshots:
     dependencies:
       xtend: 4.0.2
 
-  pretty-bytes@5.6.0:
-    optional: true
+  pretty-bytes@5.6.0: {}
 
   pretty-ms@9.3.1:
     dependencies:
@@ -6690,8 +6604,7 @@ snapshots:
 
   redis-errors@1.2.0: {}
 
-  reinterval@1.1.0:
-    optional: true
+  reinterval@1.1.0: {}
 
   require-from-string@2.0.2: {}
 
@@ -6719,8 +6632,7 @@ snapshots:
 
   ret@0.5.1: {}
 
-  retimer@3.0.0:
-    optional: true
+  retimer@3.0.0: {}
 
   reusify@1.1.0: {}
 
@@ -6872,7 +6784,6 @@ snapshots:
       emoji-regex: 8.0.0
       is-fullwidth-code-point: 3.0.0
       strip-ansi: 6.0.1
-    optional: true
 
   string-width@7.2.0:
     dependencies:
@@ -6892,7 +6803,6 @@ snapshots:
   strip-ansi@6.0.1:
     dependencies:
       ansi-regex: 5.0.1
-    optional: true
 
   strip-ansi@7.2.0:
     dependencies:
@@ -6926,7 +6836,6 @@ snapshots:
   supports-color@7.2.0:
     dependencies:
       has-flag: 4.0.0
-    optional: true
 
   supports-preserve-symlinks-flag@1.0.0: {}
 
@@ -6961,8 +6870,7 @@ snapshots:
     dependencies:
       convert-hrtime: 5.0.0
 
-  timestring@6.0.0:
-    optional: true
+  timestring@6.0.0: {}
 
   tinybench@6.2.6: {}
 
