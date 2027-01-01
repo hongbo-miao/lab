@@ -1720,6 +1720,9 @@ jobs:
 
   test-mobile:
     name: Test Mobile
+    permissions:
+      contents: read
+      id-token: write
     uses: ./.github/workflows/.test-mobile.yaml
     secrets:
       CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
