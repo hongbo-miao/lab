@@ -21,7 +21,7 @@ spec:
           type: RuntimeDefault
       containers:
         - name: hm-alpine
-          image: ghcr.io/hongbo-miao/hm-alpine:latest
+          image: ghcr.io/hongbo-miao/alpine:latest
           securityContext:
             allowPrivilegeEscalation: false
             capabilities:

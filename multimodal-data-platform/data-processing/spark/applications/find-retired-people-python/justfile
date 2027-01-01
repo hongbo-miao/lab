@@ -19,10 +19,10 @@ spark-submit-to-local:
 
 # 2 - Run in a pod. Cluster mode (the master node will assign to worker nodes)
 docker-build:
-    docker build --tag=ghcr.io/hongbo-miao/hm-spark-find-retired-people-python:latest .
+    docker build --tag=ghcr.io/hongbo-miao/spark-find-retired-people-python:latest .
 
 docker-push:
-    docker push ghcr.io/hongbo-miao/hm-spark-find-retired-people-python:latest
+    docker push ghcr.io/hongbo-miao/spark-find-retired-people-python:latest
 
 kubectl-cluster-info:
     kubectl cluster-info
@@ -33,7 +33,7 @@ spark-submit-to-kubernetes-cluster:
         --deploy-mode=cluster \
         --name=find-retired-people-python \
         --conf=spark.kubernetes.namespace=hm-spark \
-        --conf=spark.kubernetes.container.image=ghcr.io/hongbo-miao/hm-spark-find-retired-people-python:latest \
+        --conf=spark.kubernetes.container.image=ghcr.io/hongbo-miao/spark-find-retired-people-python:latest \
         --conf=spark.kubernetes.container.image.pullPolicy=Always \
         local:///opt/spark/work-dir/src/main.py
 

@@ -28,7 +28,7 @@ lint-rust-rustfmt-fix:
     cargo fmt --all
 
 docker-build:
-    docker build --file=Dockerfile --tag=ghcr.io/hongbo-miao/hm-web-server:latest ..
+    docker build --file=Dockerfile --tag=ghcr.io/hongbo-miao/web-server:latest ..
 
 docker-run:
-    docker run --publish=0.0.0.0:58136:58136 --name=hm-web-server --rm ghcr.io/hongbo-miao/hm-web-server:latest
+    docker run --publish=0.0.0.0:58136:58136 --name=hm-web-server --rm ghcr.io/hongbo-miao/web-server:latest

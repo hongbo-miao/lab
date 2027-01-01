@@ -21,7 +21,7 @@ spec:
           type: RuntimeDefault
       containers:
         - name: graphql-server
-          image: ghcr.io/hongbo-miao/hm-graphql-server:latest
+          image: ghcr.io/hongbo-miao/graphql-server:latest
           securityContext:
             runAsNonRoot: true
             runAsUser: 65532
@@ -150,7 +150,7 @@ spec:
 
         # ---- OPA BEGIN ----
         - name: opal-client
-          image: ghcr.io/hongbo-miao/hm-opal-client:latest
+          image: ghcr.io/hongbo-miao/opal-client:latest
           securityContext:
             runAsNonRoot: true
             runAsUser: 1000

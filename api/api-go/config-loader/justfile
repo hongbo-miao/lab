@@ -30,10 +30,10 @@ generate-cert-and-key:
 
 # Docker
 docker-build:
-    docker build --tag=ghcr.io/hongbo-miao/hm-config-loader:latest .
+    docker build --tag=ghcr.io/hongbo-miao/config-loader:latest .
 
 docker-push:
-    docker push ghcr.io/hongbo-miao/hm-config-loader:latest
+    docker push ghcr.io/hongbo-miao/config-loader:latest
 
 docker-run:
-    docker run --publish=0.0.0.0:26660:26660 --name=hm-config-loader --rm --env=ENVIRONMENT=production ghcr.io/hongbo-miao/hm-config-loader
+    docker run --publish=0.0.0.0:26660:26660 --name=hm-config-loader --rm --env=ENVIRONMENT=production ghcr.io/hongbo-miao/config-loader

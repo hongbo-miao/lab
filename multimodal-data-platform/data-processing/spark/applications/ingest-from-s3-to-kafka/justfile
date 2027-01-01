@@ -100,10 +100,10 @@ timescaledb-table-truncate:
     psql postgresql://admin:passw0rd@localhost:25495/production_hm_iot_db --command="truncate table motor;"
 
 docker-build:
-    docker build --tag=ghcr.io/hongbo-miao/hm-spark-ingest-from-s3-to-kafka:latest .
+    docker build --tag=ghcr.io/hongbo-miao/spark-ingest-from-s3-to-kafka:latest .
 
 docker-push:
-    docker push ghcr.io/hongbo-miao/hm-spark-ingest-from-s3-to-kafka:latest
+    docker push ghcr.io/hongbo-miao/spark-ingest-from-s3-to-kafka:latest
 
 kubectl-cluster-info:
     kubectl cluster-info
@@ -115,7 +115,7 @@ spark-submit-to-kubernetes-cluster:
         --name=ingest-from-s3-to-kafka \
         --class=com.hongbomiao.IngestFromS3ToKafka \
         --conf=spark.kubernetes.namespace=hm-spark \
-        --conf=spark.kubernetes.container.image=ghcr.io/hongbo-miao/hm-spark-ingest-from-s3-to-kafka:latest \
+        --conf=spark.kubernetes.container.image=ghcr.io/hongbo-miao/spark-ingest-from-s3-to-kafka:latest \
         --conf=spark.kubernetes.container.image.pullPolicy=Always \
         --conf=spark.hadoop.fs.s3a.access.key=xxx \
         --conf=spark.hadoop.fs.s3a.secret.key=xxx \

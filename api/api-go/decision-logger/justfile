@@ -30,10 +30,10 @@ gzip-call:
 
 # Docker
 docker-build:
-    docker build --tag=ghcr.io/hongbo-miao/hm-decision-logger:latest .
+    docker build --tag=ghcr.io/hongbo-miao/decision-logger:latest .
 
 docker-push:
-    docker push ghcr.io/hongbo-miao/hm-decision-logger:latest
+    docker push ghcr.io/hongbo-miao/decision-logger:latest
 
 docker-run:
-    docker run --publish=0.0.0.0:41797:41797 --name=hm-decision-logger --rm --env=ENVIRONMENT=production ghcr.io/hongbo-miao/hm-decision-logger
+    docker run --publish=0.0.0.0:41797:41797 --name=hm-decision-logger --rm --env=ENVIRONMENT=production ghcr.io/hongbo-miao/decision-logger

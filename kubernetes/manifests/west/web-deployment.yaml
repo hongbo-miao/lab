@@ -21,7 +21,7 @@ spec:
           type: RuntimeDefault
       containers:
         - name: web
-          image: ghcr.io/hongbo-miao/hm-web:latest
+          image: ghcr.io/hongbo-miao/web:latest
           securityContext:
             allowPrivilegeEscalation: false
             capabilities:
