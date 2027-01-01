@@ -7,13 +7,13 @@ from network.world_model import WorldModel
 
 
 @torch.no_grad()
-def measure_imagination_error(
+def measure_world_model_error(
     world_model: WorldModel,
     policy: PolicyNetwork,
     task: Task,
     step_count: int,
 ) -> float:
-    """Return how many degrees the imagined pole is off after some steps."""
+    """Return how many degrees the pole in the world model is off after some steps."""
     states = create_start_states(task, 200)
     real_states = play(policy, states, step_count)[-1]
     for _ in range(step_count):

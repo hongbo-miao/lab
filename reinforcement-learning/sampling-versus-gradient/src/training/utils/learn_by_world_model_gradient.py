@@ -14,7 +14,7 @@ FIRST_NOISE_SCALE = 0.6
 NOISE_SCALE = 0.18
 
 
-def learn_from_imagination(
+def learn_by_world_model_gradient(
     policy: PolicyNetwork,
     world_model: WorldModel,
     task: Task,
@@ -32,10 +32,10 @@ def learn_from_imagination(
     memory = practice(policy, task, config, FIRST_NOISE_SCALE)
     while True:
         train_world_model(world_model, world_model_optimizer, memory, config)
-        for _ in range(config.imagination_update_count):
+        for _ in range(config.policy_update_count):
             indices = torch.randint(
                 len(memory.states),
-                (config.imagination_batch_size,),
+                (config.policy_batch_size,),
             )
             improve_policy_by_gradient(
                 policy,

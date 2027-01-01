@@ -15,7 +15,7 @@ from torch.nn import functional
 from training.types.training_config import TrainingConfig
 
 
-def learn_by_trying(
+def learn_by_sampling(
     policy: PolicyNetwork,
     task: Task,
     config: TrainingConfig,
@@ -24,12 +24,12 @@ def learn_by_trying(
     critic = create_network(5, 1, hidden_size=64)
     log_noise = nn.Parameter(torch.tensor([config.start_noise]).log())
     parameters = [*policy.parameters(), *critic.parameters(), log_noise]
-    optimizer = torch.optim.Adam(parameters, lr=config.trying_learning_rate)
-    try_count = 0
+    optimizer = torch.optim.Adam(parameters, lr=config.sampling_learning_rate)
+    environment_step_count = 0
     while True:
-        # Try
+        # Sample
         steps = []
-        states = create_start_states(task, config.trying_episode_count)
+        states = create_start_states(task, config.sampling_episode_count)
         with torch.no_grad():
             for _ in range(config.episode_length):
                 observations = observe(states)
@@ -52,14 +52,14 @@ def learn_by_trying(
                 )
                 states = torch.where(
                     failures[:, None],
-                    create_start_states(task, config.trying_episode_count),
+                    create_start_states(task, config.sampling_episode_count),
                     next_states,
                 )
-        try_count += config.trying_episode_count * config.episode_length
+        environment_step_count += config.sampling_episode_count * config.episode_length
 
         # Judge
         advantages = []
-        advantage = torch.zeros(config.trying_episode_count)
+        advantage = torch.zeros(config.sampling_episode_count)
         for *_, rewards, values, next_values, is_continuing in reversed(steps):
             surprise = rewards + config.discount_factor * next_values - values
             advantage = (
@@ -75,8 +75,10 @@ def learn_by_trying(
         all_advantages = (all_advantages - all_advantages.mean()) / all_advantages.std()
 
         # Learn
-        for _ in range(config.trying_epoch_count):
-            for indices in torch.randperm(len(choices)).split(config.trying_batch_size):
+        for _ in range(config.sampling_epoch_count):
+            for indices in torch.randperm(len(choices)).split(
+                config.sampling_batch_size,
+            ):
                 distribution = Normal(
                     policy.layers(observations[indices]),
                     log_noise.exp(),
@@ -101,4 +103,4 @@ def learn_by_trying(
                 (policy_loss + 0.5 * critic_loss).backward()
                 nn.utils.clip_grad_norm_(parameters, config.max_gradient_norm)
                 optimizer.step()
-        yield try_count
+        yield environment_step_count

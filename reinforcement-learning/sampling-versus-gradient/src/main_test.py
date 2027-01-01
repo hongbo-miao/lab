@@ -20,7 +20,7 @@ class TestMain:
             TrainingConfig(
                 seeds=(0,),
                 max_training_seconds=0.01,
-                imagination_update_count=1,
+                policy_update_count=1,
                 world_model_update_count=1,
             ),
         )
