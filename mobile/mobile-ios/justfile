@@ -36,18 +36,12 @@ set-up:
 open-xcode-workspace:
     open mobile-ios.xcworkspace
 
-build:
-    xcodebuild build-for-testing \
+test:
+    xcodebuild test \
         -workspace mobile-ios.xcworkspace \
         -scheme mobile-ios \
         -destination "{{ IOS_SIMULATOR }}" \
         ARCHS=arm64
-
-test: build
-    xcodebuild test-without-building \
-        -workspace mobile-ios.xcworkspace \
-        -scheme mobile-ios \
-        -destination "{{ IOS_SIMULATOR }}"
 
 test-coverage:
     bundle exec slather
