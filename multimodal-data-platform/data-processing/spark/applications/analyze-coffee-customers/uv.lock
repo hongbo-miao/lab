@@ -31,7 +31,7 @@ dev = [
 [package.metadata]
 requires-dist = [
     { name = "apache-sedona", extras = ["spark"], specifier = "==1.9.1" },
-    { name = "keplergl", specifier = "==0.4.0" },
+    { name = "keplergl", specifier = "==0.5.0" },
     { name = "pydeck", specifier = "==0.9.4" },
 ]
 
@@ -342,7 +342,7 @@ wheels = [
 
 [[package]]
 name = "keplergl"
-version = "0.4.0"
+version = "0.5.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "anywidget" },
@@ -352,9 +352,9 @@ dependencies = [
     { name = "pyarrow" },
     { name = "traitlets" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/24/44/3907ee75855c634c359458fbaf997d65fbfa19251beb5a6e1afae8fff016/keplergl-0.4.0.tar.gz", hash = "sha256:49cd41032dcb7142abf7cf883543d4ae41d8280bc4102a5115cb0567c62c82a3", size = 3972662, upload-time = "2026-10-26T06:33:07.654Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/80/59/3b9efcc83dc8eaae1996a82bb66315527f8cf8edb5f3c0bec7b6bb9d2e08/keplergl-0.5.0.tar.gz", hash = "sha256:8f31b82516c2c7b92039fe7ea250d9eeee437971cd31ff0e957e2af0f5033ba8", size = 5843074, upload-time = "2026-12-29T06:47:03.258Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/71/e4/6e784afbb10352bddc742cf784d7920f3ac7038a7615570c945bc649843d/keplergl-0.4.0-py3-none-any.whl", hash = "sha256:4163190471da2e1ff95d644e642bdccdb0cdbd187230a72c6d5450510b6cad3a", size = 6660471, upload-time = "2026-10-26T06:33:05.839Z" },
+    { url = "https://files.pythonhosted.org/packages/03/6b/73ef0495e7636017ecbc67086357c37c1c6d7da6ef59f40ac76f94a4e4a7/keplergl-0.5.0-py3-none-any.whl", hash = "sha256:306438d7127910512bef3dd90223edc1b3be90ce8abef669ad70e9e590931341", size = 10213911, upload-time = "2026-12-29T06:47:01.313Z" },
 ]
 
 [[package]]
