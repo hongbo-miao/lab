@@ -1077,13 +1077,11 @@ version = "1.0.0"
 dependencies = [
  "anyhow",
  "dotenvy",
- "futures-util",
  "opus",
  "prost 0.14.6",
  "pulsar",
  "tokio",
  "tonic",
- "tonic-build",
  "tonic-prost",
  "tonic-prost-build",
  "tracing",
