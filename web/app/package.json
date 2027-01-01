@@ -30,10 +30,8 @@
     "@opentelemetry/instrumentation-document-load": "0.72.0",
     "@sentry/svelte": "11.29.0",
     "@tabler/icons-svelte-runes": "3.64.0",
-    "@tailwindcss/vite": "4.3.5",
     "posthog-js": "1.467.14",
-    "svelte": "5.63.0",
-    "tailwindcss": "4.3.5"
+    "svelte": "5.63.0"
   },
   "devDependencies": {
     "@chromatic-com/storybook": "5.6.2",
@@ -43,6 +41,7 @@
     "@sveltejs/vite-plugin-svelte": "7.4.0",
     "@swc/cli": "0.8.2",
     "@swc/core": "1.16.32",
+    "@tailwindcss/vite": "4.3.5",
     "@testing-library/svelte": "5.4.2",
     "@types/node": "26.6.12",
     "@vitest/coverage-v8": "5.1.2",
@@ -54,6 +53,7 @@
     "sitemap": "10.0.0",
     "storybook": "11.1.2",
     "svelte-check": "4.8.2",
+    "tailwindcss": "4.3.5",
     "typescript": "7.1.2",
     "vite": "8.4.6",
     "vite-bundle-visualizer": "1.2.1",
