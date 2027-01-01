@@ -10,14 +10,14 @@ from training.types.training_config import TrainingConfig
 from training.utils.improve_policy_by_gradient import improve_policy_by_gradient
 
 
-def learn_by_physics_gradient(
+def learn_by_simulator_gradient(
     policy: PolicyNetwork,
     task: Task,
     config: TrainingConfig,
 ) -> Iterator[int]:
-    """Follow the gradient through the real physics. Yields the number of real steps."""
+    """Follow the gradient through the simulator. Yields the number of simulator steps."""
     optimizer = torch.optim.Adam(policy.parameters(), lr=config.policy_learning_rate)
-    episode_count = config.physics_episode_count
+    episode_count = config.simulator_episode_count
     environment_step_count = 0
     while True:
         states = create_start_states(task, episode_count)

@@ -14,8 +14,8 @@ from evaluation.utils.save_video import save_video
 from network.policy_network import PolicyNetwork
 from network.world_model import WorldModel
 from training.types.training_config import TrainingConfig
-from training.utils.learn_by_physics_gradient import learn_by_physics_gradient
 from training.utils.learn_by_sampling import learn_by_sampling
+from training.utils.learn_by_simulator_gradient import learn_by_simulator_gradient
 from training.utils.learn_by_world_model_gradient import learn_by_world_model_gradient
 from training.utils.train import train
 
@@ -40,7 +40,7 @@ def learn_three_ways(
     results = []
     for method, learn in {
         "Sampling (PPO)": learn_by_sampling,
-        "Gradient (real physics)": learn_by_physics_gradient,
+        "Gradient (differentiable simulator)": learn_by_simulator_gradient,
         "Gradient (world model)": lambda policy, task, config: (
             learn_by_world_model_gradient(
                 policy,
@@ -115,7 +115,7 @@ def main(config: TrainingConfig) -> None:
     start_states = {task: create_start_states(task, 1) for task in Task}
     scenes = [
         Scene(
-            f"{task.capitalize()}, after at most {environment_step_count:,} real steps",
+            f"{task.capitalize()}, after at most {environment_step_count:,} simulator steps",
             {
                 result.method: play(
                     result.get_policy_at(environment_step_count),

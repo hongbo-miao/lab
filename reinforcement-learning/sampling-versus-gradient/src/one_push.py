@@ -10,7 +10,7 @@ STEP_COUNT = 5
 
 
 def slide(push: torch.Tensor) -> torch.Tensor:
-    """Act as the real world: a box slides 2 meters for each unit of push."""
+    """Act as the simulator: a box slides 2 meters for each unit of push."""
     return SLIDE_PER_PUSH * push
 
 
@@ -36,12 +36,12 @@ def main() -> None:
     pushes = torch.tensor([1.0, 2.0])
     distances = slide(pushes) + torch.tensor([0.1, -0.1])
     learned_slide_per_push = (distances[1] - distances[0]).item()
-    logger.info(f"Real world: {SLIDE_PER_PUSH:.1f} meters per push")
+    logger.info(f"Simulator: {SLIDE_PER_PUSH:.1f} meters per push")
     logger.info(f"World model: {learned_slide_per_push:.1f} meters per push")
 
     for name, learn in {
         "Sampling": learn_by_sampling,
-        "Gradient (real physics)": lambda push: learn_from_gradient(
+        "Gradient (differentiable simulator)": lambda push: learn_from_gradient(
             push,
             SLIDE_PER_PUSH,
         ),

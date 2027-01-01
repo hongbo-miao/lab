@@ -13,7 +13,7 @@ class LearningResult:
     solved_step_count: int | None = None
 
     def get_policy_at(self, environment_step_count: int) -> PolicyNetwork:
-        """Get the latest policy that used at most this many real steps."""
+        """Get the latest policy that used at most this many simulator steps."""
         index = (
             sum(
                 count <= environment_step_count

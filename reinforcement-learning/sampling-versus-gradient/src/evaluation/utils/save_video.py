@@ -28,7 +28,7 @@ def save_video(scenes: list[Scene], output_path: Path) -> None:
             yticks=[],
         )
         axis.set_aspect("equal")
-        axis.set_title(method, color=METHOD_COLORS[method], fontsize=12)
+        axis.set_title(method, color=METHOD_COLORS[method], fontsize=11)
         axis.axhline(0, color="#c3c2b7", zorder=0)
         cart = Rectangle((0, 0), CART_WIDTH, CART_HEIGHT, color="#52514e")
         carts.append(axis.add_patch(cart))

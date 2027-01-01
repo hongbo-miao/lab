@@ -21,7 +21,7 @@ class TrainingConfig:
 
     # Gradient
     look_ahead: int = 25
-    physics_episode_count: int = 4
+    simulator_episode_count: int = 4
 
     # World model
     practice_episode_count: int = 2
