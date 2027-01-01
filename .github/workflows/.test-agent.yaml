@@ -52,6 +52,10 @@ name: . Test Agent
       CODECOV_TOKEN:
         required: true
 
+env:
+  # Build Rust-based Python packages without optimization to save time
+  MATURIN_PEP517_ARGS: --profile=dev
+
 jobs:
   langgraph-chat-pdf-test:
     name: LangGraph (chat-pdf) | Test
@@ -228,8 +232,6 @@ jobs:
           python-version-file: agent/agentic-physical-ai-analytics/dagster-workflows/store-build/.python-version
       - name: Install dependencies
         working-directory: agent/agentic-physical-ai-analytics/dagster-workflows/store-build
-        env:
-          MATURIN_PEP517_ARGS: --profile=dev
         run: |
           uv sync --locked --dev
       - name: Test
@@ -268,8 +270,6 @@ jobs:
           python-version-file: agent/agentic-physical-ai-analytics/recording-lance/.python-version
       - name: Install dependencies
         working-directory: agent/agentic-physical-ai-analytics/recording-lance
-        env:
-          MATURIN_PEP517_ARGS: --profile=dev
         run: |
           uv sync --locked --dev
       - name: Test
