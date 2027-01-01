@@ -14,6 +14,7 @@ use ros_env::visualization_msgs::msg::{Marker, MarkerArray};
 use crate::stop_zone::StopZone;
 
 const SCAN_TIMEOUT: Duration = Duration::from_millis(500);
+const CLEAR_MARGIN_M: f64 = 0.1;
 
 struct CollisionMonitor {
     node: Node,
@@ -27,7 +28,9 @@ struct CollisionMonitor {
 impl CollisionMonitor {
     fn receive_scan(&mut self, scan: &LaserScan) -> Result<(), RclrsError> {
         self.scan_time = Some(Instant::now());
-        let is_blocked = self.stop_zone.is_blocked(scan);
+        // Clear only with some extra space, or lidar noise makes the robot stop and go
+        let margin_m = if self.is_blocked { CLEAR_MARGIN_M } else { 0.0 };
+        let is_blocked = self.stop_zone.grow(margin_m).is_blocked(scan);
         if is_blocked != self.is_blocked {
             let status = if is_blocked { "blocked" } else { "clear" };
             log_info!(self.node.logger(), "Path {status}");

@@ -11,6 +11,7 @@ colcon-build:
 
 colcon-build-package:
     colcon build --packages-select=collision_monitor
+    colcon build --packages-select=localization
     colcon build --packages-select=warehouse_robot
 
 colcon-build-package-python-debug:
@@ -18,6 +19,7 @@ colcon-build-package-python-debug:
 
 ros2-run:
     ros2 run warehouse_robot warehouse_simulator_node
+    ros2 run localization localization_node --ros-args --param start_x:=4.5 --param start_y:=1.5 --param start_yaw:=2.84
     ros2 run collision_monitor collision_monitor_node
     ros2 run warehouse_robot delivery_node
 
@@ -32,12 +34,14 @@ ros2-launch:
 
 launch-test:
     launch_test src/warehouse_robot/test/collision_monitor_node_test.py
+    launch_test src/warehouse_robot/test/localization_node_test.py
 
 colcon-test:
     colcon test --return-code-on-test-failure
 
 colcon-test-package:
     colcon test --packages-select=collision_monitor --return-code-on-test-failure
+    colcon test --packages-select=localization --return-code-on-test-failure
     # Log: physical-ai/robotics/robot-operating-system/log/latest_test/warehouse_robot/stdout_stderr.log
     colcon test --packages-select=warehouse_robot --return-code-on-test-failure
 
@@ -102,12 +106,16 @@ ros2-param-get:
 
 lint-rust-clippy:
     cd src/collision_monitor && cargo clippy
+    cd src/localization && cargo clippy
 
 lint-rust-clippy-fix:
     cd src/collision_monitor && cargo clippy --fix --allow-dirty --allow-staged
+    cd src/localization && cargo clippy --fix --allow-dirty --allow-staged
 
 lint-rust-rustfmt:
     cd src/collision_monitor && cargo fmt --all -- --check
+    cd src/localization && cargo fmt --all -- --check
 
 lint-rust-rustfmt-fix:
     cd src/collision_monitor && cargo fmt --all
+    cd src/localization && cargo fmt --all

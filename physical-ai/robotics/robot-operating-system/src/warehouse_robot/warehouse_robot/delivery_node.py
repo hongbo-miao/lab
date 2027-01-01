@@ -2,9 +2,10 @@ import math
 
 import rclpy
 from geometry_msgs.msg import Twist
-from nav_msgs.msg import Odometry
 from rclpy.executors import ExternalShutdownException
 from rclpy.node import Node
+from rclpy.time import Time
+from tf2_ros import Buffer, TransformException, TransformListener
 from visualization_msgs.msg import Marker, MarkerArray
 
 CONTROL_PERIOD_S = 0.05
@@ -56,24 +57,32 @@ class DeliveryNode(Node):
 
         self._command_publisher = self.create_publisher(Twist, "cmd_vel_raw", 10)
         self._marker_publisher = self.create_publisher(MarkerArray, "markers", 10)
-        self.create_subscription(Odometry, "odom", self.receive_odometry, 10)
-        self._odometry: Odometry | None = None
+        self._transform_buffer = Buffer()
+        self._transform_listener = TransformListener(self._transform_buffer, self)
         self.create_timer(CONTROL_PERIOD_S, self.control)
 
-    def receive_odometry(self, odometry: Odometry) -> None:
-        self._odometry = odometry
-
     def control(self) -> None:
-        if self._odometry is None:
+        try:
+            pose = self._transform_buffer.lookup_transform(
+                "map",
+                "base_link",
+                Time(),
+            ).transform
+        except TransformException:
+            # The robot does not know its position yet
             return
         self.publish_goods()
         if not self._waypoints:
             self.handle_goods()
             return
 
-        pose = self._odometry.pose.pose
-        yaw = 2 * math.atan2(pose.orientation.z, pose.orientation.w)
-        command = get_command(pose.position.x, pose.position.y, yaw, self._waypoints[0])
+        yaw = 2 * math.atan2(pose.rotation.z, pose.rotation.w)
+        command = get_command(
+            pose.translation.x,
+            pose.translation.y,
+            yaw,
+            self._waypoints[0],
+        )
         if command is None:
             self._waypoints.pop(0)
             self._handling_start_time = self.get_clock().now()
