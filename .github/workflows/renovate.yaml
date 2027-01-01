@@ -74,8 +74,8 @@ jobs:
             }' || '' }}
           # Docker Hub refuses anonymous tag requests past page 10
           RENOVATE_DOCKER_MAX_PAGES: 10
-          # Allow updating the Gradle wrapper files
-          RENOVATE_ALLOWED_UNSAFE_EXECUTIONS: gradleWrapper
+          # Allow updating the Gradle wrapper and Pixi lock files
+          RENOVATE_ALLOWED_UNSAFE_EXECUTIONS: gradleWrapper,pixi
           # Recognize pull requests and branches created by the Mend Renovate app
           RENOVATE_IGNORE_PR_AUTHOR: 'true'
           RENOVATE_GIT_IGNORED_AUTHORS: 29139614+renovate[bot]@users.noreply.github.com

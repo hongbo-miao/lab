@@ -41,7 +41,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/linux-64/clang-23-23.1.7-default_h599d93d_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/compiler-rt23-23.1.7-h7148c6a_1.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/dbus-1.16.2-he8c428d_2.conda
-      - conda: https://conda.anaconda.org/conda-forge/linux-64/ffmpeg-9.1.0-gpl_h2c25018_1105.conda
+      - conda: https://conda.anaconda.org/conda-forge/linux-64/ffmpeg-9.1.0-gpl_hb6ffba4_904.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/fontconfig-2.19.0-h4db4eae_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/freetype-2.15.0-h7804f48_2.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/fribidi-1.0.18-h7cc23a3_0.conda
@@ -53,7 +53,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/linux-64/icu-79.1-py314hb486520_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/imath-3.2.3-h923cf36_1.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/intel-gmmlib-22.11.0-h7148c6a_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/linux-64/intel-media-driver-26.4.6-hd2095e1_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/linux-64/intel-media-driver-26.4.5-hd2095e1_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/keyutils-1.6.3-hebe6cf0_2.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/krb5-1.22.5-h60a1d8a_2.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/lame-4.0-h8e310b3_2.conda
@@ -147,8 +147,8 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/linux-64/liburing-2.15-h4dbf13b_1.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/libusb-1.0.30-h0d1bbbc_1.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/libuuid-2.42.4-hcfc3c73_1.conda
-      - conda: https://conda.anaconda.org/conda-forge/linux-64/libva-2.24.1-hb83e432_2.conda
-      - conda: https://conda.anaconda.org/conda-forge/linux-64/libvorbis-1.3.7-hfd37b1b_4.conda
+      - conda: https://conda.anaconda.org/conda-forge/linux-64/libva-2.24.1-hb83e432_1.conda
+      - conda: https://conda.anaconda.org/conda-forge/linux-64/libvorbis-1.3.7-hfd37b1b_3.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/libvpl-2.18.0-hee9eb32_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/libvpx-1.17.0-hd2095e1_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/libvulkan-loader-1.4.370.0-h0e34353_0.conda
@@ -235,7 +235,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/linux-aarch64/clang-23-23.1.7-default_hd9ba2b8_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-aarch64/compiler-rt23-23.1.7-hde6636f_1.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-aarch64/dbus-1.16.2-h5208175_2.conda
-      - conda: https://conda.anaconda.org/conda-forge/linux-aarch64/ffmpeg-9.1.0-gpl_hace4c76_1105.conda
+      - conda: https://conda.anaconda.org/conda-forge/linux-aarch64/ffmpeg-9.1.0-gpl_h77d50fb_904.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-aarch64/fontconfig-2.19.0-ha4b22b4_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-aarch64/freetype-2.15.0-hfeb4284_2.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-aarch64/fribidi-1.0.18-h5bc82ec_0.conda
@@ -331,7 +331,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/linux-aarch64/liburing-2.15-h45ce4d5_1.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-aarch64/libusb-1.0.30-h25c9a66_1.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-aarch64/libuuid-2.42.4-hd6fdeab_1.conda
-      - conda: https://conda.anaconda.org/conda-forge/linux-aarch64/libvorbis-1.3.7-h2f78004_4.conda
+      - conda: https://conda.anaconda.org/conda-forge/linux-aarch64/libvorbis-1.3.7-h2f78004_3.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-aarch64/libvpx-1.17.0-h4154aff_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-aarch64/libvulkan-loader-1.4.370.0-h1a77ef7_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-aarch64/libwebp-base-1.6.0-ha2e29f5_1.conda
@@ -417,7 +417,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/clang-23-23.1.7-default_h920a4c1_0.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/compiler-rt23-23.1.7-ha11b98b_1.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/dbus-1.16.2-hf049998_2.conda
-      - conda: https://conda.anaconda.org/conda-forge/osx-arm64/ffmpeg-9.1.0-gpl_hd0fa464_105.conda
+      - conda: https://conda.anaconda.org/conda-forge/osx-arm64/ffmpeg-9.1.0-gpl_hd0fa464_104.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/fontconfig-2.19.0-h49a5491_0.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/freetype-2.15.0-h4bfaf29_2.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/fribidi-1.0.18-hb001647_0.conda
@@ -500,7 +500,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/libssh2-1.11.1-hbf2880b_3.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/libtiff-4.7.2-h9c541d4_4.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/libusb-1.0.30-h602ebc4_1.conda
-      - conda: https://conda.anaconda.org/conda-forge/osx-arm64/libvorbis-1.3.7-hbe26d46_4.conda
+      - conda: https://conda.anaconda.org/conda-forge/osx-arm64/libvorbis-1.3.7-hbe26d46_3.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/libvpx-1.17.0-h484c67d_0.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/libvulkan-loader-1.4.370.0-he2592e3_0.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/libwebp-base-1.6.0-h202fb40_1.conda
@@ -822,15 +822,15 @@ packages:
     - dbus >=1.16.2,<2.0a0
   size: 449564
   timestamp: 1788197922783
-- conda: https://conda.anaconda.org/conda-forge/linux-64/ffmpeg-9.1.0-gpl_h2c25018_1105.conda
-  sha256: 02835cd40f542d1d731adefedd72e7bbb4066617b0501b793f2c481b3b0c27f0
-  md5: 86075242c4cab14e963a15f246f1e7bb
+- conda: https://conda.anaconda.org/conda-forge/linux-64/ffmpeg-9.1.0-gpl_hb6ffba4_904.conda
+  sha256: dfe140054ec045f48d81e1e8e6e32a676de2486e908b4d314a56d1b4c28d702e
+  md5: 29ff1a518ae486488e9cb004ef26aa49
   depends:
   - __glibc >=2.17,<3.0.a0
   - alsa-lib >=1.2.16.1,<1.3.0a0
   - aom >=3.15.3,<3.16.0a0
   - bzip2 >=1.0.8,<2.0a0
-  - fontconfig >=2.19.0,<3.0a0
+  - fontconfig >=2.18.4,<3.0a0
   - fonts-conda-ecosystem
   - gmp >=6.3.0,<7.0a0
   - lame >=4.0,<4.1.0a0
@@ -882,14 +882,14 @@ packages:
   - x265 >=3.5,<3.6.0a0
   - xorg-libx11 >=1.8.14,<2.0a0
   constrains:
-  - __cuda  >=13.3
+  - __cuda  >=12.8
   license: GPL-2.0-or-later
   license_family: GPL
   run_exports:
     weak:
     - ffmpeg >=9.1.0,<10.0a0
-  size: 14725296
-  timestamp: 1798818930347
+  size: 14700264
+  timestamp: 1798312879274
 - conda: https://conda.anaconda.org/conda-forge/linux-64/fontconfig-2.19.0-h4db4eae_0.conda
   sha256: e91d51ef879a7ecbb6b1773549745ee5e84a6d78bafdf872b52aebe6f4921097
   md5: 5bae6d505acc026147695568e217d8b5
@@ -1063,9 +1063,9 @@ packages:
     - intel-gmmlib >=22.11.0,<23.0a0
   size: 1005070
   timestamp: 1797581570229
-- conda: https://conda.anaconda.org/conda-forge/linux-64/intel-media-driver-26.4.6-hd2095e1_0.conda
-  sha256: ede622b08d30f19b8be948ec00bf8a59f22f63af771353570c3a7dafce80cdf1
-  md5: 5db717e16a492340a5dc8188d9c3f087
+- conda: https://conda.anaconda.org/conda-forge/linux-64/intel-media-driver-26.4.5-hd2095e1_0.conda
+  sha256: 8b84764368a699db6b174535f972b0a35ab493a1fd2c2d96585c2ce46a551931
+  md5: 4067293fdcd67c920772430c306d8272
   depends:
   - __glibc >=2.17,<3.0.a0
   - intel-gmmlib >=22.11.0,<23.0a0
@@ -1073,11 +1073,12 @@ packages:
   - libstdcxx >=15
   - libva >=2.24.1,<3.0a0
   license: MIT
+  license_family: MIT
   run_exports:
     weak:
-    - intel-media-driver >=26.4.6,<26.5.0a0
-  size: 9132868
-  timestamp: 1798706676953
+    - intel-media-driver >=26.4.5,<26.5.0a0
+  size: 9101018
+  timestamp: 1798193911857
 - conda: https://conda.anaconda.org/conda-forge/linux-64/keyutils-1.6.3-hebe6cf0_2.conda
   sha256: 924dd82710e33c07decb8e767a6ff6c2aaad812c350c8b933def7d90dc5d3e36
   md5: b2a084770f7173be21349e862c6d7cbe
@@ -2524,20 +2525,20 @@ packages:
     - libuuid >=2.42.4,<3.0a0
   size: 36134
   timestamp: 1793891599274
-- conda: https://conda.anaconda.org/conda-forge/linux-64/libva-2.24.1-hb83e432_2.conda
-  sha256: 691fe926ce1d0f4360c86af79f14153d834d99eaba0f2fc9c5326c0fe145affb
-  md5: 5e071952cc589a4f522f542493413f84
+- conda: https://conda.anaconda.org/conda-forge/linux-64/libva-2.24.1-hb83e432_1.conda
+  sha256: ce7fbe2855257467196613b9fa2bdedb36d4fc3419c43804e52cfe9eb094a35e
+  md5: c3e6df2790fff34ba708722052f02c0e
   depends:
   - __glibc >=2.17,<3.0.a0
-  - libdrm >=2.4.134,<2.5.0a0
-  - libegl >=1.7.1,<2.0a0
+  - libdrm >=2.4.129,<2.5.0a0
+  - libegl >=1.7.0,<2.0a0
   - libgcc >=15
-  - libgl >=1.7.1,<2.0a0
-  - libglx >=1.7.1,<2.0a0
+  - libgl >=1.7.0,<2.0a0
+  - libglx >=1.7.0,<2.0a0
   - libxcb >=1.17.0,<2.0a0
   - wayland >=1.26.0,<2.0a0
   - wayland-protocols
-  - xorg-libx11 >=1.8.14,<2.0a0
+  - xorg-libx11 >=1.8.13,<2.0a0
   - xorg-libxext >=1.3.7,<2.0a0
   - xorg-libxfixes >=6.0.2,<7.0a0
   license: MIT
@@ -2545,22 +2546,24 @@ packages:
   run_exports:
     weak:
     - libva >=2.24.1,<3.0a0
-  size: 223770
-  timestamp: 1798667813520
-- conda: https://conda.anaconda.org/conda-forge/linux-64/libvorbis-1.3.7-hfd37b1b_4.conda
-  sha256: fcd46bbf39e98e4f4c4a12a64784d730db8b24d39df381ee2200be1e0456cfdc
-  md5: 3710771c3a0314c9e80d738ff17eb75b
+  size: 225085
+  timestamp: 1787800245924
+- conda: https://conda.anaconda.org/conda-forge/linux-64/libvorbis-1.3.7-hfd37b1b_3.conda
+  sha256: 67d5fa5126849634b7201fcd7ea7ebac706929d2653efd3fa294052802fb56d9
+  md5: 07bbc65de220facf7776c76c5d54c816
   depends:
   - libogg
   - __glibc >=2.17,<3.0.a0
   - libgcc >=15
-  - libogg >=1.3.6,<1.4.0a0
+  - libstdcxx >=15
+  - libogg >=1.3.5,<1.4.0a0
   license: BSD-3-Clause
+  license_family: BSD
   run_exports:
     weak:
     - libvorbis >=1.3.7,<1.4.0a0
-  size: 294836
-  timestamp: 1798799177643
+  size: 294468
+  timestamp: 1796582319605
 - conda: https://conda.anaconda.org/conda-forge/linux-64/libvpl-2.18.0-hee9eb32_0.conda
   sha256: 331dd18bd98b6d26c6d8ca069d636ab2f25de328d50c33a978c406c647c6692b
   md5: d13734604036a4d9149e0098d251b071
@@ -3703,14 +3706,14 @@ packages:
     - dbus >=1.16.2,<2.0a0
   size: 481940
   timestamp: 1793030678317
-- conda: https://conda.anaconda.org/conda-forge/linux-aarch64/ffmpeg-9.1.0-gpl_hace4c76_1105.conda
-  sha256: a9da321833c07b7331fe1558889b095e514ef38bb1cc9a02c56a019b21719560
-  md5: 1dcd448ea85a756128978944b5dc8800
+- conda: https://conda.anaconda.org/conda-forge/linux-aarch64/ffmpeg-9.1.0-gpl_h77d50fb_904.conda
+  sha256: 0973ed87c26abe6cdc1c28a581769ec6fcda355fe418bf46ab50e746bdee2ed3
+  md5: af07f3b790d79d88d62f05213837a319
   depends:
   - alsa-lib >=1.2.16.1,<1.3.0a0
   - aom >=3.15.3,<3.16.0a0
   - bzip2 >=1.0.8,<2.0a0
-  - fontconfig >=2.19.0,<3.0a0
+  - fontconfig >=2.18.4,<3.0a0
   - fonts-conda-ecosystem
   - gmp >=6.3.0,<7.0a0
   - lame >=4.0,<4.1.0a0
@@ -3758,14 +3761,14 @@ packages:
   - x265 >=3.5,<3.6.0a0
   - xorg-libx11 >=1.8.14,<2.0a0
   constrains:
-  - __cuda  >=13.3
+  - __cuda  >=12.8
   license: GPL-2.0-or-later
   license_family: GPL
   run_exports:
     weak:
     - ffmpeg >=9.1.0,<10.0a0
-  size: 14367255
-  timestamp: 1798818785991
+  size: 14375043
+  timestamp: 1798312671627
 - conda: https://conda.anaconda.org/conda-forge/linux-aarch64/fontconfig-2.19.0-ha4b22b4_0.conda
   sha256: d6595a23a62df79699b1a1bff475e27e8d4b6a43f33eece4ae026e0e379e772a
   md5: 91851fc4d96faaba5edd39738c0b933a
@@ -5168,19 +5171,21 @@ packages:
     - libuuid >=2.42.4,<3.0a0
   size: 37956
   timestamp: 1793891605926
-- conda: https://conda.anaconda.org/conda-forge/linux-aarch64/libvorbis-1.3.7-h2f78004_4.conda
-  sha256: e771ef6851f15771a59496d0a0f71943cf429926e4c512f9f80d27b5d8de1fba
-  md5: cfdedb50b21e15f8090df4b9e90b8e60
+- conda: https://conda.anaconda.org/conda-forge/linux-aarch64/libvorbis-1.3.7-h2f78004_3.conda
+  sha256: bb53060dc7825992158a615c720f3097bffd4c8a610558863b9f51730d42490b
+  md5: 8556ceb1f6206d6dad0e5ffa67262cd0
   depends:
   - libogg
+  - libstdcxx >=15
   - libgcc >=15
-  - libogg >=1.3.6,<1.4.0a0
+  - libogg >=1.3.5,<1.4.0a0
   license: BSD-3-Clause
+  license_family: BSD
   run_exports:
     weak:
     - libvorbis >=1.3.7,<1.4.0a0
-  size: 297899
-  timestamp: 1798799178859
+  size: 297529
+  timestamp: 1796582323482
 - conda: https://conda.anaconda.org/conda-forge/linux-aarch64/libvpx-1.17.0-h4154aff_0.conda
   sha256: 65c95347d8205832f91838f582519be35a2ca195220f90cc6a8c3acce5e95e93
   md5: d8cf2e591d99dc6fee105cc51fb11981
@@ -6259,14 +6264,14 @@ packages:
     - dbus >=1.16.2,<2.0a0
   size: 398252
   timestamp: 1788197996006
-- conda: https://conda.anaconda.org/conda-forge/osx-arm64/ffmpeg-9.1.0-gpl_hd0fa464_105.conda
-  sha256: 2a9447256c6b0a2e5b30e6078964e0e094546f0701d2e2041e8d9a8cee44accc
-  md5: c639444cc06b7be0018263dcc1871e48
+- conda: https://conda.anaconda.org/conda-forge/osx-arm64/ffmpeg-9.1.0-gpl_hd0fa464_104.conda
+  sha256: a1b0d56d701d81f1519b7b049a2d6b9b0d64d81b82585145856097076e9c28a9
+  md5: 413f4ba63b4a67e8f6f429b23aa27e2c
   depends:
   - __osx >=11.0
   - aom >=3.15.3,<3.16.0a0
   - bzip2 >=1.0.8,<2.0a0
-  - fontconfig >=2.19.0,<3.0a0
+  - fontconfig >=2.18.4,<3.0a0
   - fonts-conda-ecosystem
   - gmp >=6.3.0,<7.0a0
   - lame >=4.1,<4.2.0a0
@@ -6314,8 +6319,8 @@ packages:
   run_exports:
     weak:
     - ffmpeg >=9.1.0,<10.0a0
-  size: 11640794
-  timestamp: 1798818875842
+  size: 11665056
+  timestamp: 1798313006810
 - conda: https://conda.anaconda.org/conda-forge/osx-arm64/fontconfig-2.19.0-h49a5491_0.conda
   sha256: 2a9412758710e7618fe124d750a3d5d4a8ffb7214e3a5b037d372153e7f7c49e
   md5: c5e5c7db1797dd6cd57ec400847593da
@@ -7564,19 +7569,21 @@ packages:
     - libusb >=1.0.30,<2.0a0
   size: 89608
   timestamp: 1792767229222
-- conda: https://conda.anaconda.org/conda-forge/osx-arm64/libvorbis-1.3.7-hbe26d46_4.conda
-  sha256: f963a51c26cee0b1a54789279a666b6fd8b6bcae0010deade10932356a8e99f8
-  md5: b73ed182fee8def3d88e2df8197262ab
+- conda: https://conda.anaconda.org/conda-forge/osx-arm64/libvorbis-1.3.7-hbe26d46_3.conda
+  sha256: 7e31d44f9b3df9b63de221336c3fecb33d725c641c28453f2dfb04f1d95c9113
+  md5: c5528227475c842596349ed3ce4997e9
   depends:
   - libogg
+  - libcxx >=22
   - __osx >=11.0
-  - libogg >=1.3.6,<1.4.0a0
+  - libogg >=1.3.5,<1.4.0a0
   license: BSD-3-Clause
+  license_family: BSD
   run_exports:
     weak:
     - libvorbis >=1.3.7,<1.4.0a0
-  size: 265652
-  timestamp: 1798799233787
+  size: 265090
+  timestamp: 1796582368848
 - conda: https://conda.anaconda.org/conda-forge/osx-arm64/libvpx-1.17.0-h484c67d_0.conda
   sha256: 2413c6959f78ed821aaa74f596ea3678ef54a63d89c8517f1146dfbdac3f798d
   md5: 10b1026148bced752958b3c217cb054a
