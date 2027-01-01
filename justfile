@@ -745,6 +745,7 @@ static-type-check-python:
     uv run poe static-type-check-python --project=post-training/fine-tuning/hm-unsloth
     uv run poe static-type-check-python --project=post-training/fine-tuning/llama-factory
     uv run poe static-type-check-python --project=post-training/fine-tuning/proximal-policy-optimization/low-rank-adaptation
+    uv run poe static-type-check-python --project=post-training/fine-tuning/reinforce-leave-one-out/low-rank-adaptation
     uv run poe static-type-check-python --project=post-training/fine-tuning/supervised-fine-tuning/low-rank-adaptation
     uv run poe static-type-check-python --project=post-training/fine-tuning/supervised-fine-tuning/quantized-low-rank-adaptation
     uv run poe static-type-check-python --project=post-training/quantization

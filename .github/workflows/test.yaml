@@ -891,6 +891,8 @@ jobs:
               - 'physical-ai/robotics/real-to-sim-to-real/**'
             recording-lance:
               - 'multimodal-data-platform/data-processing/convert-robot-data-to-lance/**'
+            reinforce-leave-one-out-low-rank-adaptation:
+              - 'post-training/fine-tuning/reinforce-leave-one-out/low-rank-adaptation/**'
             relate:
               - 'multimodal-data-platform/data-storage/relate/**'
             rnnoise-vad:
@@ -1350,6 +1352,7 @@ jobs:
       real-time-ai-agent: ${{ steps.other-checks.outputs.real-time-ai-agent }}
       real-to-sim-to-real: ${{ steps.other-checks.outputs.real-to-sim-to-real }}
       recording-lance: ${{ steps.other-checks.outputs.recording-lance }}
+      reinforce-leave-one-out-low-rank-adaptation: ${{ steps.other-checks.outputs.reinforce-leave-one-out-low-rank-adaptation }}
       relate: ${{ steps.other-checks.outputs.relate }}
       rnnoise-vad: ${{ steps.other-checks.outputs.rnnoise-vad }}
       robot-operating-system: ${{ steps.other-checks.outputs.robot-operating-system }}
@@ -2056,6 +2059,7 @@ jobs:
       post-training-quantization: ${{ needs.detect-changes.outputs.post-training-quantization == 'true' }}
       proximal-policy-optimization-low-rank-adaptation: ${{ needs.detect-changes.outputs.proximal-policy-optimization-low-rank-adaptation == 'true' }}
       qwen3: ${{ needs.detect-changes.outputs.qwen3 == 'true' }}
+      reinforce-leave-one-out-low-rank-adaptation: ${{ needs.detect-changes.outputs.reinforce-leave-one-out-low-rank-adaptation == 'true' }}
       specforge: ${{ needs.detect-changes.outputs.specforge == 'true' }}
       speculative-decoding: ${{ needs.detect-changes.outputs.speculative-decoding == 'true' }}
       supervised-fine-tuning-low-rank-adaptation: ${{ needs.detect-changes.outputs.supervised-fine-tuning-low-rank-adaptation == 'true' }}
