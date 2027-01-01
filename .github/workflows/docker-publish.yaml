@@ -25,6 +25,10 @@ jobs:
         id: filter
         with:
           filters: |
+            alpine:
+              - '.github/workflows/.build-docker-image.yaml'
+              - '.github/workflows/docker-publish.yaml'
+              - 'kubernetes/alpine/**'
             api-go-config-loader:
               - '.github/workflows/.build-docker-image.yaml'
               - '.github/workflows/docker-publish.yaml'
@@ -53,36 +57,18 @@ jobs:
               - '.github/workflows/.build-docker-image.yaml'
               - '.github/workflows/docker-publish.yaml'
               - 'api/api-rust/**'
-            hm-alpine:
-              - '.github/workflows/.build-docker-image.yaml'
-              - '.github/workflows/docker-publish.yaml'
-              - 'kubernetes/alpine/**'
-            hm-confluent-schema-registry:
+            confluent-schema-registry:
               - '.github/workflows/.build-docker-image.yaml'
               - '.github/workflows/docker-publish.yaml'
               - 'kubernetes/argo-cd/projects/aws/production-hm/confluent-schema-registry/environments/production/image/**'
-            hm-dash-parquet-visualizer:
+            dash-parquet-visualizer:
+              - '.github/workflows/.build-docker-image.yaml'
+              - '.github/workflows/docker-publish.yaml'
               - 'multimodal-data-platform/data-visualization/dash/parquet-visualizer/**'
-            hm-kafka-iot-kafka-connect:
-              - '.github/workflows/.build-docker-image.yaml'
-              - '.github/workflows/docker-publish.yaml'
-              - 'multimodal-data-platform/data-processing/kafka/kafka-connect-cluster/iot-kafka-connect/**'
-            hm-kafka-logging-kafka-connect:
-              - '.github/workflows/.build-docker-image.yaml'
-              - '.github/workflows/docker-publish.yaml'
-              - 'multimodal-data-platform/data-processing/kafka/kafka-connect-cluster/logging-kafka-connect/**'
-            hm-kafka-opa-kafka-connect:
-              - '.github/workflows/.build-docker-image.yaml'
-              - '.github/workflows/docker-publish.yaml'
-              - 'multimodal-data-platform/data-processing/kafka/kafka-connect-cluster/opa-kafka-connect/**'
             hm-opal-client:
               - '.github/workflows/.build-docker-image.yaml'
               - '.github/workflows/docker-publish.yaml'
               - 'security/hm-opal-client/**'
-            hm-pgbackrest:
-              - '.github/workflows/.build-docker-image.yaml'
-              - '.github/workflows/docker-publish.yaml'
-              - 'multimodal-data-platform/data-storage/pgbackrest/**'
             hm-prefect-calculate:
               - '.github/workflows/.build-docker-image.yaml'
               - '.github/workflows/docker-publish.yaml'
@@ -99,19 +85,35 @@ jobs:
               - '.github/workflows/.build-docker-image.yaml'
               - '.github/workflows/docker-publish.yaml'
               - 'multimodal-data-platform/data-orchestration/hm-prefect/workflows/ingest-parquet-to-iceberg/**'
-            hm-spark-find-retired-people-python:
+            kafka-iot-kafka-connect:
+              - '.github/workflows/.build-docker-image.yaml'
+              - '.github/workflows/docker-publish.yaml'
+              - 'multimodal-data-platform/data-processing/kafka/kafka-connect-cluster/iot-kafka-connect/**'
+            kafka-logging-kafka-connect:
+              - '.github/workflows/.build-docker-image.yaml'
+              - '.github/workflows/docker-publish.yaml'
+              - 'multimodal-data-platform/data-processing/kafka/kafka-connect-cluster/logging-kafka-connect/**'
+            kafka-opa-kafka-connect:
+              - '.github/workflows/.build-docker-image.yaml'
+              - '.github/workflows/docker-publish.yaml'
+              - 'multimodal-data-platform/data-processing/kafka/kafka-connect-cluster/opa-kafka-connect/**'
+            pgbackrest:
+              - '.github/workflows/.build-docker-image.yaml'
+              - '.github/workflows/docker-publish.yaml'
+              - 'multimodal-data-platform/data-storage/pgbackrest/**'
+            spark-find-retired-people-python:
               - '.github/workflows/.build-docker-image.yaml'
               - '.github/workflows/docker-publish.yaml'
               - 'multimodal-data-platform/data-processing/spark/applications/find-retired-people-python/**'
-            hm-spark-find-retired-people-scala:
+            spark-find-retired-people-scala:
               - '.github/workflows/.build-docker-image.yaml'
               - '.github/workflows/docker-publish.yaml'
               - 'multimodal-data-platform/data-processing/spark/applications/find-retired-people-scala/**'
-            hm-spark-ingest-from-s3-to-kafka:
+            spark-ingest-from-s3-to-kafka:
               - '.github/workflows/.build-docker-image.yaml'
               - '.github/workflows/docker-publish.yaml'
               - 'multimodal-data-platform/data-processing/spark/applications/ingest-from-s3-to-kafka/**'
-            hm-traefik:
+            traefik:
               - '.github/workflows/.build-docker-image.yaml'
               - '.github/workflows/docker-publish.yaml'
               - 'kubernetes/traefik/**'
@@ -125,6 +127,7 @@ jobs:
               - 'web/.dockerignore'
               - 'web/server/**'
     outputs:
+      alpine: ${{ steps.filter.outputs.alpine }}
       api-go-config-loader: ${{ steps.filter.outputs.api-go-config-loader }}
       api-go-decision-logger: ${{ steps.filter.outputs.api-go-decision-logger }}
       api-go-graphql-server: ${{ steps.filter.outputs.api-go-graphql-server }}
@@ -132,27 +135,26 @@ jobs:
       api-node: ${{ steps.filter.outputs.api-node }}
       api-python: ${{ steps.filter.outputs.api-python }}
       api-rust: ${{ steps.filter.outputs.api-rust }}
-      hm-alpine: ${{ steps.filter.outputs.hm-alpine }}
-      hm-confluent-schema-registry: ${{ steps.filter.outputs.hm-confluent-schema-registry }}
-      hm-dash-parquet-visualizer: ${{ steps.filter.outputs.hm-dash-parquet-visualizer }}
-      hm-kafka-iot-kafka-connect: ${{ steps.filter.outputs.hm-kafka-iot-kafka-connect }}
-      hm-kafka-logging-kafka-connect: ${{ steps.filter.outputs.hm-kafka-logging-kafka-connect }}
-      hm-kafka-opa-kafka-connect: ${{ steps.filter.outputs.hm-kafka-opa-kafka-connect }}
+      confluent-schema-registry: ${{ steps.filter.outputs.confluent-schema-registry }}
+      dash-parquet-visualizer: ${{ steps.filter.outputs.dash-parquet-visualizer }}
       hm-opal-client: ${{ steps.filter.outputs.hm-opal-client }}
-      hm-pgbackrest: ${{ steps.filter.outputs.hm-pgbackrest }}
       hm-prefect-calculate: ${{ steps.filter.outputs.hm-prefect-calculate }}
       hm-prefect-daft-analysis: ${{ steps.filter.outputs.hm-prefect-daft-analysis }}
       hm-prefect-greet: ${{ steps.filter.outputs.hm-prefect-greet }}
       hm-prefect-ingest-parquet-to-iceberg: ${{ steps.filter.outputs.hm-prefect-ingest-parquet-to-iceberg }}
-      hm-spark-find-retired-people-python: ${{ steps.filter.outputs.hm-spark-find-retired-people-python }}
-      hm-spark-find-retired-people-scala: ${{ steps.filter.outputs.hm-spark-find-retired-people-scala }}
-      hm-spark-ingest-from-s3-to-kafka: ${{ steps.filter.outputs.hm-spark-ingest-from-s3-to-kafka }}
-      hm-traefik: ${{ steps.filter.outputs.hm-traefik }}
+      kafka-iot-kafka-connect: ${{ steps.filter.outputs.kafka-iot-kafka-connect }}
+      kafka-logging-kafka-connect: ${{ steps.filter.outputs.kafka-logging-kafka-connect }}
+      kafka-opa-kafka-connect: ${{ steps.filter.outputs.kafka-opa-kafka-connect }}
+      pgbackrest: ${{ steps.filter.outputs.pgbackrest }}
+      spark-find-retired-people-python: ${{ steps.filter.outputs.spark-find-retired-people-python }}
+      spark-find-retired-people-scala: ${{ steps.filter.outputs.spark-find-retired-people-scala }}
+      spark-ingest-from-s3-to-kafka: ${{ steps.filter.outputs.spark-ingest-from-s3-to-kafka }}
+      traefik: ${{ steps.filter.outputs.traefik }}
       web-app: ${{ steps.filter.outputs.web-app }}
       web-server: ${{ steps.filter.outputs.web-server }}
 
-  build-hm-web:
-    name: Build hm-web
+  build-web:
+    name: Build web
     needs: detect-changes
     if: ${{ needs.detect-changes.outputs.web-app == 'true' }}
     permissions:
@@ -160,13 +162,13 @@ jobs:
       packages: write
     uses: ./.github/workflows/.build-docker-image.yaml
     with:
-      image: hm-web
+      image: web
       context: ./web/app
       file: ./web/app/Dockerfile
       push: true
 
-  build-hm-web-server:
-    name: Build hm-web-server
+  build-web-server:
+    name: Build web-server
     needs: detect-changes
     if: ${{ needs.detect-changes.outputs.web-app == 'true' || needs.detect-changes.outputs.web-server == 'true' }}
     permissions:
@@ -174,13 +176,13 @@ jobs:
       packages: write
     uses: ./.github/workflows/.build-docker-image.yaml
     with:
-      image: hm-web-server
+      image: web-server
       context: ./web
       file: ./web/server/Dockerfile
       push: true
 
-  build-hm-api-node:
-    name: Build hm-api-node
+  build-api-node:
+    name: Build api-node
     needs: detect-changes
     if: ${{ needs.detect-changes.outputs.api-node == 'true' }}
     permissions:
@@ -188,13 +190,13 @@ jobs:
       packages: write
     uses: ./.github/workflows/.build-docker-image.yaml
     with:
-      image: hm-api-node
+      image: api-node
       context: ./api/api-node
       file: ./api/api-node/Dockerfile
       push: true
 
-  build-hm-api-python:
-    name: Build hm-api-python
+  build-api-python:
+    name: Build api-python
     needs: detect-changes
     if: ${{ needs.detect-changes.outputs.api-python == 'true' }}
     permissions:
@@ -202,13 +204,13 @@ jobs:
       packages: write
     uses: ./.github/workflows/.build-docker-image.yaml
     with:
-      image: hm-api-python
+      image: api-python
       context: ./api/api-python
       file: ./api/api-python/Dockerfile
       push: true
 
-  build-hm-api-rust:
-    name: Build hm-api-rust
+  build-api-rust:
+    name: Build api-rust
     needs: detect-changes
     if: ${{ needs.detect-changes.outputs.api-rust == 'true' }}
     permissions:
@@ -216,13 +218,13 @@ jobs:
       packages: write
     uses: ./.github/workflows/.build-docker-image.yaml
     with:
-      image: hm-api-rust
+      image: api-rust
       context: ./api/api-rust
       file: ./api/api-rust/Dockerfile
       push: true
 
-  build-hm-graphql-server:
-    name: Build hm-graphql-server
+  build-graphql-server:
+    name: Build graphql-server
     needs: detect-changes
     if: ${{ needs.detect-changes.outputs.api-go-graphql-server == 'true' }}
     permissions:
@@ -230,13 +232,13 @@ jobs:
       packages: write
     uses: ./.github/workflows/.build-docker-image.yaml
     with:
-      image: hm-graphql-server
+      image: graphql-server
       context: ./api/api-go/graphql-server
       file: ./api/api-go/graphql-server/Dockerfile
       push: true
 
-  build-hm-grpc-server:
-    name: Build hm-grpc-server
+  build-grpc-server:
+    name: Build grpc-server
     needs: detect-changes
     if: ${{ needs.detect-changes.outputs.api-go-grpc-server == 'true' }}
     permissions:
@@ -244,13 +246,13 @@ jobs:
       packages: write
     uses: ./.github/workflows/.build-docker-image.yaml
     with:
-      image: hm-grpc-server
+      image: grpc-server
       context: ./api/api-go/grpc-server
       file: ./api/api-go/grpc-server/Dockerfile
       push: true
 
-  build-hm-config-loader:
-    name: Build hm-config-loader
+  build-config-loader:
+    name: Build config-loader
     needs: detect-changes
     if: ${{ needs.detect-changes.outputs.api-go-config-loader == 'true' }}
     permissions:
@@ -258,13 +260,13 @@ jobs:
       packages: write
     uses: ./.github/workflows/.build-docker-image.yaml
     with:
-      image: hm-config-loader
+      image: config-loader
       context: ./api/api-go/config-loader
       file: ./api/api-go/config-loader/Dockerfile
       push: true
 
-  build-hm-decision-logger:
-    name: Build hm-decision-logger
+  build-decision-logger:
+    name: Build decision-logger
     needs: detect-changes
     if: ${{ needs.detect-changes.outputs.api-go-decision-logger == 'true' }}
     permissions:
@@ -272,12 +274,12 @@ jobs:
       packages: write
     uses: ./.github/workflows/.build-docker-image.yaml
     with:
-      image: hm-decision-logger
+      image: decision-logger
       context: ./api/api-go/decision-logger
       file: ./api/api-go/decision-logger/Dockerfile
       push: true
 
-  build-hm-prefect-calculate:
+  build-prefect-calculate:
     name: Build prefect-calculate
     needs: detect-changes
     if: ${{ needs.detect-changes.outputs.hm-prefect-calculate == 'true' }}
@@ -291,7 +293,7 @@ jobs:
       file: ./multimodal-data-platform/data-orchestration/hm-prefect/workflows/calculate/Dockerfile
       push: true
 
-  build-hm-prefect-daft-analysis:
+  build-prefect-daft-analysis:
     name: Build prefect-daft-analysis
     needs: detect-changes
     if: ${{ needs.detect-changes.outputs.hm-prefect-daft-analysis == 'true' }}
@@ -305,7 +307,7 @@ jobs:
       file: ./multimodal-data-platform/data-orchestration/hm-prefect/workflows/daft-analysis/Dockerfile
       push: true
 
-  build-hm-prefect-greet:
+  build-prefect-greet:
     name: Build prefect-greet
     needs: detect-changes
     if: ${{ needs.detect-changes.outputs.hm-prefect-greet == 'true' }}
@@ -319,7 +321,7 @@ jobs:
       file: ./multimodal-data-platform/data-orchestration/hm-prefect/workflows/greet/Dockerfile
       push: true
 
-  build-hm-prefect-ingest-parquet-to-iceberg:
+  build-prefect-ingest-parquet-to-iceberg:
     name: Build prefect-ingest-parquet-to-iceberg
     needs: detect-changes
     if: ${{ needs.detect-changes.outputs.hm-prefect-ingest-parquet-to-iceberg == 'true' }}
@@ -333,120 +335,120 @@ jobs:
       file: ./multimodal-data-platform/data-orchestration/hm-prefect/workflows/ingest-parquet-to-iceberg/Dockerfile
       push: true
 
-  build-hm-spark-find-retired-people-python:
-    name: Build hm-spark-find-retired-people-python
+  build-spark-find-retired-people-python:
+    name: Build spark-find-retired-people-python
     needs: detect-changes
-    if: ${{ needs.detect-changes.outputs.hm-spark-find-retired-people-python == 'true' }}
+    if: ${{ needs.detect-changes.outputs.spark-find-retired-people-python == 'true' }}
     permissions:
       contents: read
       packages: write
     uses: ./.github/workflows/.build-docker-image.yaml
     with:
-      image: hm-spark-find-retired-people-python
+      image: spark-find-retired-people-python
       context: ./multimodal-data-platform/data-processing/spark/applications/find-retired-people-python
       file: ./multimodal-data-platform/data-processing/spark/applications/find-retired-people-python/Dockerfile
       push: true
 
-  build-hm-spark-find-retired-people-scala:
-    name: Build hm-spark-find-retired-people-scala
+  build-spark-find-retired-people-scala:
+    name: Build spark-find-retired-people-scala
     needs: detect-changes
-    if: ${{ needs.detect-changes.outputs.hm-spark-find-retired-people-scala == 'true' }}
+    if: ${{ needs.detect-changes.outputs.spark-find-retired-people-scala == 'true' }}
     permissions:
       contents: read
       packages: write
     uses: ./.github/workflows/.build-docker-image.yaml
     with:
-      image: hm-spark-find-retired-people-scala
+      image: spark-find-retired-people-scala
       context: ./multimodal-data-platform/data-processing/spark/applications/find-retired-people-scala
       file: ./multimodal-data-platform/data-processing/spark/applications/find-retired-people-scala/Dockerfile
       push: true
 
-  build-hm-spark-ingest-from-s3-to-kafka:
-    name: Build hm-spark-ingest-from-s3-to-kafka
+  build-spark-ingest-from-s3-to-kafka:
+    name: Build spark-ingest-from-s3-to-kafka
     needs: detect-changes
-    if: ${{ needs.detect-changes.outputs.hm-spark-ingest-from-s3-to-kafka == 'true' }}
+    if: ${{ needs.detect-changes.outputs.spark-ingest-from-s3-to-kafka == 'true' }}
     permissions:
       contents: read
       packages: write
     uses: ./.github/workflows/.build-docker-image.yaml
     with:
-      image: hm-spark-ingest-from-s3-to-kafka
+      image: spark-ingest-from-s3-to-kafka
       context: ./multimodal-data-platform/data-processing/spark/applications/ingest-from-s3-to-kafka
       file: ./multimodal-data-platform/data-processing/spark/applications/ingest-from-s3-to-kafka/Dockerfile
       push: true
 
-  build-hm-kafka-iot-kafka-connect:
-    name: Build hm-kafka-iot-kafka-connect
+  build-kafka-iot-kafka-connect:
+    name: Build kafka-iot-kafka-connect
     needs: detect-changes
-    if: ${{ needs.detect-changes.outputs.hm-kafka-iot-kafka-connect == 'true' }}
+    if: ${{ needs.detect-changes.outputs.kafka-iot-kafka-connect == 'true' }}
     permissions:
       contents: read
       packages: write
     uses: ./.github/workflows/.build-docker-image.yaml
     with:
-      image: hm-kafka-iot-kafka-connect
+      image: kafka-iot-kafka-connect
       context: ./multimodal-data-platform/data-processing/kafka/kafka-connect-cluster/iot-kafka-connect
       file: ./multimodal-data-platform/data-processing/kafka/kafka-connect-cluster/iot-kafka-connect/Dockerfile
       push: true
 
-  build-hm-kafka-logging-kafka-connect:
-    name: Build hm-kafka-logging-kafka-connect
+  build-kafka-logging-kafka-connect:
+    name: Build kafka-logging-kafka-connect
     needs: detect-changes
-    if: ${{ needs.detect-changes.outputs.hm-kafka-logging-kafka-connect == 'true' }}
+    if: ${{ needs.detect-changes.outputs.kafka-logging-kafka-connect == 'true' }}
     permissions:
       contents: read
       packages: write
     uses: ./.github/workflows/.build-docker-image.yaml
     with:
-      image: hm-kafka-logging-kafka-connect
+      image: kafka-logging-kafka-connect
       context: ./multimodal-data-platform/data-processing/kafka/kafka-connect-cluster/logging-kafka-connect
       file: ./multimodal-data-platform/data-processing/kafka/kafka-connect-cluster/logging-kafka-connect/Dockerfile
       push: true
 
-  build-hm-kafka-opa-kafka-connect:
-    name: Build hm-kafka-opa-kafka-connect
+  build-kafka-opa-kafka-connect:
+    name: Build kafka-opa-kafka-connect
     needs: detect-changes
-    if: ${{ needs.detect-changes.outputs.hm-kafka-opa-kafka-connect == 'true' }}
+    if: ${{ needs.detect-changes.outputs.kafka-opa-kafka-connect == 'true' }}
     permissions:
       contents: read
       packages: write
     uses: ./.github/workflows/.build-docker-image.yaml
     with:
-      image: hm-kafka-opa-kafka-connect
+      image: kafka-opa-kafka-connect
       context: ./multimodal-data-platform/data-processing/kafka/kafka-connect-cluster/opa-kafka-connect
       file: ./multimodal-data-platform/data-processing/kafka/kafka-connect-cluster/opa-kafka-connect/Dockerfile
       push: true
 
-  build-hm-confluent-schema-registry:
-    name: Build hm-confluent-schema-registry
+  build-confluent-schema-registry:
+    name: Build confluent-schema-registry
     needs: detect-changes
-    if: ${{ needs.detect-changes.outputs.hm-confluent-schema-registry == 'true' }}
+    if: ${{ needs.detect-changes.outputs.confluent-schema-registry == 'true' }}
     permissions:
       contents: read
       packages: write
     uses: ./.github/workflows/.build-docker-image.yaml
     with:
-      image: hm-confluent-schema-registry
+      image: confluent-schema-registry
       context: ./kubernetes/argo-cd/projects/aws/production-hm/confluent-schema-registry/environments/production/image
       file: ./kubernetes/argo-cd/projects/aws/production-hm/confluent-schema-registry/environments/production/image/Dockerfile
       push: true
 
-  build-hm-dash-parquet-visualizer:
-    name: Build hm-dash-parquet-visualizer
+  build-dash-parquet-visualizer:
+    name: Build dash-parquet-visualizer
     needs: detect-changes
-    if: ${{ needs.detect-changes.outputs.hm-dash-parquet-visualizer == 'true' }}
+    if: ${{ needs.detect-changes.outputs.dash-parquet-visualizer == 'true' }}
     permissions:
       contents: read
       packages: write
     uses: ./.github/workflows/.build-docker-image.yaml
     with:
-      image: hm-dash-parquet-visualizer
+      image: dash-parquet-visualizer
       context: ./multimodal-data-platform/data-visualization/dash/parquet-visualizer
       file: ./multimodal-data-platform/data-visualization/dash/parquet-visualizer/Dockerfile
       push: true
 
-  build-hm-opal-client:
-    name: Build hm-opal-client
+  build-opal-client:
+    name: Build opal-client
     needs: detect-changes
     if: ${{ needs.detect-changes.outputs.hm-opal-client == 'true' }}
     permissions:
@@ -454,35 +456,35 @@ jobs:
       packages: write
     uses: ./.github/workflows/.build-docker-image.yaml
     with:
-      image: hm-opal-client
+      image: opal-client
       context: ./security/hm-opal-client
       file: ./security/hm-opal-client/Dockerfile
       push: true
 
-  build-hm-traefik:
-    name: Build hm-traefik
+  build-traefik:
+    name: Build traefik
     needs: detect-changes
-    if: ${{ needs.detect-changes.outputs.hm-traefik == 'true' }}
+    if: ${{ needs.detect-changes.outputs.traefik == 'true' }}
     permissions:
       contents: read
       packages: write
     uses: ./.github/workflows/.build-docker-image.yaml
     with:
-      image: hm-traefik
+      image: traefik
       context: ./kubernetes/traefik
       file: ./kubernetes/traefik/Dockerfile
       push: true
 
-  build-hm-alpine:
-    name: Build hm-alpine
+  build-alpine:
+    name: Build alpine
     needs: detect-changes
-    if: ${{ needs.detect-changes.outputs.hm-alpine == 'true' }}
+    if: ${{ needs.detect-changes.outputs.alpine == 'true' }}
     permissions:
       contents: read
       packages: write
     uses: ./.github/workflows/.build-docker-image.yaml
     with:
-      image: hm-alpine
+      image: alpine
       context: ./kubernetes/alpine
       file: ./kubernetes/alpine/Dockerfile
       push: true
@@ -490,7 +492,7 @@ jobs:
   upload-pgbackrest:
     name: Upload pgbackrest
     needs: detect-changes
-    if: ${{ needs.detect-changes.outputs.hm-pgbackrest == 'true' }}
+    if: ${{ needs.detect-changes.outputs.pgbackrest == 'true' }}
     runs-on: ubuntu-26.04-arm
     environment: docker-publish
     timeout-minutes: 30
@@ -499,11 +501,11 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Build pgbackrest
         run: |
-          docker build --tag=ghcr.io/hongbo-miao/hm-pgbackrest:latest multimodal-data-platform/data-storage/pgbackrest
+          docker build --tag=ghcr.io/hongbo-miao/pgbackrest:latest multimodal-data-platform/data-storage/pgbackrest
       - name: Extract pgbackrest
         run: |
-          docker create --name=hm-pgbackrest ghcr.io/hongbo-miao/hm-pgbackrest:latest
-          docker cp hm-pgbackrest:/usr/bin/pgbackrest pgbackrest
+          docker create --name=pgbackrest ghcr.io/hongbo-miao/pgbackrest:latest
+          docker cp pgbackrest:/usr/bin/pgbackrest pgbackrest
       - name: Upload pgbackrest
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
