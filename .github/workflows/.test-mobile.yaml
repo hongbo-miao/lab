@@ -124,7 +124,7 @@ jobs:
       - name: Install dependencies
         working-directory: mobile/mobile-ios
         run: |
-          tuist install
+          tuist install --force-resolved-versions
       - name: Set up Tuist cache
         continue-on-error: true
         working-directory: mobile/mobile-ios
