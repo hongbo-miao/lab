@@ -63,7 +63,7 @@
     "typescript": "6.0.3",
     "vitest": "5.1.2",
     "wait-on": "9.5.1",
-    "webpack": "5.114.4",
+    "webpack": "5.114.5",
     "webpack-cli": "8.0.0",
     "webpack-livereload-plugin": "3.0.2",
     "webpack-subresource-integrity": "5.1.0",
