@@ -3,7 +3,7 @@ name = "hm-locust"
 version = "1.0.0"
 requires-python = "==3.15.3"
 dependencies = [
-  "locust==2.48.0",
+  "locust==2.49.0",
   "pydantic-settings==2.16.4",
   "python-magic==0.4.27",
 ]
