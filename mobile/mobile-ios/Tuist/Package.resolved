@@ -96,8 +96,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/huggingface/swift-huggingface",
       "state" : {
-        "revision" : "4937896c2202083ddeb7af4396ab6be909c5b572",
-        "version" : "1.0.2"
+        "revision" : "8a7e49cd3b2f2b2396155a9109f20ced07dca741",
+        "version" : "1.0.3"
       }
     },
     {
