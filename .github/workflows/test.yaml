@@ -918,6 +918,8 @@ jobs:
               - 'agent/robot-use-agent/hm-uni-robot-agent/**'
             rocket-landing:
               - 'reinforcement-learning/rocket-landing/**'
+            sampling-versus-gradient:
+              - 'reinforcement-learning/sampling-versus-gradient/**'
             spark-analyze-coffee-customers:
               - 'multimodal-data-platform/data-processing/spark/applications/analyze-coffee-customers/**'
             spark-find-retired-people-python:
@@ -1359,6 +1361,7 @@ jobs:
       robot-use-agent-fast-rua: ${{ steps.other-checks.outputs.robot-use-agent-fast-rua }}
       robot-use-agent-uni-robot-agent: ${{ steps.other-checks.outputs.robot-use-agent-uni-robot-agent }}
       rocket-landing: ${{ steps.other-checks.outputs.rocket-landing }}
+      sampling-versus-gradient: ${{ steps.other-checks.outputs.sampling-versus-gradient }}
       spark-analyze-coffee-customers: ${{ steps.other-checks.outputs.spark-analyze-coffee-customers }}
       spark-find-retired-people-python: ${{ steps.other-checks.outputs.spark-find-retired-people-python }}
       spark-find-retired-people-scala: ${{ steps.other-checks.outputs.spark-find-retired-people-scala }}
@@ -2099,6 +2102,7 @@ jobs:
       q-learning: ${{ needs.detect-changes.outputs.q-learning == 'true' }}
       qwen-vl: ${{ needs.detect-changes.outputs.qwen-vl == 'true' }}
       rocket-landing: ${{ needs.detect-changes.outputs.rocket-landing == 'true' }}
+      sampling-versus-gradient: ${{ needs.detect-changes.outputs.sampling-versus-gradient == 'true' }}
       stable-diffusion: ${{ needs.detect-changes.outputs.stable-diffusion == 'true' }}
       super-mario-bros: ${{ needs.detect-changes.outputs.super-mario-bros == 'true' }}
       variational-autoencoder: ${{ needs.detect-changes.outputs.variational-autoencoder == 'true' }}
