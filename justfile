@@ -2,9 +2,6 @@
 docker-sign-in:
     docker login
 
-docker-sh:
-    docker run --rm --interactive --tty ghcr.io/hongbo-miao/graphql-server sh
-
 docker-ps:
     docker ps
 
