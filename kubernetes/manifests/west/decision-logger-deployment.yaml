@@ -21,7 +21,7 @@ spec:
           type: RuntimeDefault
       containers:
         - name: decision-logger
-          image: ghcr.io/hongbo-miao/hm-decision-logger:latest
+          image: ghcr.io/hongbo-miao/decision-logger:latest
           securityContext:
             runAsNonRoot: true
             runAsUser: 65532

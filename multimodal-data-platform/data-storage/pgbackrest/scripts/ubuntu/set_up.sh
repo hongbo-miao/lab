@@ -4,7 +4,7 @@ set -e
 # https://pgbackrest.org/user-guide.html
 
 echo "# Build pgBackRest in the host (macOS)"
-# docker create --name=hm-pgbackrest ghcr.io/hongbo-miao/hm-pgbackrest:latest
+# docker create --name=hm-pgbackrest ghcr.io/hongbo-miao/pgbackrest:latest
 # docker cp hm-pgbackrest:/usr/bin/pgbackrest pgbackrest
 # rclone copy --progress pgbackrest hm-ubuntu:/tmp/
 echo "=================================================="

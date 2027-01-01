@@ -1,8 +1,8 @@
 docker-build:
-    docker build --tag=ghcr.io/hongbo-miao/hm-pgbackrest:latest .
+    docker build --tag=ghcr.io/hongbo-miao/pgbackrest:latest .
 
 docker-run:
-    docker run --rm --interactive --tty --entrypoint=sh ghcr.io/hongbo-miao/hm-pgbackrest:latest
+    docker run --rm --interactive --tty --entrypoint=sh ghcr.io/hongbo-miao/pgbackrest:latest
 
 set-up:
     sh scripts/ubuntu/set_up.sh

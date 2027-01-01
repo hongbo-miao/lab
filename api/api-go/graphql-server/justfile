@@ -54,10 +54,10 @@ static-type-check-opa:
 
 # Docker
 docker-build:
-    docker build --tag=ghcr.io/hongbo-miao/hm-graphql-server:latest .
+    docker build --tag=ghcr.io/hongbo-miao/graphql-server:latest .
 
 docker-push:
-    docker push ghcr.io/hongbo-miao/hm-graphql-server:latest
+    docker push ghcr.io/hongbo-miao/graphql-server:latest
 
 docker-run:
-    docker run --publish=0.0.0.0:31800:31800 --name=hm-graphql-server --rm --env=ENVIRONMENT=production ghcr.io/hongbo-miao/hm-graphql-server
+    docker run --publish=0.0.0.0:31800:31800 --name=hm-graphql-server --rm --env=ENVIRONMENT=production ghcr.io/hongbo-miao/graphql-server

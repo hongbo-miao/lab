@@ -1,4 +1,4 @@
-PRODUCTION_DOCKER_IMAGE_TAG := "ghcr.io/hongbo-miao/hm-api-python:latest"
+PRODUCTION_DOCKER_IMAGE_TAG := "ghcr.io/hongbo-miao/api-python:latest"
 
 update-lock-file:
     uv lock

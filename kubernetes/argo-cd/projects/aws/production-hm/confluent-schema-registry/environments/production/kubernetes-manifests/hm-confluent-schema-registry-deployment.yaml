@@ -23,7 +23,7 @@ spec:
       serviceAccountName: hm-confluent-schema-registry-service-account
       containers:
         - name: confluent-schema-registry
-          image: ghcr.io/hongbo-miao/hm-confluent-schema-registry:c675337ef751d3bdd31beae3f7c241702bcdc044
+          image: ghcr.io/hongbo-miao/confluent-schema-registry:8591844479d6ac00e8ff0657ed3ec95b9deb316e
           securityContext:
             runAsNonRoot: true
             runAsUser: 1000

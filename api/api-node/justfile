@@ -1,5 +1,5 @@
-DEVELOPMENT_DOCKER_IMAGE_TAG := "ghcr.io/hongbo-miao/hm-api-node:development"
-PRODUCTION_DOCKER_IMAGE_TAG := "ghcr.io/hongbo-miao/hm-api-node:latest"
+DEVELOPMENT_DOCKER_IMAGE_TAG := "ghcr.io/hongbo-miao/api-node:development"
+PRODUCTION_DOCKER_IMAGE_TAG := "ghcr.io/hongbo-miao/api-node:latest"
 
 update-lock-file:
     pnpm install --lockfile-only

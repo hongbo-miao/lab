@@ -20,7 +20,7 @@ static-type-check-typescript:
     pnpm run static-type-check-typescript
 
 docker-build:
-    docker build --tag=ghcr.io/hongbo-miao/hm-web:latest .
+    docker build --tag=ghcr.io/hongbo-miao/web:latest .
 
 docker-push:
-    docker push ghcr.io/hongbo-miao/hm-web:latest
+    docker push ghcr.io/hongbo-miao/web:latest

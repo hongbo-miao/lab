@@ -1,12 +1,12 @@
 # Docker
 docker-build:
-    docker build --tag=ghcr.io/hongbo-miao/hm-kafka-logging-kafka-connect:latest .
+    docker build --tag=ghcr.io/hongbo-miao/kafka-logging-kafka-connect:latest .
 
 docker-push:
-    docker push ghcr.io/hongbo-miao/hm-kafka-logging-kafka-connect:latest
+    docker push ghcr.io/hongbo-miao/kafka-logging-kafka-connect:latest
 
 docker-sh:
-    docker run -it ghcr.io/hongbo-miao/hm-kafka-logging-kafka-connect:latest sh
+    docker run -it ghcr.io/hongbo-miao/kafka-logging-kafka-connect:latest sh
 
 # Kubernetes
 kafka-get-hm-kafka-logging-kafka-connect:

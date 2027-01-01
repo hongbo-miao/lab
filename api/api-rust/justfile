@@ -43,13 +43,13 @@ lint-rust-rustfmt-fix:
     cargo fmt --all
 
 docker-build:
-    docker build --tag=ghcr.io/hongbo-miao/hm-api-rust:latest .
+    docker build --tag=ghcr.io/hongbo-miao/api-rust:latest .
 
 docker-push:
-    docker push ghcr.io/hongbo-miao/hm-api-rust:latest
+    docker push ghcr.io/hongbo-miao/api-rust:latest
 
 docker-run:
-    docker run --publish=0.0.0.0:36147:36147 --name=hm-api-rust --rm ghcr.io/hongbo-miao/hm-api-rust:latest
+    docker run --publish=0.0.0.0:36147:36147 --name=hm-api-rust --rm ghcr.io/hongbo-miao/api-rust:latest
 
 brew-install-opencv:
     brew install opencv
