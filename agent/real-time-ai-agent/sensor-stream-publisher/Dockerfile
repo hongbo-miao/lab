@@ -1,4 +1,4 @@
-FROM docker.io/rust:1.100.1-trixie AS builder
+FROM docker.io/rust:1.101.0-trixie AS builder
 
 # fluss-rs generates its RPC types from .proto files in its build script, so
 # protoc has to be on the builder even though nothing needs it at runtime.
