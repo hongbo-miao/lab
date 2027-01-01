@@ -9,7 +9,7 @@ dependencies = [
   "dagster-ray[kuberay]==0.4.10",
   "dagster==1.13.35",
   "huggingface-hub==2.8.0",
-  "numpy==2.5.5",
+  "numpy==2.6.0",
   "onnxruntime==1.32.0",
   "psycopg[binary]==3.3.11",
   "pyarrow==27.0.0",
