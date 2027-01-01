@@ -8,7 +8,6 @@ anyhow = "=1.0.105"
 arrow-array = { version = "=60.3.0", features = ["chrono-tz"] }
 arrow-flight = { version = "=60.3.0", features = ["flight-sql"] }
 arrow-json = "=60.3.0"
-arrow-schema = "=60.3.0"
 axum = "=0.8.9"
 base64 = "=0.23.1"
 duckdb = { version = "=1.20001.0", features = ["bundled", "json"] }
@@ -40,4 +39,5 @@ tracing = "=0.1.45"
 tracing-subscriber = { version = "=0.3.24", features = ["env-filter"] }
 
 [dev-dependencies]
+arrow-schema = "=60.3.0"
 tempfile = "=3.27.0"
