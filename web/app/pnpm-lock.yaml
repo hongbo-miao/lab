@@ -201,8 +201,8 @@ importers:
         specifier: 11.29.0
         version: 11.29.0(svelte@5.63.0)
       '@tabler/icons-svelte-runes':
-        specifier: 3.63.0
-        version: 3.63.0(svelte@5.63.0)
+        specifier: 3.64.0
+        version: 3.64.0(svelte@5.63.0)
       '@tailwindcss/vite':
         specifier: 4.3.5
         version: 4.3.5(vite@8.4.6(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0))
@@ -1618,13 +1618,13 @@ packages:
   '@swc/types@0.1.28':
     resolution: {integrity: sha512-V6Mnml8v09QALx6K0elJ7o9K/MkVDtW3t6L+7Ou/JcWtb3xwId2AH4FeOceySd2JaO87IMw4+6vSZxLm34LPbw==}
 
-  '@tabler/icons-svelte-runes@3.63.0':
-    resolution: {integrity: sha512-ah6A9Yr/IgxcG/YlerKnCbiJ2kr8VfunYmkAfTbgW6A8waWDy9XPdCLd3iov/QOyLvfGpQdZRCH1xBBfnnR8jg==}
+  '@tabler/icons-svelte-runes@3.64.0':
+    resolution: {integrity: sha512-BN57SvwcbjsIAnLjQsJqv/WDZKN5XRaOUwn/2WY8O3oNiPrC5krRk7v6uHNMKx7Ilj/NZpY9oWzn8Rjmt93NVw==}
     peerDependencies:
       svelte: ^5.0.0
 
-  '@tabler/icons@3.63.0':
-    resolution: {integrity: sha512-r4mLjJeDReV3eTjfX2EHiaD7tP0k/5QkoOlBFAdmg+xQKWBVQ0hLvH/LVts6apcgV4cccvz0DYzt36rJa1C6WA==}
+  '@tabler/icons@3.64.0':
+    resolution: {integrity: sha512-m+HyW4yDcWhYY1nwFvSvgwx4rjKiGmPKLXsjfW3+WqMNfmOVybBRRwamQ7f6V1Da4DaLWN72To6KOgD/3G/huA==}
 
   '@tailwindcss/node@4.3.5':
     resolution: {integrity: sha512-yT53FzV4ke0cr/BguDxhWMpm5MJu1O2muzk+tKw6lKHjODAsYArBbWwFbJiaksfzFv1tpkO9QHGzmfs1hJT66g==}
@@ -4934,12 +4934,12 @@ snapshots:
     dependencies:
       '@swc/counter': 0.1.3
 
-  '@tabler/icons-svelte-runes@3.63.0(svelte@5.63.0)':
+  '@tabler/icons-svelte-runes@3.64.0(svelte@5.63.0)':
     dependencies:
-      '@tabler/icons': 3.63.0
+      '@tabler/icons': 3.64.0
       svelte: 5.63.0
 
-  '@tabler/icons@3.63.0': {}
+  '@tabler/icons@3.64.0': {}
 
   '@tailwindcss/node@4.3.5':
     dependencies:
