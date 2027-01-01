@@ -97,7 +97,8 @@ jobs:
       # To use a Gemfile which is not at the root
       # https://github.com/ruby/setup-ruby#caching-bundle-install-automatically
       BUNDLE_GEMFILE: ${{ github.workspace }}/mobile/mobile-ios/Gemfile
-      IOS_SIMULATOR: platform=iOS Simulator,name=iPhone 17 Pro,OS=26.5
+      IOS_SIMULATOR_NAME: iPhone 17 Pro
+      IOS_SIMULATOR_VERSION: '26.5'
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -128,14 +129,14 @@ jobs:
           xcodebuild build-for-testing \
             -workspace mobile-ios.xcworkspace \
             -scheme mobile-ios \
-            -destination "$IOS_SIMULATOR"
+            -destination "platform=iOS Simulator,name=$IOS_SIMULATOR_NAME,OS=$IOS_SIMULATOR_VERSION"
       - name: Set up simslim
         run: |
           brew trust mobai-app/tap
           brew install mobai-app/tap/simslim
       - name: Turn off simulator background services
         run: |
-          simulator_id=$(xcrun simctl list devices available --json | jq --raw-output '.devices["com.apple.CoreSimulator.SimRuntime.iOS-26-5"][] | select(.name == "iPhone 17 Pro") | .udid')
+          simulator_id=$(xcrun simctl list devices available --json | jq --raw-output '.devices["com.apple.CoreSimulator.SimRuntime.iOS-" + (env.IOS_SIMULATOR_VERSION | gsub("[.]"; "-"))][] | select(.name == env.IOS_SIMULATOR_NAME) | .udid')
           simslim on "$simulator_id" --no-boot
       - name: Test
         working-directory: mobile/mobile-ios
@@ -143,7 +144,7 @@ jobs:
           xcodebuild test-without-building \
             -workspace mobile-ios.xcworkspace \
             -scheme mobile-ios \
-            -destination "$IOS_SIMULATOR"
+            -destination "platform=iOS Simulator,name=$IOS_SIMULATOR_NAME,OS=$IOS_SIMULATOR_VERSION"
       - name: Convert coverage to Cobertura XML format
         working-directory: mobile/mobile-ios
         run: |
