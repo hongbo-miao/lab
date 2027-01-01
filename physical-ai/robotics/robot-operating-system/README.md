@@ -2,9 +2,31 @@
 
 ## Warehouse Robot
 
-A robot carries goods from a shelf to a packing station and goes back for more. When a person steps in front of it, it stops and waits until the path is clear.
+A robot carries goods from a shelf to a packing station and goes back for more. It finds its own position with a lidar, and stops when a person steps in front of it.
 
 <https://github.com/user-attachments/assets/d94c05a3-0185-4067-8df4-b1008feae676>
+
+| In the video | Meaning |
+| --- | --- |
+| Blue robot | Where the robot really is |
+| Red dots | Lidar points: where each laser beam hit something |
+| Yellow arrows | The robot's guesses of where it is |
+| Axes | The position the wheels report, which drifts away over time |
+| Green or red area | The stop zone: green is clear, red is blocked |
+
+### Run
+
+You need [ROS Lyrical](https://docs.ros.org/en/lyrical/Get-Started/Installation.html), [Rust](https://rustup.rs) and the [colcon plugins for Rust](https://github.com/ros2-rust/ros2_rust#prerequisites).
+
+```sh
+just ros2-launch
+```
+
+This builds the packages and opens RViz.
+
+To see the robot correct itself, give it a wrong start: click **2D Pose Estimate** and drag an arrow near the robot. The red dots jump back onto the walls. If the arrow is too far off, the robot stays lost.
+
+### How it works
 
 ```mermaid
 flowchart LR
@@ -15,38 +37,32 @@ flowchart LR
     C -- cmd_vel --> S
 ```
 
-`warehouse_simulator_node` stands in for the real world, and the nodes run the usual robot loop:
+| Node | Job | Language |
+| --- | --- | --- |
+| `warehouse_simulator_node` | Stands in for the real world: moves the robot, and publishes the lidar scan (`scan`) and the wheel movement (`odom`) | Python |
+| `localization_node` | Works out where the robot is on the map | Rust |
+| `delivery_node` | Picks the direction and speed to the next stop | Python |
+| `collision_monitor_node` | Blocks driving forward when something is in the stop zone, and all movement when lidar scans stop arriving | Rust |
 
-- **Sense**: the simulator publishes the lidar scan (`scan`) and how far the wheels turned (`odom`). Real wheels slip, so `odom` drifts away from the true position
-- **Perceive**: `localization_node` works out where the robot is on the map. `collision_monitor_node` turns the lidar points into one fact: is something in the stop zone? It doesn't recognize what it is
-- **Decide**: `delivery_node` picks the direction and speed to the next stop. `collision_monitor_node` then blocks driving forward when something is in the stop zone, and all movement when lidar scans stop arriving
-- **Act**: the final speed (`cmd_vel`) goes to the simulator, which moves the robot. On a real robot, that would be the motors
-
-`localization_node` and `collision_monitor_node` are written in Rust with [`rclrs`](https://github.com/ros2-rust/ros2_rust), the other nodes are in Python.
-
-The safety check is its own node, so it works no matter which node sends the commands. [Nav2](https://docs.nav2.org) has a collision monitor for the same reason.
+The safety check is its own node, so it works no matter which node sends the commands. The Rust nodes use [`rclrs`](https://github.com/ros2-rust/ros2_rust).
 
 ### How the robot finds its position
 
-`localization_node` is a small particle filter. It keeps 1,000 guesses of where the robot is, and repeats three steps on every lidar scan:
+Wheels slip, so counting wheel turns alone gets more wrong over time. The lidar fixes that with a particle filter: keep 1,000 guesses of the position, and let the lidar pick the good ones.
 
-1. **Move**: move every guess by what the wheels report, each with a small random error
-2. **Score**: draw the lidar points from each guess. When the guess is right, the points land on walls and shelves of the map
+![Bad and good guesses, and 1,000 guesses closing in on the robot](https://github.com/user-attachments/assets/6c51145f-9323-4ddf-ad3e-77c5f21ce436)
+
+Every lidar scan repeats three steps:
+
+1. **Move** every guess by what the wheels report, plus a small random error
+2. **Score** every guess: draw the lidar points from it, and check how close they land to the walls and shelves
 3. **Resample**: copy the good guesses and drop the bad ones
 
-The average of the guesses is the position. A person is not on the map, so points on a person score badly for every guess and hardly change which one wins.
+The average of the guesses is the position.
 
-#### Key math
+### Key math
 
-The filter follows Bayes' rule. The new belief in a position $x$ is how well $x$ explains the scan, times the belief after moving:
-
-```math
-\underbrace{p(x_t \mid z_{1:t})}_{\text{new belief}} \propto \underbrace{p(z_t \mid x_t)}_{\text{score}} \; \underbrace{p(x_t \mid z_{1:t-1})}_{\text{belief after moving}}
-```
-
-Here $x_t$ is the position and direction at time $t$, and $z_t$ is the lidar scan.
-
-**Score.** Each of the 36 lidar points used per scan lands $d_i$ meters from the nearest wall or shelf on the map. Assume this error follows a bell curve with width $\sigma = 0.2$ m, and that the points are independent. Then the weight $w$ of a guess is a product, which the code computes as a sum of logarithms so that it doesn't shrink to zero:
+**Score.** Point $i$ lands $d_i$ meters from the nearest wall or shelf. The smaller the distances, the higher the weight $w$ of the guess:
 
 ```math
 w = \prod_{i=1}^{36} e^{-d_i^2 / 2\sigma^2}
@@ -54,26 +70,31 @@ w = \prod_{i=1}^{36} e^{-d_i^2 / 2\sigma^2}
 \log w = -\sum_{i=1}^{36} \frac{d_i^2}{2\sigma^2}
 ```
 
-Small differences add up quickly. If every point is 5 cm off, $\log w \approx -1.1$. If every point is 20 cm off, $\log w = -18$. The first guess is about 20 million times more likely, so one or two scans are enough to drop the bad guesses.
+There are 36 points per scan, and $\sigma = 0.2$ m is how much error to expect. The code adds logarithms, because multiplying many small numbers would end up at zero.
 
-The distance is capped at $d_i \le 1$ m, so a person who is not on the map can only lower a score by a limited amount.
+For example:
 
-**Resample.** The belief has no simple formula, so the guesses stand in for it: many guesses in one place mean a high probability there. Out of $N = 1000$ guesses, guess $j$ is copied about this many times:
+| Every point is off by | $\log w$ |
+| --- | --- |
+| 5 cm | -1.1 |
+| 20 cm | -18 |
+
+The first guess is about 20 million times more likely, so bad guesses disappear within one or two scans.
+
+A person is not on the map, so points on a person miss for every guess. Each distance counts as 1 m at most, so those points can't ruin a good guess.
+
+**Resample.** Out of $N = 1000$ guesses, guess $j$ is copied about this many times:
 
 ```math
 N \frac{w_j}{\sum_k w_k}
 ```
 
-Nav2 does the same with [AMCL](https://docs.nav2.org/configuration/packages/configuring-amcl.html).
+**Why it works.** This is Bayes' rule. The new belief in a position $x_t$ is how well it explains the scan $z_t$, times the belief before the scan:
 
-### Run
-
-You need [ROS Lyrical](https://docs.ros.org/en/lyrical/Get-Started/Installation.html), [Rust](https://rustup.rs) and the [colcon plugins for Rust](https://github.com/ros2-rust/ros2_rust#prerequisites).
-
-```sh
-just ros2-launch
+```math
+\underbrace{p(x_t \mid z_{1:t})}_{\text{new belief}} \propto \underbrace{p(z_t \mid x_t)}_{\text{score}} \; \underbrace{p(x_t \mid z_{1:t-1})}_{\text{belief after moving}}
 ```
 
-This builds the packages and opens RViz. The area in front of the robot is green when the path is clear and red when it is blocked.
+The guesses stand in for the belief: many guesses in one place mean the robot is probably there.
 
-The blue robot is the real position. The yellow arrows are the guesses, and the axes show how far the wheels have drifted. To give the robot a wrong start, click **2D Pose Estimate** and drag an arrow near it. When the guess is close enough, the red lidar points jump back onto the walls. When it is too far off, the robot stays lost.
+[Nav2](https://docs.nav2.org), the standard ROS navigation stack, has both parts too: [AMCL](https://docs.nav2.org/configuration/packages/configuring-amcl.html) for the position, and a collision monitor.
