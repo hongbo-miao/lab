@@ -87,6 +87,9 @@ name: . Test Large Language Model
       qwen3:
         required: true
         type: boolean
+      reinforce-leave-one-out-low-rank-adaptation:
+        required: true
+        type: boolean
       specforge:
         required: true
         type: boolean
@@ -729,6 +732,39 @@ jobs:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
           directory: post-training/fine-tuning/proximal-policy-optimization/low-rank-adaptation
+          flags: ${{ github.job }}
+
+  reinforce-leave-one-out-lora-test:
+    name: REINFORCE Leave-One-Out - Low-Rank Adaptation | Test
+    if: ${{ inputs.workflow || inputs.reinforce-leave-one-out-low-rank-adaptation }}
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Install uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: 0.14.0
+          enable-cache: false
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version-file: post-training/fine-tuning/reinforce-leave-one-out/low-rank-adaptation/.python-version
+      - name: Install dependencies
+        working-directory: post-training/fine-tuning/reinforce-leave-one-out/low-rank-adaptation
+        run: |
+          uv sync --locked --dev
+      - name: Test
+        working-directory: post-training/fine-tuning/reinforce-leave-one-out/low-rank-adaptation
+        run: |
+          uv run --locked poe test-coverage
+      - name: Upload coverage to Codecov
+        uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
+        with:
+          token: ${{ secrets.CODECOV_TOKEN }}
+          slug: hongbo-miao/lab
+          directory: post-training/fine-tuning/reinforce-leave-one-out/low-rank-adaptation
           flags: ${{ github.job }}
 
   supervised-fine-tuning-lora-test:
