@@ -5,7 +5,7 @@ requires-python = "==3.13.18"
 dependencies = [
   "imageio-ffmpeg==0.8.2",
   "metadrive-simulator==0.5.0",
-  "numpy==2.5.5",
+  "numpy==2.6.0",
   "opencv-python==5.1.0.95",
   "torch==2.16.0",
 ]
