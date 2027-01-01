@@ -6,7 +6,7 @@ dependencies = [
   "daft[sql]==0.7.26",
   "dash==4.5.2",
   "gunicorn==27.0.1",
-  "numpy==2.5.5",
+  "numpy==2.6.0",
   "pandas==3.1.2",
   "plotly==7.3.0",
   "trino[sqlalchemy]==0.341.0",
