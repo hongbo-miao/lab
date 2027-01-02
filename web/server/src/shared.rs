@@ -50,6 +50,7 @@ pub mod security {
 }
 pub mod telemetry {
     pub mod constants {
+        pub mod git_commit;
         pub mod service_name;
     }
     pub mod utils {

@@ -609,7 +609,7 @@ dev = [
 ]
 
 [package.metadata]
-requires-dist = [{ name = "unsloth", specifier = "==2026.12.17" }]
+requires-dist = [{ name = "unsloth", specifier = "==2026.12.18" }]
 
 [package.metadata.requires-dev]
 dev = [
@@ -1910,6 +1910,11 @@ wheels = [
     { url = "https://files.pythonhosted.org/packages/45/05/451a69a4287033d8f106f5c65f92c2c0c37229d81ea101d4b047caf758cc/torch-2.14.1-cp314-cp314t-win_amd64.whl", hash = "sha256:e07306caa1de2a4ac1467e11ecfc92fc44f523dd6a521145039aef46d913963c", size = 124400129, upload-time = "2026-09-30T17:54:12.306Z" },
 ]
 
+[package.optional-dependencies]
+pyyaml = [
+    { name = "pyyaml" },
+]
+
 [[package]]
 name = "torchao"
 version = "0.18.0"
@@ -2064,7 +2069,7 @@ wheels = [
 
 [[package]]
 name = "unsloth"
-version = "2026.12.17"
+version = "2026.12.18"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "accelerate" },
@@ -2094,6 +2099,7 @@ dependencies = [
     { name = "sentencepiece" },
     { name = "structlog" },
     { name = "torch" },
+    { name = "torch", extra = ["pyyaml"], marker = "platform_machine != 'ARM64' and sys_platform == 'win32'" },
     { name = "torchvision" },
     { name = "tqdm" },
     { name = "transformers" },
@@ -2107,12 +2113,12 @@ dependencies = [
     { name = "xxhash", marker = "sys_platform == 'win32'" },
 ]
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/93/38/6167d49edfb187b1c48f6c42e468a8a617db0b5887bc5883d27452e30401/unsloth-2026.12.17-py3-none-any.whl", hash = "sha256:bc366df9bbe9d1122096a35470f3dc8778ba884f0b7e8414b7285d628370de54", size = 44562616, upload-time = "2026-12-28T15:48:42.188Z" },
+    { url = "https://files.pythonhosted.org/packages/1b/e0/bfdb655caf54528d504627329f779054d4dc01741ac7ccd14dbdfdc6f475/unsloth-2026.12.18-py3-none-any.whl", hash = "sha256:5f1c1de92f8bd9d18667a9b02fca827464432b5320c43f3087bf01858d3edc4a", size = 46119872, upload-time = "2026-12-30T13:14:59.331Z" },
 ]
 
 [[package]]
 name = "unsloth-zoo"
-version = "2026.12.14"
+version = "2026.12.15"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "accelerate", marker = "platform_machine != 'arm64' or sys_platform != 'darwin'" },
@@ -2146,9 +2152,9 @@ dependencies = [
     { name = "typing-extensions" },
     { name = "wheel" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/f7/42/19ee0c09e8203d9ae2b7440e95366c213ac8dec56f48e4564682856c1ea0/unsloth_zoo-2026.12.14.tar.gz", hash = "sha256:825e53959e533798be7c5f01c8d53e5cfc1263c300d081b1cadc6bd1d05d9b54", size = 9432645, upload-time = "2026-12-28T12:39:11.856Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/5c/08/0fda08faf9352c456afed424d13f31eeb285a797091ec3fb438dbe4f2075/unsloth_zoo-2026.12.15.tar.gz", hash = "sha256:59ff5ef65bee1e067a06b48cc67d1f26cdfad5008a99b6c314f8c428a939d699", size = 9738237, upload-time = "2026-12-30T10:51:43.127Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/66/99/b357c329a4b9a6e56bb4ad2d065af6ef530ef447bd9b37cee34987936020/unsloth_zoo-2026.12.14-py3-none-any.whl", hash = "sha256:bdfdac0ef35fbb74a29551274c0727c39494214b054f94fa0ca42376748ae8dd", size = 4295737, upload-time = "2026-12-28T12:39:05.055Z" },
+    { url = "https://files.pythonhosted.org/packages/b7/54/61e3c916534f77784d87ead02478395ac9145c3aef40b26d9e5cc9761f58/unsloth_zoo-2026.12.15-py3-none-any.whl", hash = "sha256:3ce5f4c7e6962749c1702fe2e8bd83544048b918bfce471b3de0d61c746bf92f", size = 4423838, upload-time = "2026-12-30T10:51:34.83Z" },
 ]
 
 [[package]]

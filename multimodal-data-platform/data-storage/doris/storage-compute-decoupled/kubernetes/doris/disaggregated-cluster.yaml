@@ -21,13 +21,12 @@ spec:
     configMaps:
       - name: ms-configmap
         mountPath: /etc/doris
-    resources:
-      requests:
-        cpu: 500m
-        memory: 1Gi
-      limits:
-        cpu: 1
-        memory: 1Gi
+    requests:
+      cpu: 500m
+      memory: 1Gi
+    limits:
+      cpu: 1
+      memory: 1Gi
   feSpec:
     replicas: 1
     electionNumber: 1
@@ -36,13 +35,12 @@ spec:
       - name: fe-configmap
         mountPath: /etc/doris
     logNotStore: false
-    resources:
-      requests:
-        cpu: 500m
-        memory: 2Gi
-      limits:
-        cpu: 2
-        memory: 2Gi
+    requests:
+      cpu: 500m
+      memory: 2Gi
+    limits:
+      cpu: 2
+      memory: 2Gi
     persistentVolumes:
       - persistentVolumeClaimSpec:
           accessModes:
@@ -54,13 +52,12 @@ spec:
     - uniqueId: application_a
       replicas: 2
       image: docker.io/apache/doris:be-4.1.3
-      resources:
-        requests:
-          cpu: 500m
-          memory: 2Gi
-        limits:
-          cpu: 2
-          memory: 2Gi
+      requests:
+        cpu: 500m
+        memory: 2Gi
+      limits:
+        cpu: 2
+        memory: 2Gi
       configMaps:
         - name: be-configmap
           mountPath: /etc/doris
@@ -75,13 +72,12 @@ spec:
     - uniqueId: application_b
       replicas: 2
       image: docker.io/apache/doris:be-4.1.3
-      resources:
-        requests:
-          cpu: 500m
-          memory: 2Gi
-        limits:
-          cpu: 2
-          memory: 2Gi
+      requests:
+        cpu: 500m
+        memory: 2Gi
+      limits:
+        cpu: 2
+        memory: 2Gi
       configMaps:
         - name: be-configmap
           mountPath: /etc/doris

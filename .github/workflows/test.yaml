@@ -664,7 +664,7 @@ jobs:
             hm-prefect-ingest-parquet-to-iceberg:
               - 'multimodal-data-platform/data-orchestration/hm-prefect/workflows/ingest-parquet-to-iceberg/**'
             hm-promptfoo:
-              - 'agent/red-teaming/hm-promptfoo/**'
+              - 'agent/security/hm-promptfoo/**'
             hm-protobuf:
               - 'multimodal-data-platform/data-storage/hm-protobuf/**'
             hm-prowler:
@@ -820,6 +820,8 @@ jobs:
               - 'multimodal-data-platform/data-processing/nats/telemetry-stream/telemetry-stream-publisher/**'
             nats-telemetry-stream-subscriber:
               - 'multimodal-data-platform/data-processing/nats/telemetry-stream/telemetry-stream-subscriber/**'
+            nemo-guardrails:
+              - 'agent/security/nemo-guardrails/**'
             neo-bert:
               - 'pre-training/training-paradigm/masked-language-model/neo-bert/**'
             neural-forecasting-forecast-air-passenger-number:
@@ -1339,6 +1341,7 @@ jobs:
       nats-sticky-telemetry-stream-subscriber: ${{ steps.checks.outputs.nats-sticky-telemetry-stream-subscriber }}
       nats-telemetry-stream-publisher: ${{ steps.checks.outputs.nats-telemetry-stream-publisher }}
       nats-telemetry-stream-subscriber: ${{ steps.checks.outputs.nats-telemetry-stream-subscriber }}
+      nemo-guardrails: ${{ steps.checks.outputs.nemo-guardrails }}
       neo-bert: ${{ steps.checks.outputs.neo-bert }}
       neural-forecasting-forecast-air-passenger-number: ${{ steps.checks.outputs.neural-forecasting-forecast-air-passenger-number }}
       neural-ordinary-differential-equation: ${{ steps.checks.outputs.neural-ordinary-differential-equation }}
@@ -2044,6 +2047,7 @@ jobs:
       langgraph-chat-pdf: ${{ needs.detect-changes.outputs.langgraph-chat-pdf == 'true' }}
       llama-index-chat-pdf: ${{ needs.detect-changes.outputs.llama-index-chat-pdf == 'true' }}
       model-context-protocol: ${{ needs.detect-changes.outputs.model-context-protocol == 'true' }}
+      nemo-guardrails: ${{ needs.detect-changes.outputs.nemo-guardrails == 'true' }}
       pydantic-ai-chat-pdf: ${{ needs.detect-changes.outputs.pydantic-ai-chat-pdf == 'true' }}
       real-time-ai-agent: ${{ needs.detect-changes.outputs.real-time-ai-agent == 'true' }}
       robot-use-agent-fast-rua: ${{ needs.detect-changes.outputs.robot-use-agent-fast-rua == 'true' }}

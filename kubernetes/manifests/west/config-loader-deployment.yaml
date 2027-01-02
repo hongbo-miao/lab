@@ -21,7 +21,7 @@ spec:
           type: RuntimeDefault
       containers:
         - name: config-loader
-          image: ghcr.io/hongbo-miao/config-loader:latest
+          image: ghcr.io/hongbo-miao/config-loader:1.0.0
           securityContext:
             runAsNonRoot: true
             runAsUser: 65532
