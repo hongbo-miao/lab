@@ -1,9 +1,9 @@
 from config import config
-from mem0 import Memory
+from mem0 import AsyncMemory
 from mem0.configs.base import MemoryConfig
 
 
-def create_memory_client() -> Memory:
+def create_memory_client() -> AsyncMemory:
     memory_config: MemoryConfig = {
         "llm": {
             "provider": "openai",
@@ -21,4 +21,4 @@ def create_memory_client() -> Memory:
             },
         },
     }
-    return Memory.from_config(memory_config)
+    return AsyncMemory.from_config(memory_config)

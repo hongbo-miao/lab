@@ -3,7 +3,7 @@ from typing import Annotated
 
 from fastapi import APIRouter, Depends, HTTPException, Request
 from fastapi.responses import StreamingResponse
-from mem0 import Memory
+from mem0 import AsyncMemory
 from shared.lance_db.types.document_lance_db_context import DocumentLanceDbContext
 from shared.memory.services.get_memory_client import get_memory_client
 from shared.openai.types.chat_completion_request import ChatCompletionRequest
@@ -23,7 +23,7 @@ router = APIRouter(tags=["completions"])
 async def create_chat_completion(
     request: ChatCompletionRequest,
     fastapi_request: Request,
-    memory_client: Annotated[Memory, Depends(get_memory_client)],
+    memory_client: Annotated[AsyncMemory, Depends(get_memory_client)],
 ) -> ChatCompletionResponse:
     try:
         document_context: DocumentLanceDbContext | None = (
