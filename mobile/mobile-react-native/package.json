@@ -3,20 +3,19 @@
   "name": "hm-mobile",
   "private": true,
   "type": "module",
-  "packageManager": "pnpm@12.31.0",
   "main": "node_modules/expo/AppEntry.js",
   "scripts": {
     "dev": "expo start",
     "dev-android": "expo start --android",
     "dev-ios": "expo start --ios",
     "dev-web": "expo start --web",
+    "eject": "expo eject",
     "lint-javascript": "oxlint && oxfmt --check",
     "lint-javascript-fix": "oxlint --fix && oxfmt",
     "static-type-check-typescript": "tsc",
     "test": "vitest run",
-    "test-watch": "vitest",
     "test-coverage": "vitest run --coverage",
-    "eject": "expo eject"
+    "test-watch": "vitest"
   },
   "dependencies": {
     "@ui-kitten/components": "6.2.1",
@@ -44,5 +43,6 @@
     "typescript": "7.1.2",
     "vite": "8.4.6",
     "vitest": "5.1.2"
-  }
+  },
+  "packageManager": "pnpm@12.31.0"
 }
