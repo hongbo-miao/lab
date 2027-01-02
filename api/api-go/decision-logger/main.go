@@ -17,6 +17,18 @@ import (
 	"time"
 )
 
+func newRouter() *gin.Engine {
+	r := gin.New()
+	r.Use(otelgin.Middleware("hm-decision-logger"))
+	r.Use(gin.Recovery())
+	r.Use(logger.SetLogger())
+	r.GET("/", controllers.Health)
+	r.GET("/metrics", handlers.PrometheusHandler())
+	r.Use(gzip.Gzip(gzip.DefaultCompression, gzip.WithDecompressFn(gzip.DefaultDecompressHandle)))
+	r.POST("/logs", controllers.Logs)
+	return r
+}
+
 func main() {
 	utils.InitLogger()
 	config := utils.GetConfig()
@@ -28,17 +40,9 @@ func main() {
 		Str("Port", config.Port).
 		Msg("main")
 
-	r := gin.New()
-	r.Use(otelgin.Middleware("hm-decision-logger"))
-	r.Use(gin.Recovery())
-	r.Use(logger.SetLogger())
-	r.GET("/", controllers.Health)
-	r.GET("/metrics", handlers.PrometheusHandler())
-	r.Use(gzip.Gzip(gzip.DefaultCompression, gzip.WithDecompressFn(gzip.DefaultDecompressHandle)))
-	r.POST("/logs", controllers.Logs)
 	server := &http.Server{
 		Addr:              ":" + config.Port,
-		Handler:           r,
+		Handler:           newRouter(),
 		ReadHeaderTimeout: 10 * time.Second,
 	}
 	err := utils.RunServer(ctx, server, server.ListenAndServe)
