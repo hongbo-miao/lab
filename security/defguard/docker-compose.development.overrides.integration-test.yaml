@@ -1,0 +1,16 @@
+# https://docs.docker.com/reference/compose-file/
+---
+name: defguard-development-integration-test
+services:
+  integration-test:
+    image: docker.io/curlimages/curl:8.24.0
+    depends_on:
+      - defguard-core
+    command:
+      - sh
+      - -c
+      - |
+        wizard=$$(curl --silent --show-error --fail --retry 30 --retry-all-errors --retry-delay 2 http://defguard-core:8000/api/v1/wizard)
+        echo "$$wizard"
+        # Core must have connected to both the edge and the gateway
+        test "$$(echo "$$wizard" | grep -o '"success":true' | wc -l)" -eq 2

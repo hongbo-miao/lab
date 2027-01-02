@@ -186,6 +186,15 @@
         'dagster-webserver',
       ],
     },
+    // Group Defguard-related packages
+    {
+      groupName: 'defguard-related packages',
+      matchPackageNames: [
+        'ghcr.io/defguard/defguard',
+        'ghcr.io/defguard/defguard-proxy',
+        'ghcr.io/defguard/gateway',
+      ],
+    },
     // Group ESLint-related packages
     {
       groupName: 'eslint-related packages',

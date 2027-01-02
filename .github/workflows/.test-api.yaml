@@ -33,6 +33,9 @@ name: . Test API
       api-rust-scripts:
         required: true
         type: boolean
+      defguard:
+        required: true
+        type: boolean
       ffi-rust-calculator:
         required: true
         type: boolean
@@ -378,6 +381,19 @@ jobs:
           parallel: false
           path: |
             api/load-testing/k6/src/main.js
+
+  defguard-integration-test:
+    name: Defguard | Integration Test
+    if: ${{ inputs.workflow || inputs.defguard }}
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Integration Test
+        working-directory: security/defguard
+        run: |
+          docker compose --file=docker-compose.development.yaml --file=docker-compose.development.overrides.integration-test.yaml up --exit-code-from=integration-test
 
   opal-client-integration-test:
     name: OPAL Client | Integration Test

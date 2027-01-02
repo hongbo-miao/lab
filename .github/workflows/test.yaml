@@ -465,6 +465,8 @@ jobs:
               - 'embedded-system/can-bus/decode-can-mf4-data/**'
             decode-can-trc-data:
               - 'embedded-system/can-bus/decode-can-trc-data/**'
+            defguard:
+              - 'security/defguard/**'
             delta-lake-read-delta-lake-by-amazon-athena:
               - 'multimodal-data-platform/data-storage/delta-lake/read-delta-lake-by-amazon-athena/**'
             delta-lake-read-delta-lake-by-trino:
@@ -1158,6 +1160,7 @@ jobs:
       decode-can-blf-data: ${{ steps.other-checks.outputs.decode-can-blf-data }}
       decode-can-mf4-data: ${{ steps.other-checks.outputs.decode-can-mf4-data }}
       decode-can-trc-data: ${{ steps.other-checks.outputs.decode-can-trc-data }}
+      defguard: ${{ steps.other-checks.outputs.defguard }}
       delta-lake-read-delta-lake-by-amazon-athena: ${{ steps.other-checks.outputs.delta-lake-read-delta-lake-by-amazon-athena }}
       delta-lake-read-delta-lake-by-trino: ${{ steps.other-checks.outputs.delta-lake-read-delta-lake-by-trino }}
       delta-lake-write-to-delta-lake: ${{ steps.other-checks.outputs.delta-lake-write-to-delta-lake }}
@@ -1796,6 +1799,7 @@ jobs:
       api-python: ${{ needs.detect-changes.outputs.api-python == 'true' }}
       api-rust: ${{ needs.detect-changes.outputs.api-rust == 'true' }}
       api-rust-scripts: ${{ needs.detect-changes.outputs.api-rust-scripts == 'true' }}
+      defguard: ${{ needs.detect-changes.outputs.defguard == 'true' }}
       ffi-rust-calculator: ${{ needs.detect-changes.outputs.ffi-rust-calculator == 'true' }}
       hm-locust: ${{ needs.detect-changes.outputs.hm-locust == 'true' }}
       hm-opal-client: ${{ needs.detect-changes.outputs.hm-opal-client == 'true' }}
