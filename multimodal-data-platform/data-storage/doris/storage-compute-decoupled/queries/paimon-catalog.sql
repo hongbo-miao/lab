@@ -1,5 +1,6 @@
 -- Same warehouse the Flink seed job writes to (kubernetes/paimon-seed/seed-sql-configmap.yaml),
 -- read here through Doris's own external catalog rather than copied into Doris storage.
+-- noqa: disable=LT02
 create catalog if not exists paimon_catalog properties (
     "type" = "paimon",
     "warehouse" = "s3://paimon-warehouse/",

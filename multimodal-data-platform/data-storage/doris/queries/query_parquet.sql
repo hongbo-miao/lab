@@ -1,4 +1,5 @@
 -- Query metadata
+-- noqa: disable=LT02
 desc function s3 (
     "s3.endpoint" = "https://s3.us-west-2.amazonaws.com",
     "s3.region" = "us-west-2",

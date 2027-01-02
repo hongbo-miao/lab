@@ -1,3 +1,4 @@
+-- noqa: disable=LT02
 create catalog paimon with (
     'type' = 'paimon',
     'warehouse' = 's3://paimon-warehouse/',
@@ -12,5 +13,7 @@ set 'sql-client.execution.result-mode' = 'tableau';
 
 -- Counts trail Pulsar by up to one checkpoint interval (60s), because Paimon only becomes
 -- readable once a checkpoint commits.
-select count(*) as row_count, count(distinct device_id) as device_count
+select
+    count(*) as row_count,
+    count(distinct device_id) as device_count
 from paimon.telemetry.sensor_reading;

@@ -12,6 +12,12 @@ set 'sql-client.execution.result-mode' = 'tableau';
 
 -- Counts trail Postgres by up to one checkpoint interval, because Paimon only becomes
 -- readable once a checkpoint commits.
-select 'customers' as table_name, count(*) as row_count from paimon.customer_data.customers
+select
+    'customers' as table_name,
+    count(*) as row_count
+from paimon.customer_data.customers
 union all
-select 'orders' as table_name, count(*) as row_count from paimon.customer_data.orders;
+select
+    'orders' as table_name,
+    count(*) as row_count
+from paimon.customer_data.orders;

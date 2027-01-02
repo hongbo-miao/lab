@@ -1,5 +1,6 @@
 -- The DorisDisaggregatedCluster CRD has no S3/vault field, so internal-table storage is
 -- configured here, after FE is up, rather than at deploy time.
+-- noqa: disable=LT02
 create storage vault if not exists doris_storage_vault
 properties (
     "type" = "S3",

@@ -21,22 +21,36 @@ grant select on dbo.motor to airbyte_user;
 exec sys.sp_cdc_enable_db;
 -- Check: select name, is_cdc_enabled from sys.databases where name = 'iot_db';
 
-exec sys.sp_cdc_enable_table @source_schema = N'dbo', @source_name = N'battery', @role_name = null, @supports_net_changes = 0;
-exec sys.sp_cdc_enable_table @source_schema = N'dbo', @source_name = N'motor', @role_name = null, @supports_net_changes = 0;
+exec sys.sp_cdc_enable_table
+    @source_schema = N'dbo',
+    @source_name = N'battery',
+    @role_name = null,
+    @supports_net_changes = 0;
+exec sys.sp_cdc_enable_table
+    @source_schema = N'dbo',
+    @source_name = N'motor',
+    @role_name = null,
+    @supports_net_changes = 0;
 
 -- Disable
--- exec sys.sp_cdc_disable_table @source_schema = N'dbo', @source_name = N'battery', @capture_instance = N'dbo_battery_data';
--- exec sys.sp_cdc_disable_table @source_schema = N'dbo', @source_name = N'motor', @capture_instance = N'dbo_motor_data';
+-- exec sys.sp_cdc_disable_table
+--     @source_schema = N'dbo',
+--     @source_name = N'battery',
+--     @capture_instance = N'dbo_battery_data';
+-- exec sys.sp_cdc_disable_table
+--     @source_schema = N'dbo',
+--     @source_name = N'motor',
+--     @capture_instance = N'dbo_motor_data';
 
 -- Grant read only access of CDC tables
-grant select on cdc.dbo_battery_data_CT to airbyte_user;
-grant select on cdc.dbo_motor_data_CT to airbyte_user;
+grant select on cdc.dbo_battery_data_CT to airbyte_user;  -- noqa: CP02
+grant select on cdc.dbo_motor_data_CT to airbyte_user;  -- noqa: CP02
 
 grant select on cdc.captured_columns to airbyte_user;
 grant select on cdc.change_tables to airbyte_user;
 
 -- Set retention period to 14400 minutes (10 days)
-exec sp_cdc_change_job @job_type='cleanup', @retention = 14400;
+exec sp_cdc_change_job @job_type = 'cleanup', @retention = 14400;
 -- Check: exec sys.sp_cdc_help_jobs;
 
 -- Restart job

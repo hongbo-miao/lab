@@ -1,4 +1,3 @@
-
 /*
     Welcome to your first dbt model!
     Did you know that you can also configure models directly within SQL files?
@@ -9,6 +8,7 @@
 
 {{ config(materialized='table') }}
 
+-- noqa: disable=LT02
 with source_data as (
 
     select 1 as id
