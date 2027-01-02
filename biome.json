@@ -7,10 +7,5 @@
   },
   "files": {
     "includes": ["**/*.html", "**/*.json", "**/*.jsonc"]
-  },
-  "html": {
-    "linter": {
-      "enabled": true
-    }
   }
 }

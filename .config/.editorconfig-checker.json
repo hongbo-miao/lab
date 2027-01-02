@@ -1,18 +1,4 @@
 {
-  "Debug": false,
-  "IgnoreDefaults": false,
-  "NoColor": false,
-  "SpacesAfterTabs": false,
-  "Verbose": false,
-  "Disable": {
-    "Charset": false,
-    "EndOfLine": false,
-    "Indentation": false,
-    "InsertFinalNewline": false,
-    "TrimTrailingWhitespace": false,
-    "IndentSize": false,
-    "MaxLineLength": false
-  },
   "Exclude": [
     "\\.c$",
     "\\.cpp$",
@@ -20,10 +6,8 @@
     "\\.ipynb$",
     "\\.m$",
     "\\.vi$",
-    "\\_pb2.py$",
-    "aerospace/air-defense-system/*",
-    "agent/robot-use-agent/fast-rua/src/prompts/*",
-    "ai-infrastructure/opentofu/environments/production/aws/kubernetes/files/cert-manager/manifests/*",
-    "multimodal-data-platform/data-storage/geojson/united_states.geojson"
+    "_pb2\\.py$",
+    "^aerospace/air-defense-system/",
+    "^agent/robot-use-agent/fast-rua/src/prompts/"
   ]
 }
