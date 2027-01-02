@@ -1,5 +1,5 @@
 import { finished } from 'node:stream/promises';
-import { GraphQLID, GraphQLNonNull, GraphQLObjectType, GraphQLString } from 'graphql';
+import { GraphQLNonNull, GraphQLObjectType, GraphQLString } from 'graphql';
 import GraphQLUpload from 'graphql-upload/GraphQLUpload.mjs';
 import formatUser from '../../dataSources/postgres/utils/formatUser.js';
 import updateName from '../../dataSources/postgres/utils/updateName.js';
@@ -27,13 +27,13 @@ const mutation = new GraphQLObjectType({
     updateName: {
       type: UserGraphQLType,
       args: {
-        id: { type: new GraphQLNonNull(GraphQLID) },
         firstName: { type: new GraphQLNonNull(GraphQLString) },
         lastName: { type: new GraphQLNonNull(GraphQLString) },
       },
-      resolve: async (parentValue, args) => {
-        const { id, firstName, lastName } = args;
-        return formatUser(await updateName(id, firstName, lastName));
+      resolve: async (parentValue, args, context) => {
+        const { firstName, lastName } = args;
+        const { myId } = context;
+        return formatUser(await updateName(myId, firstName, lastName));
       },
     },
     uploadFile: {
