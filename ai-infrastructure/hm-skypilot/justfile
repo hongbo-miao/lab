@@ -14,7 +14,7 @@ sky-api-sign-in:
     uv run sky api login --endpoint=https://skypilot.hongbomiao.com
 
 sky-cancel-job:
-    uv run sky jobs cancel --config active_workspace=hm-workspace 42
+    uv run sky jobs cancel --config=active_workspace=hm-workspace 42
 
 sky-check:
     uv run sky check
@@ -38,4 +38,4 @@ sky-show-gpus-price:
     uv run sky show-gpus --infra=vast --all
 
 check-skypilot-disk-usage:
-    kubectl exec --namespace=production-hm-skypilot deploy/skypilot-api-server -- df -h /root/.sky
+    kubectl exec --namespace=production-hm-skypilot deploy/skypilot-api-server -- df --human-readable /root/.sky

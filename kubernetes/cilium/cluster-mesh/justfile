@@ -45,28 +45,28 @@ install-cilium-east:
         --values=kubernetes/cilium/cilium-values-east.yaml
 
 copy-certificate-authority:
-    kubectl --context={{ WEST_CONTEXT }} --namespace=kube-system get secret cilium-ca -o yaml \
-        | kubectl --context={{ EAST_CONTEXT }} --namespace=kube-system apply -f -
+    kubectl --context={{ WEST_CONTEXT }} --namespace=kube-system get secret cilium-ca --output=yaml \
+        | kubectl --context={{ EAST_CONTEXT }} --namespace=kube-system apply --filename=-
 
 connect-cluster-mesh:
     cilium clustermesh connect --context={{ WEST_CONTEXT }} --destination-context={{ EAST_CONTEXT }}
 
 deploy-application:
-    kubectl --context={{ WEST_CONTEXT }} apply -f kubernetes/manifests/namespace.yaml
-    kubectl --context={{ EAST_CONTEXT }} apply -f kubernetes/manifests/namespace.yaml
-    kubectl --context={{ WEST_CONTEXT }} apply -f kubernetes/manifests/echo-server-west.yaml
-    kubectl --context={{ EAST_CONTEXT }} apply -f kubernetes/manifests/echo-server-east.yaml
-    kubectl --context={{ WEST_CONTEXT }} apply -f kubernetes/manifests/echo-server-global-service.yaml
-    kubectl --context={{ EAST_CONTEXT }} apply -f kubernetes/manifests/echo-server-global-service.yaml
-    kubectl --context={{ WEST_CONTEXT }} apply -f kubernetes/manifests/internal-client.yaml
+    kubectl --context={{ WEST_CONTEXT }} apply --filename=kubernetes/manifests/namespace.yaml
+    kubectl --context={{ EAST_CONTEXT }} apply --filename=kubernetes/manifests/namespace.yaml
+    kubectl --context={{ WEST_CONTEXT }} apply --filename=kubernetes/manifests/echo-server-west.yaml
+    kubectl --context={{ EAST_CONTEXT }} apply --filename=kubernetes/manifests/echo-server-east.yaml
+    kubectl --context={{ WEST_CONTEXT }} apply --filename=kubernetes/manifests/echo-server-global-service.yaml
+    kubectl --context={{ EAST_CONTEXT }} apply --filename=kubernetes/manifests/echo-server-global-service.yaml
+    kubectl --context={{ WEST_CONTEXT }} apply --filename=kubernetes/manifests/internal-client.yaml
     kubectl --context={{ WEST_CONTEXT }} --namespace={{ NAMESPACE }} rollout status deployment/echo-server
     kubectl --context={{ EAST_CONTEXT }} --namespace={{ NAMESPACE }} rollout status deployment/echo-server
     kubectl --context={{ WEST_CONTEXT }} --namespace={{ NAMESPACE }} rollout status deployment/internal-client
 
 test-global-service:
     kubectl --context={{ WEST_CONTEXT }} --namespace={{ NAMESPACE }} exec deploy/internal-client -- \
-        sh -c 'for i in $(seq 1 20); do curl -s echo-server; echo; done' \
-        | sort | uniq -c
+        sh -c 'for i in $(seq 1 20); do curl --silent echo-server; echo; done' \
+        | sort | uniq --count
 
 test-failover:
     kubectl --context={{ WEST_CONTEXT }} --namespace={{ NAMESPACE }} scale deployment/echo-server --replicas=0
@@ -75,7 +75,7 @@ test-failover:
     kubectl --context={{ WEST_CONTEXT }} --namespace={{ NAMESPACE }} scale deployment/echo-server --replicas=2
 
 apply-network-policy:
-    kubectl --context={{ EAST_CONTEXT }} apply -f kubernetes/manifests/allow-west-client-network-policy.yaml
+    kubectl --context={{ EAST_CONTEXT }} apply --filename=kubernetes/manifests/allow-west-client-network-policy.yaml
 
 install-gateway: add-traefik-helm-repository install-gateway-west install-gateway-east
 
@@ -84,7 +84,7 @@ add-traefik-helm-repository:
     helm repo update traefik
 
 install-gateway-west:
-    kubectl --context={{ WEST_CONTEXT }} apply --server-side -f https://github.com/kubernetes-sigs/gateway-api/releases/download/{{ GATEWAY_API_VERSION }}/standard-install.yaml
+    kubectl --context={{ WEST_CONTEXT }} apply --server-side --filename=https://github.com/kubernetes-sigs/gateway-api/releases/download/{{ GATEWAY_API_VERSION }}/standard-install.yaml
     helm install traefik traefik/traefik \
         --namespace=traefik \
         --create-namespace \
@@ -93,7 +93,7 @@ install-gateway-west:
     kubectl --context={{ WEST_CONTEXT }} --namespace=traefik rollout status deployment/traefik
 
 install-gateway-east:
-    kubectl --context={{ EAST_CONTEXT }} apply --server-side -f https://github.com/kubernetes-sigs/gateway-api/releases/download/{{ GATEWAY_API_VERSION }}/standard-install.yaml
+    kubectl --context={{ EAST_CONTEXT }} apply --server-side --filename=https://github.com/kubernetes-sigs/gateway-api/releases/download/{{ GATEWAY_API_VERSION }}/standard-install.yaml
     helm install traefik traefik/traefik \
         --namespace=traefik \
         --create-namespace \
@@ -102,8 +102,8 @@ install-gateway-east:
     kubectl --context={{ EAST_CONTEXT }} --namespace=traefik rollout status deployment/traefik
 
 deploy-http-route:
-    kubectl --context={{ WEST_CONTEXT }} apply -f kubernetes/manifests/echo-server-http-route.yaml
-    kubectl --context={{ EAST_CONTEXT }} apply -f kubernetes/manifests/echo-server-http-route.yaml
+    kubectl --context={{ WEST_CONTEXT }} apply --filename=kubernetes/manifests/echo-server-http-route.yaml
+    kubectl --context={{ EAST_CONTEXT }} apply --filename=kubernetes/manifests/echo-server-http-route.yaml
 
 # Stands in for a Cloudflare Load Balancer sitting in front of both clusters.
 edge-up:
@@ -120,7 +120,7 @@ edge-down:
 
 # Which cluster the edge picked, and which cluster ultimately served the request.
 test-edge:
-    for i in $(seq 1 20); do curl -s http://{{ EDGE_HOST }}:{{ EDGE_PORT }}; echo; done | sort | uniq -c
+    for i in $(seq 1 20); do curl --silent http://{{ EDGE_HOST }}:{{ EDGE_PORT }}; echo; done | sort | uniq --count
 
 # Cilium-tier failure: local pods disappear but the cluster gateway stays healthy, so the
 # edge keeps both clusters in rotation and the mesh silently serves from the remote cluster.

@@ -17,7 +17,7 @@ simulate: build
     renode renode/run-firmware.resc
 
 simulate-headless: build
-    renode --console --disable-xwt -e "include @renode/run-firmware-headless.resc" -e "emulation RunFor \"00:00:05\"" -e "quit"
+    renode --console --disable-xwt --execute "include @renode/run-firmware-headless.resc" --execute "emulation RunFor \"00:00:05\"" --execute "quit"
 
 lint-rust-clippy:
     cargo clippy

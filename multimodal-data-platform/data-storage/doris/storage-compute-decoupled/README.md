@@ -10,7 +10,7 @@ flowchart TD
 
     subgraph seed["paimon-seed · one-shot Flink session cluster"]
         datagen["datagen source<br/><i>2M rows · 500 devices</i>"]
-        seedJob["paimon-seed-submit<br/><i>sql-client.sh --file seed.sql</i>"]
+        seedJob["paimon-seed-submit<br/><i>sql-client.sh --file=seed.sql</i>"]
         datagen --> seedJob
     end
 

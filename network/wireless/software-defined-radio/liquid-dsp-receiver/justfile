@@ -20,5 +20,5 @@ build:
 dev: build
     [ -x build/redsea/build/redsea ] || { echo "redsea is not built; run: just set-up"; exit 1; }
     pixi run ./build/liquid-dsp-receiver \
-        3> >(./build/redsea/build/redsea -u -r 240000 | pixi run jq --unbuffered -rnf format-rds.jq 1>&2) \
-        | pixi run play -q -t raw -r 48000 -e signed -b 16 -c 1 -
+        3> >(./build/redsea/build/redsea --rbds --samplerate=240000 | pixi run jq --unbuffered --raw-output --null-input --from-file format-rds.jq 1>&2) \
+        | pixi run play --no-show-progress --type=raw --rate=48000 --encoding=signed-integer --bits=16 --channels=1 -

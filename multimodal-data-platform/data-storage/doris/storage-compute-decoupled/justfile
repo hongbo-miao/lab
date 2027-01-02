@@ -11,26 +11,26 @@ tilt-up:
 # fdb-kubernetes-operator names pods "<cluster>-<process-class>-<random-suffix>", not by
 # ordinal, so this has to go through a label selector rather than a fixed pod name.
 fdb-status:
-    kubectl --context=kind-doris-storage-compute-decoupled --namespace=foundationdb exec $(kubectl --context=kind-doris-storage-compute-decoupled --namespace=foundationdb get pods --selector=foundationdb.org/fdb-cluster-name=doris-fdb --output=jsonpath='{.items[0].metadata.name}') --container=foundationdb -- fdbcli --exec "status"
+    kubectl --context=kind-doris-storage-compute-decoupled --namespace=foundationdb exec $(kubectl --context=kind-doris-storage-compute-decoupled --namespace=foundationdb get pods --selector=foundationdb.org/fdb-cluster-name=doris-fdb --output=jsonpath='{.items[0].metadata.name}') --container=foundationdb -- fdbcli --exec="status"
 
 # The operator names every object "<DorisDisaggregatedCluster name>-<component>"; the CR is
 # named "doris" (kubernetes/doris/disaggregated-cluster.yaml), so FE is "doris-fe", the meta
 # service is "doris-ms", and each compute group is "doris-<uniqueId>".
 storage-vault-up:
-    kubectl --context=kind-doris-storage-compute-decoupled --namespace=doris exec --stdin statefulset/doris-fe -- mysql -h127.0.0.1 -P9030 -uroot < queries/storage-vault.sql
+    kubectl --context=kind-doris-storage-compute-decoupled --namespace=doris exec --stdin statefulset/doris-fe -- mysql --host=127.0.0.1 --port=9030 --user=root < queries/storage-vault.sql
 
 show-compute-groups:
-    kubectl --context=kind-doris-storage-compute-decoupled --namespace=doris exec --stdin statefulset/doris-fe -- mysql -h127.0.0.1 -P9030 -uroot < queries/compute-group.sql
+    kubectl --context=kind-doris-storage-compute-decoupled --namespace=doris exec --stdin statefulset/doris-fe -- mysql --host=127.0.0.1 --port=9030 --user=root < queries/compute-group.sql
 
 paimon-count:
     kubectl --context=kind-doris-storage-compute-decoupled --namespace=paimon-seed cp queries/flink-paimon-count.sql $(kubectl --context=kind-doris-storage-compute-decoupled --namespace=paimon-seed get pods --selector=component=jobmanager --output=jsonpath='{.items[0].metadata.name}'):/tmp/flink-paimon-count.sql
-    kubectl --context=kind-doris-storage-compute-decoupled --namespace=paimon-seed exec deploy/flink-jobmanager -- /opt/flink/bin/sql-client.sh --file /tmp/flink-paimon-count.sql
+    kubectl --context=kind-doris-storage-compute-decoupled --namespace=paimon-seed exec deploy/flink-jobmanager -- /opt/flink/bin/sql-client.sh --file=/tmp/flink-paimon-count.sql
 
 paimon-catalog-up:
-    kubectl --context=kind-doris-storage-compute-decoupled --namespace=doris exec --stdin statefulset/doris-fe -- mysql -h127.0.0.1 -P9030 -uroot < queries/paimon-catalog.sql
+    kubectl --context=kind-doris-storage-compute-decoupled --namespace=doris exec --stdin statefulset/doris-fe -- mysql --host=127.0.0.1 --port=9030 --user=root < queries/paimon-catalog.sql
 
 users-up:
-    kubectl --context=kind-doris-storage-compute-decoupled --namespace=doris exec --stdin statefulset/doris-fe -- mysql -h127.0.0.1 -P9030 -uroot < queries/users.sql
+    kubectl --context=kind-doris-storage-compute-decoupled --namespace=doris exec --stdin statefulset/doris-fe -- mysql --host=127.0.0.1 --port=9030 --user=root < queries/users.sql
 
 # Query path only: DDL (users, catalog, storage vault) stays on the mysql-protocol recipes above,
 # since the FE has to exist and be reachable by mysql before this client pod is even useful. The
@@ -76,4 +76,4 @@ ranger-integration-test:
     docker compose --file=ranger/docker-compose.integration-test.yaml up --build --exit-code-from=integration-test
 
 foundationdb-integration-test:
-    DORIS_META_SERVICE_IMAGE="$(yq -r '.spec.metaService.image' kubernetes/doris/disaggregated-cluster.yaml)" FOUNDATIONDB_TAG="$(yq -r '.foundatinondbImage.tag' kubernetes/foundationdb/helm-chart/values.yaml)" docker compose --file=kubernetes/foundationdb/docker-compose.integration-test.yaml up --exit-code-from=integration-test
+    DORIS_META_SERVICE_IMAGE="$(yq --unwrapScalar '.spec.metaService.image' kubernetes/doris/disaggregated-cluster.yaml)" FOUNDATIONDB_TAG="$(yq --unwrapScalar '.foundatinondbImage.tag' kubernetes/foundationdb/helm-chart/values.yaml)" docker compose --file=kubernetes/foundationdb/docker-compose.integration-test.yaml up --exit-code-from=integration-test

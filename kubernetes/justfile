@@ -184,7 +184,7 @@ kubectl-cluster-info:
     kubectl cluster-info
 
 kubectl-cluster-info-context:
-    kubectl cluster-info --context k3d-west
+    kubectl cluster-info --context=k3d-west
 
 kubectl-proxy:
     kubectl proxy
@@ -396,10 +396,10 @@ linkerd-viz-stat-wide:
     linkerd viz stat deployments --namespace=hm --output=wide
 
 linkerd-viz-stat-from-to:
-    linkerd viz stat --namespace=hm deployments/graphql-server-deployment --to deployments/grpc-server-deployment
+    linkerd viz stat --namespace=hm deployments/graphql-server-deployment --to=deployments/grpc-server-deployment
 
 linkerd-viz-stat-all-from:
-    linkerd viz stat --namespace=hm deployments --from deployments/graphql-server-deployment
+    linkerd viz stat --namespace=hm deployments --from=deployments/graphql-server-deployment
 
 linkerd-viz-edges-deployments:
     linkerd viz edges deployments --namespace=hm
@@ -417,7 +417,7 @@ linkerd-viz-routes:
     linkerd viz routes deployments/graphql-server-deployment --namespace=hm
 
 linkerd-viz-routes-wide:
-    linkerd viz routes deployments/graphql-server-deployment --namespace=hm --to deployments/grpc-server-deployment --output=wide
+    linkerd viz routes deployments/graphql-server-deployment --namespace=hm --to=deployments/grpc-server-deployment --output=wide
 
 linkerd-viz-routes-json:
     linkerd viz routes deployments/graphql-server-deployment --namespace=hm --output=json
@@ -472,7 +472,7 @@ dgraph-install-standalone:
         --publish=0.0.0.0:8080:8080 \
         --publish=0.0.0.0:9080:9080 \
         --publish=0.0.0.0:8000:8000 \
-        --volume=~/dgraph:/dgraph \
+        --volume="${HOME}/dgraph:/dgraph" \
         docker.io/dgraph/standalone
 
 dgraph-install:

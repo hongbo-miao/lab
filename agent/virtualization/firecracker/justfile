@@ -26,21 +26,21 @@ setup:
 
 # Creates the TAP device that links the guest's eth0 to this VM. Owned by this user, so Firecracker can open it without root.
 network-up:
-    sudo ip tuntap add dev tap0 mode tap user "$(id -u)"
+    sudo ip tuntap add dev tap0 mode tap user "$(id --user)"
     sudo ip address add 172.16.0.1/30 dev tap0
     sudo ip link set dev tap0 up
 
 # Run in its own terminal. Starts a VMM process that only serves the API until a microVM is configured or loaded.
 # Its stdout is the guest's serial console.
 firecracker:
-    rm -f {{ lab }}/firecracker.socket
+    rm --force {{ lab }}/firecracker.socket
     # The leading - keeps going when firecracker-stop ends it, so stty can restore the terminal it set to raw mode
     -{{ lab }}/firecracker --api-sock {{ lab }}/firecracker.socket
     stty sane
 
 # Firecracker forwards every key in its terminal, Ctrl+C included, to the guest's serial console, so stop it from another terminal
 firecracker-stop:
-    pkill -x firecracker
+    pkill --exact firecracker
 
 # Each PUT configures one part of the microVM. Nothing runs until InstanceStart.
 boot:
@@ -70,19 +70,19 @@ counter-start:
     {{ ssh }} "nohup sh -c 'i=0; while true; do i=\$((i + 1)); echo \$i > /run/counter; sleep 1; done' > /dev/null 2>&1 &"
 
 counter:
-    {{ ssh }} 'echo "counter: $(cat /run/counter), uptime: $(cut -d" " -f1 /proc/uptime) s"'
+    {{ ssh }} 'echo "counter: $(cat /run/counter), uptime: $(cut --delimiter=" " --fields=1 /proc/uptime) s"'
 
 # Memory the Firecracker process holds right now, in KiB
 rss:
-    ps -o rss= -C firecracker
+    ps --format=rss= -C firecracker
 
 # Saves the paused microVM. vmstate: vCPU registers, interrupt controller, timers, and device state. memory: guest RAM.
 # The disk is not part of a Firecracker snapshot, so it is copied alongside, matching what the guest's memory has cached.
 snapshot-create: pause
-    mkdir -p {{ snapshot }}
+    mkdir --parents {{ snapshot }}
     {{ api }} --request PUT http://localhost/snapshot/create --data '{"snapshot_type": "Full", "snapshot_path": "{{ snapshot }}/vmstate", "mem_file_path": "{{ snapshot }}/memory"}'
     cp --sparse=always {{ lab }}/rootfs.ext4 {{ snapshot }}/rootfs.ext4
-    ls -lsh {{ snapshot }}
+    ls -l --size --human-readable {{ snapshot }}
 
 # Loads the snapshot into a fresh Firecracker process. The File backend maps the memory file with mmap(MAP_PRIVATE):
 # pages load from it on first access, and guest writes go to private copy-on-write pages, so the file never changes.

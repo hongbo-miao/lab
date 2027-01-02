@@ -1,7 +1,7 @@
 aws-install:
     # https://docs.aws.amazon.com/cli/latest/userguide/getting-started-version.html
     # https://github.com/aws/aws-cli/tags
-    curl "https://awscli.amazonaws.com/AWSCLIV2-2.13.11.pkg" -o "AWSCLIV2.pkg"
+    curl "https://awscli.amazonaws.com/AWSCLIV2-2.13.11.pkg" --output "AWSCLIV2.pkg"
     sudo installer -pkg AWSCLIV2.pkg -target /
 
 aws-profile-create:

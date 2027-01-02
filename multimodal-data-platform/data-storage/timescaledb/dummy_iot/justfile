@@ -30,7 +30,7 @@ ubuntu-timescaledb-physical-restore:
     sh scripts/ubuntu/physical_restore_timescaledb.sh
 
 psql:
-    sudo -u postgres psql
+    sudo --user=postgres psql
     # Set password: \password postgres
     # List users and roles: \du
     # List databases: \l

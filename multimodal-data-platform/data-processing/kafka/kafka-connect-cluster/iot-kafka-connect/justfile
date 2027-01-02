@@ -6,7 +6,7 @@ docker-push:
     docker push ghcr.io/hongbo-miao/kafka-iot-kafka-connect:latest
 
 docker-sh:
-    docker run -it ghcr.io/hongbo-miao/kafka-iot-kafka-connect:latest sh
+    docker run --interactive --tty ghcr.io/hongbo-miao/kafka-iot-kafka-connect:latest sh
 
 # Kubernetes
 kafka-get-hm-kafka-iot-kafka-connect:

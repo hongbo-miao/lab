@@ -14,4 +14,4 @@ strings:
     strings main
 
 objdump:
-    objdump --disassemble -Mintel main
+    objdump --disassemble --disassembler-options=intel main

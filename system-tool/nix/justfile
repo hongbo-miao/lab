@@ -17,7 +17,7 @@ update-lock-file:
     nix flake update
 
 lint-nix:
-    nix fmt -- --ci --tree-root .
+    nix fmt -- --ci --tree-root=.
 
 lint-nix-fix:
     nix fmt

@@ -11,7 +11,7 @@ install-dependencies:
 download-data:
     rm -rf data
     mkdir -p data/samples data/blocks
-    curl --silent --fail --show-error --location https://sun.aei.polsl.pl/~sdeor/corpus/sao.bz2 | bunzip2 | tail -c +29 | split -b 140000 - data/blocks/
+    curl --silent --fail --show-error --location https://sun.aei.polsl.pl/~sdeor/corpus/sao.bz2 | bunzip2 | tail --bytes=+29 | split -b 140000 - data/blocks/
     mv data/blocks/*[afkpuz] data/samples/
     cat data/blocks/* > data/stars
 

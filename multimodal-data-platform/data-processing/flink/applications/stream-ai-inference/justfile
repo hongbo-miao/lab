@@ -41,7 +41,7 @@ union-read-report:
     echo "  recent write is an upsert of a key Paimon already has."
     echo
     grep --only-matching --extended-regexp 'LakeSnapshotAndFlussLogSplit\{.*' <<< "$job_log" \
-        | head -1 \
+        | head --lines=1 \
         | grep --only-matching --extended-regexp 'snapshotId=[0-9]+|startingOffset=[0-9-]+|stoppingOffset=[0-9-]+|tableId=[0-9]+' \
         | sort --unique \
         | sed 's/^/  /'

@@ -1,11 +1,11 @@
 compress-folder:
-    tar -c -z -f folder.tar.gz folder/
+    tar --create --gzip --file=folder.tar.gz folder/
 
 decompress-folder:
-    tar -x -z -f folder.tar.gz -C /tmp/
+    tar --extract --gzip --file=folder.tar.gz --directory=/tmp/
 
 compress-folder-into-parts:
-    tar -c -z -f - folder/ | split -b 1G - folder.tar.gz.part-
+    tar --create --gzip --file=- folder/ | split -b 1G - folder.tar.gz.part-
 
 decompress-folder-from-parts:
-    cat folder.tar.gz.part-* | tar -x -z -C /tmp/
+    cat folder.tar.gz.part-* | tar --extract --gzip --directory=/tmp/

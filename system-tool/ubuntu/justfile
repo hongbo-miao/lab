@@ -126,7 +126,7 @@ ls-owner-group:
 
 # https://github.com/quic-go/quic-go/wiki/UDP-Receive-Buffer-Size#non-bsd
 increase-udp-receive-buffer:
-    sysctl -w net.core.rmem_max=2500000
+    sysctl --write net.core.rmem_max=2500000
 
 # Service
 show-services-active:

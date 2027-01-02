@@ -8,7 +8,7 @@ show-status:
     cilium status --namespace={{ NAMESPACE }} --wait
 
 show-encryption-status:
-    kubectl --namespace={{ NAMESPACE }} exec -t daemonset/cilium -- cilium encrypt status
+    kubectl --namespace={{ NAMESPACE }} exec --tty daemonset/cilium -- cilium encrypt status
 
 test-connectivity:
     cilium connectivity test --namespace={{ NAMESPACE }}
