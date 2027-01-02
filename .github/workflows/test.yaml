@@ -217,6 +217,8 @@ jobs:
               - 'uv.lock'
             nix:
               - 'system-tool/nix/**'
+            opa:
+              - '**/*.rego'
             opentofu-doris-storage-compute-decoupled:
               - 'multimodal-data-platform/data-storage/doris/storage-compute-decoupled/opentofu/**'
             opentofu-production-airbyte:
@@ -1038,6 +1040,7 @@ jobs:
       matlab: ${{ steps.checks.outputs.matlab }}
       natural-language: ${{ steps.checks.outputs.natural-language }}
       nix: ${{ steps.checks.outputs.nix }}
+      opa: ${{ steps.checks.outputs.opa }}
       opentofu-doris-storage-compute-decoupled: ${{ steps.checks.outputs.opentofu-doris-storage-compute-decoupled }}
       opentofu-production-airbyte: ${{ steps.checks.outputs.opentofu-production-airbyte }}
       opentofu-production-apicurio-registry: ${{ steps.checks.outputs.opentofu-production-apicurio-registry }}
@@ -1422,6 +1425,7 @@ jobs:
       matlab: ${{ needs.detect-changes.outputs.matlab == 'true' }}
       natural-language: ${{ needs.detect-changes.outputs.natural-language == 'true' }}
       nix: ${{ needs.detect-changes.outputs.nix == 'true' }}
+      opa: ${{ needs.detect-changes.outputs.opa == 'true' }}
       opentofu: ${{ needs.detect-changes.outputs.opentofu == 'true' }}
       packer: ${{ needs.detect-changes.outputs.packer == 'true' }}
       python: ${{ needs.detect-changes.outputs.python == 'true' }}

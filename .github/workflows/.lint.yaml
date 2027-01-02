@@ -65,6 +65,9 @@ name: . Lint
       nix:
         required: true
         type: boolean
+      opa:
+        required: true
+        type: boolean
       python:
         required: true
         type: boolean
@@ -259,6 +262,8 @@ env:
   DOTENV_LINTER_VERSION: 4.0.0
   # renovate: datasource=docker depName=docker.io/nixos/nix
   NIX_VERSION: 2.36.1
+  # renovate: datasource=github-releases depName=open-policy-agent/opa extractVersion=^v(?<version>.+)$
+  OPA_VERSION: 1.13.2
   # renovate: datasource=github-releases depName=protocolbuffers/protobuf extractVersion=^v(?<version>.+)$
   PROTOC_VERSION: '34.1'
   # renovate: datasource=github-tags depName=qt/qtbase extractVersion=^v(?<version>.+)$
@@ -996,6 +1001,22 @@ jobs:
             --workdir=/workspace \
             docker.io/nixos/nix:"$NIX_VERSION" \
             nix --extra-experimental-features 'nix-command flakes' fmt -- --ci --tree-root .
+
+  lint-opa:
+    name: OPA
+    if: ${{ inputs.opa }}
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Set up OPA
+        uses: open-policy-agent/setup-opa@b2b258e089860efaadaaf71bf6e3aecb4a3eeff1 # v2.4.0
+        with:
+          version: ${{ env.OPA_VERSION }}
+      - name: Lint OPA
+        run: |
+          opa fmt --fail --list $(git ls-files '**/*.rego')
 
   lint-opentofu:
     name: OpenTofu
