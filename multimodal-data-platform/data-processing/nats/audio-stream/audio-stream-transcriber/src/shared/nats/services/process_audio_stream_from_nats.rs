@@ -1,8 +1,12 @@
+use std::collections::HashMap;
+use std::collections::hash_map::Entry;
 use std::time::Duration;
 
+use anyhow::Result;
 use async_nats::jetstream;
 use futures_util::StreamExt;
 use tracing::{error, info};
+use zuoer::SpeechOptions;
 
 use crate::audio_chunk_capnp;
 use crate::config::AppConfig;
@@ -15,6 +19,8 @@ use crate::shared::silero_vad::services::silero_vad_processor::{
 };
 use crate::shared::silero_vad::types::speech_segment::SpeechSegment;
 use crate::shared::transcription::services::transcribe_audio::transcribe_audio;
+
+const AUDIO_FORMAT: &str = "flac";
 
 struct DeserializedAudioChunk {
     audio_data: Vec<u8>,
@@ -122,6 +128,19 @@ fn spawn_transcription_task(
     });
 }
 
+fn process_stream_samples(
+    silero_vad_processors: &mut HashMap<String, SileroVadProcessor>,
+    stream_id: &str,
+    pcm_samples: &[i16],
+    speech_options: &SpeechOptions,
+) -> Result<Vec<SpeechSegment>> {
+    let silero_vad_processor = match silero_vad_processors.entry(stream_id.to_string()) {
+        Entry::Occupied(entry) => entry.into_mut(),
+        Entry::Vacant(entry) => entry.insert(SileroVadProcessor::new(speech_options.clone())?),
+    };
+    silero_vad_processor.process_samples(pcm_samples)
+}
+
 pub async fn process_audio_stream_from_nats() -> Result<(), Box<dyn std::error::Error>> {
     let config = AppConfig::get();
 
@@ -172,10 +191,8 @@ pub async fn process_audio_stream_from_nats() -> Result<(), Box<dyn std::error::
         }
     };
 
-    let mut silero_vad_processor =
-        SileroVadProcessor::new(SileroVadProcessor::build_speech_options(config))?;
-    let mut current_audio_format: String = String::new();
-    let mut last_stream_id: Option<String> = None;
+    let speech_options = SileroVadProcessor::build_speech_options(config);
+    let mut silero_vad_processors: HashMap<String, SileroVadProcessor> = HashMap::new();
 
     info!("Starting to process audio messages with Silero VAD from NATS");
 
@@ -190,7 +207,6 @@ pub async fn process_audio_stream_from_nats() -> Result<(), Box<dyn std::error::
                     .split_once('.')
                     .map_or("", |(_, rest)| rest)
                     .to_string();
-                last_stream_id = Some(stream_id.clone());
 
                 let chunk = match deserialize_audio_chunk(&payload) {
                     Ok(result) => result,
@@ -203,12 +219,10 @@ pub async fn process_audio_stream_from_nats() -> Result<(), Box<dyn std::error::
                     }
                 };
 
-                current_audio_format = chunk.audio_format.clone();
-
-                if current_audio_format != "flac" {
+                if chunk.audio_format != AUDIO_FORMAT {
                     error!(
-                        "Unsupported audio format: {}. Only flac is supported",
-                        current_audio_format
+                        "Unsupported audio format: {}. Only {AUDIO_FORMAT} is supported",
+                        chunk.audio_format
                     );
                     if let Err(error) = message.ack().await {
                         error!("Failed to acknowledge message: {error}");
@@ -250,7 +264,12 @@ pub async fn process_audio_stream_from_nats() -> Result<(), Box<dyn std::error::
                     continue;
                 }
 
-                match silero_vad_processor.process_samples(&pcm_samples) {
+                match process_stream_samples(
+                    &mut silero_vad_processors,
+                    &stream_id,
+                    &pcm_samples,
+                    &speech_options,
+                ) {
                     Ok(segments) => {
                         for segment in segments {
                             spawn_transcription_task(
@@ -260,11 +279,13 @@ pub async fn process_audio_stream_from_nats() -> Result<(), Box<dyn std::error::
                                 &stream_id,
                                 segment,
                                 SAMPLE_RATE_HZ,
-                                &current_audio_format,
+                                AUDIO_FORMAT,
                             );
                         }
                     }
-                    Err(error) => error!("Silero VAD failed to process audio: {error}"),
+                    Err(error) => error!(
+                        "Silero VAD failed to process audio (stream_id={stream_id}): {error}"
+                    ),
                 }
 
                 if let Err(error) = message.ack().await {
@@ -282,35 +303,29 @@ pub async fn process_audio_stream_from_nats() -> Result<(), Box<dyn std::error::
         }
     }
 
-    if let Some(final_segment) = silero_vad_processor.finalize() {
-        match &last_stream_id {
-            Some(stream_id) => {
-                info!(
-                    "Final Silero VAD segment (stream_id={stream_id}, start={:.2}s, end={:.2}s, {} samples)",
-                    final_segment.start_s,
-                    final_segment.end_s,
-                    final_segment.pcm_samples.len()
-                );
-                spawn_transcription_task(
-                    config,
-                    &reqwest_client,
-                    &jetstream_context,
-                    stream_id,
-                    final_segment,
-                    SAMPLE_RATE_HZ,
-                    &current_audio_format,
-                );
-            }
-            None => {
-                info!(
-                    "Skipping final Silero VAD segment, no stream_id available (start={:.2}s, end={:.2}s, {} samples)",
-                    final_segment.start_s,
-                    final_segment.end_s,
-                    final_segment.pcm_samples.len()
-                );
-            }
+    for (stream_id, mut silero_vad_processor) in silero_vad_processors {
+        if let Some(final_segment) = silero_vad_processor.finalize() {
+            info!(
+                "Final Silero VAD segment (stream_id={stream_id}, start={:.2}s, end={:.2}s, {} samples)",
+                final_segment.start_s,
+                final_segment.end_s,
+                final_segment.pcm_samples.len()
+            );
+            spawn_transcription_task(
+                config,
+                &reqwest_client,
+                &jetstream_context,
+                &stream_id,
+                final_segment,
+                SAMPLE_RATE_HZ,
+                AUDIO_FORMAT,
+            );
         }
     }
 
     Ok(())
 }
+
+#[cfg(test)]
+#[path = "process_audio_stream_from_nats_test.rs"]
+mod tests;
