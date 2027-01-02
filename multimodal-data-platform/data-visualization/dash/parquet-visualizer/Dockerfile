@@ -16,4 +16,4 @@ COPY --from=builder /venv/ /venv/
 COPY src/ ./src/
 EXPOSE 8050
 USER 65532
-CMD ["gunicorn", "--workers=4", "--threads=2", "--timeout=120", "--bind=0.0.0.0:8050", "src.main:server"]
+CMD ["gunicorn", "--pythonpath=src", "--workers=4", "--threads=2", "--timeout=120", "--bind=0.0.0.0:8050", "main:server"]
