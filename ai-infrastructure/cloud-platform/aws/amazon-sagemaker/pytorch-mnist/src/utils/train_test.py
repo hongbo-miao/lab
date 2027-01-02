@@ -46,4 +46,4 @@ class TestTrain:
             ),
         )
 
-        Net().load_state_dict(torch.load(tmp_path / "model.pth"))
+        Net().load_state_dict(torch.load(tmp_path / "model.pth", weights_only=True))
