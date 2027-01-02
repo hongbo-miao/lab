@@ -88,6 +88,7 @@ def train_q_table(
 def evaluate_policy(
     training_environment: TrainingEnvironment,
     q_table: np.ndarray,
+    max_steps: int,
 ) -> list[int]:
     """
     Evaluate the learned policy and return the trajectory.
@@ -95,18 +96,20 @@ def evaluate_policy(
     Args:
         training_environment: Environment instance.
         q_table: Learned Q-table.
+        max_steps: Step limit, as a poor policy may never reach the goal.
 
     Returns:
         List of visited states following the greedy policy.
 
     """
     state: int = training_environment.reset()
-    is_done: bool = False
     trajectory: list[int] = [state]
-    while not is_done:
+    for _ in range(max_steps):
         action: int = int(np.argmax(q_table[state]))
         next_state, _, is_done = training_environment.step(action)
         trajectory.append(next_state)
+        if is_done:
+            break
         state = next_state
     return trajectory
 
@@ -121,7 +124,7 @@ def main() -> None:
         episode_number=500,
     )
     logger.info(f"Training finished. Learned Q-table:\n{q_table}")
-    trajectory = evaluate_policy(training_environment, q_table)
+    trajectory = evaluate_policy(training_environment, q_table, max_steps=10)
     logger.info(f"Optimal trajectory: {trajectory}")
 
 
