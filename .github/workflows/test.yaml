@@ -264,6 +264,8 @@ jobs:
               - '.config/.sqruff'
               - 'pyproject.toml'
               - 'uv.lock'
+            opentofu-doris-storage-compute-decoupled:
+              - 'multimodal-data-platform/data-storage/doris/storage-compute-decoupled/opentofu/**'
             opentofu-production-airbyte:
               - 'ai-infrastructure/opentofu/environments/production/airbyte/**'
               - 'ai-infrastructure/opentofu/modules/**'
@@ -299,6 +301,9 @@ jobs:
               - 'ai-infrastructure/opentofu/modules/**'
             opentofu-production-harbor:
               - 'ai-infrastructure/opentofu/environments/production/harbor/**'
+              - 'ai-infrastructure/opentofu/modules/**'
+            opentofu-production-nats:
+              - 'ai-infrastructure/opentofu/environments/production/nats/**'
               - 'ai-infrastructure/opentofu/modules/**'
             opentofu-production-nebius-applications:
               - 'ai-infrastructure/opentofu/environments/production/nebius/applications/**'
@@ -1080,6 +1085,7 @@ jobs:
       markdown: ${{ steps.readme-checks.outputs.markdown }}
       matlab: ${{ steps.other-checks.outputs.matlab }}
       natural-language: ${{ steps.readme-checks.outputs.natural-language }}
+      opentofu-doris-storage-compute-decoupled: ${{ steps.other-checks.outputs.opentofu-doris-storage-compute-decoupled }}
       opentofu-production-airbyte: ${{ steps.other-checks.outputs.opentofu-production-airbyte }}
       opentofu-production-apicurio-registry: ${{ steps.other-checks.outputs.opentofu-production-apicurio-registry }}
       opentofu-production-argo-cd: ${{ steps.other-checks.outputs.opentofu-production-argo-cd }}
@@ -1092,6 +1098,7 @@ jobs:
       opentofu-production-grafana: ${{ steps.other-checks.outputs.opentofu-production-grafana }}
       opentofu-production-grafana-cloud: ${{ steps.other-checks.outputs.opentofu-production-grafana-cloud }}
       opentofu-production-harbor: ${{ steps.other-checks.outputs.opentofu-production-harbor }}
+      opentofu-production-nats: ${{ steps.other-checks.outputs.opentofu-production-nats }}
       opentofu-production-nebius-applications: ${{ steps.other-checks.outputs.opentofu-production-nebius-applications }}
       opentofu-production-nebius-general: ${{ steps.other-checks.outputs.opentofu-production-nebius-general }}
       opentofu-production-nebius-kubernetes: ${{ steps.other-checks.outputs.opentofu-production-nebius-kubernetes }}
@@ -1533,6 +1540,7 @@ jobs:
       # Languages
       python: ${{ needs.detect-changes.outputs.python == 'true' }}
       # OpenTofu
+      opentofu-doris-storage-compute-decoupled: ${{ needs.detect-changes.outputs.opentofu-doris-storage-compute-decoupled == 'true' }}
       opentofu-production-airbyte: ${{ needs.detect-changes.outputs.opentofu-production-airbyte == 'true' }}
       opentofu-production-apicurio-registry: ${{ needs.detect-changes.outputs.opentofu-production-apicurio-registry == 'true' }}
       opentofu-production-argo-cd: ${{ needs.detect-changes.outputs.opentofu-production-argo-cd == 'true' }}
@@ -1545,6 +1553,7 @@ jobs:
       opentofu-production-grafana: ${{ needs.detect-changes.outputs.opentofu-production-grafana == 'true' }}
       opentofu-production-grafana-cloud: ${{ needs.detect-changes.outputs.opentofu-production-grafana-cloud == 'true' }}
       opentofu-production-harbor: ${{ needs.detect-changes.outputs.opentofu-production-harbor == 'true' }}
+      opentofu-production-nats: ${{ needs.detect-changes.outputs.opentofu-production-nats == 'true' }}
       opentofu-production-nebius-applications: ${{ needs.detect-changes.outputs.opentofu-production-nebius-applications == 'true' }}
       opentofu-production-nebius-general: ${{ needs.detect-changes.outputs.opentofu-production-nebius-general == 'true' }}
       opentofu-production-nebius-kubernetes: ${{ needs.detect-changes.outputs.opentofu-production-nebius-kubernetes == 'true' }}

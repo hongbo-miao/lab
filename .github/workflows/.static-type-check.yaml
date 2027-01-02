@@ -12,6 +12,9 @@ name: . Static Type Check
       python:
         required: true
         type: boolean
+      opentofu-doris-storage-compute-decoupled:
+        required: true
+        type: boolean
       opentofu-production-airbyte:
         required: true
         type: boolean
@@ -46,6 +49,9 @@ name: . Static Type Check
         required: true
         type: boolean
       opentofu-production-harbor:
+        required: true
+        type: boolean
+      opentofu-production-nats:
         required: true
         type: boolean
       opentofu-production-nebius-applications:
@@ -378,6 +384,25 @@ jobs:
           uv run --locked uvtask static-type-check-python --project=voice-ai/voice-activity-detection/rnnoise-vad
           uv run --locked uvtask static-type-check-python --project=voice-ai/voice-activity-detection/webrtc-vad
 
+  static-type-check-opentofu-doris-storage-compute-decoupled:
+    name: OpenTofu (doris/storage-compute-decoupled)
+    if: ${{ inputs.workflow || inputs.opentofu-doris-storage-compute-decoupled }}
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Set up OpenTofu
+        uses: opentofu/setup-opentofu@a1320f892987e89d278cc92dc5adc984fb93aca4 # v2.0.2
+      - name: Initialize OpenTofu
+        working-directory: multimodal-data-platform/data-storage/doris/storage-compute-decoupled/opentofu
+        run: |
+          tofu init -backend=false
+      - name: Static type check OpenTofu
+        working-directory: multimodal-data-platform/data-storage/doris/storage-compute-decoupled/opentofu
+        run: |
+          tofu validate
+
   static-type-check-opentofu-production-airbyte:
     name: OpenTofu (production/airbyte)
     if: ${{ inputs.workflow || inputs.opentofu-production-airbyte }}
@@ -527,6 +552,25 @@ jobs:
           tofu init -backend=false
       - name: Static type check OpenTofu
         working-directory: ai-infrastructure/opentofu/environments/production/harbor
+        run: |
+          tofu validate
+
+  static-type-check-opentofu-production-nats:
+    name: OpenTofu (production/nats)
+    if: ${{ inputs.workflow || inputs.opentofu-production-nats }}
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Set up OpenTofu
+        uses: opentofu/setup-opentofu@a1320f892987e89d278cc92dc5adc984fb93aca4 # v2.0.2
+      - name: Initialize OpenTofu
+        working-directory: ai-infrastructure/opentofu/environments/production/nats
+        run: |
+          tofu init -backend=false
+      - name: Static type check OpenTofu
+        working-directory: ai-infrastructure/opentofu/environments/production/nats
         run: |
           tofu validate
 
