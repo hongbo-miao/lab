@@ -296,6 +296,8 @@ jobs:
             pull_requests=$(.github/scripts/list_opentofu_pull_requests.sh "$project")
             pull_request=$(head --lines=1 <<< "$pull_requests")
             if [[ -n $pull_request ]]; then
-              gh api --method=PUT "repos/$GITHUB_REPOSITORY/pulls/$pull_request/update-branch" --silent || echo "::warning::Could not update #$pull_request"
+              # The update-branch endpoint writes a merge message that fails the commit message lint
+              branch=$(gh api "repos/$GITHUB_REPOSITORY/pulls/$pull_request" --jq='.head.ref')
+              gh api --method=POST "repos/$GITHUB_REPOSITORY/merges" --raw-field="base=$branch" --raw-field=head=main --raw-field="commit_message=chore($project): merge main" --silent || echo "::warning::Could not update #$pull_request"
             fi
           done

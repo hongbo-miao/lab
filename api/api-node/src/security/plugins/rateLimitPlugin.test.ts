@@ -1,10 +1,9 @@
 import Fastify from 'fastify';
-import MockedRedis from 'ioredis-mock';
 import rateLimitPlugin from './rateLimitPlugin.js';
 
 describe('rateLimitPlugin', () => {
   const app = Fastify();
-  app.register(rateLimitPlugin, { redis: new MockedRedis(), max: 2 });
+  app.register(rateLimitPlugin, { valkey: null, max: 2 });
   app.register(async (instance) => {
     instance.get('/', async () => 'Hello, World!');
   });

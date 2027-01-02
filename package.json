@@ -32,6 +32,8 @@
   "devDependencies": {
     "@bazel/buildifier": "8.2.1",
     "@biomejs/biome": "2.6.12",
+    "@commitlint/cli": "21.3.0",
+    "@commitlint/config-conventional": "21.3.0",
     "@dprint/tidy": "0.2.5",
     "dclint": "3.1.0",
     "dprint": "0.67.2",

@@ -52,7 +52,7 @@ name: . Test API
 
 env:
   # renovate: datasource=github-releases depName=open-policy-agent/opa extractVersion=^v(?<version>.+)$
-  OPA_VERSION: 1.13.2
+  OPA_VERSION: 1.23.3
 
 jobs:
   api-go-config-loader-test:

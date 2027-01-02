@@ -626,6 +626,7 @@ static-type-check-python:
     uv run uvtask static-type-check-python --project=agent/robot-use-agent/fast-rua
     uv run uvtask static-type-check-python --project=agent/robot-use-agent/hm-uni-robot-agent
     uv run uvtask static-type-check-python --project=agent/robot-use-agent/real-time-robot-use
+    uv run uvtask static-type-check-python --project=agent/security/nemo-guardrails
     uv run uvtask static-type-check-python --project=ai-infrastructure/cloud-platform/aws/amazon-sagemaker/pytorch-mnist
     uv run uvtask static-type-check-python --project=ai-infrastructure/cloud-platform/aws/aws-parallelcluster/pcluster
     uv run uvtask static-type-check-python --project=ai-infrastructure/mlops/feature-store

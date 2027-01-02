@@ -178,6 +178,7 @@ jobs:
           uv run --locked uvtask static-type-check-python --project=agent/robot-use-agent/fast-rua
           uv run --locked uvtask static-type-check-python --project=agent/robot-use-agent/hm-uni-robot-agent
           uv run --locked uvtask static-type-check-python --project=agent/robot-use-agent/real-time-robot-use
+          uv run --locked uvtask static-type-check-python --project=agent/security/nemo-guardrails
           uv run --locked uvtask static-type-check-python --project=ai-infrastructure/cloud-platform/aws/amazon-sagemaker/pytorch-mnist
           uv run --locked uvtask static-type-check-python --project=ai-infrastructure/cloud-platform/aws/aws-parallelcluster/pcluster
           uv run --locked uvtask static-type-check-python --project=ai-infrastructure/mlops/feature-store
