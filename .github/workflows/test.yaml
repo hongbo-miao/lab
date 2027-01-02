@@ -944,8 +944,6 @@ jobs:
               - 'inference/speculative-decoding/specforge/**'
             speculative-decoding:
               - 'inference/speculative-decoding/transformers/**'
-            stable-diffusion:
-              - 'generative-model/stable-diffusion/**'
             streaming-computer-use:
               - 'agent/computer-use-agent/streaming-computer-use/**'
             streaming-sortformer-diarizer:
@@ -972,6 +970,8 @@ jobs:
               - 'high-performance-computing/parallel-computing/taichi/fluid-solver/**'
             temporal-api-server:
               - 'multimodal-data-platform/data-orchestration/temporal/api-server/**'
+            text-to-image:
+              - 'generative-model/text-to-image/**'
             torchaudio-squim:
               - 'voice-ai/speech-quality-assessment/torchaudio-squim/**'
             towel-folding:
@@ -1378,7 +1378,6 @@ jobs:
       spark-spark-connect: ${{ steps.other-checks.outputs.spark-spark-connect }}
       specforge: ${{ steps.other-checks.outputs.specforge }}
       speculative-decoding: ${{ steps.other-checks.outputs.speculative-decoding }}
-      stable-diffusion: ${{ steps.other-checks.outputs.stable-diffusion }}
       streaming-computer-use: ${{ steps.other-checks.outputs.streaming-computer-use }}
       streaming-sortformer-diarizer: ${{ steps.other-checks.outputs.streaming-sortformer-diarizer }}
       streamlit-live-line-chart: ${{ steps.other-checks.outputs.streamlit-live-line-chart }}
@@ -1392,6 +1391,7 @@ jobs:
       taichi-count-primes: ${{ steps.other-checks.outputs.taichi-count-primes }}
       taichi-fluid-solver: ${{ steps.other-checks.outputs.taichi-fluid-solver }}
       temporal-api-server: ${{ steps.other-checks.outputs.temporal-api-server }}
+      text-to-image: ${{ steps.other-checks.outputs.text-to-image }}
       torchaudio-squim: ${{ steps.other-checks.outputs.torchaudio-squim }}
       towel-folding: ${{ steps.other-checks.outputs.towel-folding }}
       traefik: ${{ steps.other-checks.outputs.traefik }}
@@ -2111,8 +2111,8 @@ jobs:
       qwen-vl: ${{ needs.detect-changes.outputs.qwen-vl == 'true' }}
       rocket-landing: ${{ needs.detect-changes.outputs.rocket-landing == 'true' }}
       sampling-versus-gradient: ${{ needs.detect-changes.outputs.sampling-versus-gradient == 'true' }}
-      stable-diffusion: ${{ needs.detect-changes.outputs.stable-diffusion == 'true' }}
       super-mario-bros: ${{ needs.detect-changes.outputs.super-mario-bros == 'true' }}
+      text-to-image: ${{ needs.detect-changes.outputs.text-to-image == 'true' }}
       variational-autoencoder: ${{ needs.detect-changes.outputs.variational-autoencoder == 'true' }}
 
   test-voice-ai:

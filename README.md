@@ -200,6 +200,7 @@ Some experiments go beyond what's practical in production. Take what works for y
 
 ### generative models
 
+- **FLUX 3** - Flow matching transformer for text-to-image (T2I) generation and image editing
 - **Flow Matching** - Continuous-time generative modeling technique that learns a vector field to transport a simple distribution to a complex data distribution
 - **Diffusion Model** - Continuous-time generative modeling technique that learns to reverse a multi-step noising process to reconstruct data from Gaussian noise
 - **Stable Diffusion** - Latent diffusion model (LDM) architecture designed for high-resolution text-to-image (T2I) generation by performing the diffusion process in a compressed latent space

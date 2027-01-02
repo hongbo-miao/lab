@@ -102,10 +102,10 @@ name: . Test Machine Learning
       sampling-versus-gradient:
         required: true
         type: boolean
-      stable-diffusion:
+      super-mario-bros:
         required: true
         type: boolean
-      super-mario-bros:
+      text-to-image:
         required: true
         type: boolean
       variational-autoencoder:
@@ -283,9 +283,9 @@ jobs:
           directory: generative-model/neural-ordinary-differential-equation
           flags: ${{ github.job }}
 
-  stable-diffusion-test:
-    name: Stable Diffusion | Test
-    if: ${{ inputs.workflow || inputs.stable-diffusion }}
+  text-to-image-test:
+    name: Text-to-Image | Test
+    if: ${{ inputs.workflow || inputs.text-to-image }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -299,13 +299,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: generative-model/stable-diffusion/.python-version
+          python-version-file: generative-model/text-to-image/.python-version
       - name: Install dependencies
-        working-directory: generative-model/stable-diffusion
+        working-directory: generative-model/text-to-image
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: generative-model/stable-diffusion
+        working-directory: generative-model/text-to-image
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -313,7 +313,7 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: generative-model/stable-diffusion
+          directory: generative-model/text-to-image
           flags: ${{ github.job }}
 
   variational-autoencoder-test:

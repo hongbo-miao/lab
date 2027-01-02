@@ -4,7 +4,7 @@ from pathlib import Path
 from random import SystemRandom
 
 import torch
-from diffusers import Flux2KleinPipeline
+from diffusers import Flux3DistilledModularPipeline, ModularPipeline
 
 logger = logging.getLogger(__name__)
 
@@ -21,22 +21,20 @@ class ImageGenerator:
         )
 
     @staticmethod
-    def create_pipeline(model_id: str) -> Flux2KleinPipeline:
-        pipe = Flux2KleinPipeline.from_pretrained(
-            model_id,
-            torch_dtype=torch.bfloat16,
-        )
+    def create_pipeline(model_id: str) -> Flux3DistilledModularPipeline:
+        pipe = ModularPipeline.from_pretrained(model_id)
+        pipe.load_components(dtype={"vae": torch.float32, "default": torch.bfloat16})
         return pipe.to(ImageGenerator.get_device())
 
     @staticmethod
     def generate_images(
-        pipe: Flux2KleinPipeline,
+        pipe: Flux3DistilledModularPipeline,
         prompt: str,
         output_dir: Path,
         image_number: int = 1,
         width: int = 1024,
         height: int = 1024,
-        inference_step_number: int = 4,
+        inference_step_number: int = 16,
         seed: int | None = None,
     ) -> None:
         output_dir.mkdir(parents=True, exist_ok=True)
@@ -49,18 +47,18 @@ class ImageGenerator:
         generator = torch.Generator(device).manual_seed(seed)
         try:
             # Generate images
-            result = pipe(
+            images = pipe(
                 prompt=prompt,
                 num_images_per_prompt=image_number,
                 width=width,
                 height=height,
                 num_inference_steps=inference_step_number,
-                guidance_scale=1.0,
                 generator=generator,
+                output="images",
             )
 
             # Save images
-            for idx, image in enumerate(result.images):
+            for idx, image in enumerate(images):
                 timestamp = datetime.now(tz=UTC).strftime("%Y%m%d_%H%M%S")
                 path = output_dir / f"{timestamp}_{idx}.png"
                 image.save(path)
@@ -71,7 +69,7 @@ class ImageGenerator:
 
 def main() -> None:
     pipe = ImageGenerator.create_pipeline(
-        model_id="black-forest-labs/FLUX.2-klein-4B",
+        model_id="black-forest-labs/flux-3-image-klein",
     )
 
     ImageGenerator.generate_images(
@@ -80,8 +78,8 @@ def main() -> None:
         image_number=1,
         width=1024,
         height=1024,
-        # The model is distilled to generate images in 4 steps
-        inference_step_number=4,
+        # The model is distilled to generate images in 4 to 16 steps
+        inference_step_number=16,
         seed=None,
         output_dir=Path("output"),
     )

@@ -204,7 +204,7 @@ jobs:
           uv run --locked poe static-type-check-python --project=evaluation/hm-deepeval
           uv run --locked poe static-type-check-python --project=generative-model/flow-matching
           uv run --locked poe static-type-check-python --project=generative-model/neural-ordinary-differential-equation
-          uv run --locked poe static-type-check-python --project=generative-model/stable-diffusion
+          uv run --locked poe static-type-check-python --project=generative-model/text-to-image
           uv run --locked poe static-type-check-python --project=generative-model/variational-autoencoder
           uv run --locked poe static-type-check-python --project=high-performance-computing/parallel-computing/hm-triton
           uv run --locked poe static-type-check-python --project=high-performance-computing/parallel-computing/taichi/count-primes
