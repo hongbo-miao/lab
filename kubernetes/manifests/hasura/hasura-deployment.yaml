@@ -163,7 +163,7 @@ spec:
             - name: log-volume
               mountPath: /tmp/log
         # - image: ghcr.io/hongbo-miao/traefik:latest
-        - image: docker.io/traefik:v2.10.1
+        - image: docker.io/traefik:v2.11.67
           name: traefik
           securityContext:
             runAsNonRoot: true
