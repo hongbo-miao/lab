@@ -473,7 +473,6 @@ Some experiments go beyond what's practical in production. Take what works for y
 - **ZeroMQ** - High-performance asynchronous messaging library
   - **NetMQ** - C# implementation of ZeroMQ
   - **zmq.rs** - Rust implementation of ZeroMQ
-- **RTI Connext DDS** - Data distribution service (DDS) middleware framework
 - **Dust DDS** - Data distribution service (DDS) middleware framework
 
 ### media streaming
