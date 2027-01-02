@@ -57,13 +57,13 @@ Some experiments go beyond what's practical in production. Take what works for y
 
 ### robot simulation
 
+- **MuJoCo** - Physics engine for robotics, biomechanics, and control
 - **Newton** - Warp-based GPU physics engine for robotics
 - **Genesis World** - GPU multiphysics simulator for robotics and physical AI
 - **NVIDIA Omniverse** - OpenUSD platform for physical AI and digital twins
   - **NVIDIA Isaac Sim** - Robotics simulator for robot testing and synthetic data
     - **NVIDIA Isaac Lab** - Robot learning framework for reinforcement and imitation learning
       - **NVIDIA Dex** - Framework for training dexterous robot hands and grippers
-- **MuJoCo** - Physics engine for robotics, biomechanics, and control
 
 ### vision-language-action models (VLAs)
 
