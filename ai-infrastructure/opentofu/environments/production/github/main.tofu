@@ -77,6 +77,7 @@ module "github_actions_repository_permissions" {
     "awalsh128/cache-apt-pkgs-action@*",
     "bazel-contrib/setup-bazel@*",
     "bmuschko/setup-kubeconform@*",
+    "dawidd6/action-download-artifact@*",
     "dorny/paths-filter@*",
     "golangci/golangci-lint-action@*",
     "jbergstroem/hadolint-gh-action@*",
