@@ -15,13 +15,19 @@ import (
 	"github.com/rs/zerolog/log"
 	"github.com/valkey-io/valkey-go"
 	"net/http"
+	"os"
+	"os/signal"
 	"strconv"
+	"syscall"
+	"time"
 )
 
 func main() {
 	utils.InitLogger()
 	config := utils.GetConfig()
-	utils.InitTracer()
+	shutdownTracer := utils.InitTracer()
+	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
+	defer stop()
 	log.Info().
 		Str("AppEnv", config.AppEnv).
 		Str("Port", config.Port).
@@ -72,7 +78,7 @@ func main() {
 	}
 	defer func() { _ = grpcServerConn.Close() }()
 
-	opaQuery, err := utils.NewOPAQuery(context.Background())
+	opaQuery, err := utils.NewOPAQuery(ctx)
 	if err != nil {
 		log.Fatal().Err(err).Msg("utils.NewOPAQuery")
 	}
@@ -85,7 +91,14 @@ func main() {
 		OPAClient:    resty.New().SetBaseURL("http://" + config.OPAHost + ":" + config.OPAPort),
 		OPAQuery:     opaQuery,
 	})
-	if err := http.ListenAndServe(":"+config.Port, r); err != nil {
-		log.Fatal().Err(err).Msg("http.ListenAndServe")
+	server := &http.Server{
+		Addr:              ":" + config.Port,
+		Handler:           r,
+		ReadHeaderTimeout: 10 * time.Second,
+	}
+	err = utils.RunServer(ctx, server, server.ListenAndServe)
+	shutdownTracer()
+	if err != nil {
+		log.Fatal().Err(err).Msg("utils.RunServer")
 	}
 }

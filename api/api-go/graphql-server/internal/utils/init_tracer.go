@@ -3,6 +3,7 @@ package utils
 import (
 	"context"
 	"os"
+	"time"
 
 	"github.com/rs/zerolog/log"
 	"go.opentelemetry.io/otel"
@@ -12,17 +13,26 @@ import (
 )
 
 // InitTracer reads the standard OTEL_* environment variables and does nothing without an endpoint.
-func InitTracer() {
+// The returned function sends the remaining spans.
+func InitTracer() func() {
 	if os.Getenv("OTEL_EXPORTER_OTLP_ENDPOINT") == "" {
-		return
+		return func() {}
 	}
 
 	exporter, err := otlptracehttp.New(context.Background())
 	if err != nil {
 		log.Error().Err(err).Msg("otlptracehttp.New")
-		return
+		return func() {}
 	}
 
-	otel.SetTracerProvider(trace.NewTracerProvider(trace.WithBatcher(exporter)))
+	tracerProvider := trace.NewTracerProvider(trace.WithBatcher(exporter))
+	otel.SetTracerProvider(tracerProvider)
 	otel.SetTextMapPropagator(propagation.NewCompositeTextMapPropagator(propagation.TraceContext{}, propagation.Baggage{}))
+	return func() {
+		ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
+		defer cancel()
+		if err := tracerProvider.Shutdown(ctx); err != nil {
+			log.Error().Err(err).Msg("tracerProvider.Shutdown")
+		}
+	}
 }
