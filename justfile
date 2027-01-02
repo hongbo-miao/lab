@@ -2,10 +2,6 @@
 jupyter-notebook-clean:
     uv run uvtask clean-jupyter-notebook
 
-# sqruff
-sqruff-list-dialects:
-    uv run uvtask sqruff-list-dialects
-
 # Lint
 lint-ansible:
     cd ai-infrastructure/ansible && just lint-ansible
@@ -28,8 +24,26 @@ lint-c-cpp-clang-format:
 lint-c-cpp-clang-format-fix:
     clang-format -i -style=file $(git ls-files '**/*.c' '**/*.cpp' '**/*.cu' '**/*.cuh' '**/*.h' '**/*.hpp' '**/*.ino')
 
+lint-caddy:
+    cd kubernetes/caddy && just lint-caddy
+
+lint-caddy-fix:
+    cd kubernetes/caddy && just lint-caddy-fix
+
 lint-cmake:
     uv run uvtask lint-cmake
+
+lint-csharp-csharpier:
+    cd embedded-system/hardware-in-the-loop/national-instruments/veristand/VeriStandZeroMQBridge && just lint-csharp-csharpier
+
+lint-csharp-csharpier-fix:
+    cd embedded-system/hardware-in-the-loop/national-instruments/veristand/VeriStandZeroMQBridge && just lint-csharp-csharpier-fix
+
+lint-csharp-format:
+    cd embedded-system/hardware-in-the-loop/national-instruments/veristand/VeriStandZeroMQBridge && just lint-csharp-format
+
+lint-csharp-format-fix:
+    cd embedded-system/hardware-in-the-loop/national-instruments/veristand/VeriStandZeroMQBridge && just lint-csharp-format-fix
 
 lint-css:
     pnpm run lint-css
@@ -58,29 +72,29 @@ lint-editorconfig:
 lint-github-actions:
     uv run uvtask lint-github-actions
 
-lint-go:
-    cd api/api-go/config-loader && just lint-go
-    cd api/api-go/decision-logger && just lint-go
-    cd api/api-go/graphql-server && just lint-go
-    cd api/api-go/grpc-server && just lint-go
+lint-go-golangci-lint:
+    cd api/api-go/config-loader && just lint-go-golangci-lint
+    cd api/api-go/decision-logger && just lint-go-golangci-lint
+    cd api/api-go/graphql-server && just lint-go-golangci-lint
+    cd api/api-go/grpc-server && just lint-go-golangci-lint
 
-lint-go-fix:
-    cd api/api-go/config-loader && just lint-go-fix
-    cd api/api-go/decision-logger && just lint-go-fix
-    cd api/api-go/graphql-server && just lint-go-fix
-    cd api/api-go/grpc-server && just lint-go-fix
+lint-go-golangci-lint-fix:
+    cd api/api-go/config-loader && just lint-go-golangci-lint-fix
+    cd api/api-go/decision-logger && just lint-go-golangci-lint-fix
+    cd api/api-go/graphql-server && just lint-go-golangci-lint-fix
+    cd api/api-go/grpc-server && just lint-go-golangci-lint-fix
 
-lint-go-fmt:
-    cd api/api-go/config-loader && just lint-go-fmt
-    cd api/api-go/decision-logger && just lint-go-fmt
-    cd api/api-go/graphql-server && just lint-go-fmt
-    cd api/api-go/grpc-server && just lint-go-fmt
+lint-go-gofmt:
+    cd api/api-go/config-loader && just lint-go-gofmt
+    cd api/api-go/decision-logger && just lint-go-gofmt
+    cd api/api-go/graphql-server && just lint-go-gofmt
+    cd api/api-go/grpc-server && just lint-go-gofmt
 
-lint-go-fmt-fix:
-    cd api/api-go/config-loader && just lint-go-fmt-fix
-    cd api/api-go/decision-logger && just lint-go-fmt-fix
-    cd api/api-go/graphql-server && just lint-go-fmt-fix
-    cd api/api-go/grpc-server && just lint-go-fmt-fix
+lint-go-gofmt-fix:
+    cd api/api-go/config-loader && just lint-go-gofmt-fix
+    cd api/api-go/decision-logger && just lint-go-gofmt-fix
+    cd api/api-go/graphql-server && just lint-go-gofmt-fix
+    cd api/api-go/grpc-server && just lint-go-gofmt-fix
 
 lint-graphql:
     pnpm run lint-graphql
@@ -171,6 +185,12 @@ lint-natural-language:
 
 lint-natural-language-fix:
     pnpm run lint-natural-language-fix
+
+lint-opa:
+    cd api/api-go/graphql-server && just lint-opa
+
+lint-opa-fix:
+    cd api/api-go/graphql-server && just lint-opa-fix
 
 lint-protocol-buffers:
     cd api/api-go/graphql-server && just lint-protocol-buffers
@@ -494,6 +514,15 @@ lint-yaml:
     uv run uvtask lint-yaml
 
 # Static type check
+static-type-check-caddy:
+    cd kubernetes/caddy && just static-type-check-caddy
+
+static-type-check-kotlin:
+    cd mobile/mobile-android && just static-type-check-kotlin
+
+static-type-check-opa:
+    cd api/api-go/graphql-server && just static-type-check-opa
+
 static-type-check-opentofu:
     cd ai-infrastructure/opentofu/environments/production/airbyte && just static-type-check-opentofu
     cd ai-infrastructure/opentofu/environments/production/apicurio-registry && just static-type-check-opentofu
@@ -521,6 +550,9 @@ static-type-check-opentofu:
     cd ai-infrastructure/opentofu/environments/production/trino-gateway && just static-type-check-opentofu
     cd ai-infrastructure/opentofu/environments/production/zitadel && just static-type-check-opentofu
     cd multimodal-data-platform/data-storage/doris/storage-compute-decoupled/opentofu && just static-type-check-opentofu
+
+static-type-check-packer:
+    cd ai-infrastructure/packer/nebius-ubuntu && just static-type-check-packer
 
 static-type-check-python:
     uv run uvtask static-type-check-python --project=aerospace/flightradar24
