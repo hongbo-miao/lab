@@ -12,16 +12,21 @@ CLUSTERS=("west")
 
 source kubernetes/scripts/utils/set_up_k3d.sh "${CLUSTERS[@]}"
 
+for cluster in "${CLUSTERS[@]}"; do
+  echo "# Install Gateway API on: k3d-${cluster}"
+  kubectl apply \
+    --context="k3d-${cluster}" \
+    --server-side \
+    --filename=https://github.com/kubernetes-sigs/gateway-api/releases/download/v1.7.0/standard-install.yaml
+  echo "=================================================="
+done
+
 if [ $is_debug = false ]; then
   source kubernetes/scripts/utils/install_linkerd.sh "${CLUSTERS[@]}"
 fi
 
 for cluster in "${CLUSTERS[@]}"; do
   echo "# Install Traefik on: k3d-${cluster}"
-  kubectl apply \
-    --context="k3d-${cluster}" \
-    --server-side \
-    --filename=https://github.com/kubernetes-sigs/gateway-api/releases/download/v1.7.0/standard-install.yaml
   helm upgrade \
     traefik \
     traefik \
