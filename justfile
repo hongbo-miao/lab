@@ -25,10 +25,10 @@ lint-c-cpp-cpplint:
     uv run uvtask lint-c-cpp-cpplint --repository=security/reverse-engineering/hello-cpp --extensions=cpp,hpp --recursive security/reverse-engineering/hello-cpp
 
 lint-c-cpp-clang-format:
-    clang-format --dry-run --Werror -style=file $(git ls-files '**/*.c' '**/*.cpp' '**/*.cu' '**/*.cuh' '**/*.h' '**/*.hpp' '**/*.ino')
+    clang-format --dry-run --Werror -style=file $(git ls-files '*.c' '*.cpp' '*.cu' '*.cuh' '*.h' '*.hpp' '*.ino')
 
 lint-c-cpp-clang-format-fix:
-    clang-format -i -style=file $(git ls-files '**/*.c' '**/*.cpp' '**/*.cu' '**/*.cuh' '**/*.h' '**/*.hpp' '**/*.ino')
+    clang-format -i -style=file $(git ls-files '*.c' '*.cpp' '*.cu' '*.cuh' '*.h' '*.hpp' '*.ino')
 
 lint-caddy:
     git ls-files '**/Caddyfile' | xargs -I {} caddy fmt --diff {}
@@ -209,13 +209,13 @@ lint-python-fix:
     uv run uvtask lint-python-fix
 
 lint-qml:
-    qmllint $(git ls-files '**/*.qml')
+    qmllint $(git ls-files '*.qml')
 
 lint-ruby:
-    bundle exec rubocop --config=.config/rubocop/config.yml
+    bundle exec rubocop --config=.config/rubocop/config.yml $(git ls-files '**/Vagrantfile' '*.rb' '*Gemfile')
 
 lint-ruby-fix:
-    bundle exec rubocop --config=.config/rubocop/config.yml --autocorrect-all
+    bundle exec rubocop --config=.config/rubocop/config.yml --autocorrect-all $(git ls-files '**/Vagrantfile' '*.rb' '*Gemfile')
 
 lint-rust-rustfmt:
     cd agent/agentic-physical-ai-analytics/mcp-server && just lint-rust-rustfmt
@@ -425,7 +425,7 @@ lint-scala-scalafix-fix:
     cd multimodal-data-platform/data-processing/spark/applications/ingest-from-s3-to-kafka && just lint-scala-scalafix-fix
 
 lint-shell:
-    shellcheck --rcfile=.config/shellcheckrc $(git ls-files '**/*.sh')
+    shellcheck --rcfile=.config/shellcheckrc $(git ls-files '*.sh')
 
 lint-solidity:
     pnpm run lint-solidity
@@ -472,10 +472,10 @@ lint-sql-fix:
     uv run uvtask lint-sql-fix --dialect=tsql multimodal-data-platform/data-storage/microsoft-sql-server/queries
 
 lint-opentofu:
-    tofu fmt -recursive -check
+    tofu fmt -check $(git ls-files '*.tofu' '*.tfvars')
 
 lint-opentofu-fix:
-    tofu fmt -recursive
+    tofu fmt $(git ls-files '*.tofu' '*.tfvars')
 
 lint-packer:
     cd ai-infrastructure/packer/nebius-ubuntu && just lint-packer
@@ -499,10 +499,10 @@ lint-toml-fix:
     uv run uvtask lint-toml-fix
 
 lint-verilog:
-    verible-verilog-lint $(git ls-files '**/*.v') && verible-verilog-format --verify $(git ls-files '**/*.v')
+    verible-verilog-lint $(git ls-files '*.v') && verible-verilog-format --verify $(git ls-files '*.v')
 
 lint-verilog-fix:
-    verible-verilog-lint --autofix=inplace $(git ls-files '**/*.v') && verible-verilog-format --inplace $(git ls-files '**/*.v')
+    verible-verilog-lint --autofix=inplace $(git ls-files '*.v') && verible-verilog-format --inplace $(git ls-files '*.v')
 
 lint-vhdl:
     uv run uvtask lint-vhdl

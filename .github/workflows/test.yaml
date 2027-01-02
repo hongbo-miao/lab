@@ -96,7 +96,6 @@ jobs:
               - '**/*.yaml'
               - '**/*.yml'
               - '.node-version'
-              - '.config/.textlintignore'
               - '.config/.textlintrc.json'
               - 'package.json'
               - 'pnpm-lock.yaml'
@@ -188,7 +187,6 @@ jobs:
               - '**/*.svelte'
               - '.node-version'
               - '.oxfmtrc.json'
-              - '.config/.stylelintignore'
               - '.config/stylelintrc.mjs'
               - 'package.json'
               - 'pnpm-lock.yaml'
@@ -196,7 +194,6 @@ jobs:
             docker-compose:
               - '**/docker-compose.*.yaml'
               - '**/docker-compose.yaml'
-              - '.config/dclintrc.yaml'
             dockerfile:
               - '**/Dockerfile*'
               - '.config/hadolint.yaml'
@@ -256,7 +253,6 @@ jobs:
               - '**/*.sol'
               - '.node-version'
               - '.config/.solhint.json'
-              - '.config/.solhintignore'
               - 'package.json'
               - 'pnpm-lock.yaml'
               - 'pnpm-workspace.yaml'
