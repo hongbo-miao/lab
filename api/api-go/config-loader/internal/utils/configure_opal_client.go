@@ -1,6 +1,7 @@
 package utils
 
 import (
+	"fmt"
 	"github.com/go-resty/resty/v2"
 	"github.com/rs/zerolog/log"
 )
@@ -14,6 +15,11 @@ func ConfigureOPALClient(opalClientConfig *OPALClientConfig) ([]byte, error) {
 		SetBody(opalClientConfig).
 		Post("http://" + config.OPALServerHost + ":" + config.OPALServerPort + "/data/config")
 	if err != nil {
+		log.Error().Err(err).Msg("ConfigureOPALClient")
+		return nil, err
+	}
+	if res.IsError() {
+		err := fmt.Errorf("OPAL server returned %s", res.Status())
 		log.Error().Err(err).Msg("ConfigureOPALClient")
 		return nil, err
 	}
