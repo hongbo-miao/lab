@@ -7,11 +7,11 @@ RUN apt-get update && apt-get install --yes --no-install-recommends \
     make \
     pkg-config \
     protobuf-compiler \
-    && rm -rf /var/lib/apt/lists/*
+    && rm -r -f /var/lib/apt/lists/*
 COPY schemas/ schemas/
 COPY grpc-server/Cargo.toml grpc-server/Cargo.lock grpc-server/build.rs grpc-server/
 COPY grpc-server/src/ grpc-server/src/
-RUN cargo build --locked --release --manifest-path grpc-server/Cargo.toml
+RUN cargo build --locked --release --manifest-path=grpc-server/Cargo.toml
 
 # Minimal image without shell or package manager
 FROM gcr.io/distroless/cc-debian13:nonroot AS release

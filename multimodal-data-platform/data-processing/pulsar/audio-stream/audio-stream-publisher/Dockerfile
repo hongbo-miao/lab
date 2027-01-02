@@ -4,11 +4,11 @@ RUN apt-get update && apt-get install --yes --no-install-recommends \
     libssl-dev \
     pkg-config \
     protobuf-compiler \
-    && rm -rf /var/lib/apt/lists/*
+    && rm -r -f /var/lib/apt/lists/*
 COPY schemas/ schemas/
 COPY audio-stream-publisher/Cargo.toml audio-stream-publisher/Cargo.lock audio-stream-publisher/build.rs audio-stream-publisher/
 COPY audio-stream-publisher/src/ audio-stream-publisher/src/
-RUN cargo build --locked --release --manifest-path audio-stream-publisher/Cargo.toml
+RUN cargo build --locked --release --manifest-path=audio-stream-publisher/Cargo.toml
 
 # Minimal image without shell or package manager
 FROM gcr.io/distroless/cc-debian13:nonroot AS release

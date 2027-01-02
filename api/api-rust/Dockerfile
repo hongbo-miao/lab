@@ -6,7 +6,7 @@ RUN apt-get update \
         libclang-dev \
         libopencv-dev \
         python3-dev \
-    && rm -rf /var/lib/apt/lists/*
+    && rm -r -f /var/lib/apt/lists/*
 COPY Cargo.toml Cargo.lock ./
 COPY src/ src/
 RUN cargo build --locked --release
@@ -20,7 +20,7 @@ RUN apt-get update \
         ffmpeg \
         libopencv-imgcodecs410 \
         libpython3.13 \
-    && rm -rf /var/lib/apt/lists/*
+    && rm -r -f /var/lib/apt/lists/*
 COPY --from=builder /usr/src/app/target/release/api-rust ./
 COPY .env.production /usr/src/app/.env.production
 EXPOSE 36147

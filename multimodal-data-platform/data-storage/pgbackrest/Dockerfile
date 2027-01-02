@@ -18,7 +18,7 @@ RUN apt-get update \
 # renovate: datasource=github-tags depName=pgbackrest/pgbackrest versioning=loose extractVersion=^release/(?<version>.+)$
 ARG PGBACKREST_VERSION=2.60.2
 ADD https://github.com/pgbackrest/pgbackrest/archive/release/${PGBACKREST_VERSION}.tar.gz pgbackrest.tar.gz
-RUN tar -x -z -f pgbackrest.tar.gz --strip-components=1 \
+RUN tar --extract --gzip --file=pgbackrest.tar.gz --directory=. --strip-components=1 \
     && meson setup /build \
     && ninja -C /build
 

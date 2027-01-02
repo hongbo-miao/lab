@@ -13,7 +13,7 @@ RUN --mount=type=cache,target=/usr/local/cargo/registry \
 FROM docker.io/debian:trixie-slim AS fonts
 RUN apt-get update \
     && apt-get install --yes --no-install-recommends fonts-dejavu-core \
-    && rm --recursive --force /var/lib/apt/lists/*
+    && rm -r -f /var/lib/apt/lists/*
 
 # Minimal image without shell or package manager
 FROM gcr.io/distroless/cc-debian13:nonroot
