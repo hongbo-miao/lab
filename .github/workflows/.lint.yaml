@@ -427,15 +427,24 @@ jobs:
 
   lint-commit-message:
     name: Commit Message
-    runs-on: ubuntu-26.04
+    if: ${{ github.event_name == 'pull_request' }}
+    runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Lint commit message
-        uses: wagoid/commitlint-github-action@b948419dd99f3fd78a6548d48f94e3df7f6bf3ed # v6.2.1
         with:
-          configFile: .config/commitlint.config.mjs
+          # Required to retrieve git history
+          fetch-depth: 0
+          filter: blob:none
+      - name: Set up pnpm
+        uses: pnpm/setup@731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1 # v3.2.0
+        with:
+          require-lockfile: true
+      - name: Lint commit message
+        run: |
+          # GitHub checks out a test merge of main (HEAD^1) and the pull request (HEAD^2)
+          pnpm exec commitlint --config=.config/commitlint.config.mjs --from=HEAD^1 --to=HEAD^2 --verbose
 
   lint-css:
     name: CSS
