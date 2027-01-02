@@ -26,10 +26,10 @@ async def get_answer(
                 httpx_client=httpx_client,
             ),
         )
-    except Exception as e:
+    except Exception:
         logger.exception("Error in get_answer")
         return ChatResponse(
-            answer=f"I encountered an error while processing your question: {e!s}",
+            answer="I encountered an error while processing your question. Please try again.",
             relevant_chunks=[],
             confidence_scores=[],
             source_pdf_set=set(),
