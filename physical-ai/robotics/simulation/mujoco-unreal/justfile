@@ -47,7 +47,7 @@ dev-livekit: prepare-livekit
     export LIVEKIT_KEYS="${LIVEKIT_API_KEY}: ${LIVEKIT_API_SECRET}"
     docker run --rm --name=mujoco-unreal-livekit --env=LIVEKIT_KEYS \
         --publish={{ host }}:7880:7880 --publish={{ host }}:7881:7881 --publish={{ host }}:7882:7882/udp \
-        livekit/livekit-server:{{ livekit_version }} --bind=0.0.0.0 --node-ip={{ host }} --udp-port=7882
+        docker.io/livekit/livekit-server:{{ livekit_version }} --bind=0.0.0.0 --node-ip={{ host }} --udp-port=7882
 
 dev-viewer:
     uv run --no-project --python=3.14 python -m http.server 8080 --bind={{ host }} --directory=viewer

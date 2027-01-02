@@ -11,7 +11,7 @@ timescaledb-start:
         --env=POSTGRES_DB=postgres \
         --env=POSTGRES_USER=admin \
         --env=POSTGRES_PASSWORD=passw0rd \
-        timescale/timescaledb:latest-pg15
+        docker.io/timescale/timescaledb:latest-pg15
 
 timescaledb-migrate:
     sh scripts/macos/migrate_timescaledb_iot_db.sh

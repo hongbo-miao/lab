@@ -1606,7 +1606,7 @@ jobs:
             --env=REPO="$GITHUB_REPOSITORY" \
             --env=FILE_REGEX="($applications)/" \
             --env=OUTPUT_APP_MANIFESTS=true \
-            dagandersen/argocd-diff-preview:v0.2.20
+            docker.io/dagandersen/argocd-diff-preview:v0.2.20
       - name: Set up kubeconform
         if: ${{ hashFiles('output/target/*.yaml') != '' }}
         uses: bmuschko/setup-kubeconform@e5d264ec1eafe2314e750c429a9da7639dd5a003 # v1.1.0

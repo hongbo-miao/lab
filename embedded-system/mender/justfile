@@ -55,7 +55,7 @@ build-device-image artifact="raspios-trixie-arm64-v1": fetch-rpi-os
             --disk-image input/raspios-lite-arm64.img \
             --config {{ rpi5_config }} \
             --overlay input/rootfs_overlay
-    docker run --rm --volume=mender_deploy:/d --volume="$(pwd)/deploy":/out alpine sh -c 'cp -v /d/*.img /d/*.mender /out/'
+    docker run --rm --volume=mender_deploy:/d --volume="$(pwd)/deploy":/out docker.io/alpine sh -c 'cp -v /d/*.img /d/*.mender /out/'
     ls -lh deploy/*.img deploy/*.mender
 
 flash-sd-card disk:

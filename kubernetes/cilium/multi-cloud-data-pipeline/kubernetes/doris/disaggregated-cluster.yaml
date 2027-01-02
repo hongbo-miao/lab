@@ -16,7 +16,7 @@ metadata:
   namespace: data-pipeline
 spec:
   metaService:
-    image: apache/doris:ms-4.1.3
+    image: docker.io/apache/doris:ms-4.1.3
     replicas: 1
     fdb:
       configMapNamespaceName:
@@ -34,7 +34,7 @@ spec:
   feSpec:
     replicas: 1
     electionNumber: 1
-    image: apache/doris:fe-4.1.3
+    image: docker.io/apache/doris:fe-4.1.3
     configMaps:
       - name: fe-configmap
         mountPath: /etc/doris
@@ -55,7 +55,7 @@ spec:
   computeGroups:
     - uniqueId: serving
       replicas: 1
-      image: apache/doris:be-4.1.3
+      image: docker.io/apache/doris:be-4.1.3
       requests:
         cpu: 250m
         memory: 2Gi

@@ -155,8 +155,8 @@
   roles:
     - role: github_actions_runner
       vars:
-        # renovate: datasource=docker depName=myoung34/github-runner
-        github_actions_runner_docker_image: myoung34/github-runner:2.339.1-ubuntu-noble
+        # renovate: datasource=docker depName=docker.io/myoung34/github-runner
+        github_actions_runner_docker_image: docker.io/myoung34/github-runner:2.339.1-ubuntu-noble
         github_actions_runner_repo_url: https://github.com/hongbo-miao/lab
         github_actions_runner_access_token: "{{ hostvars[inventory_hostname]['github_actions_runner_access_token'] }}"
     - role: ollama

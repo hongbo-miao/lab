@@ -473,7 +473,7 @@ dgraph-install-standalone:
         --publish=0.0.0.0:9080:9080 \
         --publish=0.0.0.0:8000:8000 \
         --volume=~/dgraph:/dgraph \
-        dgraph/standalone
+        docker.io/dgraph/standalone
 
 dgraph-install:
     kubectl apply --namespace=hm --filename=https://raw.githubusercontent.com/dgraph-io/dgraph/master/contrib/config/dgraph-single/dgraph-single.yaml

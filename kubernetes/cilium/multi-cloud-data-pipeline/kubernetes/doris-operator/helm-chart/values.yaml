@@ -2,6 +2,6 @@
 ---
 dorisOperator:
   image:
-    repository: apache/doris
+    repository: docker.io/apache/doris
     # Must match the chart version, so the controller and the chart's CRDs come from the same release.
     tag: operator-25.8.0
