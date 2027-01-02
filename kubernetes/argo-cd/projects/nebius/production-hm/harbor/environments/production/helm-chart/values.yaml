@@ -16,6 +16,8 @@ externalURL: https://harbor.hongbomiao.com
 existingSecretAdminPassword: hm-harbor-secret
 existingSecretAdminPasswordKey: HARBOR_ADMIN_PASSWORD
 core:
+  image:
+    repository: ghcr.io/goharbor/harbor-core
   replicas: 5
   nodeSelector:
     environment: production
@@ -39,6 +41,8 @@ core:
     limits:
       memory: 256Mi
 jobservice:
+  image:
+    repository: ghcr.io/goharbor/harbor-jobservice
   replicas: 5
   nodeSelector:
     environment: production
@@ -64,6 +68,8 @@ jobservice:
     limits:
       memory: 256Mi
 portal:
+  image:
+    repository: ghcr.io/goharbor/harbor-portal
   replicas: 3
   nodeSelector:
     environment: production
@@ -104,6 +110,8 @@ registry:
               component: registry
           topologyKey: kubernetes.io/hostname
   registry:
+    image:
+      repository: ghcr.io/goharbor/registry-photon
     resources:
       requests:
         cpu: 300m
@@ -111,6 +119,8 @@ registry:
       limits:
         memory: 1Gi
   controller:
+    image:
+      repository: ghcr.io/goharbor/harbor-registryctl
     resources:
       requests:
         cpu: 10m
@@ -118,6 +128,8 @@ registry:
       limits:
         memory: 256Mi
 trivy:
+  image:
+    repository: ghcr.io/goharbor/trivy-adapter-photon
   replicas: 1
   nodeSelector:
     environment: production

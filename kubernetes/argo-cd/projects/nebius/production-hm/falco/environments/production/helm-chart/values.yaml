@@ -32,6 +32,8 @@ collectors:
     enabled: true
 
 k8s-metacollector:
+  image:
+    registry: harbor.hongbomiao.com/docker-hub-proxy-cache
   nodeSelector:
     environment: production
   tolerations:

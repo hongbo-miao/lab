@@ -302,6 +302,8 @@ query_scheduler:
       memory: 128Mi
 rollout_operator:
   enabled: true
+  image:
+    registry: harbor.hongbomiao.com/docker-hub-proxy-cache
   nodeSelector:
     environment: production
   tolerations:
@@ -469,6 +471,8 @@ gateway:
     limits:
       memory: 128Mi
   nginx:
+    image:
+      registry: harbor.hongbomiao.com/docker-hub-proxy-cache
     config:
       resolver: coredns.kube-system.svc.cluster.local.
 minio:

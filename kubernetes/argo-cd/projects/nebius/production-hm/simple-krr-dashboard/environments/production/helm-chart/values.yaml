@@ -17,6 +17,9 @@ resources:
 job:
   image:
     repository: harbor.hongbomiao.com/docker-hub-proxy-cache/robustadev/krr
+  kubectlInitContainer:
+    image:
+      repository: harbor.hongbomiao.com/docker-hub-proxy-cache/alpine/kubectl
   # Every 10 minutes starting at minute 3
   schedule: "3/10 * * * *"
   krrExtraArguments: '--prometheus-headers="X-Scope-OrgID: hm"'

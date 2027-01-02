@@ -15,6 +15,8 @@ externalURL: https://harbor.hongbomiao.com
 existingSecretAdminPassword: hm-harbor-secret
 existingSecretAdminPasswordKey: HARBOR_ADMIN_PASSWORD
 core:
+  image:
+    repository: ghcr.io/goharbor/harbor-core
   replicas: 3
   resources:
     requests:
@@ -23,6 +25,8 @@ core:
     limits:
       memory: 256Mi
 jobservice:
+  image:
+    repository: ghcr.io/goharbor/harbor-jobservice
   replicas: 3
   jobLoggers:
     - stdout
@@ -33,6 +37,8 @@ jobservice:
     limits:
       memory: 256Mi
 portal:
+  image:
+    repository: ghcr.io/goharbor/harbor-portal
   replicas: 3
   resources:
     requests:
@@ -43,6 +49,8 @@ portal:
 registry:
   replicas: 3
   registry:
+    image:
+      repository: ghcr.io/goharbor/registry-photon
     resources:
       requests:
         cpu: 300m
@@ -50,6 +58,8 @@ registry:
       limits:
         memory: 1Gi
   controller:
+    image:
+      repository: ghcr.io/goharbor/harbor-registryctl
     resources:
       requests:
         cpu: 10m
@@ -57,6 +67,8 @@ registry:
       limits:
         memory: 256Mi
 trivy:
+  image:
+    repository: ghcr.io/goharbor/trivy-adapter-photon
   replicas: 1
   resources:
     requests:
@@ -67,6 +79,8 @@ trivy:
 redis:
   type: internal
   internal:
+    image:
+      repository: ghcr.io/goharbor/valkey-photon
     resources:
       requests:
         cpu: 10m
