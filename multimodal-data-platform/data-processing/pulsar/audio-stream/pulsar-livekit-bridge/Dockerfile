@@ -16,7 +16,7 @@ RUN apt-get update && apt-get install --yes --no-install-recommends \
     make \
     pkg-config \
     protobuf-compiler \
-    && rm -rf /var/lib/apt/lists/*
+    && rm -r -f /var/lib/apt/lists/*
 ENV CC=clang-21
 ENV CXX=clang++-21
 COPY schemas/ schemas/
@@ -30,7 +30,7 @@ RUN apt-get update && apt-get install --yes --no-install-recommends \
     ca-certificates \
     libglib2.0-0 \
     libopus0 \
-    && rm -rf /var/lib/apt/lists/*
+    && rm -r -f /var/lib/apt/lists/*
 COPY --from=builder /usr/src/app/pulsar-livekit-bridge/target/release/pulsar-livekit-bridge ./
 COPY pulsar-livekit-bridge/.env.development ./
 COPY pulsar-livekit-bridge/.env.production ./

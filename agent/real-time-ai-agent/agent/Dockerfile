@@ -4,7 +4,7 @@ FROM docker.io/rust:1.101.0-trixie AS builder
 # protoc has to be on the builder even though nothing needs it at runtime.
 RUN apt-get update \
     && apt-get install --yes --no-install-recommends protobuf-compiler \
-    && rm -rf /var/lib/apt/lists/*
+    && rm -r -f /var/lib/apt/lists/*
 
 WORKDIR /build
 COPY Cargo.toml Cargo.lock ./

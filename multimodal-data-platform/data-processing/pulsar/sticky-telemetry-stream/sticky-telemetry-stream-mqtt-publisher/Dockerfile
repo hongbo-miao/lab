@@ -1,6 +1,6 @@
 FROM docker.io/rust:1.101.0-slim-trixie AS builder
 WORKDIR /usr/src/app
-RUN apt-get update && apt-get install --yes --no-install-recommends libssl-dev pkg-config protobuf-compiler && rm -rf /var/lib/apt/lists/*
+RUN apt-get update && apt-get install --yes --no-install-recommends libssl-dev pkg-config protobuf-compiler && rm -r -f /var/lib/apt/lists/*
 COPY proto/ proto/
 COPY sticky-telemetry-stream-mqtt-publisher/Cargo.toml sticky-telemetry-stream-mqtt-publisher/Cargo.lock sticky-telemetry-stream-mqtt-publisher/build.rs sticky-telemetry-stream-mqtt-publisher/
 COPY sticky-telemetry-stream-mqtt-publisher/src/ sticky-telemetry-stream-mqtt-publisher/src/

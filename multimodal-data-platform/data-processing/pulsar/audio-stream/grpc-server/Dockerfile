@@ -7,7 +7,7 @@ RUN apt-get update && apt-get install --yes --no-install-recommends \
     make \
     pkg-config \
     protobuf-compiler \
-    && rm -rf /var/lib/apt/lists/*
+    && rm -r -f /var/lib/apt/lists/*
 COPY schemas/ schemas/
 COPY grpc-server/Cargo.toml grpc-server/Cargo.lock grpc-server/build.rs grpc-server/
 COPY grpc-server/src/ grpc-server/src/

@@ -5,7 +5,7 @@ ENV UV_COMPILE_BYTECODE=1 \
     UV_LINK_MODE=copy
 RUN apt-get update && \
     apt-get install --yes --no-install-recommends build-essential default-jdk-headless && \
-    rm -rf /var/lib/apt/lists/*
+    rm -r -f /var/lib/apt/lists/*
 ENV JAVA_HOME=/usr/lib/jvm/default-java
 COPY ["pyproject.toml", "uv.lock", ".python-version", "./"]
 RUN uv sync --frozen --no-dev --no-editable
@@ -13,7 +13,7 @@ RUN uv sync --frozen --no-dev --no-editable
 FROM docker.io/python:3.11.18-slim-trixie AS release
 RUN apt-get update && \
     apt-get install --yes --no-install-recommends default-jre-headless && \
-    rm -rf /var/lib/apt/lists/*
+    rm -r -f /var/lib/apt/lists/*
 WORKDIR /usr/src/app
 # PyFlink needs a named user
 RUN useradd --create-home --uid=65532 nonroot

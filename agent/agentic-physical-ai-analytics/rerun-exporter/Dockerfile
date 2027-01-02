@@ -19,7 +19,7 @@ ARG TARGETARCH
 ARG RERUN_VERSION=0.47.0
 RUN apt-get update \
     && apt-get install --yes --no-install-recommends ca-certificates curl \
-    && rm -rf /var/lib/apt/lists/*
+    && rm -r -f /var/lib/apt/lists/*
 RUN case "${TARGETARCH}" in \
         amd64) target=x86_64-unknown-linux-gnu; sha256=cbdfdab4ddb85840f9108577dfbf2cea86429667f6237fa8c45ff9b9b1b3098d ;; \
         arm64) target=aarch64-unknown-linux-gnu; sha256=b97b7e51e5882135d7f92058f809d0854ddf149a3cdc9dfee234158761342ce0 ;; \
@@ -34,7 +34,7 @@ FROM docker.io/debian:trixie-slim
 # CA certificates for DuckDB's extension download; ffmpeg to join video clips
 RUN apt-get update \
     && apt-get install --yes --no-install-recommends ca-certificates ffmpeg \
-    && rm -rf /var/lib/apt/lists/*
+    && rm -r -f /var/lib/apt/lists/*
 COPY --from=rerun-cli /usr/local/bin/rerun /usr/local/bin/rerun
 COPY --from=builder /usr/local/bin/agentic-physical-ai-analytics-rerun-exporter /usr/local/bin/agentic-physical-ai-analytics-rerun-exporter
 # Install the lance extension into the image, so starting needs no download

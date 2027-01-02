@@ -4,7 +4,7 @@ WORKDIR /usr/src/app
 ENV UV_COMPILE_BYTECODE=1 \
     UV_LINK_MODE=copy \
     UV_PROJECT_ENVIRONMENT=/venv
-RUN apt-get update && apt-get install --yes --no-install-recommends protobuf-compiler && rm -rf /var/lib/apt/lists/*
+RUN apt-get update && apt-get install --yes --no-install-recommends protobuf-compiler && rm -r -f /var/lib/apt/lists/*
 COPY proto/ proto/
 RUN mkdir generated && protoc --proto_path=proto --python_out=generated proto/telemetry_record.proto
 COPY sticky-telemetry-stream-schema/ sticky-telemetry-stream-schema/

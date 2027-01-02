@@ -10,7 +10,7 @@ RUN apt-get update \
         libsoapysdr-dev \
         pkg-config \
         protobuf-compiler \
-    && rm -rf /var/lib/apt/lists/*
+    && rm -r -f /var/lib/apt/lists/*
 
 ENV RUSTUP_HOME=/opt/rustup CARGO_HOME=/opt/cargo PATH=/opt/cargo/bin:$PATH
 # renovate: datasource=rust-version depName=rust

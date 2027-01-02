@@ -5,7 +5,7 @@ ENV UV_COMPILE_BYTECODE=1 \
     UV_LINK_MODE=copy
 RUN apt-get update && \
     apt-get install --yes --no-install-recommends build-essential default-jdk-headless && \
-    rm -rf /var/lib/apt/lists/*
+    rm -r -f /var/lib/apt/lists/*
 ENV JAVA_HOME=/usr/lib/jvm/default-java
 COPY ["pyproject.toml", "uv.lock", ".python-version", "./"]
 RUN uv sync --frozen --no-dev --no-editable
@@ -14,7 +14,7 @@ FROM docker.io/flink:1.20.6-java11 AS release
 RUN apt-get update && \
     apt-get install --yes --no-install-recommends curl python3-setuptools python3.11 && \
     update-alternatives --install /usr/bin/python3 python3 /usr/bin/python3.11 1 && \
-    rm -rf /var/lib/apt/lists/*
+    rm -r -f /var/lib/apt/lists/*
 COPY --from=builder /usr/src/app/.venv/lib/python3.11/site-packages/ /usr/local/lib/python3.11/site-packages/
 ENV PYTHONPATH=/usr/local/lib/python3.11/site-packages
 # renovate: datasource=maven depName=org.apache.flink:flink-sql-connector-pulsar
