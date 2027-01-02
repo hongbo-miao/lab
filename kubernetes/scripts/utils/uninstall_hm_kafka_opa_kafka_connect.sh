@@ -2,9 +2,7 @@
 set -e
 
 echo "# Delete secret hm-opa-db-credentials"
-kubectl delete secret generic hm-opa-db-credentials \
-  --from-file=kubernetes/manifests/hm-kafka/opa-kafka-connect/postgres-kafka-connector/opa-db-credentials.properties \
-  --namespace=hm-kafka
+kubectl delete secret hm-opa-db-credentials --namespace=hm-kafka
 echo "=================================================="
 
 echo "# Delete elasticsearch-keystore.jks"

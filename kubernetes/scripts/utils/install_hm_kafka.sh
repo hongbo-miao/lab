@@ -15,17 +15,17 @@ echo "# Install Kafka"
 # https://strimzi.io/quickstarts
 kubectl create namespace hm-kafka
 kubectl apply --filename="https://strimzi.io/install/latest?namespace=hm-kafka"
-kubectl apply --filename=kubernetes/manifests/hm-kafka/hm-kafka/kafka-persistent-single.yaml --namespace=hm-kafka
-# kubectl apply --filename=kubernetes/manifests/hm-kafka/hm-kafka/kafka-persistent.yaml --namespace=hm-kafka
+kubectl apply --namespace=hm-kafka --filename=kubernetes/manifests/hm-kafka/hm-kafka/kafka-persistent-single.yaml
+# kubectl apply --namespace=hm-kafka --filename=kubernetes/manifests/hm-kafka/hm-kafka/kafka-persistent.yaml
 
-# kubectl delete --filename=kubernetes/manifests/hm-kafka/hm-kafka/kafka-persistent.yaml --namespace=hm-kafka
-# kubectl delete --filename=kubernetes/manifests/hm-kafka/hm-kafka/kafka-persistent-single.yaml --namespace=hm-kafka
+# kubectl delete --namespace=hm-kafka --filename=kubernetes/manifests/hm-kafka/hm-kafka/kafka-persistent.yaml
+# kubectl delete --namespace=hm-kafka --filename=kubernetes/manifests/hm-kafka/hm-kafka/kafka-persistent-single.yaml
 # kubectl delete --filename="https://strimzi.io/install/latest?namespace=hm-kafka"
 # kubectl delete namespace hm-kafka
 echo "=================================================="
 
 echo "# Check Kafka"
-kubectl wait kafka/hm-kafka --for=condition=Ready --timeout=300s --namespace=hm-kafka
+kubectl wait kafka/hm-kafka --namespace=hm-kafka --for=condition=Ready --timeout=300s
 echo "=================================================="
 
 echo "# Get Kafka truststore"

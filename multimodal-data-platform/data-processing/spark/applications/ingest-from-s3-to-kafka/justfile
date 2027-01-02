@@ -54,8 +54,8 @@ java-set-version:
 # 1 - Local mode
 spark-submit-to-local:
     spark-submit \
-        --class=com.hongbomiao.IngestFromS3ToKafka \
         --master="local[*]" \
+        --class=com.hongbomiao.IngestFromS3ToKafka \
         target/out/jvm/scala-*/ingestfroms3tokafka/IngestFromS3ToKafka-assembly-1.0.jar
 
 # 2 - Run in a pod. Cluster mode (the master node will assign to worker nodes)

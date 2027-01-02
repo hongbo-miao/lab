@@ -45,7 +45,7 @@ HM_OPAL_CLIENT_TOKEN=$(curl --location --request POST "http://localhost:7002/tok
         "opal_client_id": "0bdaa0c2-43fd-4f3a-b1e0-64bde83e9774"
     }
   }' | \
-  jq '.token' --raw-output)
+  jq --raw-output '.token')
 kubectl create secret generic hm-opal-client-secret \
   --namespace=hm \
   --from-literal="opal_client_token=${HM_OPAL_CLIENT_TOKEN}" \
@@ -63,7 +63,7 @@ CONFIG_LOADER_OPAL_CLIENT_TOKEN=$(curl --location --request POST "http://localho
         "opal_client_id": "9b2ad6b8-555d-4d62-a644-2a96d0c0dbe5"
     }
   }' | \
-  jq '.token' --raw-output)
+  jq --raw-output '.token')
 kubectl create secret generic config-loader-secret \
   --namespace=hm \
   --from-literal="opal_client_token=${CONFIG_LOADER_OPAL_CLIENT_TOKEN}"

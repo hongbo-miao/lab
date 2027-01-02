@@ -53,15 +53,15 @@ echo "=================================================="
 
 echo "# Create secret hm-elasticsearch-keystore"
 kubectl create secret generic hm-elasticsearch-keystore \
-  --from-file="${KAFKACONNECT_DATA_PATH}/elasticsearch-keystore.jks" \
-  --namespace=hm-kafka
+  --namespace=hm-kafka \
+  --from-file="${KAFKACONNECT_DATA_PATH}/elasticsearch-keystore.jks"
 # kubectl delete secret hm-elasticsearch-keystore --namespace=hm-kafka
 echo "=================================================="
 
 echo "# Create secret hm-elasticsearch-credentials"
 kubectl create secret generic hm-elasticsearch-credentials \
-  --from-file=kubernetes/manifests/hm-kafka/logging-kafka-connect/hm-dummy-log-elasticsearch-sink-kafka-connector/elasticsearch-credentials.properties \
-  --namespace=hm-kafka
+  --namespace=hm-kafka \
+  --from-file=kubernetes/manifests/hm-kafka/logging-kafka-connect/hm-dummy-log-elasticsearch-sink-kafka-connector/elasticsearch-credentials.properties
 # kubectl delete secret hm-elasticsearch-credentials --namespace=hm-kafka
 echo "=================================================="
 

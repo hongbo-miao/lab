@@ -19,8 +19,8 @@ echo "=================================================="
 
 echo "# Create secret hm-iot-db-credentials"
 kubectl create secret generic hm-iot-db-credentials \
-  --from-file=kubernetes/manifests/hm-kafka/iot-kafka-connect/hm-motor-jdbc-sink-kafka-connector/iot-db-credentials.properties \
-  --namespace=hm-kafka
+  --namespace=hm-kafka \
+  --from-file=kubernetes/manifests/hm-kafka/iot-kafka-connect/hm-motor-jdbc-sink-kafka-connector/iot-db-credentials.properties
 # kubectl delete secret hm-iot-db-credentials --namespace=hm-kafka
 echo "=================================================="
 

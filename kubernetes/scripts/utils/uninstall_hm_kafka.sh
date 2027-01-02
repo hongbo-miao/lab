@@ -2,8 +2,8 @@
 set -e
 
 echo "# Uninstall Kafka"
-# kubectl delete --filename=kubernetes/manifests/hm-kafka/hm-kafka/kafka-persistent.yaml --namespace=hm-kafka
-kubectl delete --filename=kubernetes/manifests/hm-kafka/hm-kafka/kafka-persistent-single.yaml --namespace=hm-kafka
+# kubectl delete --namespace=hm-kafka --filename=kubernetes/manifests/hm-kafka/hm-kafka/kafka-persistent.yaml
+kubectl delete --namespace=hm-kafka --filename=kubernetes/manifests/hm-kafka/hm-kafka/kafka-persistent-single.yaml
 kubectl delete --filename="https://strimzi.io/install/latest?namespace=hm-kafka"
 kubectl delete namespace hm-kafka
 echo "=================================================="
