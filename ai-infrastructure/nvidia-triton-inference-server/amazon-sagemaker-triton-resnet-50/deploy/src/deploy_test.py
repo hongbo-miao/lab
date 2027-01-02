@@ -24,7 +24,9 @@ class TestDeploy:
         deploy.deploy()
 
         container = client.create_model.call_args.kwargs["PrimaryContainer"]
-        assert container["Image"].startswith("301217895009.dkr.ecr.us-west-2.")
+        assert container["Image"] == (
+            "763104351884.dkr.ecr.us-west-2.amazonaws.com/sagemaker-tritonserver:26.05-py3"
+        )
         endpoint_config = client.create_endpoint_config.call_args.kwargs
         assert (
             endpoint_config["ProductionVariants"][0]["ModelName"] == "resnet-50-model"
