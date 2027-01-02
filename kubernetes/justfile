@@ -235,9 +235,6 @@ kubectl-port-forward-timescale:
 kubectl-port-forward-influxdb:
     kubectl port-forward service/influxdb --namespace=hm-influxdb 20622:8181
 
-kubectl-port-forward-redis:
-    kubectl port-forward service/redis-headless --namespace=hm-redis 6379:6379
-
 kubectl-port-forward-trino:
     kubectl port-forward service/trino --namespace=hm-trino 26869:8080
 

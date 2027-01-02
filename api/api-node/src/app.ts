@@ -15,7 +15,7 @@ import logger from './log/utils/logger.js';
 import corsPlugin from './security/plugins/corsPlugin.js';
 import helmetPlugin from './security/plugins/helmetPlugin.js';
 import rateLimitPlugin from './security/plugins/rateLimitPlugin.js';
-import redis from './security/utils/redis.js';
+import valkey from './security/utils/valkey.js';
 import apiRoutes from './shared/routes/apiRoutes.js';
 
 const app = Fastify({
@@ -37,7 +37,7 @@ app.register(networkErrorLoggingPlugin);
 app.register(helmetPlugin);
 app.register(requestIDPlugin);
 app.register(responseTimePlugin);
-app.register(rateLimitPlugin, { redis });
+app.register(rateLimitPlugin, { valkey });
 app.register(healthRoutes);
 app.register(graphQLRoutes);
 app.register(apiRoutes, { prefix: '/api' });

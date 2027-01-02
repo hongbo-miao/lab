@@ -64,7 +64,6 @@ grafana.ini:
     ssl_mode: require
 plugins:
   - nline-plotlyjs-panel
-  - redis-datasource
   - trino-datasource
   - victoriametrics-metrics-datasource
 persistence:

@@ -1051,7 +1051,7 @@ Some experiments go beyond what's practical in production. Take what works for y
 - **DataLoader** - Batching and caching
 - **Knex.js** - SQL query builder
 - **node-postgres** - PostgreSQL client library
-- **ioredis** - Redis client
+- **iovalkey** - Valkey client
 - **@fastify/rate-limit** - Rate limiting
 - **@fastify/cors** - Cross-Origin Resource Sharing (CORS)
 - **jsonwebtoken** - JSON Web Token (JWT)

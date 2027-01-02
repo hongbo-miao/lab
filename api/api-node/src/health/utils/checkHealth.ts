@@ -1,7 +1,7 @@
 import logger from '../../log/utils/logger.js';
 import checkAPIHealth from './checkAPIHealth.js';
 import checkPostgresHealth from './checkPostgresHealth.js';
-import checkRedisHealth from './checkRedisHealth.js';
+import checkValkeyHealth from './checkValkeyHealth.js';
 
 type HealthStatus = 'ok' | 'error';
 type Health = Record<string, HealthStatus>;
@@ -10,7 +10,7 @@ const checkHealth = async (): Promise<Health> => {
   const services = [
     { name: 'api', check: checkAPIHealth },
     { name: 'postgres', check: checkPostgresHealth },
-    { name: 'redis', check: checkRedisHealth },
+    { name: 'valkey', check: checkValkeyHealth },
   ];
   const results = await Promise.allSettled(services.map((service) => service.check()));
   let health = {};
