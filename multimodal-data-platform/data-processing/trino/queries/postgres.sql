@@ -9,7 +9,7 @@ select
         cast(json_extract(sessions, '$.0.session_start_datetime') as double)
     ) as session_start_datetime
 from postgresql.public.metadata_motor
-limit 100;
+limit 100;  -- noqa: AM09
 
 select
     t.id,

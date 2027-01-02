@@ -14,8 +14,7 @@ grant usage on schema public to airbyte_user;
 grant select on all tables in schema public to airbyte_user;
 alter default privileges in schema public grant select on tables to airbyte_user;
 
-select
-    pg_create_logical_replication_slot('airbyte_public_logical_replication_slot', 'pgoutput');
+select pg_create_logical_replication_slot('airbyte_public_logical_replication_slot', 'pgoutput');
 -- List: select * from pg_replication_slots;
 -- Drop: select pg_drop_replication_slot('xxx_logical_replication_slot');
 
@@ -48,7 +47,8 @@ public._airbyte_heartbeat,
 public.my_table_1,
 public.my_table_2;
 -- List: select * from pg_publication;
--- View: select * from pg_publication_tables where pubname = 'xxx_publication' order by schemaname, tablename;
+-- View: select * from pg_publication_tables where pubname = 'xxx_publication'
+--   order by schemaname, tablename;
 -- Insert: alter publication xxx_publication add table my_schema.my_new_table;
 -- Drop: drop publication xxx_publication;
 

@@ -1,2 +1,4 @@
 [sqruff]
-exclude_rules = layout.long_lines
+rules = all
+exclude_rules = references.keywords,references.qualification,references.special_chars,structure.column_order
+max_line_length = 100

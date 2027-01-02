@@ -2,9 +2,9 @@
 
 create table cpu_metrics
 (
-    `name` String,
-    `timestamp` Datetime,
-    `value` Float32
+    name String,
+    timestamp Datetime,
+    value Float32
 )
 engine = MERGETREE
 order by (name, timestamp)
