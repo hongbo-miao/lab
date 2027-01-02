@@ -127,7 +127,7 @@ lint-java-fix:
     pnpm run lint-java-fix
 
 lint-javascript:
-    cd agent/red-teaming/hm-promptfoo && just lint-javascript
+    cd agent/security/hm-promptfoo && just lint-javascript
     cd api/api-node && just lint-javascript
     cd mobile/mobile-react-native && just lint-javascript
     cd multimodal-data-platform/data-processing/pulsar/audio-stream/audio-stream-web && just lint-javascript
@@ -138,7 +138,7 @@ lint-javascript:
     cd web/playwright && just lint-javascript
 
 lint-javascript-fix:
-    cd agent/red-teaming/hm-promptfoo && just lint-javascript-fix
+    cd agent/security/hm-promptfoo && just lint-javascript-fix
     cd api/api-node && just lint-javascript-fix
     cd mobile/mobile-react-native && just lint-javascript-fix
     cd multimodal-data-platform/data-processing/pulsar/audio-stream/audio-stream-web && just lint-javascript-fix
@@ -830,7 +830,7 @@ static-type-check-python:
     uv run uvtask static-type-check-python --project=voice-ai/voice-activity-detection/webrtc-vad
 
 static-type-check-typescript:
-    cd agent/red-teaming/hm-promptfoo && just static-type-check-typescript
+    cd agent/security/hm-promptfoo && just static-type-check-typescript
     cd api/api-node && just static-type-check-typescript
     cd mobile/mobile-react-native && just static-type-check-typescript
     cd multimodal-data-platform/data-processing/pulsar/audio-stream/audio-stream-web && just static-type-check-typescript

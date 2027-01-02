@@ -664,7 +664,7 @@ jobs:
             hm-prefect-ingest-parquet-to-iceberg:
               - 'multimodal-data-platform/data-orchestration/hm-prefect/workflows/ingest-parquet-to-iceberg/**'
             hm-promptfoo:
-              - 'agent/red-teaming/hm-promptfoo/**'
+              - 'agent/security/hm-promptfoo/**'
             hm-protobuf:
               - 'multimodal-data-platform/data-storage/hm-protobuf/**'
             hm-prowler:

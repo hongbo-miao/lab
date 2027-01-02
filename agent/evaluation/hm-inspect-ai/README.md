@@ -2,7 +2,7 @@
 
 Uses [Inspect AI](https://github.com/UKGovernmentBEIS/inspect_ai) to measure how well an AI assistant does its job, and to catch what breaks when its prompt or model changes.
 
-The assistant looks after your notes through the [Rust notes server](../../model-context-protocol). The [promptfoo example](../../red-teaming/hm-promptfoo) attacks a similar assistant and asks "is it safe?". This one asks "is it good?".
+The assistant looks after your notes through the [Rust notes server](../../model-context-protocol). The [promptfoo example](../../security/hm-promptfoo) attacks a similar assistant and asks "is it safe?". This one asks "is it good?".
 
 ## Results
 
