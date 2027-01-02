@@ -6,8 +6,6 @@ metadata:
   namespace: hm-hasura
 data:
   traefik.yaml: |
-    pilot:
-      token: 44e5b50c-cfa9-4ff7-ab74-2c90fb8ec89f
     entryPoints:
       hasura-graphql-engine-entrypoint:
         address: :16022
