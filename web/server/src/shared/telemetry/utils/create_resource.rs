@@ -1,6 +1,7 @@
 use opentelemetry::KeyValue;
 use opentelemetry_sdk::Resource;
 
+use crate::shared::telemetry::constants::git_commit::GIT_COMMIT;
 use crate::shared::telemetry::constants::service_name::SERVICE_NAME;
 
 pub fn create_resource() -> Resource {
@@ -10,7 +11,7 @@ pub fn create_resource() -> Resource {
             "service.instance.id",
             format!("{:032x}", rand::random::<u128>()),
         ));
-    if let Ok(commit) = std::env::var("RENDER_GIT_COMMIT") {
+    if let Some(commit) = GIT_COMMIT {
         resource = resource.with_attribute(KeyValue::new("service.version", commit));
     }
     resource.build()
