@@ -31,7 +31,7 @@ download-reports:
 
 # On the GPU VM in ~/nsight
 build:
-    mkdir --parents build reports
+    mkdir -p build reports
     nvcc -lineinfo -arch=native src/main.cu --output-file=build/transpose
 
 profile-systems: build

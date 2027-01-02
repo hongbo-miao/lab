@@ -1,7 +1,7 @@
 schema: '2.0'
 stages:
   prepare:
-    cmd: tar -x -f data/raw/cifar-10-python.tar.gz -C data/processed
+    cmd: tar --extract --gzip --file=data/raw/cifar-10-python.tar.gz --directory=data/processed
     deps:
     - path: data/raw/cifar-10-python.tar.gz
       hash: md5

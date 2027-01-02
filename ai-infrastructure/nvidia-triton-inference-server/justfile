@@ -5,16 +5,16 @@ MODEL_REPOSITORY := "build/server/docs/examples/model_repository"
 set-up:
     [ -d build/server ] || git clone --depth=1 --branch=r{{ TRITON_VERSION }} https://github.com/triton-inference-server/server.git build/server
     mkdir -p {{ MODEL_REPOSITORY }}/densenet_onnx/1
-    curl --silent --fail --show-error --location --output {{ MODEL_REPOSITORY }}/densenet_onnx/1/model.onnx https://huggingface.co/onnxmodelzoo/densenet-7/resolve/main/densenet-7.onnx
+    curl --silent --fail --show-error --location --proto '=https' --output {{ MODEL_REPOSITORY }}/densenet_onnx/1/model.onnx https://huggingface.co/onnxmodelzoo/densenet-7/resolve/main/densenet-7.onnx
 
 run:
     docker run \
+        --rm \
         --gpus=1 \
         --publish=0.0.0.0:8000:8000 \
         --publish=0.0.0.0:8001:8001 \
         --publish=0.0.0.0:8002:8002 \
         --volume="${PWD}/{{ MODEL_REPOSITORY }}:/models" \
-        --rm \
         nvcr.io/nvidia/tritonserver:{{ TRITON_VERSION }}-py3 \
             tritonserver \
                 --model-repository=/models \
@@ -23,7 +23,7 @@ run:
 
 query:
     docker run \
-        --network=host \
         --rm \
+        --network=host \
         nvcr.io/nvidia/tritonserver:{{ TRITON_VERSION }}-py3-sdk \
             /workspace/install/bin/image_client -m densenet_onnx -c 3 -s INCEPTION /workspace/images/mug.jpg

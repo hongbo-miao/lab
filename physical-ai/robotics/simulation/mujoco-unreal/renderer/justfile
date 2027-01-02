@@ -5,7 +5,7 @@ capnproto := justfile_directory() / "../target/capnproto"
 # Only when the schema is newer, because new files make Unreal compile again
 generate-schema:
     #!/usr/bin/env bash
-    set -euo pipefail
+    set -e -u -o pipefail
     just ../prepare-capnproto
     if [[ ../schemas/renderer.capnp -nt "{{ capnproto }}/include/schemas/renderer.capnp.h" ]]; then
         "{{ capnproto }}/bin/capnp" compile --output="{{ capnproto }}/bin/capnpc-c++:{{ capnproto }}/include" --src-prefix=.. ../schemas/renderer.capnp

@@ -14,4 +14,4 @@ test-coverage:
     uv run uvtask test-coverage
 
 download-sam-model:
-    wget https://dl.fbaipublicfiles.com/segment_anything/sam_vit_h_4b8939.pth --directory-prefix=data
+    mkdir -p data && wget --no-verbose --output-document=data/sam_vit_h_4b8939.pth https://dl.fbaipublicfiles.com/segment_anything/sam_vit_h_4b8939.pth

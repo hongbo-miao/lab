@@ -18,20 +18,20 @@ generate-xcode-workspace:
 set-up:
     mkdir -p mobile-ios/Resources/Audio
     mkdir -p mobile-ios/Resources/Models
-    curl --silent --fail --show-error --location --output mobile-ios/Resources/Audio/audio.wav https://media.githubusercontent.com/media/hongbo-miao/lab-data/refs/heads/main/mobile-ios/audio.wav
-    curl --silent --fail --show-error --location https://media.githubusercontent.com/media/hongbo-miao/lab-data/refs/heads/main/mobile-ios/ModernBERTMaskedLM.mlpackage.tar.gz | tar --extract --gzip --directory=mobile-ios/Resources/Models/
-    curl --silent --fail --show-error --location https://media.githubusercontent.com/media/hongbo-miao/lab-data/refs/heads/main/mobile-ios/ModernBERTTokenizer.tar.gz | tar --extract --gzip --directory=mobile-ios/Resources/Models/
-    curl --silent --fail --show-error --location https://media.githubusercontent.com/media/hongbo-miao/lab-data/refs/heads/main/mobile-ios/breast_cancer_catboost.mlmodelc.tar.gz | tar --extract --gzip --directory=mobile-ios/Resources/Models/
+    curl --silent --fail --show-error --location --proto '=https' --output mobile-ios/Resources/Audio/audio.wav https://media.githubusercontent.com/media/hongbo-miao/lab-data/refs/heads/main/mobile-ios/audio.wav
+    curl --silent --fail --show-error --location --proto '=https' https://media.githubusercontent.com/media/hongbo-miao/lab-data/refs/heads/main/mobile-ios/ModernBERTMaskedLM.mlpackage.tar.gz | tar --extract --gzip --file=- --directory=mobile-ios/Resources/Models/
+    curl --silent --fail --show-error --location --proto '=https' https://media.githubusercontent.com/media/hongbo-miao/lab-data/refs/heads/main/mobile-ios/ModernBERTTokenizer.tar.gz | tar --extract --gzip --file=- --directory=mobile-ios/Resources/Models/
+    curl --silent --fail --show-error --location --proto '=https' https://media.githubusercontent.com/media/hongbo-miao/lab-data/refs/heads/main/mobile-ios/breast_cancer_catboost.mlmodelc.tar.gz | tar --extract --gzip --file=- --directory=mobile-ios/Resources/Models/
     # https://huggingface.co/apple/coreml-stable-diffusion-xl-base-ios/tree/main/coreml-stable-diffusion-xl-base-ios_split_einsum_compiled
     (
-    curl --silent --fail --show-error --location https://media.githubusercontent.com/media/hongbo-miao/lab-data/refs/heads/main/mobile-ios/coreml-stable-diffusion-xl-base-ios.tar.gz.part-aa
-    curl --silent --fail --show-error --location https://media.githubusercontent.com/media/hongbo-miao/lab-data/refs/heads/main/mobile-ios/coreml-stable-diffusion-xl-base-ios.tar.gz.part-ab
-    curl --silent --fail --show-error --location https://media.githubusercontent.com/media/hongbo-miao/lab-data/refs/heads/main/mobile-ios/coreml-stable-diffusion-xl-base-ios.tar.gz.part-ac
-    ) | tar --extract --gzip --directory=mobile-ios/Resources/Models/
+    curl --silent --fail --show-error --location --proto '=https' https://media.githubusercontent.com/media/hongbo-miao/lab-data/refs/heads/main/mobile-ios/coreml-stable-diffusion-xl-base-ios.tar.gz.part-aa
+    curl --silent --fail --show-error --location --proto '=https' https://media.githubusercontent.com/media/hongbo-miao/lab-data/refs/heads/main/mobile-ios/coreml-stable-diffusion-xl-base-ios.tar.gz.part-ab
+    curl --silent --fail --show-error --location --proto '=https' https://media.githubusercontent.com/media/hongbo-miao/lab-data/refs/heads/main/mobile-ios/coreml-stable-diffusion-xl-base-ios.tar.gz.part-ac
+    ) | tar --extract --gzip --file=- --directory=mobile-ios/Resources/Models/
     # https://huggingface.co/FluidInference/speaker-diarization-coreml/tree/main/pyannote_segmentation.mlmodelc
-    curl --silent --fail --show-error --location https://media.githubusercontent.com/media/hongbo-miao/lab-data/refs/heads/main/mobile-ios/pyannote_segmentation.mlmodelc.tar.gz | tar --extract --gzip --directory=mobile-ios/Resources/Models/
+    curl --silent --fail --show-error --location --proto '=https' https://media.githubusercontent.com/media/hongbo-miao/lab-data/refs/heads/main/mobile-ios/pyannote_segmentation.mlmodelc.tar.gz | tar --extract --gzip --file=- --directory=mobile-ios/Resources/Models/
     # https://huggingface.co/FluidInference/speaker-diarization-coreml/tree/main/wespeaker_v2.mlmodelc
-    curl --silent --fail --show-error --location https://media.githubusercontent.com/media/hongbo-miao/lab-data/refs/heads/main/mobile-ios/wespeaker_v2.mlmodelc.tar.gz | tar --extract --gzip --directory=mobile-ios/Resources/Models/
+    curl --silent --fail --show-error --location --proto '=https' https://media.githubusercontent.com/media/hongbo-miao/lab-data/refs/heads/main/mobile-ios/wespeaker_v2.mlmodelc.tar.gz | tar --extract --gzip --file=- --directory=mobile-ios/Resources/Models/
 
 open-xcode-workspace:
     open mobile-ios.xcworkspace

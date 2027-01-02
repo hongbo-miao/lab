@@ -1,7 +1,7 @@
 # Host (macOS)
 find-ip-first-time:
     ping6 -c 3 -I en9 ff02::1 >/dev/null 2>&1 || true
-    ndp -an | grep en9
+    ndp -a -n | grep en9
 
 ssh-first-time:
     ssh admin@xxxx::xxxx:xxxx:xxxx:xxxx%en9

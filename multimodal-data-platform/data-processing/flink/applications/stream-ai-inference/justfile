@@ -23,7 +23,7 @@ flink-ui:
 
 union-read-report:
     #!/usr/bin/env bash
-    set -euo pipefail
+    set -e -u -o pipefail
     image=$(kubectl --context=kind-flink-stream-ai-inference --namespace=stream-ai-inference get pod --selector=app=triage-and-answer-support-ticket,component=jobmanager --output=jsonpath='{.items[0].spec.containers[0].image}')
     echo "using image ${image}"
     kubectl --context=kind-flink-stream-ai-inference --namespace=stream-ai-inference delete job union-read-report --ignore-not-found

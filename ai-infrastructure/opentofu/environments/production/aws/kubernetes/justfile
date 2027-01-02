@@ -14,4 +14,4 @@ static-type-check-opentofu:
     tofu validate
 
 download-cert-manager-custom-resource-definition:
-    curl --silent --fail --show-error --location https://github.com/cert-manager/cert-manager/releases/download/v1.15.1/cert-manager.crds.yaml > files/cert-manager/manifests/cert-manager.crds.yaml
+    curl --silent --fail --show-error --location --proto '=https' https://github.com/cert-manager/cert-manager/releases/download/v1.15.1/cert-manager.crds.yaml > files/cert-manager/manifests/cert-manager.crds.yaml

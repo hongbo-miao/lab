@@ -1,5 +1,5 @@
 nix-install:
-    curl --proto '=https' --tlsv1.2 --silent --show-error --fail --location https://nixos.org/nix/install | sh -s -- --daemon
+    curl --silent --fail --show-error --location --proto '=https' https://nixos.org/nix/install | sh -s -- --daemon
     mkdir -p ~/.config/nix
     echo "experimental-features = nix-command flakes" >> ~/.config/nix/nix.conf
 

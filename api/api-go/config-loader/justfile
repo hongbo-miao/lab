@@ -36,4 +36,4 @@ docker-push:
     docker push ghcr.io/hongbo-miao/config-loader:latest
 
 docker-run:
-    docker run --publish=0.0.0.0:26660:26660 --name=hm-config-loader --rm --env=ENVIRONMENT=production ghcr.io/hongbo-miao/config-loader
+    docker run --rm --name=hm-config-loader --publish=0.0.0.0:26660:26660 --env=ENVIRONMENT=production ghcr.io/hongbo-miao/config-loader

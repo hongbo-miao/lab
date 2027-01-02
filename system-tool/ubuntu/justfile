@@ -55,7 +55,7 @@ apt-update:
     sudo apt-get update
 
 apt-install:
-    sudo apt-get install --yes xxx
+    sudo apt-get install --yes --no-install-recommends xxx
 
 snap-install:
     sudo snap install htop
@@ -85,10 +85,10 @@ show-block-devices:
     lsblk
 
 show-disk-free:
-    df --human-readable
+    df -h
 
 show-disk-usage:
-    du --human-readable --max-depth=0 /home
+    du -s -h /home
 
 # Network
 show-network-live:

@@ -1,4 +1,4 @@
-set shell := ["bash", "-uc"]
+set shell := ["bash", "-u", "-c"]
 
 set-up:
     pixi install --locked

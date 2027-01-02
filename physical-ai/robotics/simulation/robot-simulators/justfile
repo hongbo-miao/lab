@@ -13,7 +13,7 @@ rerun-stop:
 
 dev: rerun-start
     #!/usr/bin/env bash
-    set -euo pipefail
+    set -e -u -o pipefail
     export RERUN_RECORDING_ID="robot-simulators-$(date +%Y%m%d-%H%M%S)"
     for stack in {{ stacks }}; do (cd $stack && just dev); done
     cd report && just dev

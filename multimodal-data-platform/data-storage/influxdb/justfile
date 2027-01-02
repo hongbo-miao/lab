@@ -25,7 +25,7 @@ influxdb-create-grinding-wheel-station-database:
     influxdb3 create database hm-grinding-wheel-station
 
 influxdb-write-grinding-wheel-station-data:
-    curl --fail --silent --show-error --location https://influx-testdata.s3.amazonaws.com/machine-production.csv | \
+    curl --silent --fail --show-error --location --proto '=https' https://influx-testdata.s3.amazonaws.com/machine-production.csv | \
         awk -f queries/hm-grinding-wheel-station/000001_convert_machine_production_to_line_protocol.awk | \
         influxdb3 write --database=hm-grinding-wheel-station --precision=ms
 

@@ -24,4 +24,4 @@ zip-pytorch-mnist:
 # In SageMaker Notebook instance's JupyterLab terminal
 unzip-pytorch-mnist:
     cd SageMaker && \
-    unzip pytorch-mnist.zip
+    unzip -q pytorch-mnist.zip

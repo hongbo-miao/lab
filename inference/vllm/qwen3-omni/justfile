@@ -6,8 +6,8 @@ run:
     docker run \
         --gpus=all \
         --ipc=host \
-        --volume="$HOME/.cache/huggingface:/root/.cache/huggingface" \
         --publish=0.0.0.0:8000:8000 \
+        --volume="$HOME/.cache/huggingface:/root/.cache/huggingface" \
         --entrypoint=/bin/bash \
         docker.io/vllm/vllm-openai:v0.13.0 \
             -c "pip install vllm[audio] && python3 -m vllm.entrypoints.openai.api_server \
