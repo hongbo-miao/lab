@@ -90,11 +90,6 @@ spec:
                 configMapKeyRef:
                   name: hasura-configmap
                   key: hasura_graphql_dev_mode
-            - name: HASURA_GRAPHQL_ENABLE_TELEMETRY
-              valueFrom:
-                configMapKeyRef:
-                  name: hasura-configmap
-                  key: hasura_graphql_enable_telemetry
             # - name: HASURA_GRAPHQL_MIGRATIONS_DIR
             #   valueFrom:
             #     configMapKeyRef:
@@ -105,6 +100,11 @@ spec:
             #     configMapKeyRef:
             #       name: hasura-configmap
             #       key: hasura_graphql_metadata_dir
+            - name: HASURA_GRAPHQL_ENABLE_TELEMETRY
+              valueFrom:
+                configMapKeyRef:
+                  name: hasura-configmap
+                  key: hasura_graphql_enable_telemetry
           ports:
             - name: hasura-engine
               protocol: TCP
