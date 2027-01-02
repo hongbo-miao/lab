@@ -1,7 +1,7 @@
 [project]
 name = "real-to-sim-to-real"
 version = "1.0.0"
-requires-python = "==3.13.18"
+requires-python = "==3.15.3"
 dependencies = [
   "imageio-ffmpeg==0.8.2",
   "mujoco==4.1.0",
