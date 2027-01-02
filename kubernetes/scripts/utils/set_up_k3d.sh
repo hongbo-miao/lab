@@ -5,7 +5,7 @@ CLUSTERS=("$@")
 
 echo "# Create clusters"
 for cluster in "${CLUSTERS[@]}"; do
-  k3d cluster create "${cluster}" --config="kubernetes/k3d/${cluster}-cluster-config.yaml"
+  (cd kubernetes && k3d cluster create "${cluster}" --config="k3d/${cluster}-cluster-config.yaml")
 
   # k3d cluster delete west
 
