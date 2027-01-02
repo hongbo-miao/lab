@@ -1,0 +1,32 @@
+---
+apiVersion: argoproj.io/v1alpha1
+kind: ApplicationSet
+metadata:
+  name: production-tempo-kafka
+  namespace: production-hm-argo-cd
+spec:
+  goTemplate: true
+  generators:
+    - git:
+        repoURL: git@github.com:hongbo-miao/lab.git
+        revision: main
+        files:
+          - path: kubernetes/argo-cd/projects/nebius/production-hm/tempo-kafka/environments/*/config.yaml
+  template:
+    metadata:
+      name: '{{.environment}}-tempo-kafka'
+    spec:
+      project: production-hm
+      sources:
+        - repoURL: git@github.com:hongbo-miao/lab.git
+          targetRevision: main
+          path: '{{.path.path}}/kubernetes-manifests'
+      destination:
+        namespace: '{{.environment}}-hm-tempo-kafka'
+        server: https://kubernetes.default.svc
+      syncPolicy:
+        syncOptions:
+          - CreateNamespace=true
+          - ServerSideApply=true
+        automated:
+          prune: true

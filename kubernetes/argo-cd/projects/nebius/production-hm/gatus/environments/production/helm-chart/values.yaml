@@ -305,6 +305,13 @@ config:
       conditions:
         - "[STATUS] == 200"
         - "[RESPONSE_TIME] < 5000"
+    - name: Tempo | Kafka
+      group: production
+      url: tcp://hm-tempo-kafka-kafka-bootstrap.production-hm-tempo-kafka.svc:9092
+      interval: 60s
+      conditions:
+        - "[CONNECTED] == true"
+        - "[RESPONSE_TIME] < 5000"
     - name: Traefik
       group: production
       url: http://traefik.production-hm-traefik.svc:8080/ping
