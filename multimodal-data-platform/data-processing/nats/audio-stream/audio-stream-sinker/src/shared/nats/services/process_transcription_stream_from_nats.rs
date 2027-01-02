@@ -1,5 +1,5 @@
 use std::path::Path;
-use std::time::{Duration, Instant};
+use std::time::Duration;
 
 use async_nats::jetstream;
 use futures_util::StreamExt;
@@ -50,6 +50,26 @@ fn flush_batch(
     Ok(())
 }
 
+async fn flush_and_ack_batch(
+    output_directory: &Path,
+    buffer: &mut Vec<TranscriptionRow>,
+    pending_messages: &mut Vec<jetstream::message::Message>,
+) {
+    if let Err(error) = flush_batch(output_directory, buffer) {
+        error!("Failed to flush batch to Parquet: {error}");
+        // Don't ack - messages will be redelivered by NATS
+        buffer.clear();
+        pending_messages.clear();
+        return;
+    }
+
+    for pending_message in pending_messages.drain(..) {
+        if let Err(error) = pending_message.ack().await {
+            error!("Failed to acknowledge message: {error}");
+        }
+    }
+}
+
 pub async fn process_transcription_stream_from_nats() -> Result<(), Box<dyn std::error::Error>> {
     let config = AppConfig::get();
 
@@ -63,6 +83,8 @@ pub async fn process_transcription_stream_from_nats() -> Result<(), Box<dyn std:
         config.nats_stream_name, config.subject_filter
     );
 
+    let flush_interval = Duration::from_secs(config.parquet_flush_interval_s);
+
     let stream = jetstream_context
         .get_stream(&config.nats_stream_name)
         .await?;
@@ -73,6 +95,9 @@ pub async fn process_transcription_stream_from_nats() -> Result<(), Box<dyn std:
             filter_subject: config.subject_filter.to_string(),
             deliver_policy: jetstream::consumer::DeliverPolicy::New,
             ack_policy: jetstream::consumer::AckPolicy::Explicit,
+            // Messages stay unacknowledged until their batch is written
+            ack_wait: flush_interval * 2,
+            max_ack_pending: i64::try_from(config.parquet_batch_size)?,
             ..Default::default()
         })
         .await?;
@@ -93,7 +118,7 @@ pub async fn process_transcription_stream_from_nats() -> Result<(), Box<dyn std:
     let mut buffer: Vec<TranscriptionRow> = Vec::with_capacity(config.parquet_batch_size);
     let mut pending_messages: Vec<jetstream::message::Message> =
         Vec::with_capacity(config.parquet_batch_size);
-    let mut last_flush_time = Instant::now();
+    let mut flush_timer = tokio::time::interval(flush_interval);
 
     info!(
         "Starting to sink transcriptions to Parquet at {} (batch_size={}, flush_interval={}s)",
@@ -101,74 +126,52 @@ pub async fn process_transcription_stream_from_nats() -> Result<(), Box<dyn std:
     );
 
     loop {
-        match messages.next().await {
-            Some(Ok(message)) => {
-                let payload = message.payload.to_vec();
+        tokio::select! {
+            _ = flush_timer.tick() => {
+                flush_and_ack_batch(output_directory, &mut buffer, &mut pending_messages).await;
+            }
+            next_message = messages.next() => match next_message {
+                Some(Ok(message)) => {
+                    // Copy the payload because Cap'n Proto needs 8-byte aligned memory
+                    let payload = message.payload.to_vec();
 
-                match deserialize_transcription(&payload) {
-                    Ok(row) => {
-                        info!(
-                            "Received transcription (stream_id={}, duration={:.2}s): {}",
-                            row.stream_id, row.duration_s, row.text
-                        );
-                        buffer.push(row);
-                        pending_messages.push(message);
-                    }
-                    Err(error) => {
-                        error!("Failed to deserialize Transcription message: {error}");
-                        // Ack deserialization failures immediately to avoid infinite redelivery
-                        if let Err(ack_error) = message.ack().await {
-                            error!("Failed to acknowledge message: {ack_error}");
-                        }
-                    }
-                }
-
-                let should_flush = buffer.len() >= config.parquet_batch_size
-                    || (last_flush_time.elapsed().as_secs() >= config.parquet_flush_interval_s
-                        && !buffer.is_empty());
-
-                if should_flush {
-                    match flush_batch(output_directory, &mut buffer) {
-                        Ok(()) => {
-                            for pending_message in pending_messages.drain(..) {
-                                if let Err(error) = pending_message.ack().await {
-                                    error!("Failed to acknowledge message: {error}");
-                                }
-                            }
-                            last_flush_time = Instant::now();
+                    match deserialize_transcription(&payload) {
+                        Ok(row) => {
+                            info!(
+                                "Received transcription (stream_id={}, duration={:.2}s): {}",
+                                row.stream_id, row.duration_s, row.text
+                            );
+                            buffer.push(row);
+                            pending_messages.push(message);
                         }
                         Err(error) => {
-                            error!("Failed to flush batch to Parquet: {error}");
-                            // Don't ack - messages will be redelivered by NATS
-                            buffer.clear();
-                            pending_messages.clear();
+                            error!("Failed to deserialize Transcription message: {error}");
+                            // Ack deserialization failures immediately to avoid infinite redelivery
+                            if let Err(ack_error) = message.ack().await {
+                                error!("Failed to acknowledge message: {ack_error}");
+                            }
                         }
                     }
+
+                    if buffer.len() >= config.parquet_batch_size {
+                        flush_and_ack_batch(output_directory, &mut buffer, &mut pending_messages)
+                            .await;
+                        flush_timer.reset();
+                    }
                 }
-            }
-            Some(Err(error)) => {
-                error!("Error receiving message: {error}");
-                break;
-            }
-            None => {
-                info!("Stream ended");
-                break;
+                Some(Err(error)) => {
+                    error!("Error receiving message: {error}");
+                    break;
+                }
+                None => {
+                    info!("Stream ended");
+                    break;
+                }
             }
         }
     }
 
-    match flush_batch(output_directory, &mut buffer) {
-        Ok(()) => {
-            for pending_message in pending_messages.drain(..) {
-                if let Err(error) = pending_message.ack().await {
-                    error!("Failed to acknowledge message: {error}");
-                }
-            }
-        }
-        Err(error) => {
-            error!("Failed to flush final batch to Parquet: {error}");
-        }
-    }
+    flush_and_ack_batch(output_directory, &mut buffer, &mut pending_messages).await;
 
     Ok(())
 }
