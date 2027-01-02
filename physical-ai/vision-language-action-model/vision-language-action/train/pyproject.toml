@@ -13,9 +13,9 @@ dependencies = [
 
 [dependency-groups]
 dev = [
-  "poethepoet==0.49.0",
   "pytest-cov==7.1.0",
   "pytest==9.2.0",
+  "uvtask==0.13.0",
 ]
 
 [tool.uv]
@@ -26,8 +26,8 @@ exclude-newer = "3 days"
 [tool.uv.sources]
 vision-language-action-lib = { path = "../lib" }
 
-[tool.poe.tasks]
-dev = "python src/main.py"
-test = "pytest --verbose --verbose"
-test-coverage = "pytest --cov=. --cov-report=xml"
-validate-action-predictions = { cmd = "python src/scripts/validate_action_predictions.py", env = { PYTHONPATH = "src" } }
+[tool.run-script]
+dev = "uv run python src/main.py"
+test = "uv run pytest --verbose --verbose"
+test-coverage = "uv run pytest --cov=. --cov-report=xml"
+validate-action-predictions = "PYTHONPATH=src uv run python src/scripts/validate_action_predictions.py"

@@ -9,7 +9,7 @@ dependencies = [
 [dependency-groups]
 dev = [
   "ansible-lint==26.11.1",
-  "poethepoet==0.49.0",
+  "uvtask==0.13.0",
 ]
 
 [tool.uv]
@@ -17,10 +17,10 @@ package = false
 required-version = ">=0.14.0"
 exclude-newer = "3 days"
 
-[tool.poe.tasks]
-ansible-galaxy-install = "ansible-galaxy install --role-file=requirements.yaml"
-ansible-galaxy-upgrade = "ansible-galaxy install --role-file=requirements.yaml --force"
-lint-ansible = { shell = "ansible-lint $(git ls-files '**/playbooks/**.yaml')" }
-deploy-hm-macos-group = "ansible-playbook --inventory=inventories/hm_macos_group.yaml playbooks/hm_macos_group.yaml"
-deploy-hm-ubuntu-group = "ansible-playbook --inventory=inventories/hm_ubuntu_group.yaml playbooks/hm_ubuntu_group.yaml"
-deploy-hm-windows-group = "ansible-playbook --inventory=inventories/hm_windows_group.yaml playbooks/hm_windows_group.yaml"
+[tool.run-script]
+ansible-galaxy-install = "uv run ansible-galaxy install --role-file=requirements.yaml"
+ansible-galaxy-upgrade = "uv run ansible-galaxy install --role-file=requirements.yaml --force"
+lint-ansible = "uv run ansible-lint $(git ls-files '**/playbooks/**.yaml')"
+deploy-hm-macos-group = "uv run ansible-playbook --inventory=inventories/hm_macos_group.yaml playbooks/hm_macos_group.yaml"
+deploy-hm-ubuntu-group = "uv run ansible-playbook --inventory=inventories/hm_ubuntu_group.yaml playbooks/hm_ubuntu_group.yaml"
+deploy-hm-windows-group = "uv run ansible-playbook --inventory=inventories/hm_windows_group.yaml playbooks/hm_windows_group.yaml"

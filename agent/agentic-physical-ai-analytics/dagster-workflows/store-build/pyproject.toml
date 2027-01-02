@@ -24,9 +24,9 @@ dev = [
   "dagster-webserver==1.13.35",
   "duckdb==2.0.1",
   "pillow==13.0.0",
-  "poethepoet==0.49.0",
   "pytest-cov==7.1.0",
   "pytest==9.2.0",
+  "uvtask==0.13.0",
 ]
 
 [tool.uv]
@@ -38,7 +38,7 @@ exclude-newer = "3 days"
 [tool.uv.sources]
 recording-lance = { path = "../../recording-lance", editable = true }
 
-[tool.poe.tasks]
-dev = "dagster dev --python-file src/definitions.py"
-test = "pytest --verbose --verbose"
-test-coverage = "pytest --cov=. --cov-report=xml"
+[tool.run-script]
+dev = "uv run dagster dev --python-file src/definitions.py"
+test = "uv run pytest --verbose --verbose"
+test-coverage = "uv run pytest --cov=. --cov-report=xml"

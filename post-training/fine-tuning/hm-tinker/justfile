@@ -6,10 +6,10 @@ install-dependencies:
 
 dev:
     TINKER_API_KEY=xxx \
-    uv run poe dev
+    uv run uvtask dev
 
 test:
-    uv run poe test
+    uv run uvtask test
 
 test-coverage:
-    uv run poe test-coverage
+    uv run uvtask test-coverage

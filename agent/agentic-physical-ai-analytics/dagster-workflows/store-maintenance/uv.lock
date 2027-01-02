@@ -25,9 +25,9 @@ dependencies = [
 [package.dev-dependencies]
 dev = [
     { name = "dagster-webserver" },
-    { name = "poethepoet" },
     { name = "pytest" },
     { name = "pytest-cov" },
+    { name = "uvtask" },
 ]
 
 [package.metadata]
@@ -42,9 +42,9 @@ requires-dist = [
 [package.metadata.requires-dev]
 dev = [
     { name = "dagster-webserver", specifier = "==1.13.35" },
-    { name = "poethepoet", specifier = "==0.49.0" },
     { name = "pytest", specifier = "==9.2.0" },
     { name = "pytest-cov", specifier = "==7.1.0" },
+    { name = "uvtask", specifier = "==0.13.0" },
 ]
 
 [[package]]
@@ -1010,18 +1010,6 @@ wheels = [
 ]
 
 [[package]]
-name = "poethepoet"
-version = "0.49.0"
-source = { registry = "https://pypi.org/simple" }
-dependencies = [
-    { name = "pyyaml" },
-]
-sdist = { url = "https://files.pythonhosted.org/packages/4e/7e/160d391368d359f7dd6dd647575499c395687beb4a6b2ebfbfbf8a20b817/poethepoet-0.49.0.tar.gz", hash = "sha256:256b72c057b5f60341bbe09498212939e558341fac4ab59d0ce478aca04f0d2a", size = 157750, upload-time = "2026-10-15T06:08:57.094Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/a1/f5/a2404b9cb3c299cd148533d07e1a378b60aa4ae640c69fb522596ca157ae/poethepoet-0.49.0-py3-none-any.whl", hash = "sha256:97b456f3c52c9af75d4bc504e0f5cfee44545a84f446ba645a0a8f6a0131422f", size = 195985, upload-time = "2026-10-15T06:08:55.332Z" },
-]
-
-[[package]]
 name = "propcache"
 version = "0.5.4"
 source = { registry = "https://pypi.org/simple" }
@@ -1622,6 +1610,15 @@ wheels = [
     { url = "https://files.pythonhosted.org/packages/56/9a/84042ba1da4cf9eb43c02e905eb814be9c6cbb35bf1f581b1cad363c52ee/uvloop-0.24.0-cp315-cp315t-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:021c94e41ec70a78f3d4f473e537291d01e2908fe1f73bd2c242d7bc0c469bf2", size = 4673979, upload-time = "2026-12-08T21:15:05.776Z" },
     { url = "https://files.pythonhosted.org/packages/f4/93/a0a3bb796c8252814e3f88d035b7ffead38c42cd05b7d9a1f4105f2d0b38/uvloop-0.24.0-cp315-cp315t-musllinux_1_2_aarch64.whl", hash = "sha256:4008b001772102029cba6279f94318c4bd749ec45c231addff3d9ae081aa8384", size = 4430330, upload-time = "2026-12-08T21:15:07.184Z" },
     { url = "https://files.pythonhosted.org/packages/dc/8f/07da1a09ffd2c329ea79a1e97200b332fc35383d93f82dd9d115085751e0/uvloop-0.24.0-cp315-cp315t-musllinux_1_2_x86_64.whl", hash = "sha256:08253e5d14f28c275a5ab8c20a7ff4e2f523714dc67cda8dba8152fcb5260a73", size = 4475348, upload-time = "2026-12-08T21:15:09.319Z" },
+]
+
+[[package]]
+name = "uvtask"
+version = "0.13.0"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/70/65/7af9bcec542f05e307d386136b3a9316fba93440af3f75256871ec2874df/uvtask-0.13.0.tar.gz", hash = "sha256:06ee12364faa38bec3e099a488a9a0c65cf09fc84cd5a424fd52291e69103390", size = 19359, upload-time = "2026-08-03T14:53:52.671Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/3d/ee/5ad6597ab5b85930a5d2a45c3966a23a00ac992231fec55a4b6b3c2eadd1/uvtask-0.13.0-py3-none-any.whl", hash = "sha256:503b18b59dce851b59a9c57ebbafdf0328df2e446b06280efb6fb6761eec2196", size = 21967, upload-time = "2026-08-03T14:53:51.35Z" },
 ]
 
 [[package]]

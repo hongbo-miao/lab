@@ -11,12 +11,12 @@ dev = [
   "malt==0.4.0",
   "nb-clean==6.0.0",
   "pip==26.3.1",
-  "poethepoet==0.49.0",
   "ruff==0.17.8",
   "rust-just==1.60.0",
   "sqruff==0.44.0",
   "tombi==1.12.10",
   "ty==1.5.0",
+  "uvtask==0.13.0",
   "vsg==3.36.0",
   "yamllint==1.38.0",
   "zizmor==1.33.1",
@@ -28,31 +28,29 @@ required-version = ">=0.14.0"
 exclude-newer = "3 days"
 environments = ["platform_system != 'Windows'"]
 
-[tool.poe.tasks]
-clean-jupyter-notebook = { shell = "nb-clean clean $(git ls-files '**/*.ipynb')" }
-sqruff-list-dialects = "sqruff dialects"
-lint-c-cpp-cpplint = "cpplint"
-lint-cmake = { shell = "cmakelint --config=.config/cmakelintrc $(git ls-files '**/CMakeLists.txt')" }
-lint-editorconfig = "ec -config=.config/.editorconfig-checker.json"
-lint-github-actions = "zizmor --offline --config=.config/zizmor.yaml .github/workflows"
-lint-justfile = { shell = "git ls-files '**/justfile' justfile | xargs --verbose -I {} just --fmt --check --unstable --justfile={}" }
-lint-justfile-fix = { shell = "git ls-files '**/justfile' justfile | xargs --verbose -I {} just --fmt --unstable --justfile={}" }
-lint-matlab = { shell = "malt --config=.config/.malt.toml $(git ls-files '**/*.m')" }
-lint-matlab-fix = { shell = "malt --config=.config/.malt.toml --fix $(git ls-files '**/*.m')" }
-lint-python = { shell = "ruff check --config=.config/ruff.toml && ruff format --config=.config/ruff.toml --check" }
-lint-python-fix = { shell = "ruff check --config=.config/ruff.toml --fix --unsafe-fixes && ruff format --config=.config/ruff.toml" }
-lint-sql = "sqruff lint --config=.config/.sqruff"
-lint-sql-fix = "sqruff fix --config=.config/.sqruff"
-lint-toml = { shell = "tombi lint && tombi format --check" }
-lint-toml-fix = "tombi format"
-lint-vhdl = { shell = "vsg --filename $(git ls-files '**/*.vhd')" }
-lint-vhdl-fix = { shell = "vsg --filename $(git ls-files '**/*.vhd') --fix" }
-lint-yaml = "yamllint --config-file=.config/.yamllint.yaml ."
-
-[tool.poe.tasks.static-type-check-python]
+[tool.run-script]
+clean-jupyter-notebook = "uv run nb-clean clean $(git ls-files '**/*.ipynb')"
+sqruff-list-dialects = "uv run sqruff dialects"
+lint-c-cpp-cpplint = "uv run cpplint"
+lint-cmake = "uv run cmakelint --config=.config/cmakelintrc $(git ls-files '**/CMakeLists.txt')"
+lint-editorconfig = "uv run ec -config=.config/.editorconfig-checker.json"
+lint-github-actions = "uv run zizmor --offline --config=.config/zizmor.yaml .github/workflows"
+lint-justfile = "git ls-files '**/justfile' justfile | uv run xargs --verbose -I {} just --fmt --check --unstable --justfile={}"
+lint-justfile-fix = "git ls-files '**/justfile' justfile | uv run xargs --verbose -I {} just --fmt --unstable --justfile={}"
+lint-matlab = "uv run malt --config=.config/.malt.toml $(git ls-files '**/*.m')"
+lint-matlab-fix = "uv run malt --config=.config/.malt.toml --fix $(git ls-files '**/*.m')"
+lint-python = "uv run ruff check --config=.config/ruff.toml && uv run ruff format --config=.config/ruff.toml --check"
+lint-python-fix = "uv run ruff check --config=.config/ruff.toml --fix --unsafe-fixes && uv run ruff format --config=.config/ruff.toml"
+lint-sql = "uv run sqruff lint --config=.config/.sqruff"
+lint-sql-fix = "uv run sqruff fix --config=.config/.sqruff"
+lint-toml = "uv run tombi lint && uv run tombi format --check"
+lint-toml-fix = "uv run tombi format"
+lint-vhdl = "uv run vsg --filename $(git ls-files '**/*.vhd')"
+lint-vhdl-fix = "uv run vsg --filename $(git ls-files '**/*.vhd') --fix"
+lint-yaml = "uv run yamllint --config-file=.config/.yamllint.yaml ."
 # Check each project with the Python version from its own .python-version
-shell = """
-python_version="$(cut -d. -f1,2 "${project}/.python-version")" &&
-  ty check --config-file=.config/ty.toml --project="${project}" --python-version="${python_version}"
-"""
-args = [{ name = "project", required = true }]
+static-type-check-python = """
+check() {
+  uv run ty check --config-file=.config/ty.toml "$1" --python-version="$(cut -d. -f1,2 "${1#--project=}/.python-version")"
+}
+check"""

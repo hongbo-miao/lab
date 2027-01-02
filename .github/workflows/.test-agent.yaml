@@ -80,7 +80,7 @@ jobs:
       - name: Test
         working-directory: agent/agent-framework/langgraph/applications/chat-pdf
         run: |
-          uv run --locked poe test-coverage
+          uv run --locked uvtask test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
         with:
@@ -113,7 +113,7 @@ jobs:
       - name: Test
         working-directory: agent/agent-framework/llama-index/applications/chat-pdf
         run: |
-          uv run --locked poe test-coverage
+          uv run --locked uvtask test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
         with:
@@ -146,7 +146,7 @@ jobs:
       - name: Test
         working-directory: agent/agent-framework/pydantic-ai/applications/chat-pdf
         run: |
-          uv run --locked poe test-coverage
+          uv run --locked uvtask test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
         with:
@@ -179,7 +179,7 @@ jobs:
       - name: Test
         working-directory: agent/agentic-physical-ai-analytics/dagster-workflows/store-maintenance
         run: |
-          uv run --locked poe test-coverage
+          uv run --locked uvtask test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
         with:
@@ -239,7 +239,7 @@ jobs:
       - name: Test
         working-directory: agent/agentic-physical-ai-analytics/dagster-workflows/store-build
         run: |
-          uv run --locked poe test-coverage
+          uv run --locked uvtask test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
         with:
@@ -280,11 +280,11 @@ jobs:
       - name: Test
         working-directory: agent/agentic-physical-ai-analytics/recording-lance
         run: |
-          uv run --locked poe test-coverage
+          uv run --locked uvtask test-coverage
       - name: Test Rust
         working-directory: agent/agentic-physical-ai-analytics/recording-lance
         run: |
-          uv run --locked poe test-rust
+          uv run --locked uvtask test-rust
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
         with:
@@ -340,7 +340,7 @@ jobs:
       - name: Test
         working-directory: agent/agentic-reinforcement-learning
         run: |
-          uv run --locked poe test-coverage
+          uv run --locked uvtask test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
         with:
@@ -418,7 +418,7 @@ jobs:
       - name: Test
         working-directory: agent/prompt-optimization/hm-gepa
         run: |
-          uv run --locked poe test-coverage
+          uv run --locked uvtask test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
         with:
@@ -451,7 +451,7 @@ jobs:
       - name: Test
         working-directory: agent/evaluation/hm-inspect-ai
         run: |
-          uv run --locked poe test-coverage
+          uv run --locked uvtask test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
         with:
@@ -546,7 +546,7 @@ jobs:
       - name: Test
         working-directory: agent/robot-use-agent/fast-rua
         run: |
-          uv run --locked poe test-coverage
+          uv run --locked uvtask test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
         with:
@@ -579,7 +579,7 @@ jobs:
       - name: Test
         working-directory: agent/robot-use-agent/real-time-robot-use
         run: |
-          uv run --locked poe test-coverage
+          uv run --locked uvtask test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
         with:
@@ -612,7 +612,7 @@ jobs:
       - name: Test
         working-directory: agent/robot-use-agent/hm-uni-robot-agent
         run: |
-          uv run --locked poe test-coverage
+          uv run --locked uvtask test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
         with:

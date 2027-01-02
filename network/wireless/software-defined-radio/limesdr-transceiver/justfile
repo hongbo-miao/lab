@@ -8,7 +8,7 @@ install-dependencies:
     pixi install --locked
 
 test:
-    pixi run poe test
+    pixi run test
 
 test-coverage:
-    pixi run poe test-coverage
+    pixi run test-coverage

@@ -12,9 +12,9 @@ dependencies = [
 
 [dependency-groups]
 dev = [
-  "poethepoet==0.49.0",
   "pytest-cov==7.1.0",
   "pytest==9.2.0",
+  "uvtask==0.13.0",
 ]
 
 [tool.uv]
@@ -31,7 +31,7 @@ flash-attn = { FLASH_ATTENTION_SKIP_CUDA_BUILD = "TRUE" }
 [tool.uv.sources]
 alpamayo-r1 = { git = "https://github.com/NVlabs/alpamayo.git" }
 
-[tool.poe.tasks]
-dev = "python src/main.py"
-test = "pytest --verbose --verbose"
-test-coverage = "pytest --cov=. --cov-report=xml"
+[tool.run-script]
+dev = "uv run python src/main.py"
+test = "uv run pytest --verbose --verbose"
+test-coverage = "uv run pytest --cov=. --cov-report=xml"

@@ -10,12 +10,11 @@ exclude-newer = "3d"
 
 [tool.pixi.dependencies]
 numpy = "==2.5.5"
-poethepoet = "==0.49.0"
 pytest = "==9.2.0"
 pytest-cov = "==7.1.0"
 soapysdr = "==0.8.1"
 soapysdr-module-lms7 = "==23.11.0"
 
-[tool.poe.tasks]
+[tool.pixi.tasks]
 test = "pytest --verbose --verbose"
 test-coverage = "pytest --cov=. --cov-report=xml"

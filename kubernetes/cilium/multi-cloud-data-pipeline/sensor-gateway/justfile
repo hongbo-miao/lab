@@ -5,4 +5,4 @@ install-dependencies:
     uv sync --dev
 
 dev:
-    uv run poe dev
+    uv run uvtask dev

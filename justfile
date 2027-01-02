@@ -96,7 +96,7 @@ jupyter-lab:
 
 # Jupyter Notebook
 jupyter-notebook-clean:
-    uv run poe clean-jupyter-notebook
+    uv run uvtask clean-jupyter-notebook
 
 # Rust
 rust-install-toolchain:
@@ -152,29 +152,29 @@ cargo-run-production:
 
 # sqruff
 sqruff-list-dialects:
-    uv run poe sqruff-list-dialects
+    uv run uvtask sqruff-list-dialects
 
 # Lint
 lint-ansible:
     cd ai-infrastructure/ansible && just lint-ansible
 
 lint-c-cpp-cpplint:
-    uv run poe lint-c-cpp-cpplint --repository=embedded-system/asterios/led-blinker --extensions=c,h --recursive embedded-system/asterios/led-blinker
-    uv run poe lint-c-cpp-cpplint --repository=embedded-system/freertos --extensions=ino --recursive embedded-system/freertos
-    uv run poe lint-c-cpp-cpplint --repository=high-performance-computing/compiler-infrastructure/llvm --extensions=cpp,hpp --recursive high-performance-computing/compiler-infrastructure/llvm
-    uv run poe lint-c-cpp-cpplint --repository=high-performance-computing/parallel-computing/cuda --extensions=cu,cuh --recursive high-performance-computing/parallel-computing/cuda
-    uv run poe lint-c-cpp-cpplint --repository=high-performance-computing/parallel-computing/nsight --extensions=cu,cuh --recursive high-performance-computing/parallel-computing/nsight
-    uv run poe lint-c-cpp-cpplint --repository=multimodal-data-platform/data-processing/kafka/kafka-client/kafka-c/avro-producer --extensions=c,h --recursive multimodal-data-platform/data-processing/kafka/kafka-client/kafka-c/avro-producer
-    uv run poe lint-c-cpp-cpplint --repository=network/wireless/software-defined-radio/liquid-dsp-receiver --extensions=cpp,hpp --recursive network/wireless/software-defined-radio/liquid-dsp-receiver
-    uv run poe lint-c-cpp-cpplint --repository=scientific-computing/matlab/call-c-function-in-matlab --extensions=c,h --recursive scientific-computing/matlab/call-c-function-in-matlab
-    uv run poe lint-c-cpp-cpplint --repository=security/reverse-engineering/hello-c --extensions=c,h --recursive security/reverse-engineering/hello-c
-    uv run poe lint-c-cpp-cpplint --repository=security/reverse-engineering/hello-cpp --extensions=cpp,hpp --recursive security/reverse-engineering/hello-cpp
+    uv run uvtask lint-c-cpp-cpplint --repository=embedded-system/asterios/led-blinker --extensions=c,h --recursive embedded-system/asterios/led-blinker
+    uv run uvtask lint-c-cpp-cpplint --repository=embedded-system/freertos --extensions=ino --recursive embedded-system/freertos
+    uv run uvtask lint-c-cpp-cpplint --repository=high-performance-computing/compiler-infrastructure/llvm --extensions=cpp,hpp --recursive high-performance-computing/compiler-infrastructure/llvm
+    uv run uvtask lint-c-cpp-cpplint --repository=high-performance-computing/parallel-computing/cuda --extensions=cu,cuh --recursive high-performance-computing/parallel-computing/cuda
+    uv run uvtask lint-c-cpp-cpplint --repository=high-performance-computing/parallel-computing/nsight --extensions=cu,cuh --recursive high-performance-computing/parallel-computing/nsight
+    uv run uvtask lint-c-cpp-cpplint --repository=multimodal-data-platform/data-processing/kafka/kafka-client/kafka-c/avro-producer --extensions=c,h --recursive multimodal-data-platform/data-processing/kafka/kafka-client/kafka-c/avro-producer
+    uv run uvtask lint-c-cpp-cpplint --repository=network/wireless/software-defined-radio/liquid-dsp-receiver --extensions=cpp,hpp --recursive network/wireless/software-defined-radio/liquid-dsp-receiver
+    uv run uvtask lint-c-cpp-cpplint --repository=scientific-computing/matlab/call-c-function-in-matlab --extensions=c,h --recursive scientific-computing/matlab/call-c-function-in-matlab
+    uv run uvtask lint-c-cpp-cpplint --repository=security/reverse-engineering/hello-c --extensions=c,h --recursive security/reverse-engineering/hello-c
+    uv run uvtask lint-c-cpp-cpplint --repository=security/reverse-engineering/hello-cpp --extensions=cpp,hpp --recursive security/reverse-engineering/hello-cpp
 
 lint-c-cpp-clang-format-fix:
     clang-format -i -style=file $(git ls-files '**/*.c' '**/*.cpp' '**/*.cu' '**/*.h' '**/*.ino')
 
 lint-cmake:
-    uv run poe lint-cmake
+    uv run uvtask lint-cmake
 
 lint-css:
     pnpm run lint-css
@@ -198,10 +198,10 @@ lint-dotenv-fix:
     dotenv-linter fix --no-backup $(git ls-files '**/.env*' | grep -v '^security/sops/.env.production$' || true)
 
 lint-editorconfig:
-    uv run poe lint-editorconfig
+    uv run uvtask lint-editorconfig
 
 lint-github-actions:
-    uv run poe lint-github-actions
+    uv run uvtask lint-github-actions
 
 lint-graphql:
     pnpm run lint-graphql
@@ -228,10 +228,10 @@ lint-json-oxfmt-fix:
     pnpm run lint-json-oxfmt-fix
 
 lint-justfile:
-    uv run poe lint-justfile
+    uv run uvtask lint-justfile
 
 lint-justfile-fix:
-    uv run poe lint-justfile-fix
+    uv run uvtask lint-justfile-fix
 
 lint-kotlin:
     cd mobile/mobile-android && ./gradlew ktlintCheck
@@ -260,10 +260,10 @@ lint-markdown-fix:
     pnpm run lint-markdown-fix
 
 lint-matlab:
-    uv run poe lint-matlab
+    uv run uvtask lint-matlab
 
 lint-matlab-fix:
-    uv run poe lint-matlab-fix
+    uv run uvtask lint-matlab-fix
 
 lint-natural-language:
     pnpm run lint-natural-language
@@ -275,10 +275,10 @@ lint-protocol-buffers:
     buf lint
 
 lint-python:
-    uv run poe lint-python
+    uv run uvtask lint-python
 
 lint-python-fix:
-    uv run poe lint-python-fix
+    uv run uvtask lint-python-fix
 
 lint-qml:
     qmllint $(git ls-files '**/*.qml')
@@ -451,42 +451,42 @@ lint-solidity-fix:
     pnpm run lint-solidity-fix
 
 lint-sql:
-    uv run poe lint-sql --dialect=athena ai-infrastructure/cloud-platform/aws/amazon-athena/queries
-    uv run poe lint-sql --dialect=bigquery ai-infrastructure/cloud-platform/google-cloud/bigquery/bigquery-ml/detect_sales_anomalies
-    uv run poe lint-sql --dialect=bigquery ai-infrastructure/cloud-platform/google-cloud/bigquery/bigquery-ml/predict_taxi_fare
-    uv run poe lint-sql --dialect=clickhouse multimodal-data-platform/data-storage/clickhouse/cpu_metrics
-    uv run poe lint-sql --dialect=postgres api/api-rust/migrations
-    uv run poe lint-sql --dialect=postgres api/hasura-graphql-engine/migrations
-    uv run poe lint-sql --dialect=postgres api/hasura-graphql-engine/seeds
-    uv run poe lint-sql --dialect=postgres kubernetes/data/postgres/opa_db/migrations
-    uv run poe lint-sql --dialect=postgres multimodal-data-platform/data-ingestion/airbyte/sources/postgres/production-iot
-    uv run poe lint-sql --dialect=postgres multimodal-data-platform/data-storage/pgbackrest/sql
-    uv run poe lint-sql --dialect=postgres multimodal-data-platform/data-storage/timescaledb/dummy_iot/migrations
-    uv run poe lint-sql --dialect=postgres multimodal-data-platform/data-storage/timescaledb/motor/migrations
-    uv run poe lint-sql --dialect=snowflake multimodal-data-platform/data-storage/snowflake/queries
-    uv run poe lint-sql --dialect=sparksql multimodal-data-platform/data-storage/delta-lake/queries
-    uv run poe lint-sql --dialect=sqlite multimodal-data-platform/data-storage/sqlite/queries
-    uv run poe lint-sql --dialect=trino multimodal-data-platform/data-processing/trino/queries
-    uv run poe lint-sql --dialect=tsql multimodal-data-platform/data-storage/microsoft-sql-server/queries
+    uv run uvtask lint-sql --dialect=athena ai-infrastructure/cloud-platform/aws/amazon-athena/queries
+    uv run uvtask lint-sql --dialect=bigquery ai-infrastructure/cloud-platform/google-cloud/bigquery/bigquery-ml/detect_sales_anomalies
+    uv run uvtask lint-sql --dialect=bigquery ai-infrastructure/cloud-platform/google-cloud/bigquery/bigquery-ml/predict_taxi_fare
+    uv run uvtask lint-sql --dialect=clickhouse multimodal-data-platform/data-storage/clickhouse/cpu_metrics
+    uv run uvtask lint-sql --dialect=postgres api/api-rust/migrations
+    uv run uvtask lint-sql --dialect=postgres api/hasura-graphql-engine/migrations
+    uv run uvtask lint-sql --dialect=postgres api/hasura-graphql-engine/seeds
+    uv run uvtask lint-sql --dialect=postgres kubernetes/data/postgres/opa_db/migrations
+    uv run uvtask lint-sql --dialect=postgres multimodal-data-platform/data-ingestion/airbyte/sources/postgres/production-iot
+    uv run uvtask lint-sql --dialect=postgres multimodal-data-platform/data-storage/pgbackrest/sql
+    uv run uvtask lint-sql --dialect=postgres multimodal-data-platform/data-storage/timescaledb/dummy_iot/migrations
+    uv run uvtask lint-sql --dialect=postgres multimodal-data-platform/data-storage/timescaledb/motor/migrations
+    uv run uvtask lint-sql --dialect=snowflake multimodal-data-platform/data-storage/snowflake/queries
+    uv run uvtask lint-sql --dialect=sparksql multimodal-data-platform/data-storage/delta-lake/queries
+    uv run uvtask lint-sql --dialect=sqlite multimodal-data-platform/data-storage/sqlite/queries
+    uv run uvtask lint-sql --dialect=trino multimodal-data-platform/data-processing/trino/queries
+    uv run uvtask lint-sql --dialect=tsql multimodal-data-platform/data-storage/microsoft-sql-server/queries
 
 lint-sql-fix:
-    uv run poe lint-sql-fix --dialect=athena ai-infrastructure/cloud-platform/aws/amazon-athena/queries
-    uv run poe lint-sql-fix --dialect=bigquery ai-infrastructure/cloud-platform/google-cloud/bigquery/bigquery-ml/detect_sales_anomalies
-    uv run poe lint-sql-fix --dialect=bigquery ai-infrastructure/cloud-platform/google-cloud/bigquery/bigquery-ml/predict_taxi_fare
-    uv run poe lint-sql-fix --dialect=clickhouse multimodal-data-platform/data-storage/clickhouse/cpu_metrics
-    uv run poe lint-sql-fix --dialect=postgres api/api-rust/migrations
-    uv run poe lint-sql-fix --dialect=postgres api/hasura-graphql-engine/migrations
-    uv run poe lint-sql-fix --dialect=postgres api/hasura-graphql-engine/seeds
-    uv run poe lint-sql-fix --dialect=postgres kubernetes/data/postgres/opa_db/migrations
-    uv run poe lint-sql-fix --dialect=postgres multimodal-data-platform/data-ingestion/airbyte/sources/postgres/production-iot
-    uv run poe lint-sql-fix --dialect=postgres multimodal-data-platform/data-storage/pgbackrest/sql
-    uv run poe lint-sql-fix --dialect=postgres multimodal-data-platform/data-storage/timescaledb/dummy_iot/migrations
-    uv run poe lint-sql-fix --dialect=postgres multimodal-data-platform/data-storage/timescaledb/motor/migrations
-    uv run poe lint-sql-fix --dialect=snowflake multimodal-data-platform/data-storage/snowflake/queries
-    uv run poe lint-sql-fix --dialect=sparksql multimodal-data-platform/data-storage/delta-lake/queries
-    uv run poe lint-sql-fix --dialect=sqlite multimodal-data-platform/data-storage/sqlite/queries
-    uv run poe lint-sql-fix --dialect=trino multimodal-data-platform/data-processing/trino/queries
-    uv run poe lint-sql-fix --dialect=tsql multimodal-data-platform/data-storage/microsoft-sql-server/queries
+    uv run uvtask lint-sql-fix --dialect=athena ai-infrastructure/cloud-platform/aws/amazon-athena/queries
+    uv run uvtask lint-sql-fix --dialect=bigquery ai-infrastructure/cloud-platform/google-cloud/bigquery/bigquery-ml/detect_sales_anomalies
+    uv run uvtask lint-sql-fix --dialect=bigquery ai-infrastructure/cloud-platform/google-cloud/bigquery/bigquery-ml/predict_taxi_fare
+    uv run uvtask lint-sql-fix --dialect=clickhouse multimodal-data-platform/data-storage/clickhouse/cpu_metrics
+    uv run uvtask lint-sql-fix --dialect=postgres api/api-rust/migrations
+    uv run uvtask lint-sql-fix --dialect=postgres api/hasura-graphql-engine/migrations
+    uv run uvtask lint-sql-fix --dialect=postgres api/hasura-graphql-engine/seeds
+    uv run uvtask lint-sql-fix --dialect=postgres kubernetes/data/postgres/opa_db/migrations
+    uv run uvtask lint-sql-fix --dialect=postgres multimodal-data-platform/data-ingestion/airbyte/sources/postgres/production-iot
+    uv run uvtask lint-sql-fix --dialect=postgres multimodal-data-platform/data-storage/pgbackrest/sql
+    uv run uvtask lint-sql-fix --dialect=postgres multimodal-data-platform/data-storage/timescaledb/dummy_iot/migrations
+    uv run uvtask lint-sql-fix --dialect=postgres multimodal-data-platform/data-storage/timescaledb/motor/migrations
+    uv run uvtask lint-sql-fix --dialect=snowflake multimodal-data-platform/data-storage/snowflake/queries
+    uv run uvtask lint-sql-fix --dialect=sparksql multimodal-data-platform/data-storage/delta-lake/queries
+    uv run uvtask lint-sql-fix --dialect=sqlite multimodal-data-platform/data-storage/sqlite/queries
+    uv run uvtask lint-sql-fix --dialect=trino multimodal-data-platform/data-processing/trino/queries
+    uv run uvtask lint-sql-fix --dialect=tsql multimodal-data-platform/data-storage/microsoft-sql-server/queries
 
 lint-opentofu:
     tofu fmt -recursive -check
@@ -510,10 +510,10 @@ lint-swift-lint:
     cd mobile/mobile-ios && just lint-swift-lint
 
 lint-toml:
-    uv run poe lint-toml
+    uv run uvtask lint-toml
 
 lint-toml-fix:
-    uv run poe lint-toml-fix
+    uv run uvtask lint-toml-fix
 
 lint-verilog:
     verible-verilog-lint $(git ls-files '**/*.v') && verible-verilog-format --verify $(git ls-files '**/*.v')
@@ -522,10 +522,10 @@ lint-verilog-fix:
     verible-verilog-lint --autofix=inplace $(git ls-files '**/*.v') && verible-verilog-format --inplace $(git ls-files '**/*.v')
 
 lint-vhdl:
-    uv run poe lint-vhdl
+    uv run uvtask lint-vhdl
 
 lint-vhdl-fix:
-    uv run poe lint-vhdl-fix
+    uv run uvtask lint-vhdl-fix
 
 lint-xml:
     pnpm run lint-xml
@@ -534,7 +534,7 @@ lint-xml-fix:
     pnpm run lint-xml-fix
 
 lint-yaml:
-    uv run poe lint-yaml
+    uv run uvtask lint-yaml
 
 # Static type check
 static-type-check-opentofu:
@@ -562,224 +562,224 @@ static-type-check-opentofu:
     cd ai-infrastructure/opentofu/environments/production/trino-gateway && just static-type-check-opentofu
 
 static-type-check-python:
-    uv run poe static-type-check-python --project=aerospace/flightradar24
-    uv run poe static-type-check-python --project=aerospace/hm-aerosandbox
-    uv run poe static-type-check-python --project=aerospace/hm-openaerostruct
-    uv run poe static-type-check-python --project=aerospace/x-plane/rest-api
-    uv run poe static-type-check-python --project=aerospace/x-plane/udp
-    uv run poe static-type-check-python --project=agent/agent-framework/langgraph/applications/chat-pdf
-    uv run poe static-type-check-python --project=agent/agent-framework/llama-index/applications/chat-pdf
-    uv run poe static-type-check-python --project=agent/agent-framework/pydantic-ai/applications/chat-pdf
-    uv run poe static-type-check-python --project=agent/agentic-physical-ai-analytics/dagster-workflows/store-build
-    uv run poe static-type-check-python --project=agent/agentic-physical-ai-analytics/dagster-workflows/store-maintenance
-    uv run poe static-type-check-python --project=agent/agentic-physical-ai-analytics/recording-lance
-    uv run poe static-type-check-python --project=agent/agentic-reinforcement-learning
-    uv run poe static-type-check-python --project=agent/evaluation/hm-inspect-ai
-    uv run poe static-type-check-python --project=agent/prompt-optimization/hm-gepa
-    uv run poe static-type-check-python --project=agent/robot-use-agent/fast-rua
-    uv run poe static-type-check-python --project=agent/robot-use-agent/hm-uni-robot-agent
-    uv run poe static-type-check-python --project=agent/robot-use-agent/real-time-robot-use
-    uv run poe static-type-check-python --project=ai-infrastructure/cloud-platform/aws/amazon-sagemaker/pytorch-mnist
-    uv run poe static-type-check-python --project=ai-infrastructure/cloud-platform/aws/aws-parallelcluster/pcluster
-    uv run poe static-type-check-python --project=ai-infrastructure/mlops/feature-store
-    uv run poe static-type-check-python --project=ai-infrastructure/mlops/kubeflow/pipelines/calculate
-    uv run poe static-type-check-python --project=ai-infrastructure/mlops/kubeflow/pipelines/classify-mnist
-    uv run poe static-type-check-python --project=ai-infrastructure/mlops/metaflow/flows/greet
-    uv run poe static-type-check-python --project=ai-infrastructure/mlops/mlflow/experiments/classify-mnist
-    uv run poe static-type-check-python --project=ai-infrastructure/nvidia-triton-inference-server/amazon-sagemaker-triton-resnet-50/deploy
-    uv run poe static-type-check-python --project=ai-infrastructure/nvidia-triton-inference-server/amazon-sagemaker-triton-resnet-50/infer
-    uv run poe static-type-check-python --project=ai-infrastructure/nvidia-triton-inference-server/amazon-sagemaker-triton-resnet-50/set_up
-    uv run poe static-type-check-python --project=ai-infrastructure/ray/applications/calculate
-    uv run poe static-type-check-python --project=ai-infrastructure/ray/applications/process-flight-data
-    uv run poe static-type-check-python --project=ai-infrastructure/ray/hm-ray
-    uv run poe static-type-check-python --project=api/api-python
-    uv run poe static-type-check-python --project=api/api-rust/scripts
-    uv run poe static-type-check-python --project=api/load-testing/hm-locust
-    uv run poe static-type-check-python --project=computer-vision/anyup
-    uv run poe static-type-check-python --project=computer-vision/gaussian-splatting
-    uv run poe static-type-check-python --project=computer-vision/hm-open3d
-    uv run poe static-type-check-python --project=computer-vision/pyvista/mount-saint-helens
-    uv run poe static-type-check-python --project=computer-vision/supervision/detect-objects
-    uv run poe static-type-check-python --project=computer-vision/vision-transformer/dinov3
-    uv run poe static-type-check-python --project=embedded-system/can-bus/decode-can-blf-data
-    uv run poe static-type-check-python --project=embedded-system/can-bus/decode-can-mf4-data
-    uv run poe static-type-check-python --project=embedded-system/can-bus/decode-can-trc-data
-    uv run poe static-type-check-python --project=embedded-system/can-bus/format-can-data
-    uv run poe static-type-check-python --project=embedded-system/hardware-in-the-loop/national-instruments/hm-pyvisa
-    uv run poe static-type-check-python --project=embedded-system/hardware-in-the-loop/national-instruments/hm-tdms
-    uv run poe static-type-check-python --project=embedded-system/hardware-in-the-loop/national-instruments/veristand/veristand
-    uv run poe static-type-check-python --project=embedded-system/hm-serial
-    uv run poe static-type-check-python --project=embedding/hm-imagebind
-    uv run poe static-type-check-python --project=embedding/hm-model2vec
-    uv run poe static-type-check-python --project=embedding/open-clip
-    uv run poe static-type-check-python --project=evaluation/hm-deepeval
-    uv run poe static-type-check-python --project=generative-model/flow-matching
-    uv run poe static-type-check-python --project=generative-model/neural-ordinary-differential-equation
-    uv run poe static-type-check-python --project=generative-model/text-to-image
-    uv run poe static-type-check-python --project=generative-model/variational-autoencoder
-    uv run poe static-type-check-python --project=high-performance-computing/parallel-computing/hm-triton
-    uv run poe static-type-check-python --project=high-performance-computing/parallel-computing/taichi/count-primes
-    uv run poe static-type-check-python --project=high-performance-computing/parallel-computing/taichi/fluid-solver
-    uv run poe static-type-check-python --project=inference/hm-mlx-lm
-    uv run poe static-type-check-python --project=inference/hm-optimum
-    uv run poe static-type-check-python --project=inference/hm-transformers
-    uv run poe static-type-check-python --project=inference/kv-caching
-    uv run poe static-type-check-python --project=inference/sglang/hm-sglang
-    uv run poe static-type-check-python --project=inference/speculative-decoding/specforge
-    uv run poe static-type-check-python --project=inference/speculative-decoding/transformers
-    uv run poe static-type-check-python --project=large-language-model/architecture/dense-transformer
-    uv run poe static-type-check-python --project=large-language-model/architecture/mixture-of-experts
-    uv run poe static-type-check-python --project=large-language-model/architecture/state-space-model/mamba2
-    uv run poe static-type-check-python --project=large-language-model/small-language-model/gemma
-    uv run poe static-type-check-python --project=large-language-model/tokenization/byte-pair-encoding
-    uv run poe static-type-check-python --project=machine-learning/configuration-management/hm-hydra-zen
-    uv run poe static-type-check-python --project=machine-learning/convolutional-neural-network
-    uv run poe static-type-check-python --project=machine-learning/core-ml-tools
-    uv run poe static-type-check-python --project=machine-learning/ensemble-learning/boosting/hm-catboost
-    uv run poe static-type-check-python --project=machine-learning/ensemble-learning/boosting/hm-lightgbm
-    uv run poe static-type-check-python --project=machine-learning/ensemble-learning/boosting/hm-xgboost
-    uv run poe static-type-check-python --project=machine-learning/evolutionary-algorithm/genetic-algorithm
-    uv run poe static-type-check-python --project=machine-learning/gradio/applications/classify-image
-    uv run poe static-type-check-python --project=machine-learning/graph-neural-network
-    uv run poe static-type-check-python --project=machine-learning/hm-cuml
-    uv run poe static-type-check-python --project=machine-learning/hm-scikit-learn
-    uv run poe static-type-check-python --project=machine-learning/hyperparameter-optimization/hm-optuna
-    uv run poe static-type-check-python --project=machine-learning/knowledge-distillation
-    uv run poe static-type-check-python --project=machine-learning/liquid-neural-network
-    uv run poe static-type-check-python --project=machine-learning/named-entity-recognition/bert
-    uv run poe static-type-check-python --project=machine-learning/named-entity-recognition/hm-gliner
-    uv run poe static-type-check-python --project=machine-learning/neural-forecasting/forecast-air-passenger-number
-    uv run poe static-type-check-python --project=machine-learning/nvidia-dali
-    uv run poe static-type-check-python --project=multimodal-data-platform/data-analytics/cudf/analyze-transactions
-    uv run poe static-type-check-python --project=multimodal-data-platform/data-analytics/daft/analyze-transactions
-    uv run poe static-type-check-python --project=multimodal-data-platform/data-analytics/hm-cupy
-    uv run poe static-type-check-python --project=multimodal-data-platform/data-analytics/hm-geopandas
-    uv run poe static-type-check-python --project=multimodal-data-platform/data-analytics/hm-marimo
-    uv run poe static-type-check-python --project=multimodal-data-platform/data-analytics/hm-narwhals
-    uv run poe static-type-check-python --project=multimodal-data-platform/data-analytics/hm-numba
-    uv run poe static-type-check-python --project=multimodal-data-platform/data-analytics/pandas/analyze-transactions
-    uv run poe static-type-check-python --project=multimodal-data-platform/data-analytics/polars/analyze-transactions-cpu
-    uv run poe static-type-check-python --project=multimodal-data-platform/data-analytics/polars/analyze-transactions-gpu
-    uv run poe static-type-check-python --project=multimodal-data-platform/data-crawling/hm-crawl4ai
-    uv run poe static-type-check-python --project=multimodal-data-platform/data-crawling/hm-firecrawl
-    uv run poe static-type-check-python --project=multimodal-data-platform/data-extraction/hm-docling
-    uv run poe static-type-check-python --project=multimodal-data-platform/data-extraction/hm-mineru
-    uv run poe static-type-check-python --project=multimodal-data-platform/data-extraction/hm-olmocr
-    uv run poe static-type-check-python --project=multimodal-data-platform/data-orchestration/argo-workflows/digit-classifier
-    uv run poe static-type-check-python --project=multimodal-data-platform/data-orchestration/argo-workflows/flight-inspector
-    uv run poe static-type-check-python --project=multimodal-data-platform/data-orchestration/hm-airflow
-    uv run poe static-type-check-python --project=multimodal-data-platform/data-orchestration/hm-dbos
-    uv run poe static-type-check-python --project=multimodal-data-platform/data-orchestration/hm-prefect/workflows/calculate
-    uv run poe static-type-check-python --project=multimodal-data-platform/data-orchestration/hm-prefect/workflows/daft-analysis
-    uv run poe static-type-check-python --project=multimodal-data-platform/data-orchestration/hm-prefect/workflows/greet
-    uv run poe static-type-check-python --project=multimodal-data-platform/data-orchestration/hm-prefect/workflows/ingest-parquet-to-iceberg
-    uv run poe static-type-check-python --project=multimodal-data-platform/data-processing/cocoindex/flows/embed-markdown-to-postgres
-    uv run poe static-type-check-python --project=multimodal-data-platform/data-processing/convert-robot-data-to-lance/convert-lerobot-to-lance
-    uv run poe static-type-check-python --project=multimodal-data-platform/data-processing/convert-robot-data-to-lance/convert-mcap-to-lance
-    uv run poe static-type-check-python --project=multimodal-data-platform/data-processing/convert-robot-data-to-lance/convert-rrd-to-lance
-    uv run poe static-type-check-python --project=multimodal-data-platform/data-processing/convert-robot-data-to-lance/recording-lance
-    uv run poe static-type-check-python --project=multimodal-data-platform/data-processing/ingest-flac-to-parquet
-    uv run poe static-type-check-python --project=multimodal-data-platform/data-processing/kafka/kafka-client/sticky-telemetry-stream/sticky-telemetry-stream-publisher
-    uv run poe static-type-check-python --project=multimodal-data-platform/data-processing/kafka/kafka-client/sticky-telemetry-stream/sticky-telemetry-stream-subscriber
-    uv run poe static-type-check-python --project=multimodal-data-platform/data-processing/nats/sticky-telemetry-stream/sticky-telemetry-stream-publisher
-    uv run poe static-type-check-python --project=multimodal-data-platform/data-processing/nats/sticky-telemetry-stream/sticky-telemetry-stream-subscriber
-    uv run poe static-type-check-python --project=multimodal-data-platform/data-processing/nats/telemetry-stream/telemetry-stream-publisher
-    uv run poe static-type-check-python --project=multimodal-data-platform/data-processing/nats/telemetry-stream/telemetry-stream-subscriber
-    uv run poe static-type-check-python --project=multimodal-data-platform/data-processing/pathway/pipelines/aggregate-hourly-events
-    uv run poe static-type-check-python --project=multimodal-data-platform/data-processing/pulsar/audio-stream/audio-stream-flink-compute
-    uv run poe static-type-check-python --project=multimodal-data-platform/data-processing/pulsar/sticky-telemetry-stream/sticky-telemetry-stream-flink-compute
-    uv run poe static-type-check-python --project=multimodal-data-platform/data-processing/pulsar/sticky-telemetry-stream/sticky-telemetry-stream-integration-test
-    uv run poe static-type-check-python --project=multimodal-data-platform/data-processing/pulsar/sticky-telemetry-stream/sticky-telemetry-stream-pulsar-publisher
-    uv run poe static-type-check-python --project=multimodal-data-platform/data-processing/pulsar/sticky-telemetry-stream/sticky-telemetry-stream-subscriber
-    uv run poe static-type-check-python --project=multimodal-data-platform/data-processing/pulsar/sticky-telemetry-stream/sticky-telemetry-stream-validate-function
-    uv run poe static-type-check-python --project=multimodal-data-platform/data-processing/spark/applications/analyze-coffee-customers
-    uv run poe static-type-check-python --project=multimodal-data-platform/data-processing/spark/applications/find-retired-people-python
-    uv run poe static-type-check-python --project=multimodal-data-platform/data-processing/spark/applications/find-taxi-top-routes
-    uv run poe static-type-check-python --project=multimodal-data-platform/data-processing/spark/applications/find-taxi-top-routes-sql
-    uv run poe static-type-check-python --project=multimodal-data-platform/data-processing/spark/applications/recommend-movies
-    uv run poe static-type-check-python --project=multimodal-data-platform/data-processing/spark/applications/spark-connect
-    uv run poe static-type-check-python --project=multimodal-data-platform/data-storage/delta-lake/read-delta-lake-by-amazon-athena
-    uv run poe static-type-check-python --project=multimodal-data-platform/data-storage/delta-lake/read-delta-lake-by-trino
-    uv run poe static-type-check-python --project=multimodal-data-platform/data-storage/delta-lake/write-to-delta-lake
-    uv run poe static-type-check-python --project=multimodal-data-platform/data-storage/duckdb/query-duckdb
-    uv run poe static-type-check-python --project=multimodal-data-platform/data-storage/duckdb/query-lance
-    uv run poe static-type-check-python --project=multimodal-data-platform/data-storage/duckdb/query-parquet
-    uv run poe static-type-check-python --project=multimodal-data-platform/data-storage/duckdb/query-protobuf
-    uv run poe static-type-check-python --project=multimodal-data-platform/data-storage/hdf5
-    uv run poe static-type-check-python --project=multimodal-data-platform/data-storage/hm-lancedb
-    uv run poe static-type-check-python --project=multimodal-data-platform/data-storage/hm-protobuf
-    uv run poe static-type-check-python --project=multimodal-data-platform/data-storage/hm-vortex
-    uv run poe static-type-check-python --project=multimodal-data-platform/data-storage/hm-zipnn
-    uv run poe static-type-check-python --project=multimodal-data-platform/data-storage/lance
-    uv run poe static-type-check-python --project=multimodal-data-platform/data-storage/turso
-    uv run poe static-type-check-python --project=multimodal-data-platform/data-transport/arrow-flight/arrow-flight-client
-    uv run poe static-type-check-python --project=multimodal-data-platform/data-visualization/dash/csv-visualizer
-    uv run poe static-type-check-python --project=multimodal-data-platform/data-visualization/dash/parquet-visualizer
-    uv run poe static-type-check-python --project=multimodal-data-platform/data-visualization/grafana/hm-dashboard
-    uv run poe static-type-check-python --project=multimodal-data-platform/data-visualization/hm-pygwalker
-    uv run poe static-type-check-python --project=multimodal-data-platform/data-visualization/iads/iads-data-manager/iads-config-reader
-    uv run poe static-type-check-python --project=multimodal-data-platform/data-visualization/iads/iads-data-manager/iads-data-reader
-    uv run poe static-type-check-python --project=multimodal-data-platform/data-visualization/plotly/heatmap
-    uv run poe static-type-check-python --project=multimodal-data-platform/data-visualization/streamlit/applications/live-line-chart
-    uv run poe static-type-check-python --project=multimodal-data-platform/data-visualization/streamlit/applications/map
-    uv run poe static-type-check-python --project=network/wireless/software-defined-radio/gnu-radio-receiver
-    uv run poe static-type-check-python --project=network/wireless/software-defined-radio/limesdr-transceiver
-    uv run poe static-type-check-python --project=physical-ai/autonomy/camera-radar-fusion
-    uv run poe static-type-check-python --project=physical-ai/autonomy/vision-based-driving
-    uv run poe static-type-check-python --project=physical-ai/robotics/real-to-sim-to-real
-    uv run poe static-type-check-python --project=physical-ai/robotics/simulation/hm-genesis
-    uv run poe static-type-check-python --project=physical-ai/robotics/towel-folding
-    uv run poe static-type-check-python --project=physical-ai/vision-language-action-model/alpamayo-1
-    uv run poe static-type-check-python --project=physical-ai/vision-language-action-model/hm-openpi
-    uv run poe static-type-check-python --project=physical-ai/vision-language-action-model/openvla
-    uv run poe static-type-check-python --project=physical-ai/vision-language-action-model/vision-language-action/infer
-    uv run poe static-type-check-python --project=physical-ai/vision-language-action-model/vision-language-action/lib
-    uv run poe static-type-check-python --project=physical-ai/vision-language-action-model/vision-language-action/train
-    uv run poe static-type-check-python --project=physical-ai/world-foundation-model/nvidia-cosmos
-    uv run poe static-type-check-python --project=post-training/fine-tuning/direct-preference-optimization/low-rank-adaptation
-    uv run poe static-type-check-python --project=post-training/fine-tuning/group-relative-policy-optimization/low-rank-adaptation
-    uv run poe static-type-check-python --project=post-training/fine-tuning/hm-axolotl
-    uv run poe static-type-check-python --project=post-training/fine-tuning/hm-swift
-    uv run poe static-type-check-python --project=post-training/fine-tuning/hm-tinker
-    uv run poe static-type-check-python --project=post-training/fine-tuning/hm-unsloth
-    uv run poe static-type-check-python --project=post-training/fine-tuning/llama-factory
-    uv run poe static-type-check-python --project=post-training/fine-tuning/proximal-policy-optimization/low-rank-adaptation
-    uv run poe static-type-check-python --project=post-training/fine-tuning/reinforce-leave-one-out/low-rank-adaptation
-    uv run poe static-type-check-python --project=post-training/fine-tuning/supervised-fine-tuning/low-rank-adaptation
-    uv run poe static-type-check-python --project=post-training/fine-tuning/supervised-fine-tuning/quantized-low-rank-adaptation
-    uv run poe static-type-check-python --project=post-training/quantization
-    uv run poe static-type-check-python --project=pre-training/training-optimization/automatic-mixed-precision
-    uv run poe static-type-check-python --project=pre-training/training-optimization/hm-deepspeed
-    uv run poe static-type-check-python --project=pre-training/training-paradigm/causal-language-model/qwen3
-    uv run poe static-type-check-python --project=pre-training/training-paradigm/masked-language-model/convert-modern-bert-to-core-ml
-    uv run poe static-type-check-python --project=pre-training/training-paradigm/masked-language-model/modern-bert
-    uv run poe static-type-check-python --project=pre-training/training-paradigm/masked-language-model/neo-bert
-    uv run poe static-type-check-python --project=quantum-computing
-    uv run poe static-type-check-python --project=recommendation-system/movie-recommendation
-    uv run poe static-type-check-python --project=reinforcement-learning/q-learning
-    uv run poe static-type-check-python --project=reinforcement-learning/rocket-landing
-    uv run poe static-type-check-python --project=reinforcement-learning/sampling-versus-gradient
-    uv run poe static-type-check-python --project=reinforcement-learning/super-mario-bros
-    uv run poe static-type-check-python --project=scientific-computing/hm-nvidia-physicsnemo
-    uv run poe static-type-check-python --project=scientific-computing/hm-sunpy
-    uv run poe static-type-check-python --project=scientific-computing/surrogate-model
-    uv run poe static-type-check-python --project=security/hm-opal-client
-    uv run poe static-type-check-python --project=system-tool/bazel/apps/guest-list
-    uv run poe static-type-check-python --project=system-tool/bazel/libs/guest-schema/python
-    uv run poe static-type-check-python --project=system-tool/hm-xxhash
-    uv run poe static-type-check-python --project=vision-language-model/qwen-vl
-    uv run poe static-type-check-python --project=voice-ai/audio-signal-analysis/hm-librosa
-    uv run poe static-type-check-python --project=voice-ai/automatic-speech-recognition-evaluation/hm-jiwer
-    uv run poe static-type-check-python --project=voice-ai/automatic-speech-recognition-fine-tuning/fine-tune-whisper
-    uv run poe static-type-check-python --project=voice-ai/automatic-speech-recognition-inference/hm-faster-whisper
-    uv run poe static-type-check-python --project=voice-ai/automatic-speech-recognition-inference/hm-whisperx
-    uv run poe static-type-check-python --project=voice-ai/automatic-speech-recognition-inference/nvidia-nemo
-    uv run poe static-type-check-python --project=voice-ai/automatic-speech-recognition-inference/qwen3-asr
-    uv run poe static-type-check-python --project=voice-ai/speaker-diarization/streaming-sortformer-diarizer
-    uv run poe static-type-check-python --project=voice-ai/speech-quality-assessment/torchaudio-squim
-    uv run poe static-type-check-python --project=voice-ai/voice-activity-detection/hm-silero-vad
-    uv run poe static-type-check-python --project=voice-ai/voice-activity-detection/rnnoise-vad
-    uv run poe static-type-check-python --project=voice-ai/voice-activity-detection/webrtc-vad
+    uv run uvtask static-type-check-python --project=aerospace/flightradar24
+    uv run uvtask static-type-check-python --project=aerospace/hm-aerosandbox
+    uv run uvtask static-type-check-python --project=aerospace/hm-openaerostruct
+    uv run uvtask static-type-check-python --project=aerospace/x-plane/rest-api
+    uv run uvtask static-type-check-python --project=aerospace/x-plane/udp
+    uv run uvtask static-type-check-python --project=agent/agent-framework/langgraph/applications/chat-pdf
+    uv run uvtask static-type-check-python --project=agent/agent-framework/llama-index/applications/chat-pdf
+    uv run uvtask static-type-check-python --project=agent/agent-framework/pydantic-ai/applications/chat-pdf
+    uv run uvtask static-type-check-python --project=agent/agentic-physical-ai-analytics/dagster-workflows/store-build
+    uv run uvtask static-type-check-python --project=agent/agentic-physical-ai-analytics/dagster-workflows/store-maintenance
+    uv run uvtask static-type-check-python --project=agent/agentic-physical-ai-analytics/recording-lance
+    uv run uvtask static-type-check-python --project=agent/agentic-reinforcement-learning
+    uv run uvtask static-type-check-python --project=agent/evaluation/hm-inspect-ai
+    uv run uvtask static-type-check-python --project=agent/prompt-optimization/hm-gepa
+    uv run uvtask static-type-check-python --project=agent/robot-use-agent/fast-rua
+    uv run uvtask static-type-check-python --project=agent/robot-use-agent/hm-uni-robot-agent
+    uv run uvtask static-type-check-python --project=agent/robot-use-agent/real-time-robot-use
+    uv run uvtask static-type-check-python --project=ai-infrastructure/cloud-platform/aws/amazon-sagemaker/pytorch-mnist
+    uv run uvtask static-type-check-python --project=ai-infrastructure/cloud-platform/aws/aws-parallelcluster/pcluster
+    uv run uvtask static-type-check-python --project=ai-infrastructure/mlops/feature-store
+    uv run uvtask static-type-check-python --project=ai-infrastructure/mlops/kubeflow/pipelines/calculate
+    uv run uvtask static-type-check-python --project=ai-infrastructure/mlops/kubeflow/pipelines/classify-mnist
+    uv run uvtask static-type-check-python --project=ai-infrastructure/mlops/metaflow/flows/greet
+    uv run uvtask static-type-check-python --project=ai-infrastructure/mlops/mlflow/experiments/classify-mnist
+    uv run uvtask static-type-check-python --project=ai-infrastructure/nvidia-triton-inference-server/amazon-sagemaker-triton-resnet-50/deploy
+    uv run uvtask static-type-check-python --project=ai-infrastructure/nvidia-triton-inference-server/amazon-sagemaker-triton-resnet-50/infer
+    uv run uvtask static-type-check-python --project=ai-infrastructure/nvidia-triton-inference-server/amazon-sagemaker-triton-resnet-50/set_up
+    uv run uvtask static-type-check-python --project=ai-infrastructure/ray/applications/calculate
+    uv run uvtask static-type-check-python --project=ai-infrastructure/ray/applications/process-flight-data
+    uv run uvtask static-type-check-python --project=ai-infrastructure/ray/hm-ray
+    uv run uvtask static-type-check-python --project=api/api-python
+    uv run uvtask static-type-check-python --project=api/api-rust/scripts
+    uv run uvtask static-type-check-python --project=api/load-testing/hm-locust
+    uv run uvtask static-type-check-python --project=computer-vision/anyup
+    uv run uvtask static-type-check-python --project=computer-vision/gaussian-splatting
+    uv run uvtask static-type-check-python --project=computer-vision/hm-open3d
+    uv run uvtask static-type-check-python --project=computer-vision/pyvista/mount-saint-helens
+    uv run uvtask static-type-check-python --project=computer-vision/supervision/detect-objects
+    uv run uvtask static-type-check-python --project=computer-vision/vision-transformer/dinov3
+    uv run uvtask static-type-check-python --project=embedded-system/can-bus/decode-can-blf-data
+    uv run uvtask static-type-check-python --project=embedded-system/can-bus/decode-can-mf4-data
+    uv run uvtask static-type-check-python --project=embedded-system/can-bus/decode-can-trc-data
+    uv run uvtask static-type-check-python --project=embedded-system/can-bus/format-can-data
+    uv run uvtask static-type-check-python --project=embedded-system/hardware-in-the-loop/national-instruments/hm-pyvisa
+    uv run uvtask static-type-check-python --project=embedded-system/hardware-in-the-loop/national-instruments/hm-tdms
+    uv run uvtask static-type-check-python --project=embedded-system/hardware-in-the-loop/national-instruments/veristand/veristand
+    uv run uvtask static-type-check-python --project=embedded-system/hm-serial
+    uv run uvtask static-type-check-python --project=embedding/hm-imagebind
+    uv run uvtask static-type-check-python --project=embedding/hm-model2vec
+    uv run uvtask static-type-check-python --project=embedding/open-clip
+    uv run uvtask static-type-check-python --project=evaluation/hm-deepeval
+    uv run uvtask static-type-check-python --project=generative-model/flow-matching
+    uv run uvtask static-type-check-python --project=generative-model/neural-ordinary-differential-equation
+    uv run uvtask static-type-check-python --project=generative-model/text-to-image
+    uv run uvtask static-type-check-python --project=generative-model/variational-autoencoder
+    uv run uvtask static-type-check-python --project=high-performance-computing/parallel-computing/hm-triton
+    uv run uvtask static-type-check-python --project=high-performance-computing/parallel-computing/taichi/count-primes
+    uv run uvtask static-type-check-python --project=high-performance-computing/parallel-computing/taichi/fluid-solver
+    uv run uvtask static-type-check-python --project=inference/hm-mlx-lm
+    uv run uvtask static-type-check-python --project=inference/hm-optimum
+    uv run uvtask static-type-check-python --project=inference/hm-transformers
+    uv run uvtask static-type-check-python --project=inference/kv-caching
+    uv run uvtask static-type-check-python --project=inference/sglang/hm-sglang
+    uv run uvtask static-type-check-python --project=inference/speculative-decoding/specforge
+    uv run uvtask static-type-check-python --project=inference/speculative-decoding/transformers
+    uv run uvtask static-type-check-python --project=large-language-model/architecture/dense-transformer
+    uv run uvtask static-type-check-python --project=large-language-model/architecture/mixture-of-experts
+    uv run uvtask static-type-check-python --project=large-language-model/architecture/state-space-model/mamba2
+    uv run uvtask static-type-check-python --project=large-language-model/small-language-model/gemma
+    uv run uvtask static-type-check-python --project=large-language-model/tokenization/byte-pair-encoding
+    uv run uvtask static-type-check-python --project=machine-learning/configuration-management/hm-hydra-zen
+    uv run uvtask static-type-check-python --project=machine-learning/convolutional-neural-network
+    uv run uvtask static-type-check-python --project=machine-learning/core-ml-tools
+    uv run uvtask static-type-check-python --project=machine-learning/ensemble-learning/boosting/hm-catboost
+    uv run uvtask static-type-check-python --project=machine-learning/ensemble-learning/boosting/hm-lightgbm
+    uv run uvtask static-type-check-python --project=machine-learning/ensemble-learning/boosting/hm-xgboost
+    uv run uvtask static-type-check-python --project=machine-learning/evolutionary-algorithm/genetic-algorithm
+    uv run uvtask static-type-check-python --project=machine-learning/gradio/applications/classify-image
+    uv run uvtask static-type-check-python --project=machine-learning/graph-neural-network
+    uv run uvtask static-type-check-python --project=machine-learning/hm-cuml
+    uv run uvtask static-type-check-python --project=machine-learning/hm-scikit-learn
+    uv run uvtask static-type-check-python --project=machine-learning/hyperparameter-optimization/hm-optuna
+    uv run uvtask static-type-check-python --project=machine-learning/knowledge-distillation
+    uv run uvtask static-type-check-python --project=machine-learning/liquid-neural-network
+    uv run uvtask static-type-check-python --project=machine-learning/named-entity-recognition/bert
+    uv run uvtask static-type-check-python --project=machine-learning/named-entity-recognition/hm-gliner
+    uv run uvtask static-type-check-python --project=machine-learning/neural-forecasting/forecast-air-passenger-number
+    uv run uvtask static-type-check-python --project=machine-learning/nvidia-dali
+    uv run uvtask static-type-check-python --project=multimodal-data-platform/data-analytics/cudf/analyze-transactions
+    uv run uvtask static-type-check-python --project=multimodal-data-platform/data-analytics/daft/analyze-transactions
+    uv run uvtask static-type-check-python --project=multimodal-data-platform/data-analytics/hm-cupy
+    uv run uvtask static-type-check-python --project=multimodal-data-platform/data-analytics/hm-geopandas
+    uv run uvtask static-type-check-python --project=multimodal-data-platform/data-analytics/hm-marimo
+    uv run uvtask static-type-check-python --project=multimodal-data-platform/data-analytics/hm-narwhals
+    uv run uvtask static-type-check-python --project=multimodal-data-platform/data-analytics/hm-numba
+    uv run uvtask static-type-check-python --project=multimodal-data-platform/data-analytics/pandas/analyze-transactions
+    uv run uvtask static-type-check-python --project=multimodal-data-platform/data-analytics/polars/analyze-transactions-cpu
+    uv run uvtask static-type-check-python --project=multimodal-data-platform/data-analytics/polars/analyze-transactions-gpu
+    uv run uvtask static-type-check-python --project=multimodal-data-platform/data-crawling/hm-crawl4ai
+    uv run uvtask static-type-check-python --project=multimodal-data-platform/data-crawling/hm-firecrawl
+    uv run uvtask static-type-check-python --project=multimodal-data-platform/data-extraction/hm-docling
+    uv run uvtask static-type-check-python --project=multimodal-data-platform/data-extraction/hm-mineru
+    uv run uvtask static-type-check-python --project=multimodal-data-platform/data-extraction/hm-olmocr
+    uv run uvtask static-type-check-python --project=multimodal-data-platform/data-orchestration/argo-workflows/digit-classifier
+    uv run uvtask static-type-check-python --project=multimodal-data-platform/data-orchestration/argo-workflows/flight-inspector
+    uv run uvtask static-type-check-python --project=multimodal-data-platform/data-orchestration/hm-airflow
+    uv run uvtask static-type-check-python --project=multimodal-data-platform/data-orchestration/hm-dbos
+    uv run uvtask static-type-check-python --project=multimodal-data-platform/data-orchestration/hm-prefect/workflows/calculate
+    uv run uvtask static-type-check-python --project=multimodal-data-platform/data-orchestration/hm-prefect/workflows/daft-analysis
+    uv run uvtask static-type-check-python --project=multimodal-data-platform/data-orchestration/hm-prefect/workflows/greet
+    uv run uvtask static-type-check-python --project=multimodal-data-platform/data-orchestration/hm-prefect/workflows/ingest-parquet-to-iceberg
+    uv run uvtask static-type-check-python --project=multimodal-data-platform/data-processing/cocoindex/flows/embed-markdown-to-postgres
+    uv run uvtask static-type-check-python --project=multimodal-data-platform/data-processing/convert-robot-data-to-lance/convert-lerobot-to-lance
+    uv run uvtask static-type-check-python --project=multimodal-data-platform/data-processing/convert-robot-data-to-lance/convert-mcap-to-lance
+    uv run uvtask static-type-check-python --project=multimodal-data-platform/data-processing/convert-robot-data-to-lance/convert-rrd-to-lance
+    uv run uvtask static-type-check-python --project=multimodal-data-platform/data-processing/convert-robot-data-to-lance/recording-lance
+    uv run uvtask static-type-check-python --project=multimodal-data-platform/data-processing/ingest-flac-to-parquet
+    uv run uvtask static-type-check-python --project=multimodal-data-platform/data-processing/kafka/kafka-client/sticky-telemetry-stream/sticky-telemetry-stream-publisher
+    uv run uvtask static-type-check-python --project=multimodal-data-platform/data-processing/kafka/kafka-client/sticky-telemetry-stream/sticky-telemetry-stream-subscriber
+    uv run uvtask static-type-check-python --project=multimodal-data-platform/data-processing/nats/sticky-telemetry-stream/sticky-telemetry-stream-publisher
+    uv run uvtask static-type-check-python --project=multimodal-data-platform/data-processing/nats/sticky-telemetry-stream/sticky-telemetry-stream-subscriber
+    uv run uvtask static-type-check-python --project=multimodal-data-platform/data-processing/nats/telemetry-stream/telemetry-stream-publisher
+    uv run uvtask static-type-check-python --project=multimodal-data-platform/data-processing/nats/telemetry-stream/telemetry-stream-subscriber
+    uv run uvtask static-type-check-python --project=multimodal-data-platform/data-processing/pathway/pipelines/aggregate-hourly-events
+    uv run uvtask static-type-check-python --project=multimodal-data-platform/data-processing/pulsar/audio-stream/audio-stream-flink-compute
+    uv run uvtask static-type-check-python --project=multimodal-data-platform/data-processing/pulsar/sticky-telemetry-stream/sticky-telemetry-stream-flink-compute
+    uv run uvtask static-type-check-python --project=multimodal-data-platform/data-processing/pulsar/sticky-telemetry-stream/sticky-telemetry-stream-integration-test
+    uv run uvtask static-type-check-python --project=multimodal-data-platform/data-processing/pulsar/sticky-telemetry-stream/sticky-telemetry-stream-pulsar-publisher
+    uv run uvtask static-type-check-python --project=multimodal-data-platform/data-processing/pulsar/sticky-telemetry-stream/sticky-telemetry-stream-subscriber
+    uv run uvtask static-type-check-python --project=multimodal-data-platform/data-processing/pulsar/sticky-telemetry-stream/sticky-telemetry-stream-validate-function
+    uv run uvtask static-type-check-python --project=multimodal-data-platform/data-processing/spark/applications/analyze-coffee-customers
+    uv run uvtask static-type-check-python --project=multimodal-data-platform/data-processing/spark/applications/find-retired-people-python
+    uv run uvtask static-type-check-python --project=multimodal-data-platform/data-processing/spark/applications/find-taxi-top-routes
+    uv run uvtask static-type-check-python --project=multimodal-data-platform/data-processing/spark/applications/find-taxi-top-routes-sql
+    uv run uvtask static-type-check-python --project=multimodal-data-platform/data-processing/spark/applications/recommend-movies
+    uv run uvtask static-type-check-python --project=multimodal-data-platform/data-processing/spark/applications/spark-connect
+    uv run uvtask static-type-check-python --project=multimodal-data-platform/data-storage/delta-lake/read-delta-lake-by-amazon-athena
+    uv run uvtask static-type-check-python --project=multimodal-data-platform/data-storage/delta-lake/read-delta-lake-by-trino
+    uv run uvtask static-type-check-python --project=multimodal-data-platform/data-storage/delta-lake/write-to-delta-lake
+    uv run uvtask static-type-check-python --project=multimodal-data-platform/data-storage/duckdb/query-duckdb
+    uv run uvtask static-type-check-python --project=multimodal-data-platform/data-storage/duckdb/query-lance
+    uv run uvtask static-type-check-python --project=multimodal-data-platform/data-storage/duckdb/query-parquet
+    uv run uvtask static-type-check-python --project=multimodal-data-platform/data-storage/duckdb/query-protobuf
+    uv run uvtask static-type-check-python --project=multimodal-data-platform/data-storage/hdf5
+    uv run uvtask static-type-check-python --project=multimodal-data-platform/data-storage/hm-lancedb
+    uv run uvtask static-type-check-python --project=multimodal-data-platform/data-storage/hm-protobuf
+    uv run uvtask static-type-check-python --project=multimodal-data-platform/data-storage/hm-vortex
+    uv run uvtask static-type-check-python --project=multimodal-data-platform/data-storage/hm-zipnn
+    uv run uvtask static-type-check-python --project=multimodal-data-platform/data-storage/lance
+    uv run uvtask static-type-check-python --project=multimodal-data-platform/data-storage/turso
+    uv run uvtask static-type-check-python --project=multimodal-data-platform/data-transport/arrow-flight/arrow-flight-client
+    uv run uvtask static-type-check-python --project=multimodal-data-platform/data-visualization/dash/csv-visualizer
+    uv run uvtask static-type-check-python --project=multimodal-data-platform/data-visualization/dash/parquet-visualizer
+    uv run uvtask static-type-check-python --project=multimodal-data-platform/data-visualization/grafana/hm-dashboard
+    uv run uvtask static-type-check-python --project=multimodal-data-platform/data-visualization/hm-pygwalker
+    uv run uvtask static-type-check-python --project=multimodal-data-platform/data-visualization/iads/iads-data-manager/iads-config-reader
+    uv run uvtask static-type-check-python --project=multimodal-data-platform/data-visualization/iads/iads-data-manager/iads-data-reader
+    uv run uvtask static-type-check-python --project=multimodal-data-platform/data-visualization/plotly/heatmap
+    uv run uvtask static-type-check-python --project=multimodal-data-platform/data-visualization/streamlit/applications/live-line-chart
+    uv run uvtask static-type-check-python --project=multimodal-data-platform/data-visualization/streamlit/applications/map
+    uv run uvtask static-type-check-python --project=network/wireless/software-defined-radio/gnu-radio-receiver
+    uv run uvtask static-type-check-python --project=network/wireless/software-defined-radio/limesdr-transceiver
+    uv run uvtask static-type-check-python --project=physical-ai/autonomy/camera-radar-fusion
+    uv run uvtask static-type-check-python --project=physical-ai/autonomy/vision-based-driving
+    uv run uvtask static-type-check-python --project=physical-ai/robotics/real-to-sim-to-real
+    uv run uvtask static-type-check-python --project=physical-ai/robotics/simulation/hm-genesis
+    uv run uvtask static-type-check-python --project=physical-ai/robotics/towel-folding
+    uv run uvtask static-type-check-python --project=physical-ai/vision-language-action-model/alpamayo-1
+    uv run uvtask static-type-check-python --project=physical-ai/vision-language-action-model/hm-openpi
+    uv run uvtask static-type-check-python --project=physical-ai/vision-language-action-model/openvla
+    uv run uvtask static-type-check-python --project=physical-ai/vision-language-action-model/vision-language-action/infer
+    uv run uvtask static-type-check-python --project=physical-ai/vision-language-action-model/vision-language-action/lib
+    uv run uvtask static-type-check-python --project=physical-ai/vision-language-action-model/vision-language-action/train
+    uv run uvtask static-type-check-python --project=physical-ai/world-foundation-model/nvidia-cosmos
+    uv run uvtask static-type-check-python --project=post-training/fine-tuning/direct-preference-optimization/low-rank-adaptation
+    uv run uvtask static-type-check-python --project=post-training/fine-tuning/group-relative-policy-optimization/low-rank-adaptation
+    uv run uvtask static-type-check-python --project=post-training/fine-tuning/hm-axolotl
+    uv run uvtask static-type-check-python --project=post-training/fine-tuning/hm-swift
+    uv run uvtask static-type-check-python --project=post-training/fine-tuning/hm-tinker
+    uv run uvtask static-type-check-python --project=post-training/fine-tuning/hm-unsloth
+    uv run uvtask static-type-check-python --project=post-training/fine-tuning/llama-factory
+    uv run uvtask static-type-check-python --project=post-training/fine-tuning/proximal-policy-optimization/low-rank-adaptation
+    uv run uvtask static-type-check-python --project=post-training/fine-tuning/reinforce-leave-one-out/low-rank-adaptation
+    uv run uvtask static-type-check-python --project=post-training/fine-tuning/supervised-fine-tuning/low-rank-adaptation
+    uv run uvtask static-type-check-python --project=post-training/fine-tuning/supervised-fine-tuning/quantized-low-rank-adaptation
+    uv run uvtask static-type-check-python --project=post-training/quantization
+    uv run uvtask static-type-check-python --project=pre-training/training-optimization/automatic-mixed-precision
+    uv run uvtask static-type-check-python --project=pre-training/training-optimization/hm-deepspeed
+    uv run uvtask static-type-check-python --project=pre-training/training-paradigm/causal-language-model/qwen3
+    uv run uvtask static-type-check-python --project=pre-training/training-paradigm/masked-language-model/convert-modern-bert-to-core-ml
+    uv run uvtask static-type-check-python --project=pre-training/training-paradigm/masked-language-model/modern-bert
+    uv run uvtask static-type-check-python --project=pre-training/training-paradigm/masked-language-model/neo-bert
+    uv run uvtask static-type-check-python --project=quantum-computing
+    uv run uvtask static-type-check-python --project=recommendation-system/movie-recommendation
+    uv run uvtask static-type-check-python --project=reinforcement-learning/q-learning
+    uv run uvtask static-type-check-python --project=reinforcement-learning/rocket-landing
+    uv run uvtask static-type-check-python --project=reinforcement-learning/sampling-versus-gradient
+    uv run uvtask static-type-check-python --project=reinforcement-learning/super-mario-bros
+    uv run uvtask static-type-check-python --project=scientific-computing/hm-nvidia-physicsnemo
+    uv run uvtask static-type-check-python --project=scientific-computing/hm-sunpy
+    uv run uvtask static-type-check-python --project=scientific-computing/surrogate-model
+    uv run uvtask static-type-check-python --project=security/hm-opal-client
+    uv run uvtask static-type-check-python --project=system-tool/bazel/apps/guest-list
+    uv run uvtask static-type-check-python --project=system-tool/bazel/libs/guest-schema/python
+    uv run uvtask static-type-check-python --project=system-tool/hm-xxhash
+    uv run uvtask static-type-check-python --project=vision-language-model/qwen-vl
+    uv run uvtask static-type-check-python --project=voice-ai/audio-signal-analysis/hm-librosa
+    uv run uvtask static-type-check-python --project=voice-ai/automatic-speech-recognition-evaluation/hm-jiwer
+    uv run uvtask static-type-check-python --project=voice-ai/automatic-speech-recognition-fine-tuning/fine-tune-whisper
+    uv run uvtask static-type-check-python --project=voice-ai/automatic-speech-recognition-inference/hm-faster-whisper
+    uv run uvtask static-type-check-python --project=voice-ai/automatic-speech-recognition-inference/hm-whisperx
+    uv run uvtask static-type-check-python --project=voice-ai/automatic-speech-recognition-inference/nvidia-nemo
+    uv run uvtask static-type-check-python --project=voice-ai/automatic-speech-recognition-inference/qwen3-asr
+    uv run uvtask static-type-check-python --project=voice-ai/speaker-diarization/streaming-sortformer-diarizer
+    uv run uvtask static-type-check-python --project=voice-ai/speech-quality-assessment/torchaudio-squim
+    uv run uvtask static-type-check-python --project=voice-ai/voice-activity-detection/hm-silero-vad
+    uv run uvtask static-type-check-python --project=voice-ai/voice-activity-detection/rnnoise-vad
+    uv run uvtask static-type-check-python --project=voice-ai/voice-activity-detection/webrtc-vad
 
 static-type-check-typescript:
     cd agent/red-teaming/hm-promptfoo && just static-type-check-typescript

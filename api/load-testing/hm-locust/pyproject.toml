@@ -10,9 +10,9 @@ dependencies = [
 
 [dependency-groups]
 dev = [
-  "poethepoet==0.49.0",
   "pytest-cov==7.1.0",
   "pytest==9.2.0",
+  "uvtask==0.13.0",
 ]
 
 [tool.uv]
@@ -20,7 +20,7 @@ package = false
 required-version = ">=0.14.0"
 exclude-newer = "3 days"
 
-[tool.poe.tasks]
-dev = "locust --config=src/locust.conf"
-test = { cmd = "pytest --verbose --verbose", env = { ENVIRONMENT = "test" } }
-test-coverage = { cmd = "pytest --cov=. --cov-report=xml", env = { ENVIRONMENT = "test" } }
+[tool.run-script]
+dev = "uv run locust --config=src/locust.conf"
+test = "ENVIRONMENT=test uv run pytest --verbose --verbose"
+test-coverage = "ENVIRONMENT=test uv run pytest --cov=. --cov-report=xml"

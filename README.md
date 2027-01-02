@@ -1036,7 +1036,7 @@ Some experiments go beyond what's practical in production. Take what works for y
 - **asyncpg** - PostgreSQL client library
 - **pytest** - Unit testing
 - **Uvicorn** - Asynchronous server gateway interface (ASGI) server
-- **Poe the Poet** - Task runner
+- **uvtask** - Task runner
 - **uv** - Python package management
 
 ### Node.js

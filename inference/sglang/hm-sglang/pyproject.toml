@@ -8,9 +8,9 @@ dependencies = [
 
 [dependency-groups]
 dev = [
-  "poethepoet==0.49.0",
   "pytest-cov==7.1.0",
   "pytest==9.2.0",
+  "uvtask==0.13.0",
 ]
 
 [tool.uv]
@@ -18,9 +18,9 @@ package = false
 required-version = ">=0.14.0"
 exclude-newer = "3 days"
 
-[tool.poe.tasks]
-launch-server = "python -m sglang.launch_server --model-path=Qwen/Qwen2.5-0.5B-Instruct --port=19863"
+[tool.run-script]
+launch-server = "uv run python -m sglang.launch_server --model-path=Qwen/Qwen2.5-0.5B-Instruct --port=19863"
 
-dev = "python src/main.py"
-test = "pytest --verbose --verbose"
-test-coverage = "pytest --cov=. --cov-report=xml"
+dev = "uv run python src/main.py"
+test = "uv run pytest --verbose --verbose"
+test-coverage = "uv run pytest --cov=. --cov-report=xml"

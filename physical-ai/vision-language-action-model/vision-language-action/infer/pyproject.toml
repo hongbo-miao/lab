@@ -10,9 +10,9 @@ dependencies = [
 
 [dependency-groups]
 dev = [
-  "poethepoet",
   "pytest-cov",
   "pytest==9.1.1",
+  "uvtask",
 ]
 
 [tool.uv]
@@ -24,7 +24,7 @@ override-dependencies = ["pywin32; sys_platform == 'win32'"]
 [tool.uv.sources]
 vision-language-action-lib = { path = "../lib" }
 
-[tool.poe.tasks]
-dev = "python src/main.py"
-test = "pytest --verbose --verbose"
-test-coverage = "pytest --cov=. --cov-report=xml"
+[tool.run-script]
+dev = "uv run python src/main.py"
+test = "uv run pytest --verbose --verbose"
+test-coverage = "uv run pytest --cov=. --cov-report=xml"

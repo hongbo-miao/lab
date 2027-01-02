@@ -12,7 +12,7 @@ dev:
         --output_dir=output
 
 test:
-    uv run poe test
+    uv run uvtask test
 
 test-coverage:
-    uv run poe test-coverage
+    uv run uvtask test-coverage

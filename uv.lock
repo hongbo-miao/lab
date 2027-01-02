@@ -49,12 +49,12 @@ dev = [
     { name = "malt" },
     { name = "nb-clean" },
     { name = "pip" },
-    { name = "poethepoet" },
     { name = "ruff" },
     { name = "rust-just" },
     { name = "sqruff" },
     { name = "tombi" },
     { name = "ty" },
+    { name = "uvtask" },
     { name = "vsg" },
     { name = "yamllint" },
     { name = "zizmor" },
@@ -70,12 +70,12 @@ dev = [
     { name = "malt", specifier = "==0.4.0" },
     { name = "nb-clean", specifier = "==6.0.0" },
     { name = "pip", specifier = "==26.3.1" },
-    { name = "poethepoet", specifier = "==0.49.0" },
     { name = "ruff", specifier = "==0.17.8" },
     { name = "rust-just", specifier = "==1.60.0" },
     { name = "sqruff", specifier = "==0.44.0" },
     { name = "tombi", specifier = "==1.12.10" },
     { name = "ty", specifier = "==1.5.0" },
+    { name = "uvtask", specifier = "==0.13.0" },
     { name = "vsg", specifier = "==3.36.0" },
     { name = "yamllint", specifier = "==1.38.0" },
     { name = "zizmor", specifier = "==1.33.1" },
@@ -121,18 +121,6 @@ source = { registry = "https://pypi.org/simple" }
 sdist = { url = "https://files.pythonhosted.org/packages/a0/8b/08f444d34df3d628402a0ab6ba23de930808fe69f56f4a6cd25aecbf7609/pip-26.3.1.tar.gz", hash = "sha256:ee241985dd691cdaad474d27452e5014a546fb24b174c8b6419f8b77792c6a79", size = 1934584, upload-time = "2026-12-10T06:47:35.631Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/81/58/267b69da183283de67d6f1567dca30b7725f556a5a96451a096e426097e4/pip-26.3.1-py3-none-any.whl", hash = "sha256:5a08f47025d7d2502ca1434017098ba9ad26ab253cbfde8065aa4accc0d22afb", size = 1951159, upload-time = "2026-12-10T06:47:33.919Z" },
-]
-
-[[package]]
-name = "poethepoet"
-version = "0.49.0"
-source = { registry = "https://pypi.org/simple" }
-dependencies = [
-    { name = "pyyaml" },
-]
-sdist = { url = "https://files.pythonhosted.org/packages/4e/7e/160d391368d359f7dd6dd647575499c395687beb4a6b2ebfbfbf8a20b817/poethepoet-0.49.0.tar.gz", hash = "sha256:256b72c057b5f60341bbe09498212939e558341fac4ab59d0ce478aca04f0d2a", size = 157750, upload-time = "2026-10-15T06:08:57.094Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/a1/f5/a2404b9cb3c299cd148533d07e1a378b60aa4ae640c69fb522596ca157ae/poethepoet-0.49.0-py3-none-any.whl", hash = "sha256:97b456f3c52c9af75d4bc504e0f5cfee44545a84f446ba645a0a8f6a0131422f", size = 195985, upload-time = "2026-10-15T06:08:55.332Z" },
 ]
 
 [[package]]
@@ -271,6 +259,15 @@ wheels = [
     { url = "https://files.pythonhosted.org/packages/25/a9/d4e67f5fff2a68322ac2958fb0061ee13453aa76897999b9830fabe214d8/ty-1.5.0-py3-none-musllinux_1_2_armv7l.whl", hash = "sha256:e4b5677666412f3c5b87be967dac91bbd8dfdbe6321738b9d215b8681d556165", size = 15365134, upload-time = "2026-12-17T10:20:17.249Z" },
     { url = "https://files.pythonhosted.org/packages/7d/08/2358206ad9dda1225ec51165df0c704196db99a64d50d334e6f81cd31ec4/ty-1.5.0-py3-none-musllinux_1_2_i686.whl", hash = "sha256:bdbcaa0cf94158e064d1b85769edda6181f1e8eca250765f9034f2f0a71011b7", size = 15846973, upload-time = "2026-12-17T10:20:19.599Z" },
     { url = "https://files.pythonhosted.org/packages/0d/a2/40d393b00e1193f04ec795b50bb9a73ec935e1e36314a8b69830865463ac/ty-1.5.0-py3-none-musllinux_1_2_x86_64.whl", hash = "sha256:514308f4282bc631150e398b6ee985b2db706f15d61babc44d6d6fd88f4b01c0", size = 16152288, upload-time = "2026-12-17T10:20:21.96Z" },
+]
+
+[[package]]
+name = "uvtask"
+version = "0.13.0"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/70/65/7af9bcec542f05e307d386136b3a9316fba93440af3f75256871ec2874df/uvtask-0.13.0.tar.gz", hash = "sha256:06ee12364faa38bec3e099a488a9a0c65cf09fc84cd5a424fd52291e69103390", size = 19359, upload-time = "2026-08-03T14:53:52.671Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/3d/ee/5ad6597ab5b85930a5d2a45c3966a23a00ac992231fec55a4b6b3c2eadd1/uvtask-0.13.0-py3-none-any.whl", hash = "sha256:503b18b59dce851b59a9c57ebbafdf0328df2e446b06280efb6fb6761eec2196", size = 21967, upload-time = "2026-08-03T14:53:51.35Z" },
 ]
 
 [[package]]

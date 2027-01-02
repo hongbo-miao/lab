@@ -68,7 +68,7 @@ jobs:
       - name: Test
         working-directory: embedded-system/can-bus/decode-can-blf-data
         run: |
-          uv run --locked poe test-coverage
+          uv run --locked uvtask test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
         with:
@@ -101,7 +101,7 @@ jobs:
       - name: Test
         working-directory: embedded-system/can-bus/decode-can-mf4-data
         run: |
-          uv run --locked poe test-coverage
+          uv run --locked uvtask test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
         with:
@@ -134,7 +134,7 @@ jobs:
       - name: Test
         working-directory: embedded-system/can-bus/decode-can-trc-data
         run: |
-          uv run --locked poe test-coverage
+          uv run --locked uvtask test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
         with:
@@ -167,7 +167,7 @@ jobs:
       - name: Test
         working-directory: embedded-system/can-bus/format-can-data
         run: |
-          uv run --locked poe test-coverage
+          uv run --locked uvtask test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
         with:
@@ -227,7 +227,7 @@ jobs:
       - name: Test
         working-directory: embedded-system/hardware-in-the-loop/national-instruments/hm-pyvisa
         run: |
-          uv run --locked poe test-coverage
+          uv run --locked uvtask test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
         with:
@@ -260,7 +260,7 @@ jobs:
       - name: Test
         working-directory: embedded-system/hardware-in-the-loop/national-instruments/hm-tdms
         run: |
-          uv run --locked poe test-coverage
+          uv run --locked uvtask test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
         with:
@@ -293,7 +293,7 @@ jobs:
       - name: Test
         working-directory: embedded-system/hardware-in-the-loop/national-instruments/veristand/veristand
         run: |
-          uv run --locked poe test-coverage
+          uv run --locked uvtask test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
         with:
@@ -326,7 +326,7 @@ jobs:
       - name: Test
         working-directory: embedded-system/hm-serial
         run: |
-          uv run --locked poe test-coverage
+          uv run --locked uvtask test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
         with:
@@ -359,7 +359,7 @@ jobs:
       - name: Test
         working-directory: embedded-system/pack-unpack-data
         run: |
-          uv run --locked poe test-coverage
+          uv run --locked uvtask test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
         with:

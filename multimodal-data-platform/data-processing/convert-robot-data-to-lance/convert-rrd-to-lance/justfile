@@ -5,13 +5,13 @@ install-dependencies:
     uv sync --dev
 
 generate-sample:
-    uv run poe generate-sample
+    uv run uvtask generate-sample
 
 dev: generate-sample
-    uv run poe dev
+    uv run uvtask dev
 
 test:
-    uv run poe test
+    uv run uvtask test
 
 test-coverage:
-    uv run poe test-coverage
+    uv run uvtask test-coverage

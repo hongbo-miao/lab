@@ -5,16 +5,16 @@ install-dependencies:
     uv sync --dev
 
 dev:
-    uv run poe dev
+    uv run uvtask dev
 
 play:
-    uv run poe play
+    uv run uvtask play
 
 play-yourself:
-    uv run poe play-yourself
+    uv run uvtask play-yourself
 
 test:
-    uv run poe test
+    uv run uvtask test
 
 test-coverage:
-    uv run poe test-coverage
+    uv run uvtask test-coverage

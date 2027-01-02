@@ -95,7 +95,7 @@ jobs:
       - name: Test
         working-directory: physical-ai/autonomy/camera-radar-fusion
         run: |
-          uv run --locked poe test-coverage
+          uv run --locked uvtask test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
         with:
@@ -157,7 +157,7 @@ jobs:
       - name: Test
         working-directory: physical-ai/autonomy/vision-based-driving
         run: |
-          uv run --locked poe test-coverage
+          uv run --locked uvtask test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
         with:
@@ -190,7 +190,7 @@ jobs:
       - name: Test
         working-directory: physical-ai/robotics/real-to-sim-to-real
         run: |
-          uv run --locked poe test-coverage
+          uv run --locked uvtask test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
         with:
@@ -266,7 +266,7 @@ jobs:
       - name: Test
         working-directory: physical-ai/robotics/simulation/hm-genesis
         run: |
-          uv run --locked poe test-coverage
+          uv run --locked uvtask test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
         with:
@@ -343,7 +343,7 @@ jobs:
       - name: Test
         working-directory: physical-ai/robotics/simulation/robot-simulators/genesis-world
         run: |
-          uv run --locked poe test-coverage
+          uv run --locked uvtask test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
         with:
@@ -376,7 +376,7 @@ jobs:
       - name: Test
         working-directory: physical-ai/robotics/simulation/robot-simulators/mujoco
         run: |
-          uv run --locked poe test-coverage
+          uv run --locked uvtask test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
         with:
@@ -409,7 +409,7 @@ jobs:
       - name: Test
         working-directory: physical-ai/robotics/simulation/robot-simulators/newton
         run: |
-          uv run --locked poe test-coverage
+          uv run --locked uvtask test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
         with:
@@ -442,7 +442,7 @@ jobs:
       - name: Test
         working-directory: physical-ai/robotics/simulation/robot-simulators/report
         run: |
-          uv run --locked poe test-coverage
+          uv run --locked uvtask test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
         with:
@@ -475,7 +475,7 @@ jobs:
       - name: Test
         working-directory: physical-ai/robotics/simulation/robot-simulators/rerun-server
         run: |
-          uv run --locked poe test-coverage
+          uv run --locked uvtask test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
         with:
@@ -508,7 +508,7 @@ jobs:
       - name: Test
         working-directory: physical-ai/robotics/towel-folding
         run: |
-          uv run --locked poe test-coverage
+          uv run --locked uvtask test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
         with:
@@ -541,7 +541,7 @@ jobs:
       - name: Test
         working-directory: physical-ai/vision-language-action-model/alpamayo-1
         run: |
-          uv run --locked poe test-coverage
+          uv run --locked uvtask test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
         with:
@@ -574,7 +574,7 @@ jobs:
       - name: Test
         working-directory: physical-ai/vision-language-action-model/hm-openpi
         run: |
-          uv run --locked poe test-coverage
+          uv run --locked uvtask test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
         with:
@@ -607,7 +607,7 @@ jobs:
       - name: Test
         working-directory: physical-ai/vision-language-action-model/openvla
         run: |
-          uv run --locked poe test-coverage
+          uv run --locked uvtask test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
         with:
@@ -640,7 +640,7 @@ jobs:
       - name: Test
         working-directory: physical-ai/vision-language-action-model/vision-language-action/infer
         run: |
-          uv run --locked poe test-coverage
+          uv run --locked uvtask test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
         with:
@@ -673,7 +673,7 @@ jobs:
       - name: Test
         working-directory: physical-ai/vision-language-action-model/vision-language-action/train
         run: |
-          uv run --locked poe test-coverage
+          uv run --locked uvtask test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
         with:
@@ -706,7 +706,7 @@ jobs:
       - name: Test
         working-directory: physical-ai/world-foundation-model/nvidia-cosmos
         run: |
-          uv run --locked poe test-coverage
+          uv run --locked pytest --cov=. --cov-report=xml
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
         with:

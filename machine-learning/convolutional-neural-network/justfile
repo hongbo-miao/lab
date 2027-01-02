@@ -5,20 +5,20 @@ install-dependencies:
     uv sync --dev
 
 dev:
-    uv run poe dev
+    uv run uvtask dev
 
 dev-wandb-offline:
     WANDB_MODE=offline \
-    uv run poe dev
+    uv run uvtask dev
 
 dev-download-original-data:
-    uv run poe dev --should_download_original_data
+    uv run uvtask dev --should_download_original_data
 
 test:
-    uv run poe test
+    uv run uvtask test
 
 test-coverage:
-    uv run poe test-coverage
+    uv run uvtask test-coverage
 
 dvc-initialize:
     uv run dvc init

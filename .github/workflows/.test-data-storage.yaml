@@ -116,7 +116,7 @@ jobs:
       - name: Test
         working-directory: multimodal-data-platform/data-storage/turso
         run: |
-          uv run --locked poe test-coverage
+          uv run --locked uvtask test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
         with:
@@ -149,7 +149,7 @@ jobs:
       - name: Test
         working-directory: multimodal-data-platform/data-storage/duckdb/query-amazon-s3
         run: |
-          uv run --locked poe test-coverage
+          uv run --locked uvtask test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
         with:
@@ -182,7 +182,7 @@ jobs:
       - name: Test
         working-directory: multimodal-data-platform/data-storage/duckdb/query-duckdb
         run: |
-          uv run --locked poe test-coverage
+          uv run --locked uvtask test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
         with:
@@ -215,7 +215,7 @@ jobs:
       - name: Test
         working-directory: multimodal-data-platform/data-storage/duckdb/query-lance
         run: |
-          uv run --locked poe test-coverage
+          uv run --locked uvtask test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
         with:
@@ -248,7 +248,7 @@ jobs:
       - name: Test
         working-directory: multimodal-data-platform/data-storage/duckdb/query-parquet
         run: |
-          uv run --locked poe test-coverage
+          uv run --locked uvtask test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
         with:
@@ -281,7 +281,7 @@ jobs:
       - name: Test
         working-directory: multimodal-data-platform/data-storage/duckdb/query-protobuf
         run: |
-          uv run --locked poe test-coverage
+          uv run --locked uvtask test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
         with:
@@ -314,7 +314,7 @@ jobs:
       - name: Test
         working-directory: multimodal-data-platform/data-storage/delta-lake/read-delta-lake-by-amazon-athena
         run: |
-          uv run --locked poe test-coverage
+          uv run --locked uvtask test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
         with:
@@ -347,7 +347,7 @@ jobs:
       - name: Test
         working-directory: multimodal-data-platform/data-storage/delta-lake/read-delta-lake-by-trino
         run: |
-          uv run --locked poe test-coverage
+          uv run --locked uvtask test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
         with:
@@ -380,7 +380,7 @@ jobs:
       - name: Test
         working-directory: multimodal-data-platform/data-storage/delta-lake/write-to-delta-lake
         run: |
-          uv run --locked poe test-coverage
+          uv run --locked uvtask test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
         with:
@@ -413,7 +413,7 @@ jobs:
       - name: Test
         working-directory: multimodal-data-platform/data-storage/lance
         run: |
-          uv run --locked poe test-coverage
+          uv run --locked uvtask test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
         with:
@@ -446,7 +446,7 @@ jobs:
       - name: Test
         working-directory: multimodal-data-platform/data-storage/hm-lancedb
         run: |
-          uv run --locked poe test-coverage
+          uv run --locked uvtask test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
         with:
@@ -479,7 +479,7 @@ jobs:
       - name: Test
         working-directory: multimodal-data-platform/data-storage/hm-protobuf
         run: |
-          uv run --locked poe test-coverage
+          uv run --locked uvtask test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
         with:
@@ -512,7 +512,7 @@ jobs:
       - name: Test
         working-directory: multimodal-data-platform/data-storage/hm-vortex
         run: |
-          uv run --locked poe test-coverage
+          uv run --locked uvtask test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
         with:
@@ -546,7 +546,7 @@ jobs:
       - name: Test
         working-directory: multimodal-data-platform/data-storage/hm-zipnn
         run: |
-          uv run --locked poe test-coverage
+          uv run --locked uvtask test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
         with:
@@ -579,7 +579,7 @@ jobs:
       - name: Test
         working-directory: multimodal-data-platform/data-storage/hdf5
         run: |
-          uv run --locked poe test-coverage
+          uv run --locked uvtask test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
         with:

@@ -5,9 +5,9 @@ requires-python = "==3.15.3"
 
 [dependency-groups]
 dev = [
-  "poethepoet==0.49.0",
   "prefect-kubernetes==0.8.4",
   "prefect==3.9.9",
+  "uvtask==0.13.0",
 ]
 
 [tool.uv]
@@ -15,8 +15,8 @@ package = false
 required-version = ">=0.14.0"
 exclude-newer = "3 days"
 
-[tool.poe.tasks]
-profile-create = "prefect profile create"
-profile-use = "prefect profile use"
-config-set = "prefect config set"
-get-kubernetes-base-job-template = "prefect work-pool get-default-base-job-template --type=kubernetes"
+[tool.run-script]
+profile-create = "uv run prefect profile create"
+profile-use = "uv run prefect profile use"
+config-set = "uv run prefect config set"
+get-kubernetes-base-job-template = "uv run prefect work-pool get-default-base-job-template --type=kubernetes"
