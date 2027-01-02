@@ -2,6 +2,8 @@ package utils
 
 import (
 	"context"
+
+	"github.com/dgraph-io/dgo/v250"
 	"github.com/hongbo-miao/lab/api/api-go/graphql-server/internal/policies"
 	"github.com/open-policy-agent/opa/v1/rego"
 	"github.com/open-policy-agent/opa/v1/storage/inmem"
@@ -16,6 +18,18 @@ type OPA struct {
 	Decision bool `json:"decision"`
 }
 
+func NewOPAQuery(ctx context.Context) (rego.PreparedEvalQuery, error) {
+	var data map[string]interface{}
+	if err := util.UnmarshalJSON(policies.ReadData(), &data); err != nil {
+		return rego.PreparedEvalQuery{}, err
+	}
+	return rego.New(
+		rego.Query(defaultQuery),
+		rego.Store(inmem.NewFromObject(data)),
+		rego.Module(policyPath, string(policies.ReadPolicy())),
+	).PrepareForEval(ctx)
+}
+
 func getResult(ctx context.Context, query rego.PreparedEvalQuery, input map[string]interface{}) (bool, error) {
 	results, err := query.Eval(ctx, rego.EvalInput(input))
 	if err != nil {
@@ -25,8 +39,8 @@ func getResult(ctx context.Context, query rego.PreparedEvalQuery, input map[stri
 	return results.Allowed(), nil
 }
 
-func GetOPADecision(ctx context.Context, uid string, action string, resource string) (*OPA, error) {
-	me, err := GetMe(ctx, uid)
+func GetOPADecision(ctx context.Context, dgraphClient *dgo.Dgraph, opaQuery rego.PreparedEvalQuery, uid string, action string, resource string) (*OPA, error) {
+	me, err := GetMe(ctx, dgraphClient, uid)
 	if err != nil {
 		log.Error().Err(err).Msg("GetMe")
 		return nil, err
@@ -38,28 +52,7 @@ func GetOPADecision(ctx context.Context, uid string, action string, resource str
 		"resource": resource,
 	}
 
-	data := policies.ReadData()
-	var json map[string]interface{}
-	err = util.UnmarshalJSON(data, &json)
-	if err != nil {
-		log.Error().Err(err).Msg("UnmarshalJSON")
-		return nil, err
-	}
-	store := inmem.NewFromObject(json)
-	policy := policies.ReadPolicy()
-
-	query, err := rego.New(
-		rego.Query(defaultQuery),
-		rego.Store(store),
-		rego.Module(policyPath, string(policy)),
-	).PrepareForEval(ctx)
-
-	if err != nil {
-		log.Error().Err(err).Msg("PrepareForEval")
-		return nil, err
-	}
-
-	decision, err := getResult(ctx, query, input)
+	decision, err := getResult(ctx, opaQuery, input)
 	if err != nil {
 		return nil, err
 	}

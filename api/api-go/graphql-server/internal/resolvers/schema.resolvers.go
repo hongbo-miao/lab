@@ -20,7 +20,7 @@ func (r *mutationResolver) SetSeed(ctx context.Context, n int) (*utils.Seed, err
 
 // SignIn is the resolver for the signIn field.
 func (r *mutationResolver) SignIn(ctx context.Context, email string, password string) (*utils.JWT, error) {
-	return utils.SignIn(ctx, email, password)
+	return utils.SignIn(ctx, r.DgraphClient, r.JWTSecret, email, password)
 }
 
 // AdoptDog is the resolver for the adoptDog field.
@@ -29,7 +29,7 @@ func (r *mutationResolver) AdoptDog(ctx context.Context, id string) (*types.Dog,
 	if err != nil {
 		return nil, err
 	}
-	return utils.AdoptDog(ctx, myID, id)
+	return utils.AdoptDog(ctx, r.DgraphClient, r.OPAClient, myID, id)
 }
 
 // Seed is the resolver for the seed field.
@@ -53,7 +53,7 @@ func (r *queryResolver) Opa(ctx context.Context, action string, resource string)
 	if err != nil {
 		return nil, err
 	}
-	return utils.GetOPADecision(ctx, myID, action, resource)
+	return utils.GetOPADecision(ctx, r.DgraphClient, r.OPAQuery, myID, action, resource)
 }
 
 // Opal is the resolver for the opal field.
@@ -62,7 +62,7 @@ func (r *queryResolver) Opal(ctx context.Context, action string, resource string
 	if err != nil {
 		return nil, err
 	}
-	return utils.GetOPALDecision(ctx, myID, action, resource)
+	return utils.GetOPALDecision(ctx, r.DgraphClient, r.OPAClient, myID, action, resource)
 }
 
 // Me is the resolver for the me field.
@@ -71,7 +71,7 @@ func (r *queryResolver) Me(ctx context.Context) (*utils.Me, error) {
 	if err != nil {
 		return nil, err
 	}
-	return utils.GetMe(ctx, myID)
+	return utils.GetMe(ctx, r.DgraphClient, myID)
 }
 
 // User is the resolver for the user field.
@@ -80,12 +80,12 @@ func (r *queryResolver) User(ctx context.Context, id string) (*types.User, error
 	if err != nil {
 		return nil, err
 	}
-	return utils.GetUser(ctx, id)
+	return utils.GetUser(ctx, r.DgraphClient, id)
 }
 
 // Greeting is the resolver for the greeting field.
 func (r *queryResolver) Greeting(ctx context.Context, firstName string, lastName string) (*utils.Greeting, error) {
-	return utils.GetGreeting(ctx, firstName, lastName)
+	return utils.GetGreeting(ctx, r.GreetClient, firstName, lastName)
 }
 
 // Dog is the resolver for the dog field.
@@ -94,7 +94,7 @@ func (r *queryResolver) Dog(ctx context.Context, id string) (*types.Dog, error) 
 	if err != nil {
 		return nil, err
 	}
-	return utils.GetDog(ctx, myID, id)
+	return utils.GetDog(ctx, r.DgraphClient, r.OPAClient, myID, id)
 }
 
 // Mutation returns graph.MutationResolver implementation.

@@ -4,6 +4,7 @@ import (
 	"context"
 
 	"github.com/buger/jsonparser"
+	"github.com/dgraph-io/dgo/v250"
 	"github.com/go-resty/resty/v2"
 	"github.com/rs/zerolog/log"
 )
@@ -12,11 +13,8 @@ type OPAL struct {
 	Decision bool `json:"decision"`
 }
 
-func GetOPALDecision(ctx context.Context, uid string, action string, resource string) (*OPAL, error) {
-	config := GetConfig()
-	restyClient := resty.New()
-
-	me, err := GetMe(ctx, uid)
+func GetOPALDecision(ctx context.Context, dgraphClient *dgo.Dgraph, opaClient *resty.Client, uid string, action string, resource string) (*OPAL, error) {
+	me, err := GetMe(ctx, dgraphClient, uid)
 	if err != nil {
 		log.Error().Err(err).Msg("GetMe")
 		return nil, err
@@ -29,11 +27,11 @@ func GetOPALDecision(ctx context.Context, uid string, action string, resource st
 			"resource": resource,
 		},
 	}
-	res, err := restyClient.R().
+	res, err := opaClient.R().
 		SetContext(ctx).
 		SetHeader("Content-Type", "application/json").
 		SetBody(body).
-		Post("http://" + config.OPAHost + ":" + config.OPAPort + "/v1/data/app/rbac/allow")
+		Post("/v1/data/app/rbac/allow")
 	if err != nil {
 		log.Error().Err(err).Msg("GetOPALDecision")
 		return nil, err

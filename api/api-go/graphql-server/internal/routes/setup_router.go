@@ -6,11 +6,12 @@ import (
 	"github.com/gin-gonic/gin"
 	"github.com/hongbo-miao/lab/api/api-go/graphql-server/internal/controllers"
 	"github.com/hongbo-miao/lab/api/api-go/graphql-server/internal/handlers"
+	"github.com/hongbo-miao/lab/api/api-go/graphql-server/internal/resolvers"
 	"github.com/valkey-io/valkey-go"
 	"go.opentelemetry.io/contrib/instrumentation/github.com/gin-gonic/gin/otelgin"
 )
 
-func SetupRouter(env string, valkeyClient valkey.Client, s3Client *s3.Client) *gin.Engine {
+func SetupRouter(env string, valkeyClient valkey.Client, s3Client *s3.Client, resolver *resolvers.Resolver) *gin.Engine {
 	r := gin.New()
 	r.Use(otelgin.Middleware("hm-graphql-server"))
 	r.Use(gin.Recovery())
@@ -20,7 +21,7 @@ func SetupRouter(env string, valkeyClient valkey.Client, s3Client *s3.Client) *g
 	r.Use(logger.SetLogger())
 	r.GET("/", controllers.Health)
 	r.GET("/metrics", handlers.PrometheusHandler())
-	r.POST("/graphql", handlers.GraphQLHandler(valkeyClient))
+	r.POST("/graphql", handlers.GraphQLHandler(valkeyClient, resolver))
 	r.POST("/hasura/update-seed", controllers.UpdateSeed)
 	r.POST("/hasura/role-event-trigger", controllers.RoleEventTrigger)
 	r.POST("/upload", controllers.Upload(s3Client))

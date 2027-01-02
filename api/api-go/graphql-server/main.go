@@ -1,11 +1,17 @@
 package main
 
 import (
+	"context"
 	"github.com/aws/aws-sdk-go-v2/aws"
 	"github.com/aws/aws-sdk-go-v2/credentials"
 	"github.com/aws/aws-sdk-go-v2/service/s3"
+	"github.com/dgraph-io/dgo/v250"
+	"github.com/dgraph-io/dgo/v250/protos/api"
+	"github.com/go-resty/resty/v2"
+	"github.com/hongbo-miao/lab/api/api-go/graphql-server/internal/resolvers"
 	"github.com/hongbo-miao/lab/api/api-go/graphql-server/internal/routes"
 	"github.com/hongbo-miao/lab/api/api-go/graphql-server/internal/utils"
+	greet "github.com/hongbo-miao/lab/api/api-go/graphql-server/proto/greet/v1"
 	"github.com/rs/zerolog/log"
 	"github.com/valkey-io/valkey-go"
 	"net/http"
@@ -54,7 +60,31 @@ func main() {
 		UsePathStyle: true,
 	})
 
-	r := routes.SetupRouter(config.AppEnv, valkeyClient, s3Client)
+	dgraphConn, err := utils.NewGRPCConnection(config.DgraphHost, config.DgraphGRPCPort)
+	if err != nil {
+		log.Fatal().Err(err).Msg("utils.NewGRPCConnection Dgraph")
+	}
+	defer func() { _ = dgraphConn.Close() }()
+
+	grpcServerConn, err := utils.NewGRPCConnection(config.GRPCServerHost, config.GRPCServerPort)
+	if err != nil {
+		log.Fatal().Err(err).Msg("utils.NewGRPCConnection gRPC server")
+	}
+	defer func() { _ = grpcServerConn.Close() }()
+
+	opaQuery, err := utils.NewOPAQuery(context.Background())
+	if err != nil {
+		log.Fatal().Err(err).Msg("utils.NewOPAQuery")
+	}
+
+	r := routes.SetupRouter(config.AppEnv, valkeyClient, s3Client, &resolvers.Resolver{
+		JWTSecret: config.JWTSecret,
+		//nolint:staticcheck // dgo.NewClient, the replacement, fails when Dgraph is not up yet
+		DgraphClient: dgo.NewDgraphClient(api.NewDgraphClient(dgraphConn)),
+		GreetClient:  greet.NewGreetServiceClient(grpcServerConn),
+		OPAClient:    resty.New().SetBaseURL("http://" + config.OPAHost + ":" + config.OPAPort),
+		OPAQuery:     opaQuery,
+	})
 	if err := http.ListenAndServe(":"+config.Port, r); err != nil {
 		log.Fatal().Err(err).Msg("http.ListenAndServe")
 	}
