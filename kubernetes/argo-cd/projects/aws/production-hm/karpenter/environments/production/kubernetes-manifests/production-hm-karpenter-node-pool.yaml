@@ -7,9 +7,9 @@ spec:
   template:
     spec:
       nodeClassRef:
-        apiVersion: karpenter.k8s.aws/v1
+        group: karpenter.k8s.aws
         kind: EC2NodeClass
-        name: production-hm-karpenter-ec2-node-class
+        name: production-hm-karpenter-node-class
       requirements:
         - key: karpenter.k8s.aws/instance-category
           operator: In

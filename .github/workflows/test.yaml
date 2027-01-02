@@ -186,7 +186,7 @@ jobs:
               - 'pnpm-lock.yaml'
               - 'pnpm-workspace.yaml'
             kubernetes:
-              - 'kubernetes/manifests/**'
+              - '**/*.yaml'
             matlab:
               - '**/*.m'
               - '.config/.malt.toml'

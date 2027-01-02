@@ -177,14 +177,8 @@ lint-kubernetes-manifest:
         -kubernetes-version=1.34.0 \
         -schema-location=default \
         -schema-location='https://raw.githubusercontent.com/datreeio/CRDs-catalog/main/{{{{.Group}}/{{{{.ResourceKind}}_{{{{.ResourceAPIVersion}}.json' \
-        -ignore-filename-pattern='.*my-values.yaml' \
-        -ignore-filename-pattern=kubernetes/manifests/argocd/ \
-        -ignore-filename-pattern=kubernetes/manifests/elastic/ \
-        -ignore-filename-pattern=kubernetes/manifests/hm-kafka/ \
-        -ignore-filename-pattern=kubernetes/manifests/postgres-operator/ \
-        -ignore-filename-pattern=kubernetes/manifests/prometheus/ \
-        -ignore-filename-pattern=kubernetes/manifests/yugabyte/ \
-        kubernetes/manifests/
+        -skip=apiextensions.k8s.io/v1/CustomResourceDefinition,disaggregated.cluster.doris.com/v1/DorisDisaggregatedCluster,k3d.io/v1alpha5/Simple,kind.x-k8s.io/v1alpha4/Cluster,operator.yugabyte.io/v1alpha1/YBUniverse,ray.io/v1/RayCluster,spark.apache.org/v1/SparkApplication \
+        $(git grep --files-with-matches '^apiVersion:' -- '*.yaml' ':!kubernetes/talos')
 
 lint-markdown:
     pnpm run lint-markdown
