@@ -10,6 +10,7 @@ FROM docker.io/rust:1.101.0-slim-trixie AS server-builder
 WORKDIR /usr/src/app
 COPY server/Cargo.toml server/Cargo.lock ./
 COPY server/src/ src/
+ARG GIT_COMMIT
 RUN cargo build --locked --release
 
 # Minimal image without shell or package manager
