@@ -1554,8 +1554,10 @@ jobs:
       api-node: ${{ needs.detect-changes.outputs.api-node == 'true' }}
       grafana-panel-plugin: ${{ needs.detect-changes.outputs.grafana-panel-plugin == 'true' }}
       hm-promptfoo: ${{ needs.detect-changes.outputs.hm-promptfoo == 'true' }}
+      livekit-web: ${{ needs.detect-changes.outputs.livekit-web == 'true' }}
       mobile-android: ${{ needs.detect-changes.outputs.mobile-android == 'true' }}
       mobile-react-native: ${{ needs.detect-changes.outputs.mobile-react-native == 'true' }}
+      pulsar-audio-stream-web: ${{ needs.detect-changes.outputs.pulsar-audio-stream-web == 'true' }}
       voice-dictation: ${{ needs.detect-changes.outputs.voice-dictation == 'true' }}
       web-app: ${{ needs.detect-changes.outputs.web-app == 'true' }}
       web-playwright: ${{ needs.detect-changes.outputs.web-playwright == 'true' }}
