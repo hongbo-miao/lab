@@ -198,6 +198,12 @@ lint-natural-language:
 lint-natural-language-fix:
     pnpm run lint-natural-language-fix
 
+lint-nix:
+    cd system-tool/nix && just lint-nix
+
+lint-nix-fix:
+    cd system-tool/nix && just lint-nix-fix
+
 lint-opa:
     cd api/api-go/graphql-server && just lint-opa
 
