@@ -29,7 +29,7 @@
     "@opentelemetry/instrumentation-document-load": "0.72.0",
     "@sentry/svelte": "11.29.0",
     "@tabler/icons-svelte-runes": "3.64.0",
-    "posthog-js": "1.467.14",
+    "posthog-js": "1.467.18",
     "svelte": "5.63.0"
   },
   "devDependencies": {
