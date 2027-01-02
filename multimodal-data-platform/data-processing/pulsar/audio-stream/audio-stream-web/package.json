@@ -4,26 +4,25 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "tsc && vite build",
+    "build": "svelte-check && vite build",
     "dev": "vite",
     "lint-javascript": "oxlint --config=../../../../../.config/oxlint.config.ts && oxfmt --check",
     "lint-javascript-fix": "oxlint --config=../../../../../.config/oxlint.config.ts --fix && oxfmt",
-    "serve": "vite preview"
+    "serve": "vite preview",
+    "static-type-check-typescript": "svelte-check"
   },
   "dependencies": {
-    "@livekit/components-react": "2.9.26",
     "@shiguredo/rnnoise-wasm": "2025.1.5",
     "livekit-client": "2.26.3",
-    "react": "19.3.1",
-    "react-dom": "19.3.1"
+    "svelte": "5.63.1"
   },
   "devDependencies": {
+    "@sveltejs/ts-content-mapper": "0.2.2",
+    "@sveltejs/vite-plugin-svelte": "7.4.0",
     "@types/node": "26.6.12",
-    "@types/react": "19.3.4",
-    "@types/react-dom": "19.3.0",
-    "@vitejs/plugin-react-swc": "4.3.3",
     "oxfmt": "0.85.0",
     "oxlint": "1.100.0",
+    "svelte-check": "4.8.2",
     "typescript": "7.1.2",
     "vite": "8.4.6"
   },

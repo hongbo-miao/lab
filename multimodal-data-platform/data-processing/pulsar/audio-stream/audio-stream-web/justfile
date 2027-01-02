@@ -12,3 +12,6 @@ lint-javascript:
 
 lint-javascript-fix:
     pnpm run lint-javascript-fix
+
+static-type-check-typescript:
+    pnpm run static-type-check-typescript
