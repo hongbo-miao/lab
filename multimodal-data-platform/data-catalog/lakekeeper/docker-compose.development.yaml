@@ -95,13 +95,14 @@ services:
       retries: 5
       start_period: 10s
   rustfs:
-    image: docker.io/rustfs/rustfs:1.0.0-alpha.76
+    image: docker.io/rustfs/rustfs:1.1.0
     container_name: rustfs
     volumes:
       - rustfs-data:/data
     environment:
       RUSTFS_ACCESS_KEY: rustfs_admin
       RUSTFS_SECRET_KEY: rustfs_passw0rd
+      RUSTFS_REGION: us-west-2
     ports:
       - '127.0.0.1:9000:9000'
       - '127.0.0.1:9001:9001'
