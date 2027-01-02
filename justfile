@@ -533,14 +533,11 @@ lint-packer:
 lint-packer-fix:
     cd ai-infrastructure/packer/nebius-ubuntu && just lint-packer-fix
 
-lint-swift-format:
-    cd mobile/mobile-ios && just lint-swift-format
+lint-swift:
+    cd mobile/mobile-ios && just lint-swift
 
-lint-swift-format-fix:
-    cd mobile/mobile-ios && just lint-swift-format-fix
-
-lint-swift-lint:
-    cd mobile/mobile-ios && just lint-swift-lint
+lint-swift-fix:
+    cd mobile/mobile-ios && just lint-swift-fix
 
 lint-toml:
     uv run uvtask lint-toml

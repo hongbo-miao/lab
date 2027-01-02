@@ -46,11 +46,8 @@ test:
 test-coverage:
     bundle exec slather
 
-lint-swift-format:
-    swift format format . --recursive
-
-lint-swift-format-fix:
-    swift format format . --recursive --in-place
-
-lint-swift-lint:
+lint-swift:
     swift format lint . --recursive --strict
+
+lint-swift-fix:
+    swift format format . --recursive --in-place
