@@ -588,6 +588,7 @@ static-type-check-python:
     uv run poe static-type-check-python --project=ai-infrastructure/mlops/mlflow/experiments/classify-mnist
     uv run poe static-type-check-python --project=ai-infrastructure/nvidia-triton-inference-server/amazon-sagemaker-triton-resnet-50/deploy
     uv run poe static-type-check-python --project=ai-infrastructure/nvidia-triton-inference-server/amazon-sagemaker-triton-resnet-50/infer
+    uv run poe static-type-check-python --project=ai-infrastructure/nvidia-triton-inference-server/amazon-sagemaker-triton-resnet-50/set_up
     uv run poe static-type-check-python --project=ai-infrastructure/ray/applications/calculate
     uv run poe static-type-check-python --project=ai-infrastructure/ray/applications/process-flight-data
     uv run poe static-type-check-python --project=ai-infrastructure/ray/hm-ray

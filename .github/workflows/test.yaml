@@ -384,6 +384,8 @@ jobs:
               - 'ai-infrastructure/nvidia-triton-inference-server/amazon-sagemaker-triton-resnet-50/deploy/**'
             amazon-sagemaker-triton-resnet-50-infer:
               - 'ai-infrastructure/nvidia-triton-inference-server/amazon-sagemaker-triton-resnet-50/infer/**'
+            amazon-sagemaker-triton-resnet-50-set-up:
+              - 'ai-infrastructure/nvidia-triton-inference-server/amazon-sagemaker-triton-resnet-50/set_up/**'
             anyup:
               - 'computer-vision/anyup/**'
             api-go-config-loader:
@@ -1109,6 +1111,7 @@ jobs:
       amazon-sagemaker-pytorch-mnist: ${{ steps.other-checks.outputs.amazon-sagemaker-pytorch-mnist }}
       amazon-sagemaker-triton-resnet-50-deploy: ${{ steps.other-checks.outputs.amazon-sagemaker-triton-resnet-50-deploy }}
       amazon-sagemaker-triton-resnet-50-infer: ${{ steps.other-checks.outputs.amazon-sagemaker-triton-resnet-50-infer }}
+      amazon-sagemaker-triton-resnet-50-set-up: ${{ steps.other-checks.outputs.amazon-sagemaker-triton-resnet-50-set-up }}
       anyup: ${{ steps.other-checks.outputs.anyup }}
       api-go-config-loader: ${{ steps.other-checks.outputs.api-go-config-loader }}
       api-go-decision-logger: ${{ steps.other-checks.outputs.api-go-decision-logger }}
@@ -1988,6 +1991,7 @@ jobs:
       amazon-sagemaker-pytorch-mnist: ${{ needs.detect-changes.outputs.amazon-sagemaker-pytorch-mnist == 'true' }}
       amazon-sagemaker-triton-resnet-50-deploy: ${{ needs.detect-changes.outputs.amazon-sagemaker-triton-resnet-50-deploy == 'true' }}
       amazon-sagemaker-triton-resnet-50-infer: ${{ needs.detect-changes.outputs.amazon-sagemaker-triton-resnet-50-infer == 'true' }}
+      amazon-sagemaker-triton-resnet-50-set-up: ${{ needs.detect-changes.outputs.amazon-sagemaker-triton-resnet-50-set-up == 'true' }}
       feature-store: ${{ needs.detect-changes.outputs.feature-store == 'true' }}
       hm-aws-parallelcluster: ${{ needs.detect-changes.outputs.hm-aws-parallelcluster == 'true' }}
       hm-pulumi: ${{ needs.detect-changes.outputs.hm-pulumi == 'true' }}
