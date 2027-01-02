@@ -28,6 +28,7 @@
   semanticCommitScope: '{{#if parentDir}}{{parentDir}}{{else}}deps{{/if}}',
   hostRules: [
     {
+      abortOnError: false, // Skip a package when its lookup fails
       timeout: 180000, // 3 minutes
     },
   ],
