@@ -11,10 +11,8 @@ dagster-user-deployments:
         pullPolicy: IfNotPresent
       # The modules import each other from src, so it is the working directory
       dagsterApiGrpcArgs:
-        - --python-file
-        - /opt/store-build/src/definitions.py
-        - --working-directory
-        - /opt/store-build/src
+        - --python-file=/opt/store-build/src/definitions.py
+        - --working-directory=/opt/store-build/src
       port: 3030
       # Runs launched by the K8sRunLauncher get the same environment
       includeConfigInLaunchedRuns:
@@ -46,10 +44,8 @@ dagster-user-deployments:
         tag: local
         pullPolicy: IfNotPresent
       dagsterApiGrpcArgs:
-        - --python-file
-        - /opt/store-maintenance/src/definitions.py
-        - --working-directory
-        - /opt/store-maintenance/src
+        - --python-file=/opt/store-maintenance/src/definitions.py
+        - --working-directory=/opt/store-maintenance/src
       port: 3030
       includeConfigInLaunchedRuns:
         enabled: true

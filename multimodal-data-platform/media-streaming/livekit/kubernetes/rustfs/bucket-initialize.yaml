@@ -47,10 +47,10 @@ spec:
             - sh
             - -c
             - >-
-              aws --endpoint-url http://rustfs-svc:9000 s3 mb s3://livekit-hls || true;
-              aws --endpoint-url http://rustfs-svc:9000 s3api put-bucket-policy
-              --bucket livekit-hls
-              --policy '{"Version":"2012-10-17","Statement":[{"Effect":"Allow","Principal":"*","Action":"s3:GetObject","Resource":"arn:aws:s3:::livekit-hls/*"}]}';
-              aws --endpoint-url http://rustfs-svc:9000 s3api put-bucket-lifecycle-configuration
-              --bucket livekit-hls
-              --lifecycle-configuration '{"Rules":[{"ID":"expire-hls-sessions","Status":"Enabled","Filter":{"Prefix":"stream/"},"Expiration":{"Days":1},"AbortIncompleteMultipartUpload":{"DaysAfterInitiation":1}}]}'
+              aws --endpoint-url=http://rustfs-svc:9000 s3 mb s3://livekit-hls || true;
+              aws --endpoint-url=http://rustfs-svc:9000 s3api put-bucket-policy
+              --bucket=livekit-hls
+              --policy='{"Version":"2012-10-17","Statement":[{"Effect":"Allow","Principal":"*","Action":"s3:GetObject","Resource":"arn:aws:s3:::livekit-hls/*"}]}';
+              aws --endpoint-url=http://rustfs-svc:9000 s3api put-bucket-lifecycle-configuration
+              --bucket=livekit-hls
+              --lifecycle-configuration='{"Rules":[{"ID":"expire-hls-sessions","Status":"Enabled","Filter":{"Prefix":"stream/"},"Expiration":{"Days":1},"AbortIncompleteMultipartUpload":{"DaysAfterInitiation":1}}]}'

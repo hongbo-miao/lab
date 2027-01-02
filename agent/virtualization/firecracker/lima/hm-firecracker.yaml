@@ -21,7 +21,7 @@ provision:
   - mode: system
     script: |
       #!/usr/bin/env bash
-      set -euo pipefail
+      set -e -u -o pipefail
       apt-get update
       apt-get install --yes --no-install-recommends curl e2fsprogs jq just squashfs-tools
       # This VM only exists to run Firecracker, so the Lima user gets /dev/kvm without sudo
@@ -32,6 +32,6 @@ probes:
   - description: /dev/kvm exists and is usable
     script: |
       #!/usr/bin/env bash
-      set -euo pipefail
+      set -e -u -o pipefail
       test -r /dev/kvm && test -w /dev/kvm
     hint: Nested virtualization needs Apple M3 or later and macOS 15 or later

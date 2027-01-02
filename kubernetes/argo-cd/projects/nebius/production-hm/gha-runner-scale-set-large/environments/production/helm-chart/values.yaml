@@ -19,7 +19,7 @@ template:
         image: ghcr.io/actions/actions-runner:2.339.1
         command:
           - cp
-          - -r
+          - -R
           - /home/runner/externals/.
           - /home/runner/tmpDir/
         volumeMounts:

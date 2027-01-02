@@ -42,7 +42,7 @@ spec:
             - /bin/sh
             - -c
             - |
-              set -eu
+              set -e -u
 
               # postgres_sync_table syncs exactly one Paimon table, so two source tables
               # mean two jobs, each owning its own replication slot.

@@ -7,7 +7,7 @@ metadata:
 data:
   0-pg-hba-replication.sh: |
     #!/bin/sh
-    set -eu
+    set -e -u
     echo "host replication all all scram-sha-256" >> "$PGDATA/pg_hba.conf"
   init.sql: |
     create table public.customers (

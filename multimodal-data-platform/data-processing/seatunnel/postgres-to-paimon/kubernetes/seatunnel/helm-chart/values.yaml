@@ -15,7 +15,7 @@ image:
 # Passing the array as a single pre-quoted string literal is the only way to get valid YAML out.
 master:
   replicas: "1"
-  command: '["/bin/sh", "-c", "rm -f /opt/seatunnel/lib/opengauss-jdbc-5.1.0.jar && /opt/seatunnel/bin/seatunnel-cluster.sh -r master"]'
+  command: '["/bin/sh", "-c", "rm -f /opt/seatunnel/lib/opengauss-jdbc-5.1.0.jar && /opt/seatunnel/bin/seatunnel-cluster.sh --role master"]'
 worker:
   replicas: "1"
-  command: '["/bin/sh", "-c", "rm -f /opt/seatunnel/lib/opengauss-jdbc-5.1.0.jar && /opt/seatunnel/bin/seatunnel-cluster.sh -r worker"]'
+  command: '["/bin/sh", "-c", "rm -f /opt/seatunnel/lib/opengauss-jdbc-5.1.0.jar && /opt/seatunnel/bin/seatunnel-cluster.sh --role worker"]'

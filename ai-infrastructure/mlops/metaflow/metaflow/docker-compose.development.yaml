@@ -21,7 +21,7 @@ services:
     ports:
       - '127.0.0.1:8080:8080'
     healthcheck:
-      test: ["CMD", "curl", "-f", "http://localhost:8080/ping"]
+      test: ["CMD", "curl", "--fail", "http://localhost:8080/ping"]
       interval: 10s
       timeout: 5s
       retries: 5
@@ -103,7 +103,7 @@ services:
       AWS_DEFAULT_REGION: us-west-2
     entrypoint: >
       /bin/sh -c "
-      aws --endpoint-url http://rustfs:9000 s3 mb s3://metaflow || true;
+      aws --endpoint-url=http://rustfs:9000 s3 mb s3://metaflow || true;
       exit 0;
       "
 

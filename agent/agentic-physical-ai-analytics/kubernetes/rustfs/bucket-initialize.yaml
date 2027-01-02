@@ -46,8 +46,8 @@ spec:
             - sh
             - -c
             - >-
-              aws --endpoint-url http://rustfs-svc:9000 s3api head-bucket --bucket agentic-physical-ai-analytics
-              || aws --endpoint-url http://rustfs-svc:9000 s3 mb s3://agentic-physical-ai-analytics
+              aws --endpoint-url=http://rustfs-svc:9000 s3api head-bucket --bucket=agentic-physical-ai-analytics
+              || aws --endpoint-url=http://rustfs-svc:9000 s3 mb s3://agentic-physical-ai-analytics
       containers:
         # RustFS admin API (https://docs.rustfs.com/administration/iam/policies), signed with the root key
         - name: users-create
@@ -64,9 +64,9 @@ spec:
             - sh
             - -c
             - |
-              set -eu
+              set -e -u
               admin() {
-                curl --silent --show-error --fail-with-body \
+                curl --silent --fail-with-body --show-error \
                   --aws-sigv4 aws:amz:us-east-1:s3 \
                   --user "$AWS_ACCESS_KEY_ID:$AWS_SECRET_ACCESS_KEY" \
                   "$@"
@@ -75,14 +75,14 @@ spec:
               api=http://rustfs-svc:9000/rustfs/admin/v3
               for file in /policies/*.json; do
                 name=$(basename "$file" .json)
-                admin -X PUT --data-binary "@$file" "$api/add-canned-policy?name=$name"
+                admin --request PUT --data-binary "@$file" "$api/add-canned-policy?name=$name"
               done
               while read -r user policy; do
                 password=$(cat "/users/$user")
-                admin -X PUT -H 'Content-Type: application/json' \
+                admin --request PUT --header 'Content-Type: application/json' \
                   --data "{\"secretKey\":\"$password\",\"status\":\"enabled\"}" \
                   "$api/add-user?accessKey=$user"
-                admin -X PUT "$api/set-user-or-group-policy?policyName=$policy&userOrGroup=$user&isGroup=false"
+                admin --request PUT "$api/set-user-or-group-policy?policyName=$policy&userOrGroup=$user&isGroup=false"
                 echo "user $user has policy $policy"
               done < /policies/users
       volumes:

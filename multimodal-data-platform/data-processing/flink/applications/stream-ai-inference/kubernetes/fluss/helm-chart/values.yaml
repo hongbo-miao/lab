@@ -9,20 +9,20 @@ paimonPluginInitContainer: &paimonPluginInitContainer
     - sh
     - -c
     - >-
-      curl --silent --fail --create-dirs
-      -o /paimon-plugin/fluss-lake-paimon-1.0.0.jar
+      curl --silent --fail --show-error --location --proto '=https' --create-dirs
+      --output /paimon-plugin/fluss-lake-paimon-1.0.0.jar
       https://repo1.maven.org/maven2/org/apache/fluss/fluss-lake-paimon/1.0.0/fluss-lake-paimon-1.0.0.jar &&
-      curl --silent --fail --create-dirs
-      -o /paimon-plugin/paimon-bundle-2.0.0.jar
+      curl --silent --fail --show-error --location --proto '=https' --create-dirs
+      --output /paimon-plugin/paimon-bundle-2.0.0.jar
       https://repo1.maven.org/maven2/org/apache/paimon/paimon-bundle/2.0.0/paimon-bundle-2.0.0.jar &&
-      curl --silent --fail --create-dirs
-      -o /paimon-plugin/hadoop-client-api-3.3.6.jar
+      curl --silent --fail --show-error --location --proto '=https' --create-dirs
+      --output /paimon-plugin/hadoop-client-api-3.3.6.jar
       https://repo1.maven.org/maven2/org/apache/hadoop/hadoop-client-api/3.3.6/hadoop-client-api-3.3.6.jar &&
-      curl --silent --fail --create-dirs
-      -o /paimon-plugin/hadoop-client-runtime-3.3.6.jar
+      curl --silent --fail --show-error --location --proto '=https' --create-dirs
+      --output /paimon-plugin/hadoop-client-runtime-3.3.6.jar
       https://repo1.maven.org/maven2/org/apache/hadoop/hadoop-client-runtime/3.3.6/hadoop-client-runtime-3.3.6.jar &&
-      curl --silent --fail --create-dirs
-      -o /paimon-plugin/paimon-s3-2.0.0.jar
+      curl --silent --fail --show-error --location --proto '=https' --create-dirs
+      --output /paimon-plugin/paimon-s3-2.0.0.jar
       https://repo1.maven.org/maven2/org/apache/paimon/paimon-s3/2.0.0/paimon-s3-2.0.0.jar
   volumeMounts:
     - name: paimon-plugin

@@ -5,7 +5,7 @@ services:
     image: docker.io/library/nats:2.15.3-alpine3.22
     volumes:
       - ../nats-server/nats-server.conf:/etc/nats/nats-server.conf
-    command: ["--config", "/etc/nats/nats-server.conf"]
+    command: ["--config=/etc/nats/nats-server.conf"]
     healthcheck:
       test: ["CMD", "wget", "--spider", "--quiet", "http://localhost:8222/healthz"]
       interval: 2s

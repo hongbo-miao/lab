@@ -105,7 +105,7 @@ spec:
               command:
                 - sh
                 - -c
-                - mysql -h 127.0.0.1 -P 9030 -u root -e "SHOW BACKENDS" | grep -q true
+                - mysql --host=127.0.0.1 --port=9030 --user=root --execute="SHOW BACKENDS" | grep --quiet true
             initialDelaySeconds: 30
             periodSeconds: 10
           resources:
@@ -164,10 +164,10 @@ spec:
             - bash
             - -c
             - |
-              set -euo pipefail
-              until mysql -h doris -P 9030 -u root -e "SHOW BACKENDS" | grep -q true; do sleep 5; done
+              set -e -u -o pipefail
+              until mysql --host=doris --port=9030 --user=root --execute="SHOW BACKENDS" | grep --quiet true; do sleep 5; done
               for layer in canonical derived; do
-                mysql -h doris -P 9030 -u root -e "
+                mysql --host=doris --port=9030 --user=root --execute="
                   CREATE CATALOG IF NOT EXISTS $layer PROPERTIES (
                     'type' = 'lance',
                     'lance.catalog.type' = 'filesystem',
@@ -182,7 +182,7 @@ spec:
                   );"
               done
               # Doris downloads the Postgres JDBC driver itself; it has none built in
-              mysql -h doris -P 9030 -u root -e "
+              mysql --host=doris --port=9030 --user=root --execute="
                 CREATE CATALOG IF NOT EXISTS metadata PROPERTIES (
                   'type' = 'jdbc',
                   'user' = 'metadata_reader',
@@ -195,9 +195,9 @@ spec:
                 );"
               # derived changes while agents work (findings), so Doris re-reads its table versions
               # after 5 s instead of the default 60 s; canonical changes only when the store build runs
-              mysql -h doris -P 9030 -u root -e "
+              mysql --host=doris --port=9030 --user=root --execute="
                 ALTER CATALOG derived SET PROPERTIES ('lance.table_access_cache_ttl_seconds' = '5');"
-              mysql -h doris -P 9030 -u root -e "
+              mysql --host=doris --port=9030 --user=root --execute="
                 CREATE USER IF NOT EXISTS 'reader'@'%' IDENTIFIED BY '$READER_PASSWORD';
                 GRANT SELECT_PRIV ON canonical.*.* TO 'reader'@'%';
                 GRANT SELECT_PRIV ON derived.*.* TO 'reader'@'%';
@@ -209,7 +209,7 @@ spec:
                 SET PROPERTY FOR 'agent' 'query_timeout' = '60';
                 SET PROPERTY FOR 'agent' 'exec_mem_limit' = '1073741824';
                 SET PROPERTY FOR 'agent' 'max_user_connections' = '20';"
-              mysql -h doris -P 9030 -u root -e "SHOW CATALOGS"
+              mysql --host=doris --port=9030 --user=root --execute="SHOW CATALOGS"
           envFrom:
             - secretRef:
                 name: rustfs-credentials

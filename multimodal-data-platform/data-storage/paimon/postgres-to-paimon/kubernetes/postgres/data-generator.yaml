@@ -32,16 +32,16 @@ spec:
             - /bin/sh
             - -c
             - |
-              set -eu
+              set -e -u
               # Resume from the highest existing id so a pod restart doesn't replay ids
               # that are already there and fail on the primary key.
               id=$(psql "postgresql://postgres_admin:passw0rd@postgres:5432/customer_db" \
                 --tuples-only --no-align \
-                -c "select greatest((select coalesce(max(id), 0) from public.customers), (select coalesce(max(id), 0) from public.orders)) + 1;")
+                --command="select greatest((select coalesce(max(id), 0) from public.customers), (select coalesce(max(id), 0) from public.orders)) + 1;")
               while true; do
                 psql "postgresql://postgres_admin:passw0rd@postgres:5432/customer_db" \
-                  -c "insert into public.customers (id, name, email) values ($id, 'Generated $id', 'generated-$id@example.com');" \
-                  -c "insert into public.orders (id, customer_id, amount, status) values ($id, $id, $id % 1000 + 0.99, 'pending');"
+                  --command="insert into public.customers (id, name, email) values ($id, 'Generated $id', 'generated-$id@example.com');" \
+                  --command="insert into public.orders (id, customer_id, amount, status) values ($id, $id, $id % 1000 + 0.99, 'pending');"
                 id=$((id + 1))
                 sleep 1
               done

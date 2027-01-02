@@ -35,17 +35,17 @@ services:
       lakekeeper:
         condition: service_healthy
     command:
-      - -w
+      - "--write-out"
       - "%{http_code}"
-      - "-X"
+      - "--request"
       - "POST"
-      - "-v"
+      - "--verbose"
       - "http://lakekeeper:8181/management/v1/bootstrap"
-      - "-H"
+      - "--header"
       - "Content-Type: application/json"
       - "--data"
       - '{"accept-terms-of-use": true}'
-      - "-o"
+      - "--output"
       - "/dev/null"
     restart: "no"
 
@@ -89,7 +89,7 @@ services:
       POSTGRES_DB: lakekeeper
     restart: unless-stopped
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready --username=postgres_admin -p 5432 -d lakekeeper"]
+      test: ["CMD-SHELL", "pg_isready --username=postgres_admin --port=5432 --dbname=lakekeeper"]
       interval: 2s
       timeout: 10s
       retries: 5
@@ -125,7 +125,7 @@ services:
       AWS_DEFAULT_REGION: us-west-2
     entrypoint: >
       /bin/sh -c "
-      aws --endpoint-url http://rustfs:9000 s3 mb s3://iceberg || true;
+      aws --endpoint-url=http://rustfs:9000 s3 mb s3://iceberg || true;
       exit 0;
       "
     restart: "no"
@@ -142,7 +142,7 @@ services:
       - '127.0.0.1:8080:8080'
     restart: unless-stopped
     healthcheck:
-      test: ["CMD", "trino", "--execute", "SELECT 1"]
+      test: ["CMD", "trino", "--execute=SELECT 1"]
       interval: 10s
       timeout: 10s
       retries: 5
@@ -156,7 +156,7 @@ services:
         condition: service_healthy
     volumes:
       - ./trino/scripts/insert-sensor-data.sql:/insert-sensor-data.sql:ro
-    entrypoint: ["trino", "--server", "trino:8080", "--file", "/insert-sensor-data.sql"]
+    entrypoint: ["trino", "--server=trino:8080", "--file=/insert-sensor-data.sql"]
     restart: "no"
 
 volumes:

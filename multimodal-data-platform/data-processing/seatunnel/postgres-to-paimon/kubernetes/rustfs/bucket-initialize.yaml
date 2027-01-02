@@ -46,4 +46,4 @@ spec:
           command:
             - sh
             - -c
-            - 'aws --endpoint-url http://rustfs-svc:9000 s3 mb s3://paimon-warehouse || true'
+            - 'aws --endpoint-url=http://rustfs-svc:9000 s3 mb s3://paimon-warehouse || true'

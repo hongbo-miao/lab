@@ -11,7 +11,7 @@ services:
       - bash
       - -c
       # The SQL client exits with 0 even when a statement fails
-      - bin/sql-client.sh -f /test.sql | tee /tmp/output.txt && grep --quiet '2 rows in set' /tmp/output.txt
+      - bin/sql-client.sh --file=/test.sql | tee /tmp/output.txt && grep --quiet '2 rows in set' /tmp/output.txt
 
 configs:
   test-sql:

@@ -9,8 +9,8 @@ services:
     command:
       - curl
       - --silent
-      - --show-error
       - --fail
+      - --show-error
       - --retry
       - '10'
       - --retry-all-errors
