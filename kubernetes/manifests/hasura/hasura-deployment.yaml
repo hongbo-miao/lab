@@ -125,7 +125,7 @@ spec:
             #   mountPath: /data/hasura/hasura-graphql-engine
             - name: log-volume
               mountPath: /tmp/log
-        - image: ghcr.io/afitzek/hasura-metric-adapter:v0.2.1
+        - image: ghcr.io/afitzek/hasura-metric-adapter:v0.3.0
           name: hasura-metric-adapter
           securityContext:
             runAsNonRoot: true
