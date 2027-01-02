@@ -24,7 +24,7 @@ spec:
           type: RuntimeDefault
       shareProcessNamespace: true
       containers:
-        - image: docker.io/hasura/graphql-engine:v2.25.1-ce.cli-migrations-v3
+        - image: docker.io/hasura/graphql-engine:v2.51.11-ce.cli-migrations-v3
           name: hasura-graphql-engine
           securityContext:
             runAsNonRoot: true
