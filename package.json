@@ -4,6 +4,8 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "lint-bazel": "buildifier --mode=check --lint=warn $(git ls-files '**/*.bazel')",
+    "lint-bazel-fix": "buildifier --lint=fix $(git ls-files '**/*.bazel')",
     "lint-css": "stylelint --config=.config/stylelintrc.mjs --ignore-path=.config/.stylelintignore '**/*.{css,svelte}' && oxfmt --check '**/*.css'",
     "lint-css-fix": "stylelint --config=.config/stylelintrc.mjs --ignore-path=.config/.stylelintignore --fix '**/*.{css,svelte}' && oxfmt '**/*.css'",
     "lint-docker-compose": "dclint . --recursive --config=.config/dclintrc.yaml",
@@ -26,6 +28,7 @@
     "lint-xml-fix": "dprint fmt --config=.config/dprint.json"
   },
   "devDependencies": {
+    "@bazel/buildifier": "8.2.1",
     "@biomejs/biome": "2.6.12",
     "@dprint/tidy": "0.2.5",
     "dclint": "3.1.0",

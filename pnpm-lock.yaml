@@ -185,6 +185,9 @@ importers:
 
   .:
     devDependencies:
+      '@bazel/buildifier':
+        specifier: 8.2.1
+        version: 8.2.1
       '@biomejs/biome':
         specifier: 2.6.12
         version: 2.6.12
@@ -258,6 +261,10 @@ packages:
   '@babel/helper-validator-identifier@7.29.20':
     resolution: {integrity: sha512-k1kpe/n+l8pQW3pgxjRZQbnesfk1DSQpVV7pQ98VEe0EtK4LD79cFg576z6epzA/5WsKv5Gm866TD2tkH2+kvA==}
     engines: {node: '>=6.9.0'}
+
+  '@bazel/buildifier@8.2.1':
+    resolution: {integrity: sha512-eZ/Aq+2r4PcJa6LbPCT6ffgIJfTU/gYilqIzoX2OLM4nNkbQC6tTMPZNn7aHHjhGPxbNLv41zm4Xqt1olCLgXw==}
+    hasBin: true
 
   '@biomejs/biome@2.6.12':
     resolution: {integrity: sha512-gOBoblH1yDwGDBlg0uk8lc+Gwynfcj38FzUljRRR+6bG8m+ehK+FjRf3NbrcwRR90v3/4lBs09/Whmfzx+viRA==}
@@ -2603,6 +2610,8 @@ snapshots:
       picocolors: 1.1.1
 
   '@babel/helper-validator-identifier@7.29.20': {}
+
+  '@bazel/buildifier@8.2.1': {}
 
   '@biomejs/biome@2.6.12':
     optionalDependencies:
