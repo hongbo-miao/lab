@@ -2,10 +2,6 @@
 jupyter-notebook-clean:
     uv run uvtask clean-jupyter-notebook
 
-# sqruff
-sqruff-list-dialects:
-    uv run uvtask sqruff-list-dialects
-
 # Lint
 lint-ansible:
     cd ai-infrastructure/ansible && just lint-ansible
