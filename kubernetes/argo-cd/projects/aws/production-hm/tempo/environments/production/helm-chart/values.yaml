@@ -27,14 +27,44 @@ distributor:
           endpoint: 0.0.0.0:4317
         http:
           endpoint: 0.0.0.0:4318
-ingester:
-  replicas: 5
-compactor:
+ingest:
+  kafka:
+    address: hm-tempo-kafka-kafka-bootstrap.production-hm-tempo-kafka.svc:9092
+    # Must match the replicas in blockBuilder and liveStore
+    auto_create_topic_default_partitions: 3
+blockBuilder:
   replicas: 3
+liveStore:
+  # Per zone
+  replicas: 3
+  zoneAwareReplication:
+    enabled: true
+    topologyKey: kubernetes.io/hostname
+    podDisruptionBudget:
+      enabled: false
+backendScheduler:
   config:
-    compaction:
-      # 31 days
-      block_retention: 744h
+    provider:
+      compaction:
+        compaction:
+          # 31 days
+          block_retention: 744h
+backendWorker:
+  replicas: 3
+  podDisruptionBudget:
+    enabled: true
+  maxUnavailable: 1
+rollout_operator:
+  enabled: true
+  image:
+    registry: harbor.hongbomiao.com/docker-hub-proxy-cache
+  crds:
+    enabled: false
+  webhooks:
+    enabled: false
+  # Mimir already installs the CRDs
+  extraArgs:
+    - -kubernetes.allow-missing-crds=true
 querier:
   replicas: 3
 queryFrontend:
@@ -54,9 +84,6 @@ metricsGenerator:
   replicas: 3
   config:
     processor:
-      # https://grafana.com/docs/tempo/latest/operations/traceql-metrics/
-      local_blocks:
-        filter_server_spans: false
       service_graphs:
         max_items: 200000
     storage:
@@ -69,7 +96,6 @@ overrides:
   defaults:
     metrics_generator:
       processors:
-        - local-blocks
         - service-graphs
         - span-metrics
       # https://grafana.com/docs/tempo/latest/configuration/
@@ -89,9 +115,4 @@ storage:
       endpoint: s3.amazonaws.com
       region: us-west-2
       bucket: production-hm-tempo-trace
-    # https://grafana.com/docs/tempo/latest/configuration/compression/
-    block:
-      v2_encoding: zstd
-    wal:
-      v2_encoding: zstd
 reportingEnabled: false
