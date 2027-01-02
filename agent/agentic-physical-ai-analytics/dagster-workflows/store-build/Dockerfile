@@ -6,15 +6,15 @@ COPY --from=docker.io/astral/uv:0.14.0 /uv /uvx /bin/
 COPY --from=rust /usr/local/cargo /usr/local/cargo
 COPY --from=rust /usr/local/rustup /usr/local/rustup
 ENV PATH=/usr/local/cargo/bin:$PATH \
-  CARGO_HOME=/usr/local/cargo \
-  RUSTUP_HOME=/usr/local/rustup
+    CARGO_HOME=/usr/local/cargo \
+    RUSTUP_HOME=/usr/local/rustup
 RUN apt-get update \
-  && apt-get install --no-install-recommends --yes gcc libc6-dev \
-  && rm -rf /var/lib/apt/lists/*
+    && apt-get install --no-install-recommends --yes gcc libc6-dev \
+    && rm -rf /var/lib/apt/lists/*
 ENV UV_COMPILE_BYTECODE=1 \
-  UV_LINK_MODE=copy \
-  # Target the system Python environment
-  UV_PROJECT_ENVIRONMENT=/usr/local
+    UV_LINK_MODE=copy \
+    # Target the system Python environment
+    UV_PROJECT_ENVIRONMENT=/usr/local
 # The project's folder layout, so the recording-lance path dependency resolves. The
 # recording-lance build context is the project's recording-lance folder.
 COPY --from=recording-lance . /opt/recording-lance/
@@ -25,8 +25,8 @@ RUN uv sync --frozen --no-dev --no-editable
 FROM docker.io/python:3.14.11-slim-trixie AS release
 # The same image runs Ray head and worker pods; KubeRay's health probes call wget
 RUN apt-get update \
-  && apt-get install --no-install-recommends --yes wget \
-  && rm -rf /var/lib/apt/lists/*
+    && apt-get install --no-install-recommends --yes wget \
+    && rm -rf /var/lib/apt/lists/*
 WORKDIR /opt/store-build
 COPY --from=builder /usr/local/lib/python3.14/site-packages/ /usr/local/lib/python3.14/site-packages/
 # The dagster CLI runs the gRPC code server and each launched run

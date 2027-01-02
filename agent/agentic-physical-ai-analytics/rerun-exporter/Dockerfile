@@ -21,12 +21,12 @@ RUN apt-get update \
     && apt-get install --yes --no-install-recommends ca-certificates curl \
     && rm --recursive --force /var/lib/apt/lists/*
 RUN case "${TARGETARCH}" in \
-      amd64) target=x86_64-unknown-linux-gnu; sha256=cbdfdab4ddb85840f9108577dfbf2cea86429667f6237fa8c45ff9b9b1b3098d ;; \
-      arm64) target=aarch64-unknown-linux-gnu; sha256=b97b7e51e5882135d7f92058f809d0854ddf149a3cdc9dfee234158761342ce0 ;; \
-      *) echo "Unsupported architecture ${TARGETARCH}" && exit 1 ;; \
+        amd64) target=x86_64-unknown-linux-gnu; sha256=cbdfdab4ddb85840f9108577dfbf2cea86429667f6237fa8c45ff9b9b1b3098d ;; \
+        arm64) target=aarch64-unknown-linux-gnu; sha256=b97b7e51e5882135d7f92058f809d0854ddf149a3cdc9dfee234158761342ce0 ;; \
+        *) echo "Unsupported architecture ${TARGETARCH}" && exit 1 ;; \
     esac \
     && curl --fail --location --silent --show-error --output /usr/local/bin/rerun \
-      "https://github.com/rerun-io/rerun/releases/download/${RERUN_VERSION}/rerun-cli-${RERUN_VERSION}-${target}" \
+        "https://github.com/rerun-io/rerun/releases/download/${RERUN_VERSION}/rerun-cli-${RERUN_VERSION}-${target}" \
     && echo "${sha256}  /usr/local/bin/rerun" | sha256sum --check \
     && chmod +x /usr/local/bin/rerun
 

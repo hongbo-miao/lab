@@ -1,14 +1,14 @@
 FROM docker.io/python:3.15.3-slim-trixie AS base
 WORKDIR /usr/src/app
 ENV PYTHONFAULTHANDLER=1 \
-  PYTHONUNBUFFERED=1 \
-  PYTHONDONTWRITEBYTECODE=1
+    PYTHONUNBUFFERED=1 \
+    PYTHONDONTWRITEBYTECODE=1
 
 FROM base AS builder
 COPY --from=docker.io/astral/uv:0.14.0 /uv /bin/
 ENV UV_COMPILE_BYTECODE=1 \
-  UV_LINK_MODE=copy \
-  UV_PROJECT_ENVIRONMENT=/venv
+    UV_LINK_MODE=copy \
+    UV_PROJECT_ENVIRONMENT=/venv
 COPY ["pyproject.toml", "uv.lock", ".python-version", "./"]
 RUN uv sync --frozen --no-dev
 
