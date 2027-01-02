@@ -41,7 +41,7 @@ name: . Test Data Orchestration
 
 env:
   # renovate: datasource=github-releases depName=protocolbuffers/protobuf extractVersion=^v(?<version>.+)$
-  PROTOC_VERSION: '34.1'
+  PROTOC_VERSION: '37.1'
 
 jobs:
   airflow-test:
