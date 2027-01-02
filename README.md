@@ -54,19 +54,27 @@ Some experiments go beyond what's practical in production. Take what works for y
 
 - **NVIDIA Cosmos** - Platform for physical AI featuring generative world foundation models (WFMs), guardrails, and accelerated data processing pipelines
 
-### robotics
+### robot learning
 
-- **ROS** - Robot operating system
-  - **rclrs** - ROS client library for Rust
-- **Domain Randomization** - Training technique that varies simulator settings so a policy transfers to the real world
-- **Genesis World** - GPU multiphysics simulator for robotics and physical AI
 - **Imitation Learning** - Robot learning technique that trains a policy to reproduce demonstrated behavior
+- **Domain Randomization** - Training technique that varies simulator settings so a policy transfers to the real world
+- **Differentiable Simulation** - Simulation whose equations can be differentiated, so a policy can learn from exact gradients
+- **World Model** - Neural network that learns to predict what happens next, so a policy can practice inside it
+
+### robot simulation
+
+- **Genesis World** - GPU multiphysics simulator for robotics and physical AI
 - **MuJoCo** - Physics engine for robotics, biomechanics, and control
 - **Newton** - Warp-based GPU physics engine for robotics
 - **NVIDIA Omniverse** - OpenUSD platform for physical AI and digital twins
   - **NVIDIA Isaac Sim** - Robotics simulator for robot testing and synthetic data
     - **NVIDIA Isaac Lab** - Robot learning framework for reinforcement and imitation learning
       - **NVIDIA Dex** - Framework for training dexterous robot hands and grippers
+
+### robotics
+
+- **ROS** - Robot operating system
+  - **rclrs** - ROS client library for Rust
 
 ### autonomy
 
