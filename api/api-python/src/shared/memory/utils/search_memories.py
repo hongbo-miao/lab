@@ -1,15 +1,15 @@
 from typing import Any
 
-from mem0 import Memory
+from mem0 import AsyncMemory
 
 
-def search_memories(
-    memory_client: Memory,
+async def search_memories(
+    memory_client: AsyncMemory,
     query: str,
     user_id: str,
     limit: int,
 ) -> list[str]:
-    results: dict[str, Any] = memory_client.search(
+    results: dict[str, Any] = await memory_client.search(
         query=query,
         filters={"user_id": user_id},
         top_k=limit,

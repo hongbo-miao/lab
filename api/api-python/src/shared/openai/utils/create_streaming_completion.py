@@ -2,7 +2,7 @@ import asyncio
 from collections.abc import AsyncGenerator
 
 import httpx
-from mem0 import Memory
+from mem0 import AsyncMemory
 from shared.lance_db.types.document_lance_db_context import DocumentLanceDbContext
 from shared.memory.utils.add_conversation_to_memory import add_conversation_to_memory
 from shared.openai.types.chat_completion_request import ChatCompletionRequest
@@ -15,7 +15,7 @@ from shared.openai.utils.stream_answer import stream_answer
 
 
 async def create_streaming_completion(
-    memory_client: Memory,
+    memory_client: AsyncMemory,
     request: ChatCompletionRequest,
     question: str,
     document_context: DocumentLanceDbContext | None,
@@ -67,7 +67,7 @@ async def create_streaming_completion(
     # Flush
     await asyncio.sleep(0)
     if request.user_id is not None:
-        add_conversation_to_memory(
+        await add_conversation_to_memory(
             memory_client=memory_client,
             user_message=question,
             assistant_message=full_answer,

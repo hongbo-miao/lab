@@ -1,8 +1,8 @@
-from mem0 import Memory
+from mem0 import AsyncMemory
 
 
-def add_conversation_to_memory(
-    memory_client: Memory,
+async def add_conversation_to_memory(
+    memory_client: AsyncMemory,
     user_message: str,
     assistant_message: str,
     user_id: str,
@@ -11,4 +11,4 @@ def add_conversation_to_memory(
         {"role": "user", "content": user_message},
         {"role": "assistant", "content": assistant_message},
     ]
-    memory_client.add(messages, user_id=user_id)
+    await memory_client.add(messages, user_id=user_id)

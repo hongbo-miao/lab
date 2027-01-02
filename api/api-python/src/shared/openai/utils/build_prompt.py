@@ -1,12 +1,16 @@
 from config import config
-from mem0 import Memory
+from mem0 import AsyncMemory
 from shared.memory.utils.search_memories import search_memories
 
 
-def build_prompt(memory_client: Memory, question: str, user_id: str | None) -> str:
+async def build_prompt(
+    memory_client: AsyncMemory,
+    question: str,
+    user_id: str | None,
+) -> str:
     if user_id is None:
         return question
-    memories = search_memories(
+    memories = await search_memories(
         memory_client=memory_client,
         query=question,
         user_id=user_id,
