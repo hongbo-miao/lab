@@ -12,7 +12,7 @@ dev-wandb-offline:
     uv run poe dev
 
 dev-download-original-data:
-    uv run poe dev --should_download_original_data=True
+    uv run poe dev --should_download_original_data
 
 test:
     uv run poe test
