@@ -1,4 +1,4 @@
 module CCalculator {
-    header "calculator.h"
-    export *
+  header "calculator.h"
+  export *
 }

@@ -16,8 +16,8 @@ local function init_listener()
     function tap.packet(pinfo, tvb, userdata)
         print("--------------------------------------------------")
         print("Packet: #" .. pinfo.number ..
-              ", Original Length: " .. pinfo.len .. " bytes" ..
-              ", Captured Length: " .. pinfo.caplen .. " bytes")
+            ", Original Length: " .. pinfo.len .. " bytes" ..
+            ", Captured Length: " .. pinfo.caplen .. " bytes")
 
         -- Get the length of the data available in the TVB
         local tvb_len = tvb:len()

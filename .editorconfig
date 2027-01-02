@@ -4,157 +4,18 @@ root = true
 
 [*]
 charset = utf-8
+end_of_line = lf
 indent_size = 2
 indent_style = space
-end_of_line = lf
 insert_final_newline = true
 trim_trailing_whitespace = true
 
-[{*.c,*.cpp,*.cu,*.cuh,*.h,*.hpp,*.ino}]
-indent_size = 2
-indent_style = space
-
-[{*.cjs,*.js,*.mjs,*.ts,*.tsx}]
-indent_size = 2
-indent_style = space
-
-[*.conf]
-indent_size = 2
-indent_style = space
-
-[*.cs]
+[{*.bazel,*.cfg,*.cs,*.idl,*.influxql,*.ipynb,*.jl,*.kt,*.kts,*.lua,*.m,*.p4,*.ps1,*.py,*.pyi,*.qml,*.repl,*.rs,*.s,*.scad,*.sol,*.sql,justfile,Tiltfile}]
 indent_size = 4
-indent_style = space
 
-[{*.csproj,*.lvproj,*.xml}]
-indent_size = 2
-indent_style = space
-
-[*.cypher]
-indent_size = 2
-indent_style = space
-
-[*.dbc]
+[{*.dbc,*.gd,*.gdshader,*.go,*.rego,*.sln,Caddyfile,go.mod}]
 indent_size = 4
 indent_style = tab
-
-[{*.gd,*.gdshader}]
-indent_size = 4
-indent_style = tab
-
-[{*.geojson,*.json,*.kp}]
-indent_size = 2
-indent_style = space
-
-[{*.go,go.mod}]
-indent_size = 4
-indent_style = tab
-
-[*.gradle]
-indent_size = 4
-indent_style = space
-
-[{*.ipynb,*.py}]
-indent_size = 4
-indent_style = space
-
-[*.java]
-indent_size = 2
-indent_style = space
-
-[*.jl]
-indent_size = 4
-indent_style = space
 
 [{*.kt,*.kts}]
-indent_size = 4
-indent_style = space
 ktlint_function_naming_ignore_when_annotated_with = Composable
-
-[*.lean]
-indent_size = 2
-indent_style = space
-
-[*.m]
-indent_size = 4
-indent_style = space
-
-[*.md]
-indent_size = 2
-indent_style = space
-
-[*.p4]
-indent_size = 2
-indent_style = space
-
-[*.rego]
-indent_size = 4
-indent_style = tab
-
-[*.rs]
-indent_size = 4
-indent_style = space
-
-[*.scad]
-indent_size = 4
-indent_style = space
-
-[*.scala]
-indent_size = 2
-indent_style = space
-
-[*.sh]
-indent_size = 2
-indent_style = space
-
-[*.sln]
-indent_size = 4
-indent_style = tab
-
-[*.sol]
-indent_size = 4
-indent_style = space
-
-[*.sql]
-indent_size = 4
-indent_style = space
-
-[*.swift]
-indent_size = 2
-indent_style = space
-
-[*.tofu]
-indent_size = 2
-indent_style = space
-
-[*.toml]
-indent_size = 2
-indent_style = space
-
-[*.v]
-indent_size = 2
-indent_style = space
-
-[*.vhd]
-indent_size = 2
-indent_style = space
-
-[*.WizardFile]
-indent_size = 2
-indent_style = space
-
-[{*.yaml,*.yml}]
-indent_size = 2
-indent_style = space
-
-[Caddyfile]
-indent_size = 4
-indent_style = tab
-
-[Dockerfie]
-indent_size = 2
-indent_style = space
-
-[justfile]
-indent_size = 4
-indent_style = space

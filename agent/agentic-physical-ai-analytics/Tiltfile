@@ -93,9 +93,9 @@ def code_location_image(location, folder, deps, ignore, build_contexts={}):
 docker build --tag={image} {contexts} {folder}
 kind load docker-image {image} --name=agentic-physical-ai-analytics
 if kubectl --namespace=dagster get {deployment} > /dev/null 2>&1; then
-  kubectl --namespace=dagster rollout restart {deployment}
-  kubectl --namespace=dagster rollout status {deployment} --timeout=300s
-  {reload}
+    kubectl --namespace=dagster rollout restart {deployment}
+    kubectl --namespace=dagster rollout status {deployment} --timeout=300s
+    {reload}
 fi
 """.format(image=image, contexts=contexts, folder=folder, deployment=deployment, reload=reload_location_cmd(location)),
         deps=deps,
