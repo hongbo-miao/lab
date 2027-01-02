@@ -1,6 +1,5 @@
 use std::collections::HashMap;
-
-use once_cell::sync::Lazy;
+use std::sync::LazyLock;
 
 #[derive(Clone)]
 pub struct FireStreamInfo {
@@ -11,15 +10,16 @@ pub struct FireStreamInfo {
     pub location: &'static str,
 }
 
-pub static EMERGENCY_STREAMS: Lazy<HashMap<&'static str, FireStreamInfo>> = Lazy::new(|| {
-    let mut emergency_streams_map = HashMap::new();
-    emergency_streams_map.insert(
-        "lincoln.fire",
-        FireStreamInfo {
-            name: "Lincoln Fire",
-            nats_subject: "EMERGENCY_AUDIO_STREAMS.lincoln.fire",
-            location: "Lincoln, NE",
-        },
-    );
-    emergency_streams_map
-});
+pub static EMERGENCY_STREAMS: LazyLock<HashMap<&'static str, FireStreamInfo>> =
+    LazyLock::new(|| {
+        let mut emergency_streams_map = HashMap::new();
+        emergency_streams_map.insert(
+            "lincoln.fire",
+            FireStreamInfo {
+                name: "Lincoln Fire",
+                nats_subject: "EMERGENCY_AUDIO_STREAMS.lincoln.fire",
+                location: "Lincoln, NE",
+            },
+        );
+        emergency_streams_map
+    });

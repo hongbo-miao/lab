@@ -1,8 +1,6 @@
-use std::sync::Arc;
-
-use once_cell::sync::Lazy;
+use std::sync::{Arc, LazyLock};
 
 use crate::shared::emergency_audio_stream::utils::emergency_audio_stream_manager::FireAudioStreamState;
 
-pub static EMERGENCY_STREAM_STATE: Lazy<Arc<FireAudioStreamState>> =
-    Lazy::new(|| Arc::new(FireAudioStreamState::new()));
+pub static EMERGENCY_STREAM_STATE: LazyLock<Arc<FireAudioStreamState>> =
+    LazyLock::new(|| Arc::new(FireAudioStreamState::new()));
