@@ -44,22 +44,16 @@ Some experiments go beyond what's practical in production. Take what works for y
 
 ## physical AI
 
-### vision-language-action models (VLAs)
-
-- **OpenVLA** - Vision-language-action model for robotic manipulation that processes visual observations and language instructions to generate robot actions, fine-tuned from prism-dinosiglip-224px (DINOv2 ViT-L/14 and ViT-SO400M-14-SigLIP vision backbones, LLaMA 2 language model)
-- **openpi** - Flow-based and autoregressive vision-language-action models (π₀, π₀-FAST, π₀.₅) pre-trained on 10k+ hours of robot data for robotic manipulation across various platforms including ALOHA, DROID, and custom robots
-- **Alpamayo 1** - Reasoning-based vision-language-action (VLA) model
-
-### world foundation models (WFMs)
-
-- **NVIDIA Cosmos** - Platform for physical AI featuring generative world foundation models (WFMs), guardrails, and accelerated data processing pipelines
-
 ### robot learning
 
 - **Imitation Learning** - Robot learning technique that trains a policy to reproduce demonstrated behavior
 - **Domain Randomization** - Training technique that varies simulator settings so a policy transfers to the real world
 - **Differentiable Simulation** - Simulation whose equations can be differentiated, so a policy can learn from exact gradients
 - **World Model** - Neural network that learns to predict what happens next, so a policy can practice inside it
+
+### world foundation models (WFMs)
+
+- **NVIDIA Cosmos** - Platform for physical AI featuring generative world foundation models (WFMs), guardrails, and accelerated data processing pipelines
 
 ### robot simulation
 
@@ -70,6 +64,12 @@ Some experiments go beyond what's practical in production. Take what works for y
   - **NVIDIA Isaac Sim** - Robotics simulator for robot testing and synthetic data
     - **NVIDIA Isaac Lab** - Robot learning framework for reinforcement and imitation learning
       - **NVIDIA Dex** - Framework for training dexterous robot hands and grippers
+
+### vision-language-action models (VLAs)
+
+- **OpenVLA** - Vision-language-action model for robotic manipulation that processes visual observations and language instructions to generate robot actions, fine-tuned from prism-dinosiglip-224px (DINOv2 ViT-L/14 and ViT-SO400M-14-SigLIP vision backbones, LLaMA 2 language model)
+- **openpi** - Flow-based and autoregressive vision-language-action models (π₀, π₀-FAST, π₀.₅) pre-trained on 10k+ hours of robot data for robotic manipulation across various platforms including ALOHA, DROID, and custom robots
+- **Alpamayo 1** - Reasoning-based vision-language-action (VLA) model
 
 ### robotics
 
