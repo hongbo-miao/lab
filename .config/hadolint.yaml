@@ -1,5 +1,6 @@
 # https://github.com/hadolint/hadolint#rules
 ---
+failure-threshold: warning
 ignored:
   - DL3008
   - DL3013

@@ -17,6 +17,7 @@ ENV UV_COMPILE_BYTECODE=1 \
     UV_PROJECT_ENVIRONMENT=/usr/local
 # The project's folder layout, so the recording-lance path dependency resolves. The
 # recording-lance build context is the project's recording-lance folder.
+# hadolint ignore=DL3022
 COPY --from=recording-lance . /opt/recording-lance/
 WORKDIR /opt/dagster-workflows/store-build
 COPY ["pyproject.toml", "uv.lock", ".python-version", "./"]
