@@ -4,6 +4,7 @@
   extends: [
     'config:recommended',
     'customManagers:dockerfileVersions',
+    'customManagers:githubActionsVersions',
     'helpers:pinGitHubActionDigests',
     ':disableDependencyDashboard',
     ':semanticCommitTypeAll(chore)',
