@@ -1852,7 +1852,7 @@ requires-dist = [
 
 [package.metadata.requires-dev]
 dev = [
-    { name = "pytest", specifier = ">=9,<9.2" },
+    { name = "pytest", specifier = ">=9,<9.3" },
     { name = "pytest-cov", specifier = "==7.1.0" },
     { name = "uvtask", specifier = "==0.13.0" },
 ]
