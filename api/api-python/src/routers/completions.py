@@ -53,6 +53,8 @@ async def create_chat_completion(
             httpx_client=fastapi_request.app.state.httpx_client,
         )
 
+    except HTTPException:
+        raise
     except Exception:
         logger.exception("Error in create_chat_completion")
         raise HTTPException(
