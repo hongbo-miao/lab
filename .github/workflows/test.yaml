@@ -1693,6 +1693,12 @@ jobs:
         run: |
           mkdir -p ~/.aws
           (umask 077; printf '[cloudflare-r2]\naws_access_key_id = %s\naws_secret_access_key = %s\n' "$R2_ACCESS_KEY_ID" "$R2_SECRET_ACCESS_KEY" > ~/.aws/credentials)
+      - name: Wake up Grafana Cloud
+        if: ${{ matrix.project == 'grafana-cloud' }}
+        # A free stack pauses when idle, its login page starts it and its health page tells when it is ready
+        run: |
+          curl --silent --fail --show-error --location --proto '=https' --retry 30 --retry-delay 10 --retry-all-errors --output /dev/null https://hongbomiao.grafana.net/login
+          curl --silent --fail --show-error --location --proto '=https' --retry 30 --retry-delay 10 --retry-all-errors --output /dev/null https://hongbomiao.grafana.net/api/health
       - name: Plan
         env:
           # GitHub shows merge settings only to tokens that can change them, so compare the code with the state instead
