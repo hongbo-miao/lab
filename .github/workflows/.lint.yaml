@@ -62,6 +62,9 @@ name: . Lint
       natural-language:
         required: true
         type: boolean
+      nix:
+        required: true
+        type: boolean
       python:
         required: true
         type: boolean
@@ -254,6 +257,8 @@ env:
   CADDY_VERSION: 2.11.9-alpine
   # renovate: datasource=docker depName=docker.io/dotenvlinter/dotenv-linter
   DOTENV_LINTER_VERSION: 4.0.0
+  # renovate: datasource=docker depName=docker.io/nixos/nix
+  NIX_VERSION: 2.36.1
   # renovate: datasource=github-releases depName=protocolbuffers/protobuf extractVersion=^v(?<version>.+)$
   PROTOC_VERSION: '34.1'
   # renovate: datasource=github-tags depName=qt/qtbase extractVersion=^v(?<version>.+)$
@@ -973,6 +978,24 @@ jobs:
       - name: Lint natural language
         run: |
           pnpm run lint-natural-language
+
+  lint-nix:
+    name: Nix
+    if: ${{ inputs.nix }}
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Lint Nix
+        working-directory: system-tool/nix
+        run: |
+          docker run \
+            --rm \
+            --volume="$(pwd):/workspace" \
+            --workdir=/workspace \
+            docker.io/nixos/nix:"$NIX_VERSION" \
+            nix --extra-experimental-features 'nix-command flakes' fmt -- --ci --tree-root .
 
   lint-opentofu:
     name: OpenTofu

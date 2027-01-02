@@ -16,7 +16,10 @@ dev:
 update-lock-file:
     nix flake update
 
-format:
+lint-nix:
+    nix fmt -- --ci --tree-root .
+
+lint-nix-fix:
     nix fmt
 
 clean:
