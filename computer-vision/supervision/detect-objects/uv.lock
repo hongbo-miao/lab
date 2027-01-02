@@ -266,7 +266,7 @@ dev = [
 [package.metadata]
 requires-dist = [
     { name = "opencv-python", specifier = "==5.1.0.95" },
-    { name = "supervision", specifier = "==0.34.3" },
+    { name = "supervision", specifier = "==0.34.4" },
     { name = "ultralytics", specifier = "==8.4.266" },
 ]
 
@@ -963,7 +963,7 @@ wheels = [
 
 [[package]]
 name = "supervision"
-version = "0.34.3"
+version = "0.34.4"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "av" },
@@ -977,9 +977,9 @@ dependencies = [
     { name = "scipy" },
     { name = "tqdm" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/95/77/d587907057677cdec83958ee36830ea58ad805ed7bec1cbd5595fe7c5b5f/supervision-0.34.3.tar.gz", hash = "sha256:d9d4ebdb61d3268f181c7d9c1b36066faed6f408e71a85a73375d537232c5eb2", size = 796720, upload-time = "2026-12-26T18:12:11.103Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/06/9c/d5f116b6063bf4f28255d55717c1a1cee5b682920c8f42f9529e0348d626/supervision-0.34.4.tar.gz", hash = "sha256:41a0537c2d825dfc9a5bfd5ce387df673e74ca324ec773468d95f8989d685290", size = 820975, upload-time = "2026-12-30T16:26:23.886Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/1c/12/1a5bb5ab24f6e1a34a9cde0ec85d7d5f040dfa0e2383e953e1f6f71fde09/supervision-0.34.3-py3-none-any.whl", hash = "sha256:a30f3c348d49580e9e085eedef8421e0269942d899faa572c4a720a5dd4c853e", size = 859848, upload-time = "2026-12-26T18:12:09.627Z" },
+    { url = "https://files.pythonhosted.org/packages/8c/8d/b8d4490d1ae34c058781b08594b91dba816caefff454847abc69011f5e38/supervision-0.34.4-py3-none-any.whl", hash = "sha256:aa34886a66a07dff7aeb18be2664dec2724ce69fe4552a760f3f1009e08d6f45", size = 884386, upload-time = "2026-12-30T16:26:22.417Z" },
 ]
 
 [[package]]
