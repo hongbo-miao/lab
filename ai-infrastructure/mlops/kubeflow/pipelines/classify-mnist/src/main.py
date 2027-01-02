@@ -1,9 +1,15 @@
+import platform
+from importlib.metadata import version
+
 from kfp import client, dsl
 
 
 @dsl.component(
-    base_image="docker.io/python:3.10",
-    packages_to_install=["torch==2.0.0", "torchvision==0.15.1", "lightning==2.0.5"],
+    base_image=f"docker.io/python:{platform.python_version()}",
+    packages_to_install=[
+        f"{package}=={version(package)}"
+        for package in ("torch", "torchvision", "lightning")
+    ],
 )
 def train() -> None:
     import lightning as L  # noqa: N812, PLC0415
