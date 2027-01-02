@@ -158,7 +158,7 @@ name: . Test Data Processing
 
 env:
   # renovate: datasource=github-releases depName=protocolbuffers/protobuf extractVersion=^v(?<version>.+)$
-  PROTOC_VERSION: '34.2'
+  PROTOC_VERSION: '37.1'
 
 jobs:
   ingest-flac-to-parquet-test:
