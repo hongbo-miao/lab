@@ -6,6 +6,6 @@ git clone https://github.com/PX4/PX4-Autopilot.git --recursive
 cd PX4-Autopilot
 make px4_sitl jmavsim
 
-# Commands
-pxh> commander takeoff
-pxh> commander land
+# Commands in the PX4 console (pxh>)
+# commander takeoff
+# commander land
