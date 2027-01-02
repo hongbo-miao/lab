@@ -44,11 +44,11 @@ build {
   provisioner "shell" {
     inline_shebang = "/bin/bash"
     inline = [
-      "set -euo pipefail",
+      "set -e -u -o pipefail",
 
       "echo 'Installing btop'",
       "sudo apt-get update",
-      "sudo apt-get install --yes btop",
+      "sudo apt-get install --yes --no-install-recommends btop",
 
       # Fail the build rather than publish an image where the baked-in tool is broken.
       "echo 'Verifying btop is installed'",

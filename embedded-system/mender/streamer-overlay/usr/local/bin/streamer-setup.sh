@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-set -euo pipefail
+set -e -u -o pipefail
 
 marker=/opt/streamer/.deps-installed
 if [ -f "$marker" ]; then

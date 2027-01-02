@@ -17,7 +17,7 @@ dev = [
 ]
 
 [tool.run-script]
-dev = "uv run python src/main.py --scene-publisher rerun"
+dev = "uv run python src/main.py --scene-publisher=rerun"
 test = "uv run pytest --verbose --verbose"
 test-coverage = "uv run pytest --cov=. --cov-report=xml"
 

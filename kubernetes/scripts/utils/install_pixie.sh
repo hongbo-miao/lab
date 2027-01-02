@@ -17,17 +17,17 @@ kustomize build k8s/cloud_deps/public | kubectl apply --filename=-
 kustomize build k8s/cloud/public/ | kubectl apply --filename=-
 
 # Set up DNS
-kubectl get service cloud-proxy-service -n plc
-kubectl get service vzconn-service -n plc
+kubectl get service cloud-proxy-service --namespace=plc
+kubectl get service vzconn-service --namespace=plc
 go build src/utils/dev_dns_updater/dev_dns_updater.go
 ./dev_dns_updater --domain-name="dev.withpixie.dev"  --kubeconfig="${HOME}/.kube/config" --n=plc
 echo "=================================================="
 
 echo "# Install the Pixie CLI"
 export PL_CLOUD_ADDR=dev.withpixie.dev
-bash -c "$(curl --silent --fail --show-error --location https://withpixie.ai/install.sh)"
+bash -c "$(curl --silent --fail --show-error --location --proto '=https' https://withpixie.ai/install.sh)"
 echo "=================================================="
 
 echo "# Deploy Pixie"
-px deploy --dev_cloud_namespace plc
+px deploy --dev_cloud_namespace=plc
 echo "=================================================="

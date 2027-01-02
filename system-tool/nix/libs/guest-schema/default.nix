@@ -9,7 +9,7 @@ runCommand "guest-schema"
   }
   ''
     # `capnp compile -o-` only parses and type-checks, so an invalid schema fails here first.
-    capnp compile -o- ${./guest.capnp} > /dev/null
+    capnp compile --output=- ${./guest.capnp} > /dev/null
     mkdir -p "$out"
     cp ${./guest.capnp} "$out/guest.capnp"
   ''

@@ -6,7 +6,7 @@ echo "# Setup Multipass"
 multipass launch --name=west-master --cpus=8 --memory=56g --disk=512g
 # https://www.rancher.co.jp/docs/k3s/latest/en/installation/
 multipass exec west-master -- \
-  bash -c 'curl --silent --fail --show-error --location https://get.k3s.io | INSTALL_K3S_EXEC="server --disable traefik" K3S_KUBECONFIG_MODE="644" sh -'
+  bash -c 'curl --silent --fail --show-error --location --proto "=https" https://get.k3s.io | INSTALL_K3S_EXEC="server --disable=traefik" K3S_KUBECONFIG_MODE="644" sh -'
 multipass mount "${PWD}/data" west-master:/data
 
 # multipass info west-master
@@ -41,7 +41,7 @@ multipass exec west-master -- \
 #     client-key-data: xxx
 
 WEST_MASTER_IP=$(multipass info west-master | grep IPv4 | awk '{print $2}')
-perl -pi -e "s/127.0.0.1/${WEST_MASTER_IP}/" k3s-west-master-kubeconfig.yaml
+perl -p -i -e "s/127.0.0.1/${WEST_MASTER_IP}/" k3s-west-master-kubeconfig.yaml
 perl -p0i -e "s/name: default/name: west-master/" k3s-west-master-kubeconfig.yaml
 perl -p0i -e "s/cluster: default/cluster: west-master/" k3s-west-master-kubeconfig.yaml
 perl -p0i -e "s/user: default/user: admin/" k3s-west-master-kubeconfig.yaml

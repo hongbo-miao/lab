@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-set -eo pipefail
+set -e -o pipefail
 
-pip install --only-binary :all: onnxscript
+pip install --only-binary=:all: onnxscript
 python export_onnx.py
 
 # Generate a model plan that will be used to host SageMaker Endpoint

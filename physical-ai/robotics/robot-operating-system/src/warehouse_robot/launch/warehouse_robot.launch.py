@@ -29,7 +29,7 @@ def generate_launch_description() -> LaunchDescription:
                 package="rviz2",
                 executable="rviz2",
                 arguments=[
-                    "-d",
+                    "--display-config",
                     PathJoinSubstitution(
                         [
                             FindPackageShare(PACKAGE_NAME),
