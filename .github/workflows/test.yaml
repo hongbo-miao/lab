@@ -176,6 +176,8 @@ jobs:
               - '**/*.hpp'
               - '**/*.ino'
               - '.clang-format'
+            caddy:
+              - '**/Caddyfile'
             cmake:
               - '**/CMakeLists.txt'
               - '.python-version'
@@ -1070,6 +1072,7 @@ jobs:
       ansible: ${{ steps.other-checks.outputs.ansible }}
       argo-cd: ${{ steps.other-checks.outputs.argo-cd }}
       c-cpp: ${{ steps.other-checks.outputs.c-cpp }}
+      caddy: ${{ steps.other-checks.outputs.caddy }}
       cmake: ${{ steps.other-checks.outputs.cmake }}
       css: ${{ steps.other-checks.outputs.css }}
       docker-compose: ${{ steps.other-checks.outputs.docker-compose }}
@@ -1452,6 +1455,7 @@ jobs:
       # Languages
       ansible: ${{ needs.detect-changes.outputs.ansible == 'true' }}
       c-cpp: ${{ needs.detect-changes.outputs.c-cpp == 'true' }}
+      caddy: ${{ needs.detect-changes.outputs.caddy == 'true' }}
       cmake: ${{ needs.detect-changes.outputs.cmake == 'true' }}
       css: ${{ needs.detect-changes.outputs.css == 'true' }}
       docker-compose: ${{ needs.detect-changes.outputs.docker-compose == 'true' }}
