@@ -98,7 +98,6 @@ module "github_actions_repository_permissions" {
     "schneegans/dynamic-badges-action@*",
     "swatinem/rust-cache@*",
     "vlaurin/action-ghcr-prune@*",
-    "wagoid/commitlint-github-action@*",
   ]
 }
 
