@@ -13,17 +13,6 @@ services:
       retries: 5
       start_period: 2s
 
-  stream-initialize:
-    image: docker.io/natsio/nats-box:0.20.2-nonroot
-    depends_on:
-      nats-server:
-        condition: service_healthy
-    volumes:
-      - ../nats-server/SENSOR_TELEMETRY_STREAMS.json:/etc/nats/SENSOR_TELEMETRY_STREAMS.json
-    entrypoint: >
-      sh -c "nats stream add --config=/etc/nats/SENSOR_TELEMETRY_STREAMS.json --server=nats://nats-server:4222"
-    restart: "no"
-
   publisher:
     build:
       context: ..
@@ -35,6 +24,17 @@ services:
       - NATS_URL=nats://nats-server:4222
     deploy:
       replicas: 3
+
+  stream-initialize:
+    image: docker.io/natsio/nats-box:0.20.2-nonroot
+    depends_on:
+      nats-server:
+        condition: service_healthy
+    volumes:
+      - ../nats-server/SENSOR_TELEMETRY_STREAMS.json:/etc/nats/SENSOR_TELEMETRY_STREAMS.json
+    entrypoint: >
+      sh -c "nats stream add --config=/etc/nats/SENSOR_TELEMETRY_STREAMS.json --server=nats://nats-server:4222"
+    restart: "no"
 
   subscriber:
     build:

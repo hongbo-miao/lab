@@ -4,9 +4,6 @@ services:
   dekaf:
     profiles: [disabled]
 
-  subscriber:
-    profiles: [disabled]
-
   flink-version-check:
     build:
       context: ../sticky-telemetry-stream-flink-compute
@@ -29,21 +26,21 @@ services:
       dockerfile: Dockerfile
     container_name: integration-test-runner
     depends_on:
+      flink-compute:
+        condition: service_started
       flink-version-check:
-        condition: service_completed_successfully
-      jdbc-sink-initialize:
         condition: service_completed_successfully
       jdbc-batch-results-sink-initialize:
         condition: service_completed_successfully
-      sink-initialize:
+      jdbc-sink-initialize:
         condition: service_completed_successfully
-      flink-compute:
-        condition: service_started
-      validate-function:
-        condition: service_started
       mqtt-publisher:
         condition: service_started
       pulsar-publisher:
+        condition: service_started
+      sink-initialize:
+        condition: service_completed_successfully
+      validate-function:
         condition: service_started
     environment:
       TEST_POSTGRES_URL: postgresql://telemetry_user:telemetry_passw0rd@postgres:5432/telemetry_db
@@ -53,3 +50,6 @@ services:
     command: ["uv", "run", "pytest", "--verbose", "--verbose"]
     profiles:
       - integration-test
+
+  subscriber:
+    profiles: [disabled]
