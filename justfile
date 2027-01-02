@@ -120,6 +120,12 @@ lint-html:
 lint-html-fix:
     pnpm run lint-html-fix
 
+lint-java:
+    pnpm run lint-java
+
+lint-java-fix:
+    pnpm run lint-java-fix
+
 lint-javascript:
     cd agent/red-teaming/hm-promptfoo && just lint-javascript
     cd api/api-node && just lint-javascript

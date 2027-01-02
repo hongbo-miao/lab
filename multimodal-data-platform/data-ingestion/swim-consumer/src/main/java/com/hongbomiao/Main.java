@@ -33,19 +33,25 @@ public class Main {
 
     AtomicBoolean isShuttingDown = new AtomicBoolean(false);
 
-    // Messages arrive on a JCSMP dispatch thread rather than through a blocking receive(), because receive() holds an internal queue lock while it waits, which deadlocks any attempt to close the session from another thread such as a shutdown hook.
-    // Null endpoint properties means we never try to provision the queue, since SCDS owns it and the client has no provision rights.
-    FlowReceiver flowReceiver = session.createFlow(new SwimMessageListener(isShuttingDown), flowProperties, null);
+    // Messages arrive on a JCSMP dispatch thread rather than through a blocking receive(), because
+    // receive() holds an internal queue lock while it waits, which deadlocks any attempt to close
+    // the session from another thread such as a shutdown hook.
+    // Null endpoint properties means we never try to provision the queue, since SCDS owns it and
+    // the client has no provision rights.
+    FlowReceiver flowReceiver =
+        session.createFlow(new SwimMessageListener(isShuttingDown), flowProperties, null);
     flowReceiver.start();
     System.out.println("Waiting for messages...");
 
     CountDownLatch shutdownLatch = new CountDownLatch(1);
-    Runtime.getRuntime().addShutdownHook(new Thread(() -> {
-      isShuttingDown.set(true);
-      flowReceiver.close();
-      session.closeSession();
-      shutdownLatch.countDown();
-    }));
+    Runtime.getRuntime()
+        .addShutdownHook(
+            new Thread(() -> {
+              isShuttingDown.set(true);
+              flowReceiver.close();
+              session.closeSession();
+              shutdownLatch.countDown();
+            }));
     shutdownLatch.await();
   }
 
@@ -56,8 +62,8 @@ public class Main {
     properties.setProperty(JCSMPProperties.USERNAME, config.swimUsername);
     properties.setProperty(JCSMPProperties.PASSWORD, config.swimPassword);
 
-    JCSMPChannelProperties channelProperties = (JCSMPChannelProperties)
-        properties.getProperty(JCSMPProperties.CLIENT_CHANNEL_PROPERTIES);
+    JCSMPChannelProperties channelProperties =
+        (JCSMPChannelProperties) properties.getProperty(JCSMPProperties.CLIENT_CHANNEL_PROPERTIES);
     channelProperties.setConnectRetries(1);
     channelProperties.setReconnectRetries(-1);
 
@@ -80,7 +86,8 @@ public class Main {
 
     @Override
     public void onException(JCSMPException exception) {
-      // A flow error while shutting down is expected (closing the flow triggers one) and not a failure.
+      // A flow error while shutting down is expected (closing the flow triggers one) and not a
+      // failure.
       if (isShuttingDown.get()) {
         return;
       }
@@ -100,9 +107,11 @@ public class Main {
       Set<String> propertyNames = message.getProperties().keySet();
       for (String propertyName : propertyNames) {
         try {
-          System.out.println("Property " + propertyName + ": " + message.getProperties().get(propertyName));
+          System.out.println(
+              "Property " + propertyName + ": " + message.getProperties().get(propertyName));
         } catch (SDTException exception) {
-          System.out.println("Property " + propertyName + ": <unreadable> " + exception.getMessage());
+          System.out.println(
+              "Property " + propertyName + ": <unreadable> " + exception.getMessage());
         }
       }
     }
