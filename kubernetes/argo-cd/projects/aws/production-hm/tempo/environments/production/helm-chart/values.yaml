@@ -65,7 +65,7 @@ metricsGenerator:
         - url: http://mimir-gateway.production-hm-mimir.svc:80/api/v1/push
           headers:
             X-Scope-OrgID: hm
-global_overrides:
+overrides:
   defaults:
     metrics_generator:
       processors:
