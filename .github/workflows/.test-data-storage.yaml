@@ -60,6 +60,9 @@ name: . Test Data Storage
       hm-zipnn:
         required: true
         type: boolean
+      lakekeeper:
+        required: true
+        type: boolean
       lance:
         required: true
         type: boolean
@@ -644,6 +647,25 @@ jobs:
         working-directory: multimodal-data-platform/data-storage/doris/storage-compute-decoupled/ranger
         run: |
           docker compose --file=docker-compose.integration-test.yaml up --build --exit-code-from=integration-test
+
+  lakekeeper-integration-test:
+    name: Lakekeeper | Integration Test
+    if: ${{ inputs.workflow || inputs.lakekeeper }}
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Integration Test
+        working-directory: multimodal-data-platform/data-catalog/lakekeeper
+        run: |
+          docker compose --file=docker-compose.development.yaml up --detach
+          docker compose --file=docker-compose.development.yaml wait trino-initialize
+      - name: Print logs
+        if: always()
+        working-directory: multimodal-data-platform/data-catalog/lakekeeper
+        run: |
+          docker compose --file=docker-compose.development.yaml logs
 
   multi-cloud-data-pipeline-flink-integration-test:
     name: Multi-Cloud Data Pipeline Flink | Integration Test
