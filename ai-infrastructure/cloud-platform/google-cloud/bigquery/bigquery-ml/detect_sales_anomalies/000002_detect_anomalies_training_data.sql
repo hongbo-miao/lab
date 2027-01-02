@@ -1,4 +1,4 @@
-select *
+select *  -- noqa: AM04
 from
     ml.detect_anomalies(
         model `sales.hm_sales_anomalies_model`,

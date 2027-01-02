@@ -4,11 +4,11 @@ tblproperties (
     'table_type' = 'delta'
 );
 
-select
+select  -- noqa: LT09
     timestamp,
     current,  -- noqa: LT02
     voltage,  -- noqa: LT02
     temperature  -- noqa: LT02
-from awsdatacatalog.production_hm_iot_db.motor limit 100;
+from awsdatacatalog.production_hm_iot_db.motor limit 100;  -- noqa: AM09
 
 show partitions awsdatacatalog.production_hm_iot_db.motor;
