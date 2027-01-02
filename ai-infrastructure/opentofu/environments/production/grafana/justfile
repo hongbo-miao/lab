@@ -20,7 +20,7 @@ update-volcano-dashboards:
     #!/usr/bin/env bash
     # The Volcano repo embeds dashboard JSONs inline in a Helm Go template (not available as standalone files).
     gh api repos/volcano-sh/volcano/contents/installer/helm/chart/volcano/templates/grafana.yaml \
-        --jq '.content' | base64 -d | \
+        --jq='.content' | base64 --decode | \
         python3 -c "
     import sys, json, re, os
     content = sys.stdin.read()

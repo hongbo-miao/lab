@@ -44,7 +44,7 @@ replication-slots:
 # classpath, which would put a different Paimon version behind the one the pipeline writes with.
 paimon-count:
     kubectl --context=kind-flink-postgres-to-paimon --namespace=postgres-to-paimon cp queries/count-rows.sql $(kubectl --context=kind-flink-postgres-to-paimon --namespace=postgres-to-paimon get pods --selector=component=jobmanager --output=jsonpath='{.items[0].metadata.name}'):/tmp/count-rows.sql
-    kubectl --context=kind-flink-postgres-to-paimon --namespace=postgres-to-paimon exec deploy/flink-jobmanager -- sh -c '/opt/flink/bin/sql-client.sh --jar /opt/flink/flink-cdc/lib/flink-cdc-pipeline-connector-paimon-*.jar --jar /opt/flink/flink-cdc/lib/paimon-s3-*.jar --file /tmp/count-rows.sql'
+    kubectl --context=kind-flink-postgres-to-paimon --namespace=postgres-to-paimon exec deploy/flink-jobmanager -- sh -c '/opt/flink/bin/sql-client.sh --jar /opt/flink/flink-cdc/lib/flink-cdc-pipeline-connector-paimon-*.jar --jar /opt/flink/flink-cdc/lib/paimon-s3-*.jar --file=/tmp/count-rows.sql'
 
 postgres-count:
     just _psql-command "select 'customers' as table_name, count(*) from public.customers union all select 'orders', count(*) from public.orders;"

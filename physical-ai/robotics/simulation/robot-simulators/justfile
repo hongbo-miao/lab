@@ -6,10 +6,10 @@ install-dependencies:
     for stack in {{ stacks }} report rerun-server; do (cd $stack && just install-dependencies) || exit 1; done
 
 rerun-start:
-    pgrep -f "[r]erun --serve-web" >/dev/null || tmux new-session -d -s rerun-server -c rerun-server "just dev"
+    pgrep --full "[r]erun --serve-web" >/dev/null || tmux new-session -d -s rerun-server -c rerun-server "just dev"
 
 rerun-stop:
-    pkill -f "[r]erun --serve-web" || true
+    pkill --full "[r]erun --serve-web" || true
 
 dev: rerun-start
     #!/usr/bin/env bash

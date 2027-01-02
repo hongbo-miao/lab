@@ -41,13 +41,13 @@ lint-scala-scalafix-fix:
     sbt scalafixAll
 
 java-list-versions:
-    /usr/libexec/java_home -V
+    /usr/libexec/java_home --verbose
 
 java-current-version:
     java -version
 
 java-set-version:
-    export JAVA_HOME=`/usr/libexec/java_home -v 17.0.6`
+    export JAVA_HOME=`/usr/libexec/java_home --version 17.0.6`
 
 # 1 - Local mode
 spark-submit-to-local:

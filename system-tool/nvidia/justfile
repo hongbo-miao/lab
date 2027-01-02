@@ -40,5 +40,5 @@ nccl-install-ubuntu-24:
     sudo apt-get --yes install libnccl-dev=2.27.6-1+cuda12.9 libnccl2=2.27.6-1+cuda12.9
 
 nccl-version:
-    ldconfig -p | grep nccl
+    ldconfig --print-cache | grep nccl
     ls -l /lib/x86_64-linux-gnu/libnccl.so.2

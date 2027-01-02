@@ -26,4 +26,4 @@ bundle-update:
     bundle update
 
 bundle-add-platform:
-    bundle lock --add-platform aarch64-linux
+    bundle lock --add-platform=aarch64-linux

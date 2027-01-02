@@ -18,8 +18,8 @@ test-coverage:
 
 zip-pytorch-mnist:
     cd .. && \
-    zip -r pytorch-mnist.zip pytorch-mnist \
-        -x 'pytorch-mnist/.venv/*'
+    zip --recurse-paths pytorch-mnist.zip pytorch-mnist \
+        --exclude 'pytorch-mnist/.venv/*'
 
 # In SageMaker Notebook instance's JupyterLab terminal
 unzip-pytorch-mnist:

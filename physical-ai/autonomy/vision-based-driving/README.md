@@ -28,7 +28,7 @@ On Linux without a display, use `xvfb-run --auto-servernum just dev`.
 - `drive.mp4`: what the car sees, believes and does
 - `network.pt`: the trained network
 
-`just drive` drives again with the saved network. `just drive --seed 3007` picks another road.
+`just drive` drives again with the saved network. `just drive --seed=3007` picks another road.
 
 ## Results
 

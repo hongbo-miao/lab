@@ -15,7 +15,7 @@ prepare-capnproto:
     if [[ -f "${directory}/{{ capnproto_version }}" ]]; then
         exit
     fi
-    build_directory="$(mktemp -d)"
+    build_directory="$(mktemp --directory)"
     trap 'rm -rf "${build_directory}"' EXIT
     git clone --quiet --depth=1 --revision="{{ capnproto_commit }}" https://github.com/capnproto/capnproto "${build_directory}/source"
     cmake -S "${build_directory}/source" -B "${build_directory}/build" --log-level=ERROR \

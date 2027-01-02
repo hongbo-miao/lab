@@ -37,7 +37,7 @@ prepare-mlx:
     if [[ -f "${directory}/.mlx-version" ]]; then
         exit
     fi
-    package_directory="$(mktemp -d)"
+    package_directory="$(mktemp --directory)"
     trap 'rm -rf "${package_directory}"' EXIT
     uv pip install --quiet --no-deps --target="${package_directory}" "mlx-metal=={{ mlx_version }}"
     mkdir -p "${directory}"

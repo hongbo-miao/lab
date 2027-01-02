@@ -10,7 +10,7 @@ set shell := ["bash", "-euo", "pipefail", "-c"]
 # Follows the installation steps in the Dex README
 install:
     sudo apt-get install --yes git-lfs libegl1 libgl1
-    mkdir -p {{ workspace }}
+    mkdir --parents {{ workspace }}
     cd {{ workspace }} && uv venv --python=3.12 --seed env_isaaclab
     {{ activate }} && uv pip install "isaacsim[all,extscache]==6.3.0.0" --extra-index-url=https://pypi.nvidia.com --index-strategy=unsafe-best-match --prerelease=allow
     git lfs install
@@ -31,10 +31,10 @@ train-lift duration="2h":
 
 # Dex ignores env.* settings that come after --track
 test-lift:
-    {{ activate }} && cd {{ workspace }}/dex && python scripts/rl/play.py --task=Dextrah-Droid-Lift --checkpoint="$(ls -t logs/dex_rl/droid_lift_program_teacher_*/nn/last_*.pth | head -n 1)" env.starting_adr_increments=50 env.enable_adr_advancement=False --num_envs=512 --num_episodes=1024 --track in_success_region
+    {{ activate }} && cd {{ workspace }}/dex && python scripts/rl/play.py --task=Dextrah-Droid-Lift --checkpoint="$(ls -t logs/dex_rl/droid_lift_program_teacher_*/nn/last_*.pth | head --lines=1)" env.starting_adr_increments=50 env.enable_adr_advancement=False --num_envs=512 --num_episodes=1024 --track in_success_region
 
 record-lift:
-    {{ activate }} && cd {{ workspace }}/dex && VIDEO_DIRECTORY={{ videos }} VIDEO_LENGTH=1200 CAMERA_POSITION=2.0,2.0,1.4 CAMERA_TARGET=-0.1,0.0,0.7 python {{ record_play }} --task=Dextrah-Droid-Lift --checkpoint="$(ls -t logs/dex_rl/droid_lift_program_teacher_*/nn/last_*.pth | head -n 1)" env.starting_adr_increments=50 env.enable_adr_advancement=False --num_envs=4 --num_episodes=8 --track in_success_region
+    {{ activate }} && cd {{ workspace }}/dex && VIDEO_DIRECTORY={{ videos }} VIDEO_LENGTH=1200 CAMERA_POSITION=2.0,2.0,1.4 CAMERA_TARGET=-0.1,0.0,0.7 python {{ record_play }} --task=Dextrah-Droid-Lift --checkpoint="$(ls -t logs/dex_rl/droid_lift_program_teacher_*/nn/last_*.pth | head --lines=1)" env.starting_adr_increments=50 env.enable_adr_advancement=False --num_envs=4 --num_episodes=8 --track in_success_region
 
 download-insertion:
     uvx hf download nvidia/ADEPT --include='adept-post-trained-1/*' --local-dir={{ workspace }}/adept
@@ -49,4 +49,4 @@ train-isaac-lab-lift duration="45m":
     {{ activate }} && cd {{ workspace }}/IsaacLab && timeout --signal=INT {{ duration }} python scripts/reinforcement_learning/train.py --rl_library=rsl_rl --task=Isaac-Lift-Franka || [ $? -eq 124 ]
 
 record-isaac-lab-lift:
-    {{ activate }} && cd {{ workspace }}/IsaacLab && python scripts/reinforcement_learning/play.py --rl_library=rsl_rl --task=Isaac-Lift-Franka --num_envs=1 --checkpoint="$(ls -t "$PWD"/logs/rsl_rl/lift_franka/*/model_*.pt | head -n 1)" --video --video_length=600
+    {{ activate }} && cd {{ workspace }}/IsaacLab && python scripts/reinforcement_learning/play.py --rl_library=rsl_rl --task=Isaac-Lift-Franka --num_envs=1 --checkpoint="$(ls -t "$PWD"/logs/rsl_rl/lift_franka/*/model_*.pt | head --lines=1)" --video --video_length=600

@@ -24,7 +24,7 @@ just dev
 
 ```sh
 just recommend "Toy Story" "The Matrix"
-just recommend --diversity 0.5 "Alien" "The Terminator"
+just recommend --diversity=0.5 "Alien" "The Terminator"
 ```
 
 ```text

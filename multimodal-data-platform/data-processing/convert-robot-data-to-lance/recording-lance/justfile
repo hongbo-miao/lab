@@ -14,7 +14,7 @@ test-rust:
     uv run uvtask test-rust
 
 lint-rust-clippy:
-    cargo clippy --workspace --all-targets --all-features -- --deny warnings
+    cargo clippy --workspace --all-targets --all-features -- --deny=warnings
 
 lint-rust-clippy-fix:
     cargo clippy --workspace --all-targets --all-features --fix --allow-dirty --allow-staged

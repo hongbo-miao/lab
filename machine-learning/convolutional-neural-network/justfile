@@ -27,7 +27,7 @@ dvc-add:
     uv run dvc add data/raw/cifar-10-python.tar.gz
 
 dvc-stage-add-prepare:
-    uv run dvc stage add --force --name=prepare --deps=data/raw/cifar-10-python.tar.gz --outs=data/processed/cifar-10-batches-py/ tar -x -f data/raw/cifar-10-python.tar.gz -C data/processed
+    uv run dvc stage add --force --name=prepare --deps=data/raw/cifar-10-python.tar.gz --outs=data/processed/cifar-10-batches-py/ tar --extract --file=data/raw/cifar-10-python.tar.gz --directory=data/processed
 
 dvc-stage-add-main:
     uv run dvc stage add --force --name=main --deps=data/processed/cifar-10-batches-py/ --deps=src/evaluate.py --deps=src/main.py --deps=src/model/ --deps=src/train.py --params=lr,train.epochs --outs=output/models/model.pt python src/main.py
@@ -51,7 +51,7 @@ dvc-pull:
     uv run dvc pull
 
 aws-create-s3:
-    aws s3 mb s3://production-hm-dvc-store/hm-cnn-dvc-store --region us-west-2
+    aws s3 mb s3://production-hm-dvc-store/hm-cnn-dvc-store --region=us-west-2
 
 aws-ls:
     aws s3 ls s3://production-hm-dvc-store/hm-cnn-dvc-store

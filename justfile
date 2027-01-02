@@ -67,10 +67,10 @@ lint-dockerfile:
     hadolint --config=.config/hadolint.yaml $(git ls-files '**/Dockerfile*')
 
 lint-dotenv:
-    dotenv-linter check $(git ls-files '**/.env*' | grep -v '^security/sops/.env.production$' || true)
+    dotenv-linter check $(git ls-files '**/.env*' | grep --invert-match '^security/sops/.env.production$' || true)
 
 lint-dotenv-fix:
-    dotenv-linter fix --no-backup $(git ls-files '**/.env*' | grep -v '^security/sops/.env.production$' || true)
+    dotenv-linter fix --no-backup $(git ls-files '**/.env*' | grep --invert-match '^security/sops/.env.production$' || true)
 
 lint-editorconfig:
     uv run uvtask lint-editorconfig

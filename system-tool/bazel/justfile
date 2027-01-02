@@ -33,7 +33,7 @@ lint-rust-rustfmt-fix:
     bazel run @rules_rust//:rustfmt
 
 cargo-update-lock-file:
-    bazel run @rules_rust//tools/upstream_wrapper:cargo -- update --manifest-path "$PWD/Cargo.toml"
+    bazel run @rules_rust//tools/upstream_wrapper:cargo -- update --manifest-path="$PWD/Cargo.toml"
 
 clean:
     bazel clean --expunge

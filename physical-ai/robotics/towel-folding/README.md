@@ -25,7 +25,7 @@ On Linux without a display, use `xvfb-run --auto-servernum just dev`.
 - `regression.pt` and `flow_matching.pt`: the trained policies
 - `demonstrations.npz`: the demonstrations. Delete this file after changing the simulation or the script
 
-`just fold` folds again with a saved policy. `just fold --seed 3007` puts the towel in another place, and `just fold --kind regression` uses the other policy.
+`just fold` folds again with a saved policy. `just fold --seed=3007` puts the towel in another place, and `just fold --kind=regression` uses the other policy.
 
 ## Results
 

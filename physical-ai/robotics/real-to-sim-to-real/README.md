@@ -67,7 +67,7 @@ It does not replace the measurement. The arm can't feel the friction before it l
 You can do the first step with a real object. Put a round object with a strong color, like a bottle cap, on a table. Film from straight above while you give it a push, one slide per video. Keep the phone still, film at normal speed (no slow motion), and keep the whole slide in the picture.
 
 ```sh
-just measure slide_1.mov slide_2.mov --diameter-cm 3 --hue 220
+just measure slide_1.mov slide_2.mov --diameter-cm=3 --hue=220
 ```
 
 `--hue` is the color of the object: 0 is red, 60 yellow, 120 green, 220 blue. Then set `friction` in `create_real_conditions` in `main.py` to your value and run `just dev` again, so that the "real" world slides like your table.

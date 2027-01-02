@@ -31,11 +31,11 @@ download-ten-vad:
 
 download-zipformer:
     mkdir -p models/zipformer
-    curl --silent --fail --show-error --location https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-streaming-zipformer-en-2023-06-21.tar.bz2 | tar --extract --bzip2 --strip-components=1 --directory models/zipformer
+    curl --silent --fail --show-error --location https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-streaming-zipformer-en-2023-06-21.tar.bz2 | tar --extract --bzip2 --strip-components=1 --directory=models/zipformer
 
 download-cohere-transcribe:
     mkdir -p models/cohere-transcribe
-    curl --silent --fail --show-error --location https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-cohere-transcribe-14-lang-int8-2026-04-01.tar.bz2 | tar --extract --bzip2 --strip-components=1 --directory models/cohere-transcribe
+    curl --silent --fail --show-error --location https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-cohere-transcribe-14-lang-int8-2026-04-01.tar.bz2 | tar --extract --bzip2 --strip-components=1 --directory=models/cohere-transcribe
 
 download-parakeet-tdt:
     mkdir -p models/parakeet-tdt

@@ -5,7 +5,7 @@ install-dependencies:
     uv sync --dev
 
 dev:
-    uv run deepspeed --include localhost:0,1 src/main.py
+    uv run deepspeed --include=localhost:0,1 src/main.py
 
 test:
     uv run uvtask test

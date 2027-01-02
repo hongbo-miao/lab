@@ -47,7 +47,7 @@ lint-opa:
     opa fmt --fail --list internal/policies/*.rego
 
 lint-opa-fix:
-    opa fmt -w internal/policies/*.rego
+    opa fmt --write internal/policies/*.rego
 
 static-type-check-opa:
     opa check internal/policies/*.rego
