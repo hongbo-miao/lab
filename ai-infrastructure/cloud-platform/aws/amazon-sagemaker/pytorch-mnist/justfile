@@ -4,6 +4,9 @@ update-lock-file:
 install-dependencies:
     uv sync --dev
 
+download-data:
+    uv run poe download-data
+
 dev:
     uv run poe dev
 
