@@ -12,6 +12,3 @@ test:
 
 test-coverage:
     uv run uvtask test-coverage
-
-generate-descriptor:
-    uv run uvtask generate-descriptor

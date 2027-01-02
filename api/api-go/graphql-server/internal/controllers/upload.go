@@ -1,11 +1,8 @@
 package controllers
 
 import (
-	"context"
-	"errors"
 	"github.com/aws/aws-sdk-go-v2/aws"
 	"github.com/aws/aws-sdk-go-v2/service/s3"
-	"github.com/aws/aws-sdk-go-v2/service/s3/types"
 	"github.com/gin-gonic/gin"
 	"github.com/rs/zerolog/log"
 	"net/http"
@@ -29,28 +26,10 @@ func Upload(s3Client *s3.Client) gin.HandlerFunc {
 			})
 			return
 		}
+		defer func() { _ = file.Close() }()
 
-		ctx := context.Background()
+		ctx := c.Request.Context()
 		bucketName := "production-hm-uploads"
-
-		_, err = s3Client.CreateBucket(ctx, &s3.CreateBucketInput{
-			Bucket: aws.String(bucketName),
-		})
-		if err != nil {
-			var bucketAlreadyExists *types.BucketAlreadyExists
-			var bucketAlreadyOwnedByYou *types.BucketAlreadyOwnedByYou
-			if errors.As(err, &bucketAlreadyExists) || errors.As(err, &bucketAlreadyOwnedByYou) {
-				log.Info().Str("bucketName", bucketName).Msg("Bucket exists.")
-			} else {
-				log.Error().Err(err).Msg("s3Client.CreateBucket")
-				c.JSON(http.StatusInternalServerError, gin.H{
-					"error": err.Error(),
-				})
-				return
-			}
-		} else {
-			log.Info().Str("bucketName", bucketName).Msg("Bucket created.")
-		}
 
 		putObjectOutput, err := s3Client.PutObject(ctx, &s3.PutObjectInput{
 			Bucket:        aws.String(bucketName),

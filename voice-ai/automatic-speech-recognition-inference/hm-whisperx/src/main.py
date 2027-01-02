@@ -1,6 +1,6 @@
 import logging
-import threading
 import time
+from concurrent.futures import ThreadPoolExecutor
 
 import numpy as np
 import sounddevice as sd
@@ -41,6 +41,8 @@ class WhisperXProcessor:
             language_code="en",
             device=self.device,
         )
+
+        self.executor = ThreadPoolExecutor(max_workers=1)
 
         # Audio buffers
         self.audio_buffer: list[np.float32] = []
@@ -122,12 +124,11 @@ class WhisperXProcessor:
         logger.info(f"🎯 Processing audio segment {self.sentence_count}")
 
         # Process in separate thread
-        thread = threading.Thread(
-            target=self._transcribe_with_whisperx,
-            args=(audio_to_process, self.sentence_count),
-            daemon=True,
+        self.executor.submit(
+            self._transcribe_with_whisperx,
+            audio_to_process,
+            self.sentence_count,
         )
-        thread.start()
 
     def _transcribe_with_whisperx(
         self,
@@ -168,9 +169,9 @@ class WhisperXProcessor:
                     if "words" in segment:
                         words_info = []
                         for word in segment["words"]:
-                            start = word.get("start", "?")
-                            end = word.get("end", "?")
-                            words_info.append(f"{word['word']}({start:.1f}-{end:.1f})")
+                            start = f"{word['start']:.1f}" if "start" in word else "?"
+                            end = f"{word['end']:.1f}" if "end" in word else "?"
+                            words_info.append(f"{word['word']}({start}-{end})")
                         logger.info(f"Words: {' '.join(words_info)}")
             else:
                 logger.info(f"🔇 Segment {segment_num}: [No speech detected]")
@@ -207,6 +208,7 @@ class WhisperXProcessor:
             if len(self.audio_buffer) > int(self.min_audio_length * self.sample_rate):
                 logger.info("Processing final audio segment...")
                 self._process_audio()
+            self.executor.shutdown()
 
 
 def main() -> None:

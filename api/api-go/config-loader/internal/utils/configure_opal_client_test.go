@@ -1,11 +1,14 @@
 package utils
 
 import (
+	"context"
 	"encoding/json"
+	"errors"
 	"net"
 	"net/http"
 	"net/http/httptest"
 	"testing"
+	"time"
 )
 
 func TestConfigureOPALClientSendsConfigAndToken(t *testing.T) {
@@ -27,7 +30,7 @@ func TestConfigureOPALClientSendsConfigAndToken(t *testing.T) {
 	t.Setenv("OPAL_SERVER_PORT", port)
 	t.Setenv("OPAL_CLIENT_TOKEN", "test-token")
 
-	_, err = ConfigureOPALClient(&OPALClientConfig{Entries: []Entry{{DstPath: "/roles"}}})
+	_, err = ConfigureOPALClient(context.Background(), &OPALClientConfig{Entries: []Entry{{DstPath: "/roles"}}})
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -51,7 +54,26 @@ func TestConfigureOPALClientReturnsErrorWhenRejected(t *testing.T) {
 	t.Setenv("OPAL_SERVER_HOST", host)
 	t.Setenv("OPAL_SERVER_PORT", port)
 
-	if _, err := ConfigureOPALClient(&OPALClientConfig{}); err == nil {
+	if _, err := ConfigureOPALClient(context.Background(), &OPALClientConfig{}); err == nil {
 		t.Error("got nil, want an error for a rejected config")
+	}
+}
+
+func TestConfigureOPALClientStopsAtDeadline(t *testing.T) {
+	release := make(chan struct{})
+	server := httptest.NewServer(http.HandlerFunc(func(http.ResponseWriter, *http.Request) { <-release }))
+	defer server.Close()
+	defer close(release)
+	host, port, err := net.SplitHostPort(server.Listener.Addr().String())
+	if err != nil {
+		t.Fatal(err)
+	}
+	t.Setenv("OPAL_SERVER_HOST", host)
+	t.Setenv("OPAL_SERVER_PORT", port)
+	ctx, cancel := context.WithTimeout(context.Background(), 50*time.Millisecond)
+	defer cancel()
+
+	if _, err := ConfigureOPALClient(ctx, &OPALClientConfig{}); !errors.Is(err, context.DeadlineExceeded) {
+		t.Errorf("got error %v, want %v", err, context.DeadlineExceeded)
 	}
 }

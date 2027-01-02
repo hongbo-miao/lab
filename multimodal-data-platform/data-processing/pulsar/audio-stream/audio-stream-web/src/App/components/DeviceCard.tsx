@@ -1,4 +1,4 @@
-import { useDataChannel, useRoomContext } from '@livekit/components-react';
+import { useDataChannel } from '@livekit/components-react';
 import type { TrackReferenceOrPlaceholder } from '@livekit/components-react';
 import type { RemoteAudioTrack } from 'livekit-client';
 import { useEffect, useRef, useState } from 'react';
@@ -26,7 +26,6 @@ function getAudioContext(): AudioContext {
 }
 
 export default function DeviceCard({ deviceId, trackRef, isActive, onSelect }: DeviceCardProps) {
-  const room = useRoomContext();
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [latencyMs, setLatencyMs] = useState<number | null>(null);
   const minRawLatencyRef = useRef<number>(Infinity);
@@ -82,66 +81,52 @@ export default function DeviceCard({ deviceId, trackRef, isActive, onSelect }: D
 
     // Minimize WebRTC jitter buffer
     let statsIntervalId: ReturnType<typeof setInterval> | null = null;
-    if (track.mediaStreamTrack) {
-      try {
-        const engine = (room as unknown as { engine: { pcManager?: { publisher?: { pc: RTCPeerConnection } } } })
-          .engine;
-        const peerConnection: RTCPeerConnection | undefined = engine?.pcManager?.publisher?.pc;
-        if (peerConnection) {
-          const receiver = peerConnection.getReceivers().find((r) => r.track.id === track.mediaStreamTrack.id);
-          if (receiver) {
-            const r = receiver as unknown as Record<string, number>;
-            // jitterBufferTarget is the current standard; playoutDelayHint is the older alias
-            if ('jitterBufferTarget' in r) {
-              r['jitterBufferTarget'] = 0;
-            } else if ('playoutDelayHint' in r) {
-              r['playoutDelayHint'] = 0;
-            }
-
-            let prevJitterBufferDelay = 0;
-            let prevJitterBufferEmittedCount = 0;
-            let prevTotalProcessingDelay = 0;
-            statsIntervalId = setInterval(() => {
-              setAudioOutputLatencyMs(Math.round((audioContext.outputLatency || audioContext.baseLatency) * 1000));
-              receiver
-                .getStats()
-                .then((statsReport) => {
-                  statsReport.forEach((report) => {
-                    if (report.type !== 'inbound-rtp') return;
-                    const inbound = report as RTCInboundRtpStreamStats & {
-                      jitterBufferDelay?: number;
-                      jitterBufferEmittedCount?: number;
-                      totalProcessingDelay?: number;
-                    };
-                    const currentDelay = inbound.jitterBufferDelay ?? 0;
-                    const currentEmittedCount = inbound.jitterBufferEmittedCount ?? 0;
-                    const currentTotalProcessingDelay = inbound.totalProcessingDelay ?? 0;
-                    const deltaDelay = currentDelay - prevJitterBufferDelay;
-                    const deltaEmittedCount = currentEmittedCount - prevJitterBufferEmittedCount;
-                    const deltaTotalProcessingDelay = currentTotalProcessingDelay - prevTotalProcessingDelay;
-                    prevJitterBufferDelay = currentDelay;
-                    prevJitterBufferEmittedCount = currentEmittedCount;
-                    prevTotalProcessingDelay = currentTotalProcessingDelay;
-                    if (deltaEmittedCount > 0) {
-                      setJitterBufferMs(Math.round((deltaDelay / deltaEmittedCount) * 1000));
-                      if (inbound.totalProcessingDelay !== undefined) {
-                        setOpusDecodeMs(
-                          Math.max(
-                            0,
-                            Math.round(((deltaTotalProcessingDelay - deltaDelay) / deltaEmittedCount) * 1000),
-                          ),
-                        );
-                      }
-                    }
-                  });
-                })
-                .catch(() => undefined);
-            }, 1000);
-          }
-        }
-      } catch (error) {
-        console.warn('[playoutDelayHint] failed:', error);
+    const receiver = track.receiver;
+    if (receiver) {
+      const r = receiver as unknown as Record<string, number>;
+      // jitterBufferTarget is the current standard; playoutDelayHint is the older alias
+      if ('jitterBufferTarget' in r) {
+        r['jitterBufferTarget'] = 0;
+      } else if ('playoutDelayHint' in r) {
+        r['playoutDelayHint'] = 0;
       }
+
+      let prevJitterBufferDelay = 0;
+      let prevJitterBufferEmittedCount = 0;
+      let prevTotalProcessingDelay = 0;
+      statsIntervalId = setInterval(() => {
+        setAudioOutputLatencyMs(Math.round((audioContext.outputLatency || audioContext.baseLatency) * 1000));
+        receiver
+          .getStats()
+          .then((statsReport) => {
+            statsReport.forEach((report) => {
+              if (report.type !== 'inbound-rtp') return;
+              const inbound = report as RTCInboundRtpStreamStats & {
+                jitterBufferDelay?: number;
+                jitterBufferEmittedCount?: number;
+                totalProcessingDelay?: number;
+              };
+              const currentDelay = inbound.jitterBufferDelay ?? 0;
+              const currentEmittedCount = inbound.jitterBufferEmittedCount ?? 0;
+              const currentTotalProcessingDelay = inbound.totalProcessingDelay ?? 0;
+              const deltaDelay = currentDelay - prevJitterBufferDelay;
+              const deltaEmittedCount = currentEmittedCount - prevJitterBufferEmittedCount;
+              const deltaTotalProcessingDelay = currentTotalProcessingDelay - prevTotalProcessingDelay;
+              prevJitterBufferDelay = currentDelay;
+              prevJitterBufferEmittedCount = currentEmittedCount;
+              prevTotalProcessingDelay = currentTotalProcessingDelay;
+              if (deltaEmittedCount > 0) {
+                setJitterBufferMs(Math.round((deltaDelay / deltaEmittedCount) * 1000));
+                if (inbound.totalProcessingDelay !== undefined) {
+                  setOpusDecodeMs(
+                    Math.max(0, Math.round(((deltaTotalProcessingDelay - deltaDelay) / deltaEmittedCount) * 1000)),
+                  );
+                }
+              }
+            });
+          })
+          .catch(() => undefined);
+      }, 1000);
     }
 
     const analyser = audioContext.createAnalyser();
@@ -190,10 +175,8 @@ export default function DeviceCard({ deviceId, trackRef, isActive, onSelect }: D
       }
     }
     audioContext.addEventListener('statechange', handleStateChange);
-    audioContext
-      .resume()
-      .then(() => drawWaveform())
-      .catch(() => undefined);
+    audioContext.resume().catch(() => undefined);
+    drawWaveform();
 
     return () => {
       if (statsIntervalId !== null) clearInterval(statsIntervalId);
@@ -203,7 +186,7 @@ export default function DeviceCard({ deviceId, trackRef, isActive, onSelect }: D
       denoiseNode?.port.postMessage('stop');
       track.setWebAudioPlugins([]);
     };
-  }, [trackRef.publication?.track, isActive, room, isNoiseCancellationEnabled, denoiseStrength]);
+  }, [trackRef.publication?.track, isActive, isNoiseCancellationEnabled, denoiseStrength]);
 
   const cardStyle: React.CSSProperties = {
     border: isActive ? '2px solid #00aa00' : '1px solid #555',

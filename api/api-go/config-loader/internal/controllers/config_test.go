@@ -1,6 +1,7 @@
 package controllers
 
 import (
+	"bytes"
 	"crypto/rand"
 	"crypto/rsa"
 	"crypto/x509"
@@ -10,9 +11,11 @@ import (
 	"net/url"
 	"os"
 	"path/filepath"
+	"strings"
 	"testing"
 	"time"
 
+	"github.com/gin-contrib/logger"
 	"github.com/gin-gonic/gin"
 	"github.com/golang-jwt/jwt/v5"
 )
@@ -59,6 +62,7 @@ func TestConfigRejectsInvalidToken(t *testing.T) {
 	}
 	gin.SetMode(gin.TestMode)
 	r := gin.New()
+	r.Use(HideToken)
 	// A nil pool panics if a rejected request reaches the database
 	r.GET("/config", Config(nil))
 	for name, token := range tests {
@@ -70,5 +74,22 @@ func TestConfigRejectsInvalidToken(t *testing.T) {
 				t.Errorf("got status %d, want %d", w.Code, http.StatusUnauthorized)
 			}
 		})
+	}
+}
+
+func TestHideTokenKeepsTokenOutOfLogs(t *testing.T) {
+	gin.SetMode(gin.TestMode)
+	var logs bytes.Buffer
+	var token string
+	r := gin.New()
+	r.Use(HideToken, logger.SetLogger(logger.WithWriter(&logs)))
+	r.GET("/config", func(c *gin.Context) { token = c.GetString(tokenKey) })
+
+	r.ServeHTTP(httptest.NewRecorder(), httptest.NewRequest(http.MethodGet, "/config?token=secret&page=1", nil))
+	if token != "secret" {
+		t.Errorf("got token %q, want %q", token, "secret")
+	}
+	if !strings.Contains(logs.String(), "/config?page=1") || strings.Contains(logs.String(), "secret") {
+		t.Errorf("got logs %q, want the path without the token", logs.String())
 	}
 }

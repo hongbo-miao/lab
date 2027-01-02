@@ -29,11 +29,15 @@ def read_protobuf_messages(filename: Path) -> pl.DataFrame:
             size_data: bytes = file.read(4)
             if not size_data:
                 break
+            if len(size_data) != 4:
+                msg = f"Message size is cut off in {filename}"
+                raise EOFError(msg)
             size: int = struct.unpack("<I", size_data)[0]
 
             message_data: bytes = file.read(size)
             if len(message_data) != size:
-                break
+                msg = f"Message is cut off in {filename}"
+                raise EOFError(msg)
 
             motor: motor_pb2.Motor = motor_pb2.Motor()
             motor.ParseFromString(message_data)

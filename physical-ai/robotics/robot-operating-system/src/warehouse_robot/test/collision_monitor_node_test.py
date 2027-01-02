@@ -12,6 +12,9 @@ from sensor_msgs.msg import LaserScan
 
 TIMEOUT_S = 10.0
 SPEED_M_S = 0.5
+# Four beams: behind, right, ahead, left
+CLEAR_RANGES = [5.0, 5.0, 5.0, 5.0]
+BLOCKED_RANGES = [5.0, 5.0, 0.5, 5.0]
 
 
 @pytest.mark.rostest
@@ -48,12 +51,12 @@ class TestCollisionMonitorNode(unittest.TestCase):
     def tearDown(self) -> None:
         self.node.destroy_node()
 
-    def wait_for_speed(self, speed: float, distance_ahead: float | None) -> None:
-        # Four beams: behind, right, ahead, left
+    def wait_for_speed(self, speed: float, ranges: list[float] | None) -> None:
         scan = LaserScan(
             angle_min=-math.pi,
             angle_increment=math.pi / 2,
             range_max=10.0,
+            ranges=ranges or [],
         )
         command = Twist()
         command.linear.x = SPEED_M_S
@@ -61,8 +64,7 @@ class TestCollisionMonitorNode(unittest.TestCase):
         self.speeds.clear()
         deadline = time.monotonic() + TIMEOUT_S
         while time.monotonic() < deadline:
-            if distance_ahead is not None:
-                scan.ranges = [5.0, 5.0, distance_ahead, 5.0]
+            if ranges is not None:
                 self.scan_publisher.publish(scan)
             self.command_publisher.publish(command)
             rclpy.spin_once(self.node, timeout_sec=0.1)
@@ -71,7 +73,11 @@ class TestCollisionMonitorNode(unittest.TestCase):
         self.fail(f"Expected speed {speed}, received {self.speeds}")
 
     def test_stops_for_obstacle_and_missing_scan(self) -> None:
-        self.wait_for_speed(SPEED_M_S, distance_ahead=5.0)
-        self.wait_for_speed(0.0, distance_ahead=0.5)
-        self.wait_for_speed(SPEED_M_S, distance_ahead=5.0)
-        self.wait_for_speed(0.0, distance_ahead=None)
+        self.wait_for_speed(SPEED_M_S, CLEAR_RANGES)
+        self.wait_for_speed(0.0, BLOCKED_RANGES)
+        self.wait_for_speed(SPEED_M_S, CLEAR_RANGES)
+        self.wait_for_speed(0.0, ranges=None)
+
+    def test_stops_for_empty_scan(self) -> None:
+        self.wait_for_speed(SPEED_M_S, CLEAR_RANGES)
+        self.wait_for_speed(0.0, ranges=[])

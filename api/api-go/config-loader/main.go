@@ -44,6 +44,7 @@ func main() {
 	defer pg.Close()
 
 	r := gin.New()
+	r.Use(controllers.HideToken)
 	r.Use(otelgin.Middleware("hm-config-loader"))
 	r.Use(gin.Recovery())
 	r.Use(logger.SetLogger())
