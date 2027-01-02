@@ -94,7 +94,7 @@ jobs:
   mobile-ios-test:
     name: Mobile - iOS | Test
     if: ${{ inputs.workflow || inputs.mobile-ios }}
-    runs-on: macos-26
+    runs-on: xcode-27
     timeout-minutes: 90
     permissions:
       contents: read
@@ -103,15 +103,15 @@ jobs:
       # To use a Gemfile which is not at the root
       # https://github.com/ruby/setup-ruby#caching-bundle-install-automatically
       BUNDLE_GEMFILE: ${{ github.workspace }}/mobile/mobile-ios/Gemfile
-      IOS_SIMULATOR_NAME: iPhone 17 Pro
-      IOS_SIMULATOR_VERSION: '26.5'
+      IOS_SIMULATOR_NAME: iPhone 18 Pro
+      IOS_SIMULATOR_VERSION: '27.2'
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Set up Xcode
         uses: maxim-lobanov/setup-xcode@ed7a3b1fda3918c0306d1b724322adc0b8cc0a90 # v1.7.0
         with:
-          xcode-version: 26.5.0
+          xcode-version: 27.2.0
       - name: Set up Ruby
         uses: ruby/setup-ruby@34b365e1e32b15356c6b9ac5c747c8bcfc9ffd5b # v1.353.0
         with:
