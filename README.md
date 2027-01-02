@@ -110,7 +110,7 @@ Some experiments go beyond what's practical in production. Take what works for y
   - **GEPA** - Prompt optimizer that uses a large language model (LLM) to study an agent's failures and rewrite its prompt
 - Agent Evaluation
   - **Inspect AI** - Evaluation framework that scores what an AI agent answers, which tools it calls and what it changes
-- Red Teaming
+- Agent Security
   - **promptfoo** - Security testing tool that attacks an AI agent, for example with prompt injection, and checks what the agent does
 - Agent Memory
   - **Mem0** - Memory layer

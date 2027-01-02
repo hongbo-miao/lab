@@ -754,10 +754,10 @@ jobs:
       - name: Set up pnpm
         uses: pnpm/setup@731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1 # v3.2.0
         with:
-          working-directory: agent/red-teaming/hm-promptfoo
+          working-directory: agent/security/hm-promptfoo
           require-lockfile: true
       - name: Lint JavaScript
-        working-directory: agent/red-teaming/hm-promptfoo
+        working-directory: agent/security/hm-promptfoo
         run: |
           pnpm run lint-javascript
 
