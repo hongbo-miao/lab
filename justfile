@@ -615,7 +615,7 @@ static-type-check-python:
     uv run poe static-type-check-python --project=evaluation/hm-deepeval
     uv run poe static-type-check-python --project=generative-model/flow-matching
     uv run poe static-type-check-python --project=generative-model/neural-ordinary-differential-equation
-    uv run poe static-type-check-python --project=generative-model/stable-diffusion
+    uv run poe static-type-check-python --project=generative-model/text-to-image
     uv run poe static-type-check-python --project=generative-model/variational-autoencoder
     uv run poe static-type-check-python --project=high-performance-computing/parallel-computing/hm-triton
     uv run poe static-type-check-python --project=high-performance-computing/parallel-computing/taichi/count-primes
