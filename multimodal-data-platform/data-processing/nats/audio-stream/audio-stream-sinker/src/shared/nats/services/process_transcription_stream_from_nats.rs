@@ -11,9 +11,26 @@ use crate::shared::parquet::utils::write_transcription_batch_to_parquet::{
 };
 use crate::transcription_capnp;
 
+fn build_consumer_config(config: &AppConfig) -> anyhow::Result<jetstream::consumer::pull::Config> {
+    Ok(jetstream::consumer::pull::Config {
+        durable_name: Some(config.queue_group.to_string()),
+        filter_subject: config.subject_filter.to_string(),
+        deliver_policy: jetstream::consumer::DeliverPolicy::New,
+        ack_policy: jetstream::consumer::AckPolicy::Explicit,
+        // Messages stay unacknowledged until their batch is written
+        ack_wait: Duration::from_secs(config.parquet_flush_interval_s) * 2,
+        max_ack_pending: i64::try_from(config.parquet_batch_size)?,
+        ..Default::default()
+    })
+}
+
 fn deserialize_transcription(payload: &[u8]) -> Result<TranscriptionRow, capnp::Error> {
-    let reader =
-        capnp::serialize::read_message_from_flat_slice(&mut &*payload, Default::default())?;
+    // Copy the payload because Cap'n Proto needs 8-byte aligned memory
+    let payload = payload.to_vec();
+    let reader = capnp::serialize::read_message_from_flat_slice(
+        &mut payload.as_slice(),
+        Default::default(),
+    )?;
     let transcription = reader.get_root::<transcription_capnp::transcription::Reader>()?;
 
     Ok(TranscriptionRow {
@@ -90,16 +107,7 @@ pub async fn process_transcription_stream_from_nats() -> Result<(), Box<dyn std:
         .await?;
 
     let consumer = stream
-        .create_consumer(jetstream::consumer::pull::Config {
-            durable_name: Some(config.queue_group.to_string()),
-            filter_subject: config.subject_filter.to_string(),
-            deliver_policy: jetstream::consumer::DeliverPolicy::New,
-            ack_policy: jetstream::consumer::AckPolicy::Explicit,
-            // Messages stay unacknowledged until their batch is written
-            ack_wait: flush_interval * 2,
-            max_ack_pending: i64::try_from(config.parquet_batch_size)?,
-            ..Default::default()
-        })
+        .create_consumer(build_consumer_config(config)?)
         .await?;
 
     info!(
@@ -132,10 +140,7 @@ pub async fn process_transcription_stream_from_nats() -> Result<(), Box<dyn std:
             }
             next_message = messages.next() => match next_message {
                 Some(Ok(message)) => {
-                    // Copy the payload because Cap'n Proto needs 8-byte aligned memory
-                    let payload = message.payload.to_vec();
-
-                    match deserialize_transcription(&payload) {
+                    match deserialize_transcription(&message.payload) {
                         Ok(row) => {
                             info!(
                                 "Received transcription (stream_id={}, duration={:.2}s): {}",
@@ -175,3 +180,7 @@ pub async fn process_transcription_stream_from_nats() -> Result<(), Box<dyn std:
 
     Ok(())
 }
+
+#[cfg(test)]
+#[path = "process_transcription_stream_from_nats_test.rs"]
+mod tests;
