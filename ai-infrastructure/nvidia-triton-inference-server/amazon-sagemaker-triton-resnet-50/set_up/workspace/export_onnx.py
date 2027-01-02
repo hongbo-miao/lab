@@ -3,21 +3,17 @@ from torchvision import models
 
 
 def main() -> None:
-    model_name = "model.onnx"
-    resnet50 = models.resnet50(pretrained=True)
-    dummy_input = torch.randn(1, 3, 224, 224)
-    resnet50 = resnet50.eval()
+    model = models.resnet50(weights=models.ResNet50_Weights.DEFAULT).eval()
+    sample_input = torch.randn(2, 3, 224, 224)
 
     torch.onnx.export(
-        resnet50,
-        dummy_input,
-        model_name,
-        export_params=True,
-        opset_version=11,
-        do_constant_folding=True,
+        model,
+        (sample_input,),
+        "model.onnx",
         input_names=["input"],
         output_names=["output"],
-        dynamic_axes={"input": {0: "batch_size"}, "output": {0: "batch_size"}},
+        dynamic_shapes=({0: torch.export.Dim("batch_size", min=1, max=128)},),
+        external_data=False,
     )
 
 

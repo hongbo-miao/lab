@@ -3,6 +3,7 @@ import time
 
 import boto3
 from botocore.client import BaseClient
+from sagemaker.core import image_uris
 from sagemaker.core.helper.session_helper import Session
 
 logger = logging.getLogger(__name__)
@@ -34,37 +35,13 @@ def deploy() -> None:
     sagemaker_endpoint_name = f"{model_name}-endpoint"
     model_s3_url = f"s3://{sagemaker_session.default_bucket()}/{model_name}/"
 
-    # Account mapping for SageMaker multi-model endpoints (MME) Triton image
-    aws_account_id_dict = {
-        "us-east-1": "785573368785",
-        "us-east-2": "007439368137",
-        "us-west-1": "710691900526",
-        "us-west-2": "301217895009",
-        "eu-west-1": "802834080501",
-        "eu-west-2": "205493899709",
-        "eu-west-3": "254080097072",
-        "eu-north-1": "601324751636",
-        "eu-south-1": "966458181534",
-        "eu-central-1": "746233611703",
-        "ap-east-1": "110948597952",
-        "ap-south-1": "763008648453",
-        "ap-northeast-1": "941853720454",
-        "ap-northeast-2": "151534178276",
-        "ap-southeast-1": "324986816169",
-        "ap-southeast-2": "355873309152",
-        "cn-northwest-1": "474822919863",
-        "cn-north-1": "472730292857",
-        "sa-east-1": "756306329178",
-        "ca-central-1": "464438896020",
-        "me-south-1": "836785723513",
-        "af-south-1": "774647643957",
-    }
-    region = boto3.Session().region_name
-    if region not in aws_account_id_dict:
-        message = "Unsupported region"
-        raise ValueError(message)
-    base = "amazonaws.com.cn" if region.startswith("cn-") else "amazonaws.com"
-    triton_server_image_uri = f"{aws_account_id_dict[region]}.dkr.ecr.{region}.{base}/sagemaker-tritonserver:22.07-py3"
+    instance_type = "ml.g4dn.4xlarge"
+    triton_server_image_uri = image_uris.retrieve(
+        framework="sagemaker-tritonserver",
+        region=boto3.Session().region_name,
+        version="26.05",
+        instance_type=instance_type,
+    )
 
     # Create a model
     sagemaker_client = boto3.client("sagemaker")
@@ -84,7 +61,9 @@ def deploy() -> None:
         EndpointConfigName=sagemaker_endpoint_config_name,
         ProductionVariants=[
             {
-                "InstanceType": "ml.g4dn.4xlarge",
+                "InstanceType": instance_type,
+                # The default AMI has an NVIDIA driver too old for the CUDA version in the Triton image
+                "InferenceAmiVersion": "al2023-ami-sagemaker-inference-gpu-4-1",
                 "InitialVariantWeight": 1,
                 "InitialInstanceCount": 1,
                 "ModelName": sagemaker_model_name,
