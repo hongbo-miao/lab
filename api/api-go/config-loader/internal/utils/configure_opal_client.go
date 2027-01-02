@@ -1,15 +1,17 @@
 package utils
 
 import (
+	"context"
 	"fmt"
 	"github.com/go-resty/resty/v2"
 	"github.com/rs/zerolog/log"
 )
 
-func ConfigureOPALClient(opalClientConfig *OPALClientConfig) ([]byte, error) {
+func ConfigureOPALClient(ctx context.Context, opalClientConfig *OPALClientConfig) ([]byte, error) {
 	config := GetConfig()
 	restyClient := resty.New()
 	res, err := restyClient.R().
+		SetContext(ctx).
 		SetHeader("Content-Type", "application/json").
 		SetAuthToken(config.OPALClientToken).
 		SetBody(opalClientConfig).
