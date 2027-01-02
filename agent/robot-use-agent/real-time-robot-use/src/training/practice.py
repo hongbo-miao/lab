@@ -45,7 +45,7 @@ def practice(
                 for index in range(config.group_size)
             ]
         seed += config.group_count
-        play(model, tokenizer, episodes, Options())
+        play(model, tokenizer, episodes, Options(temperature=1))
         play_seconds = time.perf_counter() - start
 
         start = time.perf_counter()

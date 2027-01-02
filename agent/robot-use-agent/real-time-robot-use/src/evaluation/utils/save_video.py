@@ -33,7 +33,7 @@ def save_video(
                 frames.append(Image.fromarray(np.array(renderer.render())))
 
         simulator.on_step = film
-        play(model, tokenizer, [episode], Options(temperature=0))
+        play(model, tokenizer, [episode], Options())
     frames += [frames[-1]] * (10 * LAST_FRAME_SECONDS)
     frames[0].save(path, save_all=True, append_images=frames[1:], duration=100, loop=0)
     return episode

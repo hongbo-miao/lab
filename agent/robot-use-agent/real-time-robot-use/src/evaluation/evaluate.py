@@ -28,7 +28,11 @@ def evaluate(
     if options.guess_and_check:
         guesser = Guesser(create_examples(tokenizer, experiment.style, 100))
     episodes = create_test_episodes(tokenizer, experiment.style, TEST_COUNT)
-    play(model, tokenizer, episodes, options)
+    if guesser:
+        for episode in episodes:
+            play(model, tokenizer, [episode], options, guesser)
+    else:
+        play(model, tokenizer, episodes, options)
 
     speed_episodes = create_test_episodes(tokenizer, experiment.style, SPEED_TEST_COUNT)
     for episode in speed_episodes:
