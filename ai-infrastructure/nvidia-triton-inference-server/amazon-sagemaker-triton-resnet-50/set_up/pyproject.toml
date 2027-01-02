@@ -1,0 +1,26 @@
+[project]
+name = "set-up"
+version = "1.0.0"
+requires-python = "==3.14.11"
+dependencies = [
+  "onnxscript==0.7.2",
+  "torch==2.16.0",
+  "torchvision==0.29.2",
+]
+
+[dependency-groups]
+dev = [
+  "onnxruntime==1.32.0",
+  "poethepoet==0.49.0",
+  "pytest-cov==7.1.0",
+  "pytest==9.2.0",
+]
+
+[tool.uv]
+package = false
+required-version = ">=0.14.0"
+exclude-newer = "3 days"
+
+[tool.poe.tasks]
+test = "pytest --verbose --verbose"
+test-coverage = "pytest --cov=. --cov-report=xml"
