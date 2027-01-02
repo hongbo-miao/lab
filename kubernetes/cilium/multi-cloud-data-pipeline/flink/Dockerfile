@@ -1,4 +1,4 @@
-FROM docker.io/flink:1.20.6-java11
+FROM docker.io/flink:2.3.1-java11
 
 # Flink must stay on a version that flink-sql-connector-pulsar has a build for
 ARG FLINK_MINOR_VERSION=1.20
