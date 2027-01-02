@@ -324,7 +324,6 @@
         '@opentelemetry/instrumentation-document-load',
         '@opentelemetry/instrumentation-graphql',
         '@opentelemetry/instrumentation-http',
-        '@opentelemetry/instrumentation-ioredis',
         '@opentelemetry/instrumentation-pino',
         '@opentelemetry/resources',
         '@opentelemetry/sdk-metrics',

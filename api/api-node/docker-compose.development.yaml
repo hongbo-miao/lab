@@ -9,7 +9,7 @@ services:
     container_name: hm_api_node
     depends_on:
       - postgres
-      - redis
+      - valkey
     volumes:
       - ./:/usr/src/app/
       - /usr/src/app/node_modules/
@@ -31,15 +31,15 @@ services:
       - '127.0.0.1:5432:5432'
     restart: unless-stopped
 
-  redis:
-    image: docker.io/redis:8.12.2-alpine
-    container_name: hm_redis
+  valkey:
+    image: docker.io/valkey/valkey:9.2.2-alpine
+    container_name: hm_valkey
     volumes:
-      - redis_data:/data
+      - valkey_data:/data
     ports:
       - '127.0.0.1:6379:6379'
     restart: unless-stopped
 
 volumes:
-  redis_data: {}
   postgres_data: {}
+  valkey_data: {}

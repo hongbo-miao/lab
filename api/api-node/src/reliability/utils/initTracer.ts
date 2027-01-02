@@ -7,7 +7,6 @@ import { registerInstrumentations } from '@opentelemetry/instrumentation';
 import { DnsInstrumentation } from '@opentelemetry/instrumentation-dns';
 import { GraphQLInstrumentation } from '@opentelemetry/instrumentation-graphql';
 import { HttpInstrumentation } from '@opentelemetry/instrumentation-http';
-import { IORedisInstrumentation } from '@opentelemetry/instrumentation-ioredis';
 import { PinoInstrumentation } from '@opentelemetry/instrumentation-pino';
 import { resourceFromAttributes } from '@opentelemetry/resources';
 import { BatchSpanProcessor, ConsoleSpanExporter, TracerProvider } from '@opentelemetry/sdk-trace';
@@ -45,7 +44,6 @@ const initTracer = (): void => {
       new FastifyOtelInstrumentation({ registerOnInitialization: true }),
       new GraphQLInstrumentation(),
       new HttpInstrumentation(),
-      new IORedisInstrumentation(),
       new PinoInstrumentation(),
     ],
   });
