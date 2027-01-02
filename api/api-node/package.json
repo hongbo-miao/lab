@@ -40,7 +40,7 @@
     "@opentelemetry/sdk-metrics": "3.2.0",
     "@opentelemetry/sdk-trace": "3.2.0",
     "@opentelemetry/semantic-conventions": "1.45.0",
-    "@sentry/node": "11.29.0",
+    "@sentry/node": "11.30.0",
     "bcrypt": "6.0.0",
     "close-with-grace": "2.5.0",
     "dataloader": "2.2.3",
