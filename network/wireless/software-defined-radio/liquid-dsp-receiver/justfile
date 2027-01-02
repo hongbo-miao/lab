@@ -2,7 +2,7 @@ set shell := ["bash", "-uc"]
 
 set-up:
     pixi install --locked
-    [ -d build/redsea ] || git clone https://github.com/windytan/redsea.git build/redsea
+    [ -d build/redsea ] || git clone --depth=1 --branch=v1.3.1 https://github.com/windytan/redsea.git build/redsea
     cd build/redsea && { [ -d build ] || pixi run meson setup build; }
     cd build/redsea && pixi run meson compile -C build
 
