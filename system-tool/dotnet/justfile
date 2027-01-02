@@ -1,0 +1,14 @@
+sdk-install:
+    winget install Microsoft.DotNet.SDK.8
+
+tool-initialize:
+    dotnet new tool-manifest
+
+tool-restore:
+    dotnet tool restore
+
+tool-install:
+    dotnet tool install csharpier
+
+tool-list:
+    dotnet tool list

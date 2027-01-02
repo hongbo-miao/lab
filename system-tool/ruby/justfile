@@ -1,0 +1,29 @@
+ruby-build-upgrade:
+    brew upgrade ruby-build
+
+rbenv-install-list-latest-stable-versions:
+    rbenv install --list
+
+rbenv-install:
+    rbenv install
+
+rbenv-list-versions:
+    rbenv versions
+
+rbenv-uninstall:
+    rbenv uninstall --force xxx
+
+bundle-initialize:
+    bundle init
+
+bundle-install:
+    bundle install
+
+bundle-add:
+    bundle add xxx
+
+bundle-update:
+    bundle update
+
+bundle-add-platform:
+    bundle lock --add-platform aarch64-linux
