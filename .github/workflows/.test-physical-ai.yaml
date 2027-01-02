@@ -326,7 +326,7 @@ jobs:
         working-directory: physical-ai/robotics/simulation/mujoco-unreal/client
         run: |
           mkdir -p target/mujoco
-          curl --silent --fail --show-error --location https://github.com/google-deepmind/mujoco/releases/download/3.17.0/mujoco-3.17.0-linux-aarch64.tar.gz \
+          curl --silent --fail --show-error --location --proto '=https' https://github.com/google-deepmind/mujoco/releases/download/3.17.0/mujoco-3.17.0-linux-aarch64.tar.gz \
             | tar --extract --gzip --file=- --directory=target/mujoco --strip-components=2 mujoco-3.17.0/lib
       - name: Set up Rust
         uses: actions-rust-lang/setup-rust-toolchain@3f76200202540b8520e0c156f4476e06c333d410 # v2.0.2
