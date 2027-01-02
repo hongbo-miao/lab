@@ -15,6 +15,9 @@ name: . Lint
       c-cpp:
         required: true
         type: boolean
+      caddy:
+        required: true
+        type: boolean
       cmake:
         required: true
         type: boolean
@@ -248,6 +251,8 @@ name: . Lint
 env:
   # renovate: datasource=docker depName=docker.io/bufbuild/buf
   BUF_VERSION: 1.76.0
+  # renovate: datasource=docker depName=docker.io/caddy
+  CADDY_VERSION: 2.11.9-alpine
   # renovate: datasource=docker depName=docker.io/dotenvlinter/dotenv-linter
   DOTENV_LINTER_VERSION: 4.0.0
   # renovate: datasource=github-releases depName=protocolbuffers/protobuf extractVersion=^v(?<version>.+)$
@@ -365,6 +370,24 @@ jobs:
           uv run --locked uvtask lint-c-cpp-cpplint --repository=scientific-computing/matlab/call-c-function-in-matlab --extensions=c,h --recursive scientific-computing/matlab/call-c-function-in-matlab
           uv run --locked uvtask lint-c-cpp-cpplint --repository=security/reverse-engineering/hello-c --extensions=c,h --recursive security/reverse-engineering/hello-c
           uv run --locked uvtask lint-c-cpp-cpplint --repository=security/reverse-engineering/hello-cpp --extensions=cpp,hpp --recursive security/reverse-engineering/hello-cpp
+
+  lint-caddy:
+    name: Caddy
+    if: ${{ inputs.workflow || inputs.caddy }}
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Lint Caddy
+        run: |
+          git ls-files '**/Caddyfile' | \
+            xargs -I {} docker run \
+              --rm \
+              --volume="$(pwd):/workspace" \
+              --workdir=/workspace \
+              docker.io/caddy:"$CADDY_VERSION" \
+              caddy fmt --diff {}
 
   lint-cmake:
     name: CMake

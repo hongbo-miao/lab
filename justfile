@@ -31,10 +31,10 @@ lint-c-cpp-clang-format-fix:
     clang-format -i -style=file $(git ls-files '**/*.c' '**/*.cpp' '**/*.cu' '**/*.cuh' '**/*.h' '**/*.hpp' '**/*.ino')
 
 lint-caddy:
-    cd kubernetes/caddy && just lint-caddy
+    git ls-files '**/Caddyfile' | xargs -I {} caddy fmt --diff {}
 
 lint-caddy-fix:
-    cd kubernetes/caddy && just lint-caddy-fix
+    git ls-files '**/Caddyfile' | xargs -I {} caddy fmt --overwrite {}
 
 lint-cmake:
     uv run uvtask lint-cmake
