@@ -2,7 +2,7 @@ import SwiftUI
 @preconcurrency import WhisperKit
 
 struct ContentView: View {
-  @StateObject private var contentViewModel: ContentViewModel = ContentViewModel()
+  @State private var contentViewModel: ContentViewModel = ContentViewModel()
 
   var body: some View {
     ScrollView {
