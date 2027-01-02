@@ -70,7 +70,7 @@ requires-dist = [
     { name = "pydantic-settings", specifier = "==2.16.4" },
     { name = "scikit-learn", specifier = "==1.10.0" },
     { name = "scipy", specifier = "==1.17.1" },
-    { name = "ultralytics", specifier = "==8.4.267" },
+    { name = "ultralytics", specifier = "==8.4.268" },
 ]
 
 [package.metadata.requires-dev]
@@ -1227,7 +1227,7 @@ wheels = [
 
 [[package]]
 name = "ultralytics"
-version = "8.4.267"
+version = "8.4.268"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "numpy" },
@@ -1241,9 +1241,9 @@ dependencies = [
     { name = "ultralytics-platform" },
     { name = "ultralytics-thop" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/01/22/f18bf9b49c0af1699425f0ec1cd16a14ed30468e44c874661e81d7ba8dfd/ultralytics-8.4.267.tar.gz", hash = "sha256:93c88857736fe6dc44d8fad9d40746a1089cb1b17c8d226404124070adae61fc", size = 1389671, upload-time = "2026-12-30T13:13:27.603Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/2d/21/f3b940361de8321474e29f24496896fb5a399148235626d7185a00b6a6e4/ultralytics-8.4.268.tar.gz", hash = "sha256:39f80a34165d6557550885851b6bd386cda90692859085b4e7a765610c84b7ad", size = 1389980, upload-time = "2026-12-30T19:58:46.17Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/77/be/34fff98338275e7cbeb9ce8ce9266b0a0227334896861404ed8015d3f908/ultralytics-8.4.267-py3-none-any.whl", hash = "sha256:947a8b5a9b8ff8dc469b55ac4816af84f5359485e0df243b1690ba9b2f8efa33", size = 1523805, upload-time = "2026-12-30T13:13:23.909Z" },
+    { url = "https://files.pythonhosted.org/packages/81/ba/b94d754d6447f660fa53a14c71191306a071a2d08ac94d6a39702003843e/ultralytics-8.4.268-py3-none-any.whl", hash = "sha256:cc71c4d71678eff04a4f9f245a10d5239fefe4b2b8dd1e850cd5478f8ba69906", size = 1524093, upload-time = "2026-12-30T19:58:42.357Z" },
 ]
 
 [[package]]
