@@ -11,8 +11,8 @@ def search_memories(
 ) -> list[str]:
     results: dict[str, Any] = memory_client.search(
         query=query,
-        user_id=user_id,
-        limit=limit,
+        filters={"user_id": user_id},
+        top_k=limit,
     )
     entries = results.get("results", [])
     return [memory for entry in entries if (memory := entry.get("memory"))]
