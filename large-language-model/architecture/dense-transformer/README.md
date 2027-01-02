@@ -104,7 +104,7 @@ The implementation supports two learning rate schedules:
 
 ## Example: Copy Task
 
-The `main.py` demonstrates training on a toy copy task where the model learns to reproduce the input sequence. Every sequence starts with token 1, and token 0 is padding:
+`src/copy_task.py` demonstrates training on a toy copy task where the model learns to reproduce the input sequence. Every sequence starts with token 1, and token 0 is padding:
 
 ```text
 Input:  [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
