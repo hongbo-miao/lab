@@ -31,7 +31,7 @@ SQL_JOB = """
 
 
 def run_git(repository: Path, *arguments: str) -> None:
-    subprocess.run(
+    subprocess.run(  # noqa: S603
         [  # noqa: S607
             "git",
             "-c",
@@ -56,7 +56,7 @@ def list_changed_inputs(repository: Path, before: str | None, after: str) -> lis
             workflow_path.write_text(content)
         run_git(repository, "add", ".")
         run_git(repository, "commit", "--quiet", "--allow-empty", "--message=test")
-    result = subprocess.run(
+    result = subprocess.run(  # noqa: S603
         [SCRIPT_PATH],
         cwd=repository,
         capture_output=True,
