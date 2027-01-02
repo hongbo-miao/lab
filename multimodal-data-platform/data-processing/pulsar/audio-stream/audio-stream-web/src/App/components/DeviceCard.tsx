@@ -2,8 +2,7 @@ import { useDataChannel, useRoomContext } from '@livekit/components-react';
 import type { TrackReferenceOrPlaceholder } from '@livekit/components-react';
 import type { RemoteAudioTrack } from 'livekit-client';
 import { useEffect, useRef, useState } from 'react';
-import { createDenoiseNode } from '@/App/utils/createDenoiseNode';
-import { getRnnoiseInstance, loadRnnoise } from '@/App/utils/loadRnnoise';
+import { createDenoiseNode, loadDenoiseProcessor } from '@/App/utils/createDenoiseNode';
 
 interface DeviceCardProps {
   deviceId: string;
@@ -37,7 +36,7 @@ export default function DeviceCard({ deviceId, trackRef, isActive, onSelect }: D
   const [transcriptLines, setTranscriptLines] = useState<string[]>([]);
   const [interimText, setInterimText] = useState<string | null>(null);
   const [isNoiseCancellationEnabled, setIsNoiseCancellationEnabled] = useState(false);
-  const [isRnnoiseReady, setIsRnnoiseReady] = useState(() => getRnnoiseInstance() !== null);
+  const [isDenoiseReady, setIsDenoiseReady] = useState(false);
   const [denoiseStrength, setDenoiseStrength] = useState(0.8);
 
   useDataChannel('transcript', (msg) => {
@@ -69,9 +68,9 @@ export default function DeviceCard({ deviceId, trackRef, isActive, onSelect }: D
 
   useEffect(() => {
     if (!isActive) return;
-    loadRnnoise()
-      .then(() => setIsRnnoiseReady(true))
-      .catch(() => undefined);
+    loadDenoiseProcessor(getAudioContext())
+      .then(() => setIsDenoiseReady(true))
+      .catch((error: unknown) => console.error('Failed to load the denoise processor:', error));
   }, [isActive]);
 
   useEffect(() => {
@@ -150,10 +149,9 @@ export default function DeviceCard({ deviceId, trackRef, isActive, onSelect }: D
 
     track.setAudioContext(audioContext);
 
-    const rnnoise = getRnnoiseInstance();
-    let denoiseNode: ScriptProcessorNode | null = null;
-    if (isNoiseCancellationEnabled && rnnoise) {
-      denoiseNode = createDenoiseNode(audioContext, rnnoise, denoiseStrength);
+    let denoiseNode: AudioWorkletNode | null = null;
+    if (isNoiseCancellationEnabled) {
+      denoiseNode = createDenoiseNode(audioContext, denoiseStrength);
       track.setWebAudioPlugins([denoiseNode, analyser]);
     } else {
       track.setWebAudioPlugins([analyser]);
@@ -202,12 +200,10 @@ export default function DeviceCard({ deviceId, trackRef, isActive, onSelect }: D
       cancelAnimationFrame(animationId);
       audioContext.removeEventListener('statechange', handleStateChange);
       track.detach(audioElement);
-      if (denoiseNode) {
-        (denoiseNode as unknown as { _destroyDenoiseState: () => void })._destroyDenoiseState();
-      }
+      denoiseNode?.port.postMessage('stop');
       track.setWebAudioPlugins([]);
     };
-  }, [trackRef.publication?.track, isActive, room, isNoiseCancellationEnabled, isRnnoiseReady, denoiseStrength]);
+  }, [trackRef.publication?.track, isActive, room, isNoiseCancellationEnabled, denoiseStrength]);
 
   const cardStyle: React.CSSProperties = {
     border: isActive ? '2px solid #00aa00' : '1px solid #555',
@@ -244,23 +240,23 @@ export default function DeviceCard({ deviceId, trackRef, isActive, onSelect }: D
             >
               <button
                 onClick={() => setIsNoiseCancellationEnabled((prev) => !prev)}
-                disabled={!isRnnoiseReady}
+                disabled={!isDenoiseReady}
                 style={{
                   fontSize: '11px',
                   padding: '2px 8px',
                   background: isNoiseCancellationEnabled ? '#004400' : '#222',
                   color: isNoiseCancellationEnabled ? '#00aa00' : '#aaa',
                   border: 'none',
-                  cursor: isRnnoiseReady ? 'pointer' : 'wait',
+                  cursor: isDenoiseReady ? 'pointer' : 'wait',
                 }}
               >
-                {isRnnoiseReady
+                {isDenoiseReady
                   ? isNoiseCancellationEnabled
                     ? 'Noise cancellation: on'
                     : 'Noise cancellation: off'
                   : 'Noise cancellation: loading…'}
               </button>
-              {isRnnoiseReady && (
+              {isDenoiseReady && (
                 <div
                   style={{
                     display: 'flex',
