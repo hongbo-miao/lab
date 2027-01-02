@@ -1,5 +1,5 @@
 FROM docker.io/python:3.15.3-slim-trixie AS builder
-COPY --from=ghcr.io/astral-sh/uv:0.14.0 /uv /bin/
+COPY --from=docker.io/astral/uv:0.14.0 /uv /bin/
 WORKDIR /usr/src/app
 ENV UV_COMPILE_BYTECODE=1 \
   UV_LINK_MODE=copy \

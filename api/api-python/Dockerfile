@@ -5,7 +5,7 @@ ENV PYTHONFAULTHANDLER=1 \
   PYTHONDONTWRITEBYTECODE=1
 
 FROM base AS builder
-COPY --from=ghcr.io/astral-sh/uv:0.14.0 /uv /bin/
+COPY --from=docker.io/astral/uv:0.14.0 /uv /bin/
 ENV UV_COMPILE_BYTECODE=1 \
   UV_LINK_MODE=copy \
   UV_PROJECT_ENVIRONMENT=/venv
