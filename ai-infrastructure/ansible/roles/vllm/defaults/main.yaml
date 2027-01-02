@@ -1,5 +1,4 @@
 ---
-vllm_docker_image: docker.io/vllm/vllm-openai:latest
 vllm_container_name: vllm
 vllm_port: 8000
 vllm_volume_name: vllm_hf_cache
