@@ -1,5 +1,4 @@
 import argparse
-import json
 import os
 
 
@@ -9,7 +8,7 @@ def get_args() -> argparse.Namespace:
         "--batch-size",
         type=int,
         default=64,
-        help="input batch size for training (default: 64)",
+        help="input batch size per process for training (default: 64)",
     )
     parser.add_argument(
         "--test-batch-size",
@@ -47,38 +46,17 @@ def get_args() -> argparse.Namespace:
         default=100,
         help="how many batches to wait before logging training status",
     )
-    parser.add_argument(
-        "--backend",
-        type=str,
-        default=None,
-        help="backend for distributed training (tcp, gloo on cpu and gloo, nccl on gpu)",
-    )
 
-    # SageMaker container environments
-    parser.add_argument(
-        "--hosts",
-        type=list,
-        default=json.loads(os.environ["SM_HOSTS"]),
-    )
-    parser.add_argument(
-        "--current-host",
-        type=str,
-        default=os.environ["SM_CURRENT_HOST"],
-    )
+    # SageMaker sets these environment variables in the training container
     parser.add_argument(
         "--model-dir",
         type=str,
-        default=os.environ["SM_MODEL_DIR"],
+        default=os.environ.get("SM_MODEL_DIR", "output"),
     )
     parser.add_argument(
         "--data-dir",
         type=str,
-        default=os.environ["SM_CHANNEL_TRAINING"],
-    )
-    parser.add_argument(
-        "--num-gpus",
-        type=int,
-        default=os.environ["SM_NUM_GPUS"],
+        default=os.environ.get("SM_CHANNEL_TRAINING", "data"),
     )
 
     return parser.parse_args()

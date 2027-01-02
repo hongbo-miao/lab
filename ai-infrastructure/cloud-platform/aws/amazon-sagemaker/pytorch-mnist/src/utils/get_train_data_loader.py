@@ -1,7 +1,6 @@
 import logging
 from typing import Any
 
-import torch
 from torch.utils.data import DataLoader, Dataset
 from torch.utils.data.distributed import DistributedSampler
 from torchvision import datasets, transforms
@@ -12,7 +11,6 @@ logger = logging.getLogger(__name__)
 def get_train_data_loader(
     batch_size: int,
     training_dir: str,
-    is_distributed: bool,
     **kwargs: Any,  # noqa: ANN401
 ) -> DataLoader:
     logger.info("Get train data loader")
@@ -24,13 +22,9 @@ def get_train_data_loader(
         ),
     )
 
-    train_sampler: DistributedSampler | None = (
-        DistributedSampler(dataset) if is_distributed else None
-    )
-    return torch.utils.data.DataLoader(
+    return DataLoader(
         dataset,
         batch_size=batch_size,
-        shuffle=train_sampler is None,
-        sampler=train_sampler,
+        sampler=DistributedSampler(dataset),
         **kwargs,
     )

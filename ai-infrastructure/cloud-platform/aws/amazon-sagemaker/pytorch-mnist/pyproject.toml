@@ -21,6 +21,7 @@ required-version = ">=0.14.0"
 exclude-newer = "3 days"
 
 [tool.poe.tasks]
-dev = "python src/main.py"
+dev = "torchrun --standalone --nproc_per_node=2 src/main.py"
+download-data = { script = "torchvision.datasets:MNIST('data', download=True)" }
 test = "pytest --verbose --verbose"
 test-coverage = "pytest --cov=. --cov-report=xml"
