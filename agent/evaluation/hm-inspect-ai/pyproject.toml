@@ -3,7 +3,7 @@ name = "hm-inspect-ai"
 version = "1.0.0"
 requires-python = "==3.15.3"
 dependencies = [
-  "inspect-ai==0.3.298",
+  "inspect-ai==0.3.299",
   "mcp==2.4.1",
   "openai==3.76.1",
 ]
