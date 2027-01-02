@@ -1,6 +1,6 @@
 FROM docker.io/node:26.15.1-trixie-slim AS app-builder
 WORKDIR /usr/src/app
-COPY --from=ghcr.io/pnpm/pnpm:12.30.1 /opt/pnpm/pnpm /usr/local/bin/
+COPY --from=ghcr.io/pnpm/pnpm:12.31.0 /opt/pnpm/pnpm /usr/local/bin/
 COPY ["app/package.json", "app/pnpm-lock.yaml", "app/pnpm-workspace.yaml", "./"]
 RUN pnpm install --frozen-lockfile
 COPY app ./

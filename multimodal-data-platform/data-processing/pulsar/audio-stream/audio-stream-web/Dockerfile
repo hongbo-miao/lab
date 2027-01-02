@@ -1,6 +1,6 @@
 FROM docker.io/node:26.15.1-trixie-slim AS builder
 WORKDIR /app
-COPY --from=ghcr.io/pnpm/pnpm:12.30.1 /opt/pnpm/pnpm /usr/local/bin/
+COPY --from=ghcr.io/pnpm/pnpm:12.31.0 /opt/pnpm/pnpm /usr/local/bin/
 COPY audio-stream-web/package.json audio-stream-web/pnpm-lock.yaml audio-stream-web/pnpm-workspace.yaml ./
 RUN pnpm install --frozen-lockfile
 COPY audio-stream-web/ .
