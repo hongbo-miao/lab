@@ -46,12 +46,12 @@ func main() {
 	if config.ShouldEnableServerTLS == "true" {
 		err := r.RunTLS(":"+config.Port, config.ConfigLoaderCertPath, config.ConfigLoaderKeyPath)
 		if err != nil {
-			log.Error().Err(err).Msg("r.RunTLS")
+			log.Fatal().Err(err).Msg("r.RunTLS")
 		}
 	} else {
 		err := r.Run(":" + config.Port)
 		if err != nil {
-			log.Error().Err(err).Msg("r.Run")
+			log.Fatal().Err(err).Msg("r.Run")
 		}
 	}
 }

@@ -35,7 +35,7 @@ func main() {
 
 	lis, err := net.Listen("tcp", ":"+config.Port)
 	if err != nil {
-		log.Error().Err(err).Msg("net.Listen")
+		log.Fatal().Err(err).Msg("net.Listen")
 	}
 
 	logger := zerolog.New(os.Stderr)
@@ -54,6 +54,6 @@ func main() {
 	v1.RegisterGreetServiceServer(s, &server{})
 
 	if err := s.Serve(lis); err != nil {
-		log.Error().Err(err).Msg("s.Serve")
+		log.Fatal().Err(err).Msg("s.Serve")
 	}
 }
