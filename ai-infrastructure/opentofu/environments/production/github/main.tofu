@@ -77,6 +77,7 @@ module "github_actions_repository_permissions" {
     "awalsh128/cache-apt-pkgs-action@*",
     "bazel-contrib/setup-bazel@*",
     "bmuschko/setup-kubeconform@*",
+    "dataaxiom/ghcr-cleanup-action@*",
     "dawidd6/action-download-artifact@*",
     "dorny/paths-filter@*",
     "golangci/golangci-lint-action@*",
@@ -97,7 +98,6 @@ module "github_actions_repository_permissions" {
     "sbt/setup-sbt@*",
     "schneegans/dynamic-badges-action@*",
     "swatinem/rust-cache@*",
-    "vlaurin/action-ghcr-prune@*",
   ]
 }
 
