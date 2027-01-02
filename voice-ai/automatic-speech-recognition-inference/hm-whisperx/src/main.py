@@ -168,9 +168,9 @@ class WhisperXProcessor:
                     if "words" in segment:
                         words_info = []
                         for word in segment["words"]:
-                            start = word.get("start", "?")
-                            end = word.get("end", "?")
-                            words_info.append(f"{word['word']}({start:.1f}-{end:.1f})")
+                            start = f"{word['start']:.1f}" if "start" in word else "?"
+                            end = f"{word['end']:.1f}" if "end" in word else "?"
+                            words_info.append(f"{word['word']}({start}-{end})")
                         logger.info(f"Words: {' '.join(words_info)}")
             else:
                 logger.info(f"🔇 Segment {segment_num}: [No speech detected]")
