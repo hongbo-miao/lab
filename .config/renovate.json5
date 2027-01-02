@@ -31,7 +31,17 @@
     },
   ],
   kubernetes: {
-    managerFilePatterns: ['kubernetes/manifests/**/*.yaml'],
+    managerFilePatterns: [
+      'kubernetes/argo-cd/projects/**/kubernetes-manifests/*.yaml',
+      'kubernetes/manifests/**/*.yaml',
+    ],
+  },
+  // Look up images behind our Harbor proxy caches in their original registries
+  registryAliases: {
+    'harbor.hongbomiao.com/docker-hub-proxy-cache': 'docker.io',
+    'harbor.hongbomiao.com/microsoft-artifact-registry-proxy-cache': 'mcr.microsoft.com',
+    'harbor.hongbomiao.com/nvcr-io-proxy-cache': 'nvcr.io',
+    'harbor.hongbomiao.com/quay-io-proxy-cache': 'quay.io',
   },
   customManagers: [
     // Update Helm chart versions and image tags in Ansible and Argo CD files
@@ -81,12 +91,12 @@
     },
     // e.g., kubernetes/argo-cd/projects/nebius/production-hm/keda/environments/production -> keda
     {
-      matchFileNames: ['kubernetes/argo-cd/projects/*/*/*/environments/*/config.yaml'],
+      matchFileNames: ['kubernetes/argo-cd/projects/*/*/*/environments/*/**'],
       semanticCommitScope: "{{{replace '^.*/([^/]+)/environments/.*$' '$1' packageFileDir}}}",
     },
-    // Open major Helm chart updates as drafts, because CI can't check that our values still fit
+    // Open major Argo CD app updates as drafts, because CI can't check that our settings still fit
     {
-      matchFileNames: ['kubernetes/argo-cd/projects/*/*/*/environments/*/config.yaml'],
+      matchFileNames: ['kubernetes/argo-cd/projects/*/*/*/environments/*/**'],
       matchUpdateTypes: ['major'],
       draftPR: true,
     },
@@ -486,6 +496,18 @@
         'serde_json',
       ],
     },
+    // Group SkyPilot-related packages
+    {
+      groupName: 'skypilot-related packages',
+      matchDatasources: ['docker', 'helm'],
+      matchPackageNames: [
+        'docker.io/berkeleyskypilot/skypilot',
+        'skypilot',
+      ],
+      separateMinorPatch: false,
+      minimumGroupSize: 2,
+      additionalBranchPrefix: '',
+    },
     // Group Spark-related packages
     {
       groupName: 'spark-related packages',
@@ -499,6 +521,15 @@
         'org.apache.spark:spark-sql_*',
         'pyspark',
         'pyspark-client',
+      ],
+    },
+    // Group StarRocks-related packages
+    {
+      groupName: 'starrocks-related packages',
+      matchPackageNames: [
+        'docker.io/starrocks/be-ubuntu',
+        'docker.io/starrocks/cn-ubuntu',
+        'docker.io/starrocks/fe-ubuntu',
       ],
     },
     // Group Storybook-related packages
@@ -618,6 +649,12 @@
       matchDatasources: ['docker'],
       matchPackageNames: ['!docker.io/**'],
       minimumReleaseAgeBehaviour: 'timestamp-optional',
+    },
+    // Update Spark in Argo CD apps by hand, because its JARs and executor image must change with it
+    {
+      matchFileNames: ['kubernetes/argo-cd/projects/**'],
+      matchPackageNames: ['docker.io/apache/spark'],
+      enabled: false,
     },
     // Disable updates for Docker images from Harbor registry
     {
