@@ -57,7 +57,7 @@ def retrieve_relevant_context(
         ):
             context_parts.append(f"From {pdf_name}:\n{chunk}")
 
-        context = "\n\n" + "=" * 50 + "\n\n".join(context_parts)
+        context = ("\n\n" + "=" * 50 + "\n\n").join(context_parts)
 
         logger.info(
             f"Retrieved {len(relevant_chunks)} relevant chunks from {len(source_pdf_set)} PDFs: {source_pdf_set}",
