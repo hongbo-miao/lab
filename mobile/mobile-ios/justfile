@@ -1,4 +1,4 @@
-IOS_SIMULATOR := "platform=iOS Simulator,name=iPhone 17 Pro,OS=26.5"
+IOS_SIMULATOR := "platform=iOS Simulator,name=iPhone 18 Pro,OS=27.2"
 
 rbenv-install:
     rbenv install
