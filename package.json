@@ -24,8 +24,8 @@
     "lint-markdown-fix": "markdownlint-cli2 --config .config/.markdownlint-cli2.jsonc --fix $(git ls-files '*.md')",
     "lint-natural-language": "git ls-files -z ':!*pnpm-lock.yaml' | xargs --null textlint --config=.config/.textlintrc.json",
     "lint-natural-language-fix": "git ls-files -z ':!*pnpm-lock.yaml' | xargs --null textlint --config=.config/.textlintrc.json --fix",
-    "lint-solidity": "solhint --config=.config/.solhint.json $(git ls-files '*.sol')",
-    "lint-solidity-fix": "solhint --config=.config/.solhint.json --fix $(git ls-files '*.sol')",
+    "lint-solidity": "solhint --max-warnings=0 --config=.config/.solhint.json $(git ls-files '*.sol')",
+    "lint-solidity-fix": "solhint --max-warnings=0 --config=.config/.solhint.json --fix $(git ls-files '*.sol')",
     "lint-xml": "dprint check --config=.config/dprint.json",
     "lint-xml-fix": "dprint fmt --config=.config/dprint.json"
   },
