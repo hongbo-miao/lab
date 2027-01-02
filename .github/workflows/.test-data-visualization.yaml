@@ -4,10 +4,6 @@ name: . Test Data Visualization
 'on':
   workflow_call:
     inputs:
-      # Workflows
-      workflow:
-        required: true
-        type: boolean
       # Applications
       dash-csv-visualizer:
         required: true
@@ -56,7 +52,7 @@ env:
 jobs:
   grafana-hm-dashboard-test:
     name: Grafana (hm-dashboard) | Test
-    if: ${{ inputs.workflow || inputs.grafana-hm-dashboard }}
+    if: ${{ inputs.grafana-hm-dashboard }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -89,7 +85,7 @@ jobs:
 
   grafana-hm-panel-plugin-test:
     name: Grafana (panel-plugin) | Test
-    if: ${{ inputs.workflow || inputs.grafana-panel-plugin }}
+    if: ${{ inputs.grafana-panel-plugin }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -114,7 +110,7 @@ jobs:
 
   grafana-hm-panel-plugin-end-to-end-test:
     name: Grafana (panel-plugin) | End-to-End Test
-    if: ${{ inputs.workflow || inputs.grafana-panel-plugin }}
+    if: ${{ inputs.grafana-panel-plugin }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -155,7 +151,7 @@ jobs:
 
   pygwalker-test:
     name: PyGWalker | Test
-    if: ${{ inputs.workflow || inputs.hm-pygwalker }}
+    if: ${{ inputs.hm-pygwalker }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -188,7 +184,7 @@ jobs:
 
   plotly-heatmap-test:
     name: Plotly (heatmap) | Test
-    if: ${{ inputs.workflow || inputs.plotly-heatmap }}
+    if: ${{ inputs.plotly-heatmap }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -221,7 +217,7 @@ jobs:
 
   dash-csv-visualizer-test:
     name: Dash (csv-visualizer) | Test
-    if: ${{ inputs.workflow || inputs.dash-csv-visualizer }}
+    if: ${{ inputs.dash-csv-visualizer }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -254,7 +250,7 @@ jobs:
 
   dash-parquet-visualizer-test:
     name: Dash (parquet-visualizer) | Test
-    if: ${{ inputs.workflow || inputs.dash-parquet-visualizer }}
+    if: ${{ inputs.dash-parquet-visualizer }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -287,7 +283,7 @@ jobs:
 
   streamlit-live-line-chart-test:
     name: Streamlit (live-line-chart) | Test
-    if: ${{ inputs.workflow || inputs.streamlit-live-line-chart }}
+    if: ${{ inputs.streamlit-live-line-chart }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -320,7 +316,7 @@ jobs:
 
   streamlit-map-test:
     name: Streamlit (map) | Test
-    if: ${{ inputs.workflow || inputs.streamlit-map }}
+    if: ${{ inputs.streamlit-map }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -353,7 +349,7 @@ jobs:
 
   iads-config-reader-test:
     name: IADS (iads-config-reader) | Test
-    if: ${{ inputs.workflow || inputs.iads-config-reader }}
+    if: ${{ inputs.iads-config-reader }}
     runs-on: windows-2025
     timeout-minutes: 30
     steps:
@@ -386,7 +382,7 @@ jobs:
 
   iads-data-reader-test:
     name: IADS (iads-data-reader) | Test
-    if: ${{ inputs.workflow || inputs.iads-data-reader }}
+    if: ${{ inputs.iads-data-reader }}
     runs-on: windows-2025
     timeout-minutes: 30
     steps:
@@ -419,7 +415,7 @@ jobs:
 
   iads-data-producer-test:
     name: IADS (iads-data-producer) | Test
-    if: ${{ inputs.workflow || inputs.iads-data-producer }}
+    if: ${{ inputs.iads-data-producer }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -441,7 +437,7 @@ jobs:
 
   zeromq-iads-bridge-test:
     name: IADS (zeromq-iads-bridge) | Test
-    if: ${{ inputs.workflow || inputs.zeromq-iads-bridge }}
+    if: ${{ inputs.zeromq-iads-bridge }}
     runs-on: windows-2025
     timeout-minutes: 30
     steps:

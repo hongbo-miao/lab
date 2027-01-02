@@ -4,10 +4,6 @@ name: . Test Machine Learning
 'on':
   workflow_call:
     inputs:
-      # Workflows
-      workflow:
-        required: true
-        type: boolean
       # Applications
       actor-critic-algorithm:
         required: true
@@ -124,7 +120,7 @@ env:
 jobs:
   imagebind-test:
     name: ImageBind | Test
-    if: ${{ inputs.workflow || inputs.hm-imagebind }}
+    if: ${{ inputs.hm-imagebind }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -157,7 +153,7 @@ jobs:
 
   model2vec-test:
     name: Model2Vec | Test
-    if: ${{ inputs.workflow || inputs.hm-model2vec }}
+    if: ${{ inputs.hm-model2vec }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -190,7 +186,7 @@ jobs:
 
   open-clip-test:
     name: OpenCLIP | Test
-    if: ${{ inputs.workflow || inputs.open-clip }}
+    if: ${{ inputs.open-clip }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -223,7 +219,7 @@ jobs:
 
   flow-matching-test:
     name: Flow Matching | Test
-    if: ${{ inputs.workflow || inputs.flow-matching }}
+    if: ${{ inputs.flow-matching }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -256,7 +252,7 @@ jobs:
 
   neural-ordinary-differential-equation-test:
     name: Neural Ordinary Differential Equation | Test
-    if: ${{ inputs.workflow || inputs.neural-ordinary-differential-equation }}
+    if: ${{ inputs.neural-ordinary-differential-equation }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -289,7 +285,7 @@ jobs:
 
   text-to-image-test:
     name: Text-to-Image | Test
-    if: ${{ inputs.workflow || inputs.text-to-image }}
+    if: ${{ inputs.text-to-image }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -322,7 +318,7 @@ jobs:
 
   variational-autoencoder-test:
     name: Variational Autoencoder | Test
-    if: ${{ inputs.workflow || inputs.variational-autoencoder }}
+    if: ${{ inputs.variational-autoencoder }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -355,7 +351,7 @@ jobs:
 
   hydra-zen-test:
     name: hydra-zen | Test
-    if: ${{ inputs.workflow || inputs.hm-hydra-zen }}
+    if: ${{ inputs.hm-hydra-zen }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -388,7 +384,7 @@ jobs:
 
   convolutional-neural-network-test:
     name: Convolutional Neural Network | Test
-    if: ${{ inputs.workflow || inputs.convolutional-neural-network }}
+    if: ${{ inputs.convolutional-neural-network }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -421,7 +417,7 @@ jobs:
 
   core-ml-tools-test:
     name: Core ML Tools | Test
-    if: ${{ inputs.workflow || inputs.core-ml-tools }}
+    if: ${{ inputs.core-ml-tools }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -454,7 +450,7 @@ jobs:
 
   catboost-test:
     name: CatBoost | Test
-    if: ${{ inputs.workflow || inputs.hm-catboost }}
+    if: ${{ inputs.hm-catboost }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -487,7 +483,7 @@ jobs:
 
   lightgbm-test:
     name: LightGBM | Test
-    if: ${{ inputs.workflow || inputs.hm-lightgbm }}
+    if: ${{ inputs.hm-lightgbm }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -520,7 +516,7 @@ jobs:
 
   xgboost-test:
     name: XGBoost | Test
-    if: ${{ inputs.workflow || inputs.hm-xgboost }}
+    if: ${{ inputs.hm-xgboost }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -553,7 +549,7 @@ jobs:
 
   genetic-algorithm-test:
     name: Genetic Algorithm | Test
-    if: ${{ inputs.workflow || inputs.genetic-algorithm }}
+    if: ${{ inputs.genetic-algorithm }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -586,7 +582,7 @@ jobs:
 
   gradio-classify-image-test:
     name: Gradio (classify-image) | Test
-    if: ${{ inputs.workflow || inputs.gradio-classify-image }}
+    if: ${{ inputs.gradio-classify-image }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -619,7 +615,7 @@ jobs:
 
   graph-neural-network-test:
     name: Graph Neural Network | Test
-    if: ${{ inputs.workflow || inputs.graph-neural-network }}
+    if: ${{ inputs.graph-neural-network }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -652,7 +648,7 @@ jobs:
 
   graph-neural-network-train:
     name: Graph Neural Network | Train
-    if: ${{ inputs.workflow || inputs.graph-neural-network }}
+    if: ${{ inputs.graph-neural-network }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -680,7 +676,7 @@ jobs:
 
   autogluon-test:
     name: AutoGluon | Test
-    if: ${{ inputs.workflow || inputs.hm-autogluon }}
+    if: ${{ inputs.hm-autogluon }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -713,7 +709,7 @@ jobs:
 
   cuml-test:
     name: cuML | Test
-    if: ${{ inputs.workflow || inputs.hm-cuml }}
+    if: ${{ inputs.hm-cuml }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -746,7 +742,7 @@ jobs:
 
   flax-test:
     name: Flax | Test
-    if: ${{ inputs.workflow || inputs.hm-flax }}
+    if: ${{ inputs.hm-flax }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -779,7 +775,7 @@ jobs:
 
   scikit-learn-test:
     name: scikit-learn | Test
-    if: ${{ inputs.workflow || inputs.hm-scikit-learn }}
+    if: ${{ inputs.hm-scikit-learn }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -812,7 +808,7 @@ jobs:
 
   optuna-test:
     name: Optuna | Test
-    if: ${{ inputs.workflow || inputs.hm-optuna }}
+    if: ${{ inputs.hm-optuna }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -845,7 +841,7 @@ jobs:
 
   knowledge-distillation-test:
     name: Knowledge Distillation | Test
-    if: ${{ inputs.workflow || inputs.knowledge-distillation }}
+    if: ${{ inputs.knowledge-distillation }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -878,7 +874,7 @@ jobs:
 
   liquid-neural-network-test:
     name: Liquid Neural Network | Test
-    if: ${{ inputs.workflow || inputs.liquid-neural-network }}
+    if: ${{ inputs.liquid-neural-network }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -911,7 +907,7 @@ jobs:
 
   bert-test:
     name: BERT | Test
-    if: ${{ inputs.workflow || inputs.bert }}
+    if: ${{ inputs.bert }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -944,7 +940,7 @@ jobs:
 
   gliner-test:
     name: GLiNER | Test
-    if: ${{ inputs.workflow || inputs.hm-gliner }}
+    if: ${{ inputs.hm-gliner }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -977,7 +973,7 @@ jobs:
 
   forecast-air-passenger-number-test:
     name: Neural Forecasting (forecast-air-passenger-number) | Test
-    if: ${{ inputs.workflow || inputs.neural-forecasting-forecast-air-passenger-number }}
+    if: ${{ inputs.neural-forecasting-forecast-air-passenger-number }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -1010,7 +1006,7 @@ jobs:
 
   nvidia-dali-test:
     name: NVIDIA DALI | Test
-    if: ${{ inputs.workflow || inputs.nvidia-dali }}
+    if: ${{ inputs.nvidia-dali }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -1043,7 +1039,7 @@ jobs:
 
   movie-recommendation-test:
     name: Movie Recommendation | Test
-    if: ${{ inputs.workflow || inputs.movie-recommendation }}
+    if: ${{ inputs.movie-recommendation }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -1076,7 +1072,7 @@ jobs:
 
   actor-critic-algorithm-test:
     name: Actor-Critic Algorithm | Test
-    if: ${{ inputs.workflow || inputs.actor-critic-algorithm }}
+    if: ${{ inputs.actor-critic-algorithm }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -1109,7 +1105,7 @@ jobs:
 
   q-learning-test:
     name: Q-Learning | Test
-    if: ${{ inputs.workflow || inputs.q-learning }}
+    if: ${{ inputs.q-learning }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -1142,7 +1138,7 @@ jobs:
 
   rocket-landing-test:
     name: Rocket Landing | Test
-    if: ${{ inputs.workflow || inputs.rocket-landing }}
+    if: ${{ inputs.rocket-landing }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -1180,7 +1176,7 @@ jobs:
 
   sampling-versus-gradient-test:
     name: Sampling versus Gradient | Test
-    if: ${{ inputs.workflow || inputs.sampling-versus-gradient }}
+    if: ${{ inputs.sampling-versus-gradient }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -1213,7 +1209,7 @@ jobs:
 
   super-mario-bros-test:
     name: Super Mario Bros. | Test
-    if: ${{ inputs.workflow || inputs.super-mario-bros }}
+    if: ${{ inputs.super-mario-bros }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -1246,7 +1242,7 @@ jobs:
 
   qwen-vl-test:
     name: Qwen VL | Test
-    if: ${{ inputs.workflow || inputs.qwen-vl }}
+    if: ${{ inputs.qwen-vl }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:

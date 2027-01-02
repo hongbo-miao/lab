@@ -4,10 +4,6 @@ name: . Test Mobile
 'on':
   workflow_call:
     inputs:
-      # Workflows
-      workflow:
-        required: true
-        type: boolean
       # Applications
       mobile-android:
         required: true
@@ -28,7 +24,7 @@ permissions:
 jobs:
   mobile-android-lint:
     name: Mobile - Android | Lint
-    if: ${{ inputs.workflow || inputs.mobile-android }}
+    if: ${{ inputs.mobile-android }}
     runs-on: ubuntu-26.04
     timeout-minutes: 30
     steps:
@@ -47,7 +43,7 @@ jobs:
 
   mobile-android-test:
     name: Mobile - Android | Test
-    if: ${{ inputs.workflow || inputs.mobile-android }}
+    if: ${{ inputs.mobile-android }}
     runs-on: ubuntu-26.04
     timeout-minutes: 30
     steps:
@@ -66,7 +62,7 @@ jobs:
 
   mobile-android-instrumented-test:
     name: Mobile - Android | Instrumented Test
-    if: ${{ inputs.workflow || inputs.mobile-android }}
+    if: ${{ inputs.mobile-android }}
     runs-on: ubuntu-26.04
     timeout-minutes: 30
     steps:
@@ -93,7 +89,7 @@ jobs:
 
   mobile-ios-test:
     name: Mobile - iOS | Test
-    if: ${{ inputs.workflow || inputs.mobile-ios }}
+    if: ${{ inputs.mobile-ios }}
     runs-on: xcode-27
     timeout-minutes: 90
     permissions:
@@ -171,7 +167,7 @@ jobs:
 
   mobile-react-native-test:
     name: Mobile - React Native | Test
-    if: ${{ inputs.workflow || inputs.mobile-react-native }}
+    if: ${{ inputs.mobile-react-native }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:

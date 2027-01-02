@@ -4,10 +4,6 @@ name: . Test Network
 'on':
   workflow_call:
     inputs:
-      # Workflows
-      workflow:
-        required: true
-        type: boolean
       # Applications
       gnu-radio-receiver:
         required: true
@@ -35,7 +31,7 @@ env:
 jobs:
   udp-receiver-test:
     name: UDP Receiver | Test
-    if: ${{ inputs.workflow || inputs.udp-receiver }}
+    if: ${{ inputs.udp-receiver }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -63,7 +59,7 @@ jobs:
 
   udp-sender-test:
     name: UDP Sender | Test
-    if: ${{ inputs.workflow || inputs.udp-sender }}
+    if: ${{ inputs.udp-sender }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -91,7 +87,7 @@ jobs:
 
   gnu-radio-receiver-test:
     name: GNU Radio Receiver | Test
-    if: ${{ inputs.workflow || inputs.gnu-radio-receiver }}
+    if: ${{ inputs.gnu-radio-receiver }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -124,7 +120,7 @@ jobs:
 
   limesdr-transceiver-test:
     name: LimeSDR Transceiver | Test
-    if: ${{ inputs.workflow || inputs.limesdr-transceiver }}
+    if: ${{ inputs.limesdr-transceiver }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -151,7 +147,7 @@ jobs:
 
   radio-streamer-test:
     name: Radio Streamer | Test
-    if: ${{ inputs.workflow || inputs.radio-streamer }}
+    if: ${{ inputs.radio-streamer }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:

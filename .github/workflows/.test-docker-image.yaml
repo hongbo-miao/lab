@@ -4,10 +4,6 @@ name: . Test Docker Image
 'on':
   workflow_call:
     inputs:
-      # Workflows
-      workflow:
-        required: true
-        type: boolean
       # Applications
       alpine:
         required: true
@@ -88,8 +84,7 @@ name: . Test Docker Image
 jobs:
   alpine-build:
     name: alpine | Build
-    # The only build that covers changes to this workflow, as it is a small image
-    if: ${{ inputs.workflow || inputs.alpine }}
+    if: ${{ inputs.alpine }}
     permissions:
       contents: read
     uses: ./.github/workflows/.build-docker-image.yaml

@@ -4,15 +4,14 @@ name: . Test Other
 'on':
   workflow_call:
     inputs:
-      # Workflows
-      workflow:
-        required: true
-        type: boolean
       # Applications
       bazel:
         required: true
         type: boolean
       ethereum:
+        required: true
+        type: boolean
+      github-scripts:
         required: true
         type: boolean
       hm-prowler:
@@ -34,7 +33,7 @@ name: . Test Other
 jobs:
   lean-test:
     name: Lean | Test
-    if: ${{ inputs.workflow || inputs.lean }}
+    if: ${{ inputs.lean }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -57,7 +56,7 @@ jobs:
 
   ethereum-test:
     name: Ethereum | Test
-    if: ${{ inputs.workflow || inputs.ethereum }}
+    if: ${{ inputs.ethereum }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -77,9 +76,33 @@ jobs:
         run: |
           cargo test --all-features
 
+  github-scripts-test:
+    name: GitHub Scripts | Test
+    if: ${{ inputs.github-scripts }}
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Install uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: 0.14.0
+          enable-cache: false
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version-file: .python-version
+      - name: Install dependencies
+        run: |
+          uv sync --locked --dev
+      - name: Test
+        run: |
+          uv run --locked uvtask test-github-scripts
+
   prowler-test:
     name: Prowler | Test
-    if: ${{ inputs.workflow || inputs.hm-prowler }}
+    if: ${{ inputs.hm-prowler }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -112,7 +135,7 @@ jobs:
 
   bazel-test:
     name: Bazel | Test
-    if: ${{ inputs.workflow || inputs.bazel }}
+    if: ${{ inputs.bazel }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -127,7 +150,7 @@ jobs:
 
   xxhash-test:
     name: xxHash | Test
-    if: ${{ inputs.workflow || inputs.hm-xxhash }}
+    if: ${{ inputs.hm-xxhash }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -160,7 +183,7 @@ jobs:
 
   windows-calculator-test:
     name: Windows (calculator) | Test
-    if: ${{ inputs.workflow || inputs.windows-calculator }}
+    if: ${{ inputs.windows-calculator }}
     runs-on: windows-2025
     timeout-minutes: 30
     steps:

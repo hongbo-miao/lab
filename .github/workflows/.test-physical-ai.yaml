@@ -4,10 +4,6 @@ name: . Test Physical AI
 'on':
   workflow_call:
     inputs:
-      # Workflows
-      workflow:
-        required: true
-        type: boolean
       # Applications
       alpamayo-1:
         required: true
@@ -76,7 +72,7 @@ name: . Test Physical AI
 jobs:
   camera-radar-fusion-test:
     name: Camera-Radar Fusion | Test
-    if: ${{ inputs.workflow || inputs.camera-radar-fusion }}
+    if: ${{ inputs.camera-radar-fusion }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -109,7 +105,7 @@ jobs:
 
   camera-radar-lidar-fusion-test:
     name: Camera-Radar-Lidar Fusion | Test
-    if: ${{ inputs.workflow || inputs.camera-radar-lidar-fusion }}
+    if: ${{ inputs.camera-radar-lidar-fusion }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -138,7 +134,7 @@ jobs:
 
   vision-based-driving-test:
     name: Vision-Based Driving | Test
-    if: ${{ inputs.workflow || inputs.vision-based-driving }}
+    if: ${{ inputs.vision-based-driving }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -171,7 +167,7 @@ jobs:
 
   heuristic-learning-test:
     name: Heuristic Learning | Test
-    if: ${{ inputs.workflow || inputs.heuristic-learning }}
+    if: ${{ inputs.heuristic-learning }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -204,7 +200,7 @@ jobs:
 
   real-to-sim-to-real-test:
     name: Real to Sim to Real | Test
-    if: ${{ inputs.workflow || inputs.real-to-sim-to-real }}
+    if: ${{ inputs.real-to-sim-to-real }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -237,7 +233,7 @@ jobs:
 
   ros-test:
     name: ROS | Test
-    if: ${{ inputs.workflow || inputs.robot-operating-system }}
+    if: ${{ inputs.robot-operating-system }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     container:
@@ -280,7 +276,7 @@ jobs:
 
   genesis-test:
     name: Genesis | Test
-    if: ${{ inputs.workflow || inputs.hm-genesis }}
+    if: ${{ inputs.hm-genesis }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -313,7 +309,7 @@ jobs:
 
   mujoco-unreal-test:
     name: MuJoCo and Unreal | Test
-    if: ${{ inputs.workflow || inputs.mujoco-unreal }}
+    if: ${{ inputs.mujoco-unreal }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -357,7 +353,7 @@ jobs:
 
   robot-simulators-genesis-world-test:
     name: Robot Simulators (Genesis World) | Test
-    if: ${{ inputs.workflow || inputs.robot-simulators-genesis-world }}
+    if: ${{ inputs.robot-simulators-genesis-world }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -390,7 +386,7 @@ jobs:
 
   robot-simulators-mujoco-test:
     name: Robot Simulators (MuJoCo) | Test
-    if: ${{ inputs.workflow || inputs.robot-simulators-mujoco }}
+    if: ${{ inputs.robot-simulators-mujoco }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -423,7 +419,7 @@ jobs:
 
   robot-simulators-newton-test:
     name: Robot Simulators (Newton) | Test
-    if: ${{ inputs.workflow || inputs.robot-simulators-newton }}
+    if: ${{ inputs.robot-simulators-newton }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -456,7 +452,7 @@ jobs:
 
   robot-simulators-report-test:
     name: Robot Simulators (Report) | Test
-    if: ${{ inputs.workflow || inputs.robot-simulators-report }}
+    if: ${{ inputs.robot-simulators-report }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -489,7 +485,7 @@ jobs:
 
   robot-simulators-rerun-server-test:
     name: Robot Simulators (Rerun Server) | Test
-    if: ${{ inputs.workflow || inputs.robot-simulators-rerun-server }}
+    if: ${{ inputs.robot-simulators-rerun-server }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -522,7 +518,7 @@ jobs:
 
   towel-folding-test:
     name: Towel Folding | Test
-    if: ${{ inputs.workflow || inputs.towel-folding }}
+    if: ${{ inputs.towel-folding }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -555,7 +551,7 @@ jobs:
 
   alpamayo-1-test:
     name: Alpamayo 1 | Test
-    if: ${{ inputs.workflow || inputs.alpamayo-1 }}
+    if: ${{ inputs.alpamayo-1 }}
     runs-on: ubuntu-26.04
     timeout-minutes: 30
     steps:
@@ -588,7 +584,7 @@ jobs:
 
   openpi-test:
     name: openpi | Test
-    if: ${{ inputs.workflow || inputs.hm-openpi }}
+    if: ${{ inputs.hm-openpi }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -621,7 +617,7 @@ jobs:
 
   openvla-test:
     name: OpenVLA | Test
-    if: ${{ inputs.workflow || inputs.openvla }}
+    if: ${{ inputs.openvla }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -654,7 +650,7 @@ jobs:
 
   vision-language-action-infer-test:
     name: Vision-Language-Action (Infer) | Test
-    if: ${{ inputs.workflow || inputs.vision-language-action-infer }}
+    if: ${{ inputs.vision-language-action-infer }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -687,7 +683,7 @@ jobs:
 
   vision-language-action-train-test:
     name: Vision-Language-Action (Train) | Test
-    if: ${{ inputs.workflow || inputs.vision-language-action-train }}
+    if: ${{ inputs.vision-language-action-train }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -720,7 +716,7 @@ jobs:
 
   nvidia-cosmos-test:
     name: NVIDIA Cosmos | Test
-    if: ${{ inputs.workflow || inputs.nvidia-cosmos }}
+    if: ${{ inputs.nvidia-cosmos }}
     runs-on: ubuntu-26.04
     timeout-minutes: 30
     steps:

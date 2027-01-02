@@ -4,10 +4,6 @@ name: . Test AI Infrastructure
 'on':
   workflow_call:
     inputs:
-      # Workflows
-      workflow:
-        required: true
-        type: boolean
       # Applications
       amazon-sagemaker-pytorch-mnist:
         required: true
@@ -67,7 +63,7 @@ name: . Test AI Infrastructure
 jobs:
   amazon-sagemaker-pytorch-mnist-test:
     name: Amazon SageMaker (pytorch-mnist) | Test
-    if: ${{ inputs.workflow || inputs.amazon-sagemaker-pytorch-mnist }}
+    if: ${{ inputs.amazon-sagemaker-pytorch-mnist }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -100,7 +96,7 @@ jobs:
 
   aws-parallelcluster-test:
     name: AWS ParallelCluster | Test
-    if: ${{ inputs.workflow || inputs.hm-aws-parallelcluster }}
+    if: ${{ inputs.hm-aws-parallelcluster }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -133,7 +129,7 @@ jobs:
 
   pulumi-test:
     name: Pulumi | Test
-    if: ${{ inputs.workflow || inputs.hm-pulumi }}
+    if: ${{ inputs.hm-pulumi }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -166,7 +162,7 @@ jobs:
 
   skypilot-test:
     name: SkyPilot | Test
-    if: ${{ inputs.workflow || inputs.hm-skypilot }}
+    if: ${{ inputs.hm-skypilot }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -199,7 +195,7 @@ jobs:
 
   feature-store-test:
     name: Feature Store | Test
-    if: ${{ inputs.workflow || inputs.feature-store }}
+    if: ${{ inputs.feature-store }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -232,7 +228,7 @@ jobs:
 
   kubeflow-calculate-test:
     name: Kubeflow (calculate) | Test
-    if: ${{ inputs.workflow || inputs.kubeflow-calculate }}
+    if: ${{ inputs.kubeflow-calculate }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -265,7 +261,7 @@ jobs:
 
   kubeflow-classify-mnist-test:
     name: Kubeflow (classify-mnist) | Test
-    if: ${{ inputs.workflow || inputs.kubeflow-classify-mnist }}
+    if: ${{ inputs.kubeflow-classify-mnist }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -298,7 +294,7 @@ jobs:
 
   metaflow-greet-test:
     name: Metaflow (greet) | Test
-    if: ${{ inputs.workflow || inputs.metaflow-greet }}
+    if: ${{ inputs.metaflow-greet }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -331,7 +327,7 @@ jobs:
 
   mlflow-classify-mnist-test:
     name: MLflow (classify-mnist) | Test
-    if: ${{ inputs.workflow || inputs.mlflow-classify-mnist }}
+    if: ${{ inputs.mlflow-classify-mnist }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -364,7 +360,7 @@ jobs:
 
   amazon-sagemaker-triton-resnet-50-deploy-test:
     name: Amazon SageMaker Triton ResNet 50 (Deploy) | Test
-    if: ${{ inputs.workflow || inputs.amazon-sagemaker-triton-resnet-50-deploy }}
+    if: ${{ inputs.amazon-sagemaker-triton-resnet-50-deploy }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -397,7 +393,7 @@ jobs:
 
   amazon-sagemaker-triton-resnet-50-infer-test:
     name: Amazon SageMaker Triton ResNet 50 (Infer) | Test
-    if: ${{ inputs.workflow || inputs.amazon-sagemaker-triton-resnet-50-infer }}
+    if: ${{ inputs.amazon-sagemaker-triton-resnet-50-infer }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -430,7 +426,7 @@ jobs:
 
   amazon-sagemaker-triton-resnet-50-set-up-test:
     name: Amazon SageMaker Triton ResNet 50 (Set Up) | Test
-    if: ${{ inputs.workflow || inputs.amazon-sagemaker-triton-resnet-50-set-up }}
+    if: ${{ inputs.amazon-sagemaker-triton-resnet-50-set-up }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -463,7 +459,7 @@ jobs:
 
   production-aws-glue-spark-scripts-test:
     name: AWS Glue (production spark-scripts) | Test
-    if: ${{ inputs.workflow || inputs.production-aws-glue-spark-scripts }}
+    if: ${{ inputs.production-aws-glue-spark-scripts }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -496,7 +492,7 @@ jobs:
 
   ray-calculate-test:
     name: Ray (calculate) | Test
-    if: ${{ inputs.workflow || inputs.ray-calculate }}
+    if: ${{ inputs.ray-calculate }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -529,7 +525,7 @@ jobs:
 
   ray-daft-analysis-test:
     name: Ray (daft-analysis) | Test
-    if: ${{ inputs.workflow || inputs.ray-daft-analysis }}
+    if: ${{ inputs.ray-daft-analysis }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -562,7 +558,7 @@ jobs:
 
   ray-process-flight-data-test:
     name: Ray (process-flight-data) | Test
-    if: ${{ inputs.workflow || inputs.ray-process-flight-data }}
+    if: ${{ inputs.ray-process-flight-data }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -595,7 +591,7 @@ jobs:
 
   ray-test:
     name: Ray | Test
-    if: ${{ inputs.workflow || inputs.hm-ray }}
+    if: ${{ inputs.hm-ray }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:

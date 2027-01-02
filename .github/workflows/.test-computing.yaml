@@ -4,10 +4,6 @@ name: . Test Computing
 'on':
   workflow_call:
     inputs:
-      # Workflows
-      workflow:
-        required: true
-        type: boolean
       # Applications
       call-matlab-function-in-python:
         required: true
@@ -43,7 +39,7 @@ name: . Test Computing
 jobs:
   jax-test:
     name: JAX | Test
-    if: ${{ inputs.workflow || inputs.hm-jax }}
+    if: ${{ inputs.hm-jax }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -76,7 +72,7 @@ jobs:
 
   triton-test:
     name: Triton | Test
-    if: ${{ inputs.workflow || inputs.hm-triton }}
+    if: ${{ inputs.hm-triton }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -109,7 +105,7 @@ jobs:
 
   taichi-count-primes-test:
     name: Taichi (count-primes) | Test
-    if: ${{ inputs.workflow || inputs.taichi-count-primes }}
+    if: ${{ inputs.taichi-count-primes }}
     runs-on: ubuntu-26.04
     timeout-minutes: 30
     steps:
@@ -142,7 +138,7 @@ jobs:
 
   taichi-fluid-solver-test:
     name: Taichi (fluid-solver) | Test
-    if: ${{ inputs.workflow || inputs.taichi-fluid-solver }}
+    if: ${{ inputs.taichi-fluid-solver }}
     runs-on: ubuntu-26.04
     timeout-minutes: 30
     steps:
@@ -175,7 +171,7 @@ jobs:
 
   quantum-computing-test:
     name: Quantum Computing | Test
-    if: ${{ inputs.workflow || inputs.quantum-computing }}
+    if: ${{ inputs.quantum-computing }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -208,7 +204,7 @@ jobs:
 
   sunpy-test:
     name: SunPy | Test
-    if: ${{ inputs.workflow || inputs.hm-sunpy }}
+    if: ${{ inputs.hm-sunpy }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -241,7 +237,7 @@ jobs:
 
   call-matlab-function-in-python-test:
     name: Call MATLAB Function in Python | Test
-    if: ${{ inputs.workflow || inputs.call-matlab-function-in-python }}
+    if: ${{ inputs.call-matlab-function-in-python }}
     runs-on: ubuntu-26.04
     timeout-minutes: 30
     steps:
@@ -280,7 +276,7 @@ jobs:
 
   physicsnemo-test:
     name: NVIDIA PhysicsNeMo | Test
-    if: ${{ inputs.workflow || inputs.hm-nvidia-physicsnemo }}
+    if: ${{ inputs.hm-nvidia-physicsnemo }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -313,7 +309,7 @@ jobs:
 
   surrogate-model-test:
     name: Surrogate Model | Test
-    if: ${{ inputs.workflow || inputs.surrogate-model }}
+    if: ${{ inputs.surrogate-model }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:

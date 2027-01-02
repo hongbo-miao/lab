@@ -4,10 +4,6 @@ name: . Test Agent
 'on':
   workflow_call:
     inputs:
-      # Workflows
-      workflow:
-        required: true
-        type: boolean
       # Applications
       agentic-physical-ai-analytics:
         required: true
@@ -62,7 +58,7 @@ env:
 jobs:
   langgraph-chat-pdf-test:
     name: LangGraph (chat-pdf) | Test
-    if: ${{ inputs.workflow || inputs.langgraph-chat-pdf }}
+    if: ${{ inputs.langgraph-chat-pdf }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -95,7 +91,7 @@ jobs:
 
   llama-index-chat-pdf-test:
     name: LlamaIndex (chat-pdf) | Test
-    if: ${{ inputs.workflow || inputs.llama-index-chat-pdf }}
+    if: ${{ inputs.llama-index-chat-pdf }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -128,7 +124,7 @@ jobs:
 
   pydantic-ai-chat-pdf-test:
     name: PydanticAI (chat-pdf) | Test
-    if: ${{ inputs.workflow || inputs.pydantic-ai-chat-pdf }}
+    if: ${{ inputs.pydantic-ai-chat-pdf }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -161,7 +157,7 @@ jobs:
 
   agentic-physical-ai-analytics-store-maintenance-test:
     name: Agentic Physical AI Analytics (store maintenance) | Test
-    if: ${{ inputs.workflow || inputs.agentic-physical-ai-analytics }}
+    if: ${{ inputs.agentic-physical-ai-analytics }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -194,7 +190,7 @@ jobs:
 
   agentic-physical-ai-analytics-mcp-server-test:
     name: Agentic Physical AI Analytics (MCP server) | Test
-    if: ${{ inputs.workflow || inputs.agentic-physical-ai-analytics }}
+    if: ${{ inputs.agentic-physical-ai-analytics }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -212,7 +208,7 @@ jobs:
 
   agentic-physical-ai-analytics-store-build-test:
     name: Agentic Physical AI Analytics (store build) | Test
-    if: ${{ inputs.workflow || inputs.agentic-physical-ai-analytics }}
+    if: ${{ inputs.agentic-physical-ai-analytics }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -254,7 +250,7 @@ jobs:
 
   agentic-physical-ai-analytics-recording-lance-test:
     name: Agentic Physical AI Analytics (recording-lance) | Test
-    if: ${{ inputs.workflow || inputs.agentic-physical-ai-analytics }}
+    if: ${{ inputs.agentic-physical-ai-analytics }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -299,7 +295,7 @@ jobs:
 
   agentic-physical-ai-analytics-rerun-exporter-test:
     name: Agentic Physical AI Analytics (Rerun exporter) | Test
-    if: ${{ inputs.workflow || inputs.agentic-physical-ai-analytics }}
+    if: ${{ inputs.agentic-physical-ai-analytics }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -322,7 +318,7 @@ jobs:
 
   agentic-reinforcement-learning-test:
     name: Agentic Reinforcement Learning | Test
-    if: ${{ inputs.workflow || inputs.agentic-reinforcement-learning }}
+    if: ${{ inputs.agentic-reinforcement-learning }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -355,7 +351,7 @@ jobs:
 
   streaming-computer-use-test:
     name: Streaming Computer Use | Test
-    if: ${{ inputs.workflow || inputs.streaming-computer-use }}
+    if: ${{ inputs.streaming-computer-use }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -378,7 +374,7 @@ jobs:
 
   model-context-protocol-test:
     name: Model Context Protocol | Test
-    if: ${{ inputs.workflow || inputs.model-context-protocol }}
+    if: ${{ inputs.model-context-protocol }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -400,7 +396,7 @@ jobs:
 
   gepa-test:
     name: GEPA | Test
-    if: ${{ inputs.workflow || inputs.hm-gepa }}
+    if: ${{ inputs.hm-gepa }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -433,7 +429,7 @@ jobs:
 
   inspect-ai-test:
     name: Inspect AI | Test
-    if: ${{ inputs.workflow || inputs.hm-inspect-ai }}
+    if: ${{ inputs.hm-inspect-ai }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -466,7 +462,7 @@ jobs:
 
   promptfoo-test:
     name: promptfoo | Test
-    if: ${{ inputs.workflow || inputs.hm-promptfoo }}
+    if: ${{ inputs.hm-promptfoo }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -491,7 +487,7 @@ jobs:
 
   real-time-ai-agent-test:
     name: Real-Time AI Agent | Test
-    if: ${{ inputs.workflow || inputs.real-time-ai-agent }}
+    if: ${{ inputs.real-time-ai-agent }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -519,7 +515,7 @@ jobs:
 
   robot-use-agent-fast-rua-test:
     name: Robot Use Agent (Fast-RUA) | Test
-    if: ${{ inputs.workflow || inputs.robot-use-agent-fast-rua }}
+    if: ${{ inputs.robot-use-agent-fast-rua }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     env:
@@ -561,7 +557,7 @@ jobs:
 
   robot-use-agent-real-time-robot-use-test:
     name: Robot Use Agent (real-time-robot-use) | Test
-    if: ${{ inputs.workflow || inputs.robot-use-agent-real-time-robot-use }}
+    if: ${{ inputs.robot-use-agent-real-time-robot-use }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -594,7 +590,7 @@ jobs:
 
   robot-use-agent-uni-robot-agent-test:
     name: Robot Use Agent (uni-robot-agent) | Test
-    if: ${{ inputs.workflow || inputs.robot-use-agent-uni-robot-agent }}
+    if: ${{ inputs.robot-use-agent-uni-robot-agent }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:

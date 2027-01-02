@@ -12,6 +12,7 @@ dev = [
   "malt==0.4.0",
   "nb-clean==6.0.0",
   "pip==26.3.1",
+  "pytest==9.2.0",
   "ruff==0.17.8",
   "rust-just==1.60.0",
   "sqruff==0.44.0",
@@ -50,6 +51,7 @@ check() {
   uv run ty check --config-file=.config/ty.toml "$1" --python-version="$(cut -d. -f1,2 "${1#--project=}/.python-version")"
 }
 check"""
+test-github-scripts = "uv run pytest .github/scripts"
 
 [tool.uv]
 package = false

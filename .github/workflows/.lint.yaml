@@ -4,10 +4,6 @@ name: . Lint
 'on':
   workflow_call:
     inputs:
-      # Workflows
-      workflow:
-        required: true
-        type: boolean
       # Languages
       ansible:
         required: true
@@ -266,7 +262,7 @@ env:
 jobs:
   lint-ansible:
     name: Ansible
-    if: ${{ inputs.workflow || inputs.ansible }}
+    if: ${{ inputs.ansible }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -295,7 +291,7 @@ jobs:
 
   lint-csharp-national-instruments-veristand-zeromq-bridge:
     name: C# (national-instruments-veristand-zeromq-bridge)
-    if: ${{ inputs.workflow || inputs.national-instruments-veristand-zeromq-bridge }}
+    if: ${{ inputs.national-instruments-veristand-zeromq-bridge }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -321,7 +317,7 @@ jobs:
 
   lint-bazel:
     name: Bazel
-    if: ${{ inputs.workflow || inputs.bazel }}
+    if: ${{ inputs.bazel }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -337,7 +333,7 @@ jobs:
 
   lint-c-cpp:
     name: C, C++
-    if: ${{ inputs.workflow || inputs.c-cpp }}
+    if: ${{ inputs.c-cpp }}
     runs-on: ubuntu-26.04
     timeout-minutes: 30
     steps:
@@ -376,7 +372,7 @@ jobs:
 
   lint-caddy:
     name: Caddy
-    if: ${{ inputs.workflow || inputs.caddy }}
+    if: ${{ inputs.caddy }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -394,7 +390,7 @@ jobs:
 
   lint-cmake:
     name: CMake
-    if: ${{ inputs.workflow || inputs.cmake }}
+    if: ${{ inputs.cmake }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -430,7 +426,7 @@ jobs:
 
   lint-css:
     name: CSS
-    if: ${{ inputs.workflow || inputs.css }}
+    if: ${{ inputs.css }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -446,7 +442,7 @@ jobs:
 
   lint-docker-compose:
     name: Docker Compose
-    if: ${{ inputs.workflow || inputs.docker-compose }}
+    if: ${{ inputs.docker-compose }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -462,7 +458,7 @@ jobs:
 
   lint-dockerfile:
     name: Dockerfile
-    if: ${{ inputs.workflow || inputs.dockerfile }}
+    if: ${{ inputs.dockerfile }}
     runs-on: ubuntu-26.04
     timeout-minutes: 30
     steps:
@@ -476,7 +472,7 @@ jobs:
 
   lint-dotenv:
     name: dotenv
-    if: ${{ inputs.workflow || inputs.dotenv }}
+    if: ${{ inputs.dotenv }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -493,7 +489,7 @@ jobs:
 
   lint-editorconfig:
     name: EditorConfig
-    if: ${{ inputs.workflow || inputs.editorconfig }}
+    if: ${{ inputs.editorconfig }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -517,7 +513,7 @@ jobs:
 
   lint-gdscript:
     name: GDScript
-    if: ${{ inputs.workflow || inputs.gdscript }}
+    if: ${{ inputs.gdscript }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -541,7 +537,7 @@ jobs:
 
   lint-github-actions:
     name: GitHub Actions
-    if: ${{ inputs.workflow || inputs.github-actions }}
+    if: ${{ inputs.github-actions }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -565,7 +561,7 @@ jobs:
 
   lint-go-api-go-config-loader:
     name: Go (api-go-config-loader)
-    if: ${{ inputs.workflow || inputs.api-go-config-loader }}
+    if: ${{ inputs.api-go-config-loader }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -585,7 +581,7 @@ jobs:
 
   lint-go-api-go-decision-logger:
     name: Go (api-go-decision-logger)
-    if: ${{ inputs.workflow || inputs.api-go-decision-logger }}
+    if: ${{ inputs.api-go-decision-logger }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -605,7 +601,7 @@ jobs:
 
   lint-go-api-go-graphql-server:
     name: Go (api-go-graphql-server)
-    if: ${{ inputs.workflow || inputs.api-go-graphql-server }}
+    if: ${{ inputs.api-go-graphql-server }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -625,7 +621,7 @@ jobs:
 
   lint-go-api-go-grpc-server:
     name: Go (api-go-grpc-server)
-    if: ${{ inputs.workflow || inputs.api-go-grpc-server }}
+    if: ${{ inputs.api-go-grpc-server }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -645,7 +641,7 @@ jobs:
 
   lint-graphql:
     name: GraphQL
-    if: ${{ inputs.workflow || inputs.graphql }}
+    if: ${{ inputs.graphql }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -661,7 +657,7 @@ jobs:
 
   lint-html:
     name: HTML
-    if: ${{ inputs.workflow || inputs.html }}
+    if: ${{ inputs.html }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -677,7 +673,7 @@ jobs:
 
   lint-javascript-api-node:
     name: JavaScript (api-node)
-    if: ${{ inputs.workflow || inputs.api-node }}
+    if: ${{ inputs.api-node }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -695,7 +691,7 @@ jobs:
 
   lint-javascript-grafana-panel-plugin:
     name: JavaScript (grafana-panel-plugin)
-    if: ${{ inputs.workflow || inputs.grafana-panel-plugin }}
+    if: ${{ inputs.grafana-panel-plugin }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -713,7 +709,7 @@ jobs:
 
   lint-javascript-hm-promptfoo:
     name: JavaScript (hm-promptfoo)
-    if: ${{ inputs.workflow || inputs.hm-promptfoo }}
+    if: ${{ inputs.hm-promptfoo }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -731,7 +727,7 @@ jobs:
 
   lint-javascript-livekit-web:
     name: JavaScript (livekit-web)
-    if: ${{ inputs.workflow || inputs.livekit-web }}
+    if: ${{ inputs.livekit-web }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -749,7 +745,7 @@ jobs:
 
   lint-javascript-mobile-react-native:
     name: JavaScript (mobile-react-native)
-    if: ${{ inputs.workflow || inputs.mobile-react-native }}
+    if: ${{ inputs.mobile-react-native }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -767,7 +763,7 @@ jobs:
 
   lint-javascript-pulsar-audio-stream-web:
     name: JavaScript (pulsar-audio-stream-web)
-    if: ${{ inputs.workflow || inputs.pulsar-audio-stream-web }}
+    if: ${{ inputs.pulsar-audio-stream-web }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -785,7 +781,7 @@ jobs:
 
   lint-javascript-voice-dictation:
     name: JavaScript (voice-dictation)
-    if: ${{ inputs.workflow || inputs.voice-dictation }}
+    if: ${{ inputs.voice-dictation }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -803,7 +799,7 @@ jobs:
 
   lint-javascript-web-app:
     name: JavaScript (web-app)
-    if: ${{ inputs.workflow || inputs.web-app }}
+    if: ${{ inputs.web-app }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -821,7 +817,7 @@ jobs:
 
   lint-javascript-web-playwright:
     name: JavaScript (web-playwright)
-    if: ${{ inputs.workflow || inputs.web-playwright }}
+    if: ${{ inputs.web-playwright }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -839,7 +835,7 @@ jobs:
 
   lint-json:
     name: JSON
-    if: ${{ inputs.workflow || inputs.json }}
+    if: ${{ inputs.json }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -856,7 +852,7 @@ jobs:
 
   lint-justfile:
     name: justfile
-    if: ${{ inputs.workflow || inputs.justfile }}
+    if: ${{ inputs.justfile }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -880,7 +876,7 @@ jobs:
 
   lint-kotlin-mobile-android:
     name: Kotlin (mobile-android)
-    if: ${{ inputs.workflow || inputs.mobile-android }}
+    if: ${{ inputs.mobile-android }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -899,7 +895,7 @@ jobs:
 
   lint-kubernetes-manifest:
     name: Kubernetes Manifest
-    if: ${{ inputs.workflow || inputs.kubernetes }}
+    if: ${{ inputs.kubernetes }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -924,7 +920,7 @@ jobs:
 
   lint-markdown:
     name: Markdown
-    if: ${{ inputs.workflow || inputs.markdown }}
+    if: ${{ inputs.markdown }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -940,7 +936,7 @@ jobs:
 
   lint-matlab:
     name: MATLAB
-    if: ${{ inputs.workflow || inputs.matlab }}
+    if: ${{ inputs.matlab }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -964,7 +960,7 @@ jobs:
 
   lint-natural-language:
     name: Natural Language
-    if: ${{ inputs.workflow || inputs.natural-language }}
+    if: ${{ inputs.natural-language }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -980,7 +976,7 @@ jobs:
 
   lint-opentofu:
     name: OpenTofu
-    if: ${{ inputs.workflow || inputs.opentofu }}
+    if: ${{ inputs.opentofu }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -994,7 +990,7 @@ jobs:
 
   lint-packer:
     name: Packer
-    if: ${{ inputs.workflow || inputs.packer }}
+    if: ${{ inputs.packer }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -1009,7 +1005,7 @@ jobs:
 
   lint-protocol-buffers-api-go-graphql-server:
     name: Protocol Buffers (api-go-graphql-server)
-    if: ${{ inputs.workflow || inputs.api-go-graphql-server }}
+    if: ${{ inputs.api-go-graphql-server }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -1027,7 +1023,7 @@ jobs:
 
   lint-protocol-buffers-api-go-grpc-server:
     name: Protocol Buffers (api-go-grpc-server)
-    if: ${{ inputs.workflow || inputs.api-go-grpc-server }}
+    if: ${{ inputs.api-go-grpc-server }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -1045,7 +1041,7 @@ jobs:
 
   lint-python:
     name: Python
-    if: ${{ inputs.workflow || inputs.python }}
+    if: ${{ inputs.python }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -1069,7 +1065,7 @@ jobs:
 
   lint-qml:
     name: QML
-    if: ${{ inputs.workflow || inputs.qml }}
+    if: ${{ inputs.qml }}
     runs-on: ubuntu-26.04
     timeout-minutes: 30
     steps:
@@ -1086,7 +1082,7 @@ jobs:
 
   lint-ruby:
     name: Ruby
-    if: ${{ inputs.workflow || inputs.ruby }}
+    if: ${{ inputs.ruby }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -1102,7 +1098,7 @@ jobs:
 
   lint-rust-agentic-physical-ai-analytics-mcp-server:
     name: Rust (agentic-physical-ai-analytics-mcp-server)
-    if: ${{ inputs.workflow || inputs.agentic-physical-ai-analytics }}
+    if: ${{ inputs.agentic-physical-ai-analytics }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -1125,7 +1121,7 @@ jobs:
 
   lint-rust-agentic-physical-ai-analytics-recording-lance:
     name: Rust (agentic-physical-ai-analytics-recording-lance)
-    if: ${{ inputs.workflow || inputs.agentic-physical-ai-analytics }}
+    if: ${{ inputs.agentic-physical-ai-analytics }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -1148,7 +1144,7 @@ jobs:
 
   lint-rust-agentic-physical-ai-analytics-rerun-exporter:
     name: Rust (agentic-physical-ai-analytics-rerun-exporter)
-    if: ${{ inputs.workflow || inputs.agentic-physical-ai-analytics }}
+    if: ${{ inputs.agentic-physical-ai-analytics }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -1171,7 +1167,7 @@ jobs:
 
   lint-rust-api-rust:
     name: Rust (api-rust)
-    if: ${{ inputs.workflow || inputs.api-rust }}
+    if: ${{ inputs.api-rust }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -1199,7 +1195,7 @@ jobs:
 
   lint-rust-bazel:
     name: Rust (bazel)
-    if: ${{ inputs.workflow || inputs.bazel }}
+    if: ${{ inputs.bazel }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -1218,7 +1214,7 @@ jobs:
 
   lint-rust-ethereum:
     name: Rust (ethereum)
-    if: ${{ inputs.workflow || inputs.ethereum }}
+    if: ${{ inputs.ethereum }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -1241,7 +1237,7 @@ jobs:
 
   lint-rust-ffi-rust-calculator:
     name: Rust (ffi-rust-calculator)
-    if: ${{ inputs.workflow || inputs.ffi-rust-calculator }}
+    if: ${{ inputs.ffi-rust-calculator }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -1264,7 +1260,7 @@ jobs:
 
   lint-rust-hm-text-processing-rs:
     name: Rust (hm-text-processing-rs)
-    if: ${{ inputs.workflow || inputs.hm-text-processing-rs }}
+    if: ${{ inputs.hm-text-processing-rs }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -1287,7 +1283,7 @@ jobs:
 
   lint-rust-camera-radar-lidar-fusion:
     name: Rust (camera-radar-lidar-fusion)
-    if: ${{ inputs.workflow || inputs.camera-radar-lidar-fusion }}
+    if: ${{ inputs.camera-radar-lidar-fusion }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -1317,7 +1313,7 @@ jobs:
 
   lint-rust-embassy-stm32:
     name: Rust (embassy-stm32)
-    if: ${{ inputs.workflow || inputs.embassy-stm32 }}
+    if: ${{ inputs.embassy-stm32 }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -1340,7 +1336,7 @@ jobs:
 
   lint-rust-iads-data-producer:
     name: Rust (iads-data-producer)
-    if: ${{ inputs.workflow || inputs.iads-data-producer }}
+    if: ${{ inputs.iads-data-producer }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -1363,7 +1359,7 @@ jobs:
 
   lint-rust-recording-lance:
     name: Rust (recording-lance)
-    if: ${{ inputs.workflow || inputs.recording-lance }}
+    if: ${{ inputs.recording-lance }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -1386,7 +1382,7 @@ jobs:
 
   lint-rust-zeromq-iads-bridge:
     name: Rust (zeromq-iads-bridge)
-    if: ${{ inputs.workflow || inputs.zeromq-iads-bridge }}
+    if: ${{ inputs.zeromq-iads-bridge }}
     runs-on: windows-2025
     timeout-minutes: 30
     steps:
@@ -1415,7 +1411,7 @@ jobs:
 
   lint-rust-kafka-rust-proto-consumer:
     name: Rust (kafka-rust-proto-consumer)
-    if: ${{ inputs.workflow || inputs.kafka-rust-proto-consumer }}
+    if: ${{ inputs.kafka-rust-proto-consumer }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -1444,7 +1440,7 @@ jobs:
 
   lint-rust-kafka-rust-proto-producer:
     name: Rust (kafka-rust-proto-producer)
-    if: ${{ inputs.workflow || inputs.kafka-rust-proto-producer }}
+    if: ${{ inputs.kafka-rust-proto-producer }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -1473,7 +1469,7 @@ jobs:
 
   lint-rust-kafka-rust-udp-kafka-bridge:
     name: Rust (kafka-rust-udp-kafka-bridge)
-    if: ${{ inputs.workflow || inputs.kafka-rust-udp-kafka-bridge }}
+    if: ${{ inputs.kafka-rust-udp-kafka-bridge }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -1502,7 +1498,7 @@ jobs:
 
   lint-rust-kafka-rust-zeromq-kafka-bridge:
     name: Rust (kafka-rust-zeromq-kafka-bridge)
-    if: ${{ inputs.workflow || inputs.kafka-rust-zeromq-kafka-bridge }}
+    if: ${{ inputs.kafka-rust-zeromq-kafka-bridge }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -1531,7 +1527,7 @@ jobs:
 
   lint-rust-argo-workflows-cycle-counter:
     name: Rust (argo-workflows-cycle-counter)
-    if: ${{ inputs.workflow || inputs.argo-workflows-cycle-counter }}
+    if: ${{ inputs.argo-workflows-cycle-counter }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -1554,7 +1550,7 @@ jobs:
 
   lint-rust-model-context-protocol:
     name: Rust (model-context-protocol)
-    if: ${{ inputs.workflow || inputs.model-context-protocol }}
+    if: ${{ inputs.model-context-protocol }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -1577,7 +1573,7 @@ jobs:
 
   lint-rust-multimedia-publisher:
     name: Rust (multimedia-publisher)
-    if: ${{ inputs.workflow || inputs.multimedia-publisher }}
+    if: ${{ inputs.multimedia-publisher }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -1612,7 +1608,7 @@ jobs:
 
   lint-rust-pulsar-audio-stream-grpc-server:
     name: Rust (pulsar-audio-stream-grpc-server)
-    if: ${{ inputs.workflow || inputs.pulsar-audio-stream-grpc-server }}
+    if: ${{ inputs.pulsar-audio-stream-grpc-server }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     env:
@@ -1644,7 +1640,7 @@ jobs:
 
   lint-rust-pulsar-audio-stream-publisher:
     name: Rust (pulsar-audio-stream-publisher)
-    if: ${{ inputs.workflow || inputs.pulsar-audio-stream-publisher }}
+    if: ${{ inputs.pulsar-audio-stream-publisher }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -1673,7 +1669,7 @@ jobs:
 
   lint-rust-pulsar-audio-stream-transcriber:
     name: Rust (pulsar-audio-stream-transcriber)
-    if: ${{ inputs.workflow || inputs.pulsar-audio-stream-transcriber }}
+    if: ${{ inputs.pulsar-audio-stream-transcriber }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     env:
@@ -1711,7 +1707,7 @@ jobs:
 
   lint-rust-pulsar-audio-stream-pulsar-livekit-bridge:
     name: Rust (pulsar-audio-stream-pulsar-livekit-bridge)
-    if: ${{ inputs.workflow || inputs.pulsar-audio-stream-pulsar-livekit-bridge }}
+    if: ${{ inputs.pulsar-audio-stream-pulsar-livekit-bridge }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     env:
@@ -1749,7 +1745,7 @@ jobs:
 
   lint-rust-radio-streamer:
     name: Rust (radio-streamer)
-    if: ${{ inputs.workflow || inputs.radio-streamer }}
+    if: ${{ inputs.radio-streamer }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -1777,7 +1773,7 @@ jobs:
 
   lint-rust-real-time-ai-agent:
     name: Rust (real-time-ai-agent)
-    if: ${{ inputs.workflow || inputs.real-time-ai-agent }}
+    if: ${{ inputs.real-time-ai-agent }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -1806,7 +1802,7 @@ jobs:
 
   lint-rust-relate:
     name: Rust (relate)
-    if: ${{ inputs.workflow || inputs.relate }}
+    if: ${{ inputs.relate }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -1829,7 +1825,7 @@ jobs:
 
   lint-rust-temporal-api-server:
     name: Rust (temporal-api-server)
-    if: ${{ inputs.workflow || inputs.temporal-api-server }}
+    if: ${{ inputs.temporal-api-server }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -1858,7 +1854,7 @@ jobs:
 
   lint-rust-udp-receiver:
     name: Rust (udp-receiver)
-    if: ${{ inputs.workflow || inputs.udp-receiver }}
+    if: ${{ inputs.udp-receiver }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -1887,7 +1883,7 @@ jobs:
 
   lint-rust-udp-sender:
     name: Rust (udp-sender)
-    if: ${{ inputs.workflow || inputs.udp-sender }}
+    if: ${{ inputs.udp-sender }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -1916,7 +1912,7 @@ jobs:
 
   lint-rust-voice-dictation:
     name: Rust (voice-dictation)
-    if: ${{ inputs.workflow || inputs.voice-dictation }}
+    if: ${{ inputs.voice-dictation }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -1944,7 +1940,7 @@ jobs:
 
   lint-rust-web-server:
     name: Rust (web-server)
-    if: ${{ inputs.workflow || inputs.web-server }}
+    if: ${{ inputs.web-server }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -1967,7 +1963,7 @@ jobs:
 
   lint-rust-windows-calculator:
     name: Rust (windows-calculator)
-    if: ${{ inputs.workflow || inputs.windows-calculator }}
+    if: ${{ inputs.windows-calculator }}
     runs-on: windows-2025
     timeout-minutes: 30
     steps:
@@ -1990,7 +1986,7 @@ jobs:
 
   lint-scala-hm-spark-find-retired-people-scala:
     name: Scala (spark-find-retired-people-scala)
-    if: ${{ inputs.workflow || inputs.spark-find-retired-people-scala }}
+    if: ${{ inputs.spark-find-retired-people-scala }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -2014,7 +2010,7 @@ jobs:
 
   lint-scala-hm-spark-ingest-from-s3-to-kafka:
     name: Scala (spark-ingest-from-s3-to-kafka)
-    if: ${{ inputs.workflow || inputs.spark-ingest-from-s3-to-kafka }}
+    if: ${{ inputs.spark-ingest-from-s3-to-kafka }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -2038,7 +2034,7 @@ jobs:
 
   lint-shell:
     name: Shell
-    if: ${{ inputs.workflow || inputs.shell }}
+    if: ${{ inputs.shell }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -2050,7 +2046,7 @@ jobs:
 
   lint-solidity:
     name: Solidity
-    if: ${{ inputs.workflow || inputs.solidity }}
+    if: ${{ inputs.solidity }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -2066,7 +2062,7 @@ jobs:
 
   lint-sql:
     name: SQL
-    if: ${{ inputs.workflow || inputs.sql }}
+    if: ${{ inputs.sql }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -2106,7 +2102,7 @@ jobs:
 
   lint-swift-mobile-ios:
     name: Swift (mobile-ios)
-    if: ${{ inputs.workflow || inputs.mobile-ios }}
+    if: ${{ inputs.mobile-ios }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -2123,7 +2119,7 @@ jobs:
 
   lint-toml:
     name: TOML
-    if: ${{ inputs.workflow || inputs.toml }}
+    if: ${{ inputs.toml }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -2147,7 +2143,7 @@ jobs:
 
   lint-verilog:
     name: Verilog
-    if: ${{ inputs.workflow || inputs.verilog }}
+    if: ${{ inputs.verilog }}
     runs-on: ubuntu-26.04
     timeout-minutes: 30
     steps:
@@ -2173,7 +2169,7 @@ jobs:
 
   lint-vhdl:
     name: VHDL
-    if: ${{ inputs.workflow || inputs.vhdl }}
+    if: ${{ inputs.vhdl }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -2197,7 +2193,7 @@ jobs:
 
   lint-xml:
     name: XML
-    if: ${{ inputs.workflow || inputs.xml }}
+    if: ${{ inputs.xml }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -2213,7 +2209,7 @@ jobs:
 
   lint-yaml:
     name: YAML
-    if: ${{ inputs.workflow || inputs.yaml }}
+    if: ${{ inputs.yaml }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
