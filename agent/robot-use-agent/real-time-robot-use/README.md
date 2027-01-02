@@ -70,3 +70,68 @@ If 2 of 8 tries work, the average is 0.25 and the spread is 0.43. Each success g
 
 If all 8 tries end the same, every advantage is 0. There is nothing to compare, so the group is left out.
 
+## How Each Approach Works
+
+| Approach | In plain words |
+| --- | --- |
+| **Copy first** | Without copying, the untrained model never succeeds. All tries get the same score, so practice would have nothing to learn from. |
+| **Short answers** | Write only the code, without explaining it first. Every word costs time. |
+| **Measuring tool** | Ask the robot for a position in meters, instead of calculating it from a picture's columns and rows. Small models are bad at arithmetic. |
+| **Several moves per answer** | Write a whole phase, such as "go there, go down, close", in one answer. Python variables like `cube` stay for the next answer. |
+| **Remember the conversation** | Read only what is new, instead of everything again for each answer. This is also called a KV cache. |
+| **Practice together** | 64 robots try at the same time, and the model answers all of them in one batch. |
+| **Only mixed groups** | Skip a group when all its tries ended the same. Its advantages are 0, so this loses nothing. |
+| **Guess and check** | Checking an answer is faster than writing one. A table of what the expert wrote after the same few tokens guesses up to 16 tokens, and the model checks them all at once. It keeps what it would have written itself. This is also called speculative decoding. |
+
+## Results
+
+Measured on an Apple M5 Pro with PyTorch. Every experiment gets the same 100 new tasks, and always takes the likeliest token. Time is the model's thinking time with one robot, without the robot's movement, as the median of 10 tasks:
+
+| Experiment | Success | Measured twice | Answers | Tokens | Time per answer | Time per task |
+| --- | --- | --- | --- | --- | --- | --- |
+| `copy-expert` | 74% | 0% | 3.5 | 214 | 0.32 s | 0.91 s |
+| `untrained` | 0% | 0% | 5.0 | 271 | 0.25 s | 1.85 s |
+| `practice` | 100% | 100% | 3.0 | 164 | 0.32 s | 0.87 s |
+| `one-move` | 74% | 0% | 10.1 | 181 | 0.10 s | 0.85 s |
+| `long-thinking` | 71% | 0% | 3.6 | 629 | 0.97 s | 3.01 s |
+| `own-math` | 5% | 0% | 4.9 | 535 | 0.42 s | 2.91 s |
+| `forget-conversation` | 74% | 0% | 3.5 | 214 | 0.36 s | 1.06 s |
+| `guess-and-check` | 74% | 0% | 3.5 | 214 | 0.06 s | 0.19 s |
+| `everything` | 100% | 100% | 3.0 | 164 | 0.07 s | 0.18 s |
+
+All experiments copied the expert, except `untrained`. Only `practice` and `everything` also practiced. Differences of a few points are luck.
+
+- **Practice teaches the second look.** Six training runs with different luck went from 71-74% to 96-100%. When the model picks tokens at random by their probability, as in practice, they reach 95-99%
+- **Long thinking takes three times as long and doesn't help here.** The thinking was written for this example, about 130 tokens per answer. Real reasoning models can write thousands
+- **The measuring tool matters most for success.** Without it, the model has to do arithmetic in words, and almost always misses the cube
+- **One move per answer isn't slower for the model here**, because it writes about as many tokens. Every extra answer would cost more with a network in between
+- **Remembering the conversation saves little**, because these conversations are only about 360 tokens long
+- **Guess and check is about 5 times as fast, with the same success.** The code is very regular, so the model runs 8 times per answer instead of 61
+
+### Where the Time Goes
+
+One full run takes about 5 minutes: 15 seconds to copy, 3 minutes to practice, and the test. In practice, the robots' tries take about 8 seconds per update, and learning from them 2 seconds. Only mixed groups skipped about half of the groups.
+
+With one robot, the GPU needs about 78% of an answer's time, and 90% with guess and check. The rest is Python and starting the GPU work, so a faster language alone would save at most 22% and 10%.
+
+### What Is Simplified
+
+- The model reads text and never sees a picture. `measure` gets the position from the simulator and adds an error that grows with distance
+- There is one kind of task, and the test differs from practice only in where things are
+- The hand floats, without an arm
+- Fast-RUA uses a 27B vision language model for its practice stage, a separate trained model for guessing, and far more tasks
+
+### What Comes Next
+
+- Short notes in the code instead of thinking, from [PyRUA-Coder](https://arxiv.org/abs/2612.17172)
+- Pictures, with a small vision language model
+- A learned skill, like in [π1](https://www.pi.website/blog/pi1), as a tool that the code can call
+- Harder tasks that were never practiced
+
+### Where to Start Reading
+
+1. `src/training/expert.py`: what the model copies
+2. `src/training/copy_expert.py`: SFT
+3. `src/training/practice.py`: GRPO
+4. `src/agent/play.py`: how the model answers, with and without guessing
+5. `src/evaluation/experiments.py`: the list to add ideas to
