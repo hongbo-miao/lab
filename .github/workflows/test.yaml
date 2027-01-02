@@ -48,6 +48,7 @@ jobs:
             markdown:
               - '**/*.md'
               - '.node-version'
+              - '.config/.markdownlint-cli2.jsonc'
               - 'package.json'
               - 'pnpm-lock.yaml'
               - 'pnpm-workspace.yaml'
@@ -123,11 +124,16 @@ jobs:
               - '**/*.hpp'
               - '**/*.ino'
               - '.clang-format'
+              - '.python-version'
+              - 'CPPLINT.cfg'
+              - 'pyproject.toml'
+              - 'uv.lock'
             caddy:
               - '**/Caddyfile'
             cmake:
               - '**/CMakeLists.txt'
               - '.python-version'
+              - '.config/cmakelintrc'
               - 'pyproject.toml'
               - 'uv.lock'
             css:
@@ -142,6 +148,10 @@ jobs:
             docker-compose:
               - '**/docker-compose.*.yaml'
               - '**/docker-compose.yaml'
+              - '.node-version'
+              - 'package.json'
+              - 'pnpm-lock.yaml'
+              - 'pnpm-workspace.yaml'
             dockerfile:
               - '**/Dockerfile*'
               - '.config/hadolint.yaml'
@@ -180,8 +190,12 @@ jobs:
               - 'pnpm-lock.yaml'
               - 'pnpm-workspace.yaml'
             json:
+              - '**/*.geojson'
               - '**/*.json'
+              - '**/*.jsonc'
               - '.node-version'
+              - '.oxfmtrc.json'
+              - 'biome.json'
               - 'package.json'
               - 'pnpm-lock.yaml'
               - 'pnpm-workspace.yaml'
@@ -196,10 +210,14 @@ jobs:
             ruby:
               # https://github.com/rubocop/rubocop/blob/master/config/default.yml
               - '**/Vagrantfile'
+              - '.config/rubocop/config.yml'
+              - '.ruby-version'
               - 'Gemfile'
               - 'Gemfile.lock'
             python:
+              - '**/*.ipynb'
               - '**/*.py'
+              - '**/*.pyi'
               - '.python-version'
               - '.config/ruff.toml'
               - 'pyproject.toml'
@@ -209,6 +227,7 @@ jobs:
               - '**/*.qml'
             shell:
               - '**/*.sh'
+              - '.config/shellcheckrc'
             solidity:
               - '**/*.sol'
               - '.node-version'
@@ -334,6 +353,7 @@ jobs:
               - 'pnpm-workspace.yaml'
             yaml:
               - '**/*.yaml'
+              - '**/*.yml'
               - '.python-version'
               - '.config/.yamllint.yaml'
               - 'pyproject.toml'
