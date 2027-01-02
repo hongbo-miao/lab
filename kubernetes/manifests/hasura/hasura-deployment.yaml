@@ -24,7 +24,7 @@ spec:
           type: RuntimeDefault
       shareProcessNamespace: true
       containers:
-        - image: docker.io/hasura/graphql-engine:v2.25.1-ce.cli-migrations-v3
+        - image: docker.io/hasura/graphql-engine:v2.51.11-ce.cli-migrations-v3
           name: hasura-graphql-engine
           securityContext:
             runAsNonRoot: true
@@ -163,7 +163,7 @@ spec:
             - name: log-volume
               mountPath: /tmp/log
         # - image: ghcr.io/hongbo-miao/traefik:latest
-        - image: docker.io/traefik:v2.10.1
+        - image: docker.io/traefik:v3.8.3
           name: traefik
           securityContext:
             runAsNonRoot: true

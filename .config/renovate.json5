@@ -613,6 +613,12 @@
         'dotnet-sdk',
       ],
     },
+    // Only Docker Hub gives image release dates, so updates from other registries skip the release age wait
+    {
+      matchDatasources: ['docker'],
+      matchPackageNames: ['!docker.io/**'],
+      minimumReleaseAgeBehaviour: 'timestamp-optional',
+    },
     // Disable updates for Docker images from Harbor registry
     {
       matchDatasources: ['docker'],
