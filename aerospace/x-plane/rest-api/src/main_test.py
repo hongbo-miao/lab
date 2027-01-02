@@ -19,3 +19,27 @@ class TestSendCommand:
         assert requests[0].url.params["filter[name]"] == "sim/flap_ratio"
         assert requests[1].url.path == "/api/v2/datarefs/42/value"
         assert json.loads(requests[1].content) == {"data": 0.25}
+
+    def test_continues_when_lookup_returns_server_error(self) -> None:
+        requests: list[httpx.Request] = []
+
+        def handle_request(request: httpx.Request) -> httpx.Response:
+            requests.append(request)
+            return httpx.Response(503)
+
+        with httpx.Client(transport=httpx.MockTransport(handle_request)) as client:
+            send_command(client, "sim/flap_ratio", 0.25, {})
+
+        assert [request.method for request in requests] == ["GET"]
+
+    def test_continues_when_update_returns_server_error(self) -> None:
+        requests: list[httpx.Request] = []
+
+        def handle_request(request: httpx.Request) -> httpx.Response:
+            requests.append(request)
+            return httpx.Response(503)
+
+        with httpx.Client(transport=httpx.MockTransport(handle_request)) as client:
+            send_command(client, "sim/flap_ratio", 0.25, {"sim/flap_ratio": 42})
+
+        assert [request.method for request in requests] == ["PATCH"]
