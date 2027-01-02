@@ -38,7 +38,7 @@ Some experiments go beyond what's practical in production. Take what works for y
 > [!NOTE]
 > The diagram may take a moment to load.
 
-![Architecture](https://github.com/user-attachments/assets/e2427c87-3a45-4305-adb0-f5c66d5c52a4)
+![Architecture](https://github.com/user-attachments/assets/4169ea11-0d30-4630-8e8d-aaf66dc5e3f3)
 
 # 🐚 tech stack
 
@@ -110,7 +110,8 @@ Some experiments go beyond what's practical in production. Take what works for y
   - **GEPA** - Prompt optimizer that uses a large language model (LLM) to study an agent's failures and rewrite its prompt
 - Agent Evaluation
   - **Inspect AI** - Evaluation framework that scores what an AI agent answers, which tools it calls and what it changes
-- Red Teaming
+- Agent Security
+  - **NeMo Guardrails** - Framework that checks an AI agent's tool calls and their results while it runs, and blocks the unsafe ones
   - **promptfoo** - Security testing tool that attacks an AI agent, for example with prompt injection, and checks what the agent does
 - Agent Memory
   - **Mem0** - Memory layer
@@ -1051,7 +1052,7 @@ Some experiments go beyond what's practical in production. Take what works for y
 - **DataLoader** - Batching and caching
 - **Knex.js** - SQL query builder
 - **node-postgres** - PostgreSQL client library
-- **ioredis** - Redis client
+- **iovalkey** - Valkey client
 - **@fastify/rate-limit** - Rate limiting
 - **@fastify/cors** - Cross-Origin Resource Sharing (CORS)
 - **jsonwebtoken** - JSON Web Token (JWT)

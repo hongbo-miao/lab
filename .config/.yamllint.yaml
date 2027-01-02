@@ -7,7 +7,7 @@ rules:
   line-length: disable
 ignore: |
   **/pnpm-lock.yaml
-  agent/red-teaming/hm-promptfoo/attacks.yaml
+  agent/security/hm-promptfoo/attacks.yaml
   ai-infrastructure/opentofu/environments/production/aws/kubernetes/files/*/manifests/**/*
   api/hasura-graphql-engine/metadata/**/*
   kubernetes/cilium/multi-cloud-data-pipeline/kubernetes/foundationdb/crds/**/*

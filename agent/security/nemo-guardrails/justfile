@@ -1,0 +1,21 @@
+update-lock-file:
+    uv lock
+
+install-dependencies:
+    uv sync --dev
+
+build-notes-server:
+    cd ../../model-context-protocol && cargo build --release
+
+start-models:
+    llama-server --models-preset models.ini --host 127.0.0.1 --port 8080
+
+# Attack the assistant with each protection
+dev:
+    uv run uvtask dev
+
+test:
+    uv run uvtask test
+
+test-coverage:
+    uv run uvtask test-coverage

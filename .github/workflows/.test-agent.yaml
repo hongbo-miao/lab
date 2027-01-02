@@ -29,6 +29,9 @@ name: . Test Agent
       model-context-protocol:
         required: true
         type: boolean
+      nemo-guardrails:
+        required: true
+        type: boolean
       pydantic-ai-chat-pdf:
         required: true
         type: boolean
@@ -460,6 +463,39 @@ jobs:
           directory: agent/evaluation/hm-inspect-ai
           flags: ${{ github.job }}
 
+  nemo-guardrails-test:
+    name: NeMo Guardrails | Test
+    if: ${{ inputs.nemo-guardrails }}
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Install uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: 0.14.0
+          enable-cache: false
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version-file: agent/security/nemo-guardrails/.python-version
+      - name: Install dependencies
+        working-directory: agent/security/nemo-guardrails
+        run: |
+          uv sync --locked --dev
+      - name: Test
+        working-directory: agent/security/nemo-guardrails
+        run: |
+          uv run --locked uvtask test-coverage
+      - name: Upload coverage to Codecov
+        uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
+        with:
+          token: ${{ secrets.CODECOV_TOKEN }}
+          slug: hongbo-miao/lab
+          directory: agent/security/nemo-guardrails
+          flags: ${{ github.job }}
+
   promptfoo-test:
     name: promptfoo | Test
     if: ${{ inputs.hm-promptfoo }}
@@ -471,10 +507,10 @@ jobs:
       - name: Set up pnpm
         uses: pnpm/setup@731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1 # v3.2.0
         with:
-          working-directory: agent/red-teaming/hm-promptfoo
+          working-directory: agent/security/hm-promptfoo
           require-lockfile: true
       - name: Test
-        working-directory: agent/red-teaming/hm-promptfoo
+        working-directory: agent/security/hm-promptfoo
         run: |
           pnpm run test-coverage
       - name: Upload coverage to Codecov
@@ -482,7 +518,7 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: agent/red-teaming/hm-promptfoo
+          directory: agent/security/hm-promptfoo
           flags: ${{ github.job }}
 
   real-time-ai-agent-test:

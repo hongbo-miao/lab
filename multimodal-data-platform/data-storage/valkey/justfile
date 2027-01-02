@@ -4,3 +4,50 @@ valkey-run:
         --name=hm-valkey \
         --publish=0.0.0.0:6379:6379 \
         docker.io/valkey/valkey:latest
+
+valkey-stop:
+    valkey-cli SHUTDOWN
+
+valkey-cli:
+    valkey-cli
+
+valkey-cli-ping:
+    valkey-cli PING
+
+valkey-cli-keys:
+    valkey-cli KEYS "*"
+
+valkey-cli-set:
+    valkey-cli SET hm-name Hongbo
+
+valkey-cli-get:
+    valkey-cli GET hm-name
+
+valkey-benchmark:
+    valkey-benchmark
+
+# Valkey - publish/subscribe
+valkey-cli-subscribe:
+    valkey-cli SUBSCRIBE hm-channel
+
+valkey-cli-publish:
+    valkey-cli PUBLISH hm-channel "foo"
+
+# Valkey - Lua
+valkey-cli-lua:
+    valkey-cli EVAL 'return ARGV[1].." "..server.call("GET",KEYS[1])' 1 hm-name "Hello"
+
+valkey-cli-lua-script-run:
+    valkey-cli --eval greet.lua hm-name , Hello
+
+valkey-cli-lua-script-load:
+    valkey-cli SCRIPT LOAD "$(cat greet.lua)"
+
+valkey-cli-lua-script-run-by-hash:
+    valkey-cli EVALSHA 7c4dec03a30f13940fbd83bf22d9e572c98fdd49 1 hm-name "Hello"
+
+valkey-cli-lua-script-exists:
+    valkey-cli SCRIPT EXISTS 7c4dec03a30f13940fbd83bf22d9e572c98fdd49
+
+valkey-cli-lua-script-flush:
+    valkey-cli SCRIPT FLUSH

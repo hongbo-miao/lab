@@ -3,7 +3,7 @@ name = "hm-zipnn"
 version = "1.0.0"
 requires-python = "==3.15.3"
 dependencies = [
-  "huggingface-hub==2.8.0",
+  "huggingface-hub==2.9.0",
   "safetensors==0.8.0",
   "torch==2.15.0",
   "zipnn==0.5.4",
