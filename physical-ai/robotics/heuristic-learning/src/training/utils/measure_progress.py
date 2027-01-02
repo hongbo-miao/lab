@@ -6,11 +6,12 @@ METERS_PER_RADIAN = 0.05
 
 
 def measure_progress(world: PushWorld) -> np.ndarray:
-    """Score the situation: box on the target, turned the right way, finger near the box."""
+    """Score the situation: box close to the target, turned the right way, finger near the box."""
     boxes = world.boxes
+    errors = measure_position_errors(
+        boxes,
+        world.targets,
+    ) + METERS_PER_RADIAN * measure_angle_errors(boxes, world.targets)
     finger_gaps = measure_position_errors(world.fingers, boxes)
-    return -(
-        measure_position_errors(boxes, world.targets)
-        + METERS_PER_RADIAN * measure_angle_errors(boxes, world.targets)
-        + 0.2 * np.maximum(finger_gaps, 0.06)
-    )
+    # The second term makes the last centimeters count more
+    return -errors + 0.2 * np.exp(-errors / 0.03) - 0.2 * np.maximum(finger_gaps, 0.1)

@@ -7,8 +7,11 @@ install-dependencies:
 dev:
     uv run uvtask dev
 
-fold *arguments:
-    uv run uvtask fold {{ arguments }}
+practice *arguments:
+    uv run uvtask practice {{ arguments }}
+
+train:
+    uv run uvtask train
 
 test:
     uv run uvtask test

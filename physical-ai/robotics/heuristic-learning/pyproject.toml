@@ -3,7 +3,6 @@ name = "heuristic-learning"
 version = "1.0.0"
 requires-python = "==3.15.3"
 dependencies = [
-  "imageio-ffmpeg==0.8.2",
   "matplotlib==3.11.2",
   "mujoco==4.2.0",
   "numpy==2.6.0",
@@ -19,8 +18,10 @@ dev = [
 
 [tool.run-script]
 dev = "uv run python src/main.py"
+practice = "uv run python src/practice.py"
 test = "uv run pytest --verbose --verbose"
 test-coverage = "uv run pytest --cov=. --cov-report=xml"
+train = "uv run python src/train.py"
 
 [tool.uv]
 package = false

@@ -1,7 +1,6 @@
 import logging
 from collections.abc import Callable
 
-import numpy as np
 import torch
 from evaluation.constants import PRACTICE
 from evaluation.types.episodes import MAX_ANGLE_ERROR_RAD, MAX_POSITION_ERROR_M
@@ -10,14 +9,15 @@ from torch.nn import functional
 from training.networks.policy_network import PolicyNetwork, create_network
 from training.types.training_config import TrainingConfig
 from training.utils.create_features import create_features
+from training.utils.create_joint_speeds import create_joint_speeds
 from training.utils.measure_progress import measure_progress
 from world.push_world import EPISODE_STEP_COUNT, PushWorld
 from world.utils.measure_errors import measure_angle_errors, measure_position_errors
 
 logger = logging.getLogger(__name__)
 
-IN_PLACE_REWARD = 0.05
-PROGRESS_REWARD = 10
+IN_PLACE_REWARD = 0.3
+PROGRESS_REWARD = 30
 TRAINING_SEED = 1_000_000
 
 
@@ -38,7 +38,8 @@ def train_policy(
     with PushWorld(PRACTICE, config.world_count, TRAINING_SEED + seed) as world:
         # Start at different times, so that the episodes don't all end together
         ages = world.random.integers(0, EPISODE_STEP_COUNT, config.world_count)
-        features = create_features(world.observe())
+        observations = world.observe()
+        features = create_features(observations)
         for update in range(1, update_count + 1):
             optimizer.param_groups[0]["lr"] = config.learning_rate * (
                 1 - 0.9 * (update - 1) / update_count
@@ -50,7 +51,7 @@ def train_policy(
                     actions = distribution.sample()
                     values = critic(features).squeeze(-1)
                 progress = measure_progress(world)
-                world.step(actions.numpy())
+                world.step(create_joint_speeds(observations, actions.numpy()))
                 rewards = PROGRESS_REWARD * (
                     measure_progress(world) - progress
                 ) + IN_PLACE_REWARD * (
@@ -80,7 +81,8 @@ def train_policy(
                 )
                 world.reset(is_over)
                 ages[is_over] = 0
-                features = create_features(world.observe())
+                observations = world.observe()
+                features = create_features(observations)
 
             advantages = []
             advantage = torch.zeros(config.world_count)

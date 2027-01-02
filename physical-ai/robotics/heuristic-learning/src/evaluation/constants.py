@@ -20,4 +20,6 @@ UNSEEN_CONDITIONS = {
     "Longer forearm": Conditions(forearm_length_m=0.35),
 }
 PRACTICE_SEED = 1
+PRACTICE_EPISODE_COUNT = 200
 TEST_SEED = 1000
+TEST_EPISODE_COUNT = 500

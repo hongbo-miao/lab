@@ -22,6 +22,8 @@ class Episodes:
     def successes(self) -> np.ndarray:
         """The box must lie on the target for the whole last half second."""
         boxes = self.boxes[-HOLD_STEP_COUNT:]
-        is_in_place = measure_position_errors(boxes, self.targets) < MAX_POSITION_ERROR_M
+        is_in_place = (
+            measure_position_errors(boxes, self.targets) < MAX_POSITION_ERROR_M
+        )
         is_turned = measure_angle_errors(boxes, self.targets) < MAX_ANGLE_ERROR_RAD
         return (is_in_place & is_turned).all(axis=0)
