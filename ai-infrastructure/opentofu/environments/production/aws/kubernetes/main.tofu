@@ -135,9 +135,6 @@ module "amazon_eks_cluster" {
       ami_type       = "AL2023_x86_64_STANDARD"
       instance_types = ["m7a.xlarge", "m7i.xlarge", "m6a.xlarge", "m6i.xlarge", "m6in.xlarge", "m5.xlarge", "m5a.xlarge", "m5n.xlarge", "m5zn.xlarge"]
       capacity_type  = "SPOT"
-      iam_role_additional_policies = {
-        AmazonEC2ContainerRegistryPullOnly = "arn:aws:iam::aws:policy/AmazonEC2ContainerRegistryPullOnly"
-      }
       block_device_mappings = {
         xvda = {
           device_name = "/dev/xvda"
@@ -292,20 +289,6 @@ module "velero_iam_role" {
   amazon_eks_cluster_oidc_provider_arn = module.amazon_eks_cluster.oidc_provider_arn
   s3_bucket_name                       = module.s3_bucket_hm_velero.name
   common_tags                          = var.common_tags
-}
-# Velero - ECR pull through cache
-data "aws_secretsmanager_secret" "docker_hub_secret" {
-  provider = aws.production
-  name     = "ecr-pullthroughcache/docker-hub"
-}
-module "velero_ecr_pull_through_cache" {
-  providers                 = { aws = aws.production }
-  source                    = "../../../../modules/aws/amazon_ecr_pull_through_cache"
-  ecr_repository_prefix     = "docker-hub"
-  upstream_registry_url     = "registry-1.docker.io"
-  credential_arn            = data.aws_secretsmanager_secret.docker_hub_secret.arn
-  upstream_repository_names = ["velero/velero", "velero/velero-plugin-for-aws"]
-  common_tags               = var.common_tags
 }
 
 # Label Studio
