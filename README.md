@@ -42,6 +42,42 @@ Some experiments go beyond what's practical in production. Take what works for y
 
 # 🐚 tech stack
 
+## physical AI
+
+### vision-language-action models (VLAs)
+
+- **OpenVLA** - Vision-language-action model for robotic manipulation that processes visual observations and language instructions to generate robot actions, fine-tuned from prism-dinosiglip-224px (DINOv2 ViT-L/14 and ViT-SO400M-14-SigLIP vision backbones, LLaMA 2 language model)
+- **openpi** - Flow-based and autoregressive vision-language-action models (π₀, π₀-FAST, π₀.₅) pre-trained on 10k+ hours of robot data for robotic manipulation across various platforms including ALOHA, DROID, and custom robots
+- **Alpamayo 1** - Reasoning-based vision-language-action (VLA) model
+
+### world foundation models (WFMs)
+
+- **NVIDIA Cosmos** - Platform for physical AI featuring generative world foundation models (WFMs), guardrails, and accelerated data processing pipelines
+
+### robotics
+
+- **ROS** - Robot operating system
+  - **rclrs** - ROS client library for Rust
+- **Domain Randomization** - Training technique that varies simulator settings so a policy transfers to the real world
+- **Genesis World** - GPU multiphysics simulator for robotics and physical AI
+- **Imitation Learning** - Robot learning technique that trains a policy to reproduce demonstrated behavior
+- **MuJoCo** - Physics engine for robotics, biomechanics, and control
+- **Newton** - Warp-based GPU physics engine for robotics
+- **NVIDIA Omniverse** - OpenUSD platform for physical AI and digital twins
+  - **NVIDIA Isaac Sim** - Robotics simulator for robot testing and synthetic data
+    - **NVIDIA Isaac Lab** - Robot learning framework for reinforcement and imitation learning
+      - **NVIDIA Dex** - Framework for training dexterous robot hands and grippers
+
+### autonomy
+
+- **MetaDrive** - Driving simulator with procedurally generated roads and traffic
+- **nuscenes-devkit** - nuScenes autonomous driving dataset toolkit
+
+### automotive
+
+- **Qt Quick** - Cross-platform application development framework
+- **QML** - Qt modeling language
+
 ## AI agents
 
 - Agent Sandbox
@@ -256,42 +292,6 @@ Some experiments go beyond what's practical in production. Take what works for y
   - **Dataprep** - Data cleaning
   - **Looker Studio** - Data visualization
   - **Vertex AI** - Machine learning platform
-
-## physical AI
-
-### vision-language-action models (VLAs)
-
-- **OpenVLA** - Vision-language-action model for robotic manipulation that processes visual observations and language instructions to generate robot actions, fine-tuned from prism-dinosiglip-224px (DINOv2 ViT-L/14 and ViT-SO400M-14-SigLIP vision backbones, LLaMA 2 language model)
-- **openpi** - Flow-based and autoregressive vision-language-action models (π₀, π₀-FAST, π₀.₅) pre-trained on 10k+ hours of robot data for robotic manipulation across various platforms including ALOHA, DROID, and custom robots
-- **Alpamayo 1** - Reasoning-based vision-language-action (VLA) model
-
-### world foundation models (WFMs)
-
-- **NVIDIA Cosmos** - Platform for physical AI featuring generative world foundation models (WFMs), guardrails, and accelerated data processing pipelines
-
-### robotics
-
-- **ROS** - Robot operating system
-  - **rclrs** - ROS client library for Rust
-- **Domain Randomization** - Training technique that varies simulator settings so a policy transfers to the real world
-- **Genesis World** - GPU multiphysics simulator for robotics and physical AI
-- **Imitation Learning** - Robot learning technique that trains a policy to reproduce demonstrated behavior
-- **MuJoCo** - Physics engine for robotics, biomechanics, and control
-- **Newton** - Warp-based GPU physics engine for robotics
-- **NVIDIA Omniverse** - OpenUSD platform for physical AI and digital twins
-  - **NVIDIA Isaac Sim** - Robotics simulator for robot testing and synthetic data
-    - **NVIDIA Isaac Lab** - Robot learning framework for reinforcement and imitation learning
-      - **NVIDIA Dex** - Framework for training dexterous robot hands and grippers
-
-### autonomy
-
-- **MetaDrive** - Driving simulator with procedurally generated roads and traffic
-- **nuscenes-devkit** - nuScenes autonomous driving dataset toolkit
-
-### automotive
-
-- **Qt Quick** - Cross-platform application development framework
-- **QML** - Qt modeling language
 
 ## AI applications
 
