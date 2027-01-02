@@ -1,5 +1,7 @@
 # Sampling versus Gradient
 
+<https://github.com/user-attachments/assets/fdca0d5d-d85b-4c2c-a671-99b31de10c16>
+
 ## Core Idea
 
 There are two ways to improve a robot's movement:
