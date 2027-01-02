@@ -3,6 +3,7 @@ use std::time::Duration;
 use anyhow::{Context, Result};
 use async_nats::jetstream;
 use async_nats::jetstream::AckKind;
+use async_nats::jetstream::consumer::pull;
 use futures_util::StreamExt;
 use sqlx::PgPool;
 use tracing::{error, info, warn};
@@ -12,6 +13,27 @@ use crate::shared::nats::utils::deserialize_transcript::deserialize_transcript;
 use crate::shared::postgres::services::write_transcription_to_postgres::write_transcription_to_postgres;
 
 const WRITE_RETRY_DELAY: Duration = Duration::from_secs(10);
+
+fn build_consumer_config(queue_group: &str, subject_filter: &str) -> pull::Config {
+    pull::Config {
+        durable_name: Some(queue_group.to_string()),
+        filter_subject: subject_filter.to_string(),
+        ..Default::default()
+    }
+}
+
+async fn process_message(pool: &PgPool, payload: &[u8]) -> AckKind {
+    match deserialize_transcript(payload) {
+        Ok(transcript) => match write_transcription_to_postgres(pool, &transcript).await {
+            Ok(()) => AckKind::Ack,
+            Err(_) => AckKind::Nak(Some(WRITE_RETRY_DELAY)),
+        },
+        Err(error) => {
+            error!("Failed to deserialize message, dropping it: {error:#}");
+            AckKind::Term
+        }
+    }
+}
 
 pub async fn subscribe_transcriptions_from_nats(pool: PgPool) -> Result<()> {
     let config = AppConfig::get();
@@ -38,11 +60,10 @@ pub async fn subscribe_transcriptions_from_nats(pool: PgPool) -> Result<()> {
     );
 
     let consumer = stream
-        .create_consumer(jetstream::consumer::pull::Config {
-            durable_name: Some(config.queue_group.clone()),
-            filter_subject: config.subject_filter.clone(),
-            ..Default::default()
-        })
+        .create_consumer(build_consumer_config(
+            &config.queue_group,
+            &config.subject_filter,
+        ))
         .await
         .context("Failed to create consumer")?;
 
@@ -56,18 +77,7 @@ pub async fn subscribe_transcriptions_from_nats(pool: PgPool) -> Result<()> {
     while let Some(message_result) = messages.next().await {
         match message_result {
             Ok(message) => {
-                let ack_kind = match deserialize_transcript(message.payload.as_ref()) {
-                    Ok(transcript) => {
-                        match write_transcription_to_postgres(&pool, &transcript).await {
-                            Ok(()) => AckKind::Ack,
-                            Err(_) => AckKind::Nak(Some(WRITE_RETRY_DELAY)),
-                        }
-                    }
-                    Err(error) => {
-                        error!("Failed to deserialize message, dropping it: {error:#}");
-                        AckKind::Term
-                    }
-                };
+                let ack_kind = process_message(&pool, message.payload.as_ref()).await;
 
                 if let Err(error) = message.ack_with(ack_kind).await {
                     error!("Failed to acknowledge message: {error}");
@@ -81,4 +91,46 @@ pub async fn subscribe_transcriptions_from_nats(pool: PgPool) -> Result<()> {
 
     info!("NATS subscription ended");
     Ok(())
+}
+
+#[cfg(test)]
+mod tests {
+    use sqlx::postgres::PgPoolOptions;
+
+    use super::*;
+    use crate::transcription_capnp;
+
+    fn build_unreachable_pool() -> PgPool {
+        PgPoolOptions::new()
+            .acquire_timeout(Duration::from_millis(100))
+            .connect_lazy("postgres://postgres@127.0.0.1:1/postgres")
+            .unwrap()
+    }
+
+    #[tokio::test]
+    async fn failed_write_is_retried() {
+        let mut message = capnp::message::Builder::new_default();
+        message
+            .init_root::<transcription_capnp::transcription::Builder>()
+            .set_stream_id("lincoln.fire");
+        let payload = capnp::serialize::write_message_to_words(&message);
+
+        let ack_kind = process_message(&build_unreachable_pool(), &payload).await;
+
+        assert!(matches!(ack_kind, AckKind::Nak(Some(_))));
+    }
+
+    #[tokio::test]
+    async fn undecodable_message_is_dropped() {
+        let ack_kind = process_message(&build_unreachable_pool(), b"invalid").await;
+
+        assert!(matches!(ack_kind, AckKind::Term));
+    }
+
+    #[test]
+    fn consumer_resumes_after_restart() {
+        let consumer_config = build_consumer_config("queue_group", "subject.*");
+
+        assert_eq!(consumer_config.durable_name.as_deref(), Some("queue_group"));
+    }
 }
