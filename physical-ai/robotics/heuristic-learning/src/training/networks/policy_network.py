@@ -38,5 +38,5 @@ class PolicyNetwork(nn.Module):
 
 def load_policy(path: Path) -> PolicyNetwork:
     policy = PolicyNetwork(start_noise=1)
-    policy.load_state_dict(torch.load(path))
+    policy.load_state_dict(torch.load(path, weights_only=True))
     return policy
