@@ -1,4 +1,5 @@
 import main
+import numpy as np
 
 
 class TestQLearning:
@@ -13,4 +14,10 @@ class TestQLearning:
             episode_number=500,
         )
 
-        assert main.evaluate_policy(environment, q_table) == [0, 1, 2, 3]
+        assert main.evaluate_policy(environment, q_table, max_steps=10) == [0, 1, 2, 3]
+
+    def test_evaluation_stops_when_policy_never_reaches_goal(self) -> None:
+        environment = main.TrainingEnvironment()
+        q_table = np.zeros((environment.n_states, environment.n_actions))
+
+        assert main.evaluate_policy(environment, q_table, max_steps=5) == [0] * 6
