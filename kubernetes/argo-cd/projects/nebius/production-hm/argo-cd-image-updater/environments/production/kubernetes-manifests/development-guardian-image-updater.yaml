@@ -3,9 +3,8 @@ apiVersion: argocd-image-updater.argoproj.io/v1alpha1
 kind: ImageUpdater
 metadata:
   name: development-hm
-  namespace: production-hm-argo-cd-image-updater
-spec:
   namespace: production-hm-argo-cd
+spec:
   commonUpdateSettings:
     updateStrategy: alphabetical
   writeBackConfig:
