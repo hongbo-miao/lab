@@ -10,11 +10,27 @@ end_of_line = lf
 insert_final_newline = true
 trim_trailing_whitespace = true
 
+[{*.avsc,*.geojson,*.json,*.json5,*.jsonc,*.kp,*.uproject}]
+indent_size = 2
+indent_style = space
+
+[*.awk]
+indent_size = 2
+indent_style = space
+
+[*.bazel]
+indent_size = 4
+indent_style = space
+
 [{*.c,*.cpp,*.cu,*.cuh,*.h,*.hpp,*.ino}]
 indent_size = 2
 indent_style = space
 
-[{*.cjs,*.js,*.mjs,*.ts,*.tsx}]
+[*.capnp]
+indent_size = 2
+indent_style = space
+
+[{*.cjs,*.js,*.mjs,*.mts,*.ts,*.tsx}]
 indent_size = 2
 indent_style = space
 
@@ -26,7 +42,11 @@ indent_style = space
 indent_size = 4
 indent_style = space
 
-[{*.csproj,*.lvproj,*.xml}]
+[{*.csproj,*.lvproj,*.plist,*.xml}]
+indent_size = 2
+indent_style = space
+
+[*.css]
 indent_size = 2
 indent_style = space
 
@@ -42,10 +62,6 @@ indent_style = tab
 indent_size = 4
 indent_style = tab
 
-[{*.geojson,*.json,*.kp}]
-indent_size = 2
-indent_style = space
-
 [{*.go,go.mod}]
 indent_size = 4
 indent_style = tab
@@ -54,7 +70,27 @@ indent_style = tab
 indent_size = 4
 indent_style = space
 
-[{*.ipynb,*.py}]
+[*.graphql]
+indent_size = 2
+indent_style = space
+
+[{*.hcl,*.tfvars,*.tofu}]
+indent_size = 2
+indent_style = space
+
+[*.html]
+indent_size = 2
+indent_style = space
+
+[*.idl]
+indent_size = 4
+indent_style = space
+
+[{*.influxql,*.sql}]
+indent_size = 4
+indent_style = space
+
+[{*.ipynb,*.py,*.pyi}]
 indent_size = 4
 indent_style = space
 
@@ -66,13 +102,29 @@ indent_style = space
 indent_size = 4
 indent_style = space
 
+[*.jq]
+indent_size = 2
+indent_style = space
+
 [{*.kt,*.kts}]
 indent_size = 4
 indent_style = space
 ktlint_function_naming_ignore_when_annotated_with = Composable
 
+[*.ld]
+indent_size = 2
+indent_style = space
+
 [*.lean]
 indent_size = 2
+indent_style = space
+
+[*.ll]
+indent_size = 4
+indent_style = space
+
+[*.lua]
+indent_size = 4
 indent_style = space
 
 [*.m]
@@ -83,23 +135,59 @@ indent_style = space
 indent_size = 2
 indent_style = space
 
+[*.modulemap]
+indent_size = 4
+indent_style = space
+
+[*.nix]
+indent_size = 2
+indent_style = space
+
 [*.p4]
 indent_size = 2
+indent_style = space
+
+[*.proto]
+indent_size = 2
+indent_style = space
+
+[*.ps1]
+indent_size = 4
+indent_style = space
+
+[*.psy]
+indent_size = 2
+indent_style = space
+
+[*.qml]
+indent_size = 4
 indent_style = space
 
 [*.rego]
 indent_size = 4
 indent_style = tab
 
+[{*.repl,*.resc}]
+indent_size = 4
+indent_style = space
+
 [*.rs]
 indent_size = 4
+indent_style = space
+
+[*.s]
+indent_size = 4
+indent_style = space
+
+[{*.sbt,*.scala}]
+indent_size = 2
 indent_style = space
 
 [*.scad]
 indent_size = 4
 indent_style = space
 
-[*.scala]
+[*.sddl]
 indent_size = 2
 indent_style = space
 
@@ -115,15 +203,11 @@ indent_style = tab
 indent_size = 4
 indent_style = space
 
-[*.sql]
-indent_size = 4
-indent_style = space
-
-[*.swift]
+[*.svelte]
 indent_size = 2
 indent_style = space
 
-[*.tofu]
+[*.swift]
 indent_size = 2
 indent_style = space
 
@@ -151,10 +235,22 @@ indent_style = space
 indent_size = 4
 indent_style = tab
 
-[Dockerfie]
+[CMakeLists.txt]
+indent_size = 4
+indent_style = space
+
+[Dockerfile]
+indent_size = 2
+indent_style = space
+
+[{Gemfile,Vagrantfile}]
 indent_size = 2
 indent_style = space
 
 [justfile]
+indent_size = 4
+indent_style = space
+
+[Tiltfile]
 indent_size = 4
 indent_style = space
