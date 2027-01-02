@@ -1369,12 +1369,6 @@ Some experiments go beyond what's practical in production. Take what works for y
 
 ![SimScale screenshot](https://github.com/hongbo-miao/lab/assets/3375461/953ec6ed-201e-4e59-bb43-f77c385d4054)
 
-## embedded systems
-
-### RTI Connext - real-time distributed systems
-
-![RTI Connext screenshot](https://github.com/hongbo-miao/lab/assets/3375461/3022ac89-a5d6-4bf6-a5cc-f6ad14d74f61)
-
 ## networking
 
 ### SDR++ - software-defined radio receiver
