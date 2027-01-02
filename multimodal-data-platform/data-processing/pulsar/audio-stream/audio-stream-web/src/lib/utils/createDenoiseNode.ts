@@ -1,5 +1,5 @@
 // oxlint-disable-next-line import/default -- Vite adds the default export
-import denoiseProcessorUrl from '@/App/worklets/denoiseProcessor?worker&url';
+import denoiseProcessorUrl from '$lib/worklets/denoiseProcessor?worker&url';
 
 export async function loadDenoiseProcessor(audioContext: AudioContext): Promise<void> {
   await audioContext.audioWorklet.addModule(denoiseProcessorUrl);
