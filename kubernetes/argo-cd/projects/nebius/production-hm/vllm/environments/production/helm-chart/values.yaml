@@ -21,7 +21,7 @@ servingEngineSpec:
       repository: harbor.hongbomiao.com/docker-hub-proxy-cache/lmcache/vllm-openai
       # https://hub.docker.com/r/lmcache/vllm-openai/tags
       # renovate: datasource=docker depName=docker.io/lmcache/vllm-openai
-      tag: v0.3.15
+      tag: v0.6.0
       modelURL: Qwen/Qwen3-0.6B
       replicaCount: 3
       requestCPU: 1
@@ -58,7 +58,7 @@ servingEngineSpec:
       repository: harbor.hongbomiao.com/docker-hub-proxy-cache/lmcache/vllm-openai
       # https://hub.docker.com/r/lmcache/vllm-openai/tags
       # renovate: datasource=docker depName=docker.io/lmcache/vllm-openai
-      tag: v0.3.15
+      tag: v0.6.0
       modelURL: s3://production-hm-models/qwen3-0-6b-20260101
       replicaCount: 3
       requestCPU: 1
