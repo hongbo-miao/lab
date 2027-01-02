@@ -30,6 +30,6 @@ func main() {
 	r.POST("/logs", controllers.Logs)
 	err := r.Run(":" + config.Port)
 	if err != nil {
-		log.Error().Err(err).Msg("r.Run")
+		log.Fatal().Err(err).Msg("r.Run")
 	}
 }

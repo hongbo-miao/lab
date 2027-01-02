@@ -55,5 +55,7 @@ func main() {
 	})
 
 	r := routes.SetupRouter(config.AppEnv, valkeyClient, s3Client)
-	_ = http.ListenAndServe(":"+config.Port, r)
+	if err := http.ListenAndServe(":"+config.Port, r); err != nil {
+		log.Fatal().Err(err).Msg("http.ListenAndServe")
+	}
 }
