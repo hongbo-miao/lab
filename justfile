@@ -28,8 +28,26 @@ lint-c-cpp-clang-format:
 lint-c-cpp-clang-format-fix:
     clang-format -i -style=file $(git ls-files '**/*.c' '**/*.cpp' '**/*.cu' '**/*.cuh' '**/*.h' '**/*.hpp' '**/*.ino')
 
+lint-caddy:
+    cd kubernetes/caddy && just lint-caddy
+
+lint-caddy-fix:
+    cd kubernetes/caddy && just lint-caddy-fix
+
 lint-cmake:
     uv run uvtask lint-cmake
+
+lint-csharp-csharpier:
+    cd embedded-system/hardware-in-the-loop/national-instruments/veristand/VeriStandZeroMQBridge && just lint-csharp-csharpier
+
+lint-csharp-csharpier-fix:
+    cd embedded-system/hardware-in-the-loop/national-instruments/veristand/VeriStandZeroMQBridge && just lint-csharp-csharpier-fix
+
+lint-csharp-format:
+    cd embedded-system/hardware-in-the-loop/national-instruments/veristand/VeriStandZeroMQBridge && just lint-csharp-format
+
+lint-csharp-format-fix:
+    cd embedded-system/hardware-in-the-loop/national-instruments/veristand/VeriStandZeroMQBridge && just lint-csharp-format-fix
 
 lint-css:
     pnpm run lint-css
@@ -171,6 +189,12 @@ lint-natural-language:
 
 lint-natural-language-fix:
     pnpm run lint-natural-language-fix
+
+lint-opa:
+    cd api/api-go/graphql-server && just lint-opa
+
+lint-opa-fix:
+    cd api/api-go/graphql-server && just lint-opa-fix
 
 lint-protocol-buffers:
     cd api/api-go/graphql-server && just lint-protocol-buffers
@@ -494,6 +518,15 @@ lint-yaml:
     uv run uvtask lint-yaml
 
 # Static type check
+static-type-check-caddy:
+    cd kubernetes/caddy && just static-type-check-caddy
+
+static-type-check-kotlin:
+    cd mobile/mobile-android && just static-type-check-kotlin
+
+static-type-check-opa:
+    cd api/api-go/graphql-server && just static-type-check-opa
+
 static-type-check-opentofu:
     cd ai-infrastructure/opentofu/environments/production/airbyte && just static-type-check-opentofu
     cd ai-infrastructure/opentofu/environments/production/apicurio-registry && just static-type-check-opentofu
@@ -521,6 +554,9 @@ static-type-check-opentofu:
     cd ai-infrastructure/opentofu/environments/production/trino-gateway && just static-type-check-opentofu
     cd ai-infrastructure/opentofu/environments/production/zitadel && just static-type-check-opentofu
     cd multimodal-data-platform/data-storage/doris/storage-compute-decoupled/opentofu && just static-type-check-opentofu
+
+static-type-check-packer:
+    cd ai-infrastructure/packer/nebius-ubuntu && just static-type-check-packer
 
 static-type-check-python:
     uv run uvtask static-type-check-python --project=aerospace/flightradar24

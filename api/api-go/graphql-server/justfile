@@ -43,10 +43,10 @@ opa-test:
 opa-test-coverage:
     opa test internal/policies/*.rego --coverage --format=json
 
-lint-opa-fmt:
+lint-opa:
     opa fmt -l internal/policies/*.rego
 
-lint-opa-fmt-fix:
+lint-opa-fix:
     opa fmt -w internal/policies/*.rego
 
 static-type-check-opa:
