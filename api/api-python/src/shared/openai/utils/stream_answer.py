@@ -28,7 +28,7 @@ async def stream_answer(
             ),
         ) as response:
             prev_text = ""
-            async for item in response.stream(debounce_by=0.01):
+            async for item in response.stream_output(debounce_by=0.01):
                 current_text = item.answer
                 if not current_text:
                     continue
