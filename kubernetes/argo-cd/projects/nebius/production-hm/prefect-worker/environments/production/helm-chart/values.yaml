@@ -3,6 +3,7 @@
 worker:
   image:
     repository: harbor.hongbomiao.com/docker-hub-proxy-cache/prefecthq/prefect
+    # Must match the default image in the base job template
     prefectTag: 3.6.22-python3.14-kubernetes
   replicaCount: 3
   apiConfig: selfHostedServer
@@ -127,11 +128,8 @@ worker:
                     "type": "null"
                   }
                 ],
-                "default": null,
-                "description": "The image reference of a container image to use for created jobs. If not set, the latest Prefect image will be used.",
-                "examples": [
-                  "docker.io/prefecthq/prefect:3-latest"
-                ],
+                "default": "harbor.hongbomiao.com/docker-hub-proxy-cache/prefecthq/prefect:3.6.22-python3.14-kubernetes",
+                "description": "The image reference of a container image to use for created jobs. If not set, the image of the worker will be used.",
                 "title": "Image"
               },
               "service_account_name": {
