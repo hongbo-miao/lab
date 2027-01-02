@@ -46,17 +46,18 @@ func postUpload(t *testing.T, ctx context.Context, s3Handler http.HandlerFunc) *
 }
 
 func TestUpload(t *testing.T) {
+	var requests []string
 	var uploaded string
 	w := postUpload(t, context.Background(), func(w http.ResponseWriter, req *http.Request) {
-		if req.URL.Path == "/production-hm-uploads/hello.txt" {
-			body, _ := io.ReadAll(req.Body)
-			uploaded = string(body)
-			w.Header().Set("ETag", "test-etag")
-		}
+		requests = append(requests, req.Method+" "+req.URL.Path)
+		body, _ := io.ReadAll(req.Body)
+		uploaded = string(body)
+		w.Header().Set("ETag", "test-etag")
 	})
 
 	assert.Equal(t, http.StatusOK, w.Code)
 	assert.JSONEq(t, `{"bucket": "production-hm-uploads", "key": "hello.txt", "etag": "test-etag", "versionID": ""}`, w.Body.String())
+	assert.Equal(t, []string{"PUT /production-hm-uploads/hello.txt"}, requests)
 	assert.Contains(t, uploaded, "hello")
 }
 
