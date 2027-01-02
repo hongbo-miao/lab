@@ -83,6 +83,12 @@ def evaluate(
     return evaluator.eval(input_dict)
 
 
+def get_best_epoch_index(curve: list[float], task_type: str) -> int:
+    if "classification" in task_type:
+        return int(np.argmax(curve))
+    return int(np.argmin(curve))
+
+
 def main() -> None:
     # Training settings
     args = get_args()
@@ -158,7 +164,6 @@ def main() -> None:
         val_curve = []
         test_curve = []
         train_curve = []
-        max_perf_metric_val = 0.0
 
         for epoch in range(1, config.epochs + 1):
             logger.info(f"=====Epoch {epoch}")
@@ -194,18 +199,13 @@ def main() -> None:
             test_curve.append(test_perf[dataset.eval_metric])
 
             # Save model
-            if val_perf[dataset.eval_metric] > max_perf_metric_val:
+            if get_best_epoch_index(val_curve, dataset.task_type) == epoch - 1:
                 logger.info("Found better model.")
-                max_perf_metric_val = val_perf[dataset.eval_metric]
                 torch.save(model.state_dict(), "model.pt")
                 wb.save("model.pt")
 
-        if "classification" in dataset.task_type:
-            best_val_epoch = np.argmax(np.array(val_curve))
-            best_train = max(train_curve)
-        else:
-            best_val_epoch = np.argmin(np.array(val_curve))
-            best_train = min(train_curve)
+        best_val_epoch = get_best_epoch_index(val_curve, dataset.task_type)
+        best_train = train_curve[get_best_epoch_index(train_curve, dataset.task_type)]
 
         logger.info("Finished training!")
         logger.info(f"Best validation score: {val_curve[best_val_epoch]}")

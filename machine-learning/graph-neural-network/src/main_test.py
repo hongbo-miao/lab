@@ -28,3 +28,16 @@ class TestTrain:
             for before, after in zip(weights, model.parameters(), strict=True)
         )
         assert model(batch).shape == (2, 1)
+
+
+class TestGetBestEpochIndex:
+    @pytest.mark.parametrize(
+        ("task_type", "expected_index"),
+        [("binary classification", 1), ("regression", 2)],
+    )
+    def test_follows_metric_direction(
+        self,
+        task_type: str,
+        expected_index: int,
+    ) -> None:
+        assert main.get_best_epoch_index([0.7, 0.9, 0.5], task_type) == expected_index
