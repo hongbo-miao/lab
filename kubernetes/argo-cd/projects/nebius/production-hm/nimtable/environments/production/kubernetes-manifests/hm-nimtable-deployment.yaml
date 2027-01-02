@@ -26,7 +26,7 @@ spec:
           type: RuntimeDefault
       initContainers:
         - name: render-config
-          image: harbor.hongbomiao.com/docker-hub-proxy-cache/steinbrueckri/envsubst:v2.1.1
+          image: harbor.hongbomiao.com/docker-hub-proxy-cache/steinbrueckri/envsubst:v2.1.14
           securityContext:
             runAsNonRoot: true
             runAsUser: 65534
