@@ -1,0 +1,19 @@
+update-lock-file:
+    uv lock
+
+install-dependencies:
+    uv sync --dev
+
+# Train the model, then film it before and after practice
+dev:
+    uv run poe dev
+
+# Compare all experiments, or only the given ones
+evaluate *experiments:
+    uv run poe evaluate {{ experiments }}
+
+test:
+    uv run poe test
+
+test-coverage:
+    uv run poe test-coverage
