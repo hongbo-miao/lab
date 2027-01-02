@@ -12,6 +12,8 @@ import (
 	"google.golang.org/grpc"
 	"net"
 	"os"
+	"os/signal"
+	"syscall"
 )
 
 type server struct{}
@@ -25,19 +27,7 @@ func (*server) Greet(ctx context.Context, req *v1.GreetRequest) (*v1.GreetRespon
 	return res, nil
 }
 
-func main() {
-	config := utils.GetConfig()
-	utils.InitTracer()
-	log.Info().
-		Str("AppEnv", config.AppEnv).
-		Str("Port", config.Port).
-		Msg("main")
-
-	lis, err := net.Listen("tcp", ":"+config.Port)
-	if err != nil {
-		log.Fatal().Err(err).Msg("net.Listen")
-	}
-
+func newServer() *grpc.Server {
 	logger := zerolog.New(os.Stderr)
 
 	s := grpc.NewServer(
@@ -52,8 +42,27 @@ func main() {
 		),
 	)
 	v1.RegisterGreetServiceServer(s, &server{})
+	return s
+}
 
-	if err := s.Serve(lis); err != nil {
-		log.Fatal().Err(err).Msg("s.Serve")
+func main() {
+	config := utils.GetConfig()
+	shutdownTracer := utils.InitTracer()
+	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
+	defer stop()
+	log.Info().
+		Str("AppEnv", config.AppEnv).
+		Str("Port", config.Port).
+		Msg("main")
+
+	lis, err := net.Listen("tcp", ":"+config.Port)
+	if err != nil {
+		log.Fatal().Err(err).Msg("net.Listen")
+	}
+
+	err = utils.RunServer(ctx, newServer(), lis)
+	shutdownTracer()
+	if err != nil {
+		log.Fatal().Err(err).Msg("utils.RunServer")
 	}
 }
