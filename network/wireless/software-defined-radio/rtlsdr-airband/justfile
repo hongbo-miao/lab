@@ -1,6 +1,3 @@
-set-up:
-    ./scripts/set_up.sh
-
 dev:
     rtl_airband -f -c config/airband.conf
 
@@ -9,3 +6,6 @@ icecast:
     # http://localhost:8000/ksjc-atis.mp3
     # http://localhost:8000/ksjc-ground.mp3
     # http://localhost:8000/ksjc-tower.mp3
+
+set-up:
+    ./scripts/set_up.sh

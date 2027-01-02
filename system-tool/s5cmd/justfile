@@ -3,6 +3,20 @@ AWS_SECRET_ACCESS_KEY := "xxx"
 AWS_REGION := "us-central1"
 S3_ENDPOINT_URL := "https://storage.us-central1.nebius.cloud"
 
+delete:
+    AWS_ACCESS_KEY_ID={{ AWS_ACCESS_KEY_ID }} \
+    AWS_SECRET_ACCESS_KEY={{ AWS_SECRET_ACCESS_KEY }} \
+    AWS_REGION={{ AWS_REGION }} \
+    S3_ENDPOINT_URL={{ S3_ENDPOINT_URL }} \
+    s5cmd rm "s3://production-hm-data-lake/folder/*"
+
+download:
+    AWS_ACCESS_KEY_ID={{ AWS_ACCESS_KEY_ID }} \
+    AWS_SECRET_ACCESS_KEY={{ AWS_SECRET_ACCESS_KEY }} \
+    AWS_REGION={{ AWS_REGION }} \
+    S3_ENDPOINT_URL={{ S3_ENDPOINT_URL }} \
+    s5cmd cp --show-progress "s3://production-hm-data-lake/folder/**" /tmp/folder/
+
 list:
     AWS_ACCESS_KEY_ID={{ AWS_ACCESS_KEY_ID }} \
     AWS_SECRET_ACCESS_KEY={{ AWS_SECRET_ACCESS_KEY }} \
@@ -16,17 +30,3 @@ upload:
     AWS_REGION={{ AWS_REGION }} \
     S3_ENDPOINT_URL={{ S3_ENDPOINT_URL }} \
     s5cmd cp --show-progress /tmp/folder/ s3://production-hm-data-lake/folder/
-
-download:
-    AWS_ACCESS_KEY_ID={{ AWS_ACCESS_KEY_ID }} \
-    AWS_SECRET_ACCESS_KEY={{ AWS_SECRET_ACCESS_KEY }} \
-    AWS_REGION={{ AWS_REGION }} \
-    S3_ENDPOINT_URL={{ S3_ENDPOINT_URL }} \
-    s5cmd cp --show-progress "s3://production-hm-data-lake/folder/**" /tmp/folder/
-
-delete:
-    AWS_ACCESS_KEY_ID={{ AWS_ACCESS_KEY_ID }} \
-    AWS_SECRET_ACCESS_KEY={{ AWS_SECRET_ACCESS_KEY }} \
-    AWS_REGION={{ AWS_REGION }} \
-    S3_ENDPOINT_URL={{ S3_ENDPOINT_URL }} \
-    s5cmd rm "s3://production-hm-data-lake/folder/*"

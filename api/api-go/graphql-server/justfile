@@ -1,6 +1,3 @@
-run:
-    go run main.go
-
 go-mod-initialize:
     go mod init github.com/hongbo-miao/lab/api/api-go/graphql-server
 
@@ -13,41 +10,44 @@ go-test:
 go-test-coverage:
     go test ./... -race -coverprofile=coverage.txt -covermode=atomic
 
-lint-go-fmt:
-    gofmt -l .
-
-lint-go-fmt-fix:
-    gofmt -w .
-
 lint-go:
     golangci-lint run ./...
 
 lint-go-fix:
     golangci-lint run ./... --fix
 
+lint-go-fmt:
+    gofmt -l .
+
+lint-go-fmt-fix:
+    gofmt -w .
+
+run:
+    go run main.go
+
 # GraphQL
 graphql-generate:
     go tool gqlgen generate
 
 # Protocol Buffers
-proto-generate:
-    protoc proto/greet/v1/greet.proto --go_out=plugins=grpc:.
-
 lint-protocol-buffers:
     buf lint
 
+proto-generate:
+    protoc proto/greet/v1/greet.proto --go_out=plugins=grpc:.
+
 # OPA
-opa-test:
-    opa test internal/policies/*.rego --verbose
-
-opa-test-coverage:
-    opa test internal/policies/*.rego --coverage --format=json
-
 lint-opa-fmt:
     opa fmt -l internal/policies/*.rego
 
 lint-opa-fmt-fix:
     opa fmt -w internal/policies/*.rego
+
+opa-test:
+    opa test internal/policies/*.rego --verbose
+
+opa-test-coverage:
+    opa test internal/policies/*.rego --coverage --format=json
 
 static-type-check-opa:
     opa check internal/policies/*.rego

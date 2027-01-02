@@ -1,11 +1,11 @@
-update-lock-file:
-    uv lock
-
-install-dependencies:
-    uv sync --dev
+curl-download-dog:
+    curl --silent --fail --show-error --location --output data/dog.jpg https://i.ibb.co/bLvrvRV/shiba-inu-dog.jpg
 
 dev:
     uv run uvtask dev
+
+install-dependencies:
+    uv sync --dev
 
 test:
     uv run uvtask test
@@ -13,5 +13,5 @@ test:
 test-coverage:
     uv run uvtask test-coverage
 
-curl-download-dog:
-    curl --silent --fail --show-error --location --output data/dog.jpg https://i.ibb.co/bLvrvRV/shiba-inu-dog.jpg
+update-lock-file:
+    uv lock

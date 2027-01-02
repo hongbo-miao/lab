@@ -1,17 +1,17 @@
 gcc:
     gcc -o main src/main.c
 
-run:
-    ./main
-
 hexedit:
     hexedit main
 
-xxd:
-    xxd main
+objdump:
+    objdump --disassemble -Mintel main
+
+run:
+    ./main
 
 strings:
     strings main
 
-objdump:
-    objdump --disassemble -Mintel main
+xxd:
+    xxd main

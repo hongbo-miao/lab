@@ -1,17 +1,5 @@
-update-lock-file:
-    uv lock
-
-install-dependencies:
-    uv sync --dev
-
 dev:
     uv run uvtask dev
-
-test:
-    uv run uvtask test
-
-test-coverage:
-    uv run uvtask test-coverage
 
 # Print a new experiment id (UUIDv7) for a new experiments/*.yaml
 experiment-new:
@@ -20,3 +8,15 @@ experiment-new:
 # Write an experiments/*.yaml file to the cluster's metadata database, replacing the stored one
 experiment-upsert file:
     kubectl --namespace=dagster exec --stdin deployment/dagster-dagster-user-deployments-store-build -- python src/seed_experiments.py --overwrite < {{ file }}
+
+install-dependencies:
+    uv sync --dev
+
+test:
+    uv run uvtask test
+
+test-coverage:
+    uv run uvtask test-coverage
+
+update-lock-file:
+    uv lock

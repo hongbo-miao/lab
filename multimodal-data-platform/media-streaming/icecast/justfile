@@ -1,11 +1,3 @@
-run:
-    docker run \
-        --rm \
-        --name=icecast2 \
-        --publish=0.0.0.0:52231:8000 \
-        --volume="$(pwd)/icecast.xml:/etc/icecast2/icecast.xml" \
-        docker.io/pltnk/icecast2:latest
-
 publish:
     ffmpeg \
         -re \
@@ -16,6 +8,14 @@ publish:
         -content_type audio/webm \
         -f webm \
         icecast://source:passw0rd1@localhost:52231/audio-1
+
+run:
+    docker run \
+        --rm \
+        --name=icecast2 \
+        --publish=0.0.0.0:52231:8000 \
+        --volume="$(pwd)/icecast.xml:/etc/icecast2/icecast.xml" \
+        docker.io/pltnk/icecast2:latest
 
 subscribe:
     ffplay http://localhost:52231/audio-1

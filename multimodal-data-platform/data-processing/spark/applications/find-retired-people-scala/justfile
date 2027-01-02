@@ -1,38 +1,11 @@
-sbt-reload:
-    sbt reload
+java-current-version:
+    java -version
 
-sbt-clean:
-    sbt clean
+java-list-versions:
+    /usr/libexec/java_home -V
 
-sbt-compile:
-    sbt compile
-
-sbt-package:
-    sbt package
-
-sbt-assembly:
-    sbt assembly
-
-sbt-clean-compile-package:
-    sbt "clean; package"
-
-sbt-clean-compile-assembly:
-    sbt "clean; assembly"
-
-sbt-test:
-    sbt test
-
-sbt-run:
-    sbt run
-
-sbt-plugins:
-    sbt plugins
-
-lint-scala-scalafmt:
-    sbt scalafmtCheckAll
-
-lint-scala-scalafmt-fix:
-    sbt scalafmtAll
+java-set-version:
+    export JAVA_HOME=`/usr/libexec/java_home -v 17.0.6`
 
 lint-scala-scalafix:
     sbt 'scalafixAll --check'
@@ -40,14 +13,41 @@ lint-scala-scalafix:
 lint-scala-scalafix-fix:
     sbt scalafixAll
 
-java-list-versions:
-    /usr/libexec/java_home -V
+lint-scala-scalafmt:
+    sbt scalafmtCheckAll
 
-java-current-version:
-    java -version
+lint-scala-scalafmt-fix:
+    sbt scalafmtAll
 
-java-set-version:
-    export JAVA_HOME=`/usr/libexec/java_home -v 17.0.6`
+sbt-assembly:
+    sbt assembly
+
+sbt-clean:
+    sbt clean
+
+sbt-clean-compile-assembly:
+    sbt "clean; assembly"
+
+sbt-clean-compile-package:
+    sbt "clean; package"
+
+sbt-compile:
+    sbt compile
+
+sbt-package:
+    sbt package
+
+sbt-plugins:
+    sbt plugins
+
+sbt-reload:
+    sbt reload
+
+sbt-run:
+    sbt run
+
+sbt-test:
+    sbt test
 
 # 1 - Local mode
 spark-submit-to-local:
@@ -66,6 +66,9 @@ docker-push:
 kubectl-cluster-info:
     kubectl cluster-info
 
+kubectl-delete-spark-applications-in-kubernetes-cluster:
+    kubectl delete pods --namespace=hm-spark --selector=spark-app-name=find-retired-people-scala
+
 spark-submit-to-kubernetes-cluster:
     spark-submit \
         --master=k8s://https://127.0.0.1:6443 \
@@ -76,6 +79,3 @@ spark-submit-to-kubernetes-cluster:
         --conf=spark.kubernetes.container.image=ghcr.io/hongbo-miao/spark-find-retired-people-scala:latest \
         --conf=spark.kubernetes.container.image.pullPolicy=Always \
         local:///opt/spark/work-dir/FindRetiredPeople-assembly-1.0.jar
-
-kubectl-delete-spark-applications-in-kubernetes-cluster:
-    kubectl delete pods --namespace=hm-spark --selector=spark-app-name=find-retired-people-scala

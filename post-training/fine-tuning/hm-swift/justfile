@@ -1,9 +1,3 @@
-update-lock-file:
-    uv lock
-
-install-dependencies:
-    uv sync --dev
-
 dev:
     uv run swift sft \
         --model=Qwen/Qwen3-4B-Instruct-2507 \
@@ -11,8 +5,14 @@ dev:
         --train_type=lora \
         --output_dir=output
 
+install-dependencies:
+    uv sync --dev
+
 test:
     uv run uvtask test
 
 test-coverage:
     uv run uvtask test-coverage
+
+update-lock-file:
+    uv lock

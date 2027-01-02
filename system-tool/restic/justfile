@@ -1,17 +1,17 @@
-restic-install-on-macos:
-    brew install restic
-
 restic-install-on-linux:
     sudo apt-get install --yes restic
 
-# Local
-restic-initialize:
-    RESTIC_PASSWORD=passw0rd \
-    restic init --repo=/tmp/restic-backup
+restic-install-on-macos:
+    brew install restic
 
+# Local
 restic-backup:
     RESTIC_PASSWORD=passw0rd \
     restic backup --repo=/tmp/restic-backup ../hm-alpine
+
+restic-initialize:
+    RESTIC_PASSWORD=passw0rd \
+    restic init --repo=/tmp/restic-backup
 
 restic-list-snapshots:
     RESTIC_PASSWORD=passw0rd \
@@ -22,13 +22,13 @@ restic-restore:
     restic restore --repo=/tmp/restic-backup --target=/tmp/restic-restore xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 
 # SFTP
-restic-init-sftp:
-    RESTIC_PASSWORD=passw0rd \
-    restic --repo=sftp:parallels@10.211.55.4:/tmp/restic-backup init
-
 restic-backup-sftp:
     RESTIC_PASSWORD=passw0rd \
     restic backup --repo=sftp:parallels@10.211.55.4:/tmp/restic-backup ../hm-alpine
+
+restic-init-sftp:
+    RESTIC_PASSWORD=passw0rd \
+    restic --repo=sftp:parallels@10.211.55.4:/tmp/restic-backup init
 
 restic-list-snapshots-sftp:
     RESTIC_PASSWORD=passw0rd \

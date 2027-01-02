@@ -16,12 +16,6 @@ commit:
     git commit --message="xxx"
 
 # Branch
-branch-show-head:
-    cat .git/HEAD
-
-branch-switch:
-    git switch branch-name
-
 branch-create-and-switch:
     git switch --create=branch-name
 
@@ -34,25 +28,31 @@ branch-list-local:
 branch-list-remote:
     git branch --remotes
 
+branch-show-head:
+    cat .git/HEAD
+
+branch-switch:
+    git switch branch-name
+
 # Reset and switch
 reset-and-switch-to-main:
     git reset --hard
     git switch main
 
 # Stash and switch
-stash-and-to-main:
-    git stash
-    git switch main
-    git stash pop
-
 fetch-branches:
     git fetch --all
+
+log:
+    git log
 
 rebase:
     git pull --rebase
 
-log:
-    git log
+stash-and-to-main:
+    git stash
+    git switch main
+    git stash pop
 
 status:
     git status
@@ -83,15 +83,21 @@ rewrite-git-history-to-move-files-to-git-lfs:
 submodule-add:
     git submodule add https://github.com/hongbo-miao/lab.git
 
-submodule-remove:
-    git rm hongbomiao.com
-
 submodule-move:
     git mv hongbomiao.com submodules/hongbomiao.com
+
+submodule-remove:
+    git rm hongbomiao.com
 
 # Git LFS
 lfs-install:
     git lfs install
+
+lfs-list:
+    git lfs ls-files
+
+lfs-status:
+    git lfs status
 
 lfs-track:
     git lfs track "*.mp4"
@@ -99,15 +105,9 @@ lfs-track:
 lfs-untrack:
     git lfs untrack "*.mp4"
 
-lfs-status:
-    git lfs status
-
-lfs-list:
-    git lfs ls-files
-
 # Gitleaks
-gitleaks-install:
-    brew install gitleaks
-
 gitleaks-detect:
     gitleaks detect --source=. --verbose
+
+gitleaks-install:
+    brew install gitleaks

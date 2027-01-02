@@ -1,8 +1,8 @@
-traefik:
-    traefik --configfile=traefik.yaml
-
 docker-build:
     docker build --file=Dockerfile --tag=ghcr.io/hongbo-miao/traefik:latest .
 
 docker-push:
     docker push ghcr.io/hongbo-miao/traefik:latest
+
+traefik:
+    traefik --configfile=traefik.yaml

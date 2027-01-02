@@ -1,9 +1,9 @@
-dev: build
-    build/instrument-cluster
-
 build:
     cmake -S . -B build
     cmake --build build
 
 clean:
     rm -rf build
+
+dev: build
+    build/instrument-cluster

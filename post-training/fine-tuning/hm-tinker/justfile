@@ -1,15 +1,15 @@
-update-lock-file:
-    uv lock
-
-install-dependencies:
-    uv sync --dev
-
 dev:
     TINKER_API_KEY=xxx \
     uv run uvtask dev
+
+install-dependencies:
+    uv sync --dev
 
 test:
     uv run uvtask test
 
 test-coverage:
     uv run uvtask test-coverage
+
+update-lock-file:
+    uv lock

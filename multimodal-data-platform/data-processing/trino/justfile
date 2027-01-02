@@ -2,12 +2,6 @@ trino-catalog-check:
     cat /etc/trino/catalog/delta.properties
     cat /etc/trino/catalog/postgresql.properties
 
-trino-docker-run:
-    docker run --publish=0.0.0.0:44116:8080 --name=hm-trino trinodb/trino
-
-trino-docker-remove:
-    docker rm hm-trino
-
 trino-docker-exec-trino:
     docker exec --interactive --tty hm-trino \
         trino
@@ -17,11 +11,6 @@ trino-docker-exec-trino-catalog-schema:
         trino \
             --catalog=tpch \
             --schema=sf1
-
-trino-docker-exec-trino-select:
-    docker exec --interactive --tty hm-trino \
-        trino \
-            --execute='select nationkey, name, regionkey from tpch.sf1.nation limit 5'
 
 trino-docker-exec-trino-catalog-schema-select:
     docker exec --interactive --tty hm-trino \
@@ -33,3 +22,14 @@ trino-docker-exec-trino-catalog-schema-select:
 trino-docker-exec-trino-debug:
     docker exec --interactive --tty hm-trino \
         trino --debug
+
+trino-docker-exec-trino-select:
+    docker exec --interactive --tty hm-trino \
+        trino \
+            --execute='select nationkey, name, regionkey from tpch.sf1.nation limit 5'
+
+trino-docker-remove:
+    docker rm hm-trino
+
+trino-docker-run:
+    docker run --publish=0.0.0.0:44116:8080 --name=hm-trino trinodb/trino

@@ -1,23 +1,11 @@
-install-toolchain:
-    rustup install
-
-update:
-    cargo update
+build:
+    cargo build --locked --release
 
 check:
     cargo check
 
-build:
-    cargo build --locked --release
-
-set-up:
-    brew install renode/tap/renode
-
-simulate: build
-    renode renode/run-firmware.resc
-
-simulate-headless: build
-    renode --console --disable-xwt -e "include @renode/run-firmware-headless.resc" -e "emulation RunFor \"00:00:05\"" -e "quit"
+install-toolchain:
+    rustup install
 
 lint-rust-clippy:
     cargo clippy
@@ -30,3 +18,15 @@ lint-rust-rustfmt:
 
 lint-rust-rustfmt-fix:
     cargo fmt --all
+
+set-up:
+    brew install renode/tap/renode
+
+simulate: build
+    renode renode/run-firmware.resc
+
+simulate-headless: build
+    renode --console --disable-xwt -e "include @renode/run-firmware-headless.resc" -e "emulation RunFor \"00:00:05\"" -e "quit"
+
+update:
+    cargo update

@@ -1,25 +1,3 @@
-kind-up:
-    kind create cluster --config=kubernetes/kind/kind-cluster.yaml
-
-kind-down:
-    kind delete cluster --name=flink-postgres-to-paimon
-
-tilt-up:
-    kubectl config use-context kind-flink-postgres-to-paimon
-    tilt up
-
-flink-jobmanager-logs:
-    kubectl --context=kind-flink-postgres-to-paimon --namespace=postgres-to-paimon logs --follow deploy/flink-jobmanager
-
-flink-taskmanager-logs:
-    kubectl --context=kind-flink-postgres-to-paimon --namespace=postgres-to-paimon logs --follow deploy/flink-taskmanager
-
-flink-jobs:
-    curl --silent http://127.0.0.1:8082/jobs/overview | jq
-
-psql:
-    kubectl --context=kind-flink-postgres-to-paimon --namespace=postgres-to-paimon exec --stdin --tty deploy/postgres -- psql --username=postgres_admin --dbname=customer_db
-
 _psql-command command:
     kubectl --context=kind-flink-postgres-to-paimon --namespace=postgres-to-paimon exec deploy/postgres -- psql --username=postgres_admin --dbname=customer_db --command="{{ command }}"
 
@@ -30,14 +8,23 @@ add-column:
 drop-column:
     just _psql-command "alter table public.customers drop column phone;"
 
-rename-column:
-    just _psql-command "alter table public.customers rename column phone to phone_number;"
+flink-jobmanager-logs:
+    kubectl --context=kind-flink-postgres-to-paimon --namespace=postgres-to-paimon logs --follow deploy/flink-jobmanager
 
-postgres-columns:
-    just _psql-command "select table_name, column_name, data_type from information_schema.columns where table_schema = 'public' order by table_name, ordinal_position;"
+flink-jobs:
+    curl --silent http://127.0.0.1:8082/jobs/overview | jq
 
-replication-slots:
-    just _psql-command "select slot_name, plugin, active, confirmed_flush_lsn from pg_replication_slots;"
+flink-taskmanager-logs:
+    kubectl --context=kind-flink-postgres-to-paimon --namespace=postgres-to-paimon logs --follow deploy/flink-taskmanager
+
+integration-test:
+    docker compose --file=flink/docker-compose.integration-test.yaml up --build --exit-code-from=integration-test
+
+kind-down:
+    kind delete cluster --name=flink-postgres-to-paimon
+
+kind-up:
+    kind create cluster --config=kubernetes/kind/kind-cluster.yaml
 
 # The Paimon pipeline connector already registers Paimon's Flink catalog factory, so it is
 # handed to the SQL client with --jar instead of putting a second Paimon bundle on the cluster
@@ -46,11 +33,24 @@ paimon-count:
     kubectl --context=kind-flink-postgres-to-paimon --namespace=postgres-to-paimon cp queries/count-rows.sql $(kubectl --context=kind-flink-postgres-to-paimon --namespace=postgres-to-paimon get pods --selector=component=jobmanager --output=jsonpath='{.items[0].metadata.name}'):/tmp/count-rows.sql
     kubectl --context=kind-flink-postgres-to-paimon --namespace=postgres-to-paimon exec deploy/flink-jobmanager -- sh -c '/opt/flink/bin/sql-client.sh --jar /opt/flink/flink-cdc/lib/flink-cdc-pipeline-connector-paimon-*.jar --jar /opt/flink/flink-cdc/lib/paimon-s3-*.jar --file /tmp/count-rows.sql'
 
-postgres-count:
-    just _psql-command "select 'customers' as table_name, count(*) from public.customers union all select 'orders', count(*) from public.orders;"
-
 paimon-schemas:
     kubectl --context=kind-flink-postgres-to-paimon --namespace=postgres-to-paimon exec deploy/rustfs -- sh -c 'find /data/paimon-warehouse -path "*schema*" -type f | sort'
 
-integration-test:
-    docker compose --file=flink/docker-compose.integration-test.yaml up --build --exit-code-from=integration-test
+postgres-columns:
+    just _psql-command "select table_name, column_name, data_type from information_schema.columns where table_schema = 'public' order by table_name, ordinal_position;"
+
+postgres-count:
+    just _psql-command "select 'customers' as table_name, count(*) from public.customers union all select 'orders', count(*) from public.orders;"
+
+psql:
+    kubectl --context=kind-flink-postgres-to-paimon --namespace=postgres-to-paimon exec --stdin --tty deploy/postgres -- psql --username=postgres_admin --dbname=customer_db
+
+rename-column:
+    just _psql-command "alter table public.customers rename column phone to phone_number;"
+
+replication-slots:
+    just _psql-command "select slot_name, plugin, active, confirmed_flush_lsn from pg_replication_slots;"
+
+tilt-up:
+    kubectl config use-context kind-flink-postgres-to-paimon
+    tilt up

@@ -1,14 +1,5 @@
 set shell := ["bash", "-uc"]
 
-set-up:
-    pixi install --locked
-    [ -d build/redsea ] || git clone https://github.com/windytan/redsea.git build/redsea
-    cd build/redsea && { [ -d build ] || pixi run meson setup build; }
-    cd build/redsea && pixi run meson compile -C build
-
-update-lock-file:
-    pixi lock
-
 build:
     mkdir -p build
     pixi run c++ -std=c++23 -O2 -Wall -Wextra \
@@ -22,3 +13,12 @@ dev: build
     pixi run ./build/liquid-dsp-receiver \
         3> >(./build/redsea/build/redsea -u -r 240000 | pixi run jq --unbuffered -rnf format-rds.jq 1>&2) \
         | pixi run play -q -t raw -r 48000 -e signed -b 16 -c 1 -
+
+set-up:
+    pixi install --locked
+    [ -d build/redsea ] || git clone https://github.com/windytan/redsea.git build/redsea
+    cd build/redsea && { [ -d build ] || pixi run meson setup build; }
+    cd build/redsea && pixi run meson compile -C build
+
+update-lock-file:
+    pixi lock

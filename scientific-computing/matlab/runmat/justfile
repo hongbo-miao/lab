@@ -1,8 +1,8 @@
-dev:
-    runmat script.m
-
 benchmark:
     runmat benchmark script.m --iterations 3 --jit
+
+dev:
+    runmat script.m
 
 show-acceleration-info:
     runmat accel-info

@@ -1,25 +1,25 @@
-update-lock-file:
-    uv lock
-
-install-dependencies:
-    uv sync --dev
-
 build-notes-server:
     cd ../../model-context-protocol && cargo build --release
-
-start-models:
-    llama-server --models-preset models.ini --host 127.0.0.1 --port 8080
 
 # Score the assistant and compare it with baseline.json, for example: just dev --prompt=rules
 dev *arguments:
     uv run uvtask dev {{ arguments }}
 
-# Read every conversation in the browser
-view:
-    uv run uvtask view
+install-dependencies:
+    uv sync --dev
+
+start-models:
+    llama-server --models-preset models.ini --host 127.0.0.1 --port 8080
 
 test:
     uv run uvtask test
 
 test-coverage:
     uv run uvtask test-coverage
+
+update-lock-file:
+    uv lock
+
+# Read every conversation in the browser
+view:
+    uv run uvtask view

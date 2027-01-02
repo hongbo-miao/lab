@@ -1,19 +1,25 @@
 IOS_SIMULATOR := "platform=iOS Simulator,name=iPhone 18 Pro,OS=27.2"
 
-rbenv-install:
-    rbenv install
-
 bundle-install:
     bundle install
 
-tuist-install:
-    tuist install
-
-tuist-setup-cache:
-    tuist setup cache
-
 generate-xcode-workspace:
     tuist generate --no-open
+
+lint-swift-format:
+    swift format format . --recursive
+
+lint-swift-format-fix:
+    swift format format . --recursive --in-place
+
+lint-swift-lint:
+    swift format lint . --recursive --strict
+
+open-xcode-workspace:
+    open mobile-ios.xcworkspace
+
+rbenv-install:
+    rbenv install
 
 set-up:
     mkdir -p mobile-ios/Resources/Audio
@@ -33,9 +39,6 @@ set-up:
     # https://huggingface.co/FluidInference/speaker-diarization-coreml/tree/main/wespeaker_v2.mlmodelc
     curl --silent --fail --show-error --location https://media.githubusercontent.com/media/hongbo-miao/lab-data/refs/heads/main/mobile-ios/wespeaker_v2.mlmodelc.tar.gz | tar -x -z -C mobile-ios/Resources/Models/
 
-open-xcode-workspace:
-    open mobile-ios.xcworkspace
-
 test:
     xcodebuild test \
         -workspace mobile-ios.xcworkspace \
@@ -46,11 +49,8 @@ test:
 test-coverage:
     bundle exec slather
 
-lint-swift-format:
-    swift format format . --recursive
+tuist-install:
+    tuist install
 
-lint-swift-format-fix:
-    swift format format . --recursive --in-place
-
-lint-swift-lint:
-    swift format lint . --recursive --strict
+tuist-setup-cache:
+    tuist setup cache

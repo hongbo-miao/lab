@@ -1,26 +1,20 @@
-update-lock-file:
-    pnpm install --lockfile-only
-
-install-dependencies:
-    pnpm install
-
-install-playwright-browser:
-    pnpm exec playwright install chromium --with-deps
-
 dev:
     pnpm run dev
 
 dev-grafana:
     pnpm run dev-grafana
 
-test:
-    pnpm run test
-
 end-to-end-test:
     pnpm run end-to-end-test
 
 end-to-end-test-report:
     pnpm run end-to-end-test-report
+
+install-dependencies:
+    pnpm install
+
+install-playwright-browser:
+    pnpm exec playwright install chromium --with-deps
 
 lint-javascript:
     pnpm run lint-javascript
@@ -30,3 +24,9 @@ lint-javascript-fix:
 
 static-type-check-typescript:
     pnpm run static-type-check-typescript
+
+test:
+    pnpm run test
+
+update-lock-file:
+    pnpm install --lockfile-only

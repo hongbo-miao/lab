@@ -1,39 +1,15 @@
-update-lock-file:
-    uv lock
-
-install-dependencies:
-    uv sync --dev
-
-feast-initialize:
-    feast init driver_features
-
 download-driver-stats:
     curl --silent --fail --show-error --location --output driver_features/data/driver_stats.parquet https://media.githubusercontent.com/media/hongbo-miao/lab-data/refs/heads/main/feature-store/driver_stats.parquet
-
-test:
-    uv run uvtask test
-
-test-coverage:
-    uv run uvtask test-coverage
-
-inspect-raw-data:
-    uv run uvtask inspect-raw-data
 
 # Scan python files in the current directory for feature view/entity definitions, registers the objects, and deploys infrastructure.
 feast-apply:
     uv run uvtask feast-apply
 
-# Generate training data
-generate-training-data:
-    uv run uvtask generate-training-data
+feast-initialize:
+    feast init driver_features
 
-# Load features into your online store
-materialize-features:
-    uv run uvtask materialize-features
-
-# Inspect materialized features
-inspect-features:
-    uv run uvtask inspect-features
+feast-ui:
+    uv run uvtask feast-ui
 
 # Fetch feature vectors for inference
 fetch-features:
@@ -43,5 +19,29 @@ fetch-features:
 fetch-features-by-service:
     uv run uvtask fetch-features-by-service
 
-feast-ui:
-    uv run uvtask feast-ui
+# Generate training data
+generate-training-data:
+    uv run uvtask generate-training-data
+
+# Inspect materialized features
+inspect-features:
+    uv run uvtask inspect-features
+
+inspect-raw-data:
+    uv run uvtask inspect-raw-data
+
+install-dependencies:
+    uv sync --dev
+
+# Load features into your online store
+materialize-features:
+    uv run uvtask materialize-features
+
+test:
+    uv run uvtask test
+
+test-coverage:
+    uv run uvtask test-coverage
+
+update-lock-file:
+    uv lock

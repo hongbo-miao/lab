@@ -1,5 +1,8 @@
-update-lock-file:
-    uv lock
+helm-download-values:
+    helm show values apache-airflow/airflow > values.yaml
+
+helm-get-my-values:
+    helm get values airflow --namespace=hm-airflow
 
 install-dependencies:
     uv sync --dev
@@ -10,8 +13,5 @@ test:
 test-coverage:
     uv run uvtask test-coverage
 
-helm-download-values:
-    helm show values apache-airflow/airflow > values.yaml
-
-helm-get-my-values:
-    helm get values airflow --namespace=hm-airflow
+update-lock-file:
+    uv lock

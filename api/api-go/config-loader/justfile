@@ -1,5 +1,5 @@
-run:
-    go run main.go
+generate-cert-and-key:
+    openssl req -x509 -newkey=rsa:4096 -nodes -out=config/server.crt -keyout=config/server.key -days=3650 -subj="/C=US/ST=CA/CN=hongbomiao.com"
 
 go-mod-initialize:
     go mod init github.com/hongbo-miao/lab/api/api-go/config-loader
@@ -13,20 +13,20 @@ go-test:
 go-test-coverage:
     go test ./... -race -coverprofile=coverage.txt -covermode=atomic
 
-lint-go-fmt:
-    gofmt -l .
-
-lint-go-fmt-fix:
-    gofmt -w .
-
 lint-go:
     golangci-lint run ./...
 
 lint-go-fix:
     golangci-lint run ./... --fix
 
-generate-cert-and-key:
-    openssl req -x509 -newkey=rsa:4096 -nodes -out=config/server.crt -keyout=config/server.key -days=3650 -subj="/C=US/ST=CA/CN=hongbomiao.com"
+lint-go-fmt:
+    gofmt -l .
+
+lint-go-fmt-fix:
+    gofmt -w .
+
+run:
+    go run main.go
 
 # Docker
 docker-build:

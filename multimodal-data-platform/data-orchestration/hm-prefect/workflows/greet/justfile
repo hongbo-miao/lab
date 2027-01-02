@@ -1,14 +1,21 @@
 PREFECT_API_AUTH_STRING := "admin:xxx"
 PREFECT_API_URL := "https://prefect.hongbomiao.com/api"
 
-update-lock-file:
-    uv lock
+# just deploy production
+deploy environment:
+    PREFECT_API_AUTH_STRING="{{ PREFECT_API_AUTH_STRING }}" && \
+    PREFECT_API_URL="{{ PREFECT_API_URL }}" && \
+    uv run uvtask deploy --environment={{ environment }}
+
+dev:
+    uv run uvtask dev
 
 install-dependencies:
     uv sync --dev
 
-dev:
-    uv run uvtask dev
+# just run production
+run environment:
+    uv run uvtask run hm-greet/{{ environment }}-hm-greet
 
 test:
     uv run uvtask test
@@ -16,12 +23,5 @@ test:
 test-coverage:
     uv run uvtask test-coverage
 
-# just deploy production
-deploy environment:
-    PREFECT_API_AUTH_STRING="{{ PREFECT_API_AUTH_STRING }}" && \
-    PREFECT_API_URL="{{ PREFECT_API_URL }}" && \
-    uv run uvtask deploy --environment={{ environment }}
-
-# just run production
-run environment:
-    uv run uvtask run hm-greet/{{ environment }}-hm-greet
+update-lock-file:
+    uv lock

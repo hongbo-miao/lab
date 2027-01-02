@@ -3,20 +3,20 @@
 
 gnuradio_python := "/opt/homebrew/opt/gnuradio/libexec/venv/bin/python"
 
-set-up:
-    brew install gnuradio soapysdr soapyrtlsdr rtl-sdr
-
 dev:
     {{ gnuradio_python }} src/main.py
 
-update-lock-file:
-    uv lock
-
 install-dependencies:
     uv sync --dev
+
+set-up:
+    brew install gnuradio rtl-sdr soapyrtlsdr soapysdr
 
 test:
     uv run uvtask test
 
 test-coverage:
     uv run uvtask test-coverage
+
+update-lock-file:
+    uv lock

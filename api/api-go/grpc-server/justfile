@@ -1,6 +1,3 @@
-run:
-    go run main.go
-
 go-mod-initialize:
     go mod init github.com/hongbo-miao/lab/api/api-go/grpc-server
 
@@ -13,24 +10,27 @@ go-test:
 go-test-coverage:
     go test ./... -race -coverprofile=coverage.txt -covermode=atomic
 
-lint-go-fmt:
-    gofmt -l .
-
-lint-go-fmt-fix:
-    gofmt -w .
-
 lint-go:
     golangci-lint run ./...
 
 lint-go-fix:
     golangci-lint run ./... --fix
 
-# Protocol Buffers
-proto-generate:
-    protoc proto/greet/v1/greet.proto --go_out=plugins=grpc:.
+lint-go-fmt:
+    gofmt -l .
 
+lint-go-fmt-fix:
+    gofmt -w .
+
+run:
+    go run main.go
+
+# Protocol Buffers
 lint-protocol-buffers:
     buf lint
+
+proto-generate:
+    protoc proto/greet/v1/greet.proto --go_out=plugins=grpc:.
 
 # Docker
 docker-build:

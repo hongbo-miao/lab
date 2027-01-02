@@ -16,18 +16,14 @@ dev: (run "window")
 # Compare all experiments, or only the given ones
 evaluate *experiments: (run "evaluate" experiments)
 
-# Check the rules around the model, without the model
-test: prepare-mlx
-    cargo test
+lint-rust-clippy: prepare-mlx
+    cargo clippy
 
-[private]
-run mode *arguments: prepare-mlx
-    #!/usr/bin/env bash
-    set -euo pipefail
-    # The first run downloads the model
-    directory="$(uvx --from=huggingface-hub hf download "{{ model_repository }}" --quiet)"
-    # The video encoder warns about settings it changes by itself
-    cargo run --release -- "{{ mode }}" "${directory#path=}" {{ arguments }} 2> >(grep --invert-match '^\[OpenH264\]' >&2)
+lint-rust-rustfmt:
+    cargo fmt --all -- --check
+
+lint-rust-rustfmt-fix:
+    cargo fmt --all
 
 # Put the official ready-built MLX where PMetal's build looks for it, so that Xcode is not needed
 prepare-mlx:
@@ -51,11 +47,15 @@ prepare-mlx:
     # PMetal only uses a folder with this file, so it comes last
     printf '%s' "{{ mlx_build_name }}" > "${directory}/.mlx-version"
 
-lint-rust-clippy: prepare-mlx
-    cargo clippy
+[private]
+run mode *arguments: prepare-mlx
+    #!/usr/bin/env bash
+    set -euo pipefail
+    # The first run downloads the model
+    directory="$(uvx --from=huggingface-hub hf download "{{ model_repository }}" --quiet)"
+    # The video encoder warns about settings it changes by itself
+    cargo run --release -- "{{ mode }}" "${directory#path=}" {{ arguments }} 2> >(grep --invert-match '^\[OpenH264\]' >&2)
 
-lint-rust-rustfmt:
-    cargo fmt --all -- --check
-
-lint-rust-rustfmt-fix:
-    cargo fmt --all
+# Check the rules around the model, without the model
+test: prepare-mlx
+    cargo test

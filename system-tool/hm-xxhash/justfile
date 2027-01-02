@@ -1,11 +1,8 @@
-update-lock-file:
-    uv lock
+dev:
+    uv run uvtask dev
 
 install-dependencies:
     uv sync --dev
-
-dev:
-    uv run uvtask dev
 
 test:
     uv run uvtask test
@@ -13,14 +10,17 @@ test:
 test-coverage:
     uv run uvtask test-coverage
 
+update-lock-file:
+    uv lock
+
 xxhash-install:
     brew install xxhash
+
+xxhash-xxh128:
+    xxh128sum file.txt
 
 xxhash-xxh32:
     xxh32sum file.txt
 
 xxhash-xxh64:
     xxh64sum file.txt
-
-xxhash-xxh128:
-    xxh128sum file.txt

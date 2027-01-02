@@ -1,19 +1,11 @@
-update-lock-file:
-    pnpm install --lockfile-only
-    cd src-tauri && cargo update
-
-install-dependencies:
-    pnpm install
+build:
+    pnpm run tauri build
 
 dev:
     pnpm run tauri dev
 
-build:
-    pnpm run tauri build
-
-test:
-    pnpm run test
-    cd src-tauri && cargo test --all-features
+install-dependencies:
+    pnpm install
 
 lint-javascript:
     pnpm run lint-javascript
@@ -35,3 +27,11 @@ lint-rust-rustfmt-fix:
 
 static-type-check-typescript:
     pnpm run static-type-check-typescript
+
+test:
+    pnpm run test
+    cd src-tauri && cargo test --all-features
+
+update-lock-file:
+    pnpm install --lockfile-only
+    cd src-tauri && cargo update

@@ -1,19 +1,10 @@
 STREAM_NAME := "SENSOR_TELEMETRY_STREAMS"
 
-update-lock-file:
-    uv lock
-
-install-dependencies:
-    uv sync --dev
-
 dev:
     uv run uvtask dev
 
-test:
-    uv run uvtask test
-
-test-coverage:
-    uv run uvtask test-coverage
+install-dependencies:
+    uv sync --dev
 
 stream-create:
     nats stream add --config="src/{{ STREAM_NAME }}.json"
@@ -26,3 +17,12 @@ stream-info:
 
 stream-subscribe:
     nats subscribe --stream="{{ STREAM_NAME }}"
+
+test:
+    uv run uvtask test
+
+test-coverage:
+    uv run uvtask test-coverage
+
+update-lock-file:
+    uv lock

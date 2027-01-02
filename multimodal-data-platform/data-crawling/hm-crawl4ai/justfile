@@ -1,5 +1,5 @@
-update-lock-file:
-    uv lock
+dev:
+    uv run uvtask dev
 
 install-dependencies:
     uv sync --dev
@@ -7,14 +7,14 @@ install-dependencies:
 set-up:
     uv run uvtask set-up
 
-verify:
-    uv run uvtask verify
-
-dev:
-    uv run uvtask dev
-
 test:
     uv run uvtask test
 
 test-coverage:
     uv run uvtask test-coverage
+
+update-lock-file:
+    uv lock
+
+verify:
+    uv run uvtask verify

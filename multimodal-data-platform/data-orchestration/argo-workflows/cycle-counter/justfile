@@ -1,11 +1,5 @@
-update:
-    cargo update
-
 check:
     cargo check
-
-test:
-    cargo test
 
 lint-rust-clippy:
     cargo clippy
@@ -18,3 +12,9 @@ lint-rust-rustfmt:
 
 lint-rust-rustfmt-fix:
     cargo fmt --all
+
+test:
+    cargo test
+
+update:
+    cargo update

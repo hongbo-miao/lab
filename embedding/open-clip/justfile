@@ -1,11 +1,11 @@
-update-lock-file:
-    uv lock
+dev:
+    uv run uvtask dev
+
+download-dataset:
+    curl --silent --fail --show-error --location https://thor.robots.ox.ac.uk/~vgg/data/pets/images.tar.gz | tar --extract --directory=data
 
 install-dependencies:
     uv sync --dev
-
-dev:
-    uv run uvtask dev
 
 test:
     uv run uvtask test
@@ -13,5 +13,5 @@ test:
 test-coverage:
     uv run uvtask test-coverage
 
-download-dataset:
-    curl --silent --fail --show-error --location https://thor.robots.ox.ac.uk/~vgg/data/pets/images.tar.gz | tar --extract --directory=data
+update-lock-file:
+    uv lock

@@ -1,8 +1,8 @@
-kind-up:
-    kind create cluster --config=kubernetes/kind/kind-cluster.yaml
-
 kind-down:
     kind delete cluster --name=real-time-ai-agent
+
+kind-up:
+    kind create cluster --config=kubernetes/kind/kind-cluster.yaml
 
 tilt-up:
     kubectl config use-context kind-real-time-ai-agent

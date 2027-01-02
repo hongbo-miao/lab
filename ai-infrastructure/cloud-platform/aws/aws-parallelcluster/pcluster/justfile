@@ -1,17 +1,25 @@
-update-lock-file:
-    uv lock
-
 install-dependencies:
     uv sync --dev
 
-test:
-    uv run uvtask test
-
-test-coverage:
-    uv run uvtask test-coverage
-
 pcluster-create:
     pcluster create-cluster --cluster-name=hm-hpc-cluster --cluster-configuration=config/hm-hpc-cluster-config.yaml
+
+pcluster-dcv-connect:
+    pcluster dcv-connect --cluster-name=hm-hpc-cluster
+
+pcluster-delete:
+    pcluster delete-cluster --cluster-name=hm-hpc-cluster
+    aws cloudformation list-stacks
+    aws cloudformation delete-stack --stack-name=parallelclusternetworking-pubpriv-xxxxxxxxxxxxxx
+
+pcluster-describe:
+    pcluster describe-cluster --cluster-name=hm-hpc-cluster
+
+pcluster-list:
+    pcluster list-clusters
+
+pcluster-ssh:
+    pcluster ssh --cluster-name=hm-hpc-cluster
 
 pcluster-update:
     pcluster update-cluster --cluster-name=hm-hpc-cluster --cluster-configuration=config/hm-hpc-cluster-config.yaml --dryrun=true
@@ -25,19 +33,11 @@ pcluster-update:
     pcluster update-compute-fleet --cluster-name=hm-hpc-cluster --status=START_REQUESTED
     pcluster describe-compute-fleet --cluster-name=hm-hpc-cluster
 
-pcluster-delete:
-    pcluster delete-cluster --cluster-name=hm-hpc-cluster
-    aws cloudformation list-stacks
-    aws cloudformation delete-stack --stack-name=parallelclusternetworking-pubpriv-xxxxxxxxxxxxxx
+test:
+    uv run uvtask test
 
-pcluster-list:
-    pcluster list-clusters
+test-coverage:
+    uv run uvtask test-coverage
 
-pcluster-describe:
-    pcluster describe-cluster --cluster-name=hm-hpc-cluster
-
-pcluster-ssh:
-    pcluster ssh --cluster-name=hm-hpc-cluster
-
-pcluster-dcv-connect:
-    pcluster dcv-connect --cluster-name=hm-hpc-cluster
+update-lock-file:
+    uv lock

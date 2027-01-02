@@ -1,11 +1,11 @@
-update-lock-file:
-    uv lock
+dev:
+    uv run uvtask dev
+
+generate-proto:
+    uv run uvtask generate-proto
 
 install-dependencies:
     uv sync --dev
-
-dev:
-    uv run uvtask dev
 
 test:
     uv run uvtask test
@@ -13,5 +13,5 @@ test:
 test-coverage:
     uv run uvtask test-coverage
 
-generate-proto:
-    uv run uvtask generate-proto
+update-lock-file:
+    uv lock

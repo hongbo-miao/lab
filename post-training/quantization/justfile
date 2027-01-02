@@ -1,11 +1,11 @@
-update-lock-file:
-    uv lock
+dev:
+    uv run uvtask dev
+
+download-sam-model:
+    wget https://dl.fbaipublicfiles.com/segment_anything/sam_vit_h_4b8939.pth --directory-prefix=data
 
 install-dependencies:
     uv sync --dev
-
-dev:
-    uv run uvtask dev
 
 test:
     uv run uvtask test
@@ -13,5 +13,5 @@ test:
 test-coverage:
     uv run uvtask test-coverage
 
-download-sam-model:
-    wget https://dl.fbaipublicfiles.com/segment_anything/sam_vit_h_4b8939.pth --directory-prefix=data
+update-lock-file:
+    uv lock

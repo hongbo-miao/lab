@@ -1,5 +1,8 @@
-update-lock-file:
-    uv lock
+dbt-run:
+    uv run uvtask dbt-run
+
+dbt-test:
+    uv run uvtask dbt-test
 
 install-dependencies:
     uv sync --dev
@@ -10,8 +13,5 @@ test:
 test-coverage:
     uv run uvtask test-coverage
 
-dbt-run:
-    uv run uvtask dbt-run
-
-dbt-test:
-    uv run uvtask dbt-test
+update-lock-file:
+    uv lock

@@ -1,17 +1,17 @@
-update-lock-file:
-    uv lock
-
-install-dependencies:
-    uv sync --dev
+dashboard:
+    uv run uvtask dashboard
 
 dev:
     uv run uvtask dev
 
-dashboard:
-    uv run uvtask dashboard
+install-dependencies:
+    uv sync --dev
 
 test:
     uv run uvtask test
 
 test-coverage:
     uv run uvtask test-coverage
+
+update-lock-file:
+    uv lock

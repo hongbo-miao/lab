@@ -1,23 +1,5 @@
-update-lock-file:
-    uv lock
-
-install-dependencies:
-    uv sync --dev
-
 dev:
     uv run uvtask dev
-
-test:
-    uv run uvtask test
-
-test-coverage:
-    uv run uvtask test-coverage
-
-docker-compose-up:
-    docker compose --file=docker-compose.development.yaml up --detach
-
-docker-compose-stop:
-    docker compose --file=docker-compose.development.yaml stop
 
 docker-compose-down:
     docker compose --file=docker-compose.development.yaml down --volumes
@@ -25,3 +7,21 @@ docker-compose-down:
 docker-compose-restart:
     docker compose --file=docker-compose.development.yaml down --volumes
     docker compose --file=docker-compose.development.yaml up --detach --build
+
+docker-compose-stop:
+    docker compose --file=docker-compose.development.yaml stop
+
+docker-compose-up:
+    docker compose --file=docker-compose.development.yaml up --detach
+
+install-dependencies:
+    uv sync --dev
+
+test:
+    uv run uvtask test
+
+test-coverage:
+    uv run uvtask test-coverage
+
+update-lock-file:
+    uv lock

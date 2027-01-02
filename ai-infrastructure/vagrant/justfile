@@ -1,28 +1,8 @@
-install:
-    brew install --cask virtualbox
-    brew install --cask vagrant
-    brew install --cask vagrant-manager
+box-add:
+    vagrant box add ubuntu/jammy64
 
-status:
-    vagrant status
-
-ssh:
-    vagrant ssh
-
-initialize:
-    vagrant init ubuntu/jammy64
-
-up:
-    vagrant up
-
-suspend:
-    vagrant suspend
-
-halt:
-    vagrant halt
-
-destroy:
-    vagrant destroy --force
+box-help:
+    vagrant help box
 
 box-list:
     vagrant box list
@@ -30,26 +10,46 @@ box-list:
 box-outdated:
     vagrant box outdated
 
-box-update:
-    vagrant box update
-
-box-add:
-    vagrant box add ubuntu/jammy64
-
 box-remove:
     vagrant box remove ubuntu/jammy64
 
-box-help:
-    vagrant help box
+box-update:
+    vagrant box update
 
-plugin-list:
-    vagrant plugin list
+destroy:
+    vagrant destroy --force
+
+halt:
+    vagrant halt
+
+initialize:
+    vagrant init ubuntu/jammy64
+
+install:
+    brew install --cask virtualbox
+    brew install --cask vagrant
+    brew install --cask vagrant-manager
+
+plugin-help:
+    vagrant help plugin
 
 plugin-install:
     vagrant plugin install vagrant-vbguest
 
+plugin-list:
+    vagrant plugin list
+
 plugin-uninstall:
     vagrant plugin uninstall vagrant-vbguest
 
-plugin-help:
-    vagrant help plugin
+ssh:
+    vagrant ssh
+
+status:
+    vagrant status
+
+suspend:
+    vagrant suspend
+
+up:
+    vagrant up

@@ -1,14 +1,8 @@
-update-lock-file:
-    uv lock
+check-skypilot-disk-usage:
+    kubectl exec --namespace=production-hm-skypilot deploy/skypilot-api-server -- df -h /root/.sky
 
 install-dependencies:
     uv sync --dev
-
-test:
-    uv run uvtask test
-
-test-coverage:
-    uv run uvtask test-coverage
 
 sky-api-sign-in:
     uv run sky api login --endpoint=https://skypilot.hongbomiao.com
@@ -37,5 +31,11 @@ sky-show-gpus-price:
     # Vast
     uv run sky show-gpus --infra=vast --all
 
-check-skypilot-disk-usage:
-    kubectl exec --namespace=production-hm-skypilot deploy/skypilot-api-server -- df -h /root/.sky
+test:
+    uv run uvtask test
+
+test-coverage:
+    uv run uvtask test-coverage
+
+update-lock-file:
+    uv lock

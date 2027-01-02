@@ -1,21 +1,21 @@
-initialize:
-    # vagrant init gusztavvargadr/windows-11
-    vagrant init hbsmith/win11-arm
-
-up:
-    vagrant up --provider=parallels
-
-suspend:
-    vagrant suspend
+destroy:
+    vagrant destroy --force
 
 halt:
     vagrant halt
 
-destroy:
-    vagrant destroy --force
+initialize:
+    # vagrant init gusztavvargadr/windows-11
+    vagrant init hbsmith/win11-arm
 
 ssh:
     vagrant ssh
 
 status:
     vagrant status
+
+suspend:
+    vagrant suspend
+
+up:
+    vagrant up --provider=parallels

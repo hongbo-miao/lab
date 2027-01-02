@@ -1,17 +1,17 @@
-update-lock-file:
-    uv lock
-
-install-dependencies:
-    uv sync --dev
-
 dev:
     uv run uvtask dev
 
-validate-action-predictions:
-    uv run uvtask validate-action-predictions
+install-dependencies:
+    uv sync --dev
 
 test:
     uv run uvtask test
 
 test-coverage:
     uv run uvtask test-coverage
+
+update-lock-file:
+    uv lock
+
+validate-action-predictions:
+    uv run uvtask validate-action-predictions

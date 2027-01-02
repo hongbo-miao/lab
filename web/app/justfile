@@ -1,14 +1,14 @@
-update-lock-file:
-    pnpm install --lockfile-only
-
-install-dependencies:
-    pnpm install
-
 dev:
     pnpm run dev
 
-test:
-    pnpm run test
+docker-build:
+    docker build --tag=ghcr.io/hongbo-miao/web:latest .
+
+docker-push:
+    docker push ghcr.io/hongbo-miao/web:latest
+
+install-dependencies:
+    pnpm install
 
 lint-javascript:
     pnpm run lint-javascript
@@ -19,8 +19,8 @@ lint-javascript-fix:
 static-type-check-typescript:
     pnpm run static-type-check-typescript
 
-docker-build:
-    docker build --tag=ghcr.io/hongbo-miao/web:latest .
+test:
+    pnpm run test
 
-docker-push:
-    docker push ghcr.io/hongbo-miao/web:latest
+update-lock-file:
+    pnpm install --lockfile-only

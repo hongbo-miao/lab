@@ -1,11 +1,3 @@
-ros-run-cpp-talker-listener:
-    ros2 run demo_nodes_cpp talker
-    ros2 run demo_nodes_cpp listener
-
-ros-run-python-talker-listener:
-    ros2 run demo_nodes_py talker
-    ros2 run demo_nodes_py listener
-
 colcon-build:
     colcon build
 
@@ -17,25 +9,6 @@ colcon-build-package:
 colcon-build-package-python-debug:
     colcon build --packages-select=warehouse_robot --symlink-install
 
-ros2-run:
-    ros2 run warehouse_robot warehouse_simulator_node
-    ros2 run localization localization_node --ros-args --param start_x:=4.5 --param start_y:=1.5 --param start_yaw:=2.84
-    ros2 run collision_monitor collision_monitor_node
-    ros2 run warehouse_robot delivery_node
-
-ros2-run-remap:
-    ros2 run xxx_package xxx_node --ros-args --remap __node:=new_node
-    ros2 run xxx_package xxx_node --ros-args --remap xxx_topic:=new_topic
-    ros2 run xxx_package xxx_node --ros-args --remap xxx_service:=new_service
-    ros2 run xxx_package xxx_node --ros-args --param xxx_param:=42
-
-ros2-launch:
-    bash scripts/launch_warehouse_robot.sh
-
-launch-test:
-    launch_test src/warehouse_robot/test/collision_monitor_node_test.py
-    launch_test src/warehouse_robot/test/localization_node_test.py
-
 colcon-test:
     colcon test --return-code-on-test-failure
 
@@ -45,64 +18,9 @@ colcon-test-package:
     # Log: physical-ai/robotics/robot-operating-system/log/latest_test/warehouse_robot/stdout_stderr.log
     colcon test --packages-select=warehouse_robot --return-code-on-test-failure
 
-ros2-service-list:
-    ros2 service list
-
-ros2-service-type:
-    ros2 service type /collision_monitor_node/get_parameters
-
-ros2-service-call:
-    ros2 service call /collision_monitor_node/get_parameters rcl_interfaces/srv/GetParameters "{names: ['stop_distance_m']}"
-
-ros2-node-list:
-    ros2 node list
-
-ros2-node-info:
-    ros2 node info /collision_monitor_node
-
-ros2-topic-list:
-    ros2 topic list
-
-ros2-topic-echo:
-    ros2 topic echo /cmd_vel
-
-ros2-topic-info:
-    ros2 topic info /cmd_vel
-
-ros2-topic-health:
-    ros2 topic hz /cmd_vel
-
-ros2-topic-publish:
-    ros2 topic pub -r 10 /cmd_vel_raw geometry_msgs/msg/Twist "{linear: {x: 1.0, y: 0.0, z: 0.0}, angular: {x: 0.0,y: 0.0,z: 0.0}}"
-
-ros2-bag-record:
-    ros2 bag record /cmd_vel --output my_bag
-    ros2 bag record /cmd_vel /odom /scan --output my_bag
-    ros2 bag record --all --output my_bag
-
-ros2-bag-info:
-    ros2 bag info my_bag
-
-ros2-bag-play:
-    ros2 bag play my_bag
-
-ros2-interface-list:
-    ros2 interface list
-
-ros2-interface-package-list:
-    ros2 interface package sensor_msgs
-
-ros2-interface-show:
-    ros2 interface show geometry_msgs/msg/Twist
-
-ros2-pkg-list:
-    ros2 pkg list
-
-ros2-param-list:
-    ros2 param list
-
-ros2-param-get:
-    ros2 param get /collision_monitor_node stop_distance_m
+launch-test:
+    launch_test src/warehouse_robot/test/collision_monitor_node_test.py
+    launch_test src/warehouse_robot/test/localization_node_test.py
 
 lint-rust-clippy:
     cd src/collision_monitor && cargo clippy
@@ -119,3 +37,85 @@ lint-rust-rustfmt:
 lint-rust-rustfmt-fix:
     cd src/collision_monitor && cargo fmt --all
     cd src/localization && cargo fmt --all
+
+ros-run-cpp-talker-listener:
+    ros2 run demo_nodes_cpp talker
+    ros2 run demo_nodes_cpp listener
+
+ros-run-python-talker-listener:
+    ros2 run demo_nodes_py talker
+    ros2 run demo_nodes_py listener
+
+ros2-bag-info:
+    ros2 bag info my_bag
+
+ros2-bag-play:
+    ros2 bag play my_bag
+
+ros2-bag-record:
+    ros2 bag record /cmd_vel --output my_bag
+    ros2 bag record /cmd_vel /odom /scan --output my_bag
+    ros2 bag record --all --output my_bag
+
+ros2-interface-list:
+    ros2 interface list
+
+ros2-interface-package-list:
+    ros2 interface package sensor_msgs
+
+ros2-interface-show:
+    ros2 interface show geometry_msgs/msg/Twist
+
+ros2-launch:
+    bash scripts/launch_warehouse_robot.sh
+
+ros2-node-info:
+    ros2 node info /collision_monitor_node
+
+ros2-node-list:
+    ros2 node list
+
+ros2-param-get:
+    ros2 param get /collision_monitor_node stop_distance_m
+
+ros2-param-list:
+    ros2 param list
+
+ros2-pkg-list:
+    ros2 pkg list
+
+ros2-run:
+    ros2 run warehouse_robot warehouse_simulator_node
+    ros2 run localization localization_node --ros-args --param start_x:=4.5 --param start_y:=1.5 --param start_yaw:=2.84
+    ros2 run collision_monitor collision_monitor_node
+    ros2 run warehouse_robot delivery_node
+
+ros2-run-remap:
+    ros2 run xxx_package xxx_node --ros-args --remap __node:=new_node
+    ros2 run xxx_package xxx_node --ros-args --remap xxx_topic:=new_topic
+    ros2 run xxx_package xxx_node --ros-args --remap xxx_service:=new_service
+    ros2 run xxx_package xxx_node --ros-args --param xxx_param:=42
+
+ros2-service-call:
+    ros2 service call /collision_monitor_node/get_parameters rcl_interfaces/srv/GetParameters "{names: ['stop_distance_m']}"
+
+ros2-service-list:
+    ros2 service list
+
+ros2-service-type:
+    ros2 service type /collision_monitor_node/get_parameters
+
+ros2-topic-echo:
+    ros2 topic echo /cmd_vel
+
+ros2-topic-health:
+    ros2 topic hz /cmd_vel
+
+ros2-topic-info:
+    ros2 topic info /cmd_vel
+
+ros2-topic-list:
+    ros2 topic list
+
+ros2-topic-publish:
+    ros2 topic pub -r 10 /cmd_vel_raw geometry_msgs/msg/Twist "{linear: {x: 1.0, y: 0.0, z: 0.0}, angular: {x: 0.0,y: 0.0,z: 0.0}}"

@@ -1,13 +1,13 @@
-seal-secret:
-    cat secrets/hm-mlflow-secret.unsealed.yaml | \
-    kubeseal \
-        --cert=https://sealed-secrets.hongbomiao.com/v1/cert.pem \
-        --format=yaml \
-        > kubernetes-manifests/hm-mlflow-secret.yaml
-
 seal-harbor-secret:
     cat secrets/hm-harbor-secret.unsealed.yaml | \
     kubeseal \
         --cert=https://sealed-secrets.hongbomiao.com/v1/cert.pem \
         --format=yaml \
         > kubernetes-manifests/hm-harbor-secret.yaml
+
+seal-secret:
+    cat secrets/hm-mlflow-secret.unsealed.yaml | \
+    kubeseal \
+        --cert=https://sealed-secrets.hongbomiao.com/v1/cert.pem \
+        --format=yaml \
+        > kubernetes-manifests/hm-mlflow-secret.yaml

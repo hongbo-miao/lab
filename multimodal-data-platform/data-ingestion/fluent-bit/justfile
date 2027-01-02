@@ -1,11 +1,3 @@
-docker-fluent-bit-help:
-    docker run \
-        --rm \
-        --interactive \
-        --tty \
-        cr.fluentbit.io/fluent/fluent-bit:2.0.11 \
-            --help
-
 docker-fluent-bit-dummy:
     docker run \
         --rm \
@@ -13,3 +5,11 @@ docker-fluent-bit-dummy:
             --input=dummy \
             --output=stdout \
             --flush=1
+
+docker-fluent-bit-help:
+    docker run \
+        --rm \
+        --interactive \
+        --tty \
+        cr.fluentbit.io/fluent/fluent-bit:2.0.11 \
+            --help

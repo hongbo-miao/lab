@@ -1,8 +1,8 @@
-update-lock-file:
-    uv lock
+dev:
+    uv run uvtask dev
 
 install-dependencies:
     uv sync --dev
 
-dev:
-    uv run uvtask dev
+update-lock-file:
+    uv lock

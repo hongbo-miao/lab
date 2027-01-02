@@ -1,28 +1,3 @@
-kind-up:
-    kind create cluster --config=kubernetes/kind/kind-cluster.yaml
-
-kind-down:
-    kind delete cluster --name=postgres-to-paimon
-
-tilt-up:
-    kubectl config use-context kind-seatunnel-postgres-to-paimon
-    tilt up
-
-seatunnel-master-logs:
-    kubectl --context=kind-seatunnel-postgres-to-paimon --namespace=postgres-to-paimon logs --follow deploy/seatunnel-master
-
-seatunnel-worker-logs:
-    kubectl --context=kind-seatunnel-postgres-to-paimon --namespace=postgres-to-paimon logs --follow deploy/seatunnel-worker
-
-seatunnel-running-jobs:
-    curl --silent http://127.0.0.1:8080/running-jobs | jq
-
-seatunnel-finished-jobs:
-    curl --silent http://127.0.0.1:8080/finished-jobs | jq
-
-psql:
-    kubectl --context=kind-seatunnel-postgres-to-paimon --namespace=postgres-to-paimon exec --stdin --tty deploy/postgres -- psql --username=postgres_admin --dbname=customer_db
-
 _psql-command command:
     kubectl --context=kind-seatunnel-postgres-to-paimon --namespace=postgres-to-paimon exec deploy/postgres -- psql --username=postgres_admin --dbname=customer_db --command="{{ command }}"
 
@@ -33,8 +8,33 @@ add-column:
 drop-column:
     just _psql-command "alter table public.customers drop column phone;"
 
-postgres-columns:
-    just _psql-command "select table_name, column_name, data_type from information_schema.columns where table_schema = 'public' order by table_name, ordinal_position;"
+kind-down:
+    kind delete cluster --name=postgres-to-paimon
+
+kind-up:
+    kind create cluster --config=kubernetes/kind/kind-cluster.yaml
 
 paimon-schemas:
     kubectl --context=kind-seatunnel-postgres-to-paimon --namespace=postgres-to-paimon exec deploy/rustfs -- sh -c 'find /data/paimon-warehouse -path "*schema*" -type f | sort'
+
+postgres-columns:
+    just _psql-command "select table_name, column_name, data_type from information_schema.columns where table_schema = 'public' order by table_name, ordinal_position;"
+
+psql:
+    kubectl --context=kind-seatunnel-postgres-to-paimon --namespace=postgres-to-paimon exec --stdin --tty deploy/postgres -- psql --username=postgres_admin --dbname=customer_db
+
+seatunnel-finished-jobs:
+    curl --silent http://127.0.0.1:8080/finished-jobs | jq
+
+seatunnel-master-logs:
+    kubectl --context=kind-seatunnel-postgres-to-paimon --namespace=postgres-to-paimon logs --follow deploy/seatunnel-master
+
+seatunnel-running-jobs:
+    curl --silent http://127.0.0.1:8080/running-jobs | jq
+
+seatunnel-worker-logs:
+    kubectl --context=kind-seatunnel-postgres-to-paimon --namespace=postgres-to-paimon logs --follow deploy/seatunnel-worker
+
+tilt-up:
+    kubectl config use-context kind-seatunnel-postgres-to-paimon
+    tilt up

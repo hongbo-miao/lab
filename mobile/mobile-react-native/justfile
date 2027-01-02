@@ -1,9 +1,3 @@
-update-lock-file:
-    pnpm install --lockfile-only
-
-install-dependencies:
-    pnpm install
-
 dev:
     pnpm run dev
 
@@ -16,8 +10,8 @@ dev-ios:
 dev-web:
     pnpm run dev-web
 
-test:
-    pnpm run test
+install-dependencies:
+    pnpm install
 
 lint-javascript:
     pnpm run lint-javascript
@@ -27,3 +21,9 @@ lint-javascript-fix:
 
 static-type-check-typescript:
     pnpm run static-type-check-typescript
+
+test:
+    pnpm run test
+
+update-lock-file:
+    pnpm install --lockfile-only

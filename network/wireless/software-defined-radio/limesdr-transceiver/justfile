@@ -1,9 +1,6 @@
 dev:
     pixi run python src/main.py
 
-update-lock-file:
-    pixi lock
-
 install-dependencies:
     pixi install --locked
 
@@ -12,3 +9,6 @@ test:
 
 test-coverage:
     pixi run test-coverage
+
+update-lock-file:
+    pixi lock

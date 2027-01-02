@@ -1,21 +1,21 @@
-initialize:
-    # vagrant init ubuntu/jammy64
-    vagrant init bento/ubuntu-22.04-arm64
-
-up:
-    vagrant up --provider=parallels
-
-suspend:
-    vagrant suspend
+destroy:
+    vagrant destroy --force
 
 halt:
     vagrant halt
 
-destroy:
-    vagrant destroy --force
+initialize:
+    # vagrant init ubuntu/jammy64
+    vagrant init bento/ubuntu-22.04-arm64
 
 ssh:
     vagrant ssh
 
 status:
     vagrant status
+
+suspend:
+    vagrant suspend
+
+up:
+    vagrant up --provider=parallels

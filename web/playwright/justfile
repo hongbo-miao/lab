@@ -1,26 +1,23 @@
-update-lock-file:
-    pnpm install --lockfile-only
+end-to-end-test-58136:
+    pnpm run end-to-end-test-58136
+
+end-to-end-test-8080:
+    pnpm run end-to-end-test-8080
+
+end-to-end-test-report:
+    pnpm run end-to-end-test-report
+
+end-to-end-test-ui-58136:
+    pnpm run end-to-end-test-ui-58136
+
+end-to-end-test-ui-8080:
+    pnpm run end-to-end-test-ui-8080
 
 install-dependencies:
     pnpm install
 
 install-playwright-browser:
     pnpm exec playwright install chromium --with-deps
-
-end-to-end-test-8080:
-    pnpm run end-to-end-test-8080
-
-end-to-end-test-58136:
-    pnpm run end-to-end-test-58136
-
-end-to-end-test-ui-8080:
-    pnpm run end-to-end-test-ui-8080
-
-end-to-end-test-ui-58136:
-    pnpm run end-to-end-test-ui-58136
-
-end-to-end-test-report:
-    pnpm run end-to-end-test-report
 
 lint-javascript:
     pnpm run lint-javascript
@@ -30,3 +27,6 @@ lint-javascript-fix:
 
 static-type-check-typescript:
     pnpm run static-type-check-typescript
+
+update-lock-file:
+    pnpm install --lockfile-only

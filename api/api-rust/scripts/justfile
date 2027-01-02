@@ -1,14 +1,14 @@
-update-lock-file:
-    uv lock
+download-model:
+    uv run uvtask download-model
 
 install-dependencies:
     uv sync --dev
-
-download-model:
-    uv run uvtask download-model
 
 test:
     uv run uvtask test
 
 test-coverage:
     uv run uvtask test-coverage
+
+update-lock-file:
+    uv lock

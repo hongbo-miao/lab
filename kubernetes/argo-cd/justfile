@@ -1,4 +1,13 @@
 # Argo CD
+list-applications:
+    argocd app list
+
+list-projects:
+    argocd proj list
+
+list-repositories:
+    argocd repo list
+
 reset-password:
     argocd account bcrypt --password=xxx
     # $2a$10$xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
@@ -8,15 +17,6 @@ reset-password:
 
 sign-in:
     argocd login argo-cd.hongbomiao.com --username=admin
-
-list-projects:
-    argocd proj list
-
-list-repositories:
-    argocd repo list
-
-list-applications:
-    argocd app list
 
 sync-application:
     argocd app sync xxx

@@ -1,35 +1,35 @@
-vim:
-    vim file.txt
-
-quit:
-    :q!
-
-save-and-quit:
-    :wq
-
-insert:
-    i
-
 append:
     a
-
-left:
-    h
-
-right:
-    l
-
-up:
-    k
 
 down:
     j
 
-undo:
-    u
+insert:
+    i
+
+jump-to-the-end-of-the-line:
+    $
 
 jump-to-the-start-of-the-line:
     0
 
-jump-to-the-end-of-the-line:
-    $
+left:
+    h
+
+quit:
+    :q!
+
+right:
+    l
+
+save-and-quit:
+    :wq
+
+undo:
+    u
+
+up:
+    k
+
+vim:
+    vim file.txt

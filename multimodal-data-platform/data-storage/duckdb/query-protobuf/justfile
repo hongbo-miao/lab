@@ -1,11 +1,11 @@
-update-lock-file:
-    uv lock
+dev:
+    uv run uvtask dev
+
+generate-descriptor:
+    uv run uvtask generate-descriptor
 
 install-dependencies:
     uv sync --dev
-
-dev:
-    uv run uvtask dev
 
 test:
     uv run uvtask test
@@ -13,5 +13,5 @@ test:
 test-coverage:
     uv run uvtask test-coverage
 
-generate-descriptor:
-    uv run uvtask generate-descriptor
+update-lock-file:
+    uv lock

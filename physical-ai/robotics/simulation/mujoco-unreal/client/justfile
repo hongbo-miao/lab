@@ -19,15 +19,14 @@ dev-stream host="127.0.0.1" fps="30": prepare-capnproto prepare-mujoco prepare-r
     source ../target/livekit.env
     CAMERA_FPS="{{ fps }}" LIVEKIT_URL="ws://{{ host }}:7880" cargo run --release --features=stream --bin=stream
 
-viewer-pass name: prepare-capnproto prepare-mujoco
-    #!/usr/bin/env bash
-    set -euo pipefail
-    set -a
-    source ../target/livekit.env
-    VIEWER_NAME="{{ name }}" cargo run --quiet --release --features=stream --bin=stream
+lint-rust-clippy: prepare-capnproto prepare-mujoco
+    cargo clippy --all-targets --all-features -- --deny=warnings
 
-test: prepare-capnproto prepare-mujoco prepare-robot
-    cargo test
+lint-rust-rustfmt:
+    cargo fmt --all -- --check
+
+lint-rust-rustfmt-fix:
+    cargo fmt --all
 
 prepare-capnproto:
     just ../prepare-capnproto
@@ -68,11 +67,12 @@ prepare-robot:
     cp -R "${download_directory}/franka_emika_panda/" "${directory}"
     touch "${directory}/{{ menagerie_commit }}"
 
-lint-rust-clippy: prepare-capnproto prepare-mujoco
-    cargo clippy --all-targets --all-features -- --deny=warnings
+test: prepare-capnproto prepare-mujoco prepare-robot
+    cargo test
 
-lint-rust-rustfmt:
-    cargo fmt --all -- --check
-
-lint-rust-rustfmt-fix:
-    cargo fmt --all
+viewer-pass name: prepare-capnproto prepare-mujoco
+    #!/usr/bin/env bash
+    set -euo pipefail
+    set -a
+    source ../target/livekit.env
+    VIEWER_NAME="{{ name }}" cargo run --quiet --release --features=stream --bin=stream

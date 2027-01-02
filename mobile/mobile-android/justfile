@@ -1,5 +1,8 @@
-gradlew-upgrade:
-    ./gradlew wrapper --gradle-version=latest
+adb-instrumented-test:
+    adb shell am instrument -w com.example.hmmobile.test/androidx.test.runner.AndroidJUnitRunner
+
+adb-list:
+    adb shell pm list instrumentation
 
 gradlew-build:
     ./gradlew build
@@ -7,20 +10,23 @@ gradlew-build:
 gradlew-clean:
     ./gradlew clean
 
+gradlew-instrumented-test:
+    ./gradlew connectedAndroidTest
+
 gradlew-lint:
     ./gradlew lint
 
 gradlew-lint-fix:
     ./gradlew lintFix
 
+gradlew-list-tasks:
+    ./gradlew tasks
+
 gradlew-unit-test:
     ./gradlew test
 
-gradlew-instrumented-test:
-    ./gradlew connectedAndroidTest
-
-gradlew-list-tasks:
-    ./gradlew tasks
+gradlew-upgrade:
+    ./gradlew wrapper --gradle-version=latest
 
 gradlew-version:
     ./gradlew --version
@@ -33,9 +39,3 @@ lint-kotlin-fix:
 
 static-type-check-kotlin:
     ./gradlew detekt
-
-adb-list:
-    adb shell pm list instrumentation
-
-adb-instrumented-test:
-    adb shell am instrument -w com.example.hmmobile.test/androidx.test.runner.AndroidJUnitRunner

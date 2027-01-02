@@ -1,27 +1,14 @@
-install-toolchain:
-    rustup install
-
-install-dependencies:
-    pixi install --locked
-
-update-lock-file:
-    pixi lock
-
-update:
-    cargo update
-
 check:
     pixi run cargo check
-
-set-up:
-    # Download nuScenes "Full dataset (v1.0) - Mini - Metadata and sensor file blobs (3.88 GB)" from https://www.nuscenes.org/download and extract to data/v1.0-mini/
-    curl --silent --fail --show-error --location --output data/yolo12m.onnx https://media.githubusercontent.com/media/hongbo-miao/lab-data/refs/heads/main/camera-radar-lidar-fusion/yolo12m.onnx
 
 dev:
     ENVIRONMENT=development pixi run cargo run
 
-test:
-    pixi run cargo test
+install-dependencies:
+    pixi install --locked
+
+install-toolchain:
+    rustup install
 
 lint-rust-clippy:
     pixi run cargo clippy
@@ -34,3 +21,16 @@ lint-rust-rustfmt:
 
 lint-rust-rustfmt-fix:
     cargo fmt --all
+
+set-up:
+    # Download nuScenes "Full dataset (v1.0) - Mini - Metadata and sensor file blobs (3.88 GB)" from https://www.nuscenes.org/download and extract to data/v1.0-mini/
+    curl --silent --fail --show-error --location --output data/yolo12m.onnx https://media.githubusercontent.com/media/hongbo-miao/lab-data/refs/heads/main/camera-radar-lidar-fusion/yolo12m.onnx
+
+test:
+    pixi run cargo test
+
+update:
+    cargo update
+
+update-lock-file:
+    pixi lock

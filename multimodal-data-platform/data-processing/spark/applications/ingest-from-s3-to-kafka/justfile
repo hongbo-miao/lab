@@ -1,40 +1,11 @@
-sbt-reload:
-    sbt reload
+java-current-version:
+    java -version
 
-sbt-clean:
-    sbt clean
+java-list-versions:
+    /usr/libexec/java_home -V
 
-sbt-compile:
-    sbt compile
-
-sbt-package:
-    sbt package
-
-sbt-assembly:
-    sbt assembly
-
-sbt-clean-compile-package:
-    sbt "clean; package"
-
-sbt-clean-compile-assembly:
-    sbt "clean; assembly"
-
-sbt-test:
-    sbt test
-
-sbt-run:
-    sbt run \
-        -Dspark.hadoop.fs.s3a.access.key=xxx \
-        -Dspark.hadoop.fs.s3a.secret.key=xxx
-
-sbt-plugins:
-    sbt plugins
-
-lint-scala-scalafmt:
-    sbt scalafmtCheckAll
-
-lint-scala-scalafmt-fix:
-    sbt scalafmtAll
+java-set-version:
+    export JAVA_HOME=`/usr/libexec/java_home -v 11.0.17`
 
 lint-scala-scalafix:
     sbt 'scalafixAll --check'
@@ -42,14 +13,43 @@ lint-scala-scalafix:
 lint-scala-scalafix-fix:
     sbt scalafixAll
 
-java-list-versions:
-    /usr/libexec/java_home -V
+lint-scala-scalafmt:
+    sbt scalafmtCheckAll
 
-java-current-version:
-    java -version
+lint-scala-scalafmt-fix:
+    sbt scalafmtAll
 
-java-set-version:
-    export JAVA_HOME=`/usr/libexec/java_home -v 11.0.17`
+sbt-assembly:
+    sbt assembly
+
+sbt-clean:
+    sbt clean
+
+sbt-clean-compile-assembly:
+    sbt "clean; assembly"
+
+sbt-clean-compile-package:
+    sbt "clean; package"
+
+sbt-compile:
+    sbt compile
+
+sbt-package:
+    sbt package
+
+sbt-plugins:
+    sbt plugins
+
+sbt-reload:
+    sbt reload
+
+sbt-run:
+    sbt run \
+        -Dspark.hadoop.fs.s3a.access.key=xxx \
+        -Dspark.hadoop.fs.s3a.secret.key=xxx
+
+sbt-test:
+    sbt test
 
 # 1 - Local mode
 spark-submit-to-local:
@@ -59,9 +59,19 @@ spark-submit-to-local:
         target/out/jvm/scala-*/ingestfroms3tokafka/IngestFromS3ToKafka-assembly-1.0.jar
 
 # 2 - Run in a pod. Cluster mode (the master node will assign to worker nodes)
-rclone-sync:
-    cd ../../../../.. && \
-    rclone sync --progress embedded-system/hardware-in-the-loop/national-instruments/hm-tdms/data hm-s3:production-hm-data-lake/iot --include="*.parquet"
+docker-build:
+    docker build --tag=ghcr.io/hongbo-miao/spark-ingest-from-s3-to-kafka:latest .
+
+docker-push:
+    docker push ghcr.io/hongbo-miao/spark-ingest-from-s3-to-kafka:latest
+
+influxdb-table-count:
+    INFLUXDB3_AUTH_TOKEN=xxx \
+    influxdb3 query --host=https://influxdb.hongbomiao.com --database=primary "select count(*) from motor"
+
+influxdb-table-delete:
+    INFLUXDB3_AUTH_TOKEN=xxx \
+    influxdb3 delete table --host=https://influxdb.hongbomiao.com --database=primary motor
 
 kafka-consume:
     kubectl exec hm-kafka-kafka-0 --namespace=hm-kafka --container=kafka --stdin --tty -- \
@@ -77,36 +87,23 @@ kafka-topic-delete:
             --delete \
             --topic=hm.motor
 
-kubectl-apply-telegraf:
-    cd ../../../../.. && \
-    kubectl apply --filename=kubernetes/manifests/telegraf
-
-influxdb-table-count:
-    INFLUXDB3_AUTH_TOKEN=xxx \
-    influxdb3 query --host=https://influxdb.hongbomiao.com --database=primary "select count(*) from motor"
-
-influxdb-table-delete:
-    INFLUXDB3_AUTH_TOKEN=xxx \
-    influxdb3 delete table --host=https://influxdb.hongbomiao.com --database=primary motor
-
 kubectl-apply-hm-kafka-iot-kafka-connect:
     cd ../../../../.. && \
     kubectl apply --filename=kubernetes/manifests/hm-kafka/iot-kafka-connect
 
-timescaledb-table-count:
-    psql postgresql://admin:passw0rd@localhost:25495/production_hm_iot_db --command="select count(*) from motor;"
-
-timescaledb-table-truncate:
-    psql postgresql://admin:passw0rd@localhost:25495/production_hm_iot_db --command="truncate table motor;"
-
-docker-build:
-    docker build --tag=ghcr.io/hongbo-miao/spark-ingest-from-s3-to-kafka:latest .
-
-docker-push:
-    docker push ghcr.io/hongbo-miao/spark-ingest-from-s3-to-kafka:latest
+kubectl-apply-telegraf:
+    cd ../../../../.. && \
+    kubectl apply --filename=kubernetes/manifests/telegraf
 
 kubectl-cluster-info:
     kubectl cluster-info
+
+kubectl-delete-spark-applications-in-kubernetes-cluster:
+    kubectl delete pods --namespace=hm-spark --selector=spark-app-name=ingest-from-s3-to-kafka
+
+rclone-sync:
+    cd ../../../../.. && \
+    rclone sync --progress embedded-system/hardware-in-the-loop/national-instruments/hm-tdms/data hm-s3:production-hm-data-lake/iot --include="*.parquet"
 
 spark-submit-to-kubernetes-cluster:
     spark-submit \
@@ -121,5 +118,8 @@ spark-submit-to-kubernetes-cluster:
         --conf=spark.hadoop.fs.s3a.secret.key=xxx \
         local:///opt/spark/work-dir/IngestFromS3ToKafka-assembly-1.0.jar
 
-kubectl-delete-spark-applications-in-kubernetes-cluster:
-    kubectl delete pods --namespace=hm-spark --selector=spark-app-name=ingest-from-s3-to-kafka
+timescaledb-table-count:
+    psql postgresql://admin:passw0rd@localhost:25495/production_hm_iot_db --command="select count(*) from motor;"
+
+timescaledb-table-truncate:
+    psql postgresql://admin:passw0rd@localhost:25495/production_hm_iot_db --command="truncate table motor;"

@@ -1,6 +1,9 @@
 # Docker
-docker-sign-in:
-    docker login
+docker-prune:
+    docker system prune
+
+docker-prune-build-cache:
+    docker builder prune --all
 
 docker-ps:
     docker ps
@@ -8,40 +11,28 @@ docker-ps:
 docker-ps-all:
     docker ps --all
 
-docker-stop:
-    docker stop xxx
-
 docker-rmi:
     docker rmi --force IMAGE_ID
 
 docker-show-disk-usage:
     docker system df
 
-docker-prune:
-    docker system prune
+docker-sign-in:
+    docker login
 
-docker-prune-build-cache:
-    docker builder prune --all
+docker-stop:
+    docker stop xxx
 
 # rsvg-convert
 convert-svg-to-png:
     rsvg-convert Architecture.svg > Architecture.png
 
 # Ruby
-ruby-build-upgrade:
-    brew upgrade ruby-build
+bundle-add:
+    bundle add xxx
 
-rbenv-install-list-latest-stable-versions:
-    rbenv install --list
-
-rbenv-install:
-    rbenv install
-
-rbenv-list-versions:
-    rbenv versions
-
-rbenv-uninstall:
-    rbenv uninstall --force xxx
+bundle-add-platform:
+    bundle lock --add-platform aarch64-linux
 
 bundle-initialize:
     bundle init
@@ -49,14 +40,23 @@ bundle-initialize:
 bundle-install:
     bundle install
 
-bundle-add:
-    bundle add xxx
-
 bundle-update:
     bundle update
 
-bundle-add-platform:
-    bundle lock --add-platform aarch64-linux
+rbenv-install:
+    rbenv install
+
+rbenv-install-list-latest-stable-versions:
+    rbenv install --list
+
+rbenv-list-versions:
+    rbenv versions
+
+rbenv-uninstall:
+    rbenv uninstall --force xxx
+
+ruby-build-upgrade:
+    brew upgrade ruby-build
 
 # .NET
 dotnet-sdk-install:
@@ -65,30 +65,30 @@ dotnet-sdk-install:
 dotnet-tool-initialize:
     dotnet new tool-manifest
 
-dotnet-tool-restore:
-    dotnet tool restore
-
 dotnet-tool-install:
     dotnet tool install csharpier
 
 dotnet-tool-list:
     dotnet tool list
 
+dotnet-tool-restore:
+    dotnet tool restore
+
 # uv
-uv-install-python:
-    uv python install
-
-uv-update-lock-file:
-    uv lock
-
-uv-install-dependencies:
-    uv sync --dev
-
 uv-add:
     uv add xxx
 
 uv-add-dev:
     uv add xxx --dev
+
+uv-install-dependencies:
+    uv sync --dev
+
+uv-install-python:
+    uv python install
+
+uv-update-lock-file:
+    uv lock
 
 # JupyterLab
 jupyter-lab:
@@ -99,44 +99,17 @@ jupyter-notebook-clean:
     uv run uvtask clean-jupyter-notebook
 
 # Rust
-rust-install-toolchain:
-    rustup install
-
-rust-update:
-    rustup update
-
-rust-show-toolchains:
-    rustup show
-
-rustup-update:
-    rustup self update
-
-cargo-new:
-    cargo new xxx
-
-cargo-clean:
-    cargo clean
-
-cargo-update-lock-file:
-    cargo generate-lockfile
-
-cargo-update:
-    cargo update
-
-cargo-check:
-    cargo check
-
 cargo-add:
     cargo add xxx
 
-cargo-add-features:
-    cargo add xxx --features=xxx
+cargo-add-build:
+    cargo add xxx --build
 
 cargo-add-dev:
     cargo add xxx --dev
 
-cargo-add-build:
-    cargo add xxx --build
+cargo-add-features:
+    cargo add xxx --features=xxx
 
 cargo-build-development:
     cargo build
@@ -144,11 +117,38 @@ cargo-build-development:
 cargo-build-production:
     cargo build --locked --release
 
+cargo-check:
+    cargo check
+
+cargo-clean:
+    cargo clean
+
+cargo-new:
+    cargo new xxx
+
 cargo-run-development:
     cargo run
 
 cargo-run-production:
     cargo run --release
+
+cargo-update:
+    cargo update
+
+cargo-update-lock-file:
+    cargo generate-lockfile
+
+rust-install-toolchain:
+    rustup install
+
+rust-show-toolchains:
+    rustup show
+
+rust-update:
+    rustup update
+
+rustup-update:
+    rustup self update
 
 # sqruff
 sqruff-list-dialects:
@@ -157,6 +157,9 @@ sqruff-list-dialects:
 # Lint
 lint-ansible:
     cd ai-infrastructure/ansible && just lint-ansible
+
+lint-c-cpp-clang-format-fix:
+    clang-format -i -style=file $(git ls-files '**/*.c' '**/*.cpp' '**/*.cu' '**/*.h' '**/*.ino')
 
 lint-c-cpp-cpplint:
     uv run uvtask lint-c-cpp-cpplint --repository=embedded-system/asterios/led-blinker --extensions=c,h --recursive embedded-system/asterios/led-blinker
@@ -169,9 +172,6 @@ lint-c-cpp-cpplint:
     uv run uvtask lint-c-cpp-cpplint --repository=scientific-computing/matlab/call-c-function-in-matlab --extensions=c,h --recursive scientific-computing/matlab/call-c-function-in-matlab
     uv run uvtask lint-c-cpp-cpplint --repository=security/reverse-engineering/hello-c --extensions=c,h --recursive security/reverse-engineering/hello-c
     uv run uvtask lint-c-cpp-cpplint --repository=security/reverse-engineering/hello-cpp --extensions=cpp,hpp --recursive security/reverse-engineering/hello-cpp
-
-lint-c-cpp-clang-format-fix:
-    clang-format -i -style=file $(git ls-files '**/*.c' '**/*.cpp' '**/*.cu' '**/*.h' '**/*.ino')
 
 lint-cmake:
     uv run uvtask lint-cmake
@@ -271,6 +271,18 @@ lint-natural-language:
 lint-natural-language-fix:
     pnpm run lint-natural-language-fix
 
+lint-opentofu:
+    tofu fmt -recursive -check
+
+lint-opentofu-fix:
+    tofu fmt -recursive
+
+lint-packer:
+    cd ai-infrastructure/packer/nebius-ubuntu && just lint-packer
+
+lint-packer-fix:
+    cd ai-infrastructure/packer/nebius-ubuntu && just lint-packer-fix
+
 lint-protocol-buffers:
     buf lint
 
@@ -288,6 +300,74 @@ lint-ruby:
 
 lint-ruby-fix:
     bundle exec rubocop --config=.config/rubocop/config.yml --autocorrect-all
+
+lint-rust-clippy:
+    cd agent/model-context-protocol && just lint-rust-clippy
+    cd api/api-rust && just lint-rust-clippy
+    cd api/foreign-function-interface/ffi-rust-calculator && just lint-rust-clippy
+    cd embedded-system/embassy-stm32 && just lint-rust-clippy
+    cd ethereum && just lint-rust-clippy
+    cd multimodal-data-platform/data-orchestration/argo-workflows/cycle-counter && just lint-rust-clippy
+    cd multimodal-data-platform/data-processing/convert-robot-data-to-lance/recording-lance && just lint-rust-clippy
+    cd multimodal-data-platform/data-processing/kafka/kafka-client/kafka-rust/proto-consumer && just lint-rust-clippy
+    cd multimodal-data-platform/data-processing/kafka/kafka-client/kafka-rust/proto-producer && just lint-rust-clippy
+    cd multimodal-data-platform/data-processing/kafka/kafka-client/kafka-rust/udp-kafka-bridge && just lint-rust-clippy
+    cd multimodal-data-platform/data-processing/kafka/kafka-client/kafka-rust/zeromq-kafka-bridge && just lint-rust-clippy
+    cd multimodal-data-platform/data-processing/nats/audio-stream/audio-stream-publisher && just lint-rust-clippy
+    cd multimodal-data-platform/data-processing/nats/audio-stream/audio-stream-transcriber && just lint-rust-clippy
+    cd multimodal-data-platform/data-processing/nats/audio-stream/nats-postgres-bridge && just lint-rust-clippy
+    cd multimodal-data-platform/data-processing/pulsar/audio-stream/audio-stream-publisher && just lint-rust-clippy
+    cd multimodal-data-platform/data-processing/pulsar/audio-stream/audio-stream-transcriber && just lint-rust-clippy
+    cd multimodal-data-platform/data-processing/pulsar/audio-stream/grpc-server && just lint-rust-clippy
+    cd multimodal-data-platform/data-processing/pulsar/audio-stream/pulsar-livekit-bridge && just lint-rust-clippy
+    cd multimodal-data-platform/data-processing/pulsar/sticky-telemetry-stream/sticky-telemetry-stream-mqtt-publisher && just lint-rust-clippy
+    cd multimodal-data-platform/data-transport/arrow-flight/arrow-flight-server && just lint-rust-clippy
+    cd multimodal-data-platform/data-transport/dust-dds/dust-dds-publisher && just lint-rust-clippy
+    cd multimodal-data-platform/data-transport/dust-dds/dust-dds-subscriber && just lint-rust-clippy
+    cd multimodal-data-platform/data-visualization/iads/iads-rtstation/iads-data-producer && just lint-rust-clippy
+    cd multimodal-data-platform/data-visualization/iads/iads-rtstation/zeromq-iads-bridge && just lint-rust-clippy
+    cd multimodal-data-platform/media-streaming/livekit/multimedia-publisher && just lint-rust-clippy
+    cd network/udp/udp-receiver && just lint-rust-clippy
+    cd network/udp/udp-sender && just lint-rust-clippy
+    cd network/wireless/software-defined-radio/radio-streamer && just lint-rust-clippy
+    cd system-tool/windows/calculator && just lint-rust-clippy
+    cd voice-ai/inverse-text-normalization/hm-text-processing-rs && just lint-rust-clippy
+    cd voice-ai/voice-dictation && just lint-rust-clippy
+    cd web/server && just lint-rust-clippy
+
+lint-rust-clippy-fix:
+    cd agent/model-context-protocol && just lint-rust-clippy-fix
+    cd api/api-rust && just lint-rust-clippy-fix
+    cd api/foreign-function-interface/ffi-rust-calculator && just lint-rust-clippy-fix
+    cd embedded-system/embassy-stm32 && just lint-rust-clippy-fix
+    cd ethereum && just lint-rust-clippy-fix
+    cd multimodal-data-platform/data-orchestration/argo-workflows/cycle-counter && just lint-rust-clippy-fix
+    cd multimodal-data-platform/data-processing/convert-robot-data-to-lance/recording-lance && just lint-rust-clippy-fix
+    cd multimodal-data-platform/data-processing/kafka/kafka-client/kafka-rust/proto-consumer && just lint-rust-clippy-fix
+    cd multimodal-data-platform/data-processing/kafka/kafka-client/kafka-rust/proto-producer && just lint-rust-clippy-fix
+    cd multimodal-data-platform/data-processing/kafka/kafka-client/kafka-rust/udp-kafka-bridge && just lint-rust-clippy-fix
+    cd multimodal-data-platform/data-processing/kafka/kafka-client/kafka-rust/zeromq-kafka-bridge && just lint-rust-clippy-fix
+    cd multimodal-data-platform/data-processing/nats/audio-stream/audio-stream-publisher && just lint-rust-clippy-fix
+    cd multimodal-data-platform/data-processing/nats/audio-stream/audio-stream-transcriber && just lint-rust-clippy-fix
+    cd multimodal-data-platform/data-processing/nats/audio-stream/nats-postgres-bridge && just lint-rust-clippy-fix
+    cd multimodal-data-platform/data-processing/pulsar/audio-stream/audio-stream-publisher && just lint-rust-clippy-fix
+    cd multimodal-data-platform/data-processing/pulsar/audio-stream/audio-stream-transcriber && just lint-rust-clippy-fix
+    cd multimodal-data-platform/data-processing/pulsar/audio-stream/grpc-server && just lint-rust-clippy-fix
+    cd multimodal-data-platform/data-processing/pulsar/audio-stream/pulsar-livekit-bridge && just lint-rust-clippy-fix
+    cd multimodal-data-platform/data-processing/pulsar/sticky-telemetry-stream/sticky-telemetry-stream-mqtt-publisher && just lint-rust-clippy-fix
+    cd multimodal-data-platform/data-transport/arrow-flight/arrow-flight-server && just lint-rust-clippy-fix
+    cd multimodal-data-platform/data-transport/dust-dds/dust-dds-publisher && just lint-rust-clippy-fix
+    cd multimodal-data-platform/data-transport/dust-dds/dust-dds-subscriber && just lint-rust-clippy-fix
+    cd multimodal-data-platform/data-visualization/iads/iads-rtstation/iads-data-producer && just lint-rust-clippy-fix
+    cd multimodal-data-platform/data-visualization/iads/iads-rtstation/zeromq-iads-bridge && just lint-rust-clippy-fix
+    cd multimodal-data-platform/media-streaming/livekit/multimedia-publisher && just lint-rust-clippy-fix
+    cd network/udp/udp-receiver && just lint-rust-clippy-fix
+    cd network/udp/udp-sender && just lint-rust-clippy-fix
+    cd network/wireless/software-defined-radio/radio-streamer && just lint-rust-clippy-fix
+    cd system-tool/windows/calculator && just lint-rust-clippy-fix
+    cd voice-ai/inverse-text-normalization/hm-text-processing-rs && just lint-rust-clippy-fix
+    cd voice-ai/voice-dictation && just lint-rust-clippy-fix
+    cd web/server && just lint-rust-clippy-fix
 
 lint-rust-rustfmt:
     cd agent/agentic-physical-ai-analytics/mcp-server && just lint-rust-rustfmt
@@ -365,74 +445,6 @@ lint-rust-rustfmt-fix:
     cd voice-ai/voice-dictation && just lint-rust-rustfmt-fix
     cd web/server && just lint-rust-rustfmt-fix
 
-lint-rust-clippy:
-    cd agent/model-context-protocol && just lint-rust-clippy
-    cd api/api-rust && just lint-rust-clippy
-    cd api/foreign-function-interface/ffi-rust-calculator && just lint-rust-clippy
-    cd embedded-system/embassy-stm32 && just lint-rust-clippy
-    cd ethereum && just lint-rust-clippy
-    cd multimodal-data-platform/data-orchestration/argo-workflows/cycle-counter && just lint-rust-clippy
-    cd multimodal-data-platform/data-processing/convert-robot-data-to-lance/recording-lance && just lint-rust-clippy
-    cd multimodal-data-platform/data-processing/kafka/kafka-client/kafka-rust/proto-consumer && just lint-rust-clippy
-    cd multimodal-data-platform/data-processing/kafka/kafka-client/kafka-rust/proto-producer && just lint-rust-clippy
-    cd multimodal-data-platform/data-processing/kafka/kafka-client/kafka-rust/udp-kafka-bridge && just lint-rust-clippy
-    cd multimodal-data-platform/data-processing/kafka/kafka-client/kafka-rust/zeromq-kafka-bridge && just lint-rust-clippy
-    cd multimodal-data-platform/data-processing/nats/audio-stream/audio-stream-publisher && just lint-rust-clippy
-    cd multimodal-data-platform/data-processing/nats/audio-stream/audio-stream-transcriber && just lint-rust-clippy
-    cd multimodal-data-platform/data-processing/nats/audio-stream/nats-postgres-bridge && just lint-rust-clippy
-    cd multimodal-data-platform/data-processing/pulsar/audio-stream/audio-stream-publisher && just lint-rust-clippy
-    cd multimodal-data-platform/data-processing/pulsar/audio-stream/audio-stream-transcriber && just lint-rust-clippy
-    cd multimodal-data-platform/data-processing/pulsar/audio-stream/grpc-server && just lint-rust-clippy
-    cd multimodal-data-platform/data-processing/pulsar/audio-stream/pulsar-livekit-bridge && just lint-rust-clippy
-    cd multimodal-data-platform/data-processing/pulsar/sticky-telemetry-stream/sticky-telemetry-stream-mqtt-publisher && just lint-rust-clippy
-    cd multimodal-data-platform/data-transport/arrow-flight/arrow-flight-server && just lint-rust-clippy
-    cd multimodal-data-platform/data-transport/dust-dds/dust-dds-publisher && just lint-rust-clippy
-    cd multimodal-data-platform/data-transport/dust-dds/dust-dds-subscriber && just lint-rust-clippy
-    cd multimodal-data-platform/data-visualization/iads/iads-rtstation/iads-data-producer && just lint-rust-clippy
-    cd multimodal-data-platform/data-visualization/iads/iads-rtstation/zeromq-iads-bridge && just lint-rust-clippy
-    cd multimodal-data-platform/media-streaming/livekit/multimedia-publisher && just lint-rust-clippy
-    cd network/udp/udp-receiver && just lint-rust-clippy
-    cd network/udp/udp-sender && just lint-rust-clippy
-    cd network/wireless/software-defined-radio/radio-streamer && just lint-rust-clippy
-    cd system-tool/windows/calculator && just lint-rust-clippy
-    cd voice-ai/inverse-text-normalization/hm-text-processing-rs && just lint-rust-clippy
-    cd voice-ai/voice-dictation && just lint-rust-clippy
-    cd web/server && just lint-rust-clippy
-
-lint-rust-clippy-fix:
-    cd agent/model-context-protocol && just lint-rust-clippy-fix
-    cd api/api-rust && just lint-rust-clippy-fix
-    cd api/foreign-function-interface/ffi-rust-calculator && just lint-rust-clippy-fix
-    cd embedded-system/embassy-stm32 && just lint-rust-clippy-fix
-    cd ethereum && just lint-rust-clippy-fix
-    cd multimodal-data-platform/data-orchestration/argo-workflows/cycle-counter && just lint-rust-clippy-fix
-    cd multimodal-data-platform/data-processing/convert-robot-data-to-lance/recording-lance && just lint-rust-clippy-fix
-    cd multimodal-data-platform/data-processing/kafka/kafka-client/kafka-rust/proto-consumer && just lint-rust-clippy-fix
-    cd multimodal-data-platform/data-processing/kafka/kafka-client/kafka-rust/proto-producer && just lint-rust-clippy-fix
-    cd multimodal-data-platform/data-processing/kafka/kafka-client/kafka-rust/udp-kafka-bridge && just lint-rust-clippy-fix
-    cd multimodal-data-platform/data-processing/kafka/kafka-client/kafka-rust/zeromq-kafka-bridge && just lint-rust-clippy-fix
-    cd multimodal-data-platform/data-processing/nats/audio-stream/audio-stream-publisher && just lint-rust-clippy-fix
-    cd multimodal-data-platform/data-processing/nats/audio-stream/audio-stream-transcriber && just lint-rust-clippy-fix
-    cd multimodal-data-platform/data-processing/nats/audio-stream/nats-postgres-bridge && just lint-rust-clippy-fix
-    cd multimodal-data-platform/data-processing/pulsar/audio-stream/audio-stream-publisher && just lint-rust-clippy-fix
-    cd multimodal-data-platform/data-processing/pulsar/audio-stream/audio-stream-transcriber && just lint-rust-clippy-fix
-    cd multimodal-data-platform/data-processing/pulsar/audio-stream/grpc-server && just lint-rust-clippy-fix
-    cd multimodal-data-platform/data-processing/pulsar/audio-stream/pulsar-livekit-bridge && just lint-rust-clippy-fix
-    cd multimodal-data-platform/data-processing/pulsar/sticky-telemetry-stream/sticky-telemetry-stream-mqtt-publisher && just lint-rust-clippy-fix
-    cd multimodal-data-platform/data-transport/arrow-flight/arrow-flight-server && just lint-rust-clippy-fix
-    cd multimodal-data-platform/data-transport/dust-dds/dust-dds-publisher && just lint-rust-clippy-fix
-    cd multimodal-data-platform/data-transport/dust-dds/dust-dds-subscriber && just lint-rust-clippy-fix
-    cd multimodal-data-platform/data-visualization/iads/iads-rtstation/iads-data-producer && just lint-rust-clippy-fix
-    cd multimodal-data-platform/data-visualization/iads/iads-rtstation/zeromq-iads-bridge && just lint-rust-clippy-fix
-    cd multimodal-data-platform/media-streaming/livekit/multimedia-publisher && just lint-rust-clippy-fix
-    cd network/udp/udp-receiver && just lint-rust-clippy-fix
-    cd network/udp/udp-sender && just lint-rust-clippy-fix
-    cd network/wireless/software-defined-radio/radio-streamer && just lint-rust-clippy-fix
-    cd system-tool/windows/calculator && just lint-rust-clippy-fix
-    cd voice-ai/inverse-text-normalization/hm-text-processing-rs && just lint-rust-clippy-fix
-    cd voice-ai/voice-dictation && just lint-rust-clippy-fix
-    cd web/server && just lint-rust-clippy-fix
-
 lint-scala:
     cd multimodal-data-platform/data-processing/spark/applications/find-retired-people-scala && just lint-scala
     cd multimodal-data-platform/data-processing/spark/applications/ingest-from-s3-to-kafka && just lint-scala
@@ -487,18 +499,6 @@ lint-sql-fix:
     uv run uvtask lint-sql-fix --dialect=sqlite multimodal-data-platform/data-storage/sqlite/queries
     uv run uvtask lint-sql-fix --dialect=trino multimodal-data-platform/data-processing/trino/queries
     uv run uvtask lint-sql-fix --dialect=tsql multimodal-data-platform/data-storage/microsoft-sql-server/queries
-
-lint-opentofu:
-    tofu fmt -recursive -check
-
-lint-opentofu-fix:
-    tofu fmt -recursive
-
-lint-packer:
-    cd ai-infrastructure/packer/nebius-ubuntu && just lint-packer
-
-lint-packer-fix:
-    cd ai-infrastructure/packer/nebius-ubuntu && just lint-packer-fix
 
 lint-swift-format:
     cd mobile/mobile-ios && just lint-swift-format

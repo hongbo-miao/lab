@@ -1,14 +1,14 @@
-update-lock-file:
-    uv lock
+export-yolo-to-onnx:
+    uv run yolo export model=yolo12m.pt format=onnx
 
 install-dependencies:
     uv sync --dev
-
-export-yolo-to-onnx:
-    uv run yolo export model=yolo12m.pt format=onnx
 
 test:
     uv run uvtask test
 
 test-coverage:
     uv run uvtask test-coverage
+
+update-lock-file:
+    uv lock

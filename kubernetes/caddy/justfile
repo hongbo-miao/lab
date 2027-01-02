@@ -1,3 +1,6 @@
+build-web:
+    sh scripts/build_web.sh
+
 caddy-adapt:
     caddy adapt
 
@@ -15,6 +18,3 @@ lint-caddy-fix:
 
 static-type-check-caddy:
     caddy validate
-
-build-web:
-    sh scripts/build_web.sh

@@ -1,17 +1,5 @@
-update-lock-file:
-    uv lock
-
 install-dependencies:
     uv sync --dev
-
-test:
-    uv run uvtask test
-
-test-coverage:
-    uv run uvtask test-coverage
-
-test-rust:
-    uv run uvtask test-rust
 
 lint-rust-clippy:
     cargo clippy --workspace --all-targets --all-features -- --deny warnings
@@ -24,3 +12,15 @@ lint-rust-rustfmt:
 
 lint-rust-rustfmt-fix:
     cargo fmt --all
+
+test:
+    uv run uvtask test
+
+test-coverage:
+    uv run uvtask test-coverage
+
+test-rust:
+    uv run uvtask test-rust
+
+update-lock-file:
+    uv lock

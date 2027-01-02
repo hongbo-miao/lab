@@ -1,11 +1,11 @@
-update-lock-file:
-    uv lock
+dev:
+    uv run uvtask dev
 
 install-dependencies:
     uv sync --dev
 
-dev:
-    uv run uvtask dev
+open3d-example:
+    uv run uvtask open3d-example
 
 test:
     uv run uvtask test
@@ -13,5 +13,5 @@ test:
 test-coverage:
     uv run uvtask test-coverage
 
-open3d-example:
-    uv run uvtask open3d-example
+update-lock-file:
+    uv lock

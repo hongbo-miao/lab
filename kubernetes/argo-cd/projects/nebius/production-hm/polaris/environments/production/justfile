@@ -1,16 +1,5 @@
 POLARIS_CLIENT_SECRET := "xxx"
 
-generate-rsa-key-pair:
-    openssl genrsa -out private.pem 4096
-    openssl rsa -in private.pem -pubout -out public.pem
-
-seal-secret:
-    cat secrets/hm-polaris-secret.unsealed.yaml | \
-    kubeseal \
-        --cert=https://sealed-secrets.hongbomiao.com/v1/cert.pem \
-        --format=yaml \
-        > kubernetes-manifests/hm-polaris-secret.yaml
-
 bootstrap-polaris:
     kubectl run polaris-bootstrap \
         --namespace=production-hm-polaris \
@@ -26,22 +15,6 @@ bootstrap-polaris:
         bootstrap \
             --realm=POLARIS \
             --credential=POLARIS,polaris_admin_oryx,{{ POLARIS_CLIENT_SECRET }}
-
-list-principals:
-    #!/usr/bin/env bash
-    TOKEN=$(curl --silent --fail --show-error --location "https://polaris.hongbomiao.com/api/catalog/v1/oauth/tokens" \
-        --data "grant_type=client_credentials&client_id=polaris_admin_oryx&client_secret={{ POLARIS_CLIENT_SECRET }}&scope=PRINCIPAL_ROLE:service_admin" \
-        | jq --raw-output '.access_token')
-    curl --silent --fail --show-error --location --header "Authorization: Bearer $TOKEN" \
-        "https://polaris.hongbomiao.com/api/management/v1/principals" | jq .
-
-list-catalogs:
-    #!/usr/bin/env bash
-    TOKEN=$(curl --silent --fail --show-error --location "https://polaris.hongbomiao.com/api/catalog/v1/oauth/tokens" \
-        --data "grant_type=client_credentials&client_id=polaris_admin_oryx&client_secret={{ POLARIS_CLIENT_SECRET }}&scope=PRINCIPAL_ROLE:service_admin" \
-        | jq --raw-output '.access_token')
-    curl --silent --fail --show-error --location --header "Authorization: Bearer $TOKEN" \
-        "https://polaris.hongbomiao.com/api/management/v1/catalogs" | jq .
 
 # just create-catalog production production-hm-iceberg
 create-catalog catalog_name object_storage_bucket:
@@ -96,3 +69,30 @@ drop-table catalog_name namespace_name table_name:
     curl --silent --fail --show-error --location --request DELETE \
         --header "Authorization: Bearer $TOKEN" \
         "https://polaris.hongbomiao.com/api/catalog/v1/{{ catalog_name }}/namespaces/{{ namespace_name }}/tables/{{ table_name }}" | jq .
+
+generate-rsa-key-pair:
+    openssl genrsa -out private.pem 4096
+    openssl rsa -in private.pem -pubout -out public.pem
+
+list-catalogs:
+    #!/usr/bin/env bash
+    TOKEN=$(curl --silent --fail --show-error --location "https://polaris.hongbomiao.com/api/catalog/v1/oauth/tokens" \
+        --data "grant_type=client_credentials&client_id=polaris_admin_oryx&client_secret={{ POLARIS_CLIENT_SECRET }}&scope=PRINCIPAL_ROLE:service_admin" \
+        | jq --raw-output '.access_token')
+    curl --silent --fail --show-error --location --header "Authorization: Bearer $TOKEN" \
+        "https://polaris.hongbomiao.com/api/management/v1/catalogs" | jq .
+
+list-principals:
+    #!/usr/bin/env bash
+    TOKEN=$(curl --silent --fail --show-error --location "https://polaris.hongbomiao.com/api/catalog/v1/oauth/tokens" \
+        --data "grant_type=client_credentials&client_id=polaris_admin_oryx&client_secret={{ POLARIS_CLIENT_SECRET }}&scope=PRINCIPAL_ROLE:service_admin" \
+        | jq --raw-output '.access_token')
+    curl --silent --fail --show-error --location --header "Authorization: Bearer $TOKEN" \
+        "https://polaris.hongbomiao.com/api/management/v1/principals" | jq .
+
+seal-secret:
+    cat secrets/hm-polaris-secret.unsealed.yaml | \
+    kubeseal \
+        --cert=https://sealed-secrets.hongbomiao.com/v1/cert.pem \
+        --format=yaml \
+        > kubernetes-manifests/hm-polaris-secret.yaml

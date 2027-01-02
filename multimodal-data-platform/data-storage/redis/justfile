@@ -1,4 +1,25 @@
 # Redis
+redis-benchmark:
+    redis-benchmark -a passw0rd
+
+redis-cli:
+    redis-cli
+
+redis-cli-get:
+    redis-cli GET hm-name
+
+redis-cli-keys:
+    redis-cli KEYS "*"
+
+redis-cli-password:
+    redis-cli --pass passw0rd
+
+redis-cli-ping:
+    redis-cli PING
+
+redis-cli-set:
+    redis-cli SET hm-name Hongbo
+
 redis-start:
     redis-server
 
@@ -8,46 +29,16 @@ redis-start-password:
 redis-stop:
     redis-cli SHUTDOWN
 
-redis-cli:
-    redis-cli
-
-redis-cli-password:
-    redis-cli --pass passw0rd
-
-redis-cli-ping:
-    redis-cli PING
-
-redis-cli-keys:
-    redis-cli KEYS "*"
-
-redis-cli-set:
-    redis-cli SET hm-name Hongbo
-
-redis-cli-get:
-    redis-cli GET hm-name
-
-redis-benchmark:
-    redis-benchmark -a passw0rd
-
 # Redis - publish/subscribe
-redis-cli-subscribe:
-    redis-cli SUBSCRIBE hm-channel
-
 redis-cli-publish:
     redis-cli PUBLISH hm-channel "foo"
+
+redis-cli-subscribe:
+    redis-cli SUBSCRIBE hm-channel
 
 # Redis - Lua
 redis-cli-lua:
     redis-cli EVAL 'return ARGV[1].." "..redis.call("GET",KEYS[1])' 1 hm-name "Hello"
-
-redis-cli-lua-script-run:
-    redis-cli --eval greet.lua hm-name , Hello
-
-redis-cli-lua-script-load:
-    redis-cli SCRIPT LOAD "$(cat greet.lua)"
-
-redis-cli-lua-script-run-by-hash:
-    redis-cli EVALSHA c72b1fc2261c116957bbc839b558190a23d1cbb3 1 hm-name "Hello"
 
 redis-cli-lua-script-exists:
     redis-cli SCRIPT EXISTS c72b1fc2261c116957bbc839b558190a23d1cbb3
@@ -55,10 +46,16 @@ redis-cli-lua-script-exists:
 redis-cli-lua-script-flush:
     redis-cli SCRIPT FLUSH
 
-# Redis - Graph
-redis-cli-module-list:
-    redis-cli MODULE LIST
+redis-cli-lua-script-load:
+    redis-cli SCRIPT LOAD "$(cat greet.lua)"
 
+redis-cli-lua-script-run:
+    redis-cli --eval greet.lua hm-name , Hello
+
+redis-cli-lua-script-run-by-hash:
+    redis-cli EVALSHA c72b1fc2261c116957bbc839b558190a23d1cbb3 1 hm-name "Hello"
+
+# Redis - Graph
 redis-cli-graph-create-nodes:
     # Each node represents an actor
     redis-cli GRAPH.QUERY movies "CREATE (:Actor {name:'Mark Hamill', actor_id:1}), (:Actor {name:'Harrison Ford', actor_id:2}), (:Actor {name:'Carrie Fisher', actor_id:3})"
@@ -73,11 +70,14 @@ redis-cli-graph-create-relationships:
     # Carrie Fisher played Princess Leila
     redis-cli GRAPH.QUERY movies "MATCH (a:Actor), (m:Movie) WHERE a.actor_id = 3 AND m.movie_id = 1 CREATE (a)-[r:ACTED_IN {role:'Princess Leila'}]->(m) RETURN r"
 
+redis-cli-graph-del:
+    redis-cli DEL movies
+
 redis-cli-graph-visualize:
     redis-cli GRAPH.QUERY movies "MATCH (m:Movie) WHERE m.movie_id = 1 RETURN m"
 
-redis-cli-graph-del:
-    redis-cli DEL movies
+redis-cli-module-list:
+    redis-cli MODULE LIST
 
 # Redis Stack
 redis-stack-server:

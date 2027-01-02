@@ -7,27 +7,6 @@ wifi_password := env_var_or_default("WIFI_PASSWORD", "")
 wifi_country := env_var_or_default("WIFI_COUNTRY", "US")
 poll_seconds := env_var_or_default("MENDER_POLL_SECONDS", "5")
 
-kind-up:
-    kind create cluster --config=kubernetes/kind/kind-cluster.yaml
-
-kind-down:
-    kind delete cluster --name=mender
-
-tilt-up:
-    kubectl config use-context kind-mender
-    tilt up
-
-create-user username="admin@example.com" password="passw0rd":
-    kubectl --context=kind-mender --namespace=mender exec deploy/mender-useradm -- useradm create-user --username="{{ username }}" --password="{{ password }}"
-
-fetch-rpi-os:
-    #!/usr/bin/env bash
-    set -euo pipefail
-    cd {{ mender_convert }}
-    if [ -f input/raspios-lite-arm64.img ]; then echo "base image already present"; exit 0; fi
-    curl --fail --location --output input/raspios-lite-arm64.img.xz https://downloads.raspberrypi.com/raspios_lite_arm64_latest
-    xz --decompress --force input/raspios-lite-arm64.img.xz
-
 build-device-image artifact="raspios-trixie-arm64-v1": fetch-rpi-os
     #!/usr/bin/env bash
     set -euo pipefail
@@ -58,6 +37,17 @@ build-device-image artifact="raspios-trixie-arm64-v1": fetch-rpi-os
     docker run --rm --volume=mender_deploy:/d --volume="$(pwd)/deploy":/out alpine sh -c 'cp -v /d/*.img /d/*.mender /out/'
     ls -lh deploy/*.img deploy/*.mender
 
+create-user username="admin@example.com" password="passw0rd":
+    kubectl --context=kind-mender --namespace=mender exec deploy/mender-useradm -- useradm create-user --username="{{ username }}" --password="{{ password }}"
+
+fetch-rpi-os:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    cd {{ mender_convert }}
+    if [ -f input/raspios-lite-arm64.img ]; then echo "base image already present"; exit 0; fi
+    curl --fail --location --output input/raspios-lite-arm64.img.xz https://downloads.raspberrypi.com/raspios_lite_arm64_latest
+    xz --decompress --force input/raspios-lite-arm64.img.xz
+
 flash-sd-card disk:
     #!/usr/bin/env bash
     set -euo pipefail
@@ -69,3 +59,13 @@ flash-sd-card disk:
     sync
     diskutil eject "/dev/{{ disk }}"
     echo "Done. Insert the card into the Pi 5 and power on."
+
+kind-down:
+    kind delete cluster --name=mender
+
+kind-up:
+    kind create cluster --config=kubernetes/kind/kind-cluster.yaml
+
+tilt-up:
+    kubectl config use-context kind-mender
+    tilt up

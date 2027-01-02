@@ -1,6 +1,12 @@
 STREAM_NAME := "xxx"
 NATS_SERVER_URL := "nats://xxx@nats.hongbomiao.com:4222"
 
+account-info:
+    nats account info --server={{ NATS_SERVER_URL }}
+
+consumer-list:
+    nats consumer ls "{{ STREAM_NAME }}" --server={{ NATS_SERVER_URL }}
+
 install:
     # NATS server
     brew install nats-server
@@ -13,12 +19,6 @@ start-nats-server:
 start-nats-server-leafnode:
     nats-server --config=config/nats-server-leafnode.conf
 
-account-info:
-    nats account info --server={{ NATS_SERVER_URL }}
-
-stream-list:
-    nats stream ls --server={{ NATS_SERVER_URL }}
-
 stream-create:
     nats stream add --config="{{ STREAM_NAME }}.json" --server={{ NATS_SERVER_URL }}
 
@@ -28,8 +28,8 @@ stream-delete:
 stream-info:
     nats stream info "{{ STREAM_NAME }}" --server={{ NATS_SERVER_URL }}
 
-consumer-list:
-    nats consumer ls "{{ STREAM_NAME }}" --server={{ NATS_SERVER_URL }}
+stream-list:
+    nats stream ls --server={{ NATS_SERVER_URL }}
 
 stream-subscribe:
     nats subscribe --stream="{{ STREAM_NAME }}" --server={{ NATS_SERVER_URL }}

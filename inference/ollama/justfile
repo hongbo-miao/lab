@@ -1,12 +1,3 @@
-pull-model:
-    ollama pull qwen3:32b-q4_K_M
-
-run-model:
-    ollama run qwen3:32b-q4_K_M
-
-stop-model:
-    ollama stop qwen3:32b-q4_K_M
-
 delete-model:
     ollama rm qwen3:32b-q4_K_M
 
@@ -15,3 +6,12 @@ list-models:
 
 list-running-models:
     ollama ps
+
+pull-model:
+    ollama pull qwen3:32b-q4_K_M
+
+run-model:
+    ollama run qwen3:32b-q4_K_M
+
+stop-model:
+    ollama stop qwen3:32b-q4_K_M

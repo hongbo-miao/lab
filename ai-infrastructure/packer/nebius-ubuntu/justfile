@@ -1,8 +1,8 @@
-initialize:
-    packer init .
-
 build:
     packer build .
+
+initialize:
+    packer init .
 
 lint-packer:
     packer fmt -check -diff .

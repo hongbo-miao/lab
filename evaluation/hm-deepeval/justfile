@@ -1,18 +1,3 @@
-update-lock-file:
-    uv lock
-
-install-dependencies:
-    uv sync --dev
-
-dev:
-    uv run uvtask dev
-
-test:
-    uv run uvtask test
-
-test-coverage:
-    uv run uvtask test-coverage
-
 deepeval-set-model:
     uv run deepeval set-litellm openai/claude-opus-4-6 --api-base=https://litellm.hongbomiao.com
 
@@ -22,3 +7,18 @@ deepeval-test:
 
 deepeval-view:
     uv run deepeval view
+
+dev:
+    uv run uvtask dev
+
+install-dependencies:
+    uv sync --dev
+
+test:
+    uv run uvtask test
+
+test-coverage:
+    uv run uvtask test-coverage
+
+update-lock-file:
+    uv lock

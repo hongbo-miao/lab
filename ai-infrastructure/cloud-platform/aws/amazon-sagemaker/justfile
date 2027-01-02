@@ -6,14 +6,14 @@ amazon-sagemaker-create-notebook-instance:
         --platform-identifier=notebook-al2-v2 \
         --root-access=Enabled
 
-amazon-sagemaker-domain-list:
-    aws sagemaker list-domains
-
 amazon-sagemaker-domain-delete:
     aws sagemaker delete-domain --domain-id=d-xxxxxxxxxxxx
 
-amazon-sagemaker-user-profile-list:
-    aws sagemaker list-user-profiles
+amazon-sagemaker-domain-list:
+    aws sagemaker list-domains
 
 amazon-sagemaker-user-profile-delete:
     aws sagemaker delete-user-profile --domain-id=d-xxxxxxxxxxxx --user-profile-name=xxx
+
+amazon-sagemaker-user-profile-list:
+    aws sagemaker list-user-profiles

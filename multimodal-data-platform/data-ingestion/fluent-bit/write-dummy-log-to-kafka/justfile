@@ -1,6 +1,3 @@
-generate-dummy-log:
-    sh scripts/generate-dummy-log.sh
-
 fluent-bit:
     cd ../../../.. && \
     docker run \
@@ -10,11 +7,8 @@ fluent-bit:
         --volume="$(pwd)/kubernetes/data/hm-kafka/hm-kafka/ca.crt:/usr/src/app/ca.crt" \
         cr.fluentbit.io/fluent/fluent-bit:2.0.11
 
-kafka-topic-list:
-    kubectl exec hm-kafka-kafka-0 --namespace=hm-kafka --container=kafka --stdin --tty -- \
-        bin/kafka-topics.sh \
-            --bootstrap-server=localhost:9092 \
-            --list
+generate-dummy-log:
+    sh scripts/generate-dummy-log.sh
 
 kafka-topic-consume:
     kubectl exec hm-kafka-kafka-0 --namespace=hm-kafka --container=kafka --stdin --tty -- \
@@ -30,3 +24,9 @@ kafka-topic-consume-from-beginning:
             --topic=hm.dummy-log \
             --property=print.key=true \
             --from-beginning
+
+kafka-topic-list:
+    kubectl exec hm-kafka-kafka-0 --namespace=hm-kafka --container=kafka --stdin --tty -- \
+        bin/kafka-topics.sh \
+            --bootstrap-server=localhost:9092 \
+            --list

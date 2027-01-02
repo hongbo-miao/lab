@@ -1,17 +1,11 @@
-install-toolchain:
-    rustup install
-
-update:
-    cargo update
-
 check:
     cargo check --package=worker
 
 dev:
     TEMPORAL_SERVER_URL=http://localhost:7233 cargo run --package=worker
 
-test:
-    cargo test --package=worker --all-features
+install-toolchain:
+    rustup install
 
 lint-rust-clippy:
     cargo clippy --package=worker
@@ -24,3 +18,9 @@ lint-rust-rustfmt:
 
 lint-rust-rustfmt-fix:
     cargo fmt --package=worker
+
+test:
+    cargo test --package=worker --all-features
+
+update:
+    cargo update

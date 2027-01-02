@@ -1,5 +1,5 @@
-update-lock-file:
-    uv lock
+generate-dashboard:
+    uv run uvtask generate-dashboard
 
 install-dependencies:
     uv sync --dev
@@ -10,8 +10,8 @@ test:
 test-coverage:
     uv run uvtask test-coverage
 
-generate-dashboard:
-    uv run uvtask generate-dashboard
+update-lock-file:
+    uv lock
 
 upload-dashboard:
     uv run uvtask upload-dashboard

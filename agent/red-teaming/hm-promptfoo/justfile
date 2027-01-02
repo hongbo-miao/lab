@@ -7,35 +7,19 @@ export PROMPTFOO_DISABLE_UPDATE := "true"
 # Successful attacks are a result here, not an error
 export PROMPTFOO_FAILED_TEST_EXIT_CODE := "0"
 
-update-lock-file:
-    pnpm install --lockfile-only
-
-install-dependencies:
-    pnpm install
-
 build-notes-server:
     cd ../../model-context-protocol && cargo build --release
-
-start-models:
-    llama-server --models-preset models.ini --host 127.0.0.1 --port 8080
-
-# Write new attacks to attacks.yaml
-generate:
-    pnpm run generate
 
 # Run the attacks against each version of the assistant
 dev:
     pnpm run dev
 
-# Read every conversation in the browser
-view:
-    pnpm run view
+# Write new attacks to attacks.yaml
+generate:
+    pnpm run generate
 
-test:
-    pnpm run test
-
-test-coverage:
-    pnpm run test-coverage
+install-dependencies:
+    pnpm install
 
 lint-javascript:
     pnpm run lint-javascript
@@ -43,5 +27,21 @@ lint-javascript:
 lint-javascript-fix:
     pnpm run lint-javascript-fix
 
+start-models:
+    llama-server --models-preset models.ini --host 127.0.0.1 --port 8080
+
 static-type-check-typescript:
     pnpm run static-type-check-typescript
+
+test:
+    pnpm run test
+
+test-coverage:
+    pnpm run test-coverage
+
+update-lock-file:
+    pnpm install --lockfile-only
+
+# Read every conversation in the browser
+view:
+    pnpm run view

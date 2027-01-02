@@ -1,3 +1,9 @@
+# Build and run in one step (LLVM IR -> executable)
+build-single-step:
+    clang src/main.ll -o output/main
+    ./output/main
+    echo $?
+
 # Build and run step by step (LLVM IR -> bitcode -> assembly -> executable)
 build-step-by-step:
     # 1. Convert LLVM IR to bitcode
@@ -9,10 +15,4 @@ build-step-by-step:
     # 4. Run the program
     ./output/main
     # 5. Check the result (will print the return value)
-    echo $?
-
-# Build and run in one step (LLVM IR -> executable)
-build-single-step:
-    clang src/main.ll -o output/main
-    ./output/main
     echo $?

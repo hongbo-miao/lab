@@ -1,3 +1,12 @@
+publish:
+    gst-launch-1.0 \
+        filesrc location=data/video-1.mp4 ! \
+        qtdemux name=d \
+        d.video_0 ! \
+        queue ! \
+        h264parse ! \
+        rtspclientsink location=rtsp://localhost:8554/video-1 protocols=tcp
+
 run:
     docker run \
         --rm \
@@ -11,15 +20,6 @@ run:
         --publish=0.0.0.0:8890:8890/udp \
         --publish=0.0.0.0:8189:8189/udp \
         bluenviron/mediamtx:1.15.4
-
-publish:
-    gst-launch-1.0 \
-        filesrc location=data/video-1.mp4 ! \
-        qtdemux name=d \
-        d.video_0 ! \
-        queue ! \
-        h264parse ! \
-        rtspclientsink location=rtsp://localhost:8554/video-1 protocols=tcp
 
 subscribe:
     gst-play-1.0 rtsp://localhost:8554/video-1

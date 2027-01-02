@@ -1,17 +1,45 @@
 DEVELOPMENT_DOCKER_IMAGE_TAG := "ghcr.io/hongbo-miao/api-node:development"
 PRODUCTION_DOCKER_IMAGE_TAG := "ghcr.io/hongbo-miao/api-node:latest"
 
-update-lock-file:
-    pnpm install --lockfile-only
-
-install-dependencies:
-    pnpm install
-
 dev:
     pnpm run dev
 
-test:
-    pnpm run test
+docker-build-development:
+    docker build \
+        --file=Dockerfile.development \
+        --tag="{{ DEVELOPMENT_DOCKER_IMAGE_TAG }}" \
+        .
+
+docker-build-production:
+    docker build \
+        --file=Dockerfile \
+        --tag="{{ PRODUCTION_DOCKER_IMAGE_TAG }}" \
+        .
+
+docker-push-development:
+    docker push "{{ DEVELOPMENT_DOCKER_IMAGE_TAG }}"
+
+docker-push-production:
+    docker push "{{ PRODUCTION_DOCKER_IMAGE_TAG }}"
+
+docker-run-development:
+    docker run \
+        --rm \
+        --name=hm-api-node \
+        --publish=0.0.0.0:58136:58136 \
+        --env-file=.env.development.local.example.docker \
+        "{{ DEVELOPMENT_DOCKER_IMAGE_TAG }}"
+
+docker-run-production:
+    docker run \
+        --rm \
+        --name=hm-api-node \
+        --publish=0.0.0.0:58136:58136 \
+        --env-file=.env.production.local.example \
+        "{{ PRODUCTION_DOCKER_IMAGE_TAG }}"
+
+install-dependencies:
+    pnpm install
 
 lint-javascript:
     pnpm run lint-javascript
@@ -22,49 +50,21 @@ lint-javascript-fix:
 static-type-check-typescript:
     pnpm run static-type-check-typescript
 
-docker-build-development:
-    docker build \
-        --file=Dockerfile.development \
-        --tag="{{ DEVELOPMENT_DOCKER_IMAGE_TAG }}" \
-        .
+test:
+    pnpm run test
 
-docker-push-development:
-    docker push "{{ DEVELOPMENT_DOCKER_IMAGE_TAG }}"
-
-docker-run-development:
-    docker run \
-        --rm \
-        --name=hm-api-node \
-        --publish=0.0.0.0:58136:58136 \
-        --env-file=.env.development.local.example.docker \
-        "{{ DEVELOPMENT_DOCKER_IMAGE_TAG }}"
-
-docker-build-production:
-    docker build \
-        --file=Dockerfile \
-        --tag="{{ PRODUCTION_DOCKER_IMAGE_TAG }}" \
-        .
-
-docker-push-production:
-    docker push "{{ PRODUCTION_DOCKER_IMAGE_TAG }}"
-
-docker-run-production:
-    docker run \
-        --rm \
-        --name=hm-api-node \
-        --publish=0.0.0.0:58136:58136 \
-        --env-file=.env.production.local.example \
-        "{{ PRODUCTION_DOCKER_IMAGE_TAG }}"
+update-lock-file:
+    pnpm install --lockfile-only
 
 # Docker Compose
 docker-compose-build:
     docker compose --file=docker-compose.development.yaml build
 
-docker-compose-up:
-    docker compose --file=docker-compose.development.yaml up --detach
+docker-compose-down:
+    docker compose --file=docker-compose.development.yaml down --volumes
 
 docker-compose-stop:
     docker compose --file=docker-compose.development.yaml stop
 
-docker-compose-down:
-    docker compose --file=docker-compose.development.yaml down --volumes
+docker-compose-up:
+    docker compose --file=docker-compose.development.yaml up --detach

@@ -3,14 +3,8 @@ ssh:
     ssh hongbo-miao@10.211.55.39
 
 # Windows
-show-process:
-    Get-Process
-
-show-service:
-    Get-Service
-
-show-history:
-    Get-History
+show-command-location:
+    where.exe xxx
 
 show-connection:
     netstat
@@ -18,11 +12,17 @@ show-connection:
 show-current-user:
     whoami
 
-show-command-location:
-    where.exe xxx
+show-history:
+    Get-History
 
 show-powershell-version:
     $PSVersionTable.PSVersion
+
+show-process:
+    Get-Process
+
+show-service:
+    Get-Service
 
 # Execution policy
 execution-policy-get:
@@ -39,8 +39,8 @@ trace:
     sxstrace parse -logfile:sxstrace.etl -outfile:sxstrace.txt
 
 # Event
-show-event:
-    Get-EventLog -LogName Application -Newest 10
-
 open-event-viewer:
     Start-Process -FilePath "eventvwr.msc"
+
+show-event:
+    Get-EventLog -LogName Application -Newest 10

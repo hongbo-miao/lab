@@ -1,17 +1,11 @@
+apply:
+    tofu apply
+
 initialize:
     tofu init -upgrade
 
 initialize-without-backend:
     tofu init -backend=false -upgrade
-
-plan:
-    tofu plan
-
-apply:
-    tofu apply
-
-static-type-check-opentofu:
-    tofu validate
 
 patch-kube-system:
     kubectl patch deployment cilium-operator --namespace=kube-system --type=merge --patch='{"spec":{"template":{"spec":{"nodeSelector":{"environment":"production"},"tolerations":[{"key":"CriticalAddonsOnly","operator":"Exists"},{"key":"node.cilium.io/agent-not-ready","operator":"Exists"},{"key":"node.kubernetes.io/not-ready","operator":"Exists"},{"key":"environment","operator":"Equal","value":"production","effect":"NoSchedule"}]}}}}'
@@ -20,3 +14,9 @@ patch-kube-system:
     kubectl patch deployment hubble-relay --namespace=kube-system --type=merge --patch='{"spec":{"template":{"spec":{"nodeSelector":{"environment":"production"},"tolerations":[{"key":"CriticalAddonsOnly","operator":"Exists"},{"key":"environment","operator":"Equal","value":"production","effect":"NoSchedule"}]}}}}'
     kubectl patch deployment hubble-ui --namespace=kube-system --type=merge --patch='{"spec":{"template":{"spec":{"nodeSelector":{"environment":"production"},"tolerations":[{"key":"CriticalAddonsOnly","operator":"Exists"},{"key":"environment","operator":"Equal","value":"production","effect":"NoSchedule"}]}}}}'
     kubectl patch deployment metrics-server --namespace=kube-system --type=merge --patch='{"spec":{"template":{"spec":{"nodeSelector":{"environment":"production"},"tolerations":[{"key":"CriticalAddonsOnly","operator":"Exists"},{"key":"environment","operator":"Equal","value":"production","effect":"NoSchedule"}]}}}}'
+
+plan:
+    tofu plan
+
+static-type-check-opentofu:
+    tofu validate

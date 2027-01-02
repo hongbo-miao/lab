@@ -2,6 +2,13 @@ stacks := "mujoco newton genesis-world isaac-lab"
 
 # Run on the VM
 
+dev: rerun-start
+    #!/usr/bin/env bash
+    set -euo pipefail
+    export RERUN_RECORDING_ID="robot-simulators-$(date +%Y%m%d-%H%M%S)"
+    for stack in {{ stacks }}; do (cd $stack && just dev); done
+    cd report && just dev
+
 install-dependencies:
     for stack in {{ stacks }} report rerun-server; do (cd $stack && just install-dependencies) || exit 1; done
 
@@ -10,13 +17,6 @@ rerun-start:
 
 rerun-stop:
     pkill -f "[r]erun --serve-web" || true
-
-dev: rerun-start
-    #!/usr/bin/env bash
-    set -euo pipefail
-    export RERUN_RECORDING_ID="robot-simulators-$(date +%Y%m%d-%H%M%S)"
-    for stack in {{ stacks }}; do (cd $stack && just dev); done
-    cd report && just dev
 
 # Run on your laptop
 

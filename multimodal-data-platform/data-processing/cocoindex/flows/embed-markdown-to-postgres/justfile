@@ -1,18 +1,9 @@
-update-lock-file:
-    uv lock
-
-install-dependencies:
-    uv sync --dev
-
 dev:
     export COCOINDEX_DATABASE_URL="postgresql://cocoindex_user:passw0rd@localhost:5432/cocoindex_db" && \
     uv run uvtask dev
 
-test:
-    uv run uvtask test
-
-test-coverage:
-    uv run uvtask test-coverage
+install-dependencies:
+    uv sync --dev
 
 postgres:
     docker run \
@@ -23,3 +14,12 @@ postgres:
         --env=POSTGRES_PASSWORD=passw0rd \
         --detach \
         docker.io/pgvector/pgvector:0.8.1-pg18-trixie
+
+test:
+    uv run uvtask test
+
+test-coverage:
+    uv run uvtask test-coverage
+
+update-lock-file:
+    uv lock

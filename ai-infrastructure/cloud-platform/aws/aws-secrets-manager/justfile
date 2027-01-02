@@ -1,20 +1,20 @@
-aws-secrets-manager-secret-list:
-    aws secretsmanager list-secrets
-
-aws-secrets-manager-secret-describe:
-    aws secretsmanager describe-secret \
-        --secret-id=arn:aws:secretsmanager:us-west-2:272394222652:secret:xxx
+aws-secrets-manager-secret-create-hm-amazon-rds-production-hm-iot-db-public-read-only:
+    aws secretsmanager create-secret \
+        --name=hm/amazon-rds/production_hm_iot_db/public/read_only \
+        --region=us-west-2 \
+        --secret-string=file://secrets/hm-amazon-rds-production-hm-iot-db-public-read-only-user-credentials.json
 
 aws-secrets-manager-secret-delete:
     aws secretsmanager delete-secret \
         --secret-id=arn:aws:secretsmanager:us-west-2:272394222652:secret:xxx \
         --force-delete-without-recovery
 
-aws-secrets-manager-secret-create-hm-amazon-rds-production-hm-iot-db-public-read-only:
-    aws secretsmanager create-secret \
-        --name=hm/amazon-rds/production_hm_iot_db/public/read_only \
-        --region=us-west-2 \
-        --secret-string=file://secrets/hm-amazon-rds-production-hm-iot-db-public-read-only-user-credentials.json
+aws-secrets-manager-secret-describe:
+    aws secretsmanager describe-secret \
+        --secret-id=arn:aws:secretsmanager:us-west-2:272394222652:secret:xxx
+
+aws-secrets-manager-secret-list:
+    aws secretsmanager list-secrets
 
 # HM Jira
 aws-secrets-manager-secret-create-hm-jira:

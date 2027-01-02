@@ -1,17 +1,11 @@
-install-toolchain:
-    rustup install
-
-update:
-    cargo update
-
 check:
     cargo check
 
 dev:
     ENVIRONMENT=development cargo run
 
-test:
-    cargo test --all-features
+install-toolchain:
+    rustup install
 
 lint-rust-clippy:
     cargo clippy
@@ -24,3 +18,9 @@ lint-rust-rustfmt:
 
 lint-rust-rustfmt-fix:
     cargo fmt --all
+
+test:
+    cargo test --all-features
+
+update:
+    cargo update

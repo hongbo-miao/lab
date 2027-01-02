@@ -1,31 +1,5 @@
 context := "kind-hm-argo-workflows"
 
-kind-up:
-    kind create cluster --config=kubernetes/kind/kind-cluster.yaml
-
-kind-down:
-    kind delete cluster --name=hm-argo-workflows
-
-tilt-up:
-    kubectl config use-context kind-hm-argo-workflows
-    tilt up
-
-train-model minimum-accuracy="0.95":
-    argo --context={{ context }} --namespace=argo submit workflows/train-model.yaml --parameter=minimum-accuracy={{ minimum-accuracy }} --watch
-
-process-recordings recording-count="8":
-    kubectl --context={{ context }} --namespace=argo apply --filename=workflows/process-recordings.yaml
-    argo --context={{ context }} --namespace=argo submit --from=workflowtemplate/process-recordings --parameter=recording-count={{ recording-count }} --watch
-
-corrupt-recording recording="recording-5":
-    kubectl --context={{ context }} --namespace=argo create configmap corrupted-recording --from-literal=recording={{ recording }}
-
-repair-recording:
-    kubectl --context={{ context }} --namespace=argo delete configmap corrupted-recording
-
-inspect-flights:
-    argo --context={{ context }} --namespace=argo submit workflows/inspect-flights.yaml --watch
-
 # Counts the cycles of the same recording with Rust and with Python
 compare-languages:
     cargo build --release --manifest-path=cycle-counter/Cargo.toml
@@ -33,19 +7,45 @@ compare-languages:
     cycle-counter/target/release/cycle-counter count 1 /tmp/recording.bin /tmp/cycles.csv
     cd flight-inspector && uv run python src/count_cycles.py /tmp/recording.bin
 
-# Runs only the failed steps of the latest workflow, and the steps after them
-retry:
-    argo --context={{ context }} --namespace=argo retry @latest --watch
+corrupt-recording recording="recording-5":
+    kubectl --context={{ context }} --namespace=argo create configmap corrupted-recording --from-literal=recording={{ recording }}
+
+inspect-flights:
+    argo --context={{ context }} --namespace=argo submit workflows/inspect-flights.yaml --watch
+
+kind-down:
+    kind delete cluster --name=hm-argo-workflows
+
+kind-up:
+    kind create cluster --config=kubernetes/kind/kind-cluster.yaml
 
 logs:
     argo --context={{ context }} --namespace=argo logs @latest
 
-schedule-nightly:
-    kubectl --context={{ context }} --namespace=argo apply --filename=workflows/process-recordings.yaml --filename=workflows/process-recordings-nightly.yaml
+process-recordings recording-count="8":
+    kubectl --context={{ context }} --namespace=argo apply --filename=workflows/process-recordings.yaml
+    argo --context={{ context }} --namespace=argo submit --from=workflowtemplate/process-recordings --parameter=recording-count={{ recording-count }} --watch
+
+repair-recording:
+    kubectl --context={{ context }} --namespace=argo delete configmap corrupted-recording
+
+# Runs only the failed steps of the latest workflow, and the steps after them
+retry:
+    argo --context={{ context }} --namespace=argo retry @latest --watch
 
 # Runs the nightly workflow now instead of at 2 AM
 run-nightly:
     argo --context={{ context }} --namespace=argo submit --from=cronworkflow/process-recordings-nightly --watch
+
+schedule-nightly:
+    kubectl --context={{ context }} --namespace=argo apply --filename=workflows/process-recordings.yaml --filename=workflows/process-recordings-nightly.yaml
+
+tilt-up:
+    kubectl config use-context kind-hm-argo-workflows
+    tilt up
+
+train-model minimum-accuracy="0.95":
+    argo --context={{ context }} --namespace=argo submit workflows/train-model.yaml --parameter=minimum-accuracy={{ minimum-accuracy }} --watch
 
 unschedule-nightly:
     kubectl --context={{ context }} --namespace=argo delete --filename=workflows/process-recordings-nightly.yaml

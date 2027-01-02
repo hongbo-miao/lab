@@ -1,3 +1,6 @@
+aws-credentials-show:
+    cat ~/.aws/credentials
+
 aws-install:
     # https://docs.aws.amazon.com/cli/latest/userguide/getting-started-version.html
     # https://github.com/aws/aws-cli/tags
@@ -11,20 +14,11 @@ aws-profile-create:
     # Default region name: us-west-2
     # Default output format:
 
-aws-sso-configure:
-    aws configure sso
-
-aws-sso-sign-in:
-    aws sso login --profile=hm
-
 aws-profile-list:
     aws configure list-profiles
 
 aws-profile-show:
     aws configure list --profile=hm
-
-aws-credentials-show:
-    cat ~/.aws/credentials
 
 aws-service-quotas-service-list:
     aws service-quotas list-services --no-cli-pager
@@ -32,3 +26,9 @@ aws-service-quotas-service-list:
 aws-service-quotas-service-quotas-list:
     aws service-quotas list-service-quotas --service-code=glue --no-cli-pager
     aws service-quotas list-service-quotas --service-code=databrew --no-cli-pager
+
+aws-sso-configure:
+    aws configure sso
+
+aws-sso-sign-in:
+    aws sso login --profile=hm

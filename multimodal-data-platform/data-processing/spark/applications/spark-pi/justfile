@@ -1,3 +1,6 @@
+kubectl-delete-spark-applications-in-kubernetes-cluster:
+    kubectl delete pods --namespace=hm-spark --selector=spark-app-name=spark-pi
+
 kubectl-set-up-namespace:
     kubectl create namespace hm-spark
     kubectl create rolebinding spark-edit --clusterrole=edit --serviceaccount=hm-spark:default --namespace=hm-spark
@@ -11,6 +14,3 @@ spark-submit-to-kubernetes-cluster:
         --conf=spark.kubernetes.namespace=hm-spark \
         --conf=spark.kubernetes.container.image=docker.io/apache/spark:4.3.0-scala2.13-java21-python3-ubuntu \
         local:///opt/spark/examples/jars/spark-examples.jar
-
-kubectl-delete-spark-applications-in-kubernetes-cluster:
-    kubectl delete pods --namespace=hm-spark --selector=spark-app-name=spark-pi

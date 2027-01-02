@@ -1,8 +1,8 @@
-install:
-    sudo apt-get install --yes iverilog
-
 compile:
     iverilog -o output/main src/main.v
+
+install:
+    sudo apt-get install --yes iverilog
 
 run:
     vvp output/main

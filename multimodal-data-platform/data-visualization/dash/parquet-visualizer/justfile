@@ -1,11 +1,12 @@
-update-lock-file:
-    uv lock
+dev:
+    uv run uvtask dev
 
 install-dependencies:
     uv sync --dev
 
-dev:
-    uv run uvtask dev
+publish-docker-image:
+    docker build --platform=linux/amd64 --tag=harbor.hongbomiao.com/hm/parquet-visualizer:latest .
+    docker push harbor.hongbomiao.com/hm/parquet-visualizer:latest
 
 test:
     uv run uvtask test
@@ -13,6 +14,5 @@ test:
 test-coverage:
     uv run uvtask test-coverage
 
-publish-docker-image:
-    docker build --platform=linux/amd64 --tag=harbor.hongbomiao.com/hm/parquet-visualizer:latest .
-    docker push harbor.hongbomiao.com/hm/parquet-visualizer:latest
+update-lock-file:
+    uv lock

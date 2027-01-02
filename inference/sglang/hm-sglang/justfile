@@ -1,20 +1,20 @@
-update-lock-file:
-    uv lock
-
-install-dependencies:
-    uv sync --dev
+dev:
+    uv run uvtask dev
 
 download-model:
     hf download Qwen/Qwen2.5-0.5B-Instruct
 
+install-dependencies:
+    uv sync --dev
+
 launch-server:
     uv run uvtask launch-server
-
-dev:
-    uv run uvtask dev
 
 test:
     uv run uvtask test
 
 test-coverage:
     uv run uvtask test-coverage
+
+update-lock-file:
+    uv lock

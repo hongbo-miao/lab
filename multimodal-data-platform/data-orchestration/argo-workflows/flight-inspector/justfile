@@ -1,6 +1,3 @@
-update-lock-file:
-    uv lock
-
 install-dependencies:
     uv sync --dev
 
@@ -9,3 +6,6 @@ test:
 
 test-coverage:
     uv run uvtask test-coverage
+
+update-lock-file:
+    uv lock

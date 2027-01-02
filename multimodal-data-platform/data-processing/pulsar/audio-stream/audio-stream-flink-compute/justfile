@@ -1,11 +1,11 @@
-update-lock-file:
-    uv lock
+dev:
+    uv run uvtask dev
 
 install-dependencies:
     uv sync --dev
 
-dev:
-    uv run uvtask dev
+integration-test:
+    docker compose --file=docker-compose.integration-test.yaml up --build --exit-code-from=integration-test
 
 test:
     uv run uvtask test
@@ -13,5 +13,5 @@ test:
 test-coverage:
     uv run uvtask test-coverage
 
-integration-test:
-    docker compose --file=docker-compose.integration-test.yaml up --build --exit-code-from=integration-test
+update-lock-file:
+    uv lock

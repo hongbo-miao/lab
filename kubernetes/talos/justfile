@@ -14,10 +14,19 @@ INSTALL_IMAGE := "factory.talos.dev/metal-installer/376567988ad370138ad8b2698212
 KUBERNETES_VERSION := "1.36.8"
 CILIUM_VERSION := "1.20.6"
 
-# Keep secrets.yaml safe, the cluster can't be managed without it
-generate-secrets:
-    mkdir -p .generated
-    talosctl gen secrets --output-file=.generated/secrets.yaml
+apply-config:
+    for ip in {{ CONTROL_PLANE_IPS }}; do talosctl apply-config --nodes=$ip --file=.generated/controlplane.yaml || exit 1; done
+    for ip in {{ WORKER_IPS }}; do talosctl apply-config --nodes=$ip --file=.generated/worker.yaml || exit 1; done
+
+bootstrap:
+    talosctl bootstrap
+    talosctl kubeconfig .generated/kubeconfig --force
+    for i in $(seq 60); do kubectl get --raw=/readyz --request-timeout=5s && exit 0; sleep 5; done; exit 1
+
+check-health:
+    talosctl health
+    cilium status --wait
+    cilium encryption status
 
 generate-config:
     talosctl gen config {{ CLUSTER_NAME }} https://{{ VIRTUAL_IP }}:6443 \
@@ -35,19 +44,10 @@ generate-config:
     talosctl config endpoint {{ CONTROL_PLANE_IPS }}
     talosctl config node {{ FIRST_CONTROL_PLANE_IP }}
 
-# A new node has no certificates yet, so the first config is sent with --insecure
-install-nodes:
-    for ip in {{ CONTROL_PLANE_IPS }}; do talosctl apply-config --insecure --nodes=$ip --file=.generated/controlplane.yaml || exit 1; done
-    for ip in {{ WORKER_IPS }}; do talosctl apply-config --insecure --nodes=$ip --file=.generated/worker.yaml || exit 1; done
-
-apply-config:
-    for ip in {{ CONTROL_PLANE_IPS }}; do talosctl apply-config --nodes=$ip --file=.generated/controlplane.yaml || exit 1; done
-    for ip in {{ WORKER_IPS }}; do talosctl apply-config --nodes=$ip --file=.generated/worker.yaml || exit 1; done
-
-bootstrap:
-    talosctl bootstrap
-    talosctl kubeconfig .generated/kubeconfig --force
-    for i in $(seq 60); do kubectl get --raw=/readyz --request-timeout=5s && exit 0; sleep 5; done; exit 1
+# Keep secrets.yaml safe, the cluster can't be managed without it
+generate-secrets:
+    mkdir -p .generated
+    talosctl gen secrets --output-file=.generated/secrets.yaml
 
 install-cilium:
     helm upgrade cilium oci://quay.io/cilium/charts/cilium \
@@ -56,10 +56,10 @@ install-cilium:
         --namespace=kube-system \
         --values=cilium/cilium-values.yaml
 
-check-health:
-    talosctl health
-    cilium status --wait
-    cilium encryption status
+# A new node has no certificates yet, so the first config is sent with --insecure
+install-nodes:
+    for ip in {{ CONTROL_PLANE_IPS }}; do talosctl apply-config --insecure --nodes=$ip --file=.generated/controlplane.yaml || exit 1; done
+    for ip in {{ WORKER_IPS }}; do talosctl apply-config --insecure --nodes=$ip --file=.generated/worker.yaml || exit 1; done
 
 upgrade-kubernetes:
     talosctl upgrade-k8s --to={{ KUBERNETES_VERSION }}

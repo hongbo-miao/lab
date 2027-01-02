@@ -1,17 +1,17 @@
-update-lock-file:
-    uv lock
-
-install-dependencies:
-    uv sync --dev
-
 deploy:
     uv run uvtask deploy
 
-undeploy:
-    uv run uvtask undeploy
+install-dependencies:
+    uv sync --dev
 
 test:
     uv run uvtask test
 
 test-coverage:
     uv run uvtask test-coverage
+
+undeploy:
+    uv run uvtask undeploy
+
+update-lock-file:
+    uv lock

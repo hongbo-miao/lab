@@ -1,5 +1,5 @@
-update-lock-file:
-    uv lock
+download-examples:
+    uv run axolotl fetch examples
 
 install-dependencies:
     uv sync --extra=build
@@ -12,9 +12,9 @@ test:
 test-coverage:
     uv run uvtask test-coverage
 
-download-examples:
-    uv run axolotl fetch examples
-
 train:
     uv run axolotl train config/llama-3/lora-1b.yaml
     uv run axolotl train config/llama-3/qlora-1b.yaml
+
+update-lock-file:
+    uv lock

@@ -2,32 +2,27 @@
 export INFLUXDB3_HOST_URL := "https://influxdb.hongbomiao.com"
 export INFLUXDB3_AUTH_TOKEN := "xxx"
 
-influxdb-install:
-    brew install influxdb
-
-influxdb-version:
-    influxdb3 --version
-
-influxdb-ping:
-    curl --header "Authorization: Bearer ${INFLUXDB3_AUTH_TOKEN}" "${INFLUXDB3_HOST_URL}/ping"
-
-influxdb-database-list:
-    influxdb3 show databases
-
 influxdb-database-create:
     influxdb3 create database production-hm-sensor-data
 
 influxdb-database-delete:
     influxdb3 delete database production-hm-sensor-data
 
+influxdb-database-list:
+    influxdb3 show databases
+
+influxdb-install:
+    brew install influxdb
+
+influxdb-ping:
+    curl --header "Authorization: Bearer ${INFLUXDB3_AUTH_TOKEN}" "${INFLUXDB3_HOST_URL}/ping"
+
+influxdb-version:
+    influxdb3 --version
+
 # hm-grinding-wheel-station
 influxdb-create-grinding-wheel-station-database:
     influxdb3 create database hm-grinding-wheel-station
-
-influxdb-write-grinding-wheel-station-data:
-    curl --fail --silent --show-error --location https://influx-testdata.s3.amazonaws.com/machine-production.csv | \
-        awk -f queries/hm-grinding-wheel-station/000001_convert_machine_production_to_line_protocol.awk | \
-        influxdb3 write --database=hm-grinding-wheel-station --precision=ms
 
 influxdb-query-machinery:
     influxdb3 query \
@@ -39,6 +34,11 @@ influxdb-query-tag-values:
         --database=hm-grinding-wheel-station \
         --language=influxql \
         --file=queries/explore/tag_values.influxql
+
+influxdb-write-grinding-wheel-station-data:
+    curl --fail --silent --show-error --location https://influx-testdata.s3.amazonaws.com/machine-production.csv | \
+        awk -f queries/hm-grinding-wheel-station/000001_convert_machine_production_to_line_protocol.awk | \
+        influxdb3 write --database=hm-grinding-wheel-station --precision=ms
 
 # InfluxDB 3 Explorer
 influxdb-explorer:

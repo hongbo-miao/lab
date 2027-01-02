@@ -1,5 +1,5 @@
-update-lock-file:
-    uv lock
+dev:
+    uv run uvtask dev
 
 install-dependencies:
     uv sync --dev
@@ -7,11 +7,11 @@ install-dependencies:
 start-models:
     llama-server --models-preset models.ini --host 127.0.0.1 --port 8080
 
-dev:
-    uv run uvtask dev
-
 test:
     uv run uvtask test
 
 test-coverage:
     uv run uvtask test-coverage
+
+update-lock-file:
+    uv lock

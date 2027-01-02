@@ -4,11 +4,11 @@ clear-command-window:
 clear-workspace:
     clear
 
+open-deep-network-designer:
+    deepNetworkDesigner
+
 show-user-work-path:
     userpath
 
 which:
     which configureKalmanFilter
-
-open-deep-network-designer:
-    deepNetworkDesigner

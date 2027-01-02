@@ -1,14 +1,14 @@
-update-lock-file:
-    pnpm install --lockfile-only
+dev:
+    pnpm run dev
 
 install-dependencies:
     pnpm install
-
-dev:
-    pnpm run dev
 
 lint-javascript:
     pnpm run lint-javascript
 
 lint-javascript-fix:
     pnpm run lint-javascript-fix
+
+update-lock-file:
+    pnpm install --lockfile-only

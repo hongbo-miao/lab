@@ -1,3 +1,6 @@
+apply:
+    tofu apply
+
 initialize:
     tofu init -upgrade
 
@@ -6,9 +9,6 @@ initialize-without-backend:
 
 plan:
     tofu plan
-
-apply:
-    tofu apply
 
 static-type-check-opentofu:
     tofu validate

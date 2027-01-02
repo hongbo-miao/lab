@@ -1,25 +1,28 @@
-kind-up:
-    kind create cluster --config=kubernetes/kind/kind-cluster.yaml
+flink-ui:
+    kubectl --context=kind-flink-stream-ai-inference --namespace=stream-ai-inference port-forward svc/triage-and-answer-support-ticket-rest 25784:8081
+
+integration-test:
+    docker compose --file=triage-and-answer-support-ticket/docker-compose.integration-test.yaml up --build --exit-code-from=integration-test
 
 kind-down:
     kind delete cluster --name=flink-stream-ai-inference
 
-tilt-up:
-    kubectl config use-context kind-flink-stream-ai-inference
-    tilt up
+kind-up:
+    kind create cluster --config=kubernetes/kind/kind-cluster.yaml
 
-ollama-serve:
-    OLLAMA_HOST=0.0.0.0:11434 ollama serve
+ollama-list:
+    curl --silent http://127.0.0.1:11434/api/tags | jq
 
 ollama-pull:
     ollama pull qwen3:0.6b
     ollama pull all-minilm:22m
 
-ollama-list:
-    curl --silent http://127.0.0.1:11434/api/tags | jq
+ollama-serve:
+    OLLAMA_HOST=0.0.0.0:11434 ollama serve
 
-flink-ui:
-    kubectl --context=kind-flink-stream-ai-inference --namespace=stream-ai-inference port-forward svc/triage-and-answer-support-ticket-rest 25784:8081
+tilt-up:
+    kubectl config use-context kind-flink-stream-ai-inference
+    tilt up
 
 union-read-report:
     #!/usr/bin/env bash
@@ -46,6 +49,3 @@ union-read-report:
         | sort --unique \
         | sed 's/^/  /'
     echo "================================================================"
-
-integration-test:
-    docker compose --file=triage-and-answer-support-ticket/docker-compose.integration-test.yaml up --build --exit-code-from=integration-test

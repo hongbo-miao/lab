@@ -1,8 +1,8 @@
-update-lock-file:
-    uv lock
-
 install-dependencies:
     uv sync --dev
+
+prowler-aws:
+    uv run uvtask prowler aws
 
 test:
     uv run uvtask test
@@ -10,5 +10,5 @@ test:
 test-coverage:
     uv run uvtask test-coverage
 
-prowler-aws:
-    uv run uvtask prowler aws
+update-lock-file:
+    uv lock

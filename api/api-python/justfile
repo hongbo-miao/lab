@@ -1,13 +1,19 @@
 PRODUCTION_DOCKER_IMAGE_TAG := "ghcr.io/hongbo-miao/api-python:latest"
 
-update-lock-file:
-    uv lock
+dev:
+    uv run uvtask dev
+
+docker-build:
+    docker build --tag="{{ PRODUCTION_DOCKER_IMAGE_TAG }}" .
+
+docker-push:
+    docker push "{{ PRODUCTION_DOCKER_IMAGE_TAG }}"
+
+docker-run:
+    docker run --publish=0.0.0.0:35903:35903 --name=hm-api-python --rm "{{ PRODUCTION_DOCKER_IMAGE_TAG }}"
 
 install-dependencies:
     uv sync --dev
-
-dev:
-    uv run uvtask dev
 
 serve:
     uv run uvtask serve
@@ -18,11 +24,5 @@ test:
 test-coverage:
     uv run uvtask test-coverage
 
-docker-build:
-    docker build --tag="{{ PRODUCTION_DOCKER_IMAGE_TAG }}" .
-
-docker-push:
-    docker push "{{ PRODUCTION_DOCKER_IMAGE_TAG }}"
-
-docker-run:
-    docker run --publish=0.0.0.0:35903:35903 --name=hm-api-python --rm "{{ PRODUCTION_DOCKER_IMAGE_TAG }}"
+update-lock-file:
+    uv lock

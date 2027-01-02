@@ -1,17 +1,8 @@
 LM_STUDIO_URL := "http://localhost:1234"
 MODEL := "qwen3-0.6b@q3_k_l"
 
-sign-in:
-    lms login
-
 get-model:
     lms get {{ MODEL }}
-
-load-model:
-    lms load {{ MODEL }}
-
-unload-model:
-    lms unload {{ MODEL }}
 
 list-models:
     lms ls
@@ -19,11 +10,8 @@ list-models:
 list-running-models:
     lms ps
 
-start-server:
-    lms server start
-
-stop-server:
-    lms server stop
+load-model:
+    lms load {{ MODEL }}
 
 query:
     curl {{ LM_STUDIO_URL }}/v1/chat/completions \
@@ -35,3 +23,15 @@ query:
                 {"role": "user", "content": "What is gravity?"} \
             ] \
         }'
+
+sign-in:
+    lms login
+
+start-server:
+    lms server start
+
+stop-server:
+    lms server stop
+
+unload-model:
+    lms unload {{ MODEL }}

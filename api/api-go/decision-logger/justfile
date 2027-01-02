@@ -1,6 +1,3 @@
-run:
-    go run main.go
-
 go-mod-initialize:
     go mod init github.com/hongbo-miao/lab/api/api-go/decision-logger
 
@@ -13,11 +10,8 @@ go-test:
 go-test-coverage:
     go test ./... -race -coverprofile=coverage.txt -covermode=atomic
 
-lint-go-fmt:
-    gofmt -l .
-
-lint-go-fmt-fix:
-    gofmt -w .
+gzip-call:
+    echo '{"foo": "bar"}' | gzip | curl --verbose --include --data-binary @- -H "Content-Encoding: gzip" http://localhost:41797/logs
 
 lint-go:
     golangci-lint run ./...
@@ -25,8 +19,14 @@ lint-go:
 lint-go-fix:
     golangci-lint run ./... --fix
 
-gzip-call:
-    echo '{"foo": "bar"}' | gzip | curl --verbose --include --data-binary @- -H "Content-Encoding: gzip" http://localhost:41797/logs
+lint-go-fmt:
+    gofmt -l .
+
+lint-go-fmt-fix:
+    gofmt -w .
+
+run:
+    go run main.go
 
 # Docker
 docker-build:

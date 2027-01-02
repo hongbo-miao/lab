@@ -1,14 +1,14 @@
-update-lock-file:
-    uv lock
+dev:
+    uv run python src/main.py
 
 install-dependencies:
     uv sync --dev
-
-dev:
-    uv run python src/main.py
 
 test:
     uv run pytest --verbose --verbose
 
 test-coverage:
     uv run pytest --cov=. --cov-report=xml
+
+update-lock-file:
+    uv lock

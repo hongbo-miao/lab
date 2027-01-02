@@ -1,14 +1,14 @@
-update-lock-file:
-    uv lock
-
-install-dependencies:
-    uv sync --dev
-
 docker-build:
     docker build --tag=ghcr.io/hongbo-miao/opal-client:latest .
 
 docker-push:
     docker push ghcr.io/hongbo-miao/opal-client:latest
 
+install-dependencies:
+    uv sync --dev
+
 integration-test:
     docker compose --file=docker-compose.integration-test.yaml up --build --exit-code-from=integration-test
+
+update-lock-file:
+    uv lock

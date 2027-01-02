@@ -1,11 +1,8 @@
-update-lock-file:
-    uv lock
+dev:
+    uv run uvtask dev
 
 install-dependencies:
     uv sync --dev
-
-dev:
-    uv run uvtask dev
 
 [positional-arguments]
 recommend *titles:
@@ -16,3 +13,6 @@ test:
 
 test-coverage:
     uv run uvtask test-coverage
+
+update-lock-file:
+    uv lock
