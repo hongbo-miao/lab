@@ -4,7 +4,7 @@ const convertToNumber = (val: string): number | null => {
   }
 
   // Remove digit grouping
-  const numberString = val.replace(/,/, '');
+  const numberString = val.replaceAll(',', '');
   return Number(numberString);
 };
 
