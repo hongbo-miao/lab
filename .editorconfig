@@ -10,7 +10,7 @@ indent_style = space
 insert_final_newline = true
 trim_trailing_whitespace = true
 
-[{*.bazel,*.cfg,*.cs,*.idl,*.influxql,*.ipynb,*.jl,*.kt,*.kts,*.lua,*.m,*.p4,*.ps1,*.py,*.pyi,*.qml,*.repl,*.rs,*.s,*.scad,*.sol,*.sql,justfile,Tiltfile}]
+[{*.bazel,*.cfg,*.cs,*.idl,*.influxql,*.ipynb,*.jl,*.kt,*.kts,*.lua,*.m,*.p4,*.ps1,*.py,*.pyi,*.qml,*.repl,*.rs,*.s,*.scad,*.sol,*.sql,Dockerfile,justfile,Tiltfile}]
 indent_size = 4
 
 [{*.dbc,*.gd,*.gdshader,*.go,*.rego,*.sln,Caddyfile,go.mod}]

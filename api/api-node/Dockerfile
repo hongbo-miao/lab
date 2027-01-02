@@ -7,7 +7,7 @@ COPY ["package.json", "pnpm-lock.yaml", "pnpm-workspace.yaml", "./"]
 RUN pnpm install --frozen-lockfile
 COPY . ./
 RUN pnpm run build \
-  && pnpm prune --prod
+    && pnpm prune --prod
 
 # Minimal image without shell or package manager
 FROM gcr.io/distroless/nodejs26-debian13:nonroot AS release

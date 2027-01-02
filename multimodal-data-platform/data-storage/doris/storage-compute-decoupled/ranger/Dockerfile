@@ -10,11 +10,11 @@ ARG RANGER_DORIS_PLUGIN_DIRECTORY=/opt/ranger/admin/ews/webapp/WEB-INF/classes/r
 RUN set -eu \
     && mkdir --parents "${RANGER_DORIS_PLUGIN_DIRECTORY}" \
     && curl --silent --show-error --fail --location \
-      --output "${RANGER_DORIS_PLUGIN_DIRECTORY}/ranger-doris-plugin.jar" \
-      "${RANGER_DORIS_PLUGIN_JAR_URL}" \
+        --output "${RANGER_DORIS_PLUGIN_DIRECTORY}/ranger-doris-plugin.jar" \
+        "${RANGER_DORIS_PLUGIN_JAR_URL}" \
     && curl --silent --show-error --fail --location \
-      --output "${RANGER_DORIS_PLUGIN_DIRECTORY}/mysql-connector-java.jar" \
-      "${MYSQL_CONNECTOR_JAR_URL}"
+        --output "${RANGER_DORIS_PLUGIN_DIRECTORY}/mysql-connector-java.jar" \
+        "${MYSQL_CONNECTOR_JAR_URL}"
 
 # The sample services script logs in with the image's default admin password, and after a few
 # failed logins Ranger locks the admin account.

@@ -7,10 +7,10 @@ FROM docker.io/ubuntu:26.04
 # would mislead someone reading the logs to learn.
 RUN apt-get update \
     && apt-get install --yes --no-install-recommends \
-      charon-systemd \
-      iproute2 \
-      iputils-ping \
-      libstrongswan-standard-plugins \
-      strongswan-swanctl \
-      tcpdump \
+        charon-systemd \
+        iproute2 \
+        iputils-ping \
+        libstrongswan-standard-plugins \
+        strongswan-swanctl \
+        tcpdump \
     && rm --recursive --force /var/lib/apt/lists/*
