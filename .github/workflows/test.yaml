@@ -31,15 +31,20 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Find checks for README changes
+      - name: Find checks for README and justfile changes
         uses: dorny/paths-filter@ceb8a2b8f2d89434be7ff52d3de7ec3738c5cc9d # v4.0.3
-        id: readme-checks
+        id: readme-and-justfile-checks
         with:
           filters: |
             editorconfig:
               - '**/*'
               - '.editorconfig'
               - '.config/.editorconfig-checker.json'
+            justfile:
+              - '**/justfile'
+              - '.python-version'
+              - 'pyproject.toml'
+              - 'uv.lock'
             markdown:
               - '**/*.md'
               - '.node-version'
@@ -96,13 +101,13 @@ jobs:
               - 'package.json'
               - 'pnpm-lock.yaml'
               - 'pnpm-workspace.yaml'
-            other-than-readme:
-              - '!**/README.md'
-      # Skipped when only README files changed, so only the lints above run
+            other-than-readme-and-justfile:
+              - '!**/{README.md,justfile}'
+      # Skipped when only README files and justfiles changed, so only the lints above run
       - name: Find checks for other changes
         uses: dorny/paths-filter@ceb8a2b8f2d89434be7ff52d3de7ec3738c5cc9d # v4.0.3
         id: other-checks
-        if: ${{ steps.readme-checks.outputs.other-than-readme == 'true' }}
+        if: ${{ steps.readme-and-justfile-checks.outputs.other-than-readme-and-justfile == 'true' }}
         with:
           filters: |
             # Workflows
@@ -221,11 +226,6 @@ jobs:
               - 'package.json'
               - 'pnpm-lock.yaml'
               - 'pnpm-workspace.yaml'
-            justfile:
-              - '**/justfile'
-              - '.python-version'
-              - 'pyproject.toml'
-              - 'uv.lock'
             kubernetes:
               - 'kubernetes/manifests/**'
             matlab:
@@ -1075,16 +1075,16 @@ jobs:
       docker-compose: ${{ steps.other-checks.outputs.docker-compose }}
       dockerfile: ${{ steps.other-checks.outputs.dockerfile }}
       dotenv: ${{ steps.other-checks.outputs.dotenv }}
-      editorconfig: ${{ steps.readme-checks.outputs.editorconfig }}
+      editorconfig: ${{ steps.readme-and-justfile-checks.outputs.editorconfig }}
       github-actions: ${{ steps.other-checks.outputs.github-actions }}
       graphql: ${{ steps.other-checks.outputs.graphql }}
       html: ${{ steps.other-checks.outputs.html }}
       json: ${{ steps.other-checks.outputs.json }}
-      justfile: ${{ steps.other-checks.outputs.justfile }}
+      justfile: ${{ steps.readme-and-justfile-checks.outputs.justfile }}
       kubernetes: ${{ steps.other-checks.outputs.kubernetes }}
-      markdown: ${{ steps.readme-checks.outputs.markdown }}
+      markdown: ${{ steps.readme-and-justfile-checks.outputs.markdown }}
       matlab: ${{ steps.other-checks.outputs.matlab }}
-      natural-language: ${{ steps.readme-checks.outputs.natural-language }}
+      natural-language: ${{ steps.readme-and-justfile-checks.outputs.natural-language }}
       opentofu-doris-storage-compute-decoupled: ${{ steps.other-checks.outputs.opentofu-doris-storage-compute-decoupled }}
       opentofu-production-airbyte: ${{ steps.other-checks.outputs.opentofu-production-airbyte }}
       opentofu-production-apicurio-registry: ${{ steps.other-checks.outputs.opentofu-production-apicurio-registry }}
