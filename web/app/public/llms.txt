@@ -4,7 +4,7 @@
 
 ## Links
 
-- [Lab](https://github.com/hongbo-miao/lab): Research and development, with a focus on AI agents and physical AI
+- [Lab](https://github.com/hongbo-miao/lab): Research and development, with a focus on physical AI and AI agents
 - [GitHub](https://github.com/hongbo-miao)
 - [LinkedIn](https://www.linkedin.com/in/hongbomiao)
 - [X](https://x.com/hongbo_miao)

@@ -29,7 +29,7 @@
 
 # 🌊 introduction
 
-Exploring ideas, experimenting, and sharing knowledge. The current focus is AI agents and physical AI.
+Exploring ideas, experimenting, and sharing knowledge. The current focus is physical AI and AI agents.
 
 # 🪸 architecture
 
@@ -38,7 +38,7 @@ Some experiments go beyond what's practical in production. Take what works for y
 > [!NOTE]
 > The diagram may take a moment to load.
 
-![Architecture](https://github.com/user-attachments/assets/33b75865-2aa6-42f9-9d74-726968429a46)
+![Architecture](https://github.com/user-attachments/assets/99147e0c-85a1-40da-8a5e-000303cc1e68)
 
 # 🐚 tech stack
 
