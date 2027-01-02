@@ -38,3 +38,20 @@ func TestConfigureOPALClientSendsConfigAndToken(t *testing.T) {
 		t.Errorf("got config %+v", got)
 	}
 }
+
+func TestConfigureOPALClientReturnsErrorWhenRejected(t *testing.T) {
+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
+		w.WriteHeader(http.StatusUnauthorized)
+	}))
+	defer server.Close()
+	host, port, err := net.SplitHostPort(server.Listener.Addr().String())
+	if err != nil {
+		t.Fatal(err)
+	}
+	t.Setenv("OPAL_SERVER_HOST", host)
+	t.Setenv("OPAL_SERVER_PORT", port)
+
+	if _, err := ConfigureOPALClient(&OPALClientConfig{}); err == nil {
+		t.Error("got nil, want an error for a rejected config")
+	}
+}
