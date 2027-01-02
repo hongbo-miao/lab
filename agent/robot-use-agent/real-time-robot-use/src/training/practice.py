@@ -16,6 +16,7 @@ from training.types.practice_update import PracticeUpdate
 from training.types.training_config import PracticeConfig
 from training.utils.calculate_advantages import calculate_advantages
 from training.utils.calculate_log_probabilities import calculate_log_probabilities
+from training.utils.free_memory import free_memory
 from transformers import PreTrainedModel, PreTrainedTokenizerBase
 
 logger = logging.getLogger(__name__)
@@ -108,8 +109,7 @@ def learn_from_tries(
         weighted = log_probabilities * advantages[:, None].to(model.device)
         loss = -weighted[is_answer].sum() / answer_token_count
         loss.backward()
-        if model.device.type == "mps":
-            torch.mps.empty_cache()
+        free_memory()
     torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
     optimizer.step()
     optimizer.zero_grad()
