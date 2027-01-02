@@ -1,6 +1,6 @@
 install:
     sudo apt-get install --yes qemu-system-riscv64
-    sudo apt-get install --yes qemu-user
+    sudo apt-get install --yes --no-install-recommends qemu-user
 
 run:
     # Assemble the source file

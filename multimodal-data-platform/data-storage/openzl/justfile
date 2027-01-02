@@ -9,9 +9,9 @@ install-dependencies:
 
 # Skips the 28-byte header, splits the 28-byte stars into blocks of 5,000, and keeps about every fifth block for training
 download-data:
-    rm -rf data
+    rm -r -f data
     mkdir -p data/samples data/blocks
-    curl --silent --fail --show-error --location https://sun.aei.polsl.pl/~sdeor/corpus/sao.bz2 | bunzip2 | tail --bytes=+29 | split -b 140000 - data/blocks/
+    curl --silent --fail --show-error --location --proto '=https' https://sun.aei.polsl.pl/~sdeor/corpus/sao.bz2 | bunzip2 | tail --bytes=+29 | split -b 140000 - data/blocks/
     mv data/blocks/*[afkpuz] data/samples/
     cat data/blocks/* > data/stars
 

@@ -16,10 +16,10 @@ test-coverage:
 
 postgres:
     docker run \
-        --publish=0.0.0.0:5432:5432 \
+        --detach \
         --name=cocoindex-postgres \
+        --publish=0.0.0.0:5432:5432 \
         --env=POSTGRES_DB=cocoindex_db \
         --env=POSTGRES_USER=cocoindex_user \
         --env=POSTGRES_PASSWORD=passw0rd \
-        --detach \
         docker.io/pgvector/pgvector:0.8.1-pg18-trixie

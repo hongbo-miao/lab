@@ -29,27 +29,27 @@ bootstrap-polaris:
 
 list-principals:
     #!/usr/bin/env bash
-    TOKEN=$(curl --silent --fail --show-error --location "https://polaris.hongbomiao.com/api/catalog/v1/oauth/tokens" \
+    TOKEN=$(curl --silent --fail --show-error --location --proto '=https' "https://polaris.hongbomiao.com/api/catalog/v1/oauth/tokens" \
         --data "grant_type=client_credentials&client_id=polaris_admin_oryx&client_secret={{ POLARIS_CLIENT_SECRET }}&scope=PRINCIPAL_ROLE:service_admin" \
         | jq --raw-output '.access_token')
-    curl --silent --fail --show-error --location --header "Authorization: Bearer $TOKEN" \
+    curl --silent --fail --show-error --location --proto '=https' --header "Authorization: Bearer $TOKEN" \
         "https://polaris.hongbomiao.com/api/management/v1/principals" | jq .
 
 list-catalogs:
     #!/usr/bin/env bash
-    TOKEN=$(curl --silent --fail --show-error --location "https://polaris.hongbomiao.com/api/catalog/v1/oauth/tokens" \
+    TOKEN=$(curl --silent --fail --show-error --location --proto '=https' "https://polaris.hongbomiao.com/api/catalog/v1/oauth/tokens" \
         --data "grant_type=client_credentials&client_id=polaris_admin_oryx&client_secret={{ POLARIS_CLIENT_SECRET }}&scope=PRINCIPAL_ROLE:service_admin" \
         | jq --raw-output '.access_token')
-    curl --silent --fail --show-error --location --header "Authorization: Bearer $TOKEN" \
+    curl --silent --fail --show-error --location --proto '=https' --header "Authorization: Bearer $TOKEN" \
         "https://polaris.hongbomiao.com/api/management/v1/catalogs" | jq .
 
 # just create-catalog production production-hm-iceberg
 create-catalog catalog_name object_storage_bucket:
     #!/usr/bin/env bash
-    TOKEN=$(curl --silent --fail --show-error --location "https://polaris.hongbomiao.com/api/catalog/v1/oauth/tokens" \
+    TOKEN=$(curl --silent --fail --show-error --location --proto '=https' "https://polaris.hongbomiao.com/api/catalog/v1/oauth/tokens" \
         --data "grant_type=client_credentials&client_id=polaris_admin_oryx&client_secret={{ POLARIS_CLIENT_SECRET }}&scope=PRINCIPAL_ROLE:service_admin" \
         | jq --raw-output '.access_token')
-    curl --silent --fail --show-error --location \
+    curl --silent --fail --show-error --location --proto '=https' \
         --header "Authorization: Bearer $TOKEN" \
         --header "Content-Type: application/json" \
         "https://polaris.hongbomiao.com/api/management/v1/catalogs" \
@@ -70,29 +70,29 @@ create-catalog catalog_name object_storage_bucket:
 # just drop-catalog production
 drop-catalog catalog_name:
     #!/usr/bin/env bash
-    TOKEN=$(curl --silent --fail --show-error --location "https://polaris.hongbomiao.com/api/catalog/v1/oauth/tokens" \
+    TOKEN=$(curl --silent --fail --show-error --location --proto '=https' "https://polaris.hongbomiao.com/api/catalog/v1/oauth/tokens" \
         --data "grant_type=client_credentials&client_id=polaris_admin_oryx&client_secret={{ POLARIS_CLIENT_SECRET }}&scope=PRINCIPAL_ROLE:service_admin" \
         | jq --raw-output '.access_token')
-    curl --silent --fail --show-error --location --request DELETE \
+    curl --silent --fail --show-error --location --proto '=https' --request DELETE \
         --header "Authorization: Bearer $TOKEN" \
         "https://polaris.hongbomiao.com/api/management/v1/catalogs/{{ catalog_name }}" | jq .
 
 # just drop-namespace production motor_db
 drop-namespace catalog_name namespace_name:
     #!/usr/bin/env bash
-    TOKEN=$(curl --silent --fail --show-error --location "https://polaris.hongbomiao.com/api/catalog/v1/oauth/tokens" \
+    TOKEN=$(curl --silent --fail --show-error --location --proto '=https' "https://polaris.hongbomiao.com/api/catalog/v1/oauth/tokens" \
         --data "grant_type=client_credentials&client_id=polaris_admin_oryx&client_secret={{ POLARIS_CLIENT_SECRET }}&scope=PRINCIPAL_ROLE:service_admin" \
         | jq --raw-output '.access_token')
-    curl --silent --fail --show-error --location --request DELETE \
+    curl --silent --fail --show-error --location --proto '=https' --request DELETE \
         --header "Authorization: Bearer $TOKEN" \
         "https://polaris.hongbomiao.com/api/catalog/v1/{{ catalog_name }}/namespaces/{{ namespace_name }}" | jq .
 
 # just drop-table production motor_db motor_data
 drop-table catalog_name namespace_name table_name:
     #!/usr/bin/env bash
-    TOKEN=$(curl --silent --fail --show-error --location "https://polaris.hongbomiao.com/api/catalog/v1/oauth/tokens" \
+    TOKEN=$(curl --silent --fail --show-error --location --proto '=https' "https://polaris.hongbomiao.com/api/catalog/v1/oauth/tokens" \
         --data "grant_type=client_credentials&client_id=polaris_admin_oryx&client_secret={{ POLARIS_CLIENT_SECRET }}&scope=PRINCIPAL_ROLE:service_admin" \
         | jq --raw-output '.access_token')
-    curl --silent --fail --show-error --location --request DELETE \
+    curl --silent --fail --show-error --location --proto '=https' --request DELETE \
         --header "Authorization: Bearer $TOKEN" \
         "https://polaris.hongbomiao.com/api/catalog/v1/{{ catalog_name }}/namespaces/{{ namespace_name }}/tables/{{ table_name }}" | jq .

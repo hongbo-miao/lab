@@ -4,10 +4,10 @@ MODEL := "Qwen/Qwen3-0.6B"
 run:
     docker run \
         --gpus=all \
-        --shm-size=32g \
-        --volume="$HOME/.cache/huggingface:/root/.cache/huggingface" \
-        --publish=0.0.0.0:8000:8000 \
         --ipc=host \
+        --shm-size=32g \
+        --publish=0.0.0.0:8000:8000 \
+        --volume="$HOME/.cache/huggingface:/root/.cache/huggingface" \
         nvcr.io/nvidia/tritonserver:25.12-vllm-python-py3 \
             python3 -m vllm.entrypoints.openai.api_server \
                 --host=0.0.0.0 \

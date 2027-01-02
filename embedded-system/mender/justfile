@@ -22,20 +22,20 @@ create-user username="admin@example.com" password="passw0rd":
 
 fetch-rpi-os:
     #!/usr/bin/env bash
-    set -euo pipefail
+    set -e -u -o pipefail
     cd {{ mender_convert }}
     if [ -f input/raspios-lite-arm64.img ]; then echo "base image already present"; exit 0; fi
-    curl --fail --location --output input/raspios-lite-arm64.img.xz https://downloads.raspberrypi.com/raspios_lite_arm64_latest
+    curl --silent --fail --show-error --location --proto '=https' --output input/raspios-lite-arm64.img.xz https://downloads.raspberrypi.com/raspios_lite_arm64_latest
     xz --decompress --force input/raspios-lite-arm64.img.xz
 
 build-device-image artifact="raspios-trixie-arm64-v1": fetch-rpi-os
     #!/usr/bin/env bash
-    set -euo pipefail
+    set -e -u -o pipefail
     cd {{ mender_convert }}
     mkdir -p input/rootfs_overlay/etc/mender
     printf '{\n  "ServerURL": "%s",\n  "UpdatePollIntervalSeconds": %s,\n  "InventoryPollIntervalSeconds": %s,\n  "RetryPollIntervalSeconds": 30\n}\n' "{{ server_url }}" "{{ poll_seconds }}" "{{ poll_seconds }}" > input/rootfs_overlay/etc/mender/mender.conf
 
-    rm -rf input/rootfs_overlay/usr input/rootfs_overlay/etc/systemd
+    rm -r -f input/rootfs_overlay/usr input/rootfs_overlay/etc/systemd
     if [ -n "{{ wifi_password }}" ]; then
         rsync --archive "{{ justfile_directory() }}/device-overlay/" input/rootfs_overlay/
         sed -i '' \
@@ -56,11 +56,11 @@ build-device-image artifact="raspios-trixie-arm64-v1": fetch-rpi-os
             --config {{ rpi5_config }} \
             --overlay input/rootfs_overlay
     docker run --rm --volume=mender_deploy:/d --volume="$(pwd)/deploy":/out docker.io/alpine sh -c 'cp -v /d/*.img /d/*.mender /out/'
-    ls -lh deploy/*.img deploy/*.mender
+    ls -l -h deploy/*.img deploy/*.mender
 
 flash-sd-card disk:
     #!/usr/bin/env bash
-    set -euo pipefail
+    set -e -u -o pipefail
     img="{{ mender_convert }}/deploy/{{ device_image }}"
     test -f "$img" || { echo "No image at $img - run 'just build-device-image' first" >&2; exit 1; }
     echo "About to ERASE /dev/{{ disk }} and write $img"

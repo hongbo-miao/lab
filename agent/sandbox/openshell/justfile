@@ -28,7 +28,7 @@ sandbox-delete:
 test-policy: test-github-get-allowed test-github-post-denied test-pypi-get-denied
 
 test-github-get-allowed:
-    openshell sandbox exec github-reader -- curl --silent --show-error --fail --max-time 10 --write-out '\n' https://api.github.com/zen
+    openshell sandbox exec github-reader -- curl --silent --fail --show-error --max-time 10 --write-out '\n' https://api.github.com/zen
 
 # Host is allowed, but the rule is read-only
 test-github-post-denied:

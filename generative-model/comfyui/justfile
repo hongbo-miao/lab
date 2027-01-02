@@ -1,8 +1,8 @@
 run:
     docker run \
+        --rm \
         --interactive \
         --tty \
-        --rm \
         --name=hm-comfyui \
         --gpus=all \
         --publish=0.0.0.0:8188:8188 \

@@ -10,13 +10,13 @@ host := "127.0.0.1"
 # Compile the static libraries for Unreal Engine and the schema compiler, which takes about 20 seconds
 prepare-capnproto:
     #!/usr/bin/env bash
-    set -euo pipefail
+    set -e -u -o pipefail
     directory="{{ justfile_directory() }}/target/capnproto"
     if [[ -f "${directory}/{{ capnproto_version }}" ]]; then
         exit
     fi
     build_directory="$(mktemp --directory)"
-    trap 'rm -rf "${build_directory}"' EXIT
+    trap 'rm -r -f "${build_directory}"' EXIT
     git clone --quiet --depth=1 --revision="{{ capnproto_commit }}" https://github.com/capnproto/capnproto "${build_directory}/source"
     cmake -S "${build_directory}/source" -B "${build_directory}/build" --log-level=ERROR \
         -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX="${directory}" -DCMAKE_OSX_DEPLOYMENT_TARGET=14.0 \
@@ -27,7 +27,7 @@ prepare-capnproto:
 # Create the key that signs the passes of the publisher and the viewers
 prepare-livekit:
     #!/usr/bin/env bash
-    set -euo pipefail
+    set -e -u -o pipefail
     if [[ -f "{{ livekit_env }}" ]]; then
         exit
     fi
@@ -42,7 +42,7 @@ prepare-livekit:
 
 dev-livekit: prepare-livekit
     #!/usr/bin/env bash
-    set -euo pipefail
+    set -e -u -o pipefail
     source "{{ livekit_env }}"
     export LIVEKIT_KEYS="${LIVEKIT_API_KEY}: ${LIVEKIT_API_SECRET}"
     docker run --rm --name=mujoco-unreal-livekit --env=LIVEKIT_KEYS \
@@ -55,6 +55,6 @@ dev-viewer:
 # Print a private link that one person can use to join within 12 hours
 viewer-link name: prepare-livekit
     #!/usr/bin/env bash
-    set -euo pipefail
+    set -e -u -o pipefail
     pass="$(just client/viewer-pass "{{ name }}")"
     echo "http://{{ host }}:8080/#url=ws://{{ host }}:7880&pass=${pass}"

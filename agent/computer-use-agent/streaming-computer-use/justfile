@@ -23,7 +23,7 @@ test: prepare-mlx
 [private]
 run mode *arguments: prepare-mlx
     #!/usr/bin/env bash
-    set -euo pipefail
+    set -e -u -o pipefail
     # The first run downloads the model
     directory="$(uvx --from=huggingface-hub hf download "{{ model_repository }}" --quiet)"
     # The video encoder warns about settings it changes by itself
@@ -32,13 +32,13 @@ run mode *arguments: prepare-mlx
 # Put the official ready-built MLX where PMetal's build looks for it, so that Xcode is not needed
 prepare-mlx:
     #!/usr/bin/env bash
-    set -euo pipefail
+    set -e -u -o pipefail
     directory="{{ justfile_directory() }}/target/mlx/{{ mlx_folder_name }}"
     if [[ -f "${directory}/.mlx-version" ]]; then
         exit
     fi
     package_directory="$(mktemp --directory)"
-    trap 'rm -rf "${package_directory}"' EXIT
+    trap 'rm -r -f "${package_directory}"' EXIT
     uv pip install --quiet --no-deps --target="${package_directory}" "mlx-metal=={{ mlx_version }}"
     mkdir -p "${directory}"
     cp -R "${package_directory}/mlx/" "${directory}"

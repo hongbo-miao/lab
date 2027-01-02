@@ -14,4 +14,4 @@ test-coverage:
     uv run uvtask test-coverage
 
 download-dataset:
-    curl --silent --fail --show-error --location https://thor.robots.ox.ac.uk/~vgg/data/pets/images.tar.gz | tar --extract --directory=data
+    curl --silent --fail --show-error --location --proto '=https' https://thor.robots.ox.ac.uk/~vgg/data/pets/images.tar.gz | tar --extract --gzip --file=- --directory=data

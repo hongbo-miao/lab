@@ -60,4 +60,4 @@ docker-push:
     docker push ghcr.io/hongbo-miao/graphql-server:latest
 
 docker-run:
-    docker run --publish=0.0.0.0:31800:31800 --name=hm-graphql-server --rm --env=ENVIRONMENT=production ghcr.io/hongbo-miao/graphql-server
+    docker run --rm --name=hm-graphql-server --publish=0.0.0.0:31800:31800 --env=ENVIRONMENT=production ghcr.io/hongbo-miao/graphql-server

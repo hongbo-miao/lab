@@ -5,7 +5,7 @@ install-dependencies:
     uv sync --dev
 
 set-up:
-    curl --silent --fail --show-error --location --output data/ticker.csv https://gist.githubusercontent.com/janchorowski/e351af72ecd8d206a34763a428826ab7/raw/ticker.csv
+    curl --silent --fail --show-error --location --proto '=https' --output data/ticker.csv https://gist.githubusercontent.com/janchorowski/e351af72ecd8d206a34763a428826ab7/raw/ticker.csv
 
 dev:
     uv run uvtask dev

@@ -28,7 +28,7 @@ egress-get:
 test-policy: test-github-get-allowed test-pypi-get-denied test-ip-get-denied
 
 test-github-get-allowed:
-    {{ osb }} command run "$(just sandbox-id)" --output=raw -- curl --silent --show-error --fail --max-time 10 --write-out '\n' https://api.github.com/zen
+    {{ osb }} command run "$(just sandbox-id)" --output=raw -- curl --silent --fail --show-error --max-time 10 --write-out '\n' https://api.github.com/zen
 
 # No rule lists pypi.org, so the egress DNS proxy answers NXDOMAIN. curl exit code 6 means the host could not be resolved.
 test-pypi-get-denied:
