@@ -12,8 +12,8 @@ import org.apache.flink.util.CloseableIterator;
  * A one-shot batch job (run as a Kubernetes {@code Job}, after the streaming job has been running
  * for a few minutes) that proves Fluss union read: {@code ticket_insight} and {@code
  * customer_memory} are tiered to Paimon by the {@code fluss-datalake-tiering} job, and a plain
- * query against either table reads both the Paimon (historical) tier and the Fluss (real-time)
- * tier as one table. See README.md's Streamhouse section.
+ * query against either table reads both the Paimon (historical) tier and the Fluss (real-time) tier
+ * as one table. See README.md's Streamhouse section.
  */
 public class UnionReadReporter {
 
@@ -43,8 +43,7 @@ public class UnionReadReporter {
     // read rather than an empty or fully-tiered table.
     long lakeCount =
         collectSingleLong(
-            tableEnv.executeSql(
-                "SELECT COUNT(*) FROM fluss_catalog.fluss.`ticket_insight$lake`"));
+            tableEnv.executeSql("SELECT COUNT(*) FROM fluss_catalog.fluss.`ticket_insight$lake`"));
     long unionCount =
         collectSingleLong(
             tableEnv.executeSql("SELECT COUNT(*) FROM fluss_catalog.fluss.ticket_insight"));
@@ -61,10 +60,8 @@ public class UnionReadReporter {
     System.out.println("================================================================");
     System.out.println(" Fluss union read: one table name, two tiers");
     System.out.println("================================================================");
-    System.out.printf(
-        "  ticket_insight$lake   paimon tier only      %,8d rows%n", lakeCount);
-    System.out.printf(
-        "  ticket_insight        paimon + fluss log    %,8d rows%n", unionCount);
+    System.out.printf("  ticket_insight$lake   paimon tier only      %,8d rows%n", lakeCount);
+    System.out.printf("  ticket_insight        paimon + fluss log    %,8d rows%n", unionCount);
     System.out.println("                                              -------------");
     System.out.printf(
         "  served from the fluss log, i.e. written%n"
@@ -83,7 +80,8 @@ public class UnionReadReporter {
     } else {
       System.out.println(
           "  Equal counts, which is NOT evidence against a union read. ticket_insight is a\n"
-              + "  primary-key table: re-upserting an existing ticket_id changes no row count. That\n"
+              + "  primary-key table: re-upserting an existing ticket_id changes no row count."
+              + " That\n"
               + "  is exactly the state for a while after a restart with upgradeMode: stateless,\n"
               + "  which replays ticket_id from 0 over keys Paimon already holds.\n"
               + "  Read the resolved split below instead — that check does not depend on counts.");
@@ -123,8 +121,8 @@ public class UnionReadReporter {
    * does not stop Flink's "some data might be lost" warning: in batch mode the MiniCluster shuts
    * down the moment the job finishes, before {@code CollectResultFetcher} polls a final status, so
    * both {@code hasNext} and {@code close} hit an already-stopped cluster. That benign race is
-   * silenced at the logging layer instead — see {@code CollectResultFetcher} in
-   * {@code src/main/resources/log4j2.properties}.
+   * silenced at the logging layer instead — see {@code CollectResultFetcher} in {@code
+   * src/main/resources/log4j2.properties}.
    */
   private static long collectSingleLong(TableResult tableResult) {
     try (CloseableIterator<Row> rows = tableResult.collect()) {

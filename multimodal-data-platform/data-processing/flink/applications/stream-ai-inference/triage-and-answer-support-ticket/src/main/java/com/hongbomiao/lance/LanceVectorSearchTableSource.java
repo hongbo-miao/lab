@@ -47,7 +47,8 @@ public class LanceVectorSearchTableSource implements VectorSearchTableSource, Dy
 
   @Override
   public DynamicTableSource copy() {
-    return new LanceVectorSearchTableSource(datasetUri, distanceType, storageOptions, physicalRowType);
+    return new LanceVectorSearchTableSource(
+        datasetUri, distanceType, storageOptions, physicalRowType);
   }
 
   @Override

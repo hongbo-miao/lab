@@ -18,9 +18,7 @@ public class ServiceIncidentSource implements GeneratorFunction<Long, Row> {
   private static final String[] STATUSES = {"operational", "degraded", "outage"};
 
   private static final String[] SUMMARIES = {
-    "no known issues",
-    "elevated latency, investigating",
-    "full outage, engineering paging"
+    "no known issues", "elevated latency, investigating", "full outage, engineering paging"
   };
 
   @Override

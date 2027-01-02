@@ -34,10 +34,7 @@ public final class Config {
   private static Map<String, String> readEnvironmentFiles() {
     Map<String, String> environmentValues = new LinkedHashMap<>();
     for (String environmentFileName : getEnvironmentFileNames()) {
-      Dotenv dotenv = Dotenv.configure()
-          .filename(environmentFileName)
-          .ignoreIfMissing()
-          .load();
+      Dotenv dotenv = Dotenv.configure().filename(environmentFileName).ignoreIfMissing().load();
       for (DotenvEntry entry : dotenv.entries(Dotenv.Filter.DECLARED_IN_ENV_FILE)) {
         environmentValues.put(entry.getKey(), entry.getValue());
       }

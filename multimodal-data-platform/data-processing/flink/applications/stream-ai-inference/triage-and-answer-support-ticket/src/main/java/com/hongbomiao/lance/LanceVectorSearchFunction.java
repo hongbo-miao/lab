@@ -98,10 +98,12 @@ public class LanceVectorSearchFunction extends VectorSearchFunction {
         for (int rowIndex = 0; rowIndex < batch.getRowCount(); rowIndex++) {
           RowData matchedRow = convertArrowRowToRowData(batch, rowIndex, physicalRowType);
           // Lance appends a "_distance" column (org.lance.ipc.Query) for nearest-neighbor
-          // scans; with COSINE distance that is 1 - cosine_similarity, so similarity = 1 - distance.
-          float distance = batch.getVector("_distance").getObject(rowIndex) != null
-              ? ((Number) batch.getVector("_distance").getObject(rowIndex)).floatValue()
-              : 0f;
+          // scans; with COSINE distance that is 1 - cosine_similarity, so similarity = 1 -
+          // distance.
+          float distance =
+              batch.getVector("_distance").getObject(rowIndex) != null
+                  ? ((Number) batch.getVector("_distance").getObject(rowIndex)).floatValue()
+                  : 0f;
           double score = 1.0 - distance;
           results.add(new JoinedRowData(matchedRow, GenericRowData.of(score)));
         }

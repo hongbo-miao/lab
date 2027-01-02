@@ -17,12 +17,12 @@ import org.apache.flink.table.api.bridge.java.StreamTableEnvironment;
 import org.apache.flink.types.Row;
 
 /**
- * Demonstrates the real-time AI building blocks Flink 2 added to SQL / Table API, plus Apache
- * Fluss as the live memory layer that closes the loop between them:
+ * Demonstrates the real-time AI building blocks Flink 2 added to SQL / Table API, plus Apache Fluss
+ * as the live memory layer that closes the loop between them:
  *
  * <ul>
- *   <li>{@code CREATE MODEL} — registers OpenAI-compatible models (served here by an Ollama
- *       running on the macOS host) in the catalog.
+ *   <li>{@code CREATE MODEL} — registers OpenAI-compatible models (served here by an Ollama running
+ *       on the macOS host) in the catalog.
  *   <li>{@code ML_PREDICT()} — streaming row-level inference: ticket triage and embeddings.
  *   <li>{@code VECTOR_SEARCH()} — retrieves the most relevant knowledge-base articles for each
  *       ticket's embedding from a custom {@code lance} connector (see {@code
@@ -47,7 +47,8 @@ public class Main {
     String chatModel = getEnv("OLLAMA_CHAT_MODEL", "qwen3:0.6b");
     String embeddingModel = getEnv("OLLAMA_EMBEDDING_MODEL", "all-minilm:22m");
     int embeddingDimension = Integer.parseInt(getEnv("EMBEDDING_DIMENSION", "384"));
-    String datasetUri = getEnv("KNOWLEDGE_BASE_DATASET_URI", "s3://vector-store/knowledge-base.lance");
+    String datasetUri =
+        getEnv("KNOWLEDGE_BASE_DATASET_URI", "s3://vector-store/knowledge-base.lance");
     String s3Endpoint = getEnv("S3_ENDPOINT", "http://rustfs-svc:9000");
     String s3AccessKey = getEnv("S3_ACCESS_KEY", "rustfs_admin");
     String s3SecretKey = getEnv("S3_SECRET_KEY", "passw0rd");
@@ -66,7 +67,10 @@ public class Main {
             RateLimiterStrategy.perSecond(0.2),
             Types.ROW_NAMED(
                 new String[] {"ticket_id", "customer_id", "component", "ticket_text"},
-                Types.LONG, Types.STRING, Types.STRING, Types.STRING));
+                Types.LONG,
+                Types.STRING,
+                Types.STRING,
+                Types.STRING));
     DataStreamSource<Row> ticketStream =
         env.fromSource(
             ticketGeneratorSource, WatermarkStrategy.noWatermarks(), "support-ticket-source");
@@ -83,7 +87,10 @@ public class Main {
             RateLimiterStrategy.perSecond(0.1),
             Types.ROW_NAMED(
                 new String[] {"component", "incident_status", "incident_summary", "updated_at"},
-                Types.STRING, Types.STRING, Types.STRING, Types.LONG));
+                Types.STRING,
+                Types.STRING,
+                Types.STRING,
+                Types.LONG));
     DataStreamSource<Row> incidentStream =
         env.fromSource(
             incidentGeneratorSource, WatermarkStrategy.noWatermarks(), "service-incident-source");
@@ -278,7 +285,8 @@ public class Main {
             + "       COALESCE(m.urgent_count, CAST(0 AS BIGINT)) AS prior_urgent_count,\n"
             + "       COALESCE(i.incident_status, 'operational') AS incident_status,\n"
             + "       COALESCE(i.incident_summary, 'no known issues') AS incident_summary\n"
-            + "FROM (SELECT *, PROCTIME() AS proc_time FROM fluss_catalog.fluss.support_ticket) AS t\n"
+            + "FROM (SELECT *, PROCTIME() AS proc_time FROM fluss_catalog.fluss.support_ticket) AS"
+            + " t\n"
             + "LEFT JOIN fluss_catalog.fluss.customer_memory\n"
             + "  FOR SYSTEM_TIME AS OF t.proc_time AS m\n"
             + "  ON t.customer_id = m.customer_id\n"
@@ -293,9 +301,11 @@ public class Main {
     // "cross join every ticket with every prediction", which is both wrong and quadratic.
     tableEnv.executeSql(
         "CREATE TEMPORARY VIEW triage_prompt AS\n"
-            + "SELECT ticket_id, customer_id, component, ticket_text, incident_status, incident_summary,\n"
+            + "SELECT ticket_id, customer_id, component, ticket_text, incident_status,"
+            + " incident_summary,\n"
             + "       CONCAT('Ticket: ', ticket_text,\n"
-            + "              ' | Customer history: ', CAST(prior_ticket_count AS STRING), ' prior tickets, ',\n"
+            + "              ' | Customer history: ', CAST(prior_ticket_count AS STRING), ' prior"
+            + " tickets, ',\n"
             + "              CAST(prior_urgent_count AS STRING), ' urgent',\n"
             + "              ' | Service status for ', component, ': ', incident_status,\n"
             + "              ' (', incident_summary, ')') AS prompt\n"
@@ -325,9 +335,11 @@ public class Main {
     // the table the query vector comes from, the planner produces an uncorrelated cross join
     // instead, and StreamPhysicalVectorSearchTableFunctionRule — which only matches
     // FlinkLogicalCorrelate(_, FlinkLogicalTableFunctionScan) — never fires, failing the job with a
-    // bare "not enough rules to produce a node with desired properties: convention=STREAM_PHYSICAL".
+    // bare "not enough rules to produce a node with desired properties:
+    // convention=STREAM_PHYSICAL".
     //
-    // `SELECT *` is also load-bearing. As of Flink 2.2.1, *any* projection above this correlate — even
+    // `SELECT *` is also load-bearing. As of Flink 2.2.1, *any* projection above this correlate —
+    // even
     // one that keeps the query vector — pushes a Calc down through it, which rewrites the correlate
     // into an uncorrelated FlinkLogicalJoin with a dangling field reference and fails to plan the
     // same way. See README.md; hence the DataStream round trip below rather than a narrowing view.
@@ -350,7 +362,8 @@ public class Main {
     tableEnv.executeSql(
         "CREATE TEMPORARY VIEW answer_prompt AS\n"
             + "SELECT ticket_id, article_title, score,\n"
-            + "       CONCAT('Ticket: ', ticket_text, ' | Knowledge base article: ', article_body,\n"
+            + "       CONCAT('Ticket: ', ticket_text, ' | Knowledge base article: ',"
+            + " article_body,\n"
             + "              ' | Current status for the affected service: ', incident_status,\n"
             + "              ' (', incident_summary, ')',\n"
             + "              ' | Opening instruction: ',\n"

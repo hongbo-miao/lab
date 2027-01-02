@@ -44,6 +44,9 @@ name: . Lint
       html:
         required: true
         type: boolean
+      java:
+        required: true
+        type: boolean
       json:
         required: true
         type: boolean
@@ -680,6 +683,27 @@ jobs:
       - name: Lint HTML
         run: |
           pnpm run lint-html
+
+  lint-java:
+    name: Java
+    if: ${{ inputs.java }}
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Set up Java
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: corretto
+          java-version-file: multimodal-data-platform/data-ingestion/swim-consumer/.java-version
+      - name: Set up pnpm
+        uses: pnpm/setup@731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1 # v3.2.0
+        with:
+          require-lockfile: true
+      - name: Lint Java
+        run: |
+          pnpm run lint-java
 
   lint-javascript-api-node:
     name: JavaScript (api-node)

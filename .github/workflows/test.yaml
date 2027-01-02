@@ -172,6 +172,13 @@ jobs:
               - 'package.json'
               - 'pnpm-lock.yaml'
               - 'pnpm-workspace.yaml'
+            java:
+              - '**/*.java'
+              - '.node-version'
+              - 'multimodal-data-platform/data-ingestion/swim-consumer/.java-version'
+              - 'package.json'
+              - 'pnpm-lock.yaml'
+              - 'pnpm-workspace.yaml'
             json:
               - '**/*.json'
               - '.node-version'
@@ -1030,6 +1037,7 @@ jobs:
       github-actions: ${{ steps.checks.outputs.github-actions }}
       graphql: ${{ steps.checks.outputs.graphql }}
       html: ${{ steps.checks.outputs.html }}
+      java: ${{ steps.checks.outputs.java }}
       json: ${{ steps.checks.outputs.json }}
       justfile: ${{ steps.checks.outputs.justfile }}
       kubernetes: ${{ steps.checks.outputs.kubernetes }}
@@ -1415,6 +1423,7 @@ jobs:
       github-actions: ${{ needs.detect-changes.outputs.github-actions == 'true' }}
       graphql: ${{ needs.detect-changes.outputs.graphql == 'true' }}
       html: ${{ needs.detect-changes.outputs.html == 'true' }}
+      java: ${{ needs.detect-changes.outputs.java == 'true' }}
       json: ${{ needs.detect-changes.outputs.json == 'true' }}
       justfile: ${{ needs.detect-changes.outputs.justfile == 'true' }}
       kubernetes: ${{ needs.detect-changes.outputs.kubernetes == 'true' }}

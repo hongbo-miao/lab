@@ -23,7 +23,8 @@ public class LanceVectorSearchTableFactory implements DynamicTableSourceFactory 
       ConfigOptions.key("dataset-uri")
           .stringType()
           .noDefaultValue()
-          .withDescription("URI of the Lance dataset, for example s3://vector-store/knowledge-base.lance.");
+          .withDescription(
+              "URI of the Lance dataset, for example s3://vector-store/knowledge-base.lance.");
 
   public static final ConfigOption<String> DISTANCE_TYPE =
       ConfigOptions.key("distance-type")

@@ -46,11 +46,13 @@ public class KnowledgeBaseLoader {
   }
 
   public static void main(String[] args) throws Exception {
-    String knowledgeBasePath = getEnv("KNOWLEDGE_BASE_PATH", "/opt/flink/knowledge-base/knowledge-base.json");
+    String knowledgeBasePath =
+        getEnv("KNOWLEDGE_BASE_PATH", "/opt/flink/knowledge-base/knowledge-base.json");
     String ollamaBaseUrl = getEnv("OLLAMA_BASE_URL", "http://ollama:11434");
     String embeddingModel = getEnv("OLLAMA_EMBEDDING_MODEL", "all-minilm:22m");
     int embeddingDimension = Integer.parseInt(getEnv("EMBEDDING_DIMENSION", "384"));
-    String datasetUri = getEnv("KNOWLEDGE_BASE_DATASET_URI", "s3://vector-store/knowledge-base.lance");
+    String datasetUri =
+        getEnv("KNOWLEDGE_BASE_DATASET_URI", "s3://vector-store/knowledge-base.lance");
     String s3Endpoint = getEnv("S3_ENDPOINT", "http://rustfs-svc:9000");
     String s3AccessKey = getEnv("S3_ACCESS_KEY", "rustfs_admin");
     String s3SecretKey = getEnv("S3_SECRET_KEY", "passw0rd");
@@ -93,7 +95,8 @@ public class KnowledgeBaseLoader {
 
   private static List<JsonNode> readKnowledgeBaseArticles(String path) throws Exception {
     ObjectMapper objectMapper = new ObjectMapper();
-    JsonNode root = objectMapper.readTree(Files.readString(Paths.get(path), StandardCharsets.UTF_8));
+    JsonNode root =
+        objectMapper.readTree(Files.readString(Paths.get(path), StandardCharsets.UTF_8));
     List<JsonNode> articles = new ArrayList<>();
     root.forEach(articles::add);
     return articles;
@@ -102,9 +105,12 @@ public class KnowledgeBaseLoader {
   private static Schema buildKnowledgeBaseSchema(int embeddingDimension) {
     Field embeddingElementField =
         new Field(
-            "item", FieldType.nullable(new ArrowType.FloatingPoint(FloatingPointPrecision.SINGLE)), null);
+            "item",
+            FieldType.nullable(new ArrowType.FloatingPoint(FloatingPointPrecision.SINGLE)),
+            null);
     // Lance only treats a column as searchable vector data if it is a FixedSizeList (or a list of
-    // them) — a plain variable-length List<Float32> is rejected at query time with "Data type is not
+    // them) — a plain variable-length List<Float32> is rejected at query time with "Data type is
+    // not
     // a vector (FixedSizeListArray or List<FixedSizeListArray>), but Float32".
     Field embeddingField =
         new Field(
@@ -142,7 +148,8 @@ public class KnowledgeBaseLoader {
       JsonNode article = articles.get(rowIndex);
       String title = article.get("title").asText();
       String body = article.get("body").asText();
-      float[] embedding = fetchEmbedding(httpClient, ollamaBaseUrl, embeddingModel, title + ". " + body);
+      float[] embedding =
+          fetchEmbedding(httpClient, ollamaBaseUrl, embeddingModel, title + ". " + body);
       if (embedding.length != embeddingDimension) {
         throw new IllegalStateException(
             "Expected "
@@ -189,9 +196,13 @@ public class KnowledgeBaseLoader {
     HttpResponse<String> response = httpClient.send(request, HttpResponse.BodyHandlers.ofString());
     if (response.statusCode() != 200) {
       throw new IllegalStateException(
-          "Ollama embeddings request failed with status " + response.statusCode() + ": " + response.body());
+          "Ollama embeddings request failed with status "
+              + response.statusCode()
+              + ": "
+              + response.body());
     }
-    JsonNode embeddingNode = objectMapper.readTree(response.body()).get("data").get(0).get("embedding");
+    JsonNode embeddingNode =
+        objectMapper.readTree(response.body()).get("data").get(0).get("embedding");
     float[] embedding = new float[embeddingNode.size()];
     for (int i = 0; i < embeddingNode.size(); i++) {
       embedding[i] = (float) embeddingNode.get(i).asDouble();
@@ -199,12 +210,14 @@ public class KnowledgeBaseLoader {
     return embedding;
   }
 
-  /** Round-trips the batch through Arrow's IPC stream format so it can hand Lance an {@link
+  /**
+   * Round-trips the batch through Arrow's IPC stream format so it can hand Lance an {@link
    * org.apache.arrow.vector.ipc.ArrowReader}, which is what {@code WriteDatasetBuilder} accepts.
    */
   private static byte[] serializeToArrowStream(VectorSchemaRoot root) throws Exception {
     ByteArrayOutputStream outputStream = new ByteArrayOutputStream();
-    try (ArrowStreamWriter writer = new ArrowStreamWriter(root, null, Channels.newChannel(outputStream))) {
+    try (ArrowStreamWriter writer =
+        new ArrowStreamWriter(root, null, Channels.newChannel(outputStream))) {
       writer.start();
       writer.writeBatch();
       writer.end();
