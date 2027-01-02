@@ -7,7 +7,7 @@ ARG RANGER_DORIS_PLUGIN_JAR_URL=https://selectdb-doris-1308700295.cos.ap-beijing
 ARG MYSQL_CONNECTOR_JAR_URL=https://selectdb-doris-1308700295.cos.ap-beijing.myqcloud.com/release/jdbc_driver/mysql-connector-java-8.0.25.jar
 ARG RANGER_DORIS_PLUGIN_DIRECTORY=/opt/ranger/admin/ews/webapp/WEB-INF/classes/ranger-plugins/doris
 
-RUN set -eu \
+RUN set -e -u \
     && mkdir -p "${RANGER_DORIS_PLUGIN_DIRECTORY}" \
     && curl --silent --fail --show-error --location --proto '=https' \
         --output "${RANGER_DORIS_PLUGIN_DIRECTORY}/ranger-doris-plugin.jar" \

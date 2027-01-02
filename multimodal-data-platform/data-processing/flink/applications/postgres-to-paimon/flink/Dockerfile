@@ -15,7 +15,7 @@ ARG APACHE_CDN_URL=https://dlcdn.apache.org/flink
 # backed by S3, and the Flink image ships no Hadoop at all. This has to sit on the cluster
 # classpath rather than beside the connectors, because the shaded Paimon inside the pipeline
 # connector resolves it through its parent classloader.
-RUN set -eu \
+RUN set -e -u \
     && curl --silent --fail --show-error --location --proto '=https' \
         --output "/opt/flink/lib/flink-shaded-hadoop-2-uber-${FLINK_SHADED_HADOOP_VERSION}.jar" \
         "${MAVEN_REPOSITORY_URL}/org/apache/flink/flink-shaded-hadoop-2-uber/${FLINK_SHADED_HADOOP_VERSION}/flink-shaded-hadoop-2-uber-${FLINK_SHADED_HADOOP_VERSION}.jar"
@@ -23,7 +23,7 @@ RUN set -eu \
 # The Flink CDC distribution is what actually turns a pipeline YAML into a job graph:
 # bin/flink-cdc.sh builds a classpath, hands the YAML to org.apache.flink.cdc.cli.CliFrontend
 # and submits the result to an existing cluster over REST.
-RUN set -eu \
+RUN set -e -u \
     && curl --silent --fail --show-error --location --proto '=https' \
         --output /tmp/flink-cdc.tar.gz \
         "${APACHE_CDN_URL}/flink-cdc-${FLINK_CDC_VERSION}/flink-cdc-${FLINK_CDC_VERSION}-${FLINK_MINOR_VERSION}-bin.tar.gz" \
@@ -35,7 +35,7 @@ RUN set -eu \
 # them up from there and ships them with the job as user jars. paimon-s3 joins them rather
 # than the cluster lib so Paimon's s3:// FileIO is registered in the same classloader as the
 # Paimon it belongs to, which the bundled loader list (local and Hadoop only) omits.
-RUN set -eu \
+RUN set -e -u \
     && for connector in postgres paimon; do \
         curl --silent --fail --show-error --location --proto '=https' \
             --output "/opt/flink/flink-cdc/lib/flink-cdc-pipeline-connector-${connector}-${FLINK_CDC_VERSION}-${FLINK_MINOR_VERSION}.jar" \
@@ -47,7 +47,7 @@ RUN set -eu \
 
 # Flink writes its checkpoints through its own filesystem stack, which paimon-s3 does not
 # plug into, so the bundled S3 plugin has to be enabled separately.
-RUN set -eu \
+RUN set -e -u \
     && mkdir -p /opt/flink/plugins/s3-fs-hadoop \
     && cp /opt/flink/opt/flink-s3-fs-hadoop-*.jar /opt/flink/plugins/s3-fs-hadoop/
 

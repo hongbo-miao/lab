@@ -10,14 +10,14 @@ ARG MAVEN_REPOSITORY_URL=https://repo1.maven.org/maven2
 
 # Paimon builds a Hadoop Configuration whenever it opens a catalog, even a filesystem one
 # backed by S3, and the Flink image ships no Hadoop at all.
-RUN set -eu \
+RUN set -e -u \
     && curl --silent --fail --show-error --location --proto '=https' \
         --output "/opt/flink/lib/flink-shaded-hadoop-2-uber-${FLINK_SHADED_HADOOP_VERSION}.jar" \
         "${MAVEN_REPOSITORY_URL}/org/apache/flink/flink-shaded-hadoop-2-uber/${FLINK_SHADED_HADOOP_VERSION}/flink-shaded-hadoop-2-uber-${FLINK_SHADED_HADOOP_VERSION}.jar"
 
 # The Paimon Flink bundle gives the SQL client its paimon catalog/table factories, and
 # paimon-s3 gives Paimon its own s3:// FileIO for the warehouse.
-RUN set -eu \
+RUN set -e -u \
     && curl --silent --fail --show-error --location --proto '=https' \
         --output "/opt/flink/lib/paimon-flink-${FLINK_MINOR_VERSION}-${PAIMON_VERSION}.jar" \
         "${MAVEN_REPOSITORY_URL}/org/apache/paimon/paimon-flink-${FLINK_MINOR_VERSION}/${PAIMON_VERSION}/paimon-flink-${FLINK_MINOR_VERSION}-${PAIMON_VERSION}.jar" \
@@ -27,7 +27,7 @@ RUN set -eu \
 
 # Flink writes its checkpoints through its own filesystem stack, which paimon-s3 does not
 # plug into, so the bundled S3 plugin has to be enabled separately.
-RUN set -eu \
+RUN set -e -u \
     && mkdir -p /opt/flink/plugins/s3-fs-hadoop \
     && cp /opt/flink/opt/flink-s3-fs-hadoop-*.jar /opt/flink/plugins/s3-fs-hadoop/
 

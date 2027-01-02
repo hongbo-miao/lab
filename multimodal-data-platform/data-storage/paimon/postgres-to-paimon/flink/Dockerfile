@@ -12,7 +12,7 @@ ARG MAVEN_REPOSITORY_URL=https://repo1.maven.org/maven2
 
 # Paimon builds a Hadoop Configuration whenever it opens a catalog, even a filesystem one
 # backed by S3, and the Flink image ships no Hadoop at all.
-RUN set -eu \
+RUN set -e -u \
     && curl --silent --fail --show-error --location --proto '=https' \
         --output "/opt/flink/lib/flink-shaded-hadoop-2-uber-${FLINK_SHADED_HADOOP_VERSION}.jar" \
         "${MAVEN_REPOSITORY_URL}/org/apache/flink/flink-shaded-hadoop-2-uber/${FLINK_SHADED_HADOOP_VERSION}/flink-shaded-hadoop-2-uber-${FLINK_SHADED_HADOOP_VERSION}.jar"
@@ -20,7 +20,7 @@ RUN set -eu \
 # The Paimon Flink bundle carries the postgres_sync_table implementation, paimon-s3 gives
 # Paimon its own s3:// FileIO for the warehouse, and the Postgres CDC connector is the
 # source the action reads from. All three have to be on the cluster classpath.
-RUN set -eu \
+RUN set -e -u \
     && curl --silent --fail --show-error --location --proto '=https' \
         --output "/opt/flink/lib/paimon-flink-${FLINK_MINOR_VERSION}-${PAIMON_VERSION}.jar" \
         "${MAVEN_REPOSITORY_URL}/org/apache/paimon/paimon-flink-${FLINK_MINOR_VERSION}/${PAIMON_VERSION}/paimon-flink-${FLINK_MINOR_VERSION}-${PAIMON_VERSION}.jar" \
@@ -33,7 +33,7 @@ RUN set -eu \
 
 # paimon-flink-action is a thin launcher that only holds the FlinkActions main class, so
 # it stays out of lib and is submitted as the job jar instead.
-RUN set -eu \
+RUN set -e -u \
     && mkdir -p /opt/flink/paimon \
     && curl --silent --fail --show-error --location --proto '=https' \
         --output /opt/flink/paimon/paimon-flink-action.jar \
@@ -41,7 +41,7 @@ RUN set -eu \
 
 # Flink writes its checkpoints through its own filesystem stack, which paimon-s3 does not
 # plug into, so the bundled S3 plugin has to be enabled separately.
-RUN set -eu \
+RUN set -e -u \
     && mkdir -p /opt/flink/plugins/s3-fs-hadoop \
     && cp /opt/flink/opt/flink-s3-fs-hadoop-*.jar /opt/flink/plugins/s3-fs-hadoop/
 
