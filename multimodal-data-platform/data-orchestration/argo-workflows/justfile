@@ -1,3 +1,5 @@
+set default-list
+
 context := "kind-hm-argo-workflows"
 
 # Counts the cycles of the same recording with Rust and with Python

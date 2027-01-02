@@ -1,3 +1,5 @@
+set default-list
+
 adb-instrumented-test:
     adb shell am instrument -w com.example.hmmobile.test/androidx.test.runner.AndroidJUnitRunner
 

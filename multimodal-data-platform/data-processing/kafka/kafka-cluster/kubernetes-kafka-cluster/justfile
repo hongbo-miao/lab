@@ -1,3 +1,5 @@
+set default-list
+
 keytool-list-hm-kafka-kafka-truststore:
     cd .. && \
     keytool \

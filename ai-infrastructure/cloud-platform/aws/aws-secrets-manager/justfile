@@ -1,3 +1,5 @@
+set default-list
+
 aws-secrets-manager-secret-create-hm-amazon-rds-production-hm-iot-db-public-read-only:
     aws secretsmanager create-secret \
         --name=hm/amazon-rds/production_hm_iot_db/public/read_only \

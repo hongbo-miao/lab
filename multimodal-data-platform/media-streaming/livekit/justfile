@@ -1,3 +1,5 @@
+set default-list
+
 kind-down:
     kind delete cluster --name=livekit
 

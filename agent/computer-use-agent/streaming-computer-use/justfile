@@ -1,3 +1,5 @@
+set default-list
+
 model_repository := "mlx-community/Qwen3-VL-2B-Instruct-4bit"
 
 # These have to match the MLX that the PMetal version in Cargo.toml is made for

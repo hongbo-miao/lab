@@ -1,3 +1,5 @@
+set default-list
+
 download-model:
     uv run uvtask download-model
 

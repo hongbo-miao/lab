@@ -1,3 +1,5 @@
+set default-list
+
 aws-glue-crawler-connection-get:
     aws glue get-connection --name=hm-postgres-connection
 

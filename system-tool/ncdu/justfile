@@ -1,2 +1,4 @@
+set default-list
+
 analyze-disk-usage:
     sudo ncdu /

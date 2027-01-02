@@ -1,3 +1,5 @@
+set default-list
+
 generate-dashboard:
     uv run uvtask generate-dashboard
 

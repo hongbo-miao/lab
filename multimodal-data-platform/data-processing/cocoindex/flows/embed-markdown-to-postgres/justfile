@@ -1,3 +1,5 @@
+set default-list
+
 dev:
     export COCOINDEX_DATABASE_URL="postgresql://cocoindex_user:passw0rd@localhost:5432/cocoindex_db" && \
     uv run uvtask dev

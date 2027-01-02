@@ -1,3 +1,5 @@
+set default-list
+
 create-checkpoint-directory:
     mkdir /tmp/vector/
 

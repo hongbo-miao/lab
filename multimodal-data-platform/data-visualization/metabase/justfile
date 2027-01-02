@@ -1,3 +1,5 @@
+set default-list
+
 curl-download-metabase-driver:
     curl --silent --fail --show-error --location --output plugins/starburst-4.1.0.metabase-driver.jar https://github.com/starburstdata/metabase-driver/releases/download/4.1.0/starburst-4.1.0.metabase-driver.jar
 

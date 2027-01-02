@@ -1,3 +1,5 @@
+set default-list
+
 dbt-run:
     uv run uvtask dbt-run
 

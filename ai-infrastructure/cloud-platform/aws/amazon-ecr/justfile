@@ -1,3 +1,5 @@
+set default-list
+
 # https://docs.aws.amazon.com/AmazonECR/latest/userguide/docker-push-ecr-image.html
 
 amazon-ecr-push:

@@ -1,3 +1,5 @@
+set default-list
+
 seal-secret:
     cat secrets/hm-gha-runner-scale-set-medium-secret.unsealed.yaml | \
     kubeseal \

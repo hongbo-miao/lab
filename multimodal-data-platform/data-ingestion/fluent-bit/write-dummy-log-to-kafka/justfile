@@ -1,3 +1,5 @@
+set default-list
+
 fluent-bit:
     cd ../../../.. && \
     docker run \

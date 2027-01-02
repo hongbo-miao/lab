@@ -1,3 +1,5 @@
+set default-list
+
 # InfluxDB
 export INFLUXDB3_HOST_URL := "https://influxdb.hongbomiao.com"
 export INFLUXDB3_AUTH_TOKEN := "xxx"

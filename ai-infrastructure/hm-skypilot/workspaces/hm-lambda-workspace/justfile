@@ -1,3 +1,5 @@
+set default-list
+
 sky-launch:
     uv run sky launch experiment.sky.yaml --cluster=experiment-cluster
 

@@ -1,3 +1,5 @@
+set default-list
+
 check-skypilot-disk-usage:
     kubectl exec --namespace=production-hm-skypilot deploy/skypilot-api-server -- df -h /root/.sky
 

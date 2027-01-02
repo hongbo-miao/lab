@@ -1,3 +1,5 @@
+set default-list
+
 docker-build:
     docker build --tag=ghcr.io/hongbo-miao/opal-client:latest .
 

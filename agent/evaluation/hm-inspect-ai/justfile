@@ -1,3 +1,5 @@
+set default-list
+
 build-notes-server:
     cd ../../model-context-protocol && cargo build --release
 

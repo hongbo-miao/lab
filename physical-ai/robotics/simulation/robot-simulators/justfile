@@ -1,3 +1,5 @@
+set default-list
+
 stacks := "mujoco newton genesis-world isaac-lab"
 
 # Run on the VM

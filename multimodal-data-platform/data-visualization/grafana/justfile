@@ -1,3 +1,5 @@
+set default-list
+
 grafana-cli-plugins-install:
     grafana cli plugins install grafana-athena-datasource
 

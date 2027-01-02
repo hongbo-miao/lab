@@ -1,3 +1,5 @@
+set default-list
+
 export-yolo-to-onnx:
     uv run yolo export model=yolo12m.pt format=onnx
 

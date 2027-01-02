@@ -1,3 +1,5 @@
+set default-list
+
 aws-glue-databrew-dataset-list:
     aws databrew list-datasets
 

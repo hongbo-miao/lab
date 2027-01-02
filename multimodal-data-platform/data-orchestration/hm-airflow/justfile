@@ -1,3 +1,5 @@
+set default-list
+
 helm-download-values:
     helm show values apache-airflow/airflow > values.yaml
 

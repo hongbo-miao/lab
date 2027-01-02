@@ -1,3 +1,5 @@
+set default-list
+
 check-default-user:
     docker run --rm --entrypoint=id docker.io/curlimages/curl:8.18.0
 

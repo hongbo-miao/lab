@@ -1,3 +1,5 @@
+set default-list
+
 seal-secret:
     cat secrets/hm-ray-cluster-valkey-secret.unsealed.yaml | \
     kubeseal \

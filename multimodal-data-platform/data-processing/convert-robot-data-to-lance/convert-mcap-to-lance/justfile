@@ -1,3 +1,5 @@
+set default-list
+
 dev: generate-sample
     uv run uvtask dev
 

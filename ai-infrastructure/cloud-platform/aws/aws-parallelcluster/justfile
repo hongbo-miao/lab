@@ -1,3 +1,5 @@
+set default-list
+
 open-mpi-version:
     mpirun --version
 

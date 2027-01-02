@@ -1,3 +1,5 @@
+set default-list
+
 download-data:
     mkdir -p data && curl --silent --fail --show-error --location https://github.com/hiyouga/LLaMA-Factory/archive/refs/heads/main.tar.gz | tar -x --strip-components=2 --directory=data LLaMA-Factory-main/data
 

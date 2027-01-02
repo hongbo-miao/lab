@@ -1,3 +1,5 @@
+set default-list
+
 install:
     sudo apt-get install --yes qemu-system-riscv64
     sudo apt-get install --yes qemu-user

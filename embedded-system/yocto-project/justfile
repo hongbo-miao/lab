@@ -1,3 +1,5 @@
+set default-list
+
 # Host (Ubuntu)
 activate-openembedded-build-environment:
     source oe-init-build-env

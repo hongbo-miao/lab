@@ -1,3 +1,5 @@
+set default-list
+
 nebius-audit-event-export:
     nebius audit v2 audit-event-export start \
         --parent-id tenant-xxxxxxxxxxxxxxxxxx \

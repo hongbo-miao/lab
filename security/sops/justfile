@@ -1,3 +1,5 @@
+set default-list
+
 export SOPS_AGE_KEY_FILE := "./age-key.txt"
 
 install:

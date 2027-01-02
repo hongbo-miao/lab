@@ -1,3 +1,5 @@
+set default-list
+
 bazel-install:
     brew install bazelisk
 

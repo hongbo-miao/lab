@@ -1,3 +1,5 @@
+set default-list
+
 PRODUCTION_DOCKER_IMAGE_TAG := "ghcr.io/hongbo-miao/api-python:latest"
 
 dev:

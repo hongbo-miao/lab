@@ -1,3 +1,5 @@
+set default-list
+
 amazon-sagemaker-create-notebook-instance:
     aws sagemaker create-notebook-instance \
         --notebook-instance-name=hm-sagemaker-notebook \

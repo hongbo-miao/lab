@@ -1,3 +1,5 @@
+set default-list
+
 delete-recording:
     curl --request POST localhost:8085/graphql \
         --header 'content-type: application/json' \

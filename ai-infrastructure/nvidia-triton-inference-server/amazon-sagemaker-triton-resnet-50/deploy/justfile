@@ -1,3 +1,5 @@
+set default-list
+
 deploy:
     uv run uvtask deploy
 

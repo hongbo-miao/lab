@@ -1,3 +1,5 @@
+set default-list
+
 osb := "uvx --from=opensandbox-cli==1.3.0 osb --config=osb.toml"
 
 egress-get:

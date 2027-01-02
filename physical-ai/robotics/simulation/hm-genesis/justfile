@@ -1,3 +1,5 @@
+set default-list
+
 dev:
     PYOPENGL_PLATFORM=glx \
     uv run uvtask dev

@@ -1,3 +1,5 @@
+set default-list
+
 dashboard:
     uv run uvtask dashboard
 

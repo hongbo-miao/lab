@@ -1,3 +1,5 @@
+set default-list
+
 snowsql:
     snowsql --accountname=hongbomiao --username=me@hongbomiao.com --authenticator=externalbrowser
 

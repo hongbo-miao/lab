@@ -1,3 +1,5 @@
+set default-list
+
 generate-cert-and-key:
     openssl req -x509 -newkey=rsa:4096 -nodes -out=config/server.crt -keyout=config/server.key -days=3650 -subj="/C=US/ST=CA/CN=hongbomiao.com"
 

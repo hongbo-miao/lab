@@ -1,3 +1,5 @@
+set default-list
+
 download-examples:
     uv run axolotl fetch examples
 

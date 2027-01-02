@@ -1,3 +1,5 @@
+set default-list
+
 docker-compose-down:
     docker compose --file=docker-compose.development.yaml down --volumes
 

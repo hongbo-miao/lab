@@ -1,2 +1,4 @@
+set default-list
+
 run:
     kubectl create --filename=spark-pi.yaml

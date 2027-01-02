@@ -1,3 +1,5 @@
+set default-list
+
 convert-pdf-to-markdown:
     uv run python -m olmocr.pipeline ./localworkspace --markdown --pdfs file.pdf
 

@@ -1,3 +1,5 @@
+set default-list
+
 zli := "build/openzl/zli"
 zstd := "build/openzl/deps/zstd/zstd"
 profile := "--profile=sddl2 --profile-arg=star.sddl"

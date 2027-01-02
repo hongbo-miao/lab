@@ -1,3 +1,5 @@
+set default-list
+
 install-dependencies:
     uv sync --dev
 

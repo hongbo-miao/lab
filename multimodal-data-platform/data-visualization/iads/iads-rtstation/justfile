@@ -1,3 +1,5 @@
+set default-list
+
 rtstation-start:
     "C:\Program Files\IADS\ClientWorkstation\Iads.exe" /rtstation
     "C:\Program Files\IADS\ClientWorkstation\Iads.exe" /rtstation /noMessageFlash

@@ -1,3 +1,5 @@
+set default-list
+
 POLARIS_CLIENT_SECRET := "xxx"
 
 bootstrap-polaris:

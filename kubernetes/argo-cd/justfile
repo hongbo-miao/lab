@@ -1,3 +1,5 @@
+set default-list
+
 # Argo CD
 list-applications:
     argocd app list

@@ -1,3 +1,5 @@
+set default-list
+
 # https://huggingface.co/ggerganov/whisper.cpp/tree/main
 
 MODEL_PATH := "models/ggml-tiny.en.bin"

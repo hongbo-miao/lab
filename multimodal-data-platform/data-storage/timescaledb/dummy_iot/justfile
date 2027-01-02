@@ -1,3 +1,5 @@
+set default-list
+
 # macOS
 postgres-install:
     brew install postgresql@14

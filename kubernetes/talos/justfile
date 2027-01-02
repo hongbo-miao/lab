@@ -1,3 +1,5 @@
+set default-list
+
 export TALOSCONFIG := ".generated/talosconfig"
 export KUBECONFIG := ".generated/kubeconfig"
 

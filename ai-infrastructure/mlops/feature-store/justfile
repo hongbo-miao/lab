@@ -1,3 +1,5 @@
+set default-list
+
 download-driver-stats:
     curl --silent --fail --show-error --location --output driver_features/data/driver_stats.parquet https://media.githubusercontent.com/media/hongbo-miao/lab-data/refs/heads/main/feature-store/driver_stats.parquet
 

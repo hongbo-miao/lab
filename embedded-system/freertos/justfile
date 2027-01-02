@@ -1,3 +1,5 @@
+set default-list
+
 arduino-lint:
     cd sketch && arduino-lint
 

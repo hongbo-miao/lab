@@ -1,3 +1,5 @@
+set default-list
+
 kafka-console-consumer-group:
     kafka-console-consumer --bootstrap-server=localhost:9092 --topic=my-topic --property=print.key=true --group=my-group
 

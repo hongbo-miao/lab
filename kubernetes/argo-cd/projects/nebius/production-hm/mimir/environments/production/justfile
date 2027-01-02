@@ -1,3 +1,5 @@
+set default-list
+
 seal-secret:
     cat secrets/hm-mimir-secret.unsealed.yaml | \
     kubeseal \

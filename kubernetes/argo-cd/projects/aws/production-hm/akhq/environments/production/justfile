@@ -1,3 +1,5 @@
+set default-list
+
 create:
     argocd app create production-hm-akhq --file=argo-cd-manifests/hm-akhq-application.yaml
 

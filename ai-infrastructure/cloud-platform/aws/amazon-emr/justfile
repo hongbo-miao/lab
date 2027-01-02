@@ -1,3 +1,5 @@
+set default-list
+
 amazon-emr-cluster-describe:
     aws emr describe-cluster --cluster-id=xxx
 

@@ -1,3 +1,5 @@
+set default-list
+
 VLLM_URL := "https://vllm.hongbomiao.com"
 TOKEN := "xxx"
 MODEL := "Qwen/Qwen3-0.6B"

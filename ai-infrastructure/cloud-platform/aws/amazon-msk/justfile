@@ -1,3 +1,5 @@
+set default-list
+
 # Kafka
 amazon-msk-kafka-cluster-broker-list:
     aws kafka get-bootstrap-brokers --cluster-arn=arn:aws:kafka:us-west-2:272394222652:cluster/hm-msk-cluster/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx-xx

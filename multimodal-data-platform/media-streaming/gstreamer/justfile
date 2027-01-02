@@ -1,3 +1,5 @@
+set default-list
+
 generate-cpu-encoded-test-video:
     gst-launch-1.0 videotestsrc num-buffers=100 ! videoconvert ! x264enc ! mp4mux ! filesink location=video.mp4
 

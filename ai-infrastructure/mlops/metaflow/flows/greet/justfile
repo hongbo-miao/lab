@@ -1,3 +1,5 @@
+set default-list
+
 dev:
     AWS_ACCESS_KEY_ID=rustfs_admin \
     AWS_SECRET_ACCESS_KEY=rustfs_passw0rd \

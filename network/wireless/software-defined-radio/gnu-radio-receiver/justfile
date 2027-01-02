@@ -1,3 +1,5 @@
+set default-list
+
 # GNU Radio ships its Python bindings inside its own Homebrew venv, so run the
 # flowgraph with that interpreter rather than the system python3.
 

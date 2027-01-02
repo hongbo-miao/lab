@@ -1,3 +1,5 @@
+set default-list
+
 prom-curl:
     curl http://localhost:9464/metrics
 

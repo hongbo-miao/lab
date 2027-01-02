@@ -1,3 +1,5 @@
+set default-list
+
 # The isolation proof: which backend pods actually served this query's results, read straight
 # from the FlightEndpoint locations the FE hands back over Arrow Flight SQL.
 backend-provenance-application-a:

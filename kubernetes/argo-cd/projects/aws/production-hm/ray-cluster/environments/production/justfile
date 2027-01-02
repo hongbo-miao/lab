@@ -1,3 +1,5 @@
+set default-list
+
 ray-cluster-delete:
     kubectl delete raycluster hm-ray-cluster --namespace=production-hm-ray-cluster
 

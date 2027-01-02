@@ -1,3 +1,5 @@
+set default-list
+
 aws-credentials-show:
     cat ~/.aws/credentials
 

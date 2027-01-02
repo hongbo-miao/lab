@@ -1,3 +1,5 @@
+set default-list
+
 seal-secret:
     cat secrets/hm-spark-connect-server-large-secret.unsealed.yaml | \
     kubeseal \

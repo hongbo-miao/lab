@@ -1,3 +1,5 @@
+set default-list
+
 dev:
     rtl_airband -f -c config/airband.conf
 

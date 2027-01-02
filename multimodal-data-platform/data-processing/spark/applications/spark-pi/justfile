@@ -1,3 +1,5 @@
+set default-list
+
 kubectl-delete-spark-applications-in-kubernetes-cluster:
     kubectl delete pods --namespace=hm-spark --selector=spark-app-name=spark-pi
 

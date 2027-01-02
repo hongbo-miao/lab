@@ -1,3 +1,5 @@
+set default-list
+
 publish:
     gst-launch-1.0 \
         filesrc location=data/video-1.mp4 ! \

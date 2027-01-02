@@ -5,6 +5,7 @@ videos := justfile_directory() / "output"
 record_play := justfile_directory() / "src/record_play.py"
 lift_recipe := "configs/train/lift/droid_lift_teacher.yaml"
 
+set default-list
 set shell := ["bash", "-euo", "pipefail", "-c"]
 
 check:

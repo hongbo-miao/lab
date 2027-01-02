@@ -1,2 +1,4 @@
+set default-list
+
 run:
     connect-mirror-maker mirror-maker.properties

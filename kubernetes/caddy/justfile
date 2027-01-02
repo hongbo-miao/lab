@@ -1,3 +1,5 @@
+set default-list
+
 build-web:
     sh scripts/build_web.sh
 

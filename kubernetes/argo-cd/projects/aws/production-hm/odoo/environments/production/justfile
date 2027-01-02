@@ -1,3 +1,5 @@
+set default-list
+
 seal-secret:
     cat secrets/hm-odoo-secret.unsealed.yaml | \
     kubeseal \

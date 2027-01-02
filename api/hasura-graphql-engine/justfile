@@ -1,3 +1,5 @@
+set default-list
+
 # https://hasura.io/docs/latest/graphql/core/hasura-cli/index/
 
 copy-migrations-metadada-to-k8s-data-folder:

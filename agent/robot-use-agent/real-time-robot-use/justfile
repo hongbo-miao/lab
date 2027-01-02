@@ -1,3 +1,5 @@
+set default-list
+
 # Train the model, then film it before and after practice, or film the given experiments
 dev *experiments:
     uv run uvtask dev {{ experiments }}

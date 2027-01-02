@@ -1,3 +1,5 @@
+set default-list
+
 compress:
     ouch compress /path/to/folder folder.tar.zst
 

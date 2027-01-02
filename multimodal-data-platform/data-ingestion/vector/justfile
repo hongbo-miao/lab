@@ -1,2 +1,4 @@
+set default-list
+
 vector-install:
     brew install vectordotdev/brew/vector

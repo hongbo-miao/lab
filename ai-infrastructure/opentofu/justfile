@@ -1,3 +1,5 @@
+set default-list
+
 apply:
     tofu apply
     tofu apply -auto-approve

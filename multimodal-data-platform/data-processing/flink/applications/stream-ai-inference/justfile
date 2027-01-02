@@ -1,3 +1,5 @@
+set default-list
+
 flink-ui:
     kubectl --context=kind-flink-stream-ai-inference --namespace=stream-ai-inference port-forward svc/triage-and-answer-support-ticket-rest 25784:8081
 

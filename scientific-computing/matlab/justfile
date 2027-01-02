@@ -1,3 +1,5 @@
+set default-list
+
 clear-command-window:
     clc
 

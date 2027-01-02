@@ -1,3 +1,5 @@
+set default-list
+
 seal-secret:
     cat secrets/object-storage-secret.unsealed.yaml | \
     kubeseal \

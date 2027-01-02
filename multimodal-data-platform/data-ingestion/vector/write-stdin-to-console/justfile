@@ -1,2 +1,4 @@
+set default-list
+
 vector:
     echo 'Hello, World!' | vector --config=vector.toml

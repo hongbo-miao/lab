@@ -1,3 +1,5 @@
+set default-list
+
 HELM_RELEASE_NAME := "cilium"
 NAMESPACE := "kube-system"
 

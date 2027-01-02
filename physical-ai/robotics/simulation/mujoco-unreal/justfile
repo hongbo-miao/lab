@@ -1,3 +1,5 @@
+set default-list
+
 capnproto_version := "1.6.1"
 capnproto_commit := "354f098fb7c927abedfcf5cc1b913bbe3abc28db"
 livekit_version := "v1.14.1"

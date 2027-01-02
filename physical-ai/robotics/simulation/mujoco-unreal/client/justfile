@@ -1,3 +1,5 @@
+set default-list
+
 # This has to match the MuJoCo version of mujoco-rs in Cargo.toml
 
 mujoco_version := "3.17.0"

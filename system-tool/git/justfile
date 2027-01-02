@@ -1,3 +1,5 @@
+set default-list
+
 # Global config
 global-config-set:
     git config --global user.name "Hongbo Miao"

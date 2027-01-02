@@ -1,3 +1,5 @@
+set default-list
+
 sealed-secrets-seal-hm-harbor-secret:
     cat secrets/hm-harbor-secret.unsealed.yaml | \
     kubeseal \

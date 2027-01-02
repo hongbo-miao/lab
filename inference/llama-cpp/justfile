@@ -1,3 +1,5 @@
+set default-list
+
 # https://huggingface.co/unsloth/Qwen3-1.7B-GGUF
 
 MODEL_PATH := "models/Qwen3-1.7B-BF16.gguf"

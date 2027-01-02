@@ -1,3 +1,5 @@
+set default-list
+
 _psql-command command:
     kubectl --context=kind-flink-postgres-to-paimon --namespace=postgres-to-paimon exec deploy/postgres -- psql --username=postgres_admin --dbname=customer_db --command="{{ command }}"
 

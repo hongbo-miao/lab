@@ -1,3 +1,5 @@
+set default-list
+
 gateway-add:
     openshell gateway add http://127.0.0.1:8080 --local --name=hm-openshell
 

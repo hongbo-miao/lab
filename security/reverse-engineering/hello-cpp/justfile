@@ -1,3 +1,5 @@
+set default-list
+
 gpp:
     g++ -o main src/main.cpp
 

@@ -1,3 +1,5 @@
+set default-list
+
 compress-folder:
     tar -c -z -f folder.tar.gz folder/
 

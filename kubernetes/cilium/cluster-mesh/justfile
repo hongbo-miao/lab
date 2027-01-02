@@ -1,3 +1,5 @@
+set default-list
+
 WEST_CLUSTER := "cilium-cluster-mesh-west"
 EAST_CLUSTER := "cilium-cluster-mesh-east"
 WEST_CONTEXT := "kind-" + WEST_CLUSTER

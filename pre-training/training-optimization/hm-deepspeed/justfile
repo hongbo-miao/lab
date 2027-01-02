@@ -1,3 +1,5 @@
+set default-list
+
 dev:
     uv run deepspeed --include localhost:0,1 src/main.py
 

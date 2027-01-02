@@ -1,3 +1,5 @@
+set default-list
+
 WEST_CLUSTER := "data-pipeline-west"
 EAST_CLUSTER := "data-pipeline-east"
 WEST_CONTEXT := "kind-" + WEST_CLUSTER

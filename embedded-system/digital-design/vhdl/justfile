@@ -1,3 +1,5 @@
+set default-list
+
 ghdl-import:
     ghdl import src/seqex.vhd
     ghdl import src/t_seqex.vhd

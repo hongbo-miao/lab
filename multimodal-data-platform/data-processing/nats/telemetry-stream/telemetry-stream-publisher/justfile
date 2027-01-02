@@ -1,3 +1,5 @@
+set default-list
+
 STREAM_NAME := "SENSOR_TELEMETRY_STREAMS"
 
 dev:

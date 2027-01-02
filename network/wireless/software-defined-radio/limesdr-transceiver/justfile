@@ -1,3 +1,5 @@
+set default-list
+
 dev:
     pixi run python src/main.py
 

@@ -1,3 +1,5 @@
+set default-list
+
 trino-catalog-check:
     cat /etc/trino/catalog/delta.properties
     cat /etc/trino/catalog/postgresql.properties

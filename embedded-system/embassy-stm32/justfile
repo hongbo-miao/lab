@@ -1,3 +1,5 @@
+set default-list
+
 build:
     cargo build --locked --release
 

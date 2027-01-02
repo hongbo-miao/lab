@@ -1,2 +1,4 @@
+set default-list
+
 show-cpu-gpu-npu-power-consumption:
     sudo powermetrics

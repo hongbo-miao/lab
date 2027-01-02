@@ -1,3 +1,5 @@
+set default-list
+
 java-current-version:
     java -version
 

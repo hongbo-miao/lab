@@ -1,3 +1,5 @@
+set default-list
+
 amazon-s3-download:
     aws s3 cp s3://production-hm-data-lake/file.txt file.txt
 

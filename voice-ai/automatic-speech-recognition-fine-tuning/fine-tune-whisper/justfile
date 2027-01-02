@@ -1,3 +1,5 @@
+set default-list
+
 dev:
     uv run uvtask dev
 

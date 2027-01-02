@@ -1,3 +1,5 @@
+set default-list
+
 benchmark:
     runmat benchmark script.m --iterations 3 --jit
 

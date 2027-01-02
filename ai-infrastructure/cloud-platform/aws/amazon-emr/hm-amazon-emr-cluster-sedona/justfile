@@ -1,3 +1,5 @@
+set default-list
+
 amazon-emr-cluster-create:
     aws emr create-cluster \
         --name=hm-amazon-emr-cluster-jupterlab \

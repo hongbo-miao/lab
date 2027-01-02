@@ -1,3 +1,5 @@
+set default-list
+
 PREFECT_API_AUTH_STRING := "admin:xxx"
 PREFECT_API_URL := "https://prefect.hongbomiao.com/api"
 

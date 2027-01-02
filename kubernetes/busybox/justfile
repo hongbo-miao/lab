@@ -1,3 +1,5 @@
+set default-list
+
 docker-inspect:
     docker inspect --format="{{{{.NetworkSettings.IPAddress}}" busybox
 

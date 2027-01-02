@@ -1,3 +1,5 @@
+set default-list
+
 prefect-config-set:
     uv run uvtask config-set PREFECT_API_URL=https://prefect.hongbomiao.com/api
 

@@ -1,3 +1,5 @@
+set default-list
+
 export PATH := "/usr/local/cuda/bin:" + env("PATH")
 
 vm_name := "nsight-vm"

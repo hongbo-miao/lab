@@ -1,3 +1,5 @@
+set default-list
+
 seal-hm-skypilot-secret:
     cat secrets/hm-skypilot-secret.unsealed.yaml | \
     kubeseal \

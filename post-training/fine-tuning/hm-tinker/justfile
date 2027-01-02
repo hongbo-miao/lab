@@ -1,3 +1,5 @@
+set default-list
+
 dev:
     TINKER_API_KEY=xxx \
     uv run uvtask dev

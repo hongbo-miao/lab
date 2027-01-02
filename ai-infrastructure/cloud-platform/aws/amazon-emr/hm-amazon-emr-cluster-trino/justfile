@@ -1,3 +1,5 @@
+set default-list
+
 # Amazon EMR - Trino
 trino-check-health:
     curl localhost:8889/v1/status

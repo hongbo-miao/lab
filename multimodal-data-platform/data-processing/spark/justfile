@@ -1,3 +1,5 @@
+set default-list
+
 apache-spark-install:
     brew install apache-spark
 

@@ -1,3 +1,5 @@
+set default-list
+
 tshark-capture:
     tshark --interface=en0
 

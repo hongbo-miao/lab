@@ -1,3 +1,5 @@
+set default-list
+
 amazon-athena-list-databases:
     aws athena list-databases \
         --catalog-name=AwsDataCatalog

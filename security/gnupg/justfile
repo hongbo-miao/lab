@@ -1,3 +1,5 @@
+set default-list
+
 generate-key:
     # ECC (sign and encrypt), Curve 25519
     gpg --full-generate-key

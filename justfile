@@ -1,3 +1,5 @@
+set default-list
+
 # Docker
 docker-prune:
     docker system prune

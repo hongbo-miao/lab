@@ -1,3 +1,5 @@
+set default-list
+
 CLIENT_SECRET := "NKvHvuzcK3T4TNU5q47VzRnGzhTzqdvQkJgU4bKSTxSCBz8QhZZ753sKUAskAHtz"
 
 hydra-admin-create-client:

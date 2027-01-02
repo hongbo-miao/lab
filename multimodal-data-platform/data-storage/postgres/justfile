@@ -1,2 +1,4 @@
+set default-list
+
 run:
     docker run --publish=0.0.0.0:5432:5432 --name=hm-postgres --env=POSTGRES_PASSWORD=passw0rd --detach docker.io/supabase/postgres:17.6.1.040

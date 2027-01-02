@@ -1,2 +1,4 @@
+set default-list
+
 timescaledb-migrate:
     sh scripts/migrate_timescaledb_hm_iot_db.sh

@@ -1,3 +1,5 @@
+set default-list
+
 # Build and run in one step (LLVM IR -> executable)
 build-single-step:
     clang src/main.ll -o output/main

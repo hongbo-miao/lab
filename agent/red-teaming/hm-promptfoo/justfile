@@ -1,3 +1,5 @@
+set default-list
+
 # Keep everything on this machine
 export PROMPTFOO_DISABLE_REMOTE_GENERATION := "true"
 export PROMPTFOO_DISABLE_TELEMETRY := "true"

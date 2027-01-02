@@ -1,3 +1,5 @@
+set default-list
+
 dev:
     uv run swift sft \
         --model=Qwen/Qwen3-4B-Instruct-2507 \

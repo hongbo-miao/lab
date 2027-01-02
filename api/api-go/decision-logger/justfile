@@ -1,3 +1,5 @@
+set default-list
+
 go-mod-initialize:
     go mod init github.com/hongbo-miao/lab/api/api-go/decision-logger
 

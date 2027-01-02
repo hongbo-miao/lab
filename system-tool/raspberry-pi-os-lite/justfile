@@ -1,3 +1,5 @@
+set default-list
+
 # Host (macOS)
 find-ip:
     dscacheutil -q host -a name pi-00001.local

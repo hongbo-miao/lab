@@ -1,3 +1,5 @@
+set default-list
+
 # https://github.com/jesseduffield/lazygit/blob/master/docs/keybindings/Keybindings_en.md
 
 fast-forward:

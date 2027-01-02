@@ -1,3 +1,5 @@
+set default-list
+
 # Redis
 redis-benchmark:
     redis-benchmark -a passw0rd

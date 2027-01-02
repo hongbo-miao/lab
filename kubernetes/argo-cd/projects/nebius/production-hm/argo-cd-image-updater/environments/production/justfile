@@ -1,3 +1,5 @@
+set default-list
+
 seal-argo-cd-image-updater-harbor-secret:
     cat secrets/harbor-image-updater-secret.unsealed.yaml | \
     kubeseal \

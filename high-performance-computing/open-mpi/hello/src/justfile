@@ -1,3 +1,5 @@
+set default-list
+
 build:
     mpicc hello.c -o hello
 

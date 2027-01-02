@@ -1,3 +1,5 @@
+set default-list
+
 engine := "/Users/Shared/Epic Games/UE_5.9/Engine"
 project := justfile_directory() / "UnrealRenderer.uproject"
 capnproto := justfile_directory() / "../target/capnproto"

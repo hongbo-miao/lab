@@ -1,2 +1,4 @@
+set default-list
+
 dev:
     k6 run src/main.js

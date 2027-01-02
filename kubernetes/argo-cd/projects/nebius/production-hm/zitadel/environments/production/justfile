@@ -1,3 +1,5 @@
+set default-list
+
 # Zitadel's setup are Helm pre-install hooks (Argo CD PreSync) and read this secret, so the secret has to exist before they run
 seal-zitadel-secret:
     cat secrets/hm-zitadel-secret.unsealed.yaml | \

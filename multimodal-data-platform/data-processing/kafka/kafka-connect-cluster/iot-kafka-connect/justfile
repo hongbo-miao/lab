@@ -1,3 +1,5 @@
+set default-list
+
 # Docker
 docker-build:
     docker build --tag=ghcr.io/hongbo-miao/kafka-iot-kafka-connect:latest .

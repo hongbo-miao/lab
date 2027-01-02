@@ -1,3 +1,5 @@
+set default-list
+
 DEVELOPMENT_DOCKER_IMAGE_TAG := "ghcr.io/hongbo-miao/api-node:development"
 PRODUCTION_DOCKER_IMAGE_TAG := "ghcr.io/hongbo-miao/api-node:latest"
 

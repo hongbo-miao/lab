@@ -1,3 +1,5 @@
+set default-list
+
 lab := env("HOME") / "firecracker-lab"
 snapshot := lab / "snapshot"
 

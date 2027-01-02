@@ -1,3 +1,5 @@
+set default-list
+
 sealed-secrets-seal-hm-prometheus-prefect-exporter-secret:
     cat secrets/hm-prometheus-prefect-exporter-secret.unsealed.yaml | \
     kubeseal \

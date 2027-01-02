@@ -1,3 +1,5 @@
+set default-list
+
 # Config
 config:
     rclone config

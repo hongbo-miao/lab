@@ -1,3 +1,5 @@
+set default-list
+
 mender_convert := justfile_directory() / "../../../mender-convert"
 server_url := "http://192.168.10.100:8080"
 rpi5_config := "configs/raspberrypi/uboot/debian/raspberrypi5_trixie_64bit_config"

@@ -1,3 +1,5 @@
+set default-list
+
 STREAM_NAME := "xxx"
 NATS_SERVER_URL := "nats://xxx@nats.hongbomiao.com:4222"
 
