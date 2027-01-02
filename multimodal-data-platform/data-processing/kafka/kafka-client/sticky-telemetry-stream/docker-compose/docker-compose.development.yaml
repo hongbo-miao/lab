@@ -44,7 +44,7 @@ services:
       SCHEMA_REGISTRY_HOST_NAME: schema-registry
       SCHEMA_REGISTRY_KAFKASTORE_BOOTSTRAP_SERVERS: kafka:9092
     healthcheck:
-      test: ["CMD", "curl", "--fail", "http://localhost:8081/subjects"]
+      test: ["CMD", "ub", "sr-ready", "localhost", "8081", "3"]
       interval: 10s
       timeout: 5s
       retries: 5
@@ -112,7 +112,7 @@ services:
       bash -c "confluent-hub install --no-prompt confluentinc/kafka-connect-s3:10.5.22 &&
       /etc/confluent/docker/run"
     healthcheck:
-      test: ["CMD", "curl", "--fail", "http://localhost:8083/"]
+      test: ["CMD", "ub", "connect-ready", "localhost", "8083", "3"]
       interval: 10s
       timeout: 5s
       retries: 10
