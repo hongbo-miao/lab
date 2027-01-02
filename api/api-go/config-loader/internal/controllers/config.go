@@ -8,9 +8,21 @@ import (
 	"net/http"
 )
 
+const tokenKey = "token"
+
+// HideToken must run before the logger and tracer, which record the query string.
+func HideToken(c *gin.Context) {
+	query := c.Request.URL.Query()
+	if query.Has(tokenKey) {
+		c.Set(tokenKey, query.Get(tokenKey))
+		query.Del(tokenKey)
+		c.Request.URL.RawQuery = query.Encode()
+	}
+}
+
 func Config(pg *pgxpool.Pool) gin.HandlerFunc {
 	fn := func(c *gin.Context) {
-		token := c.Request.URL.Query().Get("token")
+		token := c.GetString(tokenKey)
 		opalClientID, err := utils.VerifyJWTTokenAndExtractOPALClientID(token)
 		if err != nil {
 			log.Error().Err(err).Msg("VerifyJWTTokenAndExtractOPALClientID")

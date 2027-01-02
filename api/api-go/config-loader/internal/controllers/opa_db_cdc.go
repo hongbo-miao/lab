@@ -15,7 +15,7 @@ func OPADBCDC(pg *pgxpool.Pool) gin.HandlerFunc {
 		bodyBytes, _ := io.ReadAll(c.Request.Body)
 		opalClientID, err := jsonparser.GetString(bodyBytes, "after", "opal_client_id")
 		if err != nil {
-			log.Error().Err(err).Bytes("bodyBytes", bodyBytes).Msg("jsonparser.GetString opal_client_id")
+			log.Error().Err(err).Msg("jsonparser.GetString opal_client_id")
 			c.JSON(http.StatusInternalServerError, gin.H{
 				"error": "something bad happened",
 			})
@@ -30,7 +30,6 @@ func OPADBCDC(pg *pgxpool.Pool) gin.HandlerFunc {
 			})
 			return
 		}
-		log.Info().Interface("opalClientConfig", opalClientConfig).Msg("FetchOPALClientConfig")
 
 		_, err = utils.ConfigureOPALClient(opalClientConfig)
 		if err != nil {
