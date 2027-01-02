@@ -103,4 +103,4 @@ class TestWriteAnswerWithGuesses:
             Guesser([example]),
             OPTIONS,
         )
-        assert answer[:20] == expected[:20]
+        assert answer == expected

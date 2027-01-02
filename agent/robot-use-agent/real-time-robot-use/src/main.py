@@ -39,7 +39,7 @@ def get_model_path(
         model.save_pretrained(copied_path)
     if not experiment.has_practiced:
         return str(copied_path)
-    practiced_path = directory / f"{experiment.style}-practiced"
+    practiced_path = directory / f"{experiment.style}-practiced-{update_count}"
     if not practiced_path.exists():
         model = load_model(str(copied_path))
         updates: list[PracticeUpdate] = []
@@ -72,6 +72,11 @@ def main() -> None:
     evaluate_parser = subparsers.add_parser("evaluate", help="compare the experiments")
     evaluate_parser.add_argument("names", nargs="*", help="all if left out")
     arguments = parser.parse_args()
+    unknown = set(getattr(arguments, "names", [])) - {
+        experiment.name for experiment in EXPERIMENTS
+    }
+    if unknown:
+        parser.error(f"unknown experiments: {', '.join(sorted(unknown))}")
 
     torch.manual_seed(arguments.seed)
     directory = OUTPUT_DIRECTORY / f"seed-{arguments.seed}"
