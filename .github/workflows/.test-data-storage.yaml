@@ -630,8 +630,8 @@ jobs:
       - name: Integration Test
         working-directory: multimodal-data-platform/data-storage/doris/storage-compute-decoupled/kubernetes/foundationdb
         run: |
-          export DORIS_META_SERVICE_IMAGE="$(yq -r '.spec.metaService.image' ../doris/disaggregated-cluster.yaml)"
-          export FOUNDATIONDB_TAG="$(yq -r '.foundatinondbImage.tag' helm-chart/values.yaml)"
+          export DORIS_META_SERVICE_IMAGE="$(yq --unwrapScalar '.spec.metaService.image' ../doris/disaggregated-cluster.yaml)"
+          export FOUNDATIONDB_TAG="$(yq --unwrapScalar '.foundatinondbImage.tag' helm-chart/values.yaml)"
           docker compose --file=docker-compose.integration-test.yaml up --exit-code-from=integration-test
 
   doris-storage-compute-decoupled-ranger-integration-test:
@@ -690,8 +690,8 @@ jobs:
       - name: Integration Test
         working-directory: kubernetes/cilium/multi-cloud-data-pipeline/kubernetes/foundationdb
         run: |
-          export DORIS_META_SERVICE_IMAGE="$(yq -r '.spec.metaService.image' ../doris/disaggregated-cluster.yaml)"
-          export FOUNDATIONDB_TAG="$(yq -r '.foundatinondbImage.tag' helm-chart/values.yaml)"
+          export DORIS_META_SERVICE_IMAGE="$(yq --unwrapScalar '.spec.metaService.image' ../doris/disaggregated-cluster.yaml)"
+          export FOUNDATIONDB_TAG="$(yq --unwrapScalar '.foundatinondbImage.tag' helm-chart/values.yaml)"
           docker compose --file=docker-compose.integration-test.yaml up --exit-code-from=integration-test
 
   paimon-postgres-to-paimon-flink-integration-test:

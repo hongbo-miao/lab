@@ -38,7 +38,7 @@ jobs:
           GH_TOKEN: ${{ steps.app-token.outputs.token }}
           PULL_REQUEST_NUMBER: ${{ github.event.pull_request.number }}
         run: |
-          files=$(gh api --paginate "repos/$GITHUB_REPOSITORY/pulls/$PULL_REQUEST_NUMBER/files" --jq '.[] | .filename, (.previous_filename // empty)')
+          files=$(gh api --paginate "repos/$GITHUB_REPOSITORY/pulls/$PULL_REQUEST_NUMBER/files" --jq='.[] | .filename, (.previous_filename // empty)')
           if grep --quiet --extended-regexp '^ai-infrastructure/opentofu/(environments/production/(cloudflare|github)|modules/(cloudflare|github))/' <<< "$files"; then
             echo "changed=true" >> "$GITHUB_OUTPUT"
           else
@@ -69,6 +69,6 @@ jobs:
           # Merging directly instead of enabling auto-merge again avoids an endless loop
           for _ in {1..5}; do
             sleep "$((30 + RANDOM % 61))"
-            gh pr merge "$PULL_REQUEST_URL" --squash --match-head-commit "$HEAD_SHA" && exit 0
+            gh pr merge "$PULL_REQUEST_URL" --squash --match-head-commit="$HEAD_SHA" && exit 0
           done
           exit 1

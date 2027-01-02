@@ -191,8 +191,8 @@ jobs:
           rust-src-dir: embedded-system/embassy-stm32
       - name: Install Renode
         run: |
-          curl --proto '=https' --fail --silent --show-error --location --output renode.tar.gz "https://github.com/renode/renode/releases/download/v${RENODE_VERSION}/renode-${RENODE_VERSION}.linux-arm64-portable.tar.gz"
-          tar --extract --file renode.tar.gz
+          curl --silent --fail --show-error --location --proto '=https' --output renode.tar.gz "https://github.com/renode/renode/releases/download/v${RENODE_VERSION}/renode-${RENODE_VERSION}.linux-arm64-portable.tar.gz"
+          tar --extract --gzip --file=renode.tar.gz --directory=.
           echo "$(pwd)/renode_${RENODE_VERSION}-portable" >> "$GITHUB_PATH"
       - name: Build
         working-directory: embedded-system/embassy-stm32
@@ -201,7 +201,7 @@ jobs:
       - name: Test
         working-directory: embedded-system/embassy-stm32
         run: |
-          renode --console --disable-xwt -e 'include @renode/run-firmware-headless.resc' -e 'emulation RunFor "00:00:05"' -e 'quit'
+          renode --console --disable-xwt --execute 'include @renode/run-firmware-headless.resc' --execute 'emulation RunFor "00:00:05"' --execute 'quit'
 
   national-instruments-hm-pyvisa-test:
     name: National Instruments (pyvisa) | Test

@@ -8,9 +8,9 @@ module=${project%-cloud}
 # GraphQL returns at most 100 files, so larger pull requests need a REST call
 # shellcheck disable=SC2016
 gh api graphql --paginate \
-  -F owner='{owner}' \
-  -F name='{repo}' \
-  -f query='
+  --field=owner='{owner}' \
+  --field=name='{repo}' \
+  --raw-field=query='
     query($owner: String!, $name: String!, $endCursor: String) {
       repository(owner: $owner, name: $name) {
         pullRequests(states: OPEN, baseRefName: "main", first: 50, after: $endCursor) {
@@ -30,11 +30,11 @@ gh api graphql --paginate \
         }
       }
     }' \
-  --jq '.data.repository.pullRequests.nodes[] | {number, changedFiles, paths: [.files.nodes[]?.path]}' |
+  --jq='.data.repository.pullRequests.nodes[] | {number, changedFiles, paths: [.files.nodes[]?.path]}' |
   while read -r pull_request; do
     number=$(jq '.number' <<< "$pull_request")
     if (($(jq '.changedFiles' <<< "$pull_request") > 100)); then
-      paths=$(gh api --paginate "repos/{owner}/{repo}/pulls/$number/files?per_page=100" --jq '.[].filename')
+      paths=$(gh api --paginate "repos/{owner}/{repo}/pulls/$number/files?per_page=100" --jq='.[].filename')
     else
       paths=$(jq --raw-output '.paths[]' <<< "$pull_request")
     fi

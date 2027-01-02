@@ -119,7 +119,7 @@ jobs:
           version: ${{ env.OPA_VERSION }}
       - name: Test
         run: |
-          opa test api/api-go/graphql-server/internal/policies/*.rego -v
+          opa test api/api-go/graphql-server/internal/policies/*.rego --verbose
 
   api-go-graphql-server-test:
     name: API - Go (GraphQL Server) | Test

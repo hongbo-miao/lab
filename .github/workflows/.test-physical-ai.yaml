@@ -260,7 +260,7 @@ jobs:
         working-directory: physical-ai/robotics/robot-operating-system/src/collision_monitor
         run: |
           # colcon also runs cargo outside the project folder
-          rustup default "$(rustup show active-toolchain | cut -d ' ' -f 1)"
+          rustup default "$(rustup show active-toolchain | cut -d' ' -f1)"
           uv pip install --system --break-system-packages --no-build --no-deps --requirements=../../pyproject.toml
       - name: Lint Rust (Clippy)
         working-directory: physical-ai/robotics/robot-operating-system/src
@@ -326,8 +326,8 @@ jobs:
         working-directory: physical-ai/robotics/simulation/mujoco-unreal/client
         run: |
           mkdir -p target/mujoco
-          curl --proto '=https' --fail --silent --show-error --location https://github.com/google-deepmind/mujoco/releases/download/3.17.0/mujoco-3.17.0-linux-aarch64.tar.gz \
-            | tar --extract --gzip --strip-components=2 --directory=target/mujoco mujoco-3.17.0/lib
+          curl --silent --fail --show-error --location --proto '=https' https://github.com/google-deepmind/mujoco/releases/download/3.17.0/mujoco-3.17.0-linux-aarch64.tar.gz \
+            | tar --extract --gzip --file=- --directory=target/mujoco --strip-components=2 mujoco-3.17.0/lib
       - name: Set up Rust
         uses: actions-rust-lang/setup-rust-toolchain@3f76200202540b8520e0c156f4476e06c333d410 # v2.0.2
         with:
