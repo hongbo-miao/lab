@@ -35,7 +35,7 @@ def get_dataref_id(
             return dataref_id
 
         logger.error(f"Dataref '{dataref_name}' not found.")
-    except httpx.RequestError:
+    except httpx.HTTPError:
         logger.exception(f"Error looking up dataref ID for '{dataref_name}'")
         return None
     else:
@@ -60,7 +60,7 @@ def send_command(
         )
         response.raise_for_status()
         logger.info(f"Set '{dataref_name}' to {value}")
-    except httpx.RequestError:
+    except httpx.HTTPError:
         logger.exception(f"Error sending command for '{dataref_name}'")
 
 
