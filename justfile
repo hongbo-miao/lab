@@ -1,7 +1,3 @@
-# JupyterLab
-jupyter-lab:
-    jupyter-lab
-
 # Jupyter Notebook
 jupyter-notebook-clean:
     uv run uvtask clean-jupyter-notebook
