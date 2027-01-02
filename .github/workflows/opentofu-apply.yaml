@@ -93,7 +93,7 @@ jobs:
           R2_ACCESS_KEY_ID: ${{ secrets.OPENTOFU_STATE_READ_WRITE_ACCESS_KEY_ID }}
           R2_SECRET_ACCESS_KEY: ${{ secrets.OPENTOFU_STATE_READ_WRITE_SECRET_ACCESS_KEY }}
         run: |
-          mkdir --parents ~/.aws
+          mkdir -p ~/.aws
           (umask 077; printf '[cloudflare-r2]\naws_access_key_id = %s\naws_secret_access_key = %s\n' "$R2_ACCESS_KEY_ID" "$R2_SECRET_ACCESS_KEY" > ~/.aws/credentials)
       - name: Apply
         env:
@@ -131,7 +131,7 @@ jobs:
           R2_ACCESS_KEY_ID: ${{ secrets.OPENTOFU_STATE_READ_WRITE_ACCESS_KEY_ID }}
           R2_SECRET_ACCESS_KEY: ${{ secrets.OPENTOFU_STATE_READ_WRITE_SECRET_ACCESS_KEY }}
         run: |
-          mkdir --parents ~/.aws
+          mkdir -p ~/.aws
           (umask 077; printf '[cloudflare-r2]\naws_access_key_id = %s\naws_secret_access_key = %s\n' "$R2_ACCESS_KEY_ID" "$R2_SECRET_ACCESS_KEY" > ~/.aws/credentials)
       - name: Apply
         env:
@@ -169,7 +169,7 @@ jobs:
           R2_ACCESS_KEY_ID: ${{ secrets.OPENTOFU_STATE_READ_WRITE_ACCESS_KEY_ID }}
           R2_SECRET_ACCESS_KEY: ${{ secrets.OPENTOFU_STATE_READ_WRITE_SECRET_ACCESS_KEY }}
         run: |
-          mkdir --parents ~/.aws
+          mkdir -p ~/.aws
           (umask 077; printf '[cloudflare-r2]\naws_access_key_id = %s\naws_secret_access_key = %s\n' "$R2_ACCESS_KEY_ID" "$R2_SECRET_ACCESS_KEY" > ~/.aws/credentials)
       - name: Apply
         env:
@@ -208,7 +208,7 @@ jobs:
           R2_ACCESS_KEY_ID: ${{ secrets.OPENTOFU_STATE_READ_WRITE_ACCESS_KEY_ID }}
           R2_SECRET_ACCESS_KEY: ${{ secrets.OPENTOFU_STATE_READ_WRITE_SECRET_ACCESS_KEY }}
         run: |
-          mkdir --parents ~/.aws
+          mkdir -p ~/.aws
           (umask 077; printf '[cloudflare-r2]\naws_access_key_id = %s\naws_secret_access_key = %s\n' "$R2_ACCESS_KEY_ID" "$R2_SECRET_ACCESS_KEY" > ~/.aws/credentials)
       - name: Apply
         env:
@@ -246,7 +246,7 @@ jobs:
           R2_ACCESS_KEY_ID: ${{ secrets.OPENTOFU_STATE_READ_WRITE_ACCESS_KEY_ID }}
           R2_SECRET_ACCESS_KEY: ${{ secrets.OPENTOFU_STATE_READ_WRITE_SECRET_ACCESS_KEY }}
         run: |
-          mkdir --parents ~/.aws
+          mkdir -p ~/.aws
           (umask 077; printf '[cloudflare-r2]\naws_access_key_id = %s\naws_secret_access_key = %s\n' "$R2_ACCESS_KEY_ID" "$R2_SECRET_ACCESS_KEY" > ~/.aws/credentials)
       - name: Apply
         env:
@@ -291,6 +291,6 @@ jobs:
             pull_requests=$(.github/scripts/list_opentofu_pull_requests.sh "$project")
             pull_request=$(head --lines=1 <<< "$pull_requests")
             if [[ -n $pull_request ]]; then
-              gh api --method=PUT "repos/$GITHUB_REPOSITORY/pulls/$pull_request/update-branch" --silent || echo "::warning::Could not update #$pull_request"
+              gh api --method PUT "repos/$GITHUB_REPOSITORY/pulls/$pull_request/update-branch" --silent || echo "::warning::Could not update #$pull_request"
             fi
           done

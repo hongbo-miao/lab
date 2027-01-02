@@ -494,6 +494,7 @@ jobs:
       - name: Lint dotenv
         run: |
           docker run \
+            --rm \
             --volume="$(pwd):/workspace" \
             --workdir=/workspace \
             docker.io/dotenvlinter/dotenv-linter:"$DOTENV_LINTER_VERSION" \

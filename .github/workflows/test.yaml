@@ -1020,7 +1020,7 @@ jobs:
               git fetch --quiet --depth=2 origin "$GITHUB_SHA"
               .github/scripts/list-changed-workflow-inputs/src/list_changed_workflow_inputs.sh
             fi
-          } | sort --unique | sed 's/$/=true/' | tee --append "$GITHUB_OUTPUT"
+          } | sort --unique | sed 's/$/=true/' | tee -a "$GITHUB_OUTPUT"
     outputs:
       # Languages
       ansible: ${{ steps.checks.outputs.ansible }}
@@ -1567,13 +1567,13 @@ jobs:
       - name: Use HTTPS repository URLs
         run: |
           grep --recursive --files-with-matches git@github.com: main/kubernetes/argo-cd pull-request/kubernetes/argo-cd |
-            xargs sed --in-place 's|git@github.com:|https://github.com/|'
+            xargs sed -i 's|git@github.com:|https://github.com/|'
       - name: Render changed applications
         env:
           BASE_BRANCH: ${{ github.base_ref }}
           TARGET_BRANCH: refs/pull/${{ github.event.pull_request.number }}/merge
         run: |
-          applications=$(git -C pull-request diff --name-only HEAD^1 HEAD -- kubernetes/argo-cd/projects | cut --delimiter=/ --fields=1-6 | sort --unique | paste --serial --delimiters='|')
+          applications=$(git -C pull-request diff --name-only HEAD^1 HEAD -- kubernetes/argo-cd/projects | cut -d/ -f1-6 | sort --unique | paste --serial --delimiters='|')
           # The default Redis registry limits downloads from GitHub runners
           mkdir argocd-config output
           echo 'redis: {image: {repository: docker.io/library/redis}}' > argocd-config/values.yaml
@@ -1691,7 +1691,7 @@ jobs:
           R2_ACCESS_KEY_ID: ${{ secrets.OPENTOFU_STATE_READ_ACCESS_KEY_ID }}
           R2_SECRET_ACCESS_KEY: ${{ secrets.OPENTOFU_STATE_READ_SECRET_ACCESS_KEY }}
         run: |
-          mkdir --parents ~/.aws
+          mkdir -p ~/.aws
           (umask 077; printf '[cloudflare-r2]\naws_access_key_id = %s\naws_secret_access_key = %s\n' "$R2_ACCESS_KEY_ID" "$R2_SECRET_ACCESS_KEY" > ~/.aws/credentials)
       - name: Plan
         env:
