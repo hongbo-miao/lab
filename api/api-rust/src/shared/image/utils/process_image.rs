@@ -1,16 +1,19 @@
 use opencv::core::{CV_32F, Mat, MatTraitConst, Size};
 use opencv::imgcodecs::IMREAD_COLOR;
-use opencv::imgproc::{INTER_LINEAR, resize};
+use opencv::imgproc::{COLOR_BGR2RGB, INTER_LINEAR, cvt_color_def, resize};
 use opencv::prelude::MatTraitConstManual;
 
 const IMAGE_SIZE: u32 = 224;
 
 pub fn process_image(image_data: &[u8]) -> Result<Vec<f32>, String> {
-    // Load image from bytes using OpenCV
+    // Load image from bytes using OpenCV, which decodes to BGR
     let img_vec = Mat::from_slice(image_data)
         .map_err(|error| format!("Failed to create Mat from bytes: {}", error))?;
-    let img = opencv::imgcodecs::imdecode(&img_vec, IMREAD_COLOR)
+    let bgr_img = opencv::imgcodecs::imdecode(&img_vec, IMREAD_COLOR)
         .map_err(|error| format!("Failed to decode image: {}", error))?;
+    let mut img = Mat::default();
+    cvt_color_def(&bgr_img, &mut img, COLOR_BGR2RGB)
+        .map_err(|error| format!("Failed to convert image to RGB: {}", error))?;
 
     // Resize maintaining aspect ratio so that the smallest side is 256
     let (width, height) = (img.cols(), img.rows());
@@ -80,3 +83,7 @@ pub fn process_image(image_data: &[u8]) -> Result<Vec<f32>, String> {
 
     Ok(tensor_data)
 }
+
+#[cfg(test)]
+#[path = "process_image_test.rs"]
+mod tests;
