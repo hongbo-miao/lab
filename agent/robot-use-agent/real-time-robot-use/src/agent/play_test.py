@@ -20,6 +20,7 @@ def model() -> LlamaForCausalLM:
         num_hidden_layers=2,
         num_attention_heads=4,
         num_key_value_heads=2,
+        initializer_range=0.5,
     )
     return LlamaForCausalLM(config).eval()
 
