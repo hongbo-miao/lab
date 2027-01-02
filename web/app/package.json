@@ -3,25 +3,24 @@
   "name": "hm-web",
   "private": true,
   "type": "module",
-  "packageManager": "pnpm@12.31.0",
   "scripts": {
-    "dev": "vite",
-    "prebuild": "sh scripts/prebuild.sh",
-    "build": "svelte-check && vite build",
-    "postbuild": "sh scripts/postbuild.sh",
-    "serve": "vite preview --port=11413",
     "analyze": "vite-bundle-visualizer",
+    "build": "svelte-check && vite build",
+    "dev": "vite",
+    "lighthouse": "lhci autorun",
     "lint-javascript": "oxlint && oxfmt --check",
     "lint-javascript-fix": "oxlint --fix && oxfmt",
+    "postbuild": "sh scripts/postbuild.sh",
+    "prebuild": "sh scripts/prebuild.sh",
+    "serve": "vite preview --port=11413",
     "static-type-check-typescript": "svelte-check",
-    "test": "vitest run",
-    "test-watch": "vitest",
-    "test-ui": "vitest --ui",
-    "test-coverage": "vitest run --coverage",
     "storybook": "storybook dev --port=6006",
     "storybook-build": "storybook build",
     "storybook-publish": "chromatic --build-script-name storybook-build",
-    "lighthouse": "lhci autorun"
+    "test": "vitest run",
+    "test-coverage": "vitest run --coverage",
+    "test-ui": "vitest --ui",
+    "test-watch": "vitest"
   },
   "dependencies": {
     "@grafana/faro-web-sdk": "2.18.0",
@@ -58,5 +57,6 @@
     "vite": "8.4.6",
     "vite-bundle-visualizer": "1.2.1",
     "vitest": "5.1.2"
-  }
+  },
+  "packageManager": "pnpm@12.31.0"
 }

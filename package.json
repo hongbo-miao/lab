@@ -3,7 +3,6 @@
   "name": "hongbomiao.com",
   "private": true,
   "type": "module",
-  "packageManager": "pnpm@12.31.0",
   "scripts": {
     "lint-css": "stylelint --config=.config/stylelintrc.mjs --ignore-path=.config/.stylelintignore '**/*.{css,svelte}' && oxfmt --check '**/*.css'",
     "lint-css-fix": "stylelint --config=.config/stylelintrc.mjs --ignore-path=.config/.stylelintignore --fix '**/*.{css,svelte}' && oxfmt '**/*.css'",
@@ -44,5 +43,6 @@
     "stylelint-order": "9.0.0",
     "textlint": "16.2.4",
     "textlint-rule-common-misspellings": "1.0.1"
-  }
+  },
+  "packageManager": "pnpm@12.31.0"
 }

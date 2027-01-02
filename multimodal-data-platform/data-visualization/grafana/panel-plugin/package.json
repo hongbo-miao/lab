@@ -2,19 +2,18 @@
   "$schema": "https://json.schemastore.org/package.json",
   "name": "panel-plugin",
   "version": "1.0.0",
-  "packageManager": "pnpm@12.31.0",
   "scripts": {
     "build": "webpack -c ./.config/webpack/webpack.config.ts --env production",
     "dev": "webpack -w -c ./.config/webpack/webpack.config.ts --env development",
     "dev-grafana": "docker compose up --build",
-    "test": "vitest run",
-    "test-watch": "vitest",
-    "test-coverage": "vitest run --coverage",
+    "end-to-end-test": "wait-on http://localhost:3000 && playwright test",
+    "end-to-end-test-report": "playwright show-report",
     "lint-javascript": "eslint .",
     "lint-javascript-fix": "eslint . --fix",
     "static-type-check-typescript": "tsc",
-    "end-to-end-test": "wait-on http://localhost:3000 && playwright test",
-    "end-to-end-test-report": "playwright show-report"
+    "test": "vitest run",
+    "test-coverage": "vitest run --coverage",
+    "test-watch": "vitest"
   },
   "dependencies": {
     "@emotion/css": "11.13.5",
@@ -68,5 +67,6 @@
     "webpack-livereload-plugin": "3.0.2",
     "webpack-subresource-integrity": "5.1.0",
     "webpack-virtual-modules": "0.6.2"
-  }
+  },
+  "packageManager": "pnpm@12.31.0"
 }

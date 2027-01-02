@@ -3,21 +3,20 @@
   "name": "hm-api-node",
   "private": true,
   "type": "module",
-  "packageManager": "pnpm@12.31.0",
   "main": "index.js",
   "scripts": {
+    "autocannon": "autocannon http://localhost:58136",
     "build": "tsc && swc src --out-dir build/ --extensions=.ts",
     "debug": "pnpm run build && NODE_ENV=development node --inspect-brk build/src/index.js",
     "dev": "nodemon --ext ts --exec 'pnpm run build && NODE_ENV=development node build/src/index.js --hideHttpLog'",
-    "serve": "NODE_ENV=production node build/src/index.js",
     "lint-javascript": "oxlint && oxfmt --check",
     "lint-javascript-fix": "oxlint --fix && oxfmt",
+    "serve": "NODE_ENV=production node build/src/index.js",
     "static-type-check-typescript": "tsc",
     "test": "vitest run",
-    "test-watch": "vitest",
     "test-coverage": "vitest run --coverage",
     "test-stryker": "stryker run",
-    "autocannon": "autocannon http://localhost:58136"
+    "test-watch": "vitest"
   },
   "dependencies": {
     "@faker-js/faker": "10.6.0",
@@ -85,5 +84,6 @@
     "oxlint": "1.100.0",
     "typescript": "7.1.2",
     "vitest": "5.1.2"
-  }
+  },
+  "packageManager": "pnpm@12.31.0"
 }

@@ -3,16 +3,15 @@
   "name": "web-playwright",
   "private": true,
   "type": "module",
-  "packageManager": "pnpm@12.31.0",
   "scripts": {
+    "end-to-end-test-58136": "wait-on http://localhost:58136 && playwright test --config=playwright.58136.config.ts",
+    "end-to-end-test-8080": "wait-on http://localhost:8080 && playwright test --config=playwright.8080.config.ts",
+    "end-to-end-test-report": "playwright show-report",
+    "end-to-end-test-ui-58136": "playwright test --config=playwright.58136.config.ts --ui",
+    "end-to-end-test-ui-8080": "playwright test --config=playwright.8080.config.ts --ui",
     "lint-javascript": "oxlint --config=../../.config/oxlint.config.ts && oxfmt --check",
     "lint-javascript-fix": "oxlint --config=../../.config/oxlint.config.ts --fix && oxfmt",
-    "static-type-check-typescript": "tsc",
-    "end-to-end-test-8080": "wait-on http://localhost:8080 && playwright test --config=playwright.8080.config.ts",
-    "end-to-end-test-58136": "wait-on http://localhost:58136 && playwright test --config=playwright.58136.config.ts",
-    "end-to-end-test-ui-8080": "playwright test --config=playwright.8080.config.ts --ui",
-    "end-to-end-test-ui-58136": "playwright test --config=playwright.58136.config.ts --ui",
-    "end-to-end-test-report": "playwright show-report"
+    "static-type-check-typescript": "tsc"
   },
   "devDependencies": {
     "@playwright/test": "1.66.1",
@@ -21,5 +20,6 @@
     "oxlint": "1.100.0",
     "typescript": "7.1.2",
     "wait-on": "9.5.1"
-  }
+  },
+  "packageManager": "pnpm@12.31.0"
 }

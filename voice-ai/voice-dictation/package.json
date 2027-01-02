@@ -3,14 +3,13 @@
   "name": "voice-dictation",
   "private": true,
   "type": "module",
-  "packageManager": "pnpm@12.31.0",
   "scripts": {
-    "dev": "vite",
     "build": "svelte-check && vite build",
-    "tauri": "tauri",
+    "dev": "vite",
     "lint-javascript": "oxlint && oxfmt --check",
     "lint-javascript-fix": "oxlint --fix && oxfmt",
     "static-type-check-typescript": "svelte-check",
+    "tauri": "tauri",
     "test": "vitest run",
     "test-coverage": "vitest run --coverage"
   },
@@ -31,5 +30,6 @@
     "typescript": "7.1.2",
     "vite": "8.4.6",
     "vitest": "5.1.2"
-  }
+  },
+  "packageManager": "pnpm@12.31.0"
 }
