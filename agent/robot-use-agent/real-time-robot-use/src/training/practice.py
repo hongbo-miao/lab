@@ -108,6 +108,8 @@ def learn_from_tries(
         weighted = log_probabilities * advantages[:, None].to(model.device)
         loss = -weighted[is_answer].sum() / answer_token_count
         loss.backward()
+        if model.device.type == "mps":
+            torch.mps.empty_cache()
     torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
     optimizer.step()
     optimizer.zero_grad()

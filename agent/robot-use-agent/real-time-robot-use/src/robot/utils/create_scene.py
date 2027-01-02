@@ -33,6 +33,7 @@ def create_goals(kind: TaskKind, rng: random.Random) -> tuple[Goal, ...]:
         TaskKind.PLATE: [(first, "plate")],
         TaskKind.STACK: [(first, second)],
         TaskKind.TWO_PLACES: [(first, "plate"), (second, third)],
+        TaskKind.MOVE_AGAIN: [(first, "plate"), (second, third), (first, second)],
         TaskKind.TOWER: [(first, second), (third, first)],
         TaskKind.PLATE_TOWER: [(first, "plate"), (second, first)],
         TaskKind.TALL_PLATE_TOWER: [(first, "plate"), (second, first), (third, second)],

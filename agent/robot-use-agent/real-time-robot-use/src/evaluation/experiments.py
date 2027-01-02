@@ -4,7 +4,7 @@ from agent.types.options import Options
 from agent.types.style import Style
 from evaluation.types.experiment import Experiment
 
-MANY_TASKS_OPTIONS = Options(max_answers=12, max_answer_tokens=160)
+MANY_TASKS_OPTIONS = Options(max_answers=10, max_answer_tokens=160)
 
 # The first one is the one to compare with
 EXPERIMENTS = (

@@ -35,7 +35,12 @@ def get_model_path(
     copied_path = directory / f"{experiment.style}-copied"
     if not copied_path.exists():
         model = load_model()
-        copy_expert(model, tokenizer, experiment.style, CopyConfig())
+        copy_expert(
+            model,
+            tokenizer,
+            experiment.style,
+            CopyConfig(example_count=600 if experiment.style.has_many_tasks else 300),
+        )
         model.save_pretrained(copied_path)
     if not experiment.has_practiced:
         return str(copied_path)
@@ -56,7 +61,10 @@ def get_model_path(
             tokenizer,
             experiment.style,
             experiment.options,
-            PracticeConfig(update_count=update_count),
+            PracticeConfig(
+                update_count=update_count,
+                batch_size=2 if experiment.style.has_many_tasks else 8,
+            ),
             save_progress,
         )
         model.save_pretrained(practiced_path)

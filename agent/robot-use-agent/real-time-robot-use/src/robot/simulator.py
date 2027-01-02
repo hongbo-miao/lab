@@ -32,6 +32,9 @@ class Simulator:
         self.model = mujoco.MjModel.from_xml_string(build_scene_xml(scene))
         self.data = mujoco.MjData(self.model)
         self.goals = scene.goals
+        self.reached_goals = 0
+        # A cube that moves again has to stay only at its last place
+        self._last_goals = {goal.cube: goal for goal in scene.goals}.values()
         self.max_steps = MAX_STEPS_PER_GOAL * len(scene.goals)
         self.steps = 0
         self.success = False
@@ -51,7 +54,11 @@ class Simulator:
             raise EpisodeOverError
         mujoco.mj_step(self.model, self.data, nstep=PHYSICS_STEPS_PER_CONTROL_STEP)
         self.steps += 1
-        self.success = all(self._is_done(goal) for goal in self.goals)
+        if self.reached_goals < len(self.goals):
+            self.reached_goals += self._is_done(self.goals[self.reached_goals])
+        self.success = self.reached_goals == len(self.goals) and all(
+            self._is_done(goal) for goal in self._last_goals
+        )
         if self.on_step:
             self.on_step()
 
