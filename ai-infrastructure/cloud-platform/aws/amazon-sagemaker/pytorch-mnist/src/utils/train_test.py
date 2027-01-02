@@ -3,7 +3,7 @@ from pathlib import Path
 
 import pytest
 import torch
-from models.net import Net
+from model.net import Net
 from torchvision import datasets
 from utils.train import train
 

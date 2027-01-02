@@ -1,6 +1,6 @@
 import main
 import torch
-from models.selective_copy_model import SelectiveCopyModel
+from model.selective_copy_model import SelectiveCopyModel
 
 
 class TestSelectiveCopyModel:

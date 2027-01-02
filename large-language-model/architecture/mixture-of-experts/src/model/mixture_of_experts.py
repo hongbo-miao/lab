@@ -1,6 +1,6 @@
 import torch
 import torch.nn.functional as F  # noqa: N812
-from models.expert import Expert
+from model.expert import Expert
 from torch import nn
 
 

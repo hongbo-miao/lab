@@ -2,7 +2,7 @@ import logging
 from pathlib import Path
 
 import deepspeed
-from models.simple_neural_network import SimpleNeuralNetwork
+from model.simple_neural_network import SimpleNeuralNetwork
 from torch import nn
 from utils.create_synthetic_dataset import create_synthetic_dataset
 

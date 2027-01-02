@@ -4,11 +4,11 @@ import torch
 from PIL import Image
 from shared.policy.utils.sample_action import sample_action
 from transformers import PreTrainedModel, PreTrainedTokenizer
-from vision_language_action_lib.policy.models.flow_matching_policy import (
+from vision_language_action_lib.policy.model.flow_matching_policy import (
     FlowMatchingPolicy,
 )
 from vision_language_action_lib.types.action_output import ActionOutput
-from vision_language_action_lib.vision.models.vision_projection import VisionProjection
+from vision_language_action_lib.vision.model.vision_projection import VisionProjection
 from vision_language_action_lib.vision.utils.encode_image import encode_image
 
 logger = logging.getLogger(__name__)

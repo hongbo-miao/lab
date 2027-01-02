@@ -1,7 +1,7 @@
 import pytest
 import torch
 from shared.policy.utils.sample_action import sample_action
-from vision_language_action_lib.policy.models.flow_matching_policy import (
+from vision_language_action_lib.policy.model.flow_matching_policy import (
     FlowMatchingPolicy,
 )
 from vision_language_action_lib.policy.utils.clamp_action import (

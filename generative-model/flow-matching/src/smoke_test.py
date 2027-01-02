@@ -1,5 +1,5 @@
 import torch
-from models.flow_matching_model import FlowMatchingModel
+from model.flow_matching_model import FlowMatchingModel
 from torch import nn
 from utils.generate_samples import generate_samples
 from utils.generate_two_moons_data import generate_two_moons_data
