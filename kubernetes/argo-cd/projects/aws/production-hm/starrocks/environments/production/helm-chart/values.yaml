@@ -21,7 +21,7 @@ starrocksFESpec:
   serviceAccount: hm-starrocks-service-account
   image:
     repository: harbor.hongbomiao.com/docker-hub-proxy-cache/starrocks/fe-ubuntu
-    tag: 3.3.14
+    tag: 3.3.22
   storageSpec:
     name: fe
     storageClassName: production-hm-starrocks-storage-class
@@ -39,7 +39,7 @@ starrocksBeSpec:
   serviceAccount: hm-starrocks-service-account
   image:
     repository: harbor.hongbomiao.com/docker-hub-proxy-cache/starrocks/be-ubuntu
-    tag: 3.3.14
+    tag: 3.3.22
   storageSpec:
     name: be
     storageClassName: production-hm-starrocks-storage-class
@@ -57,7 +57,7 @@ starrocksCnSpec:
   serviceAccount: hm-starrocks-service-account
   image:
     repository: harbor.hongbomiao.com/docker-hub-proxy-cache/starrocks/cn-ubuntu
-    tag: 3.3.14
+    tag: 3.3.22
   storageSpec:
     name: cn
     storageClassName: production-hm-starrocks-storage-class
