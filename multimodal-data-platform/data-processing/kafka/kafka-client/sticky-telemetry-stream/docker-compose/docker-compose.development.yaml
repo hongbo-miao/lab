@@ -85,7 +85,7 @@ services:
     restart: "no"
 
   kafka-connect:
-    image: docker.io/confluentinc/cp-kafka-connect:8.4.1
+    image: docker.io/confluentinc/cp-kafka-connect:8.4.2
     depends_on:
       kafka:
         condition: service_healthy
