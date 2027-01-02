@@ -1,5 +1,5 @@
 FROM docker.io/permitio/opal-client:0.10.0
-COPY --from=ghcr.io/astral-sh/uv:0.14.0 /uv /bin/
+COPY --from=docker.io/astral/uv:0.14.0 /uv /bin/
 USER root
 WORKDIR /opal
 

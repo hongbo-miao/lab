@@ -569,7 +569,7 @@
       groupName: 'uv-related packages',
       matchPackageNames: [
         'astral-sh/uv',
-        'ghcr.io/astral-sh/uv',
+        'docker.io/astral/uv',
         'uv_build',
       ],
       separateMinorPatch: false,
