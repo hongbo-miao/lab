@@ -43,7 +43,7 @@ lint-toml = "uv run tombi lint && uv run tombi format --check"
 lint-toml-fix = "uv run tombi format"
 lint-vhdl = "uv run vsg --filename $(git ls-files '*.vhd')"
 lint-vhdl-fix = "uv run vsg --filename $(git ls-files '*.vhd') --fix"
-lint-yaml = "uv run yamllint --config-file=.config/.yamllint.yaml $(git ls-files '*.yaml' '*.yml')"
+lint-yaml = "uv run yamllint --strict --config-file=.config/.yamllint.yaml $(git ls-files '*.yaml' '*.yml')"
 # Check each project with the Python version from its own .python-version
 static-type-check-python = """
 check() {

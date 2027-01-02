@@ -2,11 +2,14 @@
 ---
 extends: default
 rules:
+  comments:
+    min-spaces-from-content: 1
   line-length: disable
 ignore: |
-  .github/**/*
   **/pnpm-lock.yaml
+  agent/red-teaming/hm-promptfoo/attacks.yaml
   ai-infrastructure/opentofu/environments/production/aws/kubernetes/files/*/manifests/**/*
   api/hasura-graphql-engine/metadata/**/*
   kubernetes/cilium/multi-cloud-data-pipeline/kubernetes/foundationdb/crds/**/*
   multimodal-data-platform/data-storage/doris/storage-compute-decoupled/kubernetes/foundationdb/crds/**/*
+  security/sops/secrets*.yaml
