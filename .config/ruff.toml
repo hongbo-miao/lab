@@ -73,6 +73,7 @@ select = [
   # "INP", # flake8-no-pep420
 ]
 ignore = [
+  "COM812",   # Missing trailing comma, conflicts with the formatter
   "D100",     # Missing docstring in public module
   "D101",     # Missing docstring in public class
   "D102",     # Missing docstring in public method
