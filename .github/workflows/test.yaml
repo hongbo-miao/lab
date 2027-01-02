@@ -17,6 +17,10 @@ permissions:
   contents: read
   pull-requests: read
 
+env:
+  # renovate: datasource=docker depName=docker.io/dagandersen/argocd-diff-preview
+  ARGOCD_DIFF_PREVIEW_VERSION: v0.2.20
+
 jobs:
   detect-changes:
     name: Detect Changes
@@ -1609,7 +1613,7 @@ jobs:
             --env=REPO="$GITHUB_REPOSITORY" \
             --env=FILE_REGEX="($applications)/" \
             --env=OUTPUT_APP_MANIFESTS=true \
-            docker.io/dagandersen/argocd-diff-preview:v0.2.20
+            docker.io/dagandersen/argocd-diff-preview:"$ARGOCD_DIFF_PREVIEW_VERSION"
       - name: Set up kubeconform
         if: ${{ hashFiles('output/target/*.yaml') != '' }}
         uses: bmuschko/setup-kubeconform@e5d264ec1eafe2314e750c429a9da7639dd5a003 # v1.1.0

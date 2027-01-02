@@ -43,6 +43,10 @@ name: . Test Embedded System
       CODECOV_TOKEN:
         required: true
 
+env:
+  # renovate: datasource=github-releases depName=renode/renode extractVersion=^v(?<version>.+)$
+  RENODE_VERSION: 1.17.1
+
 jobs:
   decode-can-blf-data-test:
     name: Decode CAN BLF Data | Test
@@ -191,9 +195,9 @@ jobs:
           rust-src-dir: embedded-system/embassy-stm32
       - name: Install Renode
         run: |
-          curl --location --output renode.tar.gz https://github.com/renode/renode/releases/download/v1.16.1/renode-1.16.1.linux-arm64-portable-dotnet.tar.gz
+          curl --location --output renode.tar.gz "https://github.com/renode/renode/releases/download/v${RENODE_VERSION}/renode-${RENODE_VERSION}.linux-arm64-portable.tar.gz"
           tar --extract --file renode.tar.gz
-          echo "$(pwd)/renode_1.16.1-dotnet_portable" >> "$GITHUB_PATH"
+          echo "$(pwd)/renode_${RENODE_VERSION}-portable" >> "$GITHUB_PATH"
       - name: Build
         working-directory: embedded-system/embassy-stm32
         run: |

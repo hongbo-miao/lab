@@ -117,6 +117,10 @@ name: . Test Machine Learning
       WANDB_API_KEY:
         required: true
 
+env:
+  # renovate: datasource=github-releases depName=godotengine/godot extractVersion=^(?<version>.+)-stable$
+  GODOT_VERSION: '4.8'
+
 jobs:
   imagebind-test:
     name: ImageBind | Test
@@ -1155,9 +1159,9 @@ jobs:
           python-version-file: reinforcement-learning/rocket-landing/.python-version
       - name: Install Godot
         run: |
-          curl --proto '=https' --fail --silent --show-error --location --output godot.zip https://github.com/godotengine/godot/releases/download/4.8-stable/Godot_v4.8-stable_linux.arm64.zip
+          curl --proto '=https' --fail --silent --show-error --location --output godot.zip "https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}-stable/Godot_v${GODOT_VERSION}-stable_linux.arm64.zip"
           unzip godot.zip
-          sudo mv Godot_v4.8-stable_linux.arm64 /usr/local/bin/godot
+          sudo mv "Godot_v${GODOT_VERSION}-stable_linux.arm64" /usr/local/bin/godot
       - name: Install dependencies
         working-directory: reinforcement-learning/rocket-landing
         run: |
