@@ -25,7 +25,7 @@ dev = [
 ]
 
 [tool.run-script]
-clean-jupyter-notebook = "uv run nb-clean clean $(git ls-files '**/*.ipynb')"
+clean-jupyter-notebook = "uv run nb-clean clean $(git ls-files '*.ipynb')"
 lint-c-cpp-cpplint = "uv run cpplint"
 lint-cmake = "uv run cmakelint --config=.config/cmakelintrc $(git ls-files '**/CMakeLists.txt')"
 lint-editorconfig = "uv run ec -config=.config/.editorconfig-checker.json"
@@ -34,17 +34,17 @@ lint-gdscript-fix = "uv run gdformat $(git ls-files '**/*.gd')"
 lint-github-actions = "uv run zizmor --offline --config=.config/zizmor.yaml .github/workflows"
 lint-justfile = "git ls-files '**/justfile' justfile | uv run xargs --verbose -I {} just --fmt --check --unstable --justfile={}"
 lint-justfile-fix = "git ls-files '**/justfile' justfile | uv run xargs --verbose -I {} just --fmt --unstable --justfile={}"
-lint-matlab = "uv run malt --config=.config/.malt.toml $(git ls-files '**/*.m')"
-lint-matlab-fix = "uv run malt --config=.config/.malt.toml --fix $(git ls-files '**/*.m')"
-lint-python = "uv run ruff check --config=.config/ruff.toml && uv run ruff format --config=.config/ruff.toml --check"
-lint-python-fix = "uv run ruff check --config=.config/ruff.toml --fix --unsafe-fixes && uv run ruff format --config=.config/ruff.toml"
+lint-matlab = "uv run malt --config=.config/.malt.toml $(git ls-files '*.m')"
+lint-matlab-fix = "uv run malt --config=.config/.malt.toml --fix $(git ls-files '*.m')"
+lint-python = "uv run ruff check --config=.config/ruff.toml $(git ls-files '*.ipynb' '*.py' '*.pyi') && uv run ruff format --config=.config/ruff.toml --check $(git ls-files '*.ipynb' '*.py' '*.pyi')"
+lint-python-fix = "uv run ruff check --config=.config/ruff.toml --fix --unsafe-fixes $(git ls-files '*.ipynb' '*.py' '*.pyi') && uv run ruff format --config=.config/ruff.toml $(git ls-files '*.ipynb' '*.py' '*.pyi')"
 lint-sql = "uv run sqruff lint --config=.config/.sqruff"
 lint-sql-fix = "uv run sqruff fix --config=.config/.sqruff"
 lint-toml = "uv run tombi lint && uv run tombi format --check"
 lint-toml-fix = "uv run tombi format"
-lint-vhdl = "uv run vsg --filename $(git ls-files '**/*.vhd')"
-lint-vhdl-fix = "uv run vsg --filename $(git ls-files '**/*.vhd') --fix"
-lint-yaml = "uv run yamllint --config-file=.config/.yamllint.yaml ."
+lint-vhdl = "uv run vsg --filename $(git ls-files '*.vhd')"
+lint-vhdl-fix = "uv run vsg --filename $(git ls-files '*.vhd') --fix"
+lint-yaml = "uv run yamllint --config-file=.config/.yamllint.yaml $(git ls-files '*.yaml' '*.yml')"
 # Check each project with the Python version from its own .python-version
 static-type-check-python = """
 check() {

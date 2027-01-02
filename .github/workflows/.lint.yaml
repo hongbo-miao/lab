@@ -986,7 +986,7 @@ jobs:
         uses: opentofu/setup-opentofu@a1320f892987e89d278cc92dc5adc984fb93aca4 # v2.0.2
       - name: Lint OpenTofu
         run: |
-          tofu fmt -recursive -check
+          tofu fmt -check $(git ls-files '*.tofu' '*.tfvars')
 
   lint-packer:
     name: Packer
@@ -1078,7 +1078,7 @@ jobs:
           cache: true
       - name: Lint QML
         run: |
-          qmllint $(git ls-files '**/*.qml')
+          qmllint $(git ls-files '*.qml')
 
   lint-ruby:
     name: Ruby
@@ -1094,7 +1094,7 @@ jobs:
           bundler-cache: true
       - name: Lint Ruby
         run: |
-          bundle exec rubocop --config=.config/rubocop/config.yml
+          bundle exec rubocop --config=.config/rubocop/config.yml $(git ls-files '**/Vagrantfile' '*.rb' '*Gemfile')
 
   lint-rust-agentic-physical-ai-analytics-mcp-server:
     name: Rust (agentic-physical-ai-analytics-mcp-server)
@@ -2042,7 +2042,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Lint Shell
         run: |
-          shellcheck --rcfile=.config/shellcheckrc $(git ls-files '**/*.sh')
+          shellcheck --rcfile=.config/shellcheckrc $(git ls-files '*.sh')
 
   lint-solidity:
     name: Solidity
@@ -2151,14 +2151,14 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Lint Verilog
         run: |
-          git ls-files '**/*.v' | \
+          git ls-files '*.v' | \
             xargs docker run \
               --rm \
               --volume="$(pwd):/workspace" \
               --workdir=/workspace \
               docker.io/hdlc/verible:latest \
               verible-verilog-lint
-          git ls-files '**/*.v' | \
+          git ls-files '*.v' | \
             xargs docker run \
               --rm \
               --volume="$(pwd):/workspace" \
