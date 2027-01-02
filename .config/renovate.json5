@@ -27,7 +27,7 @@
   semanticCommitScope: '{{#if parentDir}}{{parentDir}}{{else}}deps{{/if}}',
   hostRules: [
     {
-      timeout: 180000,
+      timeout: 180000, // 3 minutes
     },
   ],
   kubernetes: {
