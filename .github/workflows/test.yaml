@@ -496,11 +496,6 @@ jobs:
               - 'large-language-model/small-language-model/gemma/**'
             genetic-algorithm:
               - 'machine-learning/evolutionary-algorithm/genetic-algorithm/**'
-            github-scripts:
-              - '.github/scripts/**'
-              - '.python-version'
-              - 'pyproject.toml'
-              - 'uv.lock'
             gnu-radio-receiver:
               - 'network/wireless/software-defined-radio/gnu-radio-receiver/**'
             gradio-classify-image:
@@ -712,6 +707,8 @@ jobs:
               - 'network/wireless/software-defined-radio/limesdr-transceiver/**'
             liquid-neural-network:
               - 'machine-learning/liquid-neural-network/**'
+            list-changed-workflow-inputs:
+              - '.github/scripts/list-changed-workflow-inputs/**'
             livekit-web:
               - 'multimodal-data-platform/media-streaming/livekit/web/**'
               - '.oxfmtrc.json'
@@ -1014,7 +1011,7 @@ jobs:
             jq --raw-output '.[]' <<< "$CHANGES"
             if [[ $GITHUB_EVENT_NAME == pull_request ]]; then
               git fetch --quiet --depth=2 origin "$GITHUB_SHA"
-              .github/scripts/list_changed_workflow_inputs.sh
+              .github/scripts/list-changed-workflow-inputs/src/list_changed_workflow_inputs.sh
             fi
           } | sort --unique | sed 's/$/=true/' | tee --append "$GITHUB_OUTPUT"
     outputs:
@@ -1159,7 +1156,6 @@ jobs:
       gaussian-splatting: ${{ steps.checks.outputs.gaussian-splatting }}
       gemma: ${{ steps.checks.outputs.gemma }}
       genetic-algorithm: ${{ steps.checks.outputs.genetic-algorithm }}
-      github-scripts: ${{ steps.checks.outputs.github-scripts }}
       gnu-radio-receiver: ${{ steps.checks.outputs.gnu-radio-receiver }}
       gradio-classify-image: ${{ steps.checks.outputs.gradio-classify-image }}
       grafana-hm-dashboard: ${{ steps.checks.outputs.grafana-hm-dashboard }}
@@ -1265,6 +1261,7 @@ jobs:
       lean: ${{ steps.checks.outputs.lean }}
       limesdr-transceiver: ${{ steps.checks.outputs.limesdr-transceiver }}
       liquid-neural-network: ${{ steps.checks.outputs.liquid-neural-network }}
+      list-changed-workflow-inputs: ${{ steps.checks.outputs.list-changed-workflow-inputs }}
       livekit-web: ${{ steps.checks.outputs.livekit-web }}
       llama-factory: ${{ steps.checks.outputs.llama-factory }}
       llama-index-chat-pdf: ${{ steps.checks.outputs.llama-index-chat-pdf }}
@@ -2160,10 +2157,10 @@ jobs:
       # Applications
       bazel: ${{ needs.detect-changes.outputs.bazel == 'true' }}
       ethereum: ${{ needs.detect-changes.outputs.ethereum == 'true' }}
-      github-scripts: ${{ needs.detect-changes.outputs.github-scripts == 'true' }}
       hm-prowler: ${{ needs.detect-changes.outputs.hm-prowler == 'true' }}
       hm-xxhash: ${{ needs.detect-changes.outputs.hm-xxhash == 'true' }}
       lean: ${{ needs.detect-changes.outputs.lean == 'true' }}
+      list-changed-workflow-inputs: ${{ needs.detect-changes.outputs.list-changed-workflow-inputs == 'true' }}
       windows-calculator: ${{ needs.detect-changes.outputs.windows-calculator == 'true' }}
 
   test-embedded-system:

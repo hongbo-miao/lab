@@ -11,9 +11,6 @@ name: . Test Other
       ethereum:
         required: true
         type: boolean
-      github-scripts:
-        required: true
-        type: boolean
       hm-prowler:
         required: true
         type: boolean
@@ -21,6 +18,9 @@ name: . Test Other
         required: true
         type: boolean
       lean:
+        required: true
+        type: boolean
+      list-changed-workflow-inputs:
         required: true
         type: boolean
       windows-calculator:
@@ -76,9 +76,9 @@ jobs:
         run: |
           cargo test --all-features
 
-  github-scripts-test:
-    name: GitHub Scripts | Test
-    if: ${{ inputs.github-scripts }}
+  list-changed-workflow-inputs-test:
+    name: List Changed Workflow Inputs | Test
+    if: ${{ inputs.list-changed-workflow-inputs }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -92,13 +92,15 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: .python-version
+          python-version-file: .github/scripts/list-changed-workflow-inputs/.python-version
       - name: Install dependencies
+        working-directory: .github/scripts/list-changed-workflow-inputs
         run: |
           uv sync --locked --dev
       - name: Test
+        working-directory: .github/scripts/list-changed-workflow-inputs
         run: |
-          uv run --locked uvtask test-github-scripts
+          uv run --locked uvtask test
 
   prowler-test:
     name: Prowler | Test

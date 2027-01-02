@@ -573,6 +573,7 @@ static-type-check-packer:
     cd ai-infrastructure/packer/nebius-ubuntu && just static-type-check-packer
 
 static-type-check-python:
+    uv run uvtask static-type-check-python --project=.github/scripts/list-changed-workflow-inputs
     uv run uvtask static-type-check-python --project=aerospace/flightradar24
     uv run uvtask static-type-check-python --project=aerospace/hm-aerosandbox
     uv run uvtask static-type-check-python --project=aerospace/hm-openaerostruct
