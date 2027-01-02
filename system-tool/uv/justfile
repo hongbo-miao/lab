@@ -1,0 +1,14 @@
+install-python:
+    uv python install
+
+update-lock-file:
+    uv lock
+
+install-dependencies:
+    uv sync --dev
+
+add:
+    uv add xxx
+
+add-dev:
+    uv add xxx --dev

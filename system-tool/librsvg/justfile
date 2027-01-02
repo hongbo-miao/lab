@@ -1,0 +1,2 @@
+convert-svg-to-png:
+    rsvg-convert Architecture.svg > Architecture.png

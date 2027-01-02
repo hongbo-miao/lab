@@ -6,3 +6,27 @@ check-default-user:
 
 check-user:
     docker run --rm --user=101 docker.io/curlimages/curl:8.18.0 id
+
+sign-in:
+    docker login
+
+ps:
+    docker ps
+
+ps-all:
+    docker ps --all
+
+stop:
+    docker stop xxx
+
+rmi:
+    docker rmi --force IMAGE_ID
+
+show-disk-usage:
+    docker system df
+
+prune:
+    docker system prune
+
+prune-build-cache:
+    docker builder prune --all
