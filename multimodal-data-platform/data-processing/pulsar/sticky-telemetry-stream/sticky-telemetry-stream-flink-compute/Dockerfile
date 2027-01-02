@@ -4,7 +4,7 @@ WORKDIR /usr/src/app
 ENV UV_COMPILE_BYTECODE=1 \
   UV_LINK_MODE=copy
 RUN apt-get update && \
-  apt-get install --yes --no-install-recommends default-jdk-headless build-essential && \
+  apt-get install --yes --no-install-recommends build-essential default-jdk-headless && \
   rm -rf /var/lib/apt/lists/*
 ENV JAVA_HOME=/usr/lib/jvm/default-java
 COPY ["pyproject.toml", "uv.lock", ".python-version", "./"]

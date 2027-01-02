@@ -15,7 +15,7 @@ job_count="$(sysctl -n hw.ncpu)"
 build_root="$(mktemp -d)"
 trap 'rm -rf "${build_root}"' EXIT
 
-brew install lame libshout libconfig fftw librtlsdr airspy soapysdr cmake pkg-config git
+brew install airspy cmake fftw git lame libconfig librtlsdr libshout pkg-config soapysdr
 
 # SoapyAirspy is not in Homebrew (the tap formula is broken), so build it from source.
 # CMAKE_POLICY_VERSION_MINIMUM works around its old cmake_minimum_required;

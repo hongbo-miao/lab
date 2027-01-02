@@ -12,7 +12,7 @@ test-coverage:
 
 set-up:
     sudo apt-get update
-    sudo apt-get install --yes poppler-utils ttf-mscorefonts-installer msttcorefonts fonts-crosextra-caladea fonts-crosextra-carlito gsfonts lcdf-typetools
+    sudo apt-get install --yes fonts-crosextra-caladea fonts-crosextra-carlito gsfonts lcdf-typetools msttcorefonts poppler-utils ttf-mscorefonts-installer
 
 download-sample-pdf:
     curl --silent --fail --show-error --location --output file.pdf https://olmocr.allenai.org/papers/olmocr_3pg_sample.pdf

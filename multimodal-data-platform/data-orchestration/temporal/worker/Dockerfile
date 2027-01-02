@@ -4,7 +4,7 @@ FROM docker.io/rust:1.101.0-trixie AS builder
 # script, so protoc has to be on the builder even though nothing needs it at
 # runtime.
 RUN apt-get update \
-    && apt-get install --yes --no-install-recommends protobuf-compiler libprotobuf-dev \
+    && apt-get install --yes --no-install-recommends libprotobuf-dev protobuf-compiler \
     && rm --recursive --force /var/lib/apt/lists/*
 
 WORKDIR /build

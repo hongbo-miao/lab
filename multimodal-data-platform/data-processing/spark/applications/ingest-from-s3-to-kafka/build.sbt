@@ -6,14 +6,13 @@ resolvers += "confluent" at "https://packages.confluent.io/maven/"
 val sparkVersion = "4.3.0"
 
 libraryDependencies ++= Seq(
+  "io.delta" %% "delta-spark" % "4.5.0",
+  "org.apache.hadoop" % "hadoop-aws" % "3.5.0" % "provided",
+  "org.apache.hadoop" % "hadoop-common" % "3.5.0" % "provided",
+  "org.apache.spark" %% "spark-avro" % sparkVersion,
   "org.apache.spark" %% "spark-core" % sparkVersion % "provided",
   "org.apache.spark" %% "spark-sql" % sparkVersion % "provided",
-  "org.apache.hadoop" % "hadoop-common" % "3.5.0" % "provided",
-  "org.apache.hadoop" % "hadoop-aws" % "3.5.0" % "provided",
-
-  "org.apache.spark" %% "spark-avro" % sparkVersion,
   "org.apache.spark" %% "spark-sql-kafka-0-10" % sparkVersion,
-  "io.delta" %% "delta-spark" % "4.5.0",
   "za.co.absa" %% "abris" % "7.0.0-RC1"
 )
 

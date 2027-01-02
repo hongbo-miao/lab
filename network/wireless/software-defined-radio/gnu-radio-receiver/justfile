@@ -4,7 +4,7 @@
 gnuradio_python := "/opt/homebrew/opt/gnuradio/libexec/venv/bin/python"
 
 set-up:
-    brew install gnuradio soapysdr soapyrtlsdr rtl-sdr
+    brew install gnuradio rtl-sdr soapyrtlsdr soapysdr
 
 dev:
     {{ gnuradio_python }} src/main.py
