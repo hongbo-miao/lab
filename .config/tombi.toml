@@ -3,5 +3,14 @@
 [format.rules]
 trailing-comment-alignment = true
 
-[schema]
-enabled = false
+[[schemas]]
+toml-version = "v1.0.0"
+path = "tombi://www.schemastore.org/cargo.json"
+include = ["Cargo.toml"]
+
+[[schemas]]
+path = "tombi://www.schemastore.org/pyproject.json"
+include = ["pyproject.toml"]
+overrides = [
+  { targets = ["tool.run-script"], format.rules.table-keys-order = "ascending" },
+]

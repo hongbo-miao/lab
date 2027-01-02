@@ -3,17 +3,22 @@ name = "vision-language-action-infer"
 version = "1.0.0"
 requires-python = "==3.11.18"
 dependencies = [
-  "vision-language-action-lib",
   "isaacsim[all]==5.1.0.0",
   "transformers==5.17.0",
+  "vision-language-action-lib",
 ]
 
 [dependency-groups]
 dev = [
-  "pytest-cov",
   "pytest==9.1.1",
+  "pytest-cov",
   "uvtask",
 ]
+
+[tool.run-script]
+dev = "uv run python src/main.py"
+test = "uv run pytest --verbose --verbose"
+test-coverage = "uv run pytest --cov=. --cov-report=xml"
 
 [tool.uv]
 package = false
@@ -23,8 +28,3 @@ override-dependencies = ["pywin32; sys_platform == 'win32'"]
 
 [tool.uv.sources]
 vision-language-action-lib = { path = "../lib" }
-
-[tool.run-script]
-dev = "uv run python src/main.py"
-test = "uv run pytest --verbose --verbose"
-test-coverage = "uv run pytest --cov=. --cov-report=xml"

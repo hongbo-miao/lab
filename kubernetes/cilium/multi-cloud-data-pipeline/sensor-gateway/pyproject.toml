@@ -12,10 +12,10 @@ dev = [
   "uvtask==0.13.0",
 ]
 
+[tool.run-script]
+dev = "uv run python src/main.py"
+
 [tool.uv]
 package = false
 required-version = ">=0.14.0"
 exclude-newer = "3 days"
-
-[tool.run-script]
-dev = "uv run python src/main.py"

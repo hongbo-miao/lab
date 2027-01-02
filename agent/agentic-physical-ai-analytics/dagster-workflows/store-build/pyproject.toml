@@ -4,10 +4,10 @@ version = "1.0.0"
 requires-python = "==3.14.11"
 dependencies = [
   "av==19.1.0",
+  "dagster==1.13.35",
   "dagster-k8s==0.29.35",
   "dagster-postgres==0.29.35",
   "dagster-ray[kuberay]==0.4.10",
-  "dagster==1.13.35",
   "huggingface-hub==2.8.0",
   "numpy==2.6.0",
   "onnxruntime==1.32.0",
@@ -24,10 +24,15 @@ dev = [
   "dagster-webserver==1.13.35",
   "duckdb==2.0.1",
   "pillow==13.0.0",
-  "pytest-cov==7.1.0",
   "pytest==9.2.0",
+  "pytest-cov==7.1.0",
   "uvtask==0.13.0",
 ]
+
+[tool.run-script]
+dev = "uv run dagster dev --python-file src/definitions.py"
+test = "uv run pytest --verbose --verbose"
+test-coverage = "uv run pytest --cov=. --cov-report=xml"
 
 [tool.uv]
 package = false
@@ -37,8 +42,3 @@ exclude-newer = "3 days"
 # The Recording layer's tables, in this project's own recording-lance
 [tool.uv.sources]
 recording-lance = { path = "../../recording-lance", editable = true }
-
-[tool.run-script]
-dev = "uv run dagster dev --python-file src/definitions.py"
-test = "uv run pytest --verbose --verbose"
-test-coverage = "uv run pytest --cov=. --cov-report=xml"

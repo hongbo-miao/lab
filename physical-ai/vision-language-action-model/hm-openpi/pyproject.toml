@@ -8,10 +8,15 @@ dependencies = [
 
 [dependency-groups]
 dev = [
-  "pytest-cov==7.1.0",
   "pytest==9.2.0",
+  "pytest-cov==7.1.0",
   "uvtask==0.13.0",
 ]
+
+[tool.run-script]
+dev = "uv run python src/main.py"
+test = "uv run pytest --verbose --verbose"
+test-coverage = "uv run pytest --cov=. --cov-report=xml"
 
 [tool.uv]
 package = false
@@ -22,8 +27,3 @@ constraint-dependencies = ["pyarrow<26.0.0"]
 
 [tool.uv.sources]
 openpi = { git = "https://github.com/Physical-Intelligence/openpi.git" }
-
-[tool.run-script]
-dev = "uv run python src/main.py"
-test = "uv run pytest --verbose --verbose"
-test-coverage = "uv run pytest --cov=. --cov-report=xml"

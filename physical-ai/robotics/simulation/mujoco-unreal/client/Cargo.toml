@@ -4,6 +4,13 @@ version = "1.0.0"
 edition = "2024"
 default-run = "mujoco-unreal-client"
 
+[features]
+stream = ["dep:livekit", "dep:livekit-api", "dep:tokio"]
+
+[[bin]]
+name = "stream"
+required-features = ["stream"]
+
 [dependencies]
 anyhow = "=1.0.105"
 capnp = "=0.28.8"
@@ -11,12 +18,12 @@ foxglove = { version = "=0.34.0", default-features = false, features = [
   "zstd",
 ] }
 image = { version = "=0.25.10", default-features = false, features = ["png"] }
-livekit = { version = "=0.15.0", optional = true, features = [
+livekit = { version = "=0.15.0", features = [
   "rustls-tls-native-roots",
-] }
-livekit-api = { version = "=0.12.3", optional = true, default-features = false, features = [
+], optional = true }
+livekit-api = { version = "=0.12.3", default-features = false, features = [
   "access-token",
-] }
+], optional = true }
 mujoco-rs = "=7.2.1"
 nalgebra = "=0.35.0"
 rav1e = { version = "=0.8.1", default-features = false, features = [
@@ -24,7 +31,7 @@ rav1e = { version = "=0.8.1", default-features = false, features = [
   "threading",
 ] }
 rayon = "=1.12.0"
-tokio = { version = "=1.55.1", optional = true, features = ["rt-multi-thread"] }
+tokio = { version = "=1.55.1", features = ["rt-multi-thread"], optional = true }
 yuv = "=0.8.23"
 
 [dev-dependencies]
@@ -32,10 +39,3 @@ mcap = "=0.26.0"
 
 [build-dependencies]
 capnpc = "=0.28.5"
-
-[features]
-stream = ["dep:livekit", "dep:livekit-api", "dep:tokio"]
-
-[[bin]]
-name = "stream"
-required-features = ["stream"]

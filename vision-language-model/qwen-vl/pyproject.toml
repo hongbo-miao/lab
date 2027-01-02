@@ -7,16 +7,21 @@ dependencies = [
   "bitsandbytes==0.51.0",
   "flash-attn==2.8.3.post2",
   "qwen-vl-utils==0.0.14",
-  "transformers==5.27.1",
   "torchvision==0.29.2",
+  "transformers==5.27.1",
 ]
 
 [dependency-groups]
 dev = [
-  "pytest-cov==7.1.0",
   "pytest==9.2.0",
+  "pytest-cov==7.1.0",
   "uvtask==0.13.0",
 ]
+
+[tool.run-script]
+dev = "uv run python src/main.py"
+test = "uv run pytest --verbose --verbose"
+test-coverage = "uv run pytest --cov=. --cov-report=xml"
 
 [tool.uv]
 package = false
@@ -28,8 +33,3 @@ flash-attn = [{ requirement = "torch", match-runtime = true }]
 
 [tool.uv.extra-build-variables]
 flash-attn = { FLASH_ATTENTION_SKIP_CUDA_BUILD = "TRUE" }
-
-[tool.run-script]
-dev = "uv run python src/main.py"
-test = "uv run pytest --verbose --verbose"
-test-coverage = "uv run pytest --cov=. --cov-report=xml"

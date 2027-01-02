@@ -11,10 +11,17 @@ dependencies = [
 
 [dependency-groups]
 dev = [
-  "pytest-cov==7.1.0",
   "pytest==9.2.0",
+  "pytest-cov==7.1.0",
   "uvtask==0.13.0",
 ]
+
+[tool.run-script]
+dev = "uv run python src/main.py"
+play = "uv run godot --path game -- --agent=../output/agent.json"
+play-yourself = "uv run godot --path game"
+test = "uv run pytest --verbose --verbose"
+test-coverage = "uv run pytest --cov=. --cov-report=xml"
 
 [tool.uv]
 package = false
@@ -28,10 +35,3 @@ torch = { index = "pytorch-cpu" }
 name = "pytorch-cpu"
 url = "https://download.pytorch.org/whl/cpu"
 explicit = true
-
-[tool.run-script]
-dev = "uv run python src/main.py"
-play = "uv run godot --path game -- --agent=../output/agent.json"
-play-yourself = "uv run godot --path game"
-test = "uv run pytest --verbose --verbose"
-test-coverage = "uv run pytest --cov=. --cov-report=xml"

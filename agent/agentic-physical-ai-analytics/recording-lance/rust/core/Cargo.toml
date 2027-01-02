@@ -1,18 +1,18 @@
 [package]
 name = "recording-lance-core"
-description = "The Recording layer's table schemas, and readers for the Rust services that use it"
 version.workspace = true
 edition.workspace = true
+description = "The Recording layer's table schemas, and readers for the Rust services that use it"
 publish.workspace = true
+
+[features]
+# Read tables on S3
+aws = ["lance/aws", "reader"]
+# Readers on the lance crate; the Python extension needs only the schemas
+reader = ["dep:lance", "dep:thiserror"]
 
 [lib]
 name = "recording_lance_core"
-
-[features]
-# Readers on the lance crate; the Python extension needs only the schemas
-reader = ["dep:lance", "dep:thiserror"]
-# Read tables on S3
-aws = ["reader", "lance/aws"]
 
 [dependencies]
 arrow-schema = { workspace = true }

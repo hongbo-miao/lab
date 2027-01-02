@@ -11,19 +11,10 @@ dependencies = [
 
 [dependency-groups]
 dev = [
-  "pytest-cov==7.1.0",
   "pytest==9.2.0",
+  "pytest-cov==7.1.0",
   "uvtask==0.13.0",
 ]
-
-[tool.uv]
-package = false
-required-version = ">=0.14.0"
-index-strategy = "unsafe-best-match"
-
-[[tool.uv.index]]
-name = "nvidia"
-url = "https://pypi.nvidia.com"
 
 # Accepts the NVIDIA Omniverse EULA: https://docs.isaacsim.omniverse.nvidia.com/latest/common/NVIDIA_Omniverse_License_Agreement.html
 [tool.run-script]
@@ -33,3 +24,12 @@ dev = [
 ]
 test = "uv run pytest --verbose --verbose"
 test-coverage = "uv run pytest --cov=. --cov-report=xml"
+
+[tool.uv]
+package = false
+required-version = ">=0.14.0"
+index-strategy = "unsafe-best-match"
+
+[[tool.uv.index]]
+name = "nvidia"
+url = "https://pypi.nvidia.com"

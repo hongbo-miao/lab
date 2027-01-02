@@ -6,16 +6,22 @@ dependencies = [
   "numpy==2.6.0",
   "pillow==13.0.0",
   "pyarrow==27.0.0",
-  "rerun-sdk==0.47.0",
   "recording-lance",
+  "rerun-sdk==0.47.0",
 ]
 
 [dependency-groups]
 dev = [
-  "pytest-cov==7.1.0",
   "pytest==9.2.0",
+  "pytest-cov==7.1.0",
   "uvtask==0.13.0",
 ]
+
+[tool.run-script]
+dev = "uv run python src/main.py --input=data/sample.rrd --timeline=sensor_time --origin=simulation"
+generate-sample = "uv run python src/generate_sample.py"
+test = "uv run pytest --verbose --verbose"
+test-coverage = "uv run pytest --cov=. --cov-report=xml"
 
 [tool.uv]
 package = false
@@ -24,9 +30,3 @@ exclude-newer = "3 days"
 
 [tool.uv.sources]
 recording-lance = { path = "../recording-lance", editable = true }
-
-[tool.run-script]
-generate-sample = "uv run python src/generate_sample.py"
-dev = "uv run python src/main.py --input=data/sample.rrd --timeline=sensor_time --origin=simulation"
-test = "uv run pytest --verbose --verbose"
-test-coverage = "uv run pytest --cov=. --cov-report=xml"

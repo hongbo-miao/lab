@@ -2,12 +2,12 @@
 name = "vision-language-action-lib"
 version = "1.0.0"
 
+[build-system]
+requires = ["uv_build==0.14.0"]
+build-backend = "uv_build"
+
 [tool.uv]
 package = true
 cache-keys = [{ file = "pyproject.toml" }, { file = "src/**/*.py" }]
 required-version = ">=0.14.0"
 exclude-newer = "3 days"
-
-[build-system]
-requires = ["uv_build==0.14.0"]
-build-backend = "uv_build"

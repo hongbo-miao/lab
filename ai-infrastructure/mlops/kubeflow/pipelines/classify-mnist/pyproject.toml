@@ -4,24 +4,24 @@ version = "1.0.0"
 requires-python = "==3.15.3"
 dependencies = [
   "kfp==2.18.3",
+  "lightning==2.6.6",
   "torch==2.16.0",
   "torchvision==0.29.2",
-  "lightning==2.6.6",
 ]
 
 [dependency-groups]
 dev = [
-  "pytest-cov==7.1.0",
   "pytest==9.2.0",
+  "pytest-cov==7.1.0",
   "uvtask==0.13.0",
 ]
-
-[tool.uv]
-package = false
-required-version = ">=0.14.0"
-exclude-newer = "3 days"
 
 [tool.run-script]
 dev = "uv run python src/main.py"
 test = "uv run pytest --verbose --verbose"
 test-coverage = "uv run pytest --cov=. --cov-report=xml"
+
+[tool.uv]
+package = false
+required-version = ">=0.14.0"
+exclude-newer = "3 days"
