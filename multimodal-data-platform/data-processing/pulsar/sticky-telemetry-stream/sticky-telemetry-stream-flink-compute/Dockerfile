@@ -22,7 +22,7 @@ RUN mkdir -p /app/lib
 # renovate: datasource=maven depName=org.apache.flink:flink-sql-connector-pulsar
 ARG FLINK_SQL_CONNECTOR_PULSAR_VERSION=4.2.0-1.20
 # renovate: datasource=pypi depName=apache-flink
-ARG FLINK_VERSION=1.20.6
+ARG FLINK_VERSION=2.4.0
 ADD --chmod=644 https://repo1.maven.org/maven2/org/apache/flink/flink-sql-connector-pulsar/${FLINK_SQL_CONNECTOR_PULSAR_VERSION}/flink-sql-connector-pulsar-${FLINK_SQL_CONNECTOR_PULSAR_VERSION}.jar /app/lib/
 ADD --chmod=644 https://repo1.maven.org/maven2/org/apache/flink/flink-sql-avro/${FLINK_VERSION}/flink-sql-avro-${FLINK_VERSION}.jar /app/lib/
 ENV CONNECTOR_JAR_PATH=/app/lib/flink-sql-connector-pulsar-${FLINK_SQL_CONNECTOR_PULSAR_VERSION}.jar \
