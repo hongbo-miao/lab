@@ -24,9 +24,7 @@ func extractBearerToken(r *http.Request) (string, error) {
 	return strArr[1], nil
 }
 
-func VerifyJWTTokenAndExtractMyID(r *http.Request) (string, error) {
-	config := GetConfig()
-
+func VerifyJWTTokenAndExtractMyID(r *http.Request, jwtSecret string) (string, error) {
 	tokenString, err := extractBearerToken(r)
 	if err != nil {
 		log.Error().Err(err).Msg("extractBearerToken")
@@ -36,7 +34,7 @@ func VerifyJWTTokenAndExtractMyID(r *http.Request) (string, error) {
 	}
 
 	token, err := jwt.Parse(tokenString, func(token *jwt.Token) (interface{}, error) {
-		return []byte(config.JWTSecret), nil
+		return []byte(jwtSecret), nil
 	})
 	if err != nil {
 		log.Error().Err(err).Msg("jwt.Parse")

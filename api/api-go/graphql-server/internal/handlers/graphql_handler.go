@@ -19,9 +19,9 @@ import (
 	"net/http"
 )
 
-func addContext(next http.Handler, valkeyClient valkey.Client) http.Handler {
+func addContext(next http.Handler, valkeyClient valkey.Client, jwtSecret string) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		myID, err := utils.VerifyJWTTokenAndExtractMyID(r)
+		myID, err := utils.VerifyJWTTokenAndExtractMyID(r, jwtSecret)
 		if err != nil {
 			log.Error().Err(err).Msg("VerifyJWTTokenAndExtractMyID")
 		}
@@ -31,9 +31,9 @@ func addContext(next http.Handler, valkeyClient valkey.Client) http.Handler {
 	})
 }
 
-func GraphQLHandler(valkeyClient valkey.Client) gin.HandlerFunc {
+func GraphQLHandler(valkeyClient valkey.Client, resolver *resolvers.Resolver) gin.HandlerFunc {
 	h := handler.New(graph.NewExecutableSchema(graph.Config{
-		Resolvers: &resolvers.Resolver{},
+		Resolvers: resolver,
 	}))
 	h.AddTransport(transport.POST{})
 	h.SetQueryCache(lru.New[*ast.QueryDocument](1000))
@@ -43,5 +43,5 @@ func GraphQLHandler(valkeyClient valkey.Client) gin.HandlerFunc {
 		log.Error().Err(err).Msg("GraphQLHandler")
 		return graphql.DefaultErrorPresenter(ctx, err)
 	})
-	return gin.WrapH(addContext(h, valkeyClient))
+	return gin.WrapH(addContext(h, valkeyClient, resolver.JWTSecret))
 }
