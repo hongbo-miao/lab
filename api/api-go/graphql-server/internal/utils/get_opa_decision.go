@@ -10,18 +10,19 @@ import (
 )
 
 var policyPath = "app.rbac.rego"
-var defaultQuery = "x = data.app.rbac.allow"
+var defaultQuery = "data.app.rbac.allow"
 
 type OPA struct {
 	Decision bool `json:"decision"`
 }
 
-func getResult(ctx context.Context, query rego.PreparedEvalQuery, input map[string]interface{}) bool {
+func getResult(ctx context.Context, query rego.PreparedEvalQuery, input map[string]interface{}) (bool, error) {
 	results, err := query.Eval(ctx, rego.EvalInput(input))
 	if err != nil {
-		log.Error().Err(err).Msg("getResult")
+		log.Error().Err(err).Msg("query.Eval")
+		return false, err
 	}
-	return results[0].Bindings["x"].(bool)
+	return results.Allowed(), nil
 }
 
 func GetOPADecision(ctx context.Context, uid string, action string, resource string) (*OPA, error) {
@@ -58,7 +59,10 @@ func GetOPADecision(ctx context.Context, uid string, action string, resource str
 		return nil, err
 	}
 
-	decision := getResult(ctx, query, input)
+	decision, err := getResult(ctx, query, input)
+	if err != nil {
+		return nil, err
+	}
 	return &OPA{
 		Decision: decision,
 	}, nil
