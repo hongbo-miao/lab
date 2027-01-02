@@ -83,7 +83,7 @@ spec:
                 subPath: config.alloy
                 name: alloy-config
           - name: alloy
-            image: harbor.hongbomiao.com/docker-hub-proxy-cache/grafana/alloy:v1.6.1
+            image: harbor.hongbomiao.com/docker-hub-proxy-cache/grafana/alloy:v1.23.0
             env:
               - name: NODE_TYPE
                 value: worker
@@ -134,7 +134,7 @@ spec:
                 - mountPath: /tmp/ray
                   name: ray-logs
             - name: alloy
-              image: harbor.hongbomiao.com/docker-hub-proxy-cache/grafana/alloy:v1.6.1
+              image: harbor.hongbomiao.com/docker-hub-proxy-cache/grafana/alloy:v1.23.0
               env:
                 - name: NODE_TYPE
                   value: worker
@@ -184,7 +184,7 @@ spec:
                 - mountPath: /tmp/ray
                   name: ray-logs
             - name: alloy
-              image: harbor.hongbomiao.com/docker-hub-proxy-cache/grafana/alloy:v1.6.1
+              image: harbor.hongbomiao.com/docker-hub-proxy-cache/grafana/alloy:v1.23.0
               env:
                 - name: NODE_TYPE
                   value: worker
@@ -234,7 +234,7 @@ spec:
                 - mountPath: /tmp/ray
                   name: ray-logs
             - name: alloy
-              image: harbor.hongbomiao.com/docker-hub-proxy-cache/grafana/alloy:v1.6.1
+              image: harbor.hongbomiao.com/docker-hub-proxy-cache/grafana/alloy:v1.23.0
               env:
                 - name: NODE_TYPE
                   value: worker
@@ -284,7 +284,7 @@ spec:
                 - mountPath: /tmp/ray
                   name: ray-logs
             - name: alloy
-              image: harbor.hongbomiao.com/docker-hub-proxy-cache/grafana/alloy:v1.6.1
+              image: harbor.hongbomiao.com/docker-hub-proxy-cache/grafana/alloy:v1.23.0
               env:
                 - name: NODE_TYPE
                   value: worker
@@ -334,7 +334,7 @@ spec:
                 - mountPath: /tmp/ray
                   name: ray-logs
             - name: alloy
-              image: harbor.hongbomiao.com/docker-hub-proxy-cache/grafana/alloy:v1.6.1
+              image: harbor.hongbomiao.com/docker-hub-proxy-cache/grafana/alloy:v1.23.0
               env:
                 - name: NODE_TYPE
                   value: worker
@@ -385,7 +385,7 @@ spec:
                 - mountPath: /tmp/ray
                   name: ray-logs
             - name: alloy
-              image: harbor.hongbomiao.com/docker-hub-proxy-cache/grafana/alloy:v1.6.1
+              image: harbor.hongbomiao.com/docker-hub-proxy-cache/grafana/alloy:v1.23.0
               env:
                 - name: NODE_TYPE
                   value: worker
@@ -436,7 +436,7 @@ spec:
                 - mountPath: /tmp/ray
                   name: ray-logs
             - name: alloy
-              image: harbor.hongbomiao.com/docker-hub-proxy-cache/grafana/alloy:v1.6.1
+              image: harbor.hongbomiao.com/docker-hub-proxy-cache/grafana/alloy:v1.23.0
               env:
                 - name: NODE_TYPE
                   value: worker
@@ -487,7 +487,7 @@ spec:
                 - mountPath: /tmp/ray
                   name: ray-logs
             - name: alloy
-              image: harbor.hongbomiao.com/docker-hub-proxy-cache/grafana/alloy:v1.6.1
+              image: harbor.hongbomiao.com/docker-hub-proxy-cache/grafana/alloy:v1.23.0
               env:
                 - name: NODE_TYPE
                   value: worker
