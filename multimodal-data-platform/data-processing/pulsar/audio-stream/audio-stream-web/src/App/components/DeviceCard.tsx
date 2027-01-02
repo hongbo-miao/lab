@@ -190,10 +190,8 @@ export default function DeviceCard({ deviceId, trackRef, isActive, onSelect }: D
       }
     }
     audioContext.addEventListener('statechange', handleStateChange);
-    audioContext
-      .resume()
-      .then(() => drawWaveform())
-      .catch(() => undefined);
+    audioContext.resume().catch(() => undefined);
+    drawWaveform();
 
     return () => {
       if (statsIntervalId !== null) clearInterval(statsIntervalId);
