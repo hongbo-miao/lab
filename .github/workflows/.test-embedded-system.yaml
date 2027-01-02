@@ -195,7 +195,7 @@ jobs:
           rust-src-dir: embedded-system/embassy-stm32
       - name: Install Renode
         run: |
-          curl --location --output renode.tar.gz "https://github.com/renode/renode/releases/download/v${RENODE_VERSION}/renode-${RENODE_VERSION}.linux-arm64-portable.tar.gz"
+          curl --proto '=https' --fail --silent --show-error --location --output renode.tar.gz "https://github.com/renode/renode/releases/download/v${RENODE_VERSION}/renode-${RENODE_VERSION}.linux-arm64-portable.tar.gz"
           tar --extract --file renode.tar.gz
           echo "$(pwd)/renode_${RENODE_VERSION}-portable" >> "$GITHUB_PATH"
       - name: Build
