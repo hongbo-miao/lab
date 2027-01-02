@@ -4,6 +4,4 @@ use serde::Deserialize;
 pub struct NuscenesCategory {
     pub token: String,
     pub name: String,
-    #[allow(dead_code)]
-    pub description: String,
 }

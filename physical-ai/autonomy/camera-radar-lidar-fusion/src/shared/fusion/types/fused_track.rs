@@ -51,7 +51,6 @@ impl FusedTrack {
         self.fused_distance
     }
 
-    #[allow(dead_code)]
     pub fn radar_distance(&self) -> Option<f64> {
         self.radar_detection
             .as_ref()
