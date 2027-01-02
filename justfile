@@ -58,29 +58,29 @@ lint-editorconfig:
 lint-github-actions:
     uv run uvtask lint-github-actions
 
-lint-go:
-    cd api/api-go/config-loader && just lint-go
-    cd api/api-go/decision-logger && just lint-go
-    cd api/api-go/graphql-server && just lint-go
-    cd api/api-go/grpc-server && just lint-go
+lint-go-golangci-lint:
+    cd api/api-go/config-loader && just lint-go-golangci-lint
+    cd api/api-go/decision-logger && just lint-go-golangci-lint
+    cd api/api-go/graphql-server && just lint-go-golangci-lint
+    cd api/api-go/grpc-server && just lint-go-golangci-lint
 
-lint-go-fix:
-    cd api/api-go/config-loader && just lint-go-fix
-    cd api/api-go/decision-logger && just lint-go-fix
-    cd api/api-go/graphql-server && just lint-go-fix
-    cd api/api-go/grpc-server && just lint-go-fix
+lint-go-golangci-lint-fix:
+    cd api/api-go/config-loader && just lint-go-golangci-lint-fix
+    cd api/api-go/decision-logger && just lint-go-golangci-lint-fix
+    cd api/api-go/graphql-server && just lint-go-golangci-lint-fix
+    cd api/api-go/grpc-server && just lint-go-golangci-lint-fix
 
-lint-go-fmt:
-    cd api/api-go/config-loader && just lint-go-fmt
-    cd api/api-go/decision-logger && just lint-go-fmt
-    cd api/api-go/graphql-server && just lint-go-fmt
-    cd api/api-go/grpc-server && just lint-go-fmt
+lint-go-gofmt:
+    cd api/api-go/config-loader && just lint-go-gofmt
+    cd api/api-go/decision-logger && just lint-go-gofmt
+    cd api/api-go/graphql-server && just lint-go-gofmt
+    cd api/api-go/grpc-server && just lint-go-gofmt
 
-lint-go-fmt-fix:
-    cd api/api-go/config-loader && just lint-go-fmt-fix
-    cd api/api-go/decision-logger && just lint-go-fmt-fix
-    cd api/api-go/graphql-server && just lint-go-fmt-fix
-    cd api/api-go/grpc-server && just lint-go-fmt-fix
+lint-go-gofmt-fix:
+    cd api/api-go/config-loader && just lint-go-gofmt-fix
+    cd api/api-go/decision-logger && just lint-go-gofmt-fix
+    cd api/api-go/graphql-server && just lint-go-gofmt-fix
+    cd api/api-go/grpc-server && just lint-go-gofmt-fix
 
 lint-graphql:
     pnpm run lint-graphql

@@ -13,16 +13,16 @@ go-test:
 go-test-coverage:
     go test ./... -race -coverprofile=coverage.txt -covermode=atomic
 
-lint-go-fmt:
+lint-go-gofmt:
     gofmt -l .
 
-lint-go-fmt-fix:
+lint-go-gofmt-fix:
     gofmt -w .
 
-lint-go:
+lint-go-golangci-lint:
     golangci-lint run ./...
 
-lint-go-fix:
+lint-go-golangci-lint-fix:
     golangci-lint run ./... --fix
 
 # Protocol Buffers
