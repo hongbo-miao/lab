@@ -4,10 +4,6 @@ name: . Test Aerospace
 'on':
   workflow_call:
     inputs:
-      # Workflows
-      workflow:
-        required: true
-        type: boolean
       # Applications
       flightradar24:
         required: true
@@ -34,7 +30,7 @@ name: . Test Aerospace
 jobs:
   flightradar24-test:
     name: Flightradar24 | Test
-    if: ${{ inputs.workflow || inputs.flightradar24 }}
+    if: ${{ inputs.flightradar24 }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -67,7 +63,7 @@ jobs:
 
   bluesky-test:
     name: BlueSky | Test
-    if: ${{ inputs.workflow || inputs.bluesky }}
+    if: ${{ inputs.bluesky }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -100,7 +96,7 @@ jobs:
 
   aerosandbox-test:
     name: AeroSandbox | Test
-    if: ${{ inputs.workflow || inputs.hm-aerosandbox }}
+    if: ${{ inputs.hm-aerosandbox }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -133,7 +129,7 @@ jobs:
 
   openaerostruct-test:
     name: OpenAeroStruct | Test
-    if: ${{ inputs.workflow || inputs.hm-openaerostruct }}
+    if: ${{ inputs.hm-openaerostruct }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -166,7 +162,7 @@ jobs:
 
   x-plane-rest-api-test:
     name: X-Plane (REST API) | Test
-    if: ${{ inputs.workflow || inputs.x-plane-rest-api }}
+    if: ${{ inputs.x-plane-rest-api }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -199,7 +195,7 @@ jobs:
 
   x-plane-udp-test:
     name: X-Plane (UDP) | Test
-    if: ${{ inputs.workflow || inputs.x-plane-udp }}
+    if: ${{ inputs.x-plane-udp }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:

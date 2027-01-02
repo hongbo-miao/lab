@@ -33,7 +33,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Find checks for README and justfile changes
         uses: dorny/paths-filter@ceb8a2b8f2d89434be7ff52d3de7ec3738c5cc9d # v4.0.3
-        id: readme-and-justfile-checks
+        id: readme-and-justfile-paths
         with:
           filters: |
             editorconfig:
@@ -106,62 +106,10 @@ jobs:
       # Skipped when only README files and justfiles changed, so only the lints above run
       - name: Find checks for other changes
         uses: dorny/paths-filter@ceb8a2b8f2d89434be7ff52d3de7ec3738c5cc9d # v4.0.3
-        id: other-checks
-        if: ${{ steps.readme-and-justfile-checks.outputs.other-than-readme-and-justfile == 'true' }}
+        id: other-paths
+        if: ${{ steps.readme-and-justfile-paths.outputs.other-than-readme-and-justfile == 'true' }}
         with:
           filters: |
-            # Workflows
-            workflow-lint:
-              - '.github/workflows/.lint.yaml'
-            workflow-static-type-check:
-              - '.github/workflows/.static-type-check.yaml'
-            workflow-test-aerospace:
-              - '.github/workflows/.test-aerospace.yaml'
-            workflow-test-agent:
-              - '.github/workflows/.test-agent.yaml'
-            workflow-test-ai-infrastructure:
-              - '.github/workflows/.test-ai-infrastructure.yaml'
-            workflow-test-api:
-              - '.github/workflows/.test-api.yaml'
-            workflow-test-computer-vision:
-              - '.github/workflows/.test-computer-vision.yaml'
-            workflow-test-computing:
-              - '.github/workflows/.test-computing.yaml'
-            workflow-test-data-analytics:
-              - '.github/workflows/.test-data-analytics.yaml'
-            workflow-test-data-orchestration:
-              - '.github/workflows/.test-data-orchestration.yaml'
-            workflow-test-data-processing:
-              - '.github/workflows/.test-data-processing.yaml'
-            workflow-test-data-storage:
-              - '.github/workflows/.test-data-storage.yaml'
-            workflow-test-data-transformation:
-              - '.github/workflows/.test-data-transformation.yaml'
-            workflow-test-data-transport:
-              - '.github/workflows/.test-data-transport.yaml'
-            workflow-test-data-visualization:
-              - '.github/workflows/.test-data-visualization.yaml'
-            workflow-test-docker-image:
-              - '.github/workflows/.build-docker-image.yaml'
-              - '.github/workflows/.test-docker-image.yaml'
-            workflow-test-embedded-system:
-              - '.github/workflows/.test-embedded-system.yaml'
-            workflow-test-large-language-model:
-              - '.github/workflows/.test-large-language-model.yaml'
-            workflow-test-machine-learning:
-              - '.github/workflows/.test-machine-learning.yaml'
-            workflow-test-mobile:
-              - '.github/workflows/.test-mobile.yaml'
-            workflow-test-network:
-              - '.github/workflows/.test-network.yaml'
-            workflow-test-other:
-              - '.github/workflows/.test-other.yaml'
-            workflow-test-physical-ai:
-              - '.github/workflows/.test-physical-ai.yaml'
-            workflow-test-voice-ai:
-              - '.github/workflows/.test-voice-ai.yaml'
-            workflow-test-web:
-              - '.github/workflows/.test-web.yaml'
             # Languages
             ansible:
               - 'ai-infrastructure/ansible/**'
@@ -393,6 +341,8 @@ jobs:
             alpamayo-1:
               - 'physical-ai/vision-language-action-model/alpamayo-1/**'
             alpine:
+              # The only build that covers changes to this workflow, as it is a small image
+              - '.github/workflows/.build-docker-image.yaml'
               - 'kubernetes/alpine/**'
             amazon-sagemaker-pytorch-mnist:
               - 'ai-infrastructure/cloud-platform/aws/amazon-sagemaker/pytorch-mnist/**'
@@ -546,6 +496,11 @@ jobs:
               - 'large-language-model/small-language-model/gemma/**'
             genetic-algorithm:
               - 'machine-learning/evolutionary-algorithm/genetic-algorithm/**'
+            github-scripts:
+              - '.github/scripts/**'
+              - '.python-version'
+              - 'pyproject.toml'
+              - 'uv.lock'
             gnu-radio-receiver:
               - 'network/wireless/software-defined-radio/gnu-radio-receiver/**'
             gradio-classify-image:
@@ -1046,418 +1001,407 @@ jobs:
               - 'aerospace/x-plane/udp/**'
             zeromq-iads-bridge:
               - 'multimodal-data-platform/data-visualization/iads/iads-rtstation/zeromq-iads-bridge/**'
+      # A workflow change only runs the jobs it adds or edits
+      - name: Combine with checks for changed workflow jobs
+        id: checks
+        shell: bash
+        env:
+          CHANGES: |
+            ${{ steps.readme-and-justfile-paths.outputs.changes }}
+            ${{ steps.other-paths.outputs.changes }}
+        run: |
+          {
+            jq --raw-output '.[]' <<< "$CHANGES"
+            if [[ $GITHUB_EVENT_NAME == pull_request ]]; then
+              git fetch --quiet --depth=2 origin "$GITHUB_SHA"
+              .github/scripts/list_changed_workflow_inputs.sh
+            fi
+          } | sort --unique | sed 's/$/=true/' | tee --append "$GITHUB_OUTPUT"
     outputs:
-      # Workflows
-      workflow-lint: ${{ steps.other-checks.outputs.workflow-lint }}
-      workflow-static-type-check: ${{ steps.other-checks.outputs.workflow-static-type-check }}
-      workflow-test-aerospace: ${{ steps.other-checks.outputs.workflow-test-aerospace }}
-      workflow-test-agent: ${{ steps.other-checks.outputs.workflow-test-agent }}
-      workflow-test-ai-infrastructure: ${{ steps.other-checks.outputs.workflow-test-ai-infrastructure }}
-      workflow-test-api: ${{ steps.other-checks.outputs.workflow-test-api }}
-      workflow-test-computer-vision: ${{ steps.other-checks.outputs.workflow-test-computer-vision }}
-      workflow-test-computing: ${{ steps.other-checks.outputs.workflow-test-computing }}
-      workflow-test-data-analytics: ${{ steps.other-checks.outputs.workflow-test-data-analytics }}
-      workflow-test-data-orchestration: ${{ steps.other-checks.outputs.workflow-test-data-orchestration }}
-      workflow-test-data-processing: ${{ steps.other-checks.outputs.workflow-test-data-processing }}
-      workflow-test-data-storage: ${{ steps.other-checks.outputs.workflow-test-data-storage }}
-      workflow-test-data-transformation: ${{ steps.other-checks.outputs.workflow-test-data-transformation }}
-      workflow-test-data-transport: ${{ steps.other-checks.outputs.workflow-test-data-transport }}
-      workflow-test-data-visualization: ${{ steps.other-checks.outputs.workflow-test-data-visualization }}
-      workflow-test-docker-image: ${{ steps.other-checks.outputs.workflow-test-docker-image }}
-      workflow-test-embedded-system: ${{ steps.other-checks.outputs.workflow-test-embedded-system }}
-      workflow-test-large-language-model: ${{ steps.other-checks.outputs.workflow-test-large-language-model }}
-      workflow-test-machine-learning: ${{ steps.other-checks.outputs.workflow-test-machine-learning }}
-      workflow-test-mobile: ${{ steps.other-checks.outputs.workflow-test-mobile }}
-      workflow-test-network: ${{ steps.other-checks.outputs.workflow-test-network }}
-      workflow-test-other: ${{ steps.other-checks.outputs.workflow-test-other }}
-      workflow-test-physical-ai: ${{ steps.other-checks.outputs.workflow-test-physical-ai }}
-      workflow-test-voice-ai: ${{ steps.other-checks.outputs.workflow-test-voice-ai }}
-      workflow-test-web: ${{ steps.other-checks.outputs.workflow-test-web }}
       # Languages
-      ansible: ${{ steps.other-checks.outputs.ansible }}
-      argo-cd: ${{ steps.other-checks.outputs.argo-cd }}
-      c-cpp: ${{ steps.other-checks.outputs.c-cpp }}
-      caddy: ${{ steps.other-checks.outputs.caddy }}
-      cmake: ${{ steps.other-checks.outputs.cmake }}
-      css: ${{ steps.other-checks.outputs.css }}
-      docker-compose: ${{ steps.other-checks.outputs.docker-compose }}
-      dockerfile: ${{ steps.other-checks.outputs.dockerfile }}
-      dotenv: ${{ steps.other-checks.outputs.dotenv }}
-      editorconfig: ${{ steps.readme-and-justfile-checks.outputs.editorconfig }}
-      gdscript: ${{ steps.other-checks.outputs.gdscript }}
-      github-actions: ${{ steps.other-checks.outputs.github-actions }}
-      graphql: ${{ steps.other-checks.outputs.graphql }}
-      html: ${{ steps.other-checks.outputs.html }}
-      json: ${{ steps.other-checks.outputs.json }}
-      justfile: ${{ steps.readme-and-justfile-checks.outputs.justfile }}
-      kubernetes: ${{ steps.other-checks.outputs.kubernetes }}
-      markdown: ${{ steps.readme-and-justfile-checks.outputs.markdown }}
-      matlab: ${{ steps.other-checks.outputs.matlab }}
-      natural-language: ${{ steps.readme-and-justfile-checks.outputs.natural-language }}
-      opentofu-doris-storage-compute-decoupled: ${{ steps.other-checks.outputs.opentofu-doris-storage-compute-decoupled }}
-      opentofu-production-airbyte: ${{ steps.other-checks.outputs.opentofu-production-airbyte }}
-      opentofu-production-apicurio-registry: ${{ steps.other-checks.outputs.opentofu-production-apicurio-registry }}
-      opentofu-production-argo-cd: ${{ steps.other-checks.outputs.opentofu-production-argo-cd }}
-      opentofu-production-aws-general: ${{ steps.other-checks.outputs.opentofu-production-aws-general }}
-      opentofu-production-aws-kubernetes: ${{ steps.other-checks.outputs.opentofu-production-aws-kubernetes }}
-      opentofu-production-aws-network: ${{ steps.other-checks.outputs.opentofu-production-aws-network }}
-      opentofu-production-aws-storage: ${{ steps.other-checks.outputs.opentofu-production-aws-storage }}
-      opentofu-production-cloudflare: ${{ steps.other-checks.outputs.opentofu-production-cloudflare }}
-      opentofu-production-github: ${{ steps.other-checks.outputs.opentofu-production-github }}
-      opentofu-production-grafana: ${{ steps.other-checks.outputs.opentofu-production-grafana }}
-      opentofu-production-grafana-cloud: ${{ steps.other-checks.outputs.opentofu-production-grafana-cloud }}
-      opentofu-production-harbor: ${{ steps.other-checks.outputs.opentofu-production-harbor }}
-      opentofu-production-nats: ${{ steps.other-checks.outputs.opentofu-production-nats }}
-      opentofu-production-nebius-applications: ${{ steps.other-checks.outputs.opentofu-production-nebius-applications }}
-      opentofu-production-nebius-general: ${{ steps.other-checks.outputs.opentofu-production-nebius-general }}
-      opentofu-production-nebius-kubernetes: ${{ steps.other-checks.outputs.opentofu-production-nebius-kubernetes }}
-      opentofu-production-nebius-network: ${{ steps.other-checks.outputs.opentofu-production-nebius-network }}
-      opentofu-production-nebius-storage: ${{ steps.other-checks.outputs.opentofu-production-nebius-storage }}
-      opentofu-production-posthog: ${{ steps.other-checks.outputs.opentofu-production-posthog }}
-      opentofu-production-sentry: ${{ steps.other-checks.outputs.opentofu-production-sentry }}
-      opentofu-production-snowflake-account: ${{ steps.other-checks.outputs.opentofu-production-snowflake-account }}
-      opentofu-production-snowflake-data: ${{ steps.other-checks.outputs.opentofu-production-snowflake-data }}
-      opentofu-production-snowflake-general: ${{ steps.other-checks.outputs.opentofu-production-snowflake-general }}
-      opentofu-production-trino-gateway: ${{ steps.other-checks.outputs.opentofu-production-trino-gateway }}
-      opentofu-production-zitadel: ${{ steps.other-checks.outputs.opentofu-production-zitadel }}
-      opentofu: ${{ steps.other-checks.outputs.opentofu }}
-      packer: ${{ steps.other-checks.outputs.packer }}
-      python: ${{ steps.other-checks.outputs.python }}
-      qml: ${{ steps.other-checks.outputs.qml }}
-      ruby: ${{ steps.other-checks.outputs.ruby }}
-      shell: ${{ steps.other-checks.outputs.shell }}
-      solidity: ${{ steps.other-checks.outputs.solidity }}
-      sql: ${{ steps.other-checks.outputs.sql }}
-      toml: ${{ steps.other-checks.outputs.toml }}
-      verilog: ${{ steps.other-checks.outputs.verilog }}
-      vhdl: ${{ steps.other-checks.outputs.vhdl }}
-      xml: ${{ steps.other-checks.outputs.xml }}
-      yaml: ${{ steps.other-checks.outputs.yaml }}
+      ansible: ${{ steps.checks.outputs.ansible }}
+      argo-cd: ${{ steps.checks.outputs.argo-cd }}
+      c-cpp: ${{ steps.checks.outputs.c-cpp }}
+      caddy: ${{ steps.checks.outputs.caddy }}
+      cmake: ${{ steps.checks.outputs.cmake }}
+      css: ${{ steps.checks.outputs.css }}
+      docker-compose: ${{ steps.checks.outputs.docker-compose }}
+      dockerfile: ${{ steps.checks.outputs.dockerfile }}
+      dotenv: ${{ steps.checks.outputs.dotenv }}
+      editorconfig: ${{ steps.checks.outputs.editorconfig }}
+      gdscript: ${{ steps.checks.outputs.gdscript }}
+      github-actions: ${{ steps.checks.outputs.github-actions }}
+      graphql: ${{ steps.checks.outputs.graphql }}
+      html: ${{ steps.checks.outputs.html }}
+      json: ${{ steps.checks.outputs.json }}
+      justfile: ${{ steps.checks.outputs.justfile }}
+      kubernetes: ${{ steps.checks.outputs.kubernetes }}
+      markdown: ${{ steps.checks.outputs.markdown }}
+      matlab: ${{ steps.checks.outputs.matlab }}
+      natural-language: ${{ steps.checks.outputs.natural-language }}
+      opentofu-doris-storage-compute-decoupled: ${{ steps.checks.outputs.opentofu-doris-storage-compute-decoupled }}
+      opentofu-production-airbyte: ${{ steps.checks.outputs.opentofu-production-airbyte }}
+      opentofu-production-apicurio-registry: ${{ steps.checks.outputs.opentofu-production-apicurio-registry }}
+      opentofu-production-argo-cd: ${{ steps.checks.outputs.opentofu-production-argo-cd }}
+      opentofu-production-aws-general: ${{ steps.checks.outputs.opentofu-production-aws-general }}
+      opentofu-production-aws-kubernetes: ${{ steps.checks.outputs.opentofu-production-aws-kubernetes }}
+      opentofu-production-aws-network: ${{ steps.checks.outputs.opentofu-production-aws-network }}
+      opentofu-production-aws-storage: ${{ steps.checks.outputs.opentofu-production-aws-storage }}
+      opentofu-production-cloudflare: ${{ steps.checks.outputs.opentofu-production-cloudflare }}
+      opentofu-production-github: ${{ steps.checks.outputs.opentofu-production-github }}
+      opentofu-production-grafana: ${{ steps.checks.outputs.opentofu-production-grafana }}
+      opentofu-production-grafana-cloud: ${{ steps.checks.outputs.opentofu-production-grafana-cloud }}
+      opentofu-production-harbor: ${{ steps.checks.outputs.opentofu-production-harbor }}
+      opentofu-production-nats: ${{ steps.checks.outputs.opentofu-production-nats }}
+      opentofu-production-nebius-applications: ${{ steps.checks.outputs.opentofu-production-nebius-applications }}
+      opentofu-production-nebius-general: ${{ steps.checks.outputs.opentofu-production-nebius-general }}
+      opentofu-production-nebius-kubernetes: ${{ steps.checks.outputs.opentofu-production-nebius-kubernetes }}
+      opentofu-production-nebius-network: ${{ steps.checks.outputs.opentofu-production-nebius-network }}
+      opentofu-production-nebius-storage: ${{ steps.checks.outputs.opentofu-production-nebius-storage }}
+      opentofu-production-posthog: ${{ steps.checks.outputs.opentofu-production-posthog }}
+      opentofu-production-sentry: ${{ steps.checks.outputs.opentofu-production-sentry }}
+      opentofu-production-snowflake-account: ${{ steps.checks.outputs.opentofu-production-snowflake-account }}
+      opentofu-production-snowflake-data: ${{ steps.checks.outputs.opentofu-production-snowflake-data }}
+      opentofu-production-snowflake-general: ${{ steps.checks.outputs.opentofu-production-snowflake-general }}
+      opentofu-production-trino-gateway: ${{ steps.checks.outputs.opentofu-production-trino-gateway }}
+      opentofu-production-zitadel: ${{ steps.checks.outputs.opentofu-production-zitadel }}
+      opentofu: ${{ steps.checks.outputs.opentofu }}
+      packer: ${{ steps.checks.outputs.packer }}
+      python: ${{ steps.checks.outputs.python }}
+      qml: ${{ steps.checks.outputs.qml }}
+      ruby: ${{ steps.checks.outputs.ruby }}
+      shell: ${{ steps.checks.outputs.shell }}
+      solidity: ${{ steps.checks.outputs.solidity }}
+      sql: ${{ steps.checks.outputs.sql }}
+      toml: ${{ steps.checks.outputs.toml }}
+      verilog: ${{ steps.checks.outputs.verilog }}
+      vhdl: ${{ steps.checks.outputs.vhdl }}
+      xml: ${{ steps.checks.outputs.xml }}
+      yaml: ${{ steps.checks.outputs.yaml }}
       # Applications
-      actor-critic-algorithm: ${{ steps.other-checks.outputs.actor-critic-algorithm }}
-      agentic-physical-ai-analytics: ${{ steps.other-checks.outputs.agentic-physical-ai-analytics }}
-      agentic-reinforcement-learning: ${{ steps.other-checks.outputs.agentic-reinforcement-learning }}
-      alpamayo-1: ${{ steps.other-checks.outputs.alpamayo-1 }}
-      alpine: ${{ steps.other-checks.outputs.alpine }}
-      amazon-sagemaker-pytorch-mnist: ${{ steps.other-checks.outputs.amazon-sagemaker-pytorch-mnist }}
-      amazon-sagemaker-triton-resnet-50-deploy: ${{ steps.other-checks.outputs.amazon-sagemaker-triton-resnet-50-deploy }}
-      amazon-sagemaker-triton-resnet-50-infer: ${{ steps.other-checks.outputs.amazon-sagemaker-triton-resnet-50-infer }}
-      amazon-sagemaker-triton-resnet-50-set-up: ${{ steps.other-checks.outputs.amazon-sagemaker-triton-resnet-50-set-up }}
-      anyup: ${{ steps.other-checks.outputs.anyup }}
-      api-go-config-loader: ${{ steps.other-checks.outputs.api-go-config-loader }}
-      api-go-decision-logger: ${{ steps.other-checks.outputs.api-go-decision-logger }}
-      api-go-graphql-server: ${{ steps.other-checks.outputs.api-go-graphql-server }}
-      api-go-grpc-server: ${{ steps.other-checks.outputs.api-go-grpc-server }}
-      api-node: ${{ steps.other-checks.outputs.api-node }}
-      api-python: ${{ steps.other-checks.outputs.api-python }}
-      api-rust: ${{ steps.other-checks.outputs.api-rust }}
-      api-rust-scripts: ${{ steps.other-checks.outputs.api-rust-scripts }}
-      argo-workflows-cycle-counter: ${{ steps.other-checks.outputs.argo-workflows-cycle-counter }}
-      argo-workflows-digit-classifier: ${{ steps.other-checks.outputs.argo-workflows-digit-classifier }}
-      argo-workflows-flight-inspector: ${{ steps.other-checks.outputs.argo-workflows-flight-inspector }}
-      arrow-flight-client: ${{ steps.other-checks.outputs.arrow-flight-client }}
-      arrow-flight-server: ${{ steps.other-checks.outputs.arrow-flight-server }}
-      automatic-mixed-precision: ${{ steps.other-checks.outputs.automatic-mixed-precision }}
-      bazel: ${{ steps.other-checks.outputs.bazel }}
-      bert: ${{ steps.other-checks.outputs.bert }}
-      bluesky: ${{ steps.other-checks.outputs.bluesky }}
-      byte-pair-encoding: ${{ steps.other-checks.outputs.byte-pair-encoding }}
-      call-matlab-function-in-python: ${{ steps.other-checks.outputs.call-matlab-function-in-python }}
-      camera-radar-fusion: ${{ steps.other-checks.outputs.camera-radar-fusion }}
-      camera-radar-lidar-fusion: ${{ steps.other-checks.outputs.camera-radar-lidar-fusion }}
-      cocoindex-embed-markdown-to-postgres: ${{ steps.other-checks.outputs.cocoindex-embed-markdown-to-postgres }}
-      convert-lerobot-to-lance: ${{ steps.other-checks.outputs.convert-lerobot-to-lance }}
-      convert-mcap-to-lance: ${{ steps.other-checks.outputs.convert-mcap-to-lance }}
-      convert-modern-bert-to-core-ml: ${{ steps.other-checks.outputs.convert-modern-bert-to-core-ml }}
-      convert-rrd-to-lance: ${{ steps.other-checks.outputs.convert-rrd-to-lance }}
-      convolutional-neural-network: ${{ steps.other-checks.outputs.convolutional-neural-network }}
-      core-ml-tools: ${{ steps.other-checks.outputs.core-ml-tools }}
-      cudf-analyze-transactions: ${{ steps.other-checks.outputs.cudf-analyze-transactions }}
-      daft-analyze-transactions: ${{ steps.other-checks.outputs.daft-analyze-transactions }}
-      dash-csv-visualizer: ${{ steps.other-checks.outputs.dash-csv-visualizer }}
-      dash-parquet-visualizer: ${{ steps.other-checks.outputs.dash-parquet-visualizer }}
-      dbt-hm-postgres: ${{ steps.other-checks.outputs.dbt-hm-postgres }}
-      decode-can-blf-data: ${{ steps.other-checks.outputs.decode-can-blf-data }}
-      decode-can-mf4-data: ${{ steps.other-checks.outputs.decode-can-mf4-data }}
-      decode-can-trc-data: ${{ steps.other-checks.outputs.decode-can-trc-data }}
-      defguard: ${{ steps.other-checks.outputs.defguard }}
-      delta-lake-read-delta-lake-by-amazon-athena: ${{ steps.other-checks.outputs.delta-lake-read-delta-lake-by-amazon-athena }}
-      delta-lake-read-delta-lake-by-trino: ${{ steps.other-checks.outputs.delta-lake-read-delta-lake-by-trino }}
-      delta-lake-write-to-delta-lake: ${{ steps.other-checks.outputs.delta-lake-write-to-delta-lake }}
-      dense-transformer: ${{ steps.other-checks.outputs.dense-transformer }}
-      dinov3: ${{ steps.other-checks.outputs.dinov3 }}
-      direct-preference-optimization-low-rank-adaptation: ${{ steps.other-checks.outputs.direct-preference-optimization-low-rank-adaptation }}
-      doris-arrow-flight-sql-client: ${{ steps.other-checks.outputs.doris-arrow-flight-sql-client }}
-      doris-storage-compute-decoupled-flink: ${{ steps.other-checks.outputs.doris-storage-compute-decoupled-flink }}
-      doris-storage-compute-decoupled-foundationdb: ${{ steps.other-checks.outputs.doris-storage-compute-decoupled-foundationdb }}
-      doris-storage-compute-decoupled-ranger: ${{ steps.other-checks.outputs.doris-storage-compute-decoupled-ranger }}
-      duckdb-query-amazon-s3: ${{ steps.other-checks.outputs.duckdb-query-amazon-s3 }}
-      duckdb-query-duckdb: ${{ steps.other-checks.outputs.duckdb-query-duckdb }}
-      duckdb-query-lance: ${{ steps.other-checks.outputs.duckdb-query-lance }}
-      duckdb-query-parquet: ${{ steps.other-checks.outputs.duckdb-query-parquet }}
-      duckdb-query-protobuf: ${{ steps.other-checks.outputs.duckdb-query-protobuf }}
-      dust-dds-publisher: ${{ steps.other-checks.outputs.dust-dds-publisher }}
-      dust-dds-subscriber: ${{ steps.other-checks.outputs.dust-dds-subscriber }}
-      embassy-stm32: ${{ steps.other-checks.outputs.embassy-stm32 }}
-      ethereum: ${{ steps.other-checks.outputs.ethereum }}
-      export-yolo-to-onnx: ${{ steps.other-checks.outputs.export-yolo-to-onnx }}
-      feature-store: ${{ steps.other-checks.outputs.feature-store }}
-      ffi-rust-calculator: ${{ steps.other-checks.outputs.ffi-rust-calculator }}
-      fine-tune-whisper: ${{ steps.other-checks.outputs.fine-tune-whisper }}
-      flightradar24: ${{ steps.other-checks.outputs.flightradar24 }}
-      flink-postgres-to-paimon: ${{ steps.other-checks.outputs.flink-postgres-to-paimon }}
-      flink-stream-ai-inference: ${{ steps.other-checks.outputs.flink-stream-ai-inference }}
-      flow-matching: ${{ steps.other-checks.outputs.flow-matching }}
-      format-can-data: ${{ steps.other-checks.outputs.format-can-data }}
-      gaussian-splatting: ${{ steps.other-checks.outputs.gaussian-splatting }}
-      gemma: ${{ steps.other-checks.outputs.gemma }}
-      genetic-algorithm: ${{ steps.other-checks.outputs.genetic-algorithm }}
-      gnu-radio-receiver: ${{ steps.other-checks.outputs.gnu-radio-receiver }}
-      gradio-classify-image: ${{ steps.other-checks.outputs.gradio-classify-image }}
-      grafana-hm-dashboard: ${{ steps.other-checks.outputs.grafana-hm-dashboard }}
-      grafana-panel-plugin: ${{ steps.other-checks.outputs.grafana-panel-plugin }}
-      graph-neural-network: ${{ steps.other-checks.outputs.graph-neural-network }}
-      group-relative-policy-optimization-low-rank-adaptation: ${{ steps.other-checks.outputs.group-relative-policy-optimization-low-rank-adaptation }}
-      hdf5: ${{ steps.other-checks.outputs.hdf5 }}
-      heuristic-learning: ${{ steps.other-checks.outputs.heuristic-learning }}
-      hm-aerosandbox: ${{ steps.other-checks.outputs.hm-aerosandbox }}
-      hm-airflow: ${{ steps.other-checks.outputs.hm-airflow }}
-      hm-autogluon: ${{ steps.other-checks.outputs.hm-autogluon }}
-      hm-aws-parallelcluster: ${{ steps.other-checks.outputs.hm-aws-parallelcluster }}
-      hm-axolotl: ${{ steps.other-checks.outputs.hm-axolotl }}
-      hm-catboost: ${{ steps.other-checks.outputs.hm-catboost }}
-      hm-confluent-schema-registry: ${{ steps.other-checks.outputs.hm-confluent-schema-registry }}
-      hm-crawl4ai: ${{ steps.other-checks.outputs.hm-crawl4ai }}
-      hm-cuml: ${{ steps.other-checks.outputs.hm-cuml }}
-      hm-cupy: ${{ steps.other-checks.outputs.hm-cupy }}
-      hm-dbos: ${{ steps.other-checks.outputs.hm-dbos }}
-      hm-deepeval: ${{ steps.other-checks.outputs.hm-deepeval }}
-      hm-deepspeed: ${{ steps.other-checks.outputs.hm-deepspeed }}
-      hm-docling: ${{ steps.other-checks.outputs.hm-docling }}
-      hm-faster-whisper: ${{ steps.other-checks.outputs.hm-faster-whisper }}
-      hm-firecrawl: ${{ steps.other-checks.outputs.hm-firecrawl }}
-      hm-flax: ${{ steps.other-checks.outputs.hm-flax }}
-      hm-genesis: ${{ steps.other-checks.outputs.hm-genesis }}
-      hm-geopandas: ${{ steps.other-checks.outputs.hm-geopandas }}
-      hm-gepa: ${{ steps.other-checks.outputs.hm-gepa }}
-      hm-gliner: ${{ steps.other-checks.outputs.hm-gliner }}
-      hm-hydra-zen: ${{ steps.other-checks.outputs.hm-hydra-zen }}
-      hm-imagebind: ${{ steps.other-checks.outputs.hm-imagebind }}
-      hm-inspect-ai: ${{ steps.other-checks.outputs.hm-inspect-ai }}
-      hm-jax: ${{ steps.other-checks.outputs.hm-jax }}
-      hm-jiwer: ${{ steps.other-checks.outputs.hm-jiwer }}
-      hm-kafka-iot-kafka-connect: ${{ steps.other-checks.outputs.hm-kafka-iot-kafka-connect }}
-      hm-kafka-logging-kafka-connect: ${{ steps.other-checks.outputs.hm-kafka-logging-kafka-connect }}
-      hm-kafka-opa-kafka-connect: ${{ steps.other-checks.outputs.hm-kafka-opa-kafka-connect }}
-      hm-lancedb: ${{ steps.other-checks.outputs.hm-lancedb }}
-      hm-librosa: ${{ steps.other-checks.outputs.hm-librosa }}
-      hm-lightgbm: ${{ steps.other-checks.outputs.hm-lightgbm }}
-      hm-locust: ${{ steps.other-checks.outputs.hm-locust }}
-      hm-marimo: ${{ steps.other-checks.outputs.hm-marimo }}
-      hm-mineru: ${{ steps.other-checks.outputs.hm-mineru }}
-      hm-mlx-lm: ${{ steps.other-checks.outputs.hm-mlx-lm }}
-      hm-model2vec: ${{ steps.other-checks.outputs.hm-model2vec }}
-      hm-narwhals: ${{ steps.other-checks.outputs.hm-narwhals }}
-      hm-networkx: ${{ steps.other-checks.outputs.hm-networkx }}
-      hm-numba: ${{ steps.other-checks.outputs.hm-numba }}
-      hm-nvidia-physicsnemo: ${{ steps.other-checks.outputs.hm-nvidia-physicsnemo }}
-      hm-olmocr: ${{ steps.other-checks.outputs.hm-olmocr }}
-      hm-opal-client: ${{ steps.other-checks.outputs.hm-opal-client }}
-      hm-open3d: ${{ steps.other-checks.outputs.hm-open3d }}
-      hm-openaerostruct: ${{ steps.other-checks.outputs.hm-openaerostruct }}
-      hm-openpi: ${{ steps.other-checks.outputs.hm-openpi }}
-      hm-optimum: ${{ steps.other-checks.outputs.hm-optimum }}
-      hm-optuna: ${{ steps.other-checks.outputs.hm-optuna }}
-      hm-prefect-calculate: ${{ steps.other-checks.outputs.hm-prefect-calculate }}
-      hm-prefect-daft-analysis: ${{ steps.other-checks.outputs.hm-prefect-daft-analysis }}
-      hm-prefect-greet: ${{ steps.other-checks.outputs.hm-prefect-greet }}
-      hm-prefect-ingest-parquet-to-iceberg: ${{ steps.other-checks.outputs.hm-prefect-ingest-parquet-to-iceberg }}
-      hm-promptfoo: ${{ steps.other-checks.outputs.hm-promptfoo }}
-      hm-protobuf: ${{ steps.other-checks.outputs.hm-protobuf }}
-      hm-prowler: ${{ steps.other-checks.outputs.hm-prowler }}
-      hm-pulumi: ${{ steps.other-checks.outputs.hm-pulumi }}
-      hm-pygwalker: ${{ steps.other-checks.outputs.hm-pygwalker }}
-      hm-ray: ${{ steps.other-checks.outputs.hm-ray }}
-      hm-scikit-learn: ${{ steps.other-checks.outputs.hm-scikit-learn }}
-      hm-serial: ${{ steps.other-checks.outputs.hm-serial }}
-      hm-sglang: ${{ steps.other-checks.outputs.hm-sglang }}
-      hm-silero-vad: ${{ steps.other-checks.outputs.hm-silero-vad }}
-      hm-skypilot: ${{ steps.other-checks.outputs.hm-skypilot }}
-      hm-sunpy: ${{ steps.other-checks.outputs.hm-sunpy }}
-      hm-swift: ${{ steps.other-checks.outputs.hm-swift }}
-      hm-text-processing-rs: ${{ steps.other-checks.outputs.hm-text-processing-rs }}
-      hm-tinker: ${{ steps.other-checks.outputs.hm-tinker }}
-      hm-transformers: ${{ steps.other-checks.outputs.hm-transformers }}
-      hm-triton: ${{ steps.other-checks.outputs.hm-triton }}
-      hm-unsloth: ${{ steps.other-checks.outputs.hm-unsloth }}
-      hm-vortex: ${{ steps.other-checks.outputs.hm-vortex }}
-      hm-whisperx: ${{ steps.other-checks.outputs.hm-whisperx }}
-      hm-xgboost: ${{ steps.other-checks.outputs.hm-xgboost }}
-      hm-xxhash: ${{ steps.other-checks.outputs.hm-xxhash }}
-      hm-zipnn: ${{ steps.other-checks.outputs.hm-zipnn }}
-      iads-config-reader: ${{ steps.other-checks.outputs.iads-config-reader }}
-      iads-data-producer: ${{ steps.other-checks.outputs.iads-data-producer }}
-      iads-data-reader: ${{ steps.other-checks.outputs.iads-data-reader }}
-      ingest-flac-to-parquet: ${{ steps.other-checks.outputs.ingest-flac-to-parquet }}
-      k6: ${{ steps.other-checks.outputs.k6 }}
-      kafka-rust-proto-consumer: ${{ steps.other-checks.outputs.kafka-rust-proto-consumer }}
-      kafka-rust-proto-producer: ${{ steps.other-checks.outputs.kafka-rust-proto-producer }}
-      kafka-rust-udp-kafka-bridge: ${{ steps.other-checks.outputs.kafka-rust-udp-kafka-bridge }}
-      kafka-rust-zeromq-kafka-bridge: ${{ steps.other-checks.outputs.kafka-rust-zeromq-kafka-bridge }}
-      kafka-sticky-telemetry-stream-integration-test: ${{ steps.other-checks.outputs.kafka-sticky-telemetry-stream-integration-test }}
-      kafka-sticky-telemetry-stream-publisher: ${{ steps.other-checks.outputs.kafka-sticky-telemetry-stream-publisher }}
-      kafka-sticky-telemetry-stream-subscriber: ${{ steps.other-checks.outputs.kafka-sticky-telemetry-stream-subscriber }}
-      knowledge-distillation: ${{ steps.other-checks.outputs.knowledge-distillation }}
-      kubeflow-calculate: ${{ steps.other-checks.outputs.kubeflow-calculate }}
-      kubeflow-classify-mnist: ${{ steps.other-checks.outputs.kubeflow-classify-mnist }}
-      kv-caching: ${{ steps.other-checks.outputs.kv-caching }}
-      lakekeeper: ${{ steps.other-checks.outputs.lakekeeper }}
-      lance: ${{ steps.other-checks.outputs.lance }}
-      langgraph-chat-pdf: ${{ steps.other-checks.outputs.langgraph-chat-pdf }}
-      lean: ${{ steps.other-checks.outputs.lean }}
-      limesdr-transceiver: ${{ steps.other-checks.outputs.limesdr-transceiver }}
-      liquid-neural-network: ${{ steps.other-checks.outputs.liquid-neural-network }}
-      livekit-web: ${{ steps.other-checks.outputs.livekit-web }}
-      llama-factory: ${{ steps.other-checks.outputs.llama-factory }}
-      llama-index-chat-pdf: ${{ steps.other-checks.outputs.llama-index-chat-pdf }}
-      mamba2: ${{ steps.other-checks.outputs.mamba2 }}
-      metaflow-greet: ${{ steps.other-checks.outputs.metaflow-greet }}
-      mixture-of-experts: ${{ steps.other-checks.outputs.mixture-of-experts }}
-      mlflow-classify-mnist: ${{ steps.other-checks.outputs.mlflow-classify-mnist }}
-      mobile-android: ${{ steps.other-checks.outputs.mobile-android }}
-      mobile-ios: ${{ steps.other-checks.outputs.mobile-ios }}
-      mobile-react-native: ${{ steps.other-checks.outputs.mobile-react-native }}
-      model-context-protocol: ${{ steps.other-checks.outputs.model-context-protocol }}
-      modern-bert: ${{ steps.other-checks.outputs.modern-bert }}
-      movie-recommendation: ${{ steps.other-checks.outputs.movie-recommendation }}
-      mujoco-unreal: ${{ steps.other-checks.outputs.mujoco-unreal }}
-      multi-cloud-data-pipeline-flink: ${{ steps.other-checks.outputs.multi-cloud-data-pipeline-flink }}
-      multi-cloud-data-pipeline-foundationdb: ${{ steps.other-checks.outputs.multi-cloud-data-pipeline-foundationdb }}
-      multimedia-publisher: ${{ steps.other-checks.outputs.multimedia-publisher }}
-      national-instruments-hm-pyvisa: ${{ steps.other-checks.outputs.national-instruments-hm-pyvisa }}
-      national-instruments-hm-tdms: ${{ steps.other-checks.outputs.national-instruments-hm-tdms }}
-      national-instruments-veristand: ${{ steps.other-checks.outputs.national-instruments-veristand }}
-      national-instruments-veristand-zeromq-bridge: ${{ steps.other-checks.outputs.national-instruments-veristand-zeromq-bridge }}
-      nats-audio-stream-publisher: ${{ steps.other-checks.outputs.nats-audio-stream-publisher }}
-      nats-audio-stream-sinker: ${{ steps.other-checks.outputs.nats-audio-stream-sinker }}
-      nats-audio-stream-transcriber: ${{ steps.other-checks.outputs.nats-audio-stream-transcriber }}
-      nats-postgres-bridge: ${{ steps.other-checks.outputs.nats-postgres-bridge }}
-      nats-sticky-telemetry-stream-publisher: ${{ steps.other-checks.outputs.nats-sticky-telemetry-stream-publisher }}
-      nats-sticky-telemetry-stream-subscriber: ${{ steps.other-checks.outputs.nats-sticky-telemetry-stream-subscriber }}
-      nats-telemetry-stream-publisher: ${{ steps.other-checks.outputs.nats-telemetry-stream-publisher }}
-      nats-telemetry-stream-subscriber: ${{ steps.other-checks.outputs.nats-telemetry-stream-subscriber }}
-      neo-bert: ${{ steps.other-checks.outputs.neo-bert }}
-      neural-forecasting-forecast-air-passenger-number: ${{ steps.other-checks.outputs.neural-forecasting-forecast-air-passenger-number }}
-      neural-ordinary-differential-equation: ${{ steps.other-checks.outputs.neural-ordinary-differential-equation }}
-      nvidia-cosmos: ${{ steps.other-checks.outputs.nvidia-cosmos }}
-      nvidia-dali: ${{ steps.other-checks.outputs.nvidia-dali }}
-      nvidia-nemo: ${{ steps.other-checks.outputs.nvidia-nemo }}
-      open-clip: ${{ steps.other-checks.outputs.open-clip }}
-      openvla: ${{ steps.other-checks.outputs.openvla }}
-      pack-unpack-data: ${{ steps.other-checks.outputs.pack-unpack-data }}
-      paimon-postgres-to-paimon-flink: ${{ steps.other-checks.outputs.paimon-postgres-to-paimon-flink }}
-      pandas-analyze-transactions: ${{ steps.other-checks.outputs.pandas-analyze-transactions }}
-      pathway-aggregate-hourly-events: ${{ steps.other-checks.outputs.pathway-aggregate-hourly-events }}
-      pgbackrest: ${{ steps.other-checks.outputs.pgbackrest }}
-      plotly-heatmap: ${{ steps.other-checks.outputs.plotly-heatmap }}
-      polaris: ${{ steps.other-checks.outputs.polaris }}
-      polars-analyze-transactions-cpu: ${{ steps.other-checks.outputs.polars-analyze-transactions-cpu }}
-      polars-analyze-transactions-gpu: ${{ steps.other-checks.outputs.polars-analyze-transactions-gpu }}
-      post-training-quantization: ${{ steps.other-checks.outputs.post-training-quantization }}
-      production-aws-glue-spark-scripts: ${{ steps.other-checks.outputs.production-aws-glue-spark-scripts }}
-      prometheus: ${{ steps.other-checks.outputs.prometheus }}
-      proximal-policy-optimization-low-rank-adaptation: ${{ steps.other-checks.outputs.proximal-policy-optimization-low-rank-adaptation }}
-      pulsar-audio-stream-flink-compute: ${{ steps.other-checks.outputs.pulsar-audio-stream-flink-compute }}
-      pulsar-audio-stream-grpc-server: ${{ steps.other-checks.outputs.pulsar-audio-stream-grpc-server }}
-      pulsar-audio-stream-publisher: ${{ steps.other-checks.outputs.pulsar-audio-stream-publisher }}
-      pulsar-audio-stream-pulsar-livekit-bridge: ${{ steps.other-checks.outputs.pulsar-audio-stream-pulsar-livekit-bridge }}
-      pulsar-audio-stream-transcriber: ${{ steps.other-checks.outputs.pulsar-audio-stream-transcriber }}
-      pulsar-audio-stream-web: ${{ steps.other-checks.outputs.pulsar-audio-stream-web }}
-      pulsar-sticky-telemetry-stream-flink-compute: ${{ steps.other-checks.outputs.pulsar-sticky-telemetry-stream-flink-compute }}
-      pulsar-sticky-telemetry-stream-integration-test: ${{ steps.other-checks.outputs.pulsar-sticky-telemetry-stream-integration-test }}
-      pulsar-sticky-telemetry-stream-mqtt-publisher: ${{ steps.other-checks.outputs.pulsar-sticky-telemetry-stream-mqtt-publisher }}
-      pulsar-sticky-telemetry-stream-pulsar-publisher: ${{ steps.other-checks.outputs.pulsar-sticky-telemetry-stream-pulsar-publisher }}
-      pulsar-sticky-telemetry-stream-subscriber: ${{ steps.other-checks.outputs.pulsar-sticky-telemetry-stream-subscriber }}
-      pulsar-sticky-telemetry-stream-validate-function: ${{ steps.other-checks.outputs.pulsar-sticky-telemetry-stream-validate-function }}
-      pydantic-ai-chat-pdf: ${{ steps.other-checks.outputs.pydantic-ai-chat-pdf }}
-      pyvista-mount-saint-helens: ${{ steps.other-checks.outputs.pyvista-mount-saint-helens }}
-      q-learning: ${{ steps.other-checks.outputs.q-learning }}
-      quantum-computing: ${{ steps.other-checks.outputs.quantum-computing }}
-      qwen-vl: ${{ steps.other-checks.outputs.qwen-vl }}
-      qwen3: ${{ steps.other-checks.outputs.qwen3 }}
-      qwen3-asr: ${{ steps.other-checks.outputs.qwen3-asr }}
-      radio-streamer: ${{ steps.other-checks.outputs.radio-streamer }}
-      ray-calculate: ${{ steps.other-checks.outputs.ray-calculate }}
-      ray-daft-analysis: ${{ steps.other-checks.outputs.ray-daft-analysis }}
-      ray-process-flight-data: ${{ steps.other-checks.outputs.ray-process-flight-data }}
-      real-time-ai-agent: ${{ steps.other-checks.outputs.real-time-ai-agent }}
-      real-to-sim-to-real: ${{ steps.other-checks.outputs.real-to-sim-to-real }}
-      recording-lance: ${{ steps.other-checks.outputs.recording-lance }}
-      reinforce-leave-one-out-low-rank-adaptation: ${{ steps.other-checks.outputs.reinforce-leave-one-out-low-rank-adaptation }}
-      relate: ${{ steps.other-checks.outputs.relate }}
-      rnnoise-vad: ${{ steps.other-checks.outputs.rnnoise-vad }}
-      robot-operating-system: ${{ steps.other-checks.outputs.robot-operating-system }}
-      robot-simulators-genesis-world: ${{ steps.other-checks.outputs.robot-simulators-genesis-world }}
-      robot-simulators-mujoco: ${{ steps.other-checks.outputs.robot-simulators-mujoco }}
-      robot-simulators-newton: ${{ steps.other-checks.outputs.robot-simulators-newton }}
-      robot-simulators-report: ${{ steps.other-checks.outputs.robot-simulators-report }}
-      robot-simulators-rerun-server: ${{ steps.other-checks.outputs.robot-simulators-rerun-server }}
-      robot-use-agent-fast-rua: ${{ steps.other-checks.outputs.robot-use-agent-fast-rua }}
-      robot-use-agent-real-time-robot-use: ${{ steps.other-checks.outputs.robot-use-agent-real-time-robot-use }}
-      robot-use-agent-uni-robot-agent: ${{ steps.other-checks.outputs.robot-use-agent-uni-robot-agent }}
-      rocket-landing: ${{ steps.other-checks.outputs.rocket-landing }}
-      sampling-versus-gradient: ${{ steps.other-checks.outputs.sampling-versus-gradient }}
-      spark-analyze-coffee-customers: ${{ steps.other-checks.outputs.spark-analyze-coffee-customers }}
-      spark-find-retired-people-python: ${{ steps.other-checks.outputs.spark-find-retired-people-python }}
-      spark-find-retired-people-scala: ${{ steps.other-checks.outputs.spark-find-retired-people-scala }}
-      spark-find-taxi-top-routes: ${{ steps.other-checks.outputs.spark-find-taxi-top-routes }}
-      spark-find-taxi-top-routes-sql: ${{ steps.other-checks.outputs.spark-find-taxi-top-routes-sql }}
-      spark-ingest-from-s3-to-kafka: ${{ steps.other-checks.outputs.spark-ingest-from-s3-to-kafka }}
-      spark-recommend-movies: ${{ steps.other-checks.outputs.spark-recommend-movies }}
-      spark-spark-connect: ${{ steps.other-checks.outputs.spark-spark-connect }}
-      specforge: ${{ steps.other-checks.outputs.specforge }}
-      speculative-decoding: ${{ steps.other-checks.outputs.speculative-decoding }}
-      streaming-computer-use: ${{ steps.other-checks.outputs.streaming-computer-use }}
-      streaming-sortformer-diarizer: ${{ steps.other-checks.outputs.streaming-sortformer-diarizer }}
-      streamlit-live-line-chart: ${{ steps.other-checks.outputs.streamlit-live-line-chart }}
-      streamlit-map: ${{ steps.other-checks.outputs.streamlit-map }}
-      super-mario-bros: ${{ steps.other-checks.outputs.super-mario-bros }}
-      supervised-fine-tuning-low-rank-adaptation: ${{ steps.other-checks.outputs.supervised-fine-tuning-low-rank-adaptation }}
-      supervised-fine-tuning-quantized-low-rank-adaptation: ${{ steps.other-checks.outputs.supervised-fine-tuning-quantized-low-rank-adaptation }}
-      supervision-detect-objects: ${{ steps.other-checks.outputs.supervision-detect-objects }}
-      surrogate-model: ${{ steps.other-checks.outputs.surrogate-model }}
-      swim-consumer: ${{ steps.other-checks.outputs.swim-consumer }}
-      taichi-count-primes: ${{ steps.other-checks.outputs.taichi-count-primes }}
-      taichi-fluid-solver: ${{ steps.other-checks.outputs.taichi-fluid-solver }}
-      temporal-api-server: ${{ steps.other-checks.outputs.temporal-api-server }}
-      text-to-image: ${{ steps.other-checks.outputs.text-to-image }}
-      torchaudio-squim: ${{ steps.other-checks.outputs.torchaudio-squim }}
-      towel-folding: ${{ steps.other-checks.outputs.towel-folding }}
-      traefik: ${{ steps.other-checks.outputs.traefik }}
-      turso: ${{ steps.other-checks.outputs.turso }}
-      udp-receiver: ${{ steps.other-checks.outputs.udp-receiver }}
-      udp-sender: ${{ steps.other-checks.outputs.udp-sender }}
-      variational-autoencoder: ${{ steps.other-checks.outputs.variational-autoencoder }}
-      vision-based-driving: ${{ steps.other-checks.outputs.vision-based-driving }}
-      vision-language-action-infer: ${{ steps.other-checks.outputs.vision-language-action-infer }}
-      vision-language-action-train: ${{ steps.other-checks.outputs.vision-language-action-train }}
-      voice-dictation: ${{ steps.other-checks.outputs.voice-dictation }}
-      web-app: ${{ steps.other-checks.outputs.web-app }}
-      web-playwright: ${{ steps.other-checks.outputs.web-playwright }}
-      web-server: ${{ steps.other-checks.outputs.web-server }}
-      webrtc-vad: ${{ steps.other-checks.outputs.webrtc-vad }}
-      windows-calculator: ${{ steps.other-checks.outputs.windows-calculator }}
-      x-plane-rest-api: ${{ steps.other-checks.outputs.x-plane-rest-api }}
-      x-plane-udp: ${{ steps.other-checks.outputs.x-plane-udp }}
-      zeromq-iads-bridge: ${{ steps.other-checks.outputs.zeromq-iads-bridge }}
+      actor-critic-algorithm: ${{ steps.checks.outputs.actor-critic-algorithm }}
+      agentic-physical-ai-analytics: ${{ steps.checks.outputs.agentic-physical-ai-analytics }}
+      agentic-reinforcement-learning: ${{ steps.checks.outputs.agentic-reinforcement-learning }}
+      alpamayo-1: ${{ steps.checks.outputs.alpamayo-1 }}
+      alpine: ${{ steps.checks.outputs.alpine }}
+      amazon-sagemaker-pytorch-mnist: ${{ steps.checks.outputs.amazon-sagemaker-pytorch-mnist }}
+      amazon-sagemaker-triton-resnet-50-deploy: ${{ steps.checks.outputs.amazon-sagemaker-triton-resnet-50-deploy }}
+      amazon-sagemaker-triton-resnet-50-infer: ${{ steps.checks.outputs.amazon-sagemaker-triton-resnet-50-infer }}
+      amazon-sagemaker-triton-resnet-50-set-up: ${{ steps.checks.outputs.amazon-sagemaker-triton-resnet-50-set-up }}
+      anyup: ${{ steps.checks.outputs.anyup }}
+      api-go-config-loader: ${{ steps.checks.outputs.api-go-config-loader }}
+      api-go-decision-logger: ${{ steps.checks.outputs.api-go-decision-logger }}
+      api-go-graphql-server: ${{ steps.checks.outputs.api-go-graphql-server }}
+      api-go-grpc-server: ${{ steps.checks.outputs.api-go-grpc-server }}
+      api-node: ${{ steps.checks.outputs.api-node }}
+      api-python: ${{ steps.checks.outputs.api-python }}
+      api-rust: ${{ steps.checks.outputs.api-rust }}
+      api-rust-scripts: ${{ steps.checks.outputs.api-rust-scripts }}
+      argo-workflows-cycle-counter: ${{ steps.checks.outputs.argo-workflows-cycle-counter }}
+      argo-workflows-digit-classifier: ${{ steps.checks.outputs.argo-workflows-digit-classifier }}
+      argo-workflows-flight-inspector: ${{ steps.checks.outputs.argo-workflows-flight-inspector }}
+      arrow-flight-client: ${{ steps.checks.outputs.arrow-flight-client }}
+      arrow-flight-server: ${{ steps.checks.outputs.arrow-flight-server }}
+      automatic-mixed-precision: ${{ steps.checks.outputs.automatic-mixed-precision }}
+      bazel: ${{ steps.checks.outputs.bazel }}
+      bert: ${{ steps.checks.outputs.bert }}
+      bluesky: ${{ steps.checks.outputs.bluesky }}
+      byte-pair-encoding: ${{ steps.checks.outputs.byte-pair-encoding }}
+      call-matlab-function-in-python: ${{ steps.checks.outputs.call-matlab-function-in-python }}
+      camera-radar-fusion: ${{ steps.checks.outputs.camera-radar-fusion }}
+      camera-radar-lidar-fusion: ${{ steps.checks.outputs.camera-radar-lidar-fusion }}
+      cocoindex-embed-markdown-to-postgres: ${{ steps.checks.outputs.cocoindex-embed-markdown-to-postgres }}
+      convert-lerobot-to-lance: ${{ steps.checks.outputs.convert-lerobot-to-lance }}
+      convert-mcap-to-lance: ${{ steps.checks.outputs.convert-mcap-to-lance }}
+      convert-modern-bert-to-core-ml: ${{ steps.checks.outputs.convert-modern-bert-to-core-ml }}
+      convert-rrd-to-lance: ${{ steps.checks.outputs.convert-rrd-to-lance }}
+      convolutional-neural-network: ${{ steps.checks.outputs.convolutional-neural-network }}
+      core-ml-tools: ${{ steps.checks.outputs.core-ml-tools }}
+      cudf-analyze-transactions: ${{ steps.checks.outputs.cudf-analyze-transactions }}
+      daft-analyze-transactions: ${{ steps.checks.outputs.daft-analyze-transactions }}
+      dash-csv-visualizer: ${{ steps.checks.outputs.dash-csv-visualizer }}
+      dash-parquet-visualizer: ${{ steps.checks.outputs.dash-parquet-visualizer }}
+      dbt-hm-postgres: ${{ steps.checks.outputs.dbt-hm-postgres }}
+      decode-can-blf-data: ${{ steps.checks.outputs.decode-can-blf-data }}
+      decode-can-mf4-data: ${{ steps.checks.outputs.decode-can-mf4-data }}
+      decode-can-trc-data: ${{ steps.checks.outputs.decode-can-trc-data }}
+      defguard: ${{ steps.checks.outputs.defguard }}
+      delta-lake-read-delta-lake-by-amazon-athena: ${{ steps.checks.outputs.delta-lake-read-delta-lake-by-amazon-athena }}
+      delta-lake-read-delta-lake-by-trino: ${{ steps.checks.outputs.delta-lake-read-delta-lake-by-trino }}
+      delta-lake-write-to-delta-lake: ${{ steps.checks.outputs.delta-lake-write-to-delta-lake }}
+      dense-transformer: ${{ steps.checks.outputs.dense-transformer }}
+      dinov3: ${{ steps.checks.outputs.dinov3 }}
+      direct-preference-optimization-low-rank-adaptation: ${{ steps.checks.outputs.direct-preference-optimization-low-rank-adaptation }}
+      doris-arrow-flight-sql-client: ${{ steps.checks.outputs.doris-arrow-flight-sql-client }}
+      doris-storage-compute-decoupled-flink: ${{ steps.checks.outputs.doris-storage-compute-decoupled-flink }}
+      doris-storage-compute-decoupled-foundationdb: ${{ steps.checks.outputs.doris-storage-compute-decoupled-foundationdb }}
+      doris-storage-compute-decoupled-ranger: ${{ steps.checks.outputs.doris-storage-compute-decoupled-ranger }}
+      duckdb-query-amazon-s3: ${{ steps.checks.outputs.duckdb-query-amazon-s3 }}
+      duckdb-query-duckdb: ${{ steps.checks.outputs.duckdb-query-duckdb }}
+      duckdb-query-lance: ${{ steps.checks.outputs.duckdb-query-lance }}
+      duckdb-query-parquet: ${{ steps.checks.outputs.duckdb-query-parquet }}
+      duckdb-query-protobuf: ${{ steps.checks.outputs.duckdb-query-protobuf }}
+      dust-dds-publisher: ${{ steps.checks.outputs.dust-dds-publisher }}
+      dust-dds-subscriber: ${{ steps.checks.outputs.dust-dds-subscriber }}
+      embassy-stm32: ${{ steps.checks.outputs.embassy-stm32 }}
+      ethereum: ${{ steps.checks.outputs.ethereum }}
+      export-yolo-to-onnx: ${{ steps.checks.outputs.export-yolo-to-onnx }}
+      feature-store: ${{ steps.checks.outputs.feature-store }}
+      ffi-rust-calculator: ${{ steps.checks.outputs.ffi-rust-calculator }}
+      fine-tune-whisper: ${{ steps.checks.outputs.fine-tune-whisper }}
+      flightradar24: ${{ steps.checks.outputs.flightradar24 }}
+      flink-postgres-to-paimon: ${{ steps.checks.outputs.flink-postgres-to-paimon }}
+      flink-stream-ai-inference: ${{ steps.checks.outputs.flink-stream-ai-inference }}
+      flow-matching: ${{ steps.checks.outputs.flow-matching }}
+      format-can-data: ${{ steps.checks.outputs.format-can-data }}
+      gaussian-splatting: ${{ steps.checks.outputs.gaussian-splatting }}
+      gemma: ${{ steps.checks.outputs.gemma }}
+      genetic-algorithm: ${{ steps.checks.outputs.genetic-algorithm }}
+      github-scripts: ${{ steps.checks.outputs.github-scripts }}
+      gnu-radio-receiver: ${{ steps.checks.outputs.gnu-radio-receiver }}
+      gradio-classify-image: ${{ steps.checks.outputs.gradio-classify-image }}
+      grafana-hm-dashboard: ${{ steps.checks.outputs.grafana-hm-dashboard }}
+      grafana-panel-plugin: ${{ steps.checks.outputs.grafana-panel-plugin }}
+      graph-neural-network: ${{ steps.checks.outputs.graph-neural-network }}
+      group-relative-policy-optimization-low-rank-adaptation: ${{ steps.checks.outputs.group-relative-policy-optimization-low-rank-adaptation }}
+      hdf5: ${{ steps.checks.outputs.hdf5 }}
+      heuristic-learning: ${{ steps.checks.outputs.heuristic-learning }}
+      hm-aerosandbox: ${{ steps.checks.outputs.hm-aerosandbox }}
+      hm-airflow: ${{ steps.checks.outputs.hm-airflow }}
+      hm-autogluon: ${{ steps.checks.outputs.hm-autogluon }}
+      hm-aws-parallelcluster: ${{ steps.checks.outputs.hm-aws-parallelcluster }}
+      hm-axolotl: ${{ steps.checks.outputs.hm-axolotl }}
+      hm-catboost: ${{ steps.checks.outputs.hm-catboost }}
+      hm-confluent-schema-registry: ${{ steps.checks.outputs.hm-confluent-schema-registry }}
+      hm-crawl4ai: ${{ steps.checks.outputs.hm-crawl4ai }}
+      hm-cuml: ${{ steps.checks.outputs.hm-cuml }}
+      hm-cupy: ${{ steps.checks.outputs.hm-cupy }}
+      hm-dbos: ${{ steps.checks.outputs.hm-dbos }}
+      hm-deepeval: ${{ steps.checks.outputs.hm-deepeval }}
+      hm-deepspeed: ${{ steps.checks.outputs.hm-deepspeed }}
+      hm-docling: ${{ steps.checks.outputs.hm-docling }}
+      hm-faster-whisper: ${{ steps.checks.outputs.hm-faster-whisper }}
+      hm-firecrawl: ${{ steps.checks.outputs.hm-firecrawl }}
+      hm-flax: ${{ steps.checks.outputs.hm-flax }}
+      hm-genesis: ${{ steps.checks.outputs.hm-genesis }}
+      hm-geopandas: ${{ steps.checks.outputs.hm-geopandas }}
+      hm-gepa: ${{ steps.checks.outputs.hm-gepa }}
+      hm-gliner: ${{ steps.checks.outputs.hm-gliner }}
+      hm-hydra-zen: ${{ steps.checks.outputs.hm-hydra-zen }}
+      hm-imagebind: ${{ steps.checks.outputs.hm-imagebind }}
+      hm-inspect-ai: ${{ steps.checks.outputs.hm-inspect-ai }}
+      hm-jax: ${{ steps.checks.outputs.hm-jax }}
+      hm-jiwer: ${{ steps.checks.outputs.hm-jiwer }}
+      hm-kafka-iot-kafka-connect: ${{ steps.checks.outputs.hm-kafka-iot-kafka-connect }}
+      hm-kafka-logging-kafka-connect: ${{ steps.checks.outputs.hm-kafka-logging-kafka-connect }}
+      hm-kafka-opa-kafka-connect: ${{ steps.checks.outputs.hm-kafka-opa-kafka-connect }}
+      hm-lancedb: ${{ steps.checks.outputs.hm-lancedb }}
+      hm-librosa: ${{ steps.checks.outputs.hm-librosa }}
+      hm-lightgbm: ${{ steps.checks.outputs.hm-lightgbm }}
+      hm-locust: ${{ steps.checks.outputs.hm-locust }}
+      hm-marimo: ${{ steps.checks.outputs.hm-marimo }}
+      hm-mineru: ${{ steps.checks.outputs.hm-mineru }}
+      hm-mlx-lm: ${{ steps.checks.outputs.hm-mlx-lm }}
+      hm-model2vec: ${{ steps.checks.outputs.hm-model2vec }}
+      hm-narwhals: ${{ steps.checks.outputs.hm-narwhals }}
+      hm-networkx: ${{ steps.checks.outputs.hm-networkx }}
+      hm-numba: ${{ steps.checks.outputs.hm-numba }}
+      hm-nvidia-physicsnemo: ${{ steps.checks.outputs.hm-nvidia-physicsnemo }}
+      hm-olmocr: ${{ steps.checks.outputs.hm-olmocr }}
+      hm-opal-client: ${{ steps.checks.outputs.hm-opal-client }}
+      hm-open3d: ${{ steps.checks.outputs.hm-open3d }}
+      hm-openaerostruct: ${{ steps.checks.outputs.hm-openaerostruct }}
+      hm-openpi: ${{ steps.checks.outputs.hm-openpi }}
+      hm-optimum: ${{ steps.checks.outputs.hm-optimum }}
+      hm-optuna: ${{ steps.checks.outputs.hm-optuna }}
+      hm-prefect-calculate: ${{ steps.checks.outputs.hm-prefect-calculate }}
+      hm-prefect-daft-analysis: ${{ steps.checks.outputs.hm-prefect-daft-analysis }}
+      hm-prefect-greet: ${{ steps.checks.outputs.hm-prefect-greet }}
+      hm-prefect-ingest-parquet-to-iceberg: ${{ steps.checks.outputs.hm-prefect-ingest-parquet-to-iceberg }}
+      hm-promptfoo: ${{ steps.checks.outputs.hm-promptfoo }}
+      hm-protobuf: ${{ steps.checks.outputs.hm-protobuf }}
+      hm-prowler: ${{ steps.checks.outputs.hm-prowler }}
+      hm-pulumi: ${{ steps.checks.outputs.hm-pulumi }}
+      hm-pygwalker: ${{ steps.checks.outputs.hm-pygwalker }}
+      hm-ray: ${{ steps.checks.outputs.hm-ray }}
+      hm-scikit-learn: ${{ steps.checks.outputs.hm-scikit-learn }}
+      hm-serial: ${{ steps.checks.outputs.hm-serial }}
+      hm-sglang: ${{ steps.checks.outputs.hm-sglang }}
+      hm-silero-vad: ${{ steps.checks.outputs.hm-silero-vad }}
+      hm-skypilot: ${{ steps.checks.outputs.hm-skypilot }}
+      hm-sunpy: ${{ steps.checks.outputs.hm-sunpy }}
+      hm-swift: ${{ steps.checks.outputs.hm-swift }}
+      hm-text-processing-rs: ${{ steps.checks.outputs.hm-text-processing-rs }}
+      hm-tinker: ${{ steps.checks.outputs.hm-tinker }}
+      hm-transformers: ${{ steps.checks.outputs.hm-transformers }}
+      hm-triton: ${{ steps.checks.outputs.hm-triton }}
+      hm-unsloth: ${{ steps.checks.outputs.hm-unsloth }}
+      hm-vortex: ${{ steps.checks.outputs.hm-vortex }}
+      hm-whisperx: ${{ steps.checks.outputs.hm-whisperx }}
+      hm-xgboost: ${{ steps.checks.outputs.hm-xgboost }}
+      hm-xxhash: ${{ steps.checks.outputs.hm-xxhash }}
+      hm-zipnn: ${{ steps.checks.outputs.hm-zipnn }}
+      iads-config-reader: ${{ steps.checks.outputs.iads-config-reader }}
+      iads-data-producer: ${{ steps.checks.outputs.iads-data-producer }}
+      iads-data-reader: ${{ steps.checks.outputs.iads-data-reader }}
+      ingest-flac-to-parquet: ${{ steps.checks.outputs.ingest-flac-to-parquet }}
+      k6: ${{ steps.checks.outputs.k6 }}
+      kafka-rust-proto-consumer: ${{ steps.checks.outputs.kafka-rust-proto-consumer }}
+      kafka-rust-proto-producer: ${{ steps.checks.outputs.kafka-rust-proto-producer }}
+      kafka-rust-udp-kafka-bridge: ${{ steps.checks.outputs.kafka-rust-udp-kafka-bridge }}
+      kafka-rust-zeromq-kafka-bridge: ${{ steps.checks.outputs.kafka-rust-zeromq-kafka-bridge }}
+      kafka-sticky-telemetry-stream-integration-test: ${{ steps.checks.outputs.kafka-sticky-telemetry-stream-integration-test }}
+      kafka-sticky-telemetry-stream-publisher: ${{ steps.checks.outputs.kafka-sticky-telemetry-stream-publisher }}
+      kafka-sticky-telemetry-stream-subscriber: ${{ steps.checks.outputs.kafka-sticky-telemetry-stream-subscriber }}
+      knowledge-distillation: ${{ steps.checks.outputs.knowledge-distillation }}
+      kubeflow-calculate: ${{ steps.checks.outputs.kubeflow-calculate }}
+      kubeflow-classify-mnist: ${{ steps.checks.outputs.kubeflow-classify-mnist }}
+      kv-caching: ${{ steps.checks.outputs.kv-caching }}
+      lakekeeper: ${{ steps.checks.outputs.lakekeeper }}
+      lance: ${{ steps.checks.outputs.lance }}
+      langgraph-chat-pdf: ${{ steps.checks.outputs.langgraph-chat-pdf }}
+      lean: ${{ steps.checks.outputs.lean }}
+      limesdr-transceiver: ${{ steps.checks.outputs.limesdr-transceiver }}
+      liquid-neural-network: ${{ steps.checks.outputs.liquid-neural-network }}
+      livekit-web: ${{ steps.checks.outputs.livekit-web }}
+      llama-factory: ${{ steps.checks.outputs.llama-factory }}
+      llama-index-chat-pdf: ${{ steps.checks.outputs.llama-index-chat-pdf }}
+      mamba2: ${{ steps.checks.outputs.mamba2 }}
+      metaflow-greet: ${{ steps.checks.outputs.metaflow-greet }}
+      mixture-of-experts: ${{ steps.checks.outputs.mixture-of-experts }}
+      mlflow-classify-mnist: ${{ steps.checks.outputs.mlflow-classify-mnist }}
+      mobile-android: ${{ steps.checks.outputs.mobile-android }}
+      mobile-ios: ${{ steps.checks.outputs.mobile-ios }}
+      mobile-react-native: ${{ steps.checks.outputs.mobile-react-native }}
+      model-context-protocol: ${{ steps.checks.outputs.model-context-protocol }}
+      modern-bert: ${{ steps.checks.outputs.modern-bert }}
+      movie-recommendation: ${{ steps.checks.outputs.movie-recommendation }}
+      mujoco-unreal: ${{ steps.checks.outputs.mujoco-unreal }}
+      multi-cloud-data-pipeline-flink: ${{ steps.checks.outputs.multi-cloud-data-pipeline-flink }}
+      multi-cloud-data-pipeline-foundationdb: ${{ steps.checks.outputs.multi-cloud-data-pipeline-foundationdb }}
+      multimedia-publisher: ${{ steps.checks.outputs.multimedia-publisher }}
+      national-instruments-hm-pyvisa: ${{ steps.checks.outputs.national-instruments-hm-pyvisa }}
+      national-instruments-hm-tdms: ${{ steps.checks.outputs.national-instruments-hm-tdms }}
+      national-instruments-veristand: ${{ steps.checks.outputs.national-instruments-veristand }}
+      national-instruments-veristand-zeromq-bridge: ${{ steps.checks.outputs.national-instruments-veristand-zeromq-bridge }}
+      nats-audio-stream-publisher: ${{ steps.checks.outputs.nats-audio-stream-publisher }}
+      nats-audio-stream-sinker: ${{ steps.checks.outputs.nats-audio-stream-sinker }}
+      nats-audio-stream-transcriber: ${{ steps.checks.outputs.nats-audio-stream-transcriber }}
+      nats-postgres-bridge: ${{ steps.checks.outputs.nats-postgres-bridge }}
+      nats-sticky-telemetry-stream-publisher: ${{ steps.checks.outputs.nats-sticky-telemetry-stream-publisher }}
+      nats-sticky-telemetry-stream-subscriber: ${{ steps.checks.outputs.nats-sticky-telemetry-stream-subscriber }}
+      nats-telemetry-stream-publisher: ${{ steps.checks.outputs.nats-telemetry-stream-publisher }}
+      nats-telemetry-stream-subscriber: ${{ steps.checks.outputs.nats-telemetry-stream-subscriber }}
+      neo-bert: ${{ steps.checks.outputs.neo-bert }}
+      neural-forecasting-forecast-air-passenger-number: ${{ steps.checks.outputs.neural-forecasting-forecast-air-passenger-number }}
+      neural-ordinary-differential-equation: ${{ steps.checks.outputs.neural-ordinary-differential-equation }}
+      nvidia-cosmos: ${{ steps.checks.outputs.nvidia-cosmos }}
+      nvidia-dali: ${{ steps.checks.outputs.nvidia-dali }}
+      nvidia-nemo: ${{ steps.checks.outputs.nvidia-nemo }}
+      open-clip: ${{ steps.checks.outputs.open-clip }}
+      openvla: ${{ steps.checks.outputs.openvla }}
+      pack-unpack-data: ${{ steps.checks.outputs.pack-unpack-data }}
+      paimon-postgres-to-paimon-flink: ${{ steps.checks.outputs.paimon-postgres-to-paimon-flink }}
+      pandas-analyze-transactions: ${{ steps.checks.outputs.pandas-analyze-transactions }}
+      pathway-aggregate-hourly-events: ${{ steps.checks.outputs.pathway-aggregate-hourly-events }}
+      pgbackrest: ${{ steps.checks.outputs.pgbackrest }}
+      plotly-heatmap: ${{ steps.checks.outputs.plotly-heatmap }}
+      polaris: ${{ steps.checks.outputs.polaris }}
+      polars-analyze-transactions-cpu: ${{ steps.checks.outputs.polars-analyze-transactions-cpu }}
+      polars-analyze-transactions-gpu: ${{ steps.checks.outputs.polars-analyze-transactions-gpu }}
+      post-training-quantization: ${{ steps.checks.outputs.post-training-quantization }}
+      production-aws-glue-spark-scripts: ${{ steps.checks.outputs.production-aws-glue-spark-scripts }}
+      prometheus: ${{ steps.checks.outputs.prometheus }}
+      proximal-policy-optimization-low-rank-adaptation: ${{ steps.checks.outputs.proximal-policy-optimization-low-rank-adaptation }}
+      pulsar-audio-stream-flink-compute: ${{ steps.checks.outputs.pulsar-audio-stream-flink-compute }}
+      pulsar-audio-stream-grpc-server: ${{ steps.checks.outputs.pulsar-audio-stream-grpc-server }}
+      pulsar-audio-stream-publisher: ${{ steps.checks.outputs.pulsar-audio-stream-publisher }}
+      pulsar-audio-stream-pulsar-livekit-bridge: ${{ steps.checks.outputs.pulsar-audio-stream-pulsar-livekit-bridge }}
+      pulsar-audio-stream-transcriber: ${{ steps.checks.outputs.pulsar-audio-stream-transcriber }}
+      pulsar-audio-stream-web: ${{ steps.checks.outputs.pulsar-audio-stream-web }}
+      pulsar-sticky-telemetry-stream-flink-compute: ${{ steps.checks.outputs.pulsar-sticky-telemetry-stream-flink-compute }}
+      pulsar-sticky-telemetry-stream-integration-test: ${{ steps.checks.outputs.pulsar-sticky-telemetry-stream-integration-test }}
+      pulsar-sticky-telemetry-stream-mqtt-publisher: ${{ steps.checks.outputs.pulsar-sticky-telemetry-stream-mqtt-publisher }}
+      pulsar-sticky-telemetry-stream-pulsar-publisher: ${{ steps.checks.outputs.pulsar-sticky-telemetry-stream-pulsar-publisher }}
+      pulsar-sticky-telemetry-stream-subscriber: ${{ steps.checks.outputs.pulsar-sticky-telemetry-stream-subscriber }}
+      pulsar-sticky-telemetry-stream-validate-function: ${{ steps.checks.outputs.pulsar-sticky-telemetry-stream-validate-function }}
+      pydantic-ai-chat-pdf: ${{ steps.checks.outputs.pydantic-ai-chat-pdf }}
+      pyvista-mount-saint-helens: ${{ steps.checks.outputs.pyvista-mount-saint-helens }}
+      q-learning: ${{ steps.checks.outputs.q-learning }}
+      quantum-computing: ${{ steps.checks.outputs.quantum-computing }}
+      qwen-vl: ${{ steps.checks.outputs.qwen-vl }}
+      qwen3: ${{ steps.checks.outputs.qwen3 }}
+      qwen3-asr: ${{ steps.checks.outputs.qwen3-asr }}
+      radio-streamer: ${{ steps.checks.outputs.radio-streamer }}
+      ray-calculate: ${{ steps.checks.outputs.ray-calculate }}
+      ray-daft-analysis: ${{ steps.checks.outputs.ray-daft-analysis }}
+      ray-process-flight-data: ${{ steps.checks.outputs.ray-process-flight-data }}
+      real-time-ai-agent: ${{ steps.checks.outputs.real-time-ai-agent }}
+      real-to-sim-to-real: ${{ steps.checks.outputs.real-to-sim-to-real }}
+      recording-lance: ${{ steps.checks.outputs.recording-lance }}
+      reinforce-leave-one-out-low-rank-adaptation: ${{ steps.checks.outputs.reinforce-leave-one-out-low-rank-adaptation }}
+      relate: ${{ steps.checks.outputs.relate }}
+      rnnoise-vad: ${{ steps.checks.outputs.rnnoise-vad }}
+      robot-operating-system: ${{ steps.checks.outputs.robot-operating-system }}
+      robot-simulators-genesis-world: ${{ steps.checks.outputs.robot-simulators-genesis-world }}
+      robot-simulators-mujoco: ${{ steps.checks.outputs.robot-simulators-mujoco }}
+      robot-simulators-newton: ${{ steps.checks.outputs.robot-simulators-newton }}
+      robot-simulators-report: ${{ steps.checks.outputs.robot-simulators-report }}
+      robot-simulators-rerun-server: ${{ steps.checks.outputs.robot-simulators-rerun-server }}
+      robot-use-agent-fast-rua: ${{ steps.checks.outputs.robot-use-agent-fast-rua }}
+      robot-use-agent-real-time-robot-use: ${{ steps.checks.outputs.robot-use-agent-real-time-robot-use }}
+      robot-use-agent-uni-robot-agent: ${{ steps.checks.outputs.robot-use-agent-uni-robot-agent }}
+      rocket-landing: ${{ steps.checks.outputs.rocket-landing }}
+      sampling-versus-gradient: ${{ steps.checks.outputs.sampling-versus-gradient }}
+      spark-analyze-coffee-customers: ${{ steps.checks.outputs.spark-analyze-coffee-customers }}
+      spark-find-retired-people-python: ${{ steps.checks.outputs.spark-find-retired-people-python }}
+      spark-find-retired-people-scala: ${{ steps.checks.outputs.spark-find-retired-people-scala }}
+      spark-find-taxi-top-routes: ${{ steps.checks.outputs.spark-find-taxi-top-routes }}
+      spark-find-taxi-top-routes-sql: ${{ steps.checks.outputs.spark-find-taxi-top-routes-sql }}
+      spark-ingest-from-s3-to-kafka: ${{ steps.checks.outputs.spark-ingest-from-s3-to-kafka }}
+      spark-recommend-movies: ${{ steps.checks.outputs.spark-recommend-movies }}
+      spark-spark-connect: ${{ steps.checks.outputs.spark-spark-connect }}
+      specforge: ${{ steps.checks.outputs.specforge }}
+      speculative-decoding: ${{ steps.checks.outputs.speculative-decoding }}
+      streaming-computer-use: ${{ steps.checks.outputs.streaming-computer-use }}
+      streaming-sortformer-diarizer: ${{ steps.checks.outputs.streaming-sortformer-diarizer }}
+      streamlit-live-line-chart: ${{ steps.checks.outputs.streamlit-live-line-chart }}
+      streamlit-map: ${{ steps.checks.outputs.streamlit-map }}
+      super-mario-bros: ${{ steps.checks.outputs.super-mario-bros }}
+      supervised-fine-tuning-low-rank-adaptation: ${{ steps.checks.outputs.supervised-fine-tuning-low-rank-adaptation }}
+      supervised-fine-tuning-quantized-low-rank-adaptation: ${{ steps.checks.outputs.supervised-fine-tuning-quantized-low-rank-adaptation }}
+      supervision-detect-objects: ${{ steps.checks.outputs.supervision-detect-objects }}
+      surrogate-model: ${{ steps.checks.outputs.surrogate-model }}
+      swim-consumer: ${{ steps.checks.outputs.swim-consumer }}
+      taichi-count-primes: ${{ steps.checks.outputs.taichi-count-primes }}
+      taichi-fluid-solver: ${{ steps.checks.outputs.taichi-fluid-solver }}
+      temporal-api-server: ${{ steps.checks.outputs.temporal-api-server }}
+      text-to-image: ${{ steps.checks.outputs.text-to-image }}
+      torchaudio-squim: ${{ steps.checks.outputs.torchaudio-squim }}
+      towel-folding: ${{ steps.checks.outputs.towel-folding }}
+      traefik: ${{ steps.checks.outputs.traefik }}
+      turso: ${{ steps.checks.outputs.turso }}
+      udp-receiver: ${{ steps.checks.outputs.udp-receiver }}
+      udp-sender: ${{ steps.checks.outputs.udp-sender }}
+      variational-autoencoder: ${{ steps.checks.outputs.variational-autoencoder }}
+      vision-based-driving: ${{ steps.checks.outputs.vision-based-driving }}
+      vision-language-action-infer: ${{ steps.checks.outputs.vision-language-action-infer }}
+      vision-language-action-train: ${{ steps.checks.outputs.vision-language-action-train }}
+      voice-dictation: ${{ steps.checks.outputs.voice-dictation }}
+      web-app: ${{ steps.checks.outputs.web-app }}
+      web-playwright: ${{ steps.checks.outputs.web-playwright }}
+      web-server: ${{ steps.checks.outputs.web-server }}
+      webrtc-vad: ${{ steps.checks.outputs.webrtc-vad }}
+      windows-calculator: ${{ steps.checks.outputs.windows-calculator }}
+      x-plane-rest-api: ${{ steps.checks.outputs.x-plane-rest-api }}
+      x-plane-udp: ${{ steps.checks.outputs.x-plane-udp }}
+      zeromq-iads-bridge: ${{ steps.checks.outputs.zeromq-iads-bridge }}
 
   lint:
     name: Lint
     uses: ./.github/workflows/.lint.yaml
     needs: detect-changes
     with:
-      # Workflows
-      workflow: ${{ needs.detect-changes.outputs.workflow-lint == 'true' }}
       # Languages
       ansible: ${{ needs.detect-changes.outputs.ansible == 'true' }}
       c-cpp: ${{ needs.detect-changes.outputs.c-cpp == 'true' }}
@@ -1546,8 +1490,6 @@ jobs:
     uses: ./.github/workflows/.static-type-check.yaml
     needs: detect-changes
     with:
-      # Workflows
-      workflow: ${{ needs.detect-changes.outputs.workflow-static-type-check == 'true' }}
       # Languages
       python: ${{ needs.detect-changes.outputs.python == 'true' }}
       # OpenTofu
@@ -1782,8 +1724,6 @@ jobs:
       CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
     needs: detect-changes
     with:
-      # Workflows
-      workflow: ${{ needs.detect-changes.outputs.workflow-test-mobile == 'true' }}
       # Applications
       mobile-android: ${{ needs.detect-changes.outputs.mobile-android == 'true' }}
       mobile-ios: ${{ needs.detect-changes.outputs.mobile-ios == 'true' }}
@@ -1797,8 +1737,6 @@ jobs:
       CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
     needs: detect-changes
     with:
-      # Workflows
-      workflow: ${{ needs.detect-changes.outputs.workflow-test-web == 'true' }}
       # Applications
       web-app: ${{ needs.detect-changes.outputs.web-app == 'true' }}
       web-playwright: ${{ needs.detect-changes.outputs.web-playwright == 'true' }}
@@ -1812,8 +1750,6 @@ jobs:
       STRYKER_DASHBOARD_API_KEY: ${{ secrets.STRYKER_DASHBOARD_API_KEY }}
     needs: detect-changes
     with:
-      # Workflows
-      workflow: ${{ needs.detect-changes.outputs.workflow-test-api == 'true' }}
       # Applications
       api-go-config-loader: ${{ needs.detect-changes.outputs.api-go-config-loader == 'true' }}
       api-go-decision-logger: ${{ needs.detect-changes.outputs.api-go-decision-logger == 'true' }}
@@ -1836,8 +1772,6 @@ jobs:
       CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
     needs: detect-changes
     with:
-      # Workflows
-      workflow: ${{ needs.detect-changes.outputs.workflow-test-data-orchestration == 'true' }}
       # Applications
       argo-workflows-cycle-counter: ${{ needs.detect-changes.outputs.argo-workflows-cycle-counter == 'true' }}
       argo-workflows-digit-classifier: ${{ needs.detect-changes.outputs.argo-workflows-digit-classifier == 'true' }}
@@ -1857,8 +1791,6 @@ jobs:
       CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
     needs: detect-changes
     with:
-      # Workflows
-      workflow: ${{ needs.detect-changes.outputs.workflow-test-data-processing == 'true' }}
       # Applications
       cocoindex-embed-markdown-to-postgres: ${{ needs.detect-changes.outputs.cocoindex-embed-markdown-to-postgres == 'true' }}
       convert-lerobot-to-lance: ${{ needs.detect-changes.outputs.convert-lerobot-to-lance == 'true' }}
@@ -1917,8 +1849,6 @@ jobs:
       CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
     needs: detect-changes
     with:
-      # Workflows
-      workflow: ${{ needs.detect-changes.outputs.workflow-test-data-transformation == 'true' }}
       # Applications
       dbt-hm-postgres: ${{ needs.detect-changes.outputs.dbt-hm-postgres == 'true' }}
 
@@ -1929,8 +1859,6 @@ jobs:
       CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
     needs: detect-changes
     with:
-      # Workflows
-      workflow: ${{ needs.detect-changes.outputs.workflow-test-data-storage == 'true' }}
       # Applications
       delta-lake-read-delta-lake-by-amazon-athena: ${{ needs.detect-changes.outputs.delta-lake-read-delta-lake-by-amazon-athena == 'true' }}
       delta-lake-read-delta-lake-by-trino: ${{ needs.detect-changes.outputs.delta-lake-read-delta-lake-by-trino == 'true' }}
@@ -1966,8 +1894,6 @@ jobs:
       CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
     needs: detect-changes
     with:
-      # Workflows
-      workflow: ${{ needs.detect-changes.outputs.workflow-test-data-analytics == 'true' }}
       # Applications
       cudf-analyze-transactions: ${{ needs.detect-changes.outputs.cudf-analyze-transactions == 'true' }}
       daft-analyze-transactions: ${{ needs.detect-changes.outputs.daft-analyze-transactions == 'true' }}
@@ -1988,8 +1914,6 @@ jobs:
       CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
     needs: detect-changes
     with:
-      # Workflows
-      workflow: ${{ needs.detect-changes.outputs.workflow-test-data-visualization == 'true' }}
       # Applications
       dash-csv-visualizer: ${{ needs.detect-changes.outputs.dash-csv-visualizer == 'true' }}
       dash-parquet-visualizer: ${{ needs.detect-changes.outputs.dash-parquet-visualizer == 'true' }}
@@ -2011,8 +1935,6 @@ jobs:
       CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
     needs: detect-changes
     with:
-      # Workflows
-      workflow: ${{ needs.detect-changes.outputs.workflow-test-computing == 'true' }}
       # Applications
       call-matlab-function-in-python: ${{ needs.detect-changes.outputs.call-matlab-function-in-python == 'true' }}
       hm-jax: ${{ needs.detect-changes.outputs.hm-jax == 'true' }}
@@ -2031,8 +1953,6 @@ jobs:
       CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
     needs: detect-changes
     with:
-      # Workflows
-      workflow: ${{ needs.detect-changes.outputs.workflow-test-ai-infrastructure == 'true' }}
       # Applications
       amazon-sagemaker-pytorch-mnist: ${{ needs.detect-changes.outputs.amazon-sagemaker-pytorch-mnist == 'true' }}
       amazon-sagemaker-triton-resnet-50-deploy: ${{ needs.detect-changes.outputs.amazon-sagemaker-triton-resnet-50-deploy == 'true' }}
@@ -2059,8 +1979,6 @@ jobs:
       CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
     needs: detect-changes
     with:
-      # Workflows
-      workflow: ${{ needs.detect-changes.outputs.workflow-test-agent == 'true' }}
       # Applications
       agentic-physical-ai-analytics: ${{ needs.detect-changes.outputs.agentic-physical-ai-analytics == 'true' }}
       agentic-reinforcement-learning: ${{ needs.detect-changes.outputs.agentic-reinforcement-learning == 'true' }}
@@ -2084,8 +2002,6 @@ jobs:
       CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
     needs: detect-changes
     with:
-      # Workflows
-      workflow: ${{ needs.detect-changes.outputs.workflow-test-large-language-model == 'true' }}
       # Applications
       automatic-mixed-precision: ${{ needs.detect-changes.outputs.automatic-mixed-precision == 'true' }}
       byte-pair-encoding: ${{ needs.detect-changes.outputs.byte-pair-encoding == 'true' }}
@@ -2127,8 +2043,6 @@ jobs:
       WANDB_API_KEY: ${{ secrets.WANDB_API_KEY }}
     needs: detect-changes
     with:
-      # Workflows
-      workflow: ${{ needs.detect-changes.outputs.workflow-test-machine-learning == 'true' }}
       # Applications
       actor-critic-algorithm: ${{ needs.detect-changes.outputs.actor-critic-algorithm == 'true' }}
       bert: ${{ needs.detect-changes.outputs.bert == 'true' }}
@@ -2172,8 +2086,6 @@ jobs:
       CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
     needs: detect-changes
     with:
-      # Workflows
-      workflow: ${{ needs.detect-changes.outputs.workflow-test-voice-ai == 'true' }}
       # Applications
       fine-tune-whisper: ${{ needs.detect-changes.outputs.fine-tune-whisper == 'true' }}
       hm-faster-whisper: ${{ needs.detect-changes.outputs.hm-faster-whisper == 'true' }}
@@ -2197,8 +2109,6 @@ jobs:
       CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
     needs: detect-changes
     with:
-      # Workflows
-      workflow: ${{ needs.detect-changes.outputs.workflow-test-computer-vision == 'true' }}
       # Applications
       anyup: ${{ needs.detect-changes.outputs.anyup == 'true' }}
       dinov3: ${{ needs.detect-changes.outputs.dinov3 == 'true' }}
@@ -2215,8 +2125,6 @@ jobs:
       CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
     needs: detect-changes
     with:
-      # Workflows
-      workflow: ${{ needs.detect-changes.outputs.workflow-test-data-transport == 'true' }}
       # Applications
       arrow-flight-client: ${{ needs.detect-changes.outputs.arrow-flight-client == 'true' }}
       arrow-flight-server: ${{ needs.detect-changes.outputs.arrow-flight-server == 'true' }}
@@ -2231,8 +2139,6 @@ jobs:
       CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
     needs: detect-changes
     with:
-      # Workflows
-      workflow: ${{ needs.detect-changes.outputs.workflow-test-network == 'true' }}
       # Applications
       gnu-radio-receiver: ${{ needs.detect-changes.outputs.gnu-radio-receiver == 'true' }}
       limesdr-transceiver: ${{ needs.detect-changes.outputs.limesdr-transceiver == 'true' }}
@@ -2247,11 +2153,10 @@ jobs:
       CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
     needs: detect-changes
     with:
-      # Workflows
-      workflow: ${{ needs.detect-changes.outputs.workflow-test-other == 'true' }}
       # Applications
       bazel: ${{ needs.detect-changes.outputs.bazel == 'true' }}
       ethereum: ${{ needs.detect-changes.outputs.ethereum == 'true' }}
+      github-scripts: ${{ needs.detect-changes.outputs.github-scripts == 'true' }}
       hm-prowler: ${{ needs.detect-changes.outputs.hm-prowler == 'true' }}
       hm-xxhash: ${{ needs.detect-changes.outputs.hm-xxhash == 'true' }}
       lean: ${{ needs.detect-changes.outputs.lean == 'true' }}
@@ -2264,8 +2169,6 @@ jobs:
       CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
     needs: detect-changes
     with:
-      # Workflows
-      workflow: ${{ needs.detect-changes.outputs.workflow-test-embedded-system == 'true' }}
       # Applications
       decode-can-blf-data: ${{ needs.detect-changes.outputs.decode-can-blf-data == 'true' }}
       decode-can-mf4-data: ${{ needs.detect-changes.outputs.decode-can-mf4-data == 'true' }}
@@ -2285,8 +2188,6 @@ jobs:
       CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
     needs: detect-changes
     with:
-      # Workflows
-      workflow: ${{ needs.detect-changes.outputs.workflow-test-physical-ai == 'true' }}
       # Applications
       alpamayo-1: ${{ needs.detect-changes.outputs.alpamayo-1 == 'true' }}
       camera-radar-fusion: ${{ needs.detect-changes.outputs.camera-radar-fusion == 'true' }}
@@ -2316,8 +2217,6 @@ jobs:
       CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
     needs: detect-changes
     with:
-      # Workflows
-      workflow: ${{ needs.detect-changes.outputs.workflow-test-aerospace == 'true' }}
       # Applications
       bluesky: ${{ needs.detect-changes.outputs.bluesky == 'true' }}
       flightradar24: ${{ needs.detect-changes.outputs.flightradar24 == 'true' }}
@@ -2334,8 +2233,6 @@ jobs:
       contents: read
     uses: ./.github/workflows/.test-docker-image.yaml
     with:
-      # Workflows
-      workflow: ${{ needs.detect-changes.outputs.workflow-test-docker-image == 'true' }}
       # Languages
       # Applications
       alpine: ${{ needs.detect-changes.outputs.alpine == 'true' }}

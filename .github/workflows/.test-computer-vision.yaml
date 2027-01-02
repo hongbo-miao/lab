@@ -4,10 +4,6 @@ name: . Test Computer Vision
 'on':
   workflow_call:
     inputs:
-      # Workflows
-      workflow:
-        required: true
-        type: boolean
       # Applications
       anyup:
         required: true
@@ -37,7 +33,7 @@ name: . Test Computer Vision
 jobs:
   supervision-detect-objects-test:
     name: supervision (detect-objects) | Test
-    if: ${{ inputs.workflow || inputs.supervision-detect-objects }}
+    if: ${{ inputs.supervision-detect-objects }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -70,7 +66,7 @@ jobs:
 
   anyup-test:
     name: AnyUp | Test
-    if: ${{ inputs.workflow || inputs.anyup }}
+    if: ${{ inputs.anyup }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -103,7 +99,7 @@ jobs:
 
   dinov3-test:
     name: DINOv3 | Test
-    if: ${{ inputs.workflow || inputs.dinov3 }}
+    if: ${{ inputs.dinov3 }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -136,7 +132,7 @@ jobs:
 
   export-yolo-to-onnx-test:
     name: Export YOLO to ONNX | Test
-    if: ${{ inputs.workflow || inputs.export-yolo-to-onnx }}
+    if: ${{ inputs.export-yolo-to-onnx }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -169,7 +165,7 @@ jobs:
 
   gaussian-splatting-test:
     name: Gaussian Splatting | Test
-    if: ${{ inputs.workflow || inputs.gaussian-splatting }}
+    if: ${{ inputs.gaussian-splatting }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -202,7 +198,7 @@ jobs:
 
   open3d-test:
     name: Open3D | Test
-    if: ${{ inputs.workflow || inputs.hm-open3d }}
+    if: ${{ inputs.hm-open3d }}
     runs-on: ubuntu-26.04
     timeout-minutes: 30
     steps:
@@ -241,7 +237,7 @@ jobs:
 
   pyvista-mount-saint-helens-test:
     name: PyVista (mount-saint-helens) | Test
-    if: ${{ inputs.workflow || inputs.pyvista-mount-saint-helens }}
+    if: ${{ inputs.pyvista-mount-saint-helens }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:

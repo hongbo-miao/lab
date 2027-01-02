@@ -4,10 +4,6 @@ name: . Test Data Orchestration
 'on':
   workflow_call:
     inputs:
-      # Workflows
-      workflow:
-        required: true
-        type: boolean
       # Applications
       argo-workflows-cycle-counter:
         required: true
@@ -50,7 +46,7 @@ env:
 jobs:
   airflow-test:
     name: Airflow | Test
-    if: ${{ inputs.workflow || inputs.hm-airflow }}
+    if: ${{ inputs.hm-airflow }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -83,7 +79,7 @@ jobs:
 
   argo-workflows-cycle-counter-test:
     name: Argo Workflows (cycle-counter) | Test
-    if: ${{ inputs.workflow || inputs.argo-workflows-cycle-counter }}
+    if: ${{ inputs.argo-workflows-cycle-counter }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -105,7 +101,7 @@ jobs:
 
   argo-workflows-digit-classifier-test:
     name: Argo Workflows (digit-classifier) | Test
-    if: ${{ inputs.workflow || inputs.argo-workflows-digit-classifier }}
+    if: ${{ inputs.argo-workflows-digit-classifier }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -138,7 +134,7 @@ jobs:
 
   argo-workflows-flight-inspector-test:
     name: Argo Workflows (flight-inspector) | Test
-    if: ${{ inputs.workflow || inputs.argo-workflows-flight-inspector }}
+    if: ${{ inputs.argo-workflows-flight-inspector }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -171,7 +167,7 @@ jobs:
 
   dbos-test:
     name: DBOS | Test
-    if: ${{ inputs.workflow || inputs.hm-dbos }}
+    if: ${{ inputs.hm-dbos }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -204,7 +200,7 @@ jobs:
 
   temporal-api-server-test:
     name: Temporal (api-server) | Test
-    if: ${{ inputs.workflow || inputs.temporal-api-server }}
+    if: ${{ inputs.temporal-api-server }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -232,7 +228,7 @@ jobs:
 
   prefect-calculate-test:
     name: Prefect (calculate) | Test
-    if: ${{ inputs.workflow || inputs.hm-prefect-calculate }}
+    if: ${{ inputs.hm-prefect-calculate }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -265,7 +261,7 @@ jobs:
 
   prefect-daft-analysis-test:
     name: Prefect (daft-analysis) | Test
-    if: ${{ inputs.workflow || inputs.hm-prefect-daft-analysis }}
+    if: ${{ inputs.hm-prefect-daft-analysis }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -298,7 +294,7 @@ jobs:
 
   prefect-greet-test:
     name: Prefect (greet) | Test
-    if: ${{ inputs.workflow || inputs.hm-prefect-greet }}
+    if: ${{ inputs.hm-prefect-greet }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -331,7 +327,7 @@ jobs:
 
   prefect-ingest-parquet-to-iceberg-test:
     name: Prefect (ingest-parquet-to-iceberg) | Test
-    if: ${{ inputs.workflow || inputs.hm-prefect-ingest-parquet-to-iceberg }}
+    if: ${{ inputs.hm-prefect-ingest-parquet-to-iceberg }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:

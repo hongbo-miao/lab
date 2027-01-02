@@ -4,10 +4,6 @@ name: . Test Data Analytics
 'on':
   workflow_call:
     inputs:
-      # Workflows
-      workflow:
-        required: true
-        type: boolean
       # Applications
       cudf-analyze-transactions:
         required: true
@@ -49,7 +45,7 @@ name: . Test Data Analytics
 jobs:
   cupy-test:
     name: CuPy | Test
-    if: ${{ inputs.workflow || inputs.hm-cupy }}
+    if: ${{ inputs.hm-cupy }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -82,7 +78,7 @@ jobs:
 
   numba-test:
     name: Numba | Test
-    if: ${{ inputs.workflow || inputs.hm-numba }}
+    if: ${{ inputs.hm-numba }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -115,7 +111,7 @@ jobs:
 
   pandas-analyze-transactions-test:
     name: pandas (analyze-transactions) | Test
-    if: ${{ inputs.workflow || inputs.pandas-analyze-transactions }}
+    if: ${{ inputs.pandas-analyze-transactions }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -148,7 +144,7 @@ jobs:
 
   cudf-analyze-transactions-test:
     name: cuDF (analyze-transactions) | Test
-    if: ${{ inputs.workflow || inputs.cudf-analyze-transactions }}
+    if: ${{ inputs.cudf-analyze-transactions }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -181,7 +177,7 @@ jobs:
 
   daft-analyze-transactions-test:
     name: Daft (analyze-transactions) | Test
-    if: ${{ inputs.workflow || inputs.daft-analyze-transactions }}
+    if: ${{ inputs.daft-analyze-transactions }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -214,7 +210,7 @@ jobs:
 
   polars-analyze-transactions-cpu-test:
     name: Polars (analyze-transactions-cpu) | Test
-    if: ${{ inputs.workflow || inputs.polars-analyze-transactions-cpu }}
+    if: ${{ inputs.polars-analyze-transactions-cpu }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -247,7 +243,7 @@ jobs:
 
   polars-analyze-transactions-gpu-test:
     name: Polars (analyze-transactions-gpu) | Test
-    if: ${{ inputs.workflow || inputs.polars-analyze-transactions-gpu }}
+    if: ${{ inputs.polars-analyze-transactions-gpu }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -280,7 +276,7 @@ jobs:
 
   geopandas-test:
     name: GeoPandas | Test
-    if: ${{ inputs.workflow || inputs.hm-geopandas }}
+    if: ${{ inputs.hm-geopandas }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -313,7 +309,7 @@ jobs:
 
   narwhals-test:
     name: Narwhals | Test
-    if: ${{ inputs.workflow || inputs.hm-narwhals }}
+    if: ${{ inputs.hm-narwhals }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -346,7 +342,7 @@ jobs:
 
   networkx-test:
     name: NetworkX | Test
-    if: ${{ inputs.workflow || inputs.hm-networkx }}
+    if: ${{ inputs.hm-networkx }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -379,7 +375,7 @@ jobs:
 
   marimo-test:
     name: marimo | Test
-    if: ${{ inputs.workflow || inputs.hm-marimo }}
+    if: ${{ inputs.hm-marimo }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:

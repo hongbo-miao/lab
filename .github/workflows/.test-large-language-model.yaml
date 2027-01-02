@@ -4,10 +4,6 @@ name: . Test Large Language Model
 'on':
   workflow_call:
     inputs:
-      # Workflows
-      workflow:
-        required: true
-        type: boolean
       # Applications
       automatic-mixed-precision:
         required: true
@@ -109,7 +105,7 @@ name: . Test Large Language Model
 jobs:
   dense-transformer-test:
     name: Dense Transformer | Test
-    if: ${{ inputs.workflow || inputs.dense-transformer }}
+    if: ${{ inputs.dense-transformer }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -142,7 +138,7 @@ jobs:
 
   mixture-of-experts-test:
     name: Mixture of Experts | Test
-    if: ${{ inputs.workflow || inputs.mixture-of-experts }}
+    if: ${{ inputs.mixture-of-experts }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -175,7 +171,7 @@ jobs:
 
   mamba2-test:
     name: Mamba 2 | Test
-    if: ${{ inputs.workflow || inputs.mamba2 }}
+    if: ${{ inputs.mamba2 }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -208,7 +204,7 @@ jobs:
 
   deepeval-test:
     name: DeepEval | Test
-    if: ${{ inputs.workflow || inputs.hm-deepeval }}
+    if: ${{ inputs.hm-deepeval }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -241,7 +237,7 @@ jobs:
 
   mlx-lm-test:
     name: MLX LM | Test
-    if: ${{ inputs.workflow || inputs.hm-mlx-lm }}
+    if: ${{ inputs.hm-mlx-lm }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -274,7 +270,7 @@ jobs:
 
   hm-optimum-test:
     name: Optimum | Test
-    if: ${{ inputs.workflow || inputs.hm-optimum }}
+    if: ${{ inputs.hm-optimum }}
     runs-on: ubuntu-26.04
     timeout-minutes: 30
     steps:
@@ -307,7 +303,7 @@ jobs:
 
   hm-transformers-test:
     name: Transformers | Test
-    if: ${{ inputs.workflow || inputs.hm-transformers }}
+    if: ${{ inputs.hm-transformers }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -340,7 +336,7 @@ jobs:
 
   kv-caching-test:
     name: KV Caching | Test
-    if: ${{ inputs.workflow || inputs.kv-caching }}
+    if: ${{ inputs.kv-caching }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -373,7 +369,7 @@ jobs:
 
   sglang-test:
     name: SGLang | Test
-    if: ${{ inputs.workflow || inputs.hm-sglang }}
+    if: ${{ inputs.hm-sglang }}
     runs-on: ubuntu-26.04
     timeout-minutes: 30
     steps:
@@ -406,7 +402,7 @@ jobs:
 
   specforge-test:
     name: SpecForge | Test
-    if: ${{ inputs.workflow || inputs.specforge }}
+    if: ${{ inputs.specforge }}
     runs-on: ubuntu-26.04
     timeout-minutes: 30
     steps:
@@ -439,7 +435,7 @@ jobs:
 
   speculative-decoding-test:
     name: Speculative Decoding | Test
-    if: ${{ inputs.workflow || inputs.speculative-decoding }}
+    if: ${{ inputs.speculative-decoding }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -472,7 +468,7 @@ jobs:
 
   direct-preference-optimization-lora-test:
     name: Direct Preference Optimization - Low-Rank Adaptation | Test
-    if: ${{ inputs.workflow || inputs.direct-preference-optimization-low-rank-adaptation }}
+    if: ${{ inputs.direct-preference-optimization-low-rank-adaptation }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -505,7 +501,7 @@ jobs:
 
   group-relative-policy-optimization-lora-test:
     name: Group Relative Policy Optimization - Low-Rank Adaptation | Test
-    if: ${{ inputs.workflow || inputs.group-relative-policy-optimization-low-rank-adaptation }}
+    if: ${{ inputs.group-relative-policy-optimization-low-rank-adaptation }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -538,7 +534,7 @@ jobs:
 
   axolotl-test:
     name: Axolotl | Test
-    if: ${{ inputs.workflow || inputs.hm-axolotl }}
+    if: ${{ inputs.hm-axolotl }}
     runs-on: ubuntu-26.04
     timeout-minutes: 30
     steps:
@@ -571,7 +567,7 @@ jobs:
 
   swift-test:
     name: SWIFT | Test
-    if: ${{ inputs.workflow || inputs.hm-swift }}
+    if: ${{ inputs.hm-swift }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -604,7 +600,7 @@ jobs:
 
   tinker-test:
     name: Tinker | Test
-    if: ${{ inputs.workflow || inputs.hm-tinker }}
+    if: ${{ inputs.hm-tinker }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -637,7 +633,7 @@ jobs:
 
   unsloth-test:
     name: Unsloth | Test
-    if: ${{ inputs.workflow || inputs.hm-unsloth }}
+    if: ${{ inputs.hm-unsloth }}
     runs-on: ubuntu-26.04
     timeout-minutes: 30
     steps:
@@ -670,7 +666,7 @@ jobs:
 
   llama-factory-test:
     name: LLaMA-Factory | Test
-    if: ${{ inputs.workflow || inputs.llama-factory }}
+    if: ${{ inputs.llama-factory }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -703,7 +699,7 @@ jobs:
 
   proximal-policy-optimization-lora-test:
     name: Proximal Policy Optimization - Low-Rank Adaptation | Test
-    if: ${{ inputs.workflow || inputs.proximal-policy-optimization-low-rank-adaptation }}
+    if: ${{ inputs.proximal-policy-optimization-low-rank-adaptation }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -736,7 +732,7 @@ jobs:
 
   reinforce-leave-one-out-lora-test:
     name: REINFORCE Leave-One-Out - Low-Rank Adaptation | Test
-    if: ${{ inputs.workflow || inputs.reinforce-leave-one-out-low-rank-adaptation }}
+    if: ${{ inputs.reinforce-leave-one-out-low-rank-adaptation }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -769,7 +765,7 @@ jobs:
 
   supervised-fine-tuning-lora-test:
     name: Supervised Fine-Tuning - Low-Rank Adaptation | Test
-    if: ${{ inputs.workflow || inputs.supervised-fine-tuning-low-rank-adaptation }}
+    if: ${{ inputs.supervised-fine-tuning-low-rank-adaptation }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -802,7 +798,7 @@ jobs:
 
   supervised-fine-tuning-qlora-test:
     name: Supervised Fine-Tuning - Quantized Low-Rank Adaptation | Test
-    if: ${{ inputs.workflow || inputs.supervised-fine-tuning-quantized-low-rank-adaptation }}
+    if: ${{ inputs.supervised-fine-tuning-quantized-low-rank-adaptation }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -835,7 +831,7 @@ jobs:
 
   post-training-quantization-test:
     name: Post-Training Quantization | Test
-    if: ${{ inputs.workflow || inputs.post-training-quantization }}
+    if: ${{ inputs.post-training-quantization }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -868,7 +864,7 @@ jobs:
 
   automatic-mixed-precision-test:
     name: Automatic Mixed Precision | Test
-    if: ${{ inputs.workflow || inputs.automatic-mixed-precision }}
+    if: ${{ inputs.automatic-mixed-precision }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -901,7 +897,7 @@ jobs:
 
   deepspeed-test:
     name: DeepSpeed | Test
-    if: ${{ inputs.workflow || inputs.hm-deepspeed }}
+    if: ${{ inputs.hm-deepspeed }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -934,7 +930,7 @@ jobs:
 
   qwen3-test:
     name: Qwen3 | Test
-    if: ${{ inputs.workflow || inputs.qwen3 }}
+    if: ${{ inputs.qwen3 }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -967,7 +963,7 @@ jobs:
 
   convert-modern-bert-to-core-ml-test:
     name: Convert ModernBERT to Core ML | Test
-    if: ${{ inputs.workflow || inputs.convert-modern-bert-to-core-ml }}
+    if: ${{ inputs.convert-modern-bert-to-core-ml }}
     runs-on: ubuntu-26.04
     timeout-minutes: 30
     steps:
@@ -1000,7 +996,7 @@ jobs:
 
   modern-bert-test:
     name: ModernBERT | Test
-    if: ${{ inputs.workflow || inputs.modern-bert }}
+    if: ${{ inputs.modern-bert }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -1033,7 +1029,7 @@ jobs:
 
   neo-bert-test:
     name: NeoBERT | Test
-    if: ${{ inputs.workflow || inputs.neo-bert }}
+    if: ${{ inputs.neo-bert }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -1066,7 +1062,7 @@ jobs:
 
   gemma-test:
     name: Gemma | Test
-    if: ${{ inputs.workflow || inputs.gemma }}
+    if: ${{ inputs.gemma }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -1099,7 +1095,7 @@ jobs:
 
   byte-pair-encoding-test:
     name: Byte-Pair Encoding | Test
-    if: ${{ inputs.workflow || inputs.byte-pair-encoding }}
+    if: ${{ inputs.byte-pair-encoding }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:

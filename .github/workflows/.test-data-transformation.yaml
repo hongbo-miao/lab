@@ -4,10 +4,6 @@ name: . Test Data Transformation
 'on':
   workflow_call:
     inputs:
-      # Workflows
-      workflow:
-        required: true
-        type: boolean
       # Applications
       dbt-hm-postgres:
         required: true
@@ -19,7 +15,7 @@ name: . Test Data Transformation
 jobs:
   dbt-hm-postgres-test:
     name: dbt (hm-postgres) | Test
-    if: ${{ inputs.workflow || inputs.dbt-hm-postgres }}
+    if: ${{ inputs.dbt-hm-postgres }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:

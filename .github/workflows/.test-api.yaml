@@ -4,10 +4,6 @@ name: . Test API
 'on':
   workflow_call:
     inputs:
-      # Workflows
-      workflow:
-        required: true
-        type: boolean
       # Applications
       api-go-config-loader:
         required: true
@@ -61,7 +57,7 @@ env:
 jobs:
   api-go-config-loader-test:
     name: API - Go (Config Loader) | Test
-    if: ${{ inputs.workflow || inputs.api-go-config-loader }}
+    if: ${{ inputs.api-go-config-loader }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -86,7 +82,7 @@ jobs:
 
   api-go-decision-logger-test:
     name: API - Go (Decision Logger) | Test
-    if: ${{ inputs.workflow || inputs.api-go-decision-logger }}
+    if: ${{ inputs.api-go-decision-logger }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -111,7 +107,7 @@ jobs:
 
   opa-test:
     name: OPA | Test
-    if: ${{ inputs.workflow || inputs.api-go-graphql-server }}
+    if: ${{ inputs.api-go-graphql-server }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -127,7 +123,7 @@ jobs:
 
   api-go-graphql-server-test:
     name: API - Go (GraphQL Server) | Test
-    if: ${{ inputs.workflow || inputs.api-go-graphql-server }}
+    if: ${{ inputs.api-go-graphql-server }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -152,7 +148,7 @@ jobs:
 
   api-go-grpc-server-test:
     name: API - Go (gRPC Server) | Test
-    if: ${{ inputs.workflow || inputs.api-go-grpc-server }}
+    if: ${{ inputs.api-go-grpc-server }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -177,7 +173,7 @@ jobs:
 
   api-node-test:
     name: API - Node.js | Test
-    if: ${{ inputs.workflow || inputs.api-node }}
+    if: ${{ inputs.api-node }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -202,7 +198,7 @@ jobs:
 
   api-node-mutation-test:
     name: API - Node.js | Mutation Test
-    if: ${{ inputs.workflow || inputs.api-node }}
+    if: ${{ inputs.api-node }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -222,7 +218,7 @@ jobs:
 
   api-python-test:
     name: API - Python | Test
-    if: ${{ inputs.workflow || inputs.api-python }}
+    if: ${{ inputs.api-python }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -255,7 +251,7 @@ jobs:
 
   api-rust-test:
     name: API - Rust | Test
-    if: ${{ inputs.workflow || inputs.api-rust }}
+    if: ${{ inputs.api-rust }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -282,7 +278,7 @@ jobs:
 
   api-rust-scripts-test:
     name: API - Rust (Scripts) | Test
-    if: ${{ inputs.workflow || inputs.api-rust-scripts }}
+    if: ${{ inputs.api-rust-scripts }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -315,7 +311,7 @@ jobs:
 
   ffi-rust-calculator-test:
     name: API - FFI Rust Calculator | Test
-    if: ${{ inputs.workflow || inputs.ffi-rust-calculator }}
+    if: ${{ inputs.ffi-rust-calculator }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -337,7 +333,7 @@ jobs:
 
   locust-test:
     name: Locust | Test
-    if: ${{ inputs.workflow || inputs.hm-locust }}
+    if: ${{ inputs.hm-locust }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -370,7 +366,7 @@ jobs:
 
   k6-load-test:
     name: k6 | Load Test
-    if: ${{ inputs.workflow || inputs.k6 }}
+    if: ${{ inputs.k6 }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -388,7 +384,7 @@ jobs:
 
   defguard-integration-test:
     name: Defguard | Integration Test
-    if: ${{ inputs.workflow || inputs.defguard }}
+    if: ${{ inputs.defguard }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -401,7 +397,7 @@ jobs:
 
   opal-client-integration-test:
     name: OPAL Client | Integration Test
-    if: ${{ inputs.workflow || inputs.hm-opal-client }}
+    if: ${{ inputs.hm-opal-client }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:

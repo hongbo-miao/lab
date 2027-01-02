@@ -4,10 +4,6 @@ name: . Test Voice AI
 'on':
   workflow_call:
     inputs:
-      # Workflows
-      workflow:
-        required: true
-        type: boolean
       # Applications
       fine-tune-whisper:
         required: true
@@ -58,7 +54,7 @@ name: . Test Voice AI
 jobs:
   librosa-test:
     name: Librosa | Test
-    if: ${{ inputs.workflow || inputs.hm-librosa }}
+    if: ${{ inputs.hm-librosa }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -91,7 +87,7 @@ jobs:
 
   jiwer-test:
     name: JiWER | Test
-    if: ${{ inputs.workflow || inputs.hm-jiwer }}
+    if: ${{ inputs.hm-jiwer }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -124,7 +120,7 @@ jobs:
 
   fine-tune-whisper-test:
     name: Fine Tune Whisper | Test
-    if: ${{ inputs.workflow || inputs.fine-tune-whisper }}
+    if: ${{ inputs.fine-tune-whisper }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -162,7 +158,7 @@ jobs:
 
   faster-whisper-test:
     name: Faster Whisper | Test
-    if: ${{ inputs.workflow || inputs.hm-faster-whisper }}
+    if: ${{ inputs.hm-faster-whisper }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -195,7 +191,7 @@ jobs:
 
   whisperx-test:
     name: WhisperX | Test
-    if: ${{ inputs.workflow || inputs.hm-whisperx }}
+    if: ${{ inputs.hm-whisperx }}
     runs-on: ubuntu-26.04
     timeout-minutes: 30
     steps:
@@ -228,7 +224,7 @@ jobs:
 
   nvidia-nemo-test:
     name: NVIDIA NeMo | Test
-    if: ${{ inputs.workflow || inputs.nvidia-nemo }}
+    if: ${{ inputs.nvidia-nemo }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     env:
@@ -264,7 +260,7 @@ jobs:
 
   qwen3-asr-test:
     name: Qwen3-ASR | Test
-    if: ${{ inputs.workflow || inputs.qwen3-asr }}
+    if: ${{ inputs.qwen3-asr }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -297,7 +293,7 @@ jobs:
 
   text-processing-rs-test:
     name: text-processing-rs | Test
-    if: ${{ inputs.workflow || inputs.hm-text-processing-rs }}
+    if: ${{ inputs.hm-text-processing-rs }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -319,7 +315,7 @@ jobs:
 
   streaming-sortformer-diarizer-test:
     name: Streaming Sortformer Diarizer | Test
-    if: ${{ inputs.workflow || inputs.streaming-sortformer-diarizer }}
+    if: ${{ inputs.streaming-sortformer-diarizer }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     env:
@@ -355,7 +351,7 @@ jobs:
 
   torchaudio-squim-test:
     name: TorchAudio SQUIM | Test
-    if: ${{ inputs.workflow || inputs.torchaudio-squim }}
+    if: ${{ inputs.torchaudio-squim }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -388,7 +384,7 @@ jobs:
 
   silero-vad-test:
     name: Silero VAD | Test
-    if: ${{ inputs.workflow || inputs.hm-silero-vad }}
+    if: ${{ inputs.hm-silero-vad }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -421,7 +417,7 @@ jobs:
 
   rnnoise-vad-test:
     name: RNNoise VAD | Test
-    if: ${{ inputs.workflow || inputs.rnnoise-vad }}
+    if: ${{ inputs.rnnoise-vad }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -454,7 +450,7 @@ jobs:
 
   webrtc-vad-test:
     name: WebRTC VAD | Test
-    if: ${{ inputs.workflow || inputs.webrtc-vad }}
+    if: ${{ inputs.webrtc-vad }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -487,7 +483,7 @@ jobs:
 
   voice-dictation-test:
     name: Voice Dictation | Test
-    if: ${{ inputs.workflow || inputs.voice-dictation }}
+    if: ${{ inputs.voice-dictation }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:

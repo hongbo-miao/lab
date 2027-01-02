@@ -4,10 +4,6 @@ name: . Test Web
 'on':
   workflow_call:
     inputs:
-      # Workflows
-      workflow:
-        required: true
-        type: boolean
       # Applications
       web-app:
         required: true
@@ -27,7 +23,7 @@ name: . Test Web
 jobs:
   web-app-test:
     name: Web App | Test
-    if: ${{ inputs.workflow || inputs.web-app }}
+    if: ${{ inputs.web-app }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -52,7 +48,7 @@ jobs:
 
   web-end-to-end-test:
     name: Web | End-to-End Test
-    if: ${{ inputs.workflow || inputs.web-app || inputs.web-playwright || inputs.web-server }}
+    if: ${{ inputs.web-app || inputs.web-playwright || inputs.web-server }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -89,7 +85,7 @@ jobs:
 
   web-app-lighthouse:
     name: Web App | Lighthouse
-    if: ${{ inputs.workflow || inputs.web-app }}
+    if: ${{ inputs.web-app }}
     runs-on: ubuntu-26.04
     timeout-minutes: 30
     steps:
@@ -112,7 +108,7 @@ jobs:
   # https://www.chromatic.com/docs/github-actions
   web-app-visual-test:
     name: Web App | Visual Test
-    if: ${{ inputs.workflow || inputs.web-app }}
+    if: ${{ inputs.web-app }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -140,7 +136,7 @@ jobs:
 
   web-server-test:
     name: Web Server | Test
-    if: ${{ inputs.workflow || inputs.web-server }}
+    if: ${{ inputs.web-server }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:

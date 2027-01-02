@@ -4,10 +4,6 @@ name: . Test Embedded System
 'on':
   workflow_call:
     inputs:
-      # Workflows
-      workflow:
-        required: true
-        type: boolean
       # Applications
       decode-can-blf-data:
         required: true
@@ -50,7 +46,7 @@ env:
 jobs:
   decode-can-blf-data-test:
     name: Decode CAN BLF Data | Test
-    if: ${{ inputs.workflow || inputs.decode-can-blf-data }}
+    if: ${{ inputs.decode-can-blf-data }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -83,7 +79,7 @@ jobs:
 
   decode-can-mf4-data-test:
     name: Decode CAN MF4 Data | Test
-    if: ${{ inputs.workflow || inputs.decode-can-mf4-data }}
+    if: ${{ inputs.decode-can-mf4-data }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -116,7 +112,7 @@ jobs:
 
   decode-can-trc-data-test:
     name: Decode CAN TRC Data | Test
-    if: ${{ inputs.workflow || inputs.decode-can-trc-data }}
+    if: ${{ inputs.decode-can-trc-data }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -149,7 +145,7 @@ jobs:
 
   format-can-data-test:
     name: Format CAN Data | Test
-    if: ${{ inputs.workflow || inputs.format-can-data }}
+    if: ${{ inputs.format-can-data }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -182,7 +178,7 @@ jobs:
 
   embassy-stm32-test:
     name: embassy-stm32 | Test
-    if: ${{ inputs.workflow || inputs.embassy-stm32 }}
+    if: ${{ inputs.embassy-stm32 }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -209,7 +205,7 @@ jobs:
 
   national-instruments-hm-pyvisa-test:
     name: National Instruments (pyvisa) | Test
-    if: ${{ inputs.workflow || inputs.national-instruments-hm-pyvisa }}
+    if: ${{ inputs.national-instruments-hm-pyvisa }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -242,7 +238,7 @@ jobs:
 
   national-instruments-hm-tdms-test:
     name: National Instruments (tdms) | Test
-    if: ${{ inputs.workflow || inputs.national-instruments-hm-tdms }}
+    if: ${{ inputs.national-instruments-hm-tdms }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -275,7 +271,7 @@ jobs:
 
   national-instruments-veristand-test:
     name: National Instruments (ni-veristand) | Test
-    if: ${{ inputs.workflow || inputs.national-instruments-veristand }}
+    if: ${{ inputs.national-instruments-veristand }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -308,7 +304,7 @@ jobs:
 
   serial-test:
     name: Serial | Test
-    if: ${{ inputs.workflow || inputs.hm-serial }}
+    if: ${{ inputs.hm-serial }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -341,7 +337,7 @@ jobs:
 
   pack-unpack-data-test:
     name: Pack Unpack Data | Test
-    if: ${{ inputs.workflow || inputs.pack-unpack-data }}
+    if: ${{ inputs.pack-unpack-data }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
