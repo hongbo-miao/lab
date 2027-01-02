@@ -15,6 +15,9 @@ from torch.optim.lr_scheduler import LambdaLR
 
 logger = logging.getLogger(__name__)
 
+PADDING_TOKEN_ID = 0
+START_TOKEN_ID = 1
+
 # -----------------------------------------------------------------------------
 # Part 1: Model Architecture
 # -----------------------------------------------------------------------------
@@ -426,7 +429,7 @@ def inference_test() -> None:
     src = torch.LongTensor([[1, 2, 3, 4, 5, 6, 7, 8, 9, 10]])
     source_mask = torch.ones(1, 1, 10)
     memory = test_model.encode(src, source_mask)
-    ys = torch.zeros(1, 1).type_as(src)
+    ys = torch.full((1, 1), START_TOKEN_ID).type_as(src)
 
     for _i in range(9):
         target_mask = create_causal_mask(ys.size(1)).type_as(src.data)
@@ -555,10 +558,10 @@ def data_generator(
     """Generate synthetic data for copy task."""
     for _i in range(nbatches):
         data = torch.randint(1, vocabulary_size, size=(batch_size, 10))
-        data[:, 0] = 1
+        data[:, 0] = START_TOKEN_ID
         src = data.requires_grad_(requires_grad=False).clone().detach()
         tgt = data.requires_grad_(requires_grad=False).clone().detach()
-        yield Batch(src, tgt, pad=0)
+        yield Batch(src, tgt, pad=PADDING_TOKEN_ID)
 
 
 @torch.inference_mode()
@@ -612,7 +615,7 @@ def run_epoch(
 
     start = time.time()
     total_tokens = 0
-    total_loss = 0
+    total_loss = 0.0
     tokens = 0
     n_accum = 0
 
@@ -643,9 +646,10 @@ def run_epoch(
                 train_state.accum_step += 1
             scheduler.step()
 
-        total_loss += loss.item()
-        total_tokens += batch_on_device.num_tokens
-        tokens += batch_on_device.num_tokens
+        num_tokens = batch_on_device.num_tokens.item()
+        total_loss += loss.item() * num_tokens
+        total_tokens += num_tokens
+        tokens += num_tokens
 
         if i % 40 == 1 and (mode in {"train", "train+log"}):
             lr = optimizer.param_groups[0]["lr"]
@@ -704,7 +708,7 @@ def run_toy_example(
     for epoch in range(num_epochs):
         logger.info("\n--- Epoch %d/%d ---", epoch + 1, num_epochs)
         model.train()
-        run_epoch(
+        epoch_loss, _ = run_epoch(
             data_generator(vocabulary_size, batch_size, nbatches=num_batches),
             model,
             criterion,
@@ -712,15 +716,16 @@ def run_toy_example(
             lr_scheduler,
             mode="train",
         )
+        logger.info("Epoch Loss: %.2f", epoch_loss)
 
     model.eval()
     logger.info("\n--- Inference after training ---")
 
     # Inference examples
     test_cases = [
-        torch.LongTensor([[0, 1, 2, 3, 4, 5, 6, 7, 8, 9]]),
-        torch.LongTensor([[0, 1, 3, 5, 7, 9]]),
-        torch.LongTensor([[0, 9, 2, 6, 4, 1, 6, 9, 8, 9]]),
+        torch.LongTensor([[1, 2, 3, 4, 5, 6, 7, 8, 9, 10]]),
+        torch.LongTensor([[1, 3, 5, 7, 9]]),
+        torch.LongTensor([[1, 9, 2, 6, 4, 1, 6, 9, 8, 9]]),
     ]
 
     for i, test_case in enumerate(test_cases, 1):
@@ -732,7 +737,7 @@ def run_toy_example(
             source_tensor,
             source_mask,
             max_len=max_len,
-            start_symbol=0,
+            start_symbol=START_TOKEN_ID,
         )
         logger.info("\nExample %d:", i)
         logger.info("Target:    %s", test_case)
