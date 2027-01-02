@@ -23,7 +23,7 @@ class TestDataPreparation:
         )
         example = {
             "audio": {"array": np.zeros(16_000), "sampling_rate": 16_000},
-            "sentence": "Bonjour",
+            "raw_transcription": "Bonjour",
         }
 
         features = main.preprocess_function(example, processor)

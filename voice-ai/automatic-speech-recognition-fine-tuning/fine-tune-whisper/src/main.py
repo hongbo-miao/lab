@@ -19,12 +19,13 @@ logger = logging.getLogger(__name__)
 MODEL_NAME: str = "openai/whisper-tiny"
 LANGUAGE: str = "French"
 LANGUAGE_CODE: str = "fr"
-DATASET_NAME: str = "mozilla-foundation/common_voice_17_0"
+DATASET_NAME: str = "google/fleurs"
+DATASET_CONFIG: str = "fr_fr"
 OUTPUT_DIR: str = "./output/whisper-tiny-fr"
 
 # Dataset size parameters - None means use full dataset
-TRAIN_SUBSET_SIZE: int | None = 10000  # Set to None for full dataset
-TEST_SUBSET_SIZE: int | None = 2000  # Set to None for full dataset
+TRAIN_SUBSET_SIZE: int | None = None
+TEST_SUBSET_SIZE: int | None = None
 
 
 @dataclass
@@ -71,19 +72,17 @@ def load_and_prepare_dataset(
     train_subset_size: int | None = None,
     test_subset_size: int | None = None,
 ) -> tuple[Dataset, Dataset]:
-    """Load Common Voice dataset with optional subset size."""
+    """Load FLEURS dataset with optional subset size."""
     logger.info(f"Loading dataset: {DATASET_NAME}")
     train_dataset = load_dataset(
         DATASET_NAME,
-        LANGUAGE_CODE,
+        DATASET_CONFIG,
         split="train+validation",
-        trust_remote_code=True,
     )
     test_dataset = load_dataset(
         DATASET_NAME,
-        LANGUAGE_CODE,
+        DATASET_CONFIG,
         split="test",
-        trust_remote_code=True,
     )
 
     # Apply subset selection if specified
@@ -103,20 +102,10 @@ def load_and_prepare_dataset(
     else:
         logger.info(f"Using full test dataset: {len(test_dataset)} samples")
 
-    # Remove unnecessary columns
-    cols_to_remove: list[str] = [
-        "accent",
-        "age",
-        "client_id",
-        "down_votes",
-        "gender",
-        "locale",
-        "path",
-        "segment",
-        "up_votes",
-    ]
-    train_dataset = train_dataset.remove_columns(cols_to_remove)
-    test_dataset = test_dataset.remove_columns(cols_to_remove)
+    # Keep only the needed columns
+    columns_to_keep: list[str] = ["audio", "raw_transcription"]
+    train_dataset = train_dataset.select_columns(columns_to_keep)
+    test_dataset = test_dataset.select_columns(columns_to_keep)
 
     # Set audio sampling rate
     train_dataset = train_dataset.cast_column("audio", Audio(sampling_rate=16000))
@@ -139,7 +128,7 @@ def preprocess_function(
     ).input_features[0]
 
     # Tokenize text
-    batch["labels"] = processor.tokenizer(batch["sentence"]).input_ids
+    batch["labels"] = processor.tokenizer(batch["raw_transcription"]).input_ids
 
     return batch
 
@@ -194,12 +183,10 @@ def main() -> None:
     train_dataset = train_dataset.map(
         lambda batch: preprocess_function(batch, processor),
         remove_columns=train_dataset.column_names,
-        num_proc=2,
     )
     test_dataset = test_dataset.map(
         lambda batch: preprocess_function(batch, processor),
         remove_columns=test_dataset.column_names,
-        num_proc=2,
     )
 
     # Setup data collator and metrics
@@ -217,13 +204,13 @@ def main() -> None:
         per_device_eval_batch_size=32,  # Increased eval batch
         gradient_accumulation_steps=1,  # No need with large batches
         learning_rate=2e-5,  # Slightly higher LR for larger batches
-        warmup_steps=200,  # Reduced warmup for faster training
-        max_steps=2000,  # Fewer steps needed with larger batches
+        warmup_steps=50,
+        max_steps=500,
         fp16=False,
         bf16=True,  # Use bfloat16 for better precision
         eval_strategy="steps",
-        eval_steps=1000,
-        save_steps=1000,
+        eval_steps=100,
+        save_steps=100,
         logging_steps=25,
         predict_with_generate=True,
         generation_max_length=225,
@@ -236,7 +223,7 @@ def main() -> None:
         dataloader_pin_memory=True,
         dataloader_prefetch_factor=4,  # Prefetch more batches
         remove_unused_columns=False,
-        report_to=None,
+        report_to="none",
         # Memory optimizations for large GPU
         max_grad_norm=1.0,
         weight_decay=0.01,
