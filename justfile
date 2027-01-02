@@ -726,6 +726,7 @@ static-type-check-python:
     uv run uvtask static-type-check-python --project=network/wireless/software-defined-radio/limesdr-transceiver
     uv run uvtask static-type-check-python --project=physical-ai/autonomy/camera-radar-fusion
     uv run uvtask static-type-check-python --project=physical-ai/autonomy/vision-based-driving
+    uv run uvtask static-type-check-python --project=physical-ai/robotics/heuristic-learning
     uv run uvtask static-type-check-python --project=physical-ai/robotics/real-to-sim-to-real
     uv run uvtask static-type-check-python --project=physical-ai/robotics/simulation/hm-genesis
     uv run uvtask static-type-check-python --project=physical-ai/robotics/towel-folding

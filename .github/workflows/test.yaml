@@ -542,6 +542,8 @@ jobs:
               - 'post-training/fine-tuning/group-relative-policy-optimization/low-rank-adaptation/**'
             hdf5:
               - 'multimodal-data-platform/data-storage/hdf5/**'
+            heuristic-learning:
+              - 'physical-ai/robotics/heuristic-learning/**'
             hm-aerosandbox:
               - 'aerospace/hm-aerosandbox/**'
             hm-airflow:
@@ -1194,6 +1196,7 @@ jobs:
       graph-neural-network: ${{ steps.other-checks.outputs.graph-neural-network }}
       group-relative-policy-optimization-low-rank-adaptation: ${{ steps.other-checks.outputs.group-relative-policy-optimization-low-rank-adaptation }}
       hdf5: ${{ steps.other-checks.outputs.hdf5 }}
+      heuristic-learning: ${{ steps.other-checks.outputs.heuristic-learning }}
       hm-aerosandbox: ${{ steps.other-checks.outputs.hm-aerosandbox }}
       hm-airflow: ${{ steps.other-checks.outputs.hm-airflow }}
       hm-autogluon: ${{ steps.other-checks.outputs.hm-autogluon }}
@@ -2258,6 +2261,7 @@ jobs:
       alpamayo-1: ${{ needs.detect-changes.outputs.alpamayo-1 == 'true' }}
       camera-radar-fusion: ${{ needs.detect-changes.outputs.camera-radar-fusion == 'true' }}
       camera-radar-lidar-fusion: ${{ needs.detect-changes.outputs.camera-radar-lidar-fusion == 'true' }}
+      heuristic-learning: ${{ needs.detect-changes.outputs.heuristic-learning == 'true' }}
       hm-genesis: ${{ needs.detect-changes.outputs.hm-genesis == 'true' }}
       hm-openpi: ${{ needs.detect-changes.outputs.hm-openpi == 'true' }}
       mujoco-unreal: ${{ needs.detect-changes.outputs.mujoco-unreal == 'true' }}

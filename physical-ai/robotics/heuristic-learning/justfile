@@ -1,0 +1,20 @@
+update-lock-file:
+    uv lock
+
+install-dependencies:
+    uv sync --dev
+
+dev:
+    uv run uvtask dev
+
+practice *arguments:
+    uv run uvtask practice {{ arguments }}
+
+train:
+    uv run uvtask train
+
+test:
+    uv run uvtask test
+
+test-coverage:
+    uv run uvtask test-coverage
