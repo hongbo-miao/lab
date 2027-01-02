@@ -13,6 +13,10 @@ export default defineConfig({
       '/token': 'http://localhost:8080',
     },
   },
+  // Vite's default format reads `self.location`, which doesn't exist in an audio worklet
+  worker: {
+    format: 'es',
+  },
   resolve: {
     alias: {
       '@': resolve(__dirname, './src'),
