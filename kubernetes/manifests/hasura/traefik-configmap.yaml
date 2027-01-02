@@ -33,7 +33,7 @@ data:
       plugins:
         traefik-plugin-disable-graphql-introspection:
           moduleName: "github.com/hongbo-miao/traefik-plugin-disable-graphql-introspection"
-          version: "v0.2.0"
+          version: "v0.3.0"
 
   dynamic_conf.yaml: |
     http:
