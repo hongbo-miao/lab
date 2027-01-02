@@ -10,6 +10,7 @@ from vision_language_action_lib.language.utils.load_language_model import (
 from vision_language_action_lib.policy.models.flow_matching_policy import (
     FlowMatchingPolicy,
 )
+from vision_language_action_lib.policy.utils.clamp_action import clamp_action
 from vision_language_action_lib.vision.models.vision_projection import (
     create_vision_projection,
 )
@@ -105,7 +106,7 @@ def validate_action_predictions() -> None:
             velocity = policy(context, action, t)
             action = action + velocity * delta_time
 
-        action = torch.clamp(action, -2, 2)
+        action = clamp_action(action)
         return action.squeeze().cpu().tolist()
 
     logger.info("=" * 90)

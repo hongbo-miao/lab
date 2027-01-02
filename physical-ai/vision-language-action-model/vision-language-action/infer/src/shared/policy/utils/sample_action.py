@@ -5,6 +5,7 @@ from torch import Tensor
 from vision_language_action_lib.policy.models.flow_matching_policy import (
     FlowMatchingPolicy,
 )
+from vision_language_action_lib.policy.utils.clamp_action import clamp_action
 from vision_language_action_lib.types.action_output import ActionOutput
 
 logger = logging.getLogger(__name__)
@@ -72,7 +73,7 @@ def sample_action(
                 msg = f"Unknown integration method: {integration_method}"
                 raise ValueError(msg)
 
-    action = torch.clamp(action, min=-2.0, max=2.0)
+    action = clamp_action(action)
 
     action_values = action.squeeze(0).cpu().tolist()
 
