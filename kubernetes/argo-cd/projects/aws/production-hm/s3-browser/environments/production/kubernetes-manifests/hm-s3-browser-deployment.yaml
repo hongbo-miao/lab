@@ -22,7 +22,7 @@ spec:
           type: RuntimeDefault
       containers:
         - name: s3-browser
-          image: harbor.hongbomiao.com/docker-hub-proxy-cache/caddy:2.9.1-alpine
+          image: harbor.hongbomiao.com/docker-hub-proxy-cache/caddy:2.11.9-alpine
           securityContext:
             runAsNonRoot: true
             runAsUser: 65534
