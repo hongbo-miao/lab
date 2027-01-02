@@ -107,9 +107,9 @@ Some experiments go beyond what's practical in production. Take what works for y
   - **LangGraph** - Large language model (LLM) workflow library
   - **LlamaIndex** - Large language model (LLM) data framework
 - Prompt Optimization
-  - **GEPA** - Prompt optimizer that uses a large language model (LLM) to study an agent's failures and rewrite its prompt
+  - **GEPA** - Prompt optimizer
 - Agent Evaluation
-  - **Inspect AI** - Evaluation framework that scores what an AI agent answers, which tools it calls and what it changes
+  - **Inspect AI** - AI agent evaluation framework
 - Agent Security
   - **NeMo Guardrails** - AI agent guardrails framework
   - **promptfoo** - AI agent red teaming tool
