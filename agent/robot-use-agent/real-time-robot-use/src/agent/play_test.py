@@ -45,6 +45,40 @@ class TestWriteAnswers:
         together = write(model, [short, long])
         assert together == [*write(model, [short]), *write(model, [long])]
 
+    def test_remembering_gives_the_same_answers_as_reading_again(
+        self,
+        model: LlamaForCausalLM,
+    ) -> None:
+        conversations = [[5, 6, 7], [8, 9, 10, 11, 12, 13]]
+        result = [14, 15, 16]
+        cache = DynamicCache()
+        answers, seen_mask = write_answers(
+            model,
+            END_TOKEN,
+            conversations,
+            cache,
+            None,
+            OPTIONS,
+        )
+        # One answer stops at the limit, so the cache has not read its last token
+        assert any(len(answer) == OPTIONS.max_answer_tokens for answer in answers)
+        remembered, _ = write_answers(
+            model,
+            END_TOKEN,
+            [[answer[-1], *result] for answer in answers],
+            cache,
+            seen_mask,
+            OPTIONS,
+        )
+        read_again = write(
+            model,
+            [
+                conversation + answer + result
+                for conversation, answer in zip(conversations, answers, strict=True)
+            ],
+        )
+        assert remembered == read_again
+
 
 class TestWriteAnswerWithGuesses:
     @pytest.mark.parametrize("are_guesses_right", [True, False])

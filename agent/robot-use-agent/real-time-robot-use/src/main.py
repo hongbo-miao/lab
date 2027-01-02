@@ -49,7 +49,10 @@ def get_model_path(
             save_learning_curve(updates, directory / "learning-curve.png")
 
         practice(
-            model, tokenizer, PracticeConfig(update_count=update_count), save_progress
+            model,
+            tokenizer,
+            PracticeConfig(update_count=update_count),
+            save_progress,
         )
         model.save_pretrained(practiced_path)
     return str(practiced_path)
@@ -79,7 +82,7 @@ def main() -> None:
             ("after-practice", Experiment("practice")),
         ):
             model = load_model(
-                get_model_path(tokenizer, experiment, directory, arguments.updates)
+                get_model_path(tokenizer, experiment, directory, arguments.updates),
             )
             save_video(
                 model,
@@ -100,7 +103,7 @@ def main() -> None:
     results = {}
     for experiment in chosen:
         model = load_model(
-            get_model_path(tokenizer, experiment, directory, arguments.updates)
+            get_model_path(tokenizer, experiment, directory, arguments.updates),
         )
         results[experiment.name] = evaluate(model, tokenizer, experiment)
         logger.info(f"{experiment.name}: {results[experiment.name]}")

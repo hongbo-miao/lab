@@ -113,7 +113,8 @@ def write_answers(
             break
         inputs = tokens[:, None]
         mask = torch.cat([mask, writing[:, None].long()], dim=1)
-    return answers, mask
+    # An answer that stops at the limit has a last token that the cache has not read
+    return answers, mask[:, : cache.get_seq_length()]
 
 
 def write_answer_with_guesses(
