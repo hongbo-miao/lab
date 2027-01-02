@@ -1363,113 +1363,17 @@ Some experiments go beyond what's practical in production. Take what works for y
 
 # 🐋 highlights
 
-## computer vision
-
-### PyVista
-
-![PyVista screenshot](https://github.com/hongbo-miao/lab/assets/3375461/705509be-4272-4d56-8080-9d91123c56ba)
-
-### Open3D
-
-![Open3D screenshot](https://github.com/hongbo-miao/lab/assets/3375461/f4c6dca1-b0c1-4370-9c78-bef12bc70218)
-
-## physical AI
-
-### sensor fusion with cameras, radar, and lidar
-
-![Camera-radar-lidar fusion screenshot](https://github.com/user-attachments/assets/ccd95c56-4f02-49e4-aeff-5ef42a0999aa)
-
-### MATLAB Automated Driving Toolbox - ADAS and autonomous driving simulation and testing
-
-![MATLAB automated driving toolbox screenshot](https://github.com/hongbo-miao/lab/assets/3375461/687b55f2-145e-4197-a213-ac2c51f113d4)
-
-### MATLAB Lidar Toolbox - lidar processing and analysis
-
-![MATLAB lidar toolbox screenshot](https://github.com/hongbo-miao/lab/assets/3375461/32796b6c-330d-4da3-9fcb-c3cfd78ca50f)
-
-## simulation
-
-### LabVIEW - graphical programming environment
-
-![LabVIEW screenshot](https://github.com/hongbo-miao/lab/assets/3375461/acf44d58-a3f4-433b-9045-f4d913b05dfd)
-
-### VeriStand - real-time testing and simulation
-
-![VeriStand screenshot](https://github.com/hongbo-miao/lab/assets/3375461/dc7d0c92-7d55-4251-9d39-c53eaac699e2)
-
-### MATLAB
-
-#### MATLAB 5G Toolbox - 5G simulation, analysis, and testing
-
-![MATLAB 5G toolbox screenshot](https://github.com/hongbo-miao/lab/assets/3375461/acd927ee-3296-4139-9ea6-1ddcb2cb0e96)
-
-#### MATLAB Bioinformatics Toolbox - genomic and proteomic data analysis and visualization
-
-![MATLAB bioinformatics toolbox screenshot](https://github.com/hongbo-miao/lab/assets/3375461/cee09bb5-4633-4e81-82c7-d2dbcf99e49b)
-
-#### MATLAB Simscape - physical system modeling and simulation
-
-![MATLAB Simscape screenshot](https://github.com/hongbo-miao/lab/assets/3375461/53574809-fe05-46c3-b2fa-633b5516b2e0)
-
 ## aerospace
-
-### X-Plane - flight simulator
-
-![X-Plane screenshot](https://github.com/user-attachments/assets/3ee9d6fb-1d44-4039-a6bc-ffa13b7980e4)
-
-### OpenFOAM - computational fluid dynamics (CFD)
-
-OpenFOAM simulation results viewed by ParaView.
-
-![OpenFOAM screenshot](https://github.com/hongbo-miao/lab/assets/3375461/02ebf178-b8fd-48bc-a12b-c1739f435858)
 
 ### SimScale - computational fluid dynamics (CFD), finite element analysis (FEA), and thermal simulation
 
 ![SimScale screenshot](https://github.com/hongbo-miao/lab/assets/3375461/953ec6ed-201e-4e59-bb43-f77c385d4054)
 
-### AeroSandbox - aircraft design and optimization
-
-![AeroSandbox screenshot](https://github.com/hongbo-miao/lab/assets/3375461/b64356f4-fc8a-4fa8-9b8a-b752f5570b32)
-
-### MATLAB Aerospace Toolbox - flight dynamics and visualization
-
-![MATLAB aerospace toolbox screenshot](https://github.com/hongbo-miao/lab/assets/3375461/7f84f5d5-4a85-4bcd-97e3-7c5f853f03c0)
-
-### MATLAB Satellite Communications Toolbox - satellite communications simulation
-
-![MATLAB satellite communications toolbox screenshot](https://github.com/hongbo-miao/lab/assets/3375461/693e5605-de66-4dd4-9ab5-47e713f6dbc1)
-
-### AnyLogic - simulation modeling
-
-The following presents a model of a radar-based air defense system. Bombers are dispatched to destroy ground facilities, while the buildings are safeguarded by the air defense system, comprising two radars equipped with guided surface-to-air missiles.
-
-![AnyLogic screenshot](https://github.com/hongbo-miao/lab/assets/3375461/dc2c8c2e-8acc-4df5-8a1a-fdf1da7c6f43)
-
-### PX4 - flight control software
-
-![PX4 screenshot](https://github.com/hongbo-miao/lab/assets/3375461/715acd1d-a5e3-428c-a3b4-97be2700c4f5)
-
-### OpenSCAD - 3D CAD modeling
-
-The toroidal propeller allows a small multirotor aircraft to operate more quietly than the ones that use traditional propellers.
-
-![OpenSCAD screenshot](https://github.com/hongbo-miao/lab/assets/3375461/00b3e679-66a7-4d9c-8d68-c31c124e0a54)
-
 ## embedded systems
-
-### ASTERIOS - real-time software for safety-critical systems
-
-![ASTERIOS screenshot](https://github.com/hongbo-miao/lab/assets/3375461/716ac0aa-7087-4507-8a63-619bc7c01e64)
 
 ### RTI Connext - real-time distributed systems
 
 ![RTI Connext screenshot](https://github.com/hongbo-miao/lab/assets/3375461/3022ac89-a5d6-4bf6-a5cc-f6ad14d74f61)
-
-### VHDL - hardware description language
-
-The VHDL waveforms are displayed in GTKWave.
-
-![VHDL screenshot](https://github.com/hongbo-miao/lab/assets/3375461/8bafe459-24f5-4751-bae5-5a2b97688f2f)
 
 ## networking
 
