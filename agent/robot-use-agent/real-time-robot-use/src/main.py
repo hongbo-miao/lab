@@ -27,6 +27,7 @@ def get_model_path(
     tokenizer: PreTrainedTokenizerBase,
     experiment: Experiment,
     directory: Path,
+    update_count: int,
 ) -> str:
     """Return the model for an experiment, and train it first if there is none yet."""
     if not experiment.has_copied:
@@ -47,7 +48,9 @@ def get_model_path(
             updates.append(update)
             save_learning_curve(updates, directory / "learning-curve.png")
 
-        practice(model, tokenizer, PracticeConfig(), save_progress)
+        practice(
+            model, tokenizer, PracticeConfig(update_count=update_count), save_progress
+        )
         model.save_pretrained(practiced_path)
     return str(practiced_path)
 
@@ -60,6 +63,7 @@ def main() -> None:
         default=0,
         help="train again with other luck",
     )
+    parser.add_argument("--updates", type=int, default=20, help="practice updates")
     subparsers = parser.add_subparsers(dest="command", required=True)
     subparsers.add_parser("film", help="train if needed, then film one task")
     evaluate_parser = subparsers.add_parser("evaluate", help="compare the experiments")
@@ -74,7 +78,9 @@ def main() -> None:
             ("before-practice", Experiment("copy-expert", has_practiced=False)),
             ("after-practice", Experiment("practice")),
         ):
-            model = load_model(get_model_path(tokenizer, experiment, directory))
+            model = load_model(
+                get_model_path(tokenizer, experiment, directory, arguments.updates)
+            )
             save_video(
                 model,
                 tokenizer,
@@ -93,7 +99,9 @@ def main() -> None:
     ]
     results = {}
     for experiment in chosen:
-        model = load_model(get_model_path(tokenizer, experiment, directory))
+        model = load_model(
+            get_model_path(tokenizer, experiment, directory, arguments.updates)
+        )
         results[experiment.name] = evaluate(model, tokenizer, experiment)
         logger.info(f"{experiment.name}: {results[experiment.name]}")
     print_results(results)

@@ -64,7 +64,17 @@ def practice(
                     strict=True,
                 )
         if tries:
-            learn_from_tries(model, optimizer, tries, config.batch_size)
+            # Count all tries, so that an update with few mixed groups stays small
+            answer_token_count = sum(
+                sum(episode.conversation.is_answer) for episode in episodes
+            )
+            learn_from_tries(
+                model,
+                optimizer,
+                tries,
+                answer_token_count,
+                config.batch_size,
+            )
         result = PracticeUpdate(
             success_rate=sum(episode.success for episode in episodes) / len(episodes),
             look_twice_rate=sum(map(looked_twice, episodes)) / len(episodes),
@@ -80,9 +90,9 @@ def learn_from_tries(
     model: PreTrainedModel,
     optimizer: torch.optim.Optimizer,
     tries: list[tuple[Conversation, float]],
+    answer_token_count: int,
     batch_size: int,
 ) -> None:
-    answer_token_count = sum(sum(conversation.is_answer) for conversation, _ in tries)
     # Similar lengths together waste less time on padding
     tries = sorted(tries, key=lambda one_try: len(one_try[0].tokens))
     for batch in create_batches(tries, batch_size):

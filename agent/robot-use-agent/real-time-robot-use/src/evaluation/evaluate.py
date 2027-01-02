@@ -1,4 +1,5 @@
 import statistics
+from dataclasses import replace
 
 from agent.episode import Episode
 from agent.guesser import Guesser
@@ -34,11 +35,18 @@ def evaluate(
     else:
         play(model, tokenizer, episodes, options)
 
+    # Taking the likeliest token can hide a damaged model, sampling can't
+    sampled_episodes = create_test_episodes(tokenizer, experiment.style, TEST_COUNT)
+    play(model, tokenizer, sampled_episodes, replace(options, temperature=1))
+
     speed_episodes = create_test_episodes(tokenizer, experiment.style, SPEED_TEST_COUNT)
     for episode in speed_episodes:
         play(model, tokenizer, [episode], options, guesser)
     return EvaluationResult(
         success_rate=statistics.mean(episode.success for episode in episodes),
+        sampled_success_rate=statistics.mean(
+            episode.success for episode in sampled_episodes
+        ),
         look_twice_rate=statistics.mean(looked_twice(episode) for episode in episodes),
         answers_per_task=statistics.mean(len(episode.answers) for episode in episodes),
         tokens_per_task=statistics.mean(
