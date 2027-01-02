@@ -1609,11 +1609,11 @@ jobs:
           PULL_REQUEST_NUMBER: ${{ github.event.pull_request.number }}
         run: |
           title=$(head --lines=1 output/diff.md)
-          comment_id=$(gh api --paginate "repos/$GITHUB_REPOSITORY/issues/$PULL_REQUEST_NUMBER/comments" --jq ".[] | select(.user.login == \"github-actions[bot]\" and (.body | startswith(\"$title\"))) | .id")
+          comment_id=$(gh api --paginate "repos/$GITHUB_REPOSITORY/issues/$PULL_REQUEST_NUMBER/comments" --jq=".[] | select(.user.login == \"github-actions[bot]\" and (.body | startswith(\"$title\"))) | .id")
           if [[ -n $comment_id ]]; then
-            gh api --method PATCH "repos/$GITHUB_REPOSITORY/issues/comments/$comment_id" --field body=@output/diff.md --silent
+            gh api --method=PATCH "repos/$GITHUB_REPOSITORY/issues/comments/$comment_id" --field=body=@output/diff.md --silent
           else
-            gh api --method POST "repos/$GITHUB_REPOSITORY/issues/$PULL_REQUEST_NUMBER/comments" --field body=@output/diff.md --silent
+            gh api --method=POST "repos/$GITHUB_REPOSITORY/issues/$PULL_REQUEST_NUMBER/comments" --field=body=@output/diff.md --silent
           fi
 
   lock-opentofu:
@@ -1691,7 +1691,7 @@ jobs:
           R2_ACCESS_KEY_ID: ${{ secrets.OPENTOFU_STATE_READ_ACCESS_KEY_ID }}
           R2_SECRET_ACCESS_KEY: ${{ secrets.OPENTOFU_STATE_READ_SECRET_ACCESS_KEY }}
         run: |
-          mkdir -p ~/.aws
+          mkdir --parents ~/.aws
           (umask 077; printf '[cloudflare-r2]\naws_access_key_id = %s\naws_secret_access_key = %s\n' "$R2_ACCESS_KEY_ID" "$R2_SECRET_ACCESS_KEY" > ~/.aws/credentials)
       - name: Plan
         env:
@@ -1717,11 +1717,11 @@ jobs:
           tofu show -no-color pull-request.tfplan > plan.txt
           # GitHub allows 65,536 characters in a comment
           printf '%s\n\n```\n%s\n```\n' "$title" "$(head --bytes=60000 plan.txt)" > comment.md
-          comment_id=$(gh api --paginate "repos/$GITHUB_REPOSITORY/issues/$PULL_REQUEST_NUMBER/comments" --jq ".[] | select(.user.login == \"github-actions[bot]\" and (.body | startswith(\"$title\n\"))) | .id")
+          comment_id=$(gh api --paginate "repos/$GITHUB_REPOSITORY/issues/$PULL_REQUEST_NUMBER/comments" --jq=".[] | select(.user.login == \"github-actions[bot]\" and (.body | startswith(\"$title\n\"))) | .id")
           if [[ -n $comment_id ]]; then
-            gh api --method PATCH "repos/$GITHUB_REPOSITORY/issues/comments/$comment_id" --field body=@comment.md --silent
+            gh api --method=PATCH "repos/$GITHUB_REPOSITORY/issues/comments/$comment_id" --field=body=@comment.md --silent
           else
-            gh api --method POST "repos/$GITHUB_REPOSITORY/issues/$PULL_REQUEST_NUMBER/comments" --field body=@comment.md --silent
+            gh api --method=POST "repos/$GITHUB_REPOSITORY/issues/$PULL_REQUEST_NUMBER/comments" --field=body=@comment.md --silent
           fi
 
   test-mobile:
@@ -2315,7 +2315,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          failed_jobs=$(gh api --paginate "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/jobs?per_page=100" --jq '.jobs[] | select(.conclusion == "failure" or .conclusion == "cancelled" or .conclusion == "timed_out") | "\(.name): \(.conclusion)"')
+          failed_jobs=$(gh api --paginate "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/jobs?per_page=100" --jq='.jobs[] | select(.conclusion == "failure" or .conclusion == "cancelled" or .conclusion == "timed_out") | "\(.name): \(.conclusion)"')
           echo "${failed_jobs:-All jobs passed or were skipped}"
           [[ -z "$failed_jobs" ]]
       - name: Check Renovate lock file updates
@@ -2324,6 +2324,6 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           COMMIT_SHA: ${{ github.event.pull_request.head.sha }}
         run: |
-          state=$(gh api "repos/$GITHUB_REPOSITORY/commits/$COMMIT_SHA/status?per_page=100" --jq '.statuses[] | select(.context == "renovate/artifacts") | .state')
+          state=$(gh api "repos/$GITHUB_REPOSITORY/commits/$COMMIT_SHA/status?per_page=100" --jq='.statuses[] | select(.context == "renovate/artifacts") | .state')
           echo "renovate/artifacts: ${state:-not set}"
           [[ -z "$state" || "$state" == "success" ]]

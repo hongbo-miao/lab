@@ -5,8 +5,8 @@ set -e
 SCRIPT_DIR="$( cd "$( dirname "$0" )" && pwd )/../.."
 
 # Run cloc - this counts code lines, blank lines and comment lines for the specified languages.
-# We are only interested in the summary, therefore the tail -1
-SUMMARY="$(cloc "${SCRIPT_DIR}" --md | tail -1)"
+# We are only interested in the summary, therefore the last line
+SUMMARY="$(cloc "${SCRIPT_DIR}" --md | tail --lines=1)"
 
 # The $SUMMARY is one line of a markdown table which looks like: SUM:|101|3123|2238|10783
 # We use the following command to split it into an array

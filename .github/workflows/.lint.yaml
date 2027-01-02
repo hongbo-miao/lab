@@ -498,7 +498,7 @@ jobs:
             --workdir=/workspace \
             docker.io/dotenvlinter/dotenv-linter:"$DOTENV_LINTER_VERSION" \
             check \
-              $(git ls-files '**/.env*' | grep -v '^security/sops/.env.production$' || true)
+              $(git ls-files '**/.env*' | grep --invert-match '^security/sops/.env.production$' || true)
 
   lint-editorconfig:
     name: EditorConfig
@@ -1024,7 +1024,7 @@ jobs:
             --volume="$(pwd):/workspace" \
             --workdir=/workspace \
             docker.io/nixos/nix:"$NIX_VERSION" \
-            nix --extra-experimental-features 'nix-command flakes' fmt -- --ci --tree-root .
+            nix --extra-experimental-features 'nix-command flakes' fmt -- --ci --tree-root=.
 
   lint-opa:
     name: OPA
@@ -1446,7 +1446,7 @@ jobs:
       - name: Lint Rust (Clippy)
         working-directory: multimodal-data-platform/data-processing/convert-robot-data-to-lance/recording-lance
         run: |
-          cargo clippy --locked --workspace --all-targets --all-features -- --deny warnings
+          cargo clippy --locked --workspace --all-targets --all-features -- --deny=warnings
 
   lint-rust-zeromq-iads-bridge:
     name: Rust (zeromq-iads-bridge)
