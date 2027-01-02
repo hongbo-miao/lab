@@ -17,7 +17,7 @@ def main() -> None:
     frame = can.Message(arbitration_id=eec1_message_definition.frame_id, data=data)
     logger.info(frame)
 
-    can_bus = can.interface.Bus("vcan0", bustype="socketcan")
+    can_bus = can.interface.Bus("vcan0", interface="socketcan")
     can_bus.send(frame)
 
 
