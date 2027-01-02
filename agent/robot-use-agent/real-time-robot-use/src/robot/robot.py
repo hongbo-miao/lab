@@ -31,12 +31,16 @@ class Robot:
     def __init__(self, simulator: Simulator, rng: random.Random) -> None:
         self._simulator = simulator
         self._rng = rng
+        self._has_grasped = False
+        self.measured_before_grasp: list[str] = []
 
     def measure(self, name: str) -> Measurement:
         """Give the 3D position in meters, so that the model does no 3D math."""
         if name not in OBJECTS:
             message = f"there is no {name!r}"
             raise ValueError(message)
+        if not self._has_grasped:
+            self.measured_before_grasp.append(name)
         position = self._simulator.position(name)
         distance = float(np.linalg.norm(position - self._simulator.hand_position))
         error = max(MIN_ERROR_M, ERROR_PER_METER * distance)
@@ -90,6 +94,7 @@ class Robot:
 
     def close(self) -> bool:
         """Close the fingers, and tell whether they hold something."""
+        self._has_grasped = True
         self._simulator.data.ctrl[4:6] = 0
         self._wait(8)
         return self._simulator.finger_gap > MIN_HOLDING_GAP_M

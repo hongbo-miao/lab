@@ -14,6 +14,7 @@ FORBIDDEN = (
     ast.Import,
     ast.ImportFrom,
     ast.FunctionDef,
+    ast.AsyncFunctionDef,
     ast.Lambda,
     ast.ClassDef,
     ast.Pow,

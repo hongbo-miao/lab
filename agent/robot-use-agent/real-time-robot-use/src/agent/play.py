@@ -144,7 +144,8 @@ def write_answer_with_guesses(
             right_count < len(guesses) and guesses[right_count] == choices[right_count]
         ):
             right_count += 1
-        new_tokens = choices[: right_count + 1]
+        room = options.max_answer_tokens - len(answer)
+        new_tokens = choices[: min(right_count + 1, room)]
         if end_token in new_tokens:
             new_tokens = new_tokens[: new_tokens.index(end_token) + 1]
         answer += new_tokens

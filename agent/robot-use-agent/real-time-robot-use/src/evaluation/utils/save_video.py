@@ -32,6 +32,7 @@ def save_video(
                 renderer.update_scene(simulator.data, camera="front")
                 frames.append(Image.fromarray(np.array(renderer.render())))
 
+        film()
         simulator.on_step = film
         play(model, tokenizer, [episode], Options())
     frames += [frames[-1]] * (10 * LAST_FRAME_SECONDS)

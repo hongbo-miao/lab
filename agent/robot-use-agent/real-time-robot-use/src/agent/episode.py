@@ -25,7 +25,8 @@ class Episode:
     ) -> None:
         self.scene = scene
         self.simulator = Simulator(scene)
-        self.session = PythonSession(Robot(self.simulator, random.Random(seed)))  # noqa: S311
+        self.robot = Robot(self.simulator, random.Random(seed))  # noqa: S311
+        self.session = PythonSession(self.robot)
         self.conversation = Conversation(
             tokenizer,
             get_system_prompt(style),
