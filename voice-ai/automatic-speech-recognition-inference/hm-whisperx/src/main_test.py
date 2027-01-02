@@ -1,6 +1,7 @@
 import importlib
 import logging
 import sys
+import threading
 from types import ModuleType
 from unittest.mock import MagicMock
 
@@ -35,17 +36,46 @@ class TestMain:
         )
         transcribe = MagicMock()
         monkeypatch.setattr(processor, "_transcribe_with_whisperx", transcribe)
-        monkeypatch.setattr(
-            main.threading,
-            "Thread",
-            lambda target, args, **_: MagicMock(start=lambda: target(*args)),
-        )
         audio = np.zeros((10 * main.SAMPLE_RATE, 1), dtype=np.float32)
 
         processor.audio_callback(audio, len(audio), {}, None)
+        processor.executor.shutdown()
 
         assert len(transcribe.call_args.args[0]) == 10 * main.SAMPLE_RATE
         assert len(processor.audio_buffer) == 0.5 * main.SAMPLE_RATE
+
+
+class TestStartRecording:
+    def test_finishes_pending_segments_in_order_on_stop(
+        self,
+        main: ModuleType,
+        monkeypatch: pytest.MonkeyPatch,
+    ) -> None:
+        processor = main.WhisperXProcessor(
+            "medium.en",
+            main.SAMPLE_RATE,
+            torch.device("cpu"),
+        )
+        finished = []
+
+        def transcribe(_audio: np.ndarray, segment_num: int) -> None:
+            if segment_num == 1:
+                threading.Event().wait(0.2)
+            finished.append(segment_num)
+
+        monkeypatch.setattr(processor, "_transcribe_with_whisperx", transcribe)
+        monkeypatch.setattr(
+            main.time,
+            "sleep",
+            MagicMock(side_effect=KeyboardInterrupt),
+        )
+        audio = np.zeros((10 * main.SAMPLE_RATE, 1), dtype=np.float32)
+        processor.audio_callback(audio, len(audio), {}, None)
+        processor.audio_buffer.extend(audio[:, 0])
+
+        processor.start_recording()
+
+        assert finished == [1, 2]
 
 
 class TestTranscribeWithWhisperx:
