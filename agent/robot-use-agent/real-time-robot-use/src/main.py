@@ -84,7 +84,9 @@ def main() -> None:
     subparsers = parser.add_subparsers(dest="command", required=True)
     film_parser = subparsers.add_parser("film", help="train if needed, then film")
     film_parser.add_argument(
-        "names", nargs="*", help="before and after practice if left out"
+        "names",
+        nargs="*",
+        help="before and after practice if left out",
     )
     evaluate_parser = subparsers.add_parser("evaluate", help="compare the experiments")
     evaluate_parser.add_argument("names", nargs="*", help="all if left out")
