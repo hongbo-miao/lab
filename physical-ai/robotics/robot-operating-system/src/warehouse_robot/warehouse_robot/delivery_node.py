@@ -2,6 +2,7 @@ import math
 
 import rclpy
 from geometry_msgs.msg import Twist
+from rclpy.duration import Duration
 from rclpy.executors import ExternalShutdownException
 from rclpy.node import Node
 from rclpy.time import Time
@@ -10,6 +11,7 @@ from visualization_msgs.msg import Marker, MarkerArray
 
 CONTROL_PERIOD_S = 0.05
 HANDLING_TIME_S = 2.0
+POSITION_TIMEOUT = Duration(seconds=0.5)
 
 SHELF = (4.0, 1.2)
 PACKING_STATION = (10.8, 4.5)
@@ -63,19 +65,25 @@ class DeliveryNode(Node):
 
     def control(self) -> None:
         try:
-            pose = self._transform_buffer.lookup_transform(
+            transform = self._transform_buffer.lookup_transform(
                 "map",
                 "base_link",
                 Time(),
-            ).transform
+            )
         except TransformException:
             # The robot does not know its position yet
+            return
+        # The buffer keeps returning the last position when localization stops
+        position_age = self.get_clock().now() - Time.from_msg(transform.header.stamp)
+        if position_age > POSITION_TIMEOUT:
+            self._command_publisher.publish(Twist())
             return
         self.publish_goods()
         if not self._waypoints:
             self.handle_goods()
             return
 
+        pose = transform.transform
         yaw = 2 * math.atan2(pose.rotation.z, pose.rotation.w)
         command = get_command(
             pose.translation.x,

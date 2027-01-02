@@ -27,6 +27,10 @@ struct CollisionMonitor {
 
 impl CollisionMonitor {
     fn receive_scan(&mut self, scan: &LaserScan) -> Result<(), RclrsError> {
+        // An empty scan sees nothing, so treat it like a missing scan
+        if scan.ranges.is_empty() {
+            return Ok(());
+        }
         self.scan_time = Some(Instant::now());
         // Clear only with some extra space, or lidar noise makes the robot stop and go
         let margin_m = if self.is_blocked { CLEAR_MARGIN_M } else { 0.0 };
