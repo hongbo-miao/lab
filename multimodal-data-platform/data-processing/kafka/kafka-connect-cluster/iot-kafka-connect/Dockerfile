@@ -1,7 +1,7 @@
 FROM docker.io/alpine:3.25.1 AS builder
 USER root:root
 # renovate: datasource=maven depName=io.confluent:kafka-connect-avro-converter registryUrl=https://packages.confluent.io/maven/
-ARG KAFKA_CONNECT_AVRO_CONVERTER_VERSION=8.4.1
+ARG KAFKA_CONNECT_AVRO_CONVERTER_VERSION=8.4.2
 # renovate: datasource=github-tags depName=confluentinc/kafka-connect-jdbc extractVersion=^v(?<version>.+)$
 ARG KAFKA_CONNECT_JDBC_VERSION=10.9.10
 RUN mkdir -p /opt/kafka/plugins/ \
