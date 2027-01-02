@@ -75,6 +75,12 @@ lint-dotenv-fix:
 lint-editorconfig:
     uv run uvtask lint-editorconfig
 
+lint-gdscript:
+    uv run uvtask lint-gdscript
+
+lint-gdscript-fix:
+    uv run uvtask lint-gdscript-fix
+
 lint-github-actions:
     uv run uvtask lint-github-actions
 

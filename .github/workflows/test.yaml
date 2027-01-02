@@ -202,6 +202,11 @@ jobs:
               - '.config/hadolint.yaml'
             dotenv:
               - '**/*.env*'
+            gdscript:
+              - '**/*.gd'
+              - '.python-version'
+              - 'pyproject.toml'
+              - 'uv.lock'
             github-actions:
               - '.github/workflows/*.yaml'
               - '.config/zizmor.yaml'
@@ -1079,6 +1084,7 @@ jobs:
       dockerfile: ${{ steps.other-checks.outputs.dockerfile }}
       dotenv: ${{ steps.other-checks.outputs.dotenv }}
       editorconfig: ${{ steps.readme-and-justfile-checks.outputs.editorconfig }}
+      gdscript: ${{ steps.other-checks.outputs.gdscript }}
       github-actions: ${{ steps.other-checks.outputs.github-actions }}
       graphql: ${{ steps.other-checks.outputs.graphql }}
       html: ${{ steps.other-checks.outputs.html }}
@@ -1462,6 +1468,7 @@ jobs:
       dockerfile: ${{ needs.detect-changes.outputs.dockerfile == 'true' }}
       dotenv: ${{ needs.detect-changes.outputs.dotenv == 'true' }}
       editorconfig: ${{ needs.detect-changes.outputs.editorconfig == 'true' }}
+      gdscript: ${{ needs.detect-changes.outputs.gdscript == 'true' }}
       github-actions: ${{ needs.detect-changes.outputs.github-actions == 'true' }}
       graphql: ${{ needs.detect-changes.outputs.graphql == 'true' }}
       html: ${{ needs.detect-changes.outputs.html == 'true' }}

@@ -8,6 +8,7 @@ dev = [
   "cmakelint==1.4.3",
   "cpplint==2.0.2",
   "editorconfig-checker==3.11.1",
+  "gdtoolkit==4.8.0",
   "malt==0.4.0",
   "nb-clean==6.0.0",
   "pip==26.3.1",
@@ -27,6 +28,8 @@ clean-jupyter-notebook = "uv run nb-clean clean $(git ls-files '**/*.ipynb')"
 lint-c-cpp-cpplint = "uv run cpplint"
 lint-cmake = "uv run cmakelint --config=.config/cmakelintrc $(git ls-files '**/CMakeLists.txt')"
 lint-editorconfig = "uv run ec -config=.config/.editorconfig-checker.json"
+lint-gdscript = "uv run gdlint $(git ls-files '**/*.gd') && uv run gdformat --check $(git ls-files '**/*.gd')"
+lint-gdscript-fix = "uv run gdformat $(git ls-files '**/*.gd')"
 lint-github-actions = "uv run zizmor --offline --config=.config/zizmor.yaml .github/workflows"
 lint-justfile = "git ls-files '**/justfile' justfile | uv run xargs --verbose -I {} just --fmt --check --unstable --justfile={}"
 lint-justfile-fix = "git ls-files '**/justfile' justfile | uv run xargs --verbose -I {} just --fmt --unstable --justfile={}"
