@@ -1,4 +1,5 @@
 FROM docker.io/rust:1.101.0-slim-trixie AS builder
+SHELL ["/bin/bash", "-o", "pipefail", "-c"]
 WORKDIR /usr/src/app
 # clang 21+ is for webrtc-sys (livekit)
 RUN apt-get update && apt-get install --yes --no-install-recommends \

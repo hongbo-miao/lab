@@ -482,6 +482,7 @@ jobs:
         with:
           config_file: .config/hadolint.yaml
           dockerfile: '**/Dockerfile*'
+          error_level: 1
 
   lint-dotenv:
     name: dotenv

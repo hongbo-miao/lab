@@ -64,7 +64,7 @@ lint-docker-compose-fix:
     pnpm run lint-docker-compose-fix
 
 lint-dockerfile:
-    hadolint --config=.config/hadolint.yaml $(git ls-files '**/Dockerfile*')
+    hadolint --config=.config/hadolint.yaml $(git ls-files '**/Dockerfile*' ':!**/.config/**' ':!*.dockerignore')
 
 lint-dotenv:
     dotenv-linter check $(git ls-files '**/.env*' | grep --invert-match '^security/sops/.env.production$' || true)

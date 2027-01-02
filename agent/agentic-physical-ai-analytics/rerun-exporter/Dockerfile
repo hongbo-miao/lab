@@ -15,6 +15,7 @@ RUN --mount=type=cache,target=/usr/local/cargo/registry \
 # The rerun CLI runs the Rerun web viewer from this image, at the same version as the rerun crate
 # the exporter writes recordings with
 FROM docker.io/debian:trixie-slim AS rerun-cli
+SHELL ["/bin/bash", "-o", "pipefail", "-c"]
 ARG TARGETARCH
 ARG RERUN_VERSION=0.47.0
 RUN apt-get update \

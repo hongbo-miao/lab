@@ -1,4 +1,5 @@
 FROM docker.io/debian:trixie-slim
+SHELL ["/bin/bash", "-o", "pipefail", "-c"]
 
 RUN apt-get update \
     && apt-get install --yes --no-install-recommends \
