@@ -35,9 +35,9 @@ def create_quadrotor_environment(
     logger.info("Initializing Isaac Sim environment")
     simulation_app = SimulationApp(simulation_config)
 
-    from omni.isaac.core import World  # noqa: PLC0415
-    from omni.isaac.core.utils.nucleus import get_assets_root_path  # noqa: PLC0415
-    from omni.isaac.core.utils.stage import add_reference_to_stage  # noqa: PLC0415
+    from isaacsim.core.api import World  # noqa: PLC0415
+    from isaacsim.core.utils.stage import add_reference_to_stage  # noqa: PLC0415
+    from isaacsim.storage.native import get_assets_root_path  # noqa: PLC0415
 
     world = World(stage_units_in_meters=1.0)
 

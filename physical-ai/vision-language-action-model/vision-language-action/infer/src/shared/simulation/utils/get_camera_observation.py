@@ -6,7 +6,7 @@ from PIL import Image
 from shared.simulation.states.camera_state import camera_state
 
 if TYPE_CHECKING:
-    from omni.isaac.sensor import Camera
+    from isaacsim.sensors.camera import Camera
 
 logger = logging.getLogger(__name__)
 

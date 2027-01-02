@@ -26,8 +26,8 @@ def apply_action_to_quadrotor(
         New VehicleState after applying action
 
     """
-    from omni.isaac.core import World  # noqa: PLC0415
-    from omni.isaac.core.utils.rotations import euler_angles_to_quat  # noqa: PLC0415
+    from isaacsim.core.api import World  # noqa: PLC0415
+    from isaacsim.core.utils.rotations import euler_angles_to_quat  # noqa: PLC0415
 
     world = World.instance()
 
