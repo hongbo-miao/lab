@@ -13,7 +13,7 @@ services:
       retries: 12
 
   integration-test:
-    image: docker.io/${DORIS_META_SERVICE_IMAGE:?}
+    image: ${DORIS_META_SERVICE_IMAGE:?}
     depends_on:
       foundationdb:
         condition: service_healthy

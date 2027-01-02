@@ -1,5 +1,5 @@
 docker-run:
-    docker run --rm --interactive --tty --name=busybox busybox
+    docker run --rm --interactive --tty --name=busybox docker.io/busybox
 
 docker-inspect:
     docker inspect --format="{{{{.NetworkSettings.IPAddress}}" busybox

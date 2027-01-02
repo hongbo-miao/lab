@@ -946,7 +946,7 @@ jobs:
             --rm \
             --volume="$(pwd):/workspace" \
             --workdir=/workspace \
-            bufbuild/buf \
+            docker.io/bufbuild/buf \
             lint
 
   lint-protocol-buffers-api-go-grpc-server:
@@ -964,7 +964,7 @@ jobs:
             --rm \
             --volume="$(pwd):/workspace" \
             --workdir=/workspace \
-            bufbuild/buf \
+            docker.io/bufbuild/buf \
             lint
 
   lint-python:
