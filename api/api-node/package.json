@@ -8,7 +8,7 @@
   "scripts": {
     "build": "tsc && swc src --out-dir build/ --extensions=.ts",
     "debug": "pnpm run build && NODE_ENV=development node --inspect-brk build/src/index.js",
-    "dev": "nodemon --ext ts --exec 'pnpm run build && NODE_ENV=development node build/src/index.js -- --hideHttpLog --prettifyLog'",
+    "dev": "nodemon --ext ts --exec 'pnpm run build && NODE_ENV=development node build/src/index.js --hideHttpLog --prettifyLog'",
     "serve": "NODE_ENV=production node build/src/index.js",
     "lint-javascript": "oxlint && oxfmt --check",
     "lint-javascript-fix": "oxlint --fix && oxfmt",

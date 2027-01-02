@@ -3,15 +3,15 @@ import config from '../../config.js';
 
 const logger = pino(
   {
-    ...(config.shouldPrettifyLog && { target: 'pino-pretty' }),
-
     // https://getpino.io/#/docs/redaction
     redact: ['buffer'],
   },
-  pino.destination({
-    minLength: 4096, // Bytes. Buffer before writing
-    sync: false,
-  }),
+  config.shouldPrettifyLog
+    ? pino.transport({ target: 'pino-pretty' })
+    : pino.destination({
+        minLength: 4096, // Bytes. Buffer before writing
+        sync: false,
+      }),
 );
 
 /*
