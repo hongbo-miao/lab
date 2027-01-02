@@ -27,8 +27,8 @@ async def create_streaming_completion(
         memory_client=memory_client,
         document_context=document_context,
         httpx_client=httpx_client,
+        request=request,
         question=question,
-        user_id=request.user_id,
     ):
         if not delta_text:
             continue

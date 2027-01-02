@@ -24,8 +24,8 @@ async def create_non_streaming_completion(
         memory_client,
         document_context,
         httpx_client,
+        request,
         question,
-        request.user_id,
     )
     assistant_message = ChatMessage(
         role=Role.ASSISTANT,

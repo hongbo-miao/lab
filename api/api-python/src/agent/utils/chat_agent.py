@@ -16,7 +16,7 @@ chat_agent = Agent(
         "max_tokens": config.CHAT_MODEL_MAX_TOKENS,
     },
     tools=[retrieve_relevant_context],
-    system_prompt=textwrap.dedent("""
+    instructions=textwrap.dedent("""
         You are a helpful assistant that provides clear, practical answers using official documentation and retrieved context.
 
         CAPABILITIES:
