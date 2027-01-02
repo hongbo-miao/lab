@@ -48,7 +48,10 @@ for cluster in "${CLUSTERS[@]}"; do
   key="${CA_DIR}/${cluster}-issuer.key"
 
   echo "# Install Linkerd on: k3d-${cluster}"
+  linkerd install --context="k3d-${cluster}" --crds | \
+    kubectl apply --context="k3d-${cluster}" --filename=-
   linkerd install \
+    --context="k3d-${cluster}" \
     --cluster-domain="${domain}" \
     --identity-trust-domain="${domain}" \
     --identity-trust-anchors-file="${CA_DIR}/ca.crt" \

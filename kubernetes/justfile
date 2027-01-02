@@ -365,10 +365,12 @@ kubectl-ssh:
 
 # Linkerd
 linkerd-install-control-plane:
-    linkerd install --values=linkerd/config.yaml --disable-heartbeat | kubectl apply --filename=-
+    linkerd install --crds | kubectl apply --filename=-
+    linkerd install --disable-heartbeat | kubectl apply --filename=-
 
 linkerd-install-control-plane-prod:
-    linkerd install --values=linkerd/config.yaml --disable-heartbeat --ha | kubectl apply --filename=-
+    linkerd install --crds | kubectl apply --filename=-
+    linkerd install --disable-heartbeat --ha | kubectl apply --filename=-
 
 linkerd-install-viz:
     linkerd viz install | kubectl apply --filename=-
