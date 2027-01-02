@@ -1,11 +1,10 @@
 {
-  "enabled": true,
   "fixWithAI": false,
   "shouldUpdateDescription": false,
   "statusCheck": true,
   "strictness": 1,
-  "triggerOnUpdates": false,
   "updateSummaryOnly": false,
+  "autoReview": ["open"],
   "commentTypes": ["logic", "style", "syntax"],
   "excludeAuthors": ["dependabot[bot]", "renovate[bot]", "hongbo-miao-renovate[bot]"],
   "confidenceScoreSection": {
