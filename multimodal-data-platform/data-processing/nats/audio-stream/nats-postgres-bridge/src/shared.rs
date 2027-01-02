@@ -3,7 +3,7 @@ pub mod nats {
         pub mod subscribe_transcriptions_from_nats;
     }
     pub mod utils {
-        pub mod process_message;
+        pub mod deserialize_transcript;
     }
 }
 
