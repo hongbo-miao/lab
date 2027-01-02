@@ -1,8 +1,8 @@
 plugins {
     id("com.android.application")
+    id("io.gitlab.arturbosch.detekt")
     id("org.jetbrains.kotlin.plugin.compose")
     id("org.jlleitschuh.gradle.ktlint")
-    id("io.gitlab.arturbosch.detekt")
 }
 android {
     namespace = "com.example.hmmobile"

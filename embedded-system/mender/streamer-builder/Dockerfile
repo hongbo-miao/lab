@@ -2,11 +2,13 @@ FROM docker.io/debian:trixie-slim
 
 RUN apt-get update \
     && apt-get install --yes --no-install-recommends \
-        ca-certificates curl \
-        build-essential pkg-config \
-        libsoapysdr-dev \
-        libclang-dev \
+        build-essential \
+        ca-certificates \
         cmake \
+        curl \
+        libclang-dev \
+        libsoapysdr-dev \
+        pkg-config \
         protobuf-compiler \
     && rm --recursive --force /var/lib/apt/lists/*
 

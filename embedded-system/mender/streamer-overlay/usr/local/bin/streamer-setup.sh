@@ -11,8 +11,8 @@ export DEBIAN_FRONTEND=noninteractive
 for attempt in $(seq 1 30); do
   if apt-get update && apt-get install --yes --no-install-recommends \
       libsoapysdr0.8 \
-      soapysdr-module-lms7 \
       soapysdr-module-airspy \
+      soapysdr-module-lms7 \
       soapysdr-tools; then
     touch "$marker"
     exit 0

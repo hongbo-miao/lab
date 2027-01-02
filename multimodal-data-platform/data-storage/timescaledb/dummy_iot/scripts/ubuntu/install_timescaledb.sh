@@ -5,7 +5,7 @@ set -e
 
 echo "# Install TimescaleDB"
 sudo apt-get update
-sudo apt-get install --yes gnupg postgresql-common apt-transport-https lsb-release wget
+sudo apt-get install --yes apt-transport-https gnupg lsb-release postgresql-common wget
 sudo YES=yes /usr/share/postgresql-common/pgdg/apt.postgresql.org.sh
 sudo wget --quiet --output-document=/usr/share/keyrings/timescaledb.asc https://packagecloud.io/timescale/timescaledb/gpgkey
 echo "deb [signed-by=/usr/share/keyrings/timescaledb.asc] https://packagecloud.io/timescale/timescaledb/ubuntu/ $(lsb_release -c -s) main" | sudo tee /etc/apt/sources.list.d/timescaledb.list
