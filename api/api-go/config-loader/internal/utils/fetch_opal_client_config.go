@@ -30,11 +30,11 @@ type OPALClient struct {
 	Config       string
 }
 
-func FetchOPALClientConfig(pg *pgxpool.Pool, opalClientID string) (*OPALClientConfig, error) {
+func FetchOPALClientConfig(ctx context.Context, pg *pgxpool.Pool, opalClientID string) (*OPALClientConfig, error) {
 	log.Info().Str("opalClientID", opalClientID).Msg("FetchOPALClientConfig")
 
 	opalClient := new(OPALClient)
-	err := pg.QueryRow(context.Background(), "SELECT config FROM opal_client WHERE id = $1", opalClientID).Scan(&opalClient.Config)
+	err := pg.QueryRow(ctx, "SELECT config FROM opal_client WHERE id = $1", opalClientID).Scan(&opalClient.Config)
 	if err != nil {
 		log.Error().Err(err).Msg("pg.QueryRow")
 		return nil, err

@@ -1,6 +1,7 @@
 package controllers
 
 import (
+	"context"
 	"github.com/buger/jsonparser"
 	"github.com/gin-gonic/gin"
 	"github.com/hongbo-miao/lab/api/api-go/config-loader/internal/utils"
@@ -22,7 +23,9 @@ func OPADBCDC(pg *pgxpool.Pool) gin.HandlerFunc {
 			return
 		}
 
-		opalClientConfig, err := utils.FetchOPALClientConfig(pg, opalClientID)
+		ctx, cancel := context.WithTimeout(c.Request.Context(), requestTimeout)
+		defer cancel()
+		opalClientConfig, err := utils.FetchOPALClientConfig(ctx, pg, opalClientID)
 		if err != nil {
 			log.Error().Err(err).Msg("FetchOPALClientConfig")
 			c.JSON(http.StatusInternalServerError, gin.H{
@@ -31,7 +34,7 @@ func OPADBCDC(pg *pgxpool.Pool) gin.HandlerFunc {
 			return
 		}
 
-		_, err = utils.ConfigureOPALClient(opalClientConfig)
+		_, err = utils.ConfigureOPALClient(ctx, opalClientConfig)
 		if err != nil {
 			log.Error().Err(err).Msg("ConfigureOPALClient")
 			c.JSON(http.StatusInternalServerError, gin.H{
