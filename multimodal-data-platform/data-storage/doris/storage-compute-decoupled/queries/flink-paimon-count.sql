@@ -1,3 +1,4 @@
+-- noqa: disable=LT02
 create catalog paimon_catalog with (
     'type' = 'paimon',
     'warehouse' = 's3://paimon-warehouse/',

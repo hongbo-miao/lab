@@ -1,4 +1,5 @@
 -- Query metadata
+-- noqa: disable=LT02
 desc files (
     "aws.s3.region" = "us-west-2",
     "aws.s3.use_aws_sdk_default_behavior" = "true",

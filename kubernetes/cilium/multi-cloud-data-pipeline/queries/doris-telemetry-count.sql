@@ -7,5 +7,8 @@
 -- transparently picking up the newer one.
 refresh catalog paimon_catalog;
 
-select count(*) as row_count, count(distinct device_id) as device_count
+-- noqa: disable=LT02
+select
+    count(*) as row_count,
+    count(distinct device_id) as device_count
 from paimon_catalog.telemetry.sensor_reading;
