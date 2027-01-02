@@ -15,7 +15,7 @@ FINGER_JOINTS = ("finger_left", "finger_right")
 CONTROL_STEP_S = 0.05
 PHYSICS_STEP_S = 0.002
 PHYSICS_STEPS_PER_CONTROL_STEP = round(CONTROL_STEP_S / PHYSICS_STEP_S)
-MAX_STEPS = 300
+MAX_STEPS_PER_GOAL = 300
 
 OBJECTS = (*(f"{color} cube" for color in CUBE_COLORS), "plate")
 

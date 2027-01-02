@@ -1,6 +1,7 @@
 import logging
 import time
 from collections.abc import Callable
+from dataclasses import replace
 
 import torch
 from agent.conversation import Conversation
@@ -25,6 +26,8 @@ FIRST_PRACTICE_SEED = 1_000_000
 def practice(
     model: PreTrainedModel,
     tokenizer: PreTrainedTokenizerBase,
+    style: Style,
+    options: Options,
     config: PracticeConfig,
     on_update: Callable[[PracticeUpdate], None],
 ) -> None:
@@ -39,13 +42,14 @@ def practice(
         start = time.perf_counter()
         episodes = []
         for group in range(config.group_count):
-            scene = create_scene(seed + group)
+            kind = style.practiced_kinds[(seed + group) % len(style.practiced_kinds)]
+            scene = create_scene(seed + group, kind)
             episodes += [
-                Episode(tokenizer, scene, Style.SHORT, seed * 100 + group * 10 + index)
+                Episode(tokenizer, scene, style, seed * 100 + group * 10 + index)
                 for index in range(config.group_size)
             ]
         seed += config.group_count
-        play(model, tokenizer, episodes, Options(temperature=1))
+        play(model, tokenizer, episodes, replace(options, temperature=1))
         play_seconds = time.perf_counter() - start
 
         start = time.perf_counter()

@@ -17,7 +17,8 @@ def create_examples(
     examples: list[Conversation] = []
     seed = 0
     while len(examples) < count:
-        episode = Episode(tokenizer, create_scene(seed), style, seed)
+        kind = style.practiced_kinds[seed % len(style.practiced_kinds)]
+        episode = Episode(tokenizer, create_scene(seed, kind), style, seed)
         solve(episode, style, random.Random(seed))  # noqa: S311
         if episode.success:
             examples.append(episode.conversation)

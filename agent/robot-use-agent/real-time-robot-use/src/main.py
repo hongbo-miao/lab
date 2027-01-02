@@ -46,11 +46,16 @@ def get_model_path(
 
         def save_progress(update: PracticeUpdate) -> None:
             updates.append(update)
-            save_learning_curve(updates, directory / "learning-curve.png")
+            save_learning_curve(
+                updates,
+                directory / f"{experiment.style}-learning-curve.png",
+            )
 
         practice(
             model,
             tokenizer,
+            experiment.style,
+            experiment.options,
             PracticeConfig(update_count=update_count),
             save_progress,
         )

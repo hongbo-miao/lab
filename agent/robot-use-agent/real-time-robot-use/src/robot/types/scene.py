@@ -10,14 +10,23 @@ class CubePose:
 
 
 @dataclass(frozen=True)
-class Scene:
-    """One task: where everything starts, and which cube goes on the plate."""
+class Goal:
+    """One cube, and the plate or the cube that it goes on."""
 
-    target_color: str
+    cube: str
+    place: str
+
+
+@dataclass(frozen=True)
+class Scene:
+    """One task: where everything starts, and where it has to go."""
+
+    goals: tuple[Goal, ...]
     plate_x: float
     plate_y: float
     cubes: tuple[CubePose, ...]
 
     @property
     def instruction(self) -> str:
-        return f"put the {self.target_color} cube on the plate"
+        steps = [f"the {goal.cube} on the {goal.place}" for goal in self.goals]
+        return f"put {', then '.join(steps)}"
