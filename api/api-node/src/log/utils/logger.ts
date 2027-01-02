@@ -1,10 +1,7 @@
 import pino from 'pino';
-import config from '../../config.js';
 
 const logger = pino(
   {
-    ...(config.shouldPrettifyLog && { target: 'pino-pretty' }),
-
     // https://getpino.io/#/docs/redaction
     redact: ['buffer'],
   },

@@ -11,14 +11,11 @@ dotenvFlow.config();
 const {
   // eslint-disable-next-line @typescript-eslint/ban-ts-comment
   // @ts-expect-error
-  argv: { hideHttpLog, prettifyLog },
+  argv: { hideHttpLog },
 } = yargs(hideBin(process.argv));
 
 if (hideHttpLog != null && typeof hideHttpLog !== 'boolean') {
   throw new Error('Failed to read hideHttpLog.');
-}
-if (prettifyLog != null && typeof prettifyLog !== 'boolean') {
-  throw new Error('Failed to read prettifyLog.');
 }
 
 const {
@@ -112,7 +109,6 @@ const sharedCORSAllowOrigins = [
 
 type Config = {
   shouldHideHttpLog: boolean;
-  shouldPrettifyLog: boolean;
   nodeEnv: 'development' | 'production' | 'test';
   httpProtocol: string;
   port: number;
@@ -134,7 +130,6 @@ type Config = {
 
 const config: Config = {
   shouldHideHttpLog: hideHttpLog === true,
-  shouldPrettifyLog: prettifyLog === true,
   nodeEnv: NODE_ENV,
   httpProtocol: HTTP_PROTOCOL,
   port: Number(PORT),
