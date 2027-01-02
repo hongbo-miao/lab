@@ -94,10 +94,16 @@ name: . Static Type Check
       hm-promptfoo:
         required: true
         type: boolean
+      livekit-web:
+        required: true
+        type: boolean
       mobile-android:
         required: true
         type: boolean
       mobile-react-native:
+        required: true
+        type: boolean
+      pulsar-audio-stream-web:
         required: true
         type: boolean
       voice-dictation:
@@ -882,6 +888,24 @@ jobs:
         run: |
           pnpm run static-type-check-typescript
 
+  static-type-check-typescript-livekit-web:
+    name: TypeScript (livekit-web)
+    if: ${{ inputs.workflow || inputs.livekit-web }}
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Set up pnpm
+        uses: pnpm/setup@731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1 # v3.2.0
+        with:
+          working-directory: multimodal-data-platform/media-streaming/livekit/web
+          require-lockfile: true
+      - name: Static type check TypeScript
+        working-directory: multimodal-data-platform/media-streaming/livekit/web
+        run: |
+          pnpm run static-type-check-typescript
+
   static-type-check-typescript-mobile-react-native:
     name: TypeScript (mobile-react-native)
     if: ${{ inputs.workflow || inputs.mobile-react-native }}
@@ -897,6 +921,24 @@ jobs:
           require-lockfile: true
       - name: Static type check TypeScript
         working-directory: mobile/mobile-react-native
+        run: |
+          pnpm run static-type-check-typescript
+
+  static-type-check-typescript-pulsar-audio-stream-web:
+    name: TypeScript (pulsar-audio-stream-web)
+    if: ${{ inputs.workflow || inputs.pulsar-audio-stream-web }}
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Set up pnpm
+        uses: pnpm/setup@731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1 # v3.2.0
+        with:
+          working-directory: multimodal-data-platform/data-processing/pulsar/audio-stream/audio-stream-web
+          require-lockfile: true
+      - name: Static type check TypeScript
+        working-directory: multimodal-data-platform/data-processing/pulsar/audio-stream/audio-stream-web
         run: |
           pnpm run static-type-check-typescript
 
