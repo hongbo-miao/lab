@@ -4,9 +4,9 @@ update-lock-file:
 install-dependencies:
     uv sync --dev
 
-# Train the model, then film it before and after practice
-dev:
-    uv run poe dev
+# Train the model, then film it before and after practice, or film the given experiments
+dev *experiments:
+    uv run poe dev {{ experiments }}
 
 # Compare all experiments, or only the given ones
 evaluate *experiments:

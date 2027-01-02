@@ -13,11 +13,12 @@ def create_examples(
     style: Style,
     count: int,
 ) -> list[Conversation]:
-    """Let the expert try tasks, and keep only the successful tries."""
+    """Let the expert try tasks, and keep the same number of successful tries of each kind."""
     examples: list[Conversation] = []
     seed = 0
     while len(examples) < count:
-        episode = Episode(tokenizer, create_scene(seed), style, seed)
+        kind = style.practiced_kinds[len(examples) % len(style.practiced_kinds)]
+        episode = Episode(tokenizer, create_scene(seed, kind), style, seed)
         solve(episode, style, random.Random(seed))  # noqa: S311
         if episode.success:
             examples.append(episode.conversation)

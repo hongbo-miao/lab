@@ -27,9 +27,9 @@ class TestRobot:
     def test_puts_the_cube_on_the_plate(self) -> None:
         simulator, session = create_session()
         session.run(
-            f'cube = robot.measure("{simulator.target}")\n'
+            f'cube = robot.measure("{simulator.goals[0].cube}")\n'
             "robot.goto(cube.x, cube.y, cube.top + 0.08, cube.yaw)\n"
-            f'cube = robot.measure("{simulator.target}")\n'
+            f'cube = robot.measure("{simulator.goals[0].cube}")\n'
             "robot.goto(cube.x, cube.y, cube.top - 0.02)",
         )
         assert session.run("print(robot.close())") == "True"

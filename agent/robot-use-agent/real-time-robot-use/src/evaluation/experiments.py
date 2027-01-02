@@ -4,6 +4,8 @@ from agent.types.options import Options
 from agent.types.style import Style
 from evaluation.types.experiment import Experiment
 
+MANY_TASKS_OPTIONS = Options(max_answers=10, max_answer_tokens=160)
+
 # The first one is the one to compare with
 EXPERIMENTS = (
     Experiment("copy-expert", has_practiced=False),
@@ -38,4 +40,18 @@ EXPERIMENTS = (
         options=Options(guess_and_check=True),
     ),
     Experiment("everything", options=Options(guess_and_check=True)),
+    Experiment(
+        "many-tasks-copied",
+        style=Style.MANY_TASKS,
+        has_practiced=False,
+        options=MANY_TASKS_OPTIONS,
+    ),
+    Experiment(
+        "notes-copied",
+        style=Style.NOTES,
+        has_practiced=False,
+        options=MANY_TASKS_OPTIONS,
+    ),
+    Experiment("many-tasks", style=Style.MANY_TASKS, options=MANY_TASKS_OPTIONS),
+    Experiment("notes", style=Style.NOTES, options=MANY_TASKS_OPTIONS),
 )

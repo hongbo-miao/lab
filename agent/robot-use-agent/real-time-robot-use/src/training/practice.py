@@ -1,6 +1,7 @@
 import logging
 import time
 from collections.abc import Callable
+from dataclasses import replace
 
 import torch
 from agent.conversation import Conversation
@@ -15,6 +16,7 @@ from training.types.practice_update import PracticeUpdate
 from training.types.training_config import PracticeConfig
 from training.utils.calculate_advantages import calculate_advantages
 from training.utils.calculate_log_probabilities import calculate_log_probabilities
+from training.utils.free_memory import free_memory
 from transformers import PreTrainedModel, PreTrainedTokenizerBase
 
 logger = logging.getLogger(__name__)
@@ -25,6 +27,8 @@ FIRST_PRACTICE_SEED = 1_000_000
 def practice(
     model: PreTrainedModel,
     tokenizer: PreTrainedTokenizerBase,
+    style: Style,
+    options: Options,
     config: PracticeConfig,
     on_update: Callable[[PracticeUpdate], None],
 ) -> None:
@@ -39,13 +43,14 @@ def practice(
         start = time.perf_counter()
         episodes = []
         for group in range(config.group_count):
-            scene = create_scene(seed + group)
+            kind = style.practiced_kinds[(seed + group) % len(style.practiced_kinds)]
+            scene = create_scene(seed + group, kind)
             episodes += [
-                Episode(tokenizer, scene, Style.SHORT, seed * 100 + group * 10 + index)
+                Episode(tokenizer, scene, style, seed * 100 + group * 10 + index)
                 for index in range(config.group_size)
             ]
         seed += config.group_count
-        play(model, tokenizer, episodes, Options(temperature=1))
+        play(model, tokenizer, episodes, replace(options, temperature=1))
         play_seconds = time.perf_counter() - start
 
         start = time.perf_counter()
@@ -104,6 +109,7 @@ def learn_from_tries(
         weighted = log_probabilities * advantages[:, None].to(model.device)
         loss = -weighted[is_answer].sum() / answer_token_count
         loss.backward()
+        free_memory()
     torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
     optimizer.step()
     optimizer.zero_grad()

@@ -1,5 +1,7 @@
 from dataclasses import dataclass
 
+from robot.types.task_kind import TaskKind
+
 
 @dataclass(frozen=True)
 class EvaluationResult:
@@ -10,3 +12,4 @@ class EvaluationResult:
     tokens_per_task: float
     seconds_per_answer: float
     seconds_per_task: float
+    success_rate_by_new_kind: dict[TaskKind, float]

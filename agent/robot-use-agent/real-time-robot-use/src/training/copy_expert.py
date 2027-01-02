@@ -6,6 +6,7 @@ from agent.types.style import Style
 from training.types.training_config import CopyConfig
 from training.utils.calculate_log_probabilities import calculate_log_probabilities
 from training.utils.create_examples import create_examples
+from training.utils.free_memory import free_memory
 from transformers import PreTrainedModel, PreTrainedTokenizerBase
 
 logger = logging.getLogger(__name__)
@@ -39,6 +40,7 @@ def copy_expert(
         torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
         optimizer.step()
         optimizer.zero_grad()
+        free_memory()
         if step % 10 == 0:
             logger.info(f"Copy step {step}/{len(batches)}, loss {loss.item():.3f}")
 

@@ -28,10 +28,12 @@ It runs on a CPU, an Apple silicon GPU or an NVIDIA GPU. The first run trains th
 just dev
 just evaluate
 just evaluate practice
+just dev many-tasks notes
 just test
 ```
 
 - `just dev`: train, then film the same task before and after practice, as GIFs in `output`
+- `just dev` with names: film those experiments instead. The ones with many tasks build a tower of three cubes
 - `just evaluate`: compare every experiment with the first one. With names, it only runs those
 
 To try a new idea, add a switch for it, use it where the idea belongs, and add a line to `src/evaluation/experiments.py`.
@@ -76,6 +78,7 @@ If all 8 tries end the same, every advantage is 0. There is nothing to compare, 
 | --- | --- |
 | **Copy first** | Without copying, the untrained model never succeeds. All tries get the same score, so practice would have nothing to learn from. |
 | **Short answers** | Write only the code, without explaining it first. Every word costs time. |
+| **Notes in the code** | Write short comments about what the code doesn't say, such as which cube comes next. See [below](#notes-in-the-code). |
 | **Measuring tool** | Ask the robot for a position in meters, instead of calculating it from a picture's columns and rows. Small models are bad at arithmetic. |
 | **Several moves per answer** | Write a whole phase, such as "go there, go down, close", in one answer. Python variables like `cube` stay for the next answer. |
 | **Remember the conversation** | Read only what is new, instead of everything again for each answer. This is also called a KV cache. |
@@ -99,7 +102,7 @@ Measured on an Apple M5 Pro with PyTorch. Every experiment gets the same 100 new
 | `guess-and-check` | 74% | 0% | 3.5 | 214 | 0.06 s | 0.19 s |
 | `everything` | 100% | 100% | 3.0 | 164 | 0.07 s | 0.18 s |
 
-All experiments copied the expert, except `untrained`. Only `practice` and `everything` also practiced. Differences of a few points are luck.
+All experiments copied the expert, except `untrained`. Only `practice` and `everything` also practiced. The experiments with many tasks have [their own table](#notes-in-the-code). Differences of a few points are luck.
 
 - **Practice teaches the second look.** Six training runs with different luck went from 71-74% to 96-100%. When the model picks tokens at random by their probability, as in practice, they reach 95-99%
 - **Long thinking takes three times as long and doesn't help here.** The thinking was written for this example, about 130 tokens per answer. Real reasoning models can write thousands
@@ -107,6 +110,34 @@ All experiments copied the expert, except `untrained`. Only `practice` and `ever
 - **One move per answer isn't slower for the model here**, because it writes about as many tokens. Every extra answer would cost more with a network in between
 - **Remembering the conversation saves little**, because these conversations are only about 360 tokens long
 - **Guess and check is about 5 times as fast, with the same success.** The code is very regular, so the model runs 8 times per answer instead of 61
+
+### Notes in the Code
+
+Code says how the hand moves, but not why. `cube` was the red cube a moment ago, and is the green one now. [PyRUA-Coder](https://arxiv.org/abs/2612.17172) adds only what the code leaves out, as short comments. Its authors found that this helps mostly on tasks that the model has never seen.
+
+To try that, two models learn the same moves, and one of them also writes notes:
+
+```python
+# now: blue cube on plate
+# later: green cube on blue cube, red cube on green cube
+cube = robot.measure("blue cube")
+place = robot.measure("plate")
+```
+
+Both practice four kinds of tasks with one to three steps, where A, B and C are cubes: "A on the plate", "A on B", "A on the plate, B on C" and "A on the plate, B on C, A on B". The towers in the test are new to both. Average of three training runs, with the lowest and the highest in brackets:
+
+| Experiment | Practiced kinds | New: A on B, C on A | New: A on the plate, B on A | New: A on the plate, B on A, C on B |
+| --- | --- | --- | --- | --- |
+| `many-tasks-copied` | 55% (54-55) | 17% (17-18) | 55% (55-55) | 5% (5-6) |
+| `notes-copied` | 46% (45-47) | 23% (21-25) | 35% (33-36) | 14% (14-14) |
+| `many-tasks` | 77% (50-100) | 14% (0-29) | 61% (0-99) | 35% (0-79) |
+| `notes` | 93% (78-100) | 81% (54-95) | 93% (80-99) | 90% (74-98) |
+
+- **Notes keep the plan.** On 150 towers of three cubes, the practiced models with notes planned all three steps correctly every time. Without notes they did in 38. They often picked up a cube that was already in place
+- **Notes don't steady the hand.** In the weakest run with notes, every plan was right, but cubes were released off-centre and fell off
+- **Practice is a gamble with few runs.** Without notes, one run got worse with practice and another reached 100% on the practiced kinds. In that second run, the model without notes beat the one with notes on three of the four columns. Three runs are enough to see that the plans differ, but not for exact success rates
+- **Notes cost little.** They add about 15% more tokens per answer, where long thinking writes about three times as many
+- **The plan has to be as long as the longest task.** In a first trial without three-step tasks, the notes never listed a third step
 
 ### Where the Time Goes
 
@@ -117,16 +148,16 @@ With one robot, the GPU needs about 78% of an answer's time, and 90% with guess 
 ### What Is Simplified
 
 - The model reads text and never sees a picture. `measure` gets the position from the simulator and adds an error that grows with distance
-- There is one kind of task, and the test differs from practice only in where things are
+- Most experiments have one kind of task, and the test differs from practice only in where things are. The experiments with many tasks have seven kinds, all with the same cubes and plate
+- The robot never tries again after a failed grasp, because the expert never shows that
 - The hand floats, without an arm
 - Fast-RUA uses a 27B vision language model for its practice stage, a separate trained model for guessing, and far more tasks
 
 ### What Comes Next
 
-- Short notes in the code instead of thinking, from [PyRUA-Coder](https://arxiv.org/abs/2612.17172)
 - Pictures, with a small vision language model
 - A learned skill, like in [π1](https://www.pi.website/blog/pi1), as a tool that the code can call
-- Harder tasks that were never practiced
+- Notice a failed grasp, and try again
 
 ### Where to Start Reading
 

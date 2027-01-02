@@ -4,8 +4,7 @@ import mujoco
 import numpy as np
 from agent.episode import Episode
 from agent.play import play
-from agent.types.options import Options
-from agent.types.style import Style
+from evaluation.types.experiment import Experiment
 from PIL import Image
 from robot.types.scene import Scene
 from transformers import PreTrainedModel, PreTrainedTokenizerBase
@@ -18,11 +17,12 @@ LAST_FRAME_SECONDS = 2
 def save_video(
     model: PreTrainedModel,
     tokenizer: PreTrainedTokenizerBase,
+    experiment: Experiment,
     scene: Scene,
     path: Path,
 ) -> Episode:
     """Film the robot while the model does one task."""
-    episode = Episode(tokenizer, scene, Style.SHORT, seed=0)
+    episode = Episode(tokenizer, scene, experiment.style, seed=0)
     simulator = episode.simulator
     frames: list[Image.Image] = []
     with mujoco.Renderer(simulator.model, FRAME_SIZE[1], FRAME_SIZE[0]) as renderer:
@@ -34,7 +34,7 @@ def save_video(
 
         film()
         simulator.on_step = film
-        play(model, tokenizer, [episode], Options())
+        play(model, tokenizer, [episode], experiment.options)
     frames += [frames[-1]] * (10 * LAST_FRAME_SECONDS)
     frames[0].save(path, save_all=True, append_images=frames[1:], duration=100, loop=0)
     return episode

@@ -10,6 +10,7 @@ from evaluation.types.experiment import Experiment
 from evaluation.utils.print_results import print_results
 from evaluation.utils.save_learning_curve import save_learning_curve
 from evaluation.utils.save_video import save_video
+from robot.types.task_kind import TaskKind
 from robot.utils.create_scene import create_scene
 from training.copy_expert import copy_expert
 from training.practice import practice
@@ -35,7 +36,12 @@ def get_model_path(
     copied_path = directory / f"{experiment.style}-copied"
     if not copied_path.exists():
         model = load_model()
-        copy_expert(model, tokenizer, experiment.style, CopyConfig())
+        copy_expert(
+            model,
+            tokenizer,
+            experiment.style,
+            CopyConfig(example_count=600 if experiment.style.has_many_tasks else 300),
+        )
         model.save_pretrained(copied_path)
     if not experiment.has_practiced:
         return str(copied_path)
@@ -46,12 +52,20 @@ def get_model_path(
 
         def save_progress(update: PracticeUpdate) -> None:
             updates.append(update)
-            save_learning_curve(updates, directory / "learning-curve.png")
+            save_learning_curve(
+                updates,
+                directory / f"{experiment.style}-learning-curve.png",
+            )
 
         practice(
             model,
             tokenizer,
-            PracticeConfig(update_count=update_count),
+            experiment.style,
+            experiment.options,
+            PracticeConfig(
+                update_count=update_count,
+                batch_size=2 if experiment.style.has_many_tasks else 8,
+            ),
             save_progress,
         )
         model.save_pretrained(practiced_path)
@@ -68,13 +82,16 @@ def main() -> None:
     )
     parser.add_argument("--updates", type=int, default=20, help="practice updates")
     subparsers = parser.add_subparsers(dest="command", required=True)
-    subparsers.add_parser("film", help="train if needed, then film one task")
+    film_parser = subparsers.add_parser("film", help="train if needed, then film")
+    film_parser.add_argument(
+        "names",
+        nargs="*",
+        help="before and after practice if left out",
+    )
     evaluate_parser = subparsers.add_parser("evaluate", help="compare the experiments")
     evaluate_parser.add_argument("names", nargs="*", help="all if left out")
     arguments = parser.parse_args()
-    unknown = set(getattr(arguments, "names", [])) - {
-        experiment.name for experiment in EXPERIMENTS
-    }
+    unknown = set(arguments.names) - {experiment.name for experiment in EXPERIMENTS}
     if unknown:
         parser.error(f"unknown experiments: {', '.join(sorted(unknown))}")
 
@@ -82,19 +99,26 @@ def main() -> None:
     directory = OUTPUT_DIRECTORY / f"seed-{arguments.seed}"
     tokenizer = load_tokenizer()
     if arguments.command == "film":
-        for name, experiment in (
-            ("before-practice", Experiment("copy-expert", has_practiced=False)),
-            ("after-practice", Experiment("practice")),
-        ):
+        for experiment in EXPERIMENTS:
+            if experiment.name not in (arguments.names or ("copy-expert", "practice")):
+                continue
             model = load_model(
                 get_model_path(tokenizer, experiment, directory, arguments.updates),
             )
-            save_video(
+            # Film towers, which were never practiced, if the model learned many tasks
+            kind = (
+                TaskKind.TALL_PLATE_TOWER
+                if experiment.style.has_many_tasks
+                else TaskKind.PLATE
+            )
+            episode = save_video(
                 model,
                 tokenizer,
-                create_scene(VIDEO_SEED),
-                directory / f"{name}.gif",
+                experiment,
+                create_scene(VIDEO_SEED, kind),
+                directory / f"{experiment.name}.gif",
             )
+            logger.info(f"{experiment.name}: success {episode.success}")
         return
     first, *others = EXPERIMENTS
     chosen = [

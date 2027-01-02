@@ -20,8 +20,12 @@ def solve(episode: Episode, style: Style, rng: random.Random) -> None:
         Style.LONG_THINKING: write_long_thinking_answers,
         Style.OWN_MATH: write_own_math_answers,
     }
-    look_twice = rng.random() < LOOK_TWICE_CHANCE
-    for answer in writers[style](episode, look_twice, rng.choice(GRASP_DEPTHS_M)):
+    if style.has_many_tasks:
+        answers = write_goal_answers(episode, rng, style == Style.NOTES)
+    else:
+        look_twice = rng.random() < LOOK_TWICE_CHANCE
+        answers = writers[style](episode, look_twice, rng.choice(GRASP_DEPTHS_M))
+    for answer in answers:
         episode.conversation.add_answer_text(answer)
         episode.act(answer)
         if episode.simulator.over:
@@ -33,7 +37,7 @@ def write_short_answers(
     look_twice: bool,
     depth: float,
 ) -> Iterator[str]:
-    cube = f'robot.measure("{episode.scene.target_color} cube")'
+    cube = f'robot.measure("{episode.scene.goals[0].cube}")'
     yield f'cube = {cube}\nplate = robot.measure("plate")\nprint(cube)\nprint(plate)'
     second_look = f"cube = {cube}\n" if look_twice else ""
     yield (
@@ -49,6 +53,49 @@ def write_short_answers(
         "robot.open()\n"
         "robot.goto(plate.x, plate.y, 0.15)"
     )
+
+
+def write_goal_answers(
+    episode: Episode,
+    rng: random.Random,
+    has_notes: bool,
+) -> Iterator[str]:
+    """Move one cube after the other. Notes say only what the code does not."""
+
+    def note(text: str) -> str:
+        return f"# {text}\n" if has_notes else ""
+
+    goals = episode.scene.goals
+    for index, goal in enumerate(goals):
+        cube, place = (
+            f'{variable} = robot.measure("{name}")\n'
+            for variable, name in (("cube", goal.cube), ("place", goal.place))
+        )
+        next_goals = [f"{goal.cube} on {goal.place}" for goal in goals[index + 1 :]]
+        yield (
+            f"{note(f'now: {goal.cube} on {goal.place}')}"
+            f"{note(f'later: {", ".join(next_goals) or "nothing"}')}"
+            f"{cube}{place}print(cube)\nprint(place)"
+        )
+        second_look = cube if rng.random() < LOOK_TWICE_CHANCE else ""
+        yield (
+            f"{note(f'fetch the {goal.cube}')}"
+            "robot.goto(cube.x, cube.y, cube.top + 0.08, cube.yaw)\n"
+            f"{second_look}"
+            f"robot.goto(cube.x, cube.y, cube.top - {rng.choice(GRASP_DEPTHS_M)})\n"
+            "print(robot.close())"
+        )
+        second_look = place if rng.random() < LOOK_TWICE_CHANCE else ""
+        yield (
+            f"{note(f'bring the {goal.cube} to the {goal.place}')}"
+            "robot.goto(cube.x, cube.y, 0.24)\n"
+            "robot.goto(place.x, place.y, 0.24)\n"
+            "robot.goto(place.x, place.y, place.top + 0.08)\n"
+            f"{second_look}"
+            "robot.goto(place.x, place.y, place.top + 0.03)\n"
+            "robot.open()\n"
+            "robot.goto(place.x, place.y, 0.24)"
+        )
 
 
 def write_one_move_answers(
@@ -70,12 +117,12 @@ def write_long_thinking_answers(
     depth: float,
 ) -> Iterator[str]:
     """Write the same code, after explaining every step in words."""
-    color = episode.scene.target_color
+    cube = episode.scene.goals[0].cube
     thoughts = (
         lambda: (
             f"The task is to {episode.scene.instruction}. First I need to know where things are. "
-            f"There are three cubes on the table, and only the {color} one matters. "
-            f"I also need the plate, because that is where the {color} cube has to go. "
+            f"There are three cubes on the table, and only the {cube} matters. "
+            f"I also need the plate, because that is where the {cube} has to go. "
             "I will measure both, keep them in variables, and print them so that I can check the numbers "
             "before I move the hand."
         ),
@@ -108,7 +155,7 @@ def write_own_math_answers(
     depth: float,
 ) -> Iterator[str]:
     """Make the same moves from pixels, with the math done in words."""
-    name = f"{episode.scene.target_color} cube"
+    name = episode.scene.goals[0].cube
     yield f'print(robot.look("{name}"))\nprint(robot.look("plate"))'
     cube, cube_math = calculate_position(episode.results[-1].split("\n")[0])
     plate, plate_math = calculate_position(episode.results[-1].split("\n")[1])
