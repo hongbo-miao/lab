@@ -6,7 +6,7 @@ kubectl port-forward service/argocd-server --namespace=argocd 31026:443 &
 ARGOCD_PASSWORD=$(kubectl get secret argocd-initial-admin-secret \
   --namespace=argocd \
   --output=jsonpath="{.data.password}" | \
-  base64 -d && echo)
+  base64 --decode && echo)
 argocd login localhost:31026 --username=admin --password="${ARGOCD_PASSWORD}" --insecure
 kubectl apply --filename=kubernetes/manifests/argocd/hm-application.yaml
 argocd app sync hm-application --grpc-web --local=kubernetes/manifests/west

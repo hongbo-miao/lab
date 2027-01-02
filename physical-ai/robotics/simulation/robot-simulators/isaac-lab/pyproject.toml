@@ -19,8 +19,8 @@ dev = [
 # Accepts the NVIDIA Omniverse EULA: https://docs.isaacsim.omniverse.nvidia.com/latest/common/NVIDIA_Omniverse_License_Agreement.html
 [tool.run-script]
 dev = [
-  "OMNI_KIT_ACCEPT_EULA=YES uv run python src/main.py --physics isaacsim_physx --scene-publisher rerun",
-  "OMNI_KIT_ACCEPT_EULA=YES uv run python src/main.py --physics newton_mjwarp --scene-publisher rerun",
+  "OMNI_KIT_ACCEPT_EULA=YES uv run python src/main.py --physics=isaacsim_physx --scene-publisher=rerun",
+  "OMNI_KIT_ACCEPT_EULA=YES uv run python src/main.py --physics=newton_mjwarp --scene-publisher=rerun",
 ]
 test = "uv run pytest --verbose --verbose"
 test-coverage = "uv run pytest --cov=. --cov-report=xml"

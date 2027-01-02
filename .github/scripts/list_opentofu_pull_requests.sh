@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-set -euo pipefail
+set -e -u -o pipefail
 
 # Lists the open pull requests that change an OpenTofu project, the oldest first
 project=$1

@@ -8,7 +8,7 @@ class TestMain:
         flow_path = Path(__file__).with_name("main.py")
 
         result = subprocess.run(  # noqa: S603
-            [sys.executable, str(flow_path), "run", "--name", "Rose"],
+            [sys.executable, str(flow_path), "run", "--name=Rose"],
             cwd=tmp_path,
             env={"HOME": str(tmp_path), "USERNAME": "test"},
             capture_output=True,

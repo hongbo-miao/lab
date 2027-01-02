@@ -8,6 +8,6 @@ for cluster in "${CLUSTERS[@]}"; do
   kubectl patch deployment traefik \
     --context="k3d-${cluster}" \
     --namespace=hm-traefik \
-    --patch "$(cat kubernetes/patches/traefik-deployment-patch.yaml)"
+    --patch="$(cat kubernetes/patches/traefik-deployment-patch.yaml)"
   echo "=================================================="
 done

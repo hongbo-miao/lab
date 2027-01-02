@@ -16,7 +16,7 @@
     "static-type-check-typescript": "svelte-check",
     "storybook": "storybook dev --port=6006",
     "storybook-build": "storybook build",
-    "storybook-publish": "chromatic --build-script-name storybook-build",
+    "storybook-publish": "chromatic --build-script-name=storybook-build",
     "test": "vitest run",
     "test-coverage": "vitest run --coverage",
     "test-ui": "vitest --ui",

@@ -3,7 +3,7 @@ set -e
 
 echo "# Install Yugabyte Operator"
 # https://github.com/yugabyte/yugabyte-k8s-operator
-YUGABYTE_OPERATOR_DIR="$(mktemp -d)"
+YUGABYTE_OPERATOR_DIR="$(mktemp --directory)"
 git clone --depth=1 --branch=v0.1.7 https://github.com/yugabyte/yugabyte-k8s-operator.git "${YUGABYTE_OPERATOR_DIR}"
 kubectl apply --server-side --filename="${YUGABYTE_OPERATOR_DIR}/crd/concatenated_crd.yaml"
 helm upgrade \
@@ -13,7 +13,7 @@ helm upgrade \
   --namespace=hm-yugabyte \
   --create-namespace \
   --values=kubernetes/manifests/yugabyte/helm/my-values.yaml
-rm -rf "${YUGABYTE_OPERATOR_DIR}"
+rm -r -f "${YUGABYTE_OPERATOR_DIR}"
 # kubectl delete ybuniverse yugabyte --namespace=hm-yugabyte
 # helm uninstall yugabyte-k8s-operator --namespace=hm-yugabyte
 # kubectl delete namespace hm-yugabyte

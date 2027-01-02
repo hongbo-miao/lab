@@ -30,7 +30,7 @@ dev = [
 ]
 
 [tool.run-script]
-dev = "uv run dagster dev --python-file src/definitions.py"
+dev = "uv run dagster dev --python-file=src/definitions.py"
 test = "uv run pytest --verbose --verbose"
 test-coverage = "uv run pytest --cov=. --cov-report=xml"
 

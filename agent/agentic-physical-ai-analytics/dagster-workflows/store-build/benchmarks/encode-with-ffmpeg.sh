@@ -2,7 +2,7 @@
 # Re-encode every source video of the dataset with one AV1 encoder, with ingest's settings, through
 # the ffmpeg CLI. Prints camera-hours, wall time, CPU-hours, size and mean PSNR as one JSON line.
 # Usage: encode-with-ffmpeg.sh <dataset dir> <libsvtav1|av1_nvenc> <parallel jobs>
-set -euo pipefail
+set -e -u -o pipefail
 
 dataset="$1"
 encoder="$2"
@@ -18,7 +18,7 @@ export OPTIONS="${options[*]}"
 
 encode() {
   local name
-  name="$(echo "$1" | md5sum | cut --characters=1-12)"
+  name="$(echo "$1" | md5sum | cut -c1-12)"
   # shellcheck disable=SC2086
   ffmpeg -v error -nostdin -i "$1" -an -c:v "${encoder}" ${OPTIONS} -pix_fmt yuv420p -g 1000 \
     -force_key_frames 'expr:gte(t,n_forced*1)' "${output}/${name}.mp4"
@@ -31,7 +31,7 @@ start="$(date +%s.%N)"
 # shellcheck disable=SC2016
 cpu="$( { /usr/bin/time --format=%U+%S bash -c \
   'printf "%s\0" "$@" | xargs --null --max-procs='"${jobs}"' --max-args=1 bash -c '"'"'encode "$0"'"'"'' \
-  _ "${videos[@]}" ; } 2>&1 >/dev/null | tail -1 | bc)"
+  _ "${videos[@]}" ; } 2>&1 >/dev/null | tail --lines=1 | bc)"
 wall="$(echo "$(date +%s.%N) - ${start}" | bc)"
 
 seconds=0
@@ -41,7 +41,7 @@ done
 # PSNR on the first 4 videos
 psnr=()
 for video in "${videos[@]:0:4}"; do
-  name="$(echo "${video}" | md5sum | cut --characters=1-12)"
+  name="$(echo "${video}" | md5sum | cut -c1-12)"
   psnr+=("$(ffmpeg -nostdin -i "${output}/${name}.mp4" -i "${video}" -lavfi psnr -f null - 2>&1 |
     grep --only-matching --perl-regexp 'average:\K[0-9.]+')")
 done
@@ -56,5 +56,5 @@ print(json.dumps({
     'source_mib': round(int(sys.argv[7]) / 2**20), 'output_mib': round(int(sys.argv[8]) / 2**20),
     'psnr_db': round(statistics.mean(map(float, sys.argv[9:])), 2),
 }))" "${seconds}" "${wall}" "${cpu}" "${encoder}" "${jobs}" "${#videos[@]}" \
-  "$(du --bytes --total "${videos[@]}" | tail -1 | cut --fields=1)" \
-  "$(du --bytes --summarize "${output}" | cut --fields=1)" "${psnr[@]}"
+  "$(du --bytes --total "${videos[@]}" | tail --lines=1 | cut -f1)" \
+  "$(du --bytes --summarize "${output}" | cut -f1)" "${psnr[@]}"

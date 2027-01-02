@@ -4,6 +4,6 @@ set -e
 echo "# Uninstall TimescaleDB"
 sudo systemctl stop postgresql
 sudo apt purge --yes postgresql postgresql-*
-sudo rm -r /var/lib/postgresql/backups/
-sudo rm -r /var/lib/postgresql/pg_wal_archive/
+sudo rm -r -f /var/lib/postgresql/backups/
+sudo rm -r -f /var/lib/postgresql/pg_wal_archive/
 echo "=================================================="

@@ -4,7 +4,7 @@ set -e
 # https://docs.yoctoproject.org/brief-yoctoprojectqs/index.html
 
 echo "# Clone Poky"
-sudo apt-get install --yes git
+sudo apt-get install --yes --no-install-recommends git
 git clone git://git.yoctoproject.org/poky
 cd poky
 git checkout kirkstone
@@ -13,7 +13,7 @@ source oe-init-build-env
 echo "# Build"
 # https://wiki.koansoftware.com/index.php/Upgrade_to_Yocto_honister_3.4
 sudo apt-get update
-sudo apt-get install --yes build-essential chrpath cpio debianutils diffstat gawk gcc git iputils-ping libegl1-mesa libsdl1.2-dev lz4 mesa-common-dev python3 python3-git python3-jinja2 python3-pexpect python3-pip python3-subunit socat texinfo unzip wget xterm xz-utils zstd
+sudo apt-get install --yes --no-install-recommends build-essential chrpath cpio debianutils diffstat gawk gcc git iputils-ping libegl1-mesa libsdl1.2-dev lz4 mesa-common-dev python3 python3-git python3-jinja2 python3-pexpect python3-pip python3-subunit socat texinfo unzip wget xterm xz-utils zstd
 
 # Speed up the build and guard against fetcher failures by using Shared State Cache mirrors and enabling Hash Equivalence.
 # Use pre-built artifacts rather than building them

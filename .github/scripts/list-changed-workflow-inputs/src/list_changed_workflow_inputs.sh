@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-set -euo pipefail
+set -e -u -o pipefail
 
 # List the inputs that start the workflow jobs changed between HEAD^1 and HEAD
 git diff --name-only --diff-filter=d HEAD^1 HEAD -- ':(glob).github/workflows/.*.yaml' | while read -r file; do

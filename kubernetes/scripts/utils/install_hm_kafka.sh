@@ -38,7 +38,7 @@ rm -f "${KAFKA_DATA_PATH}/kafka-truststore.jks"
 kubectl get secret hm-kafka-cluster-ca-cert \
   --namespace=hm-kafka \
   --output=jsonpath="{.data.ca\.crt}" \
-  | base64 -d \
+  | base64 --decode \
   > "${KAFKA_DATA_PATH}/ca.crt"
 keytool \
   -importcert \

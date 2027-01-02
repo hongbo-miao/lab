@@ -2,7 +2,7 @@
 set -e
 
 echo "# Physical backup timescaledb"
-sudo -u postgres pg_basebackup \
+sudo --user=postgres pg_basebackup \
   --host=localhost \
   --port=5432 \
   --username=postgres \

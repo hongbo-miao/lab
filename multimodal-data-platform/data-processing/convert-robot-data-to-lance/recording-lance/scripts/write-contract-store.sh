@@ -2,7 +2,7 @@
 # Write a Recording store with every converter's sample, for the Rust contract test:
 #   scripts/write-contract-store.sh <store folder>
 #   RECORDING_LANCE_CONTRACT_STORE=<store folder> cargo test --workspace --all-features
-set -euo pipefail
+set -e -u -o pipefail
 
 store="$(mkdir -p "$1" && cd "$1" && pwd)"
 converters="$(cd "$(dirname "$0")/../.." && pwd)"
