@@ -1,10 +1,6 @@
 #!/usr/bin/env bash
 set -e
 
-# echo "# Start minikube"
-# minikube start --driver=hyperkit --cpus=2 --memory=8g
-# echo "=================================================="
-
 echo "# Remove OPA"
 perl -p0i -e 's/# ---- OPA BEGIN ----.*?# ---- OPA END ----//sg' manifests/west/graphql-server-deployment.yaml
 echo "=================================================="

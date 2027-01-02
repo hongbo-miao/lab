@@ -13,9 +13,6 @@ set-up-k3d:
 set-up-kind:
     sh scripts/set_up_kind.sh
 
-set-up-minikube:
-    sh scripts/set_up_minikube.sh
-
 focus-opa-debug:
     sh scripts/utils/focus_opa_debug.sh
 
@@ -24,28 +21,6 @@ focus-pixie-debug:
 
 install-alpine:
     sh scripts/utils/install_hm_alpine.sh
-
-# minikube
-minikube-start-docker:
-    minikube start --driver=docker --cpus=4 --memory=8g
-
-minikube-start-hyperkit:
-    minikube start --driver=hyperkit --cpus=4 --memory=8g
-
-minikube-start-virtualbox:
-    minikube start --driver=virtualbox --cpus=4 --memory=8g
-
-minikube-mount:
-    minikube mount ./data:/data
-
-minikube-delete:
-    minikube delete
-
-minikube-dashboard:
-    minikube dashboard
-
-minikube-ip:
-    minikube ip
 
 # kind
 kind-create:
