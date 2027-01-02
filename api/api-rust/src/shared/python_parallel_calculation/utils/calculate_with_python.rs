@@ -2,7 +2,6 @@ use std::ffi::CString;
 use std::sync::Mutex;
 use std::time::Instant;
 
-use once_cell::sync::Lazy;
 use pyo3::types::{PyAny, PyAnyMethods, PyModule};
 use pyo3::{Py, Python};
 use rayon::prelude::{IntoParallelIterator, ParallelIterator};
@@ -11,7 +10,7 @@ use crate::shared::python_parallel_calculation::types::python_calculation_respon
 
 static PYTHON_MODULE_CODE: &str = include_str!("../scripts/compute_item.py");
 
-static PYTHON_FUNCTION: Lazy<Mutex<Option<Py<PyAny>>>> = Lazy::new(|| Mutex::new(None));
+static PYTHON_FUNCTION: Mutex<Option<Py<PyAny>>> = Mutex::new(None);
 
 fn initialize_python_function() -> Result<(), String> {
     let mut function_guard = PYTHON_FUNCTION
