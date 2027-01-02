@@ -619,10 +619,10 @@
       matchPackageNames: ['!docker.io/**'],
       minimumReleaseAgeBehaviour: 'timestamp-optional',
     },
-    // Disable updates for Docker images from Harbor registry
+    // Disable updates for Docker images from private registries
     {
       matchDatasources: ['docker'],
-      matchPackageNames: ['harbor.hongbomiao.com/**'],
+      matchPackageNames: ['272394222652.dkr.ecr.us-west-2.amazonaws.com/**', 'harbor.hongbomiao.com/**'],
       enabled: false,
     },
   ],
