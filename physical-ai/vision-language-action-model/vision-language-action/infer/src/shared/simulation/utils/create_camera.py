@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING
 import numpy as np
 
 if TYPE_CHECKING:
-    from omni.isaac.sensor import Camera
+    from isaacsim.sensors.camera import Camera
 
 logger = logging.getLogger(__name__)
 
@@ -28,8 +28,8 @@ def create_camera(
         Camera sensor object
 
     """
-    from omni.isaac.core import World  # noqa: PLC0415
-    from omni.isaac.sensor import Camera  # noqa: PLC0415
+    from isaacsim.core.api import World  # noqa: PLC0415
+    from isaacsim.sensors.camera import Camera  # noqa: PLC0415
 
     world = World.instance()
 

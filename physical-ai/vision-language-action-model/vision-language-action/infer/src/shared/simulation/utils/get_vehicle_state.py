@@ -18,8 +18,8 @@ def get_vehicle_state(
         Current VehicleState
 
     """
-    from omni.isaac.core import World  # noqa: PLC0415
-    from omni.isaac.core.utils.rotations import quat_to_euler_angles  # noqa: PLC0415
+    from isaacsim.core.api import World  # noqa: PLC0415
+    from isaacsim.core.utils.rotations import quat_to_euler_angles  # noqa: PLC0415
 
     world = World.instance()
 
@@ -31,7 +31,7 @@ def get_vehicle_state(
 
     current_time = world.current_time
 
-    # XFormPrim doesn't have velocity methods, so we use zeros
+    # SingleXFormPrim doesn't have velocity methods, so we use zeros
     # In a real implementation, you would use RigidPrim or track velocity manually
     state = VehicleState(
         position_x=float(position[0]),

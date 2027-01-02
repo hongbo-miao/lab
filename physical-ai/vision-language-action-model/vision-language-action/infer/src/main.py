@@ -39,7 +39,7 @@ def run_vla_episode(
     logger.info("Creating Isaac Sim environment")
     simulation_app = create_quadrotor_environment(headless=headless)
 
-    from omni.isaac.core import World  # noqa: PLC0415
+    from isaacsim.core.api import World  # noqa: PLC0415
 
     world = World.instance()
     world.reset()
