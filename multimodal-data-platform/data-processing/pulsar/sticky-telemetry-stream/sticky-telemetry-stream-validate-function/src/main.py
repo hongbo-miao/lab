@@ -47,9 +47,6 @@ def main() -> None:
                 message = consumer.receive(timeout_millis=RECEIVE_TIMEOUT_MS)
             except pulsar.Timeout:
                 continue
-            except pulsar.PulsarException:
-                logger.exception("Failed to receive message")
-                continue
 
             try:
                 raw_payload = message.data()
