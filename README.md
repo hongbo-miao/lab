@@ -709,7 +709,6 @@ Some experiments go beyond what's practical in production. Take what works for y
 - **OpenAeroStruct** - Aerostructural optimization
 - **OpenMDAO** - Multidisciplinary analysis and optimization
 - **OpenFOAM** - Computational fluid dynamics (CFD)
-- **SimScale** - Computational fluid dynamics (CFD), finite element analysis (FEA), thermal simulation
 - **ParaView** - Post-processing visualization
 - **PX4** - Flight control software
 - **CubeSat** - Miniaturized satellite
@@ -818,7 +817,6 @@ Some experiments go beyond what's practical in production. Take what works for y
 ### software-defined radio (SDR)
 
 - **SoapySDR** - Vendor-neutral software-defined radio (SDR) hardware abstraction library
-- **SDR++** - Cross-platform software-defined radio (SDR) receiver software
 - **RTLSDR-Airband** - Multichannel AM/narrowband-FM voice demodulator and audio streamer
 - **GNU Radio** - Signal processing runtime and software development toolkit for software-defined radio (SDR)
 - **Liquid-DSP** - Digital signal processing (DSP) library for software-defined radio (SDR)
@@ -1359,17 +1357,3 @@ Some experiments go beyond what's practical in production. Take what works for y
 - **Industrial Robot Systems**
   - **ISO 10218** - Robots and robotic devices — safety requirements for industrial robots
   - **ANSI/RIA R15.06-2012** - Industrial robots and robot systems — safety requirements
-
-# 🐋 highlights
-
-## aerospace
-
-### SimScale - computational fluid dynamics (CFD), finite element analysis (FEA), and thermal simulation
-
-![SimScale screenshot](https://github.com/hongbo-miao/lab/assets/3375461/953ec6ed-201e-4e59-bb43-f77c385d4054)
-
-## networking
-
-### SDR++ - software-defined radio receiver
-
-![SDR++ screenshot](https://github.com/user-attachments/assets/d4cc0078-4aa5-4393-9842-a8ce688fca4b)
