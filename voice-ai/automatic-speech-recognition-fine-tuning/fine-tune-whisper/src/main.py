@@ -12,6 +12,7 @@ from transformers import (
     WhisperForConditionalGeneration,
     WhisperProcessor,
 )
+from transformers.utils import is_torch_bf16_gpu_available
 
 logger = logging.getLogger(__name__)
 
@@ -207,7 +208,7 @@ def main() -> None:
         warmup_steps=50,
         max_steps=500,
         fp16=False,
-        bf16=True,  # Use bfloat16 for better precision
+        bf16=is_torch_bf16_gpu_available(),  # Use bfloat16 for better precision
         eval_strategy="steps",
         eval_steps=100,
         save_steps=100,
