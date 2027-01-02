@@ -267,7 +267,7 @@ dev = [
 requires-dist = [
     { name = "opencv-python", specifier = "==5.1.0.95" },
     { name = "supervision", specifier = "==0.34.4" },
-    { name = "ultralytics", specifier = "==8.4.266" },
+    { name = "ultralytics", specifier = "==8.4.268" },
 ]
 
 [package.metadata.requires-dev]
@@ -1094,7 +1094,7 @@ wheels = [
 
 [[package]]
 name = "ultralytics"
-version = "8.4.266"
+version = "8.4.268"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "numpy" },
@@ -1108,9 +1108,9 @@ dependencies = [
     { name = "ultralytics-platform" },
     { name = "ultralytics-thop" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/c6/dd/03adbf2ec34c996877819db53b567f50a5c8adc25b1e289dc8519e051fff/ultralytics-8.4.266.tar.gz", hash = "sha256:a83de12330a81175e4d52d4242f265a53b0904095293c5f44c52aa578cc36be7", size = 1388881, upload-time = "2026-12-30T02:03:04.516Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/2d/21/f3b940361de8321474e29f24496896fb5a399148235626d7185a00b6a6e4/ultralytics-8.4.268.tar.gz", hash = "sha256:39f80a34165d6557550885851b6bd386cda90692859085b4e7a765610c84b7ad", size = 1389980, upload-time = "2026-12-30T19:58:46.17Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/0d/73/99687b44b5570bbb98bb0490af32a1366deaae43b36137359091da157a37/ultralytics-8.4.266-py3-none-any.whl", hash = "sha256:423293b304ea1837b2012b9972d3303487f28fb27676735c59e59d957275dd3d", size = 1523154, upload-time = "2026-12-30T02:02:59.908Z" },
+    { url = "https://files.pythonhosted.org/packages/81/ba/b94d754d6447f660fa53a14c71191306a071a2d08ac94d6a39702003843e/ultralytics-8.4.268-py3-none-any.whl", hash = "sha256:cc71c4d71678eff04a4f9f245a10d5239fefe4b2b8dd1e850cd5478f8ba69906", size = 1524093, upload-time = "2026-12-30T19:58:42.357Z" },
 ]
 
 [[package]]
