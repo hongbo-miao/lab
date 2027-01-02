@@ -1,11 +1,18 @@
 package main
 
 import (
+	"bytes"
+	"compress/gzip"
 	"net"
+	"net/http"
+	"net/http/httptest"
 	"os"
 	"os/exec"
 	"strings"
 	"testing"
+
+	"github.com/rs/zerolog"
+	"github.com/rs/zerolog/log"
 )
 
 func TestMainFailsWhenPortIsInUse(t *testing.T) {
@@ -32,5 +39,33 @@ func TestMainFailsWhenPortIsInUse(t *testing.T) {
 	}
 	if !strings.Contains(string(output), "address already in use") {
 		t.Errorf("port error is missing in the output\n%s", output)
+	}
+}
+
+func TestLogsDecompressesGzipBody(t *testing.T) {
+	var logs bytes.Buffer
+	previousLogger := log.Logger
+	log.Logger = zerolog.New(&logs)
+	t.Cleanup(func() { log.Logger = previousLogger })
+
+	var body bytes.Buffer
+	gzipWriter := gzip.NewWriter(&body)
+	if _, err := gzipWriter.Write([]byte("decision-1")); err != nil {
+		t.Fatal(err)
+	}
+	if err := gzipWriter.Close(); err != nil {
+		t.Fatal(err)
+	}
+
+	w := httptest.NewRecorder()
+	req := httptest.NewRequest(http.MethodPost, "/logs", &body)
+	req.Header.Set("Content-Encoding", "gzip")
+	newRouter().ServeHTTP(w, req)
+
+	if w.Code != http.StatusOK {
+		t.Errorf("got status %d, want %d", w.Code, http.StatusOK)
+	}
+	if !strings.Contains(logs.String(), "decision-1") {
+		t.Errorf("decision is missing in the log: %s", logs.String())
 	}
 }
