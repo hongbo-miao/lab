@@ -22,7 +22,7 @@ spec:
           type: RuntimeDefault
       containers:
         - name: opal-broadcast-channel
-          image: docker.io/library/postgres:14.0-alpine
+          image: docker.io/library/postgres:19.0-alpine
           securityContext:
             runAsNonRoot: true
             runAsUser: 70

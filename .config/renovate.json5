@@ -31,6 +31,9 @@
       timeout: 180000,
     },
   ],
+  kubernetes: {
+    managerFilePatterns: ['kubernetes/manifests/**/*.yaml'],
+  },
   customManagers: [
     // Update Helm chart versions and image tags in Ansible and Argo CD files
     {
