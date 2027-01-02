@@ -1,4 +1,4 @@
-FROM docker.io/python:3.14.11-slim-trixie AS builder
+FROM docker.io/python:3.15.3-slim-trixie AS builder
 COPY --from=docker.io/astral/uv:0.14.0 /uv /uvx /bin/
 WORKDIR /opt/prefect/workflow
 ENV UV_COMPILE_BYTECODE=1 \
@@ -7,7 +7,7 @@ ENV UV_COMPILE_BYTECODE=1 \
 COPY ["pyproject.toml", "uv.lock", ".python-version", "./"]
 RUN uv sync --frozen --no-dev
 
-FROM docker.io/python:3.14.11-slim-trixie AS release
+FROM docker.io/python:3.15.3-slim-trixie AS release
 WORKDIR /opt/prefect/workflow
 ENV PATH="/venv/bin:$PATH"
 # Home folder is for Prefect settings
