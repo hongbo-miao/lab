@@ -98,7 +98,6 @@ module "github_actions_repository_permissions" {
     "sbt/setup-sbt@*",
     "schneegans/dynamic-badges-action@*",
     "swatinem/rust-cache@*",
-    "wagoid/commitlint-github-action@*",
   ]
 }
 
