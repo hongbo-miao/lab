@@ -7,6 +7,7 @@ pub struct AppConfig {
     pub log_level: tracing::Level,
     pub nats_url: String,
     pub nats_stream_name: String,
+    pub queue_group: String,
     pub subject_filter: String,
     pub postgres_url: String,
     pub postgres_max_connection_count: u8,
@@ -49,6 +50,7 @@ impl AppConfig {
             nats_url: std::env::var("NATS_URL").context("NATS_URL must be set")?,
             nats_stream_name: std::env::var("NATS_STREAM_NAME")
                 .context("NATS_STREAM_NAME must be set")?,
+            queue_group: std::env::var("QUEUE_GROUP").context("QUEUE_GROUP must be set")?,
             subject_filter: std::env::var("SUBJECT_FILTER")
                 .context("SUBJECT_FILTER must be set")?,
             postgres_url: std::env::var("POSTGRES_URL").context("POSTGRES_URL must be set")?,

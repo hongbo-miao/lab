@@ -1,11 +1,9 @@
 use anyhow::{Context, Result};
-use sqlx::PgPool;
 
-use crate::shared::postgres::services::write_transcription_to_postgres::write_transcription_to_postgres;
 use crate::shared::transcripts::types::transcript::{Transcript, TranscriptWord};
 use crate::transcription_capnp;
 
-pub async fn process_message(pool: &PgPool, payload: &[u8]) -> Result<()> {
+pub fn deserialize_transcript(payload: &[u8]) -> Result<Transcript> {
     let message_reader = capnp::serialize::read_message(
         &mut std::io::Cursor::new(payload),
         capnp::message::ReaderOptions::new(),
@@ -63,7 +61,7 @@ pub async fn process_message(pool: &PgPool, payload: &[u8]) -> Result<()> {
         words.push(word);
     }
 
-    let transcript = Transcript {
+    Ok(Transcript {
         stream_id,
         timestamp_ns,
         text,
@@ -73,7 +71,5 @@ pub async fn process_message(pool: &PgPool, payload: &[u8]) -> Result<()> {
         audio_data,
         audio_format,
         words,
-    };
-
-    write_transcription_to_postgres(pool, &transcript).await
+    })
 }
