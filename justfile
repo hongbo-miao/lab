@@ -6,6 +6,12 @@ jupyter-notebook-clean:
 lint-ansible:
     cd ai-infrastructure/ansible && just lint-ansible
 
+lint-bazel:
+    pnpm run lint-bazel
+
+lint-bazel-fix:
+    pnpm run lint-bazel-fix
+
 lint-c-cpp-cpplint:
     uv run uvtask lint-c-cpp-cpplint --repository=embedded-system/asterios/led-blinker --extensions=c,h --recursive embedded-system/asterios/led-blinker
     uv run uvtask lint-c-cpp-cpplint --repository=embedded-system/freertos --extensions=ino --recursive embedded-system/freertos
