@@ -377,9 +377,9 @@
     {
       groupName: 'python-related development packages',
       matchPackageNames: [
-        'poethepoet',
         'pytest',
         'pytest-cov',
+        'uvtask',
       ],
       matchUpdateTypes: ['major'],
     },
@@ -387,9 +387,9 @@
     {
       groupName: 'python-related development packages - digest, minor, patch, pin updates',
       matchPackageNames: [
-        'poethepoet',
         'pytest',
         'pytest-cov',
+        'uvtask',
       ],
       matchUpdateTypes: ['digest', 'minor', 'patch', 'pin'],
       additionalBranchPrefix: '',

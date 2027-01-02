@@ -65,7 +65,7 @@ jobs:
       - name: Test
         working-directory: high-performance-computing/hm-jax
         run: |
-          uv run --locked poe test-coverage
+          uv run --locked uvtask test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
         with:
@@ -98,7 +98,7 @@ jobs:
       - name: Test
         working-directory: high-performance-computing/parallel-computing/hm-triton
         run: |
-          uv run --locked poe test-coverage
+          uv run --locked uvtask test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
         with:
@@ -131,7 +131,7 @@ jobs:
       - name: Test
         working-directory: high-performance-computing/parallel-computing/taichi/count-primes
         run: |
-          uv run --locked poe test-coverage
+          uv run --locked uvtask test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
         with:
@@ -164,7 +164,7 @@ jobs:
       - name: Test
         working-directory: high-performance-computing/parallel-computing/taichi/fluid-solver
         run: |
-          uv run --locked poe test-coverage
+          uv run --locked uvtask test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
         with:
@@ -197,7 +197,7 @@ jobs:
       - name: Test
         working-directory: quantum-computing
         run: |
-          uv run --locked poe test-coverage
+          uv run --locked uvtask test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
         with:
@@ -230,7 +230,7 @@ jobs:
       - name: Test
         working-directory: scientific-computing/hm-sunpy
         run: |
-          uv run --locked poe test-coverage
+          uv run --locked uvtask test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
         with:
@@ -269,7 +269,7 @@ jobs:
         working-directory: scientific-computing/matlab/call-matlab-function-in-python
         run: |
           export LD_LIBRARY_PATH="$(dirname "$(readlink --canonicalize "$(command -v matlab)")")/glnxa64"
-          uv run --locked poe test-coverage
+          uv run --locked uvtask test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
         with:
@@ -302,7 +302,7 @@ jobs:
       - name: Test
         working-directory: scientific-computing/hm-nvidia-physicsnemo
         run: |
-          uv run --locked poe test-coverage
+          uv run --locked uvtask test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
         with:
@@ -335,7 +335,7 @@ jobs:
       - name: Test
         working-directory: scientific-computing/surrogate-model
         run: |
-          uv run --locked poe test-coverage
+          uv run --locked uvtask test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
         with:

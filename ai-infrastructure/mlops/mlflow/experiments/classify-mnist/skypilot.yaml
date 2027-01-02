@@ -11,4 +11,4 @@ setup: |
   curl --silent --fail --show-error --location https://astral.sh/uv/install.sh | sh
   uv sync --dev
 run: |
-  uv run poe dev
+  uv run uvtask dev

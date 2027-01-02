@@ -11,9 +11,9 @@ dependencies = [
 
 [dependency-groups]
 dev = [
-  "poethepoet==0.49.0",
   "pytest-cov==7.1.0",
   "pytest==9.2.0",
+  "uvtask==0.13.0",
 ]
 
 [tool.uv]
@@ -26,16 +26,10 @@ name = "nvidia"
 url = "https://pypi.nvidia.com"
 
 # Accepts the NVIDIA Omniverse EULA: https://docs.isaacsim.omniverse.nvidia.com/latest/common/NVIDIA_Omniverse_License_Agreement.html
-[tool.poe.tasks.dev]
-sequence = [
-  "python src/main.py --physics isaacsim_physx --scene-publisher rerun",
-  "python src/main.py --physics newton_mjwarp --scene-publisher rerun",
+[tool.run-script]
+dev = [
+  "OMNI_KIT_ACCEPT_EULA=YES uv run python src/main.py --physics isaacsim_physx --scene-publisher rerun",
+  "OMNI_KIT_ACCEPT_EULA=YES uv run python src/main.py --physics newton_mjwarp --scene-publisher rerun",
 ]
-default_item_type = "cmd"
-env = { OMNI_KIT_ACCEPT_EULA = "YES" }
-
-[tool.poe.tasks.test]
-cmd = "pytest --verbose --verbose"
-
-[tool.poe.tasks.test-coverage]
-cmd = "pytest --cov=. --cov-report=xml"
+test = "uv run pytest --verbose --verbose"
+test-coverage = "uv run pytest --cov=. --cov-report=xml"

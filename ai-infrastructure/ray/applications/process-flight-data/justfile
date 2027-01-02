@@ -5,4 +5,4 @@ install-dependencies:
     uv sync --dev
 
 submit:
-    uv run poe submit
+    uv run uvtask submit

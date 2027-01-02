@@ -2,13 +2,13 @@ prefect-profile-view:
     cat ~/.prefect/profiles.toml
 
 prefect-profile-create:
-    uv run poe profile-create -- hm
+    uv run uvtask profile-create hm
 
 prefect-profile-use:
-    uv run poe profile-use -- hm
+    uv run uvtask profile-use hm
 
 prefect-config-set:
-    uv run poe config-set -- PREFECT_API_URL=https://prefect.hongbomiao.com/api
+    uv run uvtask config-set PREFECT_API_URL=https://prefect.hongbomiao.com/api
 
 prefect-generate-kubernetes-base-job-template:
-    uv run poe get-kubernetes-base-job-template > base-job-template.json
+    uv run uvtask get-kubernetes-base-job-template > base-job-template.json

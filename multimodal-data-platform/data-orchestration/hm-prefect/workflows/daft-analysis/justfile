@@ -8,20 +8,20 @@ install-dependencies:
     uv sync --dev
 
 dev:
-    uv run poe dev
+    uv run uvtask dev
 
 test:
-    uv run poe test
+    uv run uvtask test
 
 test-coverage:
-    uv run poe test-coverage
+    uv run uvtask test-coverage
 
 # just deploy production
 deploy environment:
     PREFECT_API_AUTH_STRING="{{ PREFECT_API_AUTH_STRING }}" && \
     PREFECT_API_URL="{{ PREFECT_API_URL }}" && \
-    uv run poe deploy --environment={{ environment }}
+    uv run uvtask deploy --environment={{ environment }}
 
 # just run production
 run environment:
-    uv run poe run -- hm-daft-analysis/{{ environment }}-hm-daft-analysis
+    uv run uvtask run hm-daft-analysis/{{ environment }}-hm-daft-analysis

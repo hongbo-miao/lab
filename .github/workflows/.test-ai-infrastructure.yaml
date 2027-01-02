@@ -89,7 +89,7 @@ jobs:
       - name: Test
         working-directory: ai-infrastructure/cloud-platform/aws/amazon-sagemaker/pytorch-mnist
         run: |
-          uv run --locked poe test-coverage
+          uv run --locked uvtask test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
         with:
@@ -122,7 +122,7 @@ jobs:
       - name: Test
         working-directory: ai-infrastructure/cloud-platform/aws/aws-parallelcluster/pcluster
         run: |
-          uv run --locked poe test-coverage
+          uv run --locked uvtask test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
         with:
@@ -155,7 +155,7 @@ jobs:
       - name: Test
         working-directory: ai-infrastructure/hm-pulumi
         run: |
-          uv run --locked poe test-coverage
+          uv run --locked uvtask test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
         with:
@@ -188,7 +188,7 @@ jobs:
       - name: Test
         working-directory: ai-infrastructure/hm-skypilot
         run: |
-          uv run --locked poe test-coverage
+          uv run --locked uvtask test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
         with:
@@ -221,7 +221,7 @@ jobs:
       - name: Test
         working-directory: ai-infrastructure/mlops/feature-store
         run: |
-          uv run --locked poe test-coverage
+          uv run --locked uvtask test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
         with:
@@ -254,7 +254,7 @@ jobs:
       - name: Test
         working-directory: ai-infrastructure/mlops/kubeflow/pipelines/calculate
         run: |
-          uv run --locked poe test-coverage
+          uv run --locked uvtask test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
         with:
@@ -287,7 +287,7 @@ jobs:
       - name: Test
         working-directory: ai-infrastructure/mlops/kubeflow/pipelines/classify-mnist
         run: |
-          uv run --locked poe test-coverage
+          uv run --locked uvtask test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
         with:
@@ -320,7 +320,7 @@ jobs:
       - name: Test
         working-directory: ai-infrastructure/mlops/metaflow/flows/greet
         run: |
-          uv run --locked poe test-coverage
+          uv run --locked uvtask test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
         with:
@@ -353,7 +353,7 @@ jobs:
       - name: Test
         working-directory: ai-infrastructure/mlops/mlflow/experiments/classify-mnist
         run: |
-          uv run --locked poe test-coverage
+          uv run --locked uvtask test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
         with:
@@ -386,7 +386,7 @@ jobs:
       - name: Test
         working-directory: ai-infrastructure/nvidia-triton-inference-server/amazon-sagemaker-triton-resnet-50/deploy
         run: |
-          uv run --locked poe test-coverage
+          uv run --locked uvtask test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
         with:
@@ -419,7 +419,7 @@ jobs:
       - name: Test
         working-directory: ai-infrastructure/nvidia-triton-inference-server/amazon-sagemaker-triton-resnet-50/infer
         run: |
-          uv run --locked poe test-coverage
+          uv run --locked uvtask test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
         with:
@@ -452,7 +452,7 @@ jobs:
       - name: Test
         working-directory: ai-infrastructure/nvidia-triton-inference-server/amazon-sagemaker-triton-resnet-50/set_up
         run: |
-          uv run --locked poe test-coverage
+          uv run --locked uvtask test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
         with:
@@ -485,7 +485,7 @@ jobs:
       - name: Test
         working-directory: ai-infrastructure/opentofu/environments/production/aws/general/files/aws-glue/spark-scripts
         run: |
-          uv run --locked poe test-coverage
+          uv run --locked uvtask test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
         with:
@@ -518,7 +518,7 @@ jobs:
       - name: Test
         working-directory: ai-infrastructure/ray/applications/calculate
         run: |
-          uv run --locked poe test-coverage
+          uv run --locked uvtask test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
         with:
@@ -551,7 +551,7 @@ jobs:
       - name: Test
         working-directory: ai-infrastructure/ray/applications/daft-analysis
         run: |
-          uv run --locked poe test-coverage
+          uv run --locked uvtask test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
         with:
@@ -584,7 +584,7 @@ jobs:
       - name: Test
         working-directory: ai-infrastructure/ray/applications/process-flight-data
         run: |
-          uv run --locked poe test-coverage
+          uv run --locked uvtask test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
         with:
@@ -617,7 +617,7 @@ jobs:
       - name: Test
         working-directory: ai-infrastructure/ray/hm-ray
         run: |
-          uv run --locked poe test-coverage
+          uv run --locked uvtask test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
         with:

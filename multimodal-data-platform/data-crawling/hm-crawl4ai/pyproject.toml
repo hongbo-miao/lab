@@ -9,9 +9,9 @@ dependencies = [
 
 [dependency-groups]
 dev = [
-  "poethepoet==0.49.0",
   "pytest-cov==7.1.0",
   "pytest==9.2.0",
+  "uvtask==0.13.0",
 ]
 
 [tool.uv]
@@ -19,9 +19,9 @@ package = false
 required-version = ">=0.14.0"
 exclude-newer = "3 days"
 
-[tool.poe.tasks]
-set-up = "crawl4ai-setup"
-verify = "crawl4ai-doctor"
-dev = "python src/main.py"
-test = "pytest --verbose --verbose"
-test-coverage = "pytest --cov=. --cov-report=xml"
+[tool.run-script]
+set-up = "uv run crawl4ai-setup"
+verify = "uv run crawl4ai-doctor"
+dev = "uv run python src/main.py"
+test = "uv run pytest --verbose --verbose"
+test-coverage = "uv run pytest --cov=. --cov-report=xml"

@@ -13,7 +13,7 @@ convert() {
   (
     cd "${converters}/${project}"
     uv sync --frozen --quiet
-    uv run --frozen poe generate-sample
+    uv run --frozen uvtask generate-sample
     uv run --frozen python src/main.py --output-dir="${store}" --origin=simulation "$@"
   )
 }

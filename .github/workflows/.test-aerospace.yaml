@@ -56,7 +56,7 @@ jobs:
       - name: Test
         working-directory: aerospace/flightradar24
         run: |
-          uv run --locked poe test-coverage
+          uv run --locked uvtask test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
         with:
@@ -89,7 +89,7 @@ jobs:
       - name: Test
         working-directory: aerospace/bluesky
         run: |
-          uv run --locked poe test-coverage
+          uv run --locked uvtask test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
         with:
@@ -122,7 +122,7 @@ jobs:
       - name: Test
         working-directory: aerospace/hm-aerosandbox
         run: |
-          uv run --locked poe test-coverage
+          uv run --locked uvtask test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
         with:
@@ -155,7 +155,7 @@ jobs:
       - name: Test
         working-directory: aerospace/hm-openaerostruct
         run: |
-          uv run --locked poe test-coverage
+          uv run --locked uvtask test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
         with:
@@ -188,7 +188,7 @@ jobs:
       - name: Test
         working-directory: aerospace/x-plane/rest-api
         run: |
-          uv run --locked poe test-coverage
+          uv run --locked uvtask test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
         with:
@@ -221,7 +221,7 @@ jobs:
       - name: Test
         working-directory: aerospace/x-plane/udp
         run: |
-          uv run --locked poe test-coverage
+          uv run --locked uvtask test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
         with:

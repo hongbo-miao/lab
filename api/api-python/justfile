@@ -7,16 +7,16 @@ install-dependencies:
     uv sync --dev
 
 dev:
-    uv run poe dev
+    uv run uvtask dev
 
 serve:
-    uv run poe serve
+    uv run uvtask serve
 
 test:
-    uv run poe test
+    uv run uvtask test
 
 test-coverage:
-    uv run poe test-coverage
+    uv run uvtask test-coverage
 
 docker-build:
     docker build --tag="{{ PRODUCTION_DOCKER_IMAGE_TAG }}" .

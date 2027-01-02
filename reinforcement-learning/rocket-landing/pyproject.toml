@@ -11,9 +11,9 @@ dependencies = [
 
 [dependency-groups]
 dev = [
-  "poethepoet==0.49.0",
   "pytest-cov==7.1.0",
   "pytest==9.2.0",
+  "uvtask==0.13.0",
 ]
 
 [tool.uv]
@@ -29,9 +29,9 @@ name = "pytorch-cpu"
 url = "https://download.pytorch.org/whl/cpu"
 explicit = true
 
-[tool.poe.tasks]
-dev = "python src/main.py"
-play = "godot --path game -- --agent=../output/agent.json"
-play-yourself = "godot --path game"
-test = "pytest --verbose --verbose"
-test-coverage = "pytest --cov=. --cov-report=xml"
+[tool.run-script]
+dev = "uv run python src/main.py"
+play = "uv run godot --path game -- --agent=../output/agent.json"
+play-yourself = "uv run godot --path game"
+test = "uv run pytest --verbose --verbose"
+test-coverage = "uv run pytest --cov=. --cov-report=xml"

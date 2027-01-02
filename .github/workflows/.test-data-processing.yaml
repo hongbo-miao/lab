@@ -185,7 +185,7 @@ jobs:
       - name: Test
         working-directory: multimodal-data-platform/data-processing/ingest-flac-to-parquet
         run: |
-          uv run --locked poe test-coverage
+          uv run --locked uvtask test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
         with:
@@ -226,7 +226,7 @@ jobs:
       - name: Test
         working-directory: multimodal-data-platform/data-processing/convert-robot-data-to-lance/convert-lerobot-to-lance
         run: |
-          uv run --locked poe test-coverage
+          uv run --locked uvtask test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
         with:
@@ -267,7 +267,7 @@ jobs:
       - name: Test
         working-directory: multimodal-data-platform/data-processing/convert-robot-data-to-lance/convert-mcap-to-lance
         run: |
-          uv run --locked poe test-coverage
+          uv run --locked uvtask test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
         with:
@@ -308,7 +308,7 @@ jobs:
       - name: Test
         working-directory: multimodal-data-platform/data-processing/convert-robot-data-to-lance/convert-rrd-to-lance
         run: |
-          uv run --locked poe test-coverage
+          uv run --locked uvtask test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
         with:
@@ -341,7 +341,7 @@ jobs:
       - name: Test
         working-directory: multimodal-data-platform/data-processing/cocoindex/flows/embed-markdown-to-postgres
         run: |
-          uv run --locked poe test-coverage
+          uv run --locked uvtask test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
         with:
@@ -374,7 +374,7 @@ jobs:
       - name: Test
         working-directory: multimodal-data-platform/data-processing/pathway/pipelines/aggregate-hourly-events
         run: |
-          uv run --locked poe test-coverage
+          uv run --locked uvtask test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
         with:
@@ -415,7 +415,7 @@ jobs:
       - name: Test
         working-directory: multimodal-data-platform/data-processing/convert-robot-data-to-lance/recording-lance
         run: |
-          uv run --locked poe test-coverage
+          uv run --locked uvtask test-coverage
       # The contract test: every converter writes a store through the Python writer, and the Rust
       # core reads it back
       - name: Write contract store
@@ -427,7 +427,7 @@ jobs:
         env:
           RECORDING_LANCE_CONTRACT_STORE: ${{ runner.temp }}/contract-store
         run: |
-          uv run --locked poe test-rust
+          uv run --locked uvtask test-rust
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
         with:
@@ -465,7 +465,7 @@ jobs:
       - name: Test
         working-directory: multimodal-data-platform/data-processing/spark/applications/analyze-coffee-customers
         run: |
-          uv run --locked poe test-coverage
+          uv run --locked uvtask test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
         with:
@@ -498,7 +498,7 @@ jobs:
       - name: Test
         working-directory: multimodal-data-platform/data-processing/spark/applications/find-retired-people-python
         run: |
-          uv run --locked poe test-coverage
+          uv run --locked uvtask test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
         with:
@@ -551,7 +551,7 @@ jobs:
       - name: Test
         working-directory: multimodal-data-platform/data-processing/spark/applications/find-taxi-top-routes
         run: |
-          uv run --locked poe test-coverage
+          uv run --locked uvtask test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
         with:
@@ -584,7 +584,7 @@ jobs:
       - name: Test
         working-directory: multimodal-data-platform/data-processing/spark/applications/find-taxi-top-routes-sql
         run: |
-          uv run --locked poe test-coverage
+          uv run --locked uvtask test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
         with:
@@ -637,7 +637,7 @@ jobs:
       - name: Test
         working-directory: multimodal-data-platform/data-processing/spark/applications/recommend-movies
         run: |
-          uv run --locked poe test-coverage
+          uv run --locked uvtask test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
         with:
@@ -670,7 +670,7 @@ jobs:
       - name: Test
         working-directory: multimodal-data-platform/data-processing/spark/applications/spark-connect
         run: |
-          uv run --locked poe test-coverage
+          uv run --locked uvtask test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
         with:
@@ -703,7 +703,7 @@ jobs:
       - name: Test
         working-directory: multimodal-data-platform/data-processing/kafka/kafka-client/sticky-telemetry-stream/sticky-telemetry-stream-publisher
         run: |
-          uv run --locked poe test-coverage
+          uv run --locked uvtask test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
         with:
@@ -736,7 +736,7 @@ jobs:
       - name: Test
         working-directory: multimodal-data-platform/data-processing/kafka/kafka-client/sticky-telemetry-stream/sticky-telemetry-stream-subscriber
         run: |
-          uv run --locked poe test-coverage
+          uv run --locked uvtask test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
         with:
@@ -1012,7 +1012,7 @@ jobs:
       - name: Test
         working-directory: multimodal-data-platform/data-processing/nats/sticky-telemetry-stream/sticky-telemetry-stream-publisher
         run: |
-          uv run --locked poe test-coverage
+          uv run --locked uvtask test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
         with:
@@ -1045,7 +1045,7 @@ jobs:
       - name: Test
         working-directory: multimodal-data-platform/data-processing/nats/sticky-telemetry-stream/sticky-telemetry-stream-subscriber
         run: |
-          uv run --locked poe test-coverage
+          uv run --locked uvtask test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
         with:
@@ -1078,7 +1078,7 @@ jobs:
       - name: Test
         working-directory: multimodal-data-platform/data-processing/nats/telemetry-stream/telemetry-stream-publisher
         run: |
-          uv run --locked poe test-coverage
+          uv run --locked uvtask test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
         with:
@@ -1111,7 +1111,7 @@ jobs:
       - name: Test
         working-directory: multimodal-data-platform/data-processing/nats/telemetry-stream/telemetry-stream-subscriber
         run: |
-          uv run --locked poe test-coverage
+          uv run --locked uvtask test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
         with:
@@ -1170,7 +1170,7 @@ jobs:
       - name: Test
         working-directory: multimodal-data-platform/data-processing/pulsar/sticky-telemetry-stream/sticky-telemetry-stream-flink-compute
         run: |
-          uv run --locked poe test-coverage
+          uv run --locked uvtask test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
         with:
@@ -1250,7 +1250,7 @@ jobs:
       - name: Test
         working-directory: multimodal-data-platform/data-processing/pulsar/sticky-telemetry-stream/sticky-telemetry-stream-pulsar-publisher
         run: |
-          uv run --locked poe test-coverage
+          uv run --locked uvtask test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
         with:
@@ -1283,7 +1283,7 @@ jobs:
       - name: Test
         working-directory: multimodal-data-platform/data-processing/pulsar/sticky-telemetry-stream/sticky-telemetry-stream-subscriber
         run: |
-          uv run --locked poe test-coverage
+          uv run --locked uvtask test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
         with:
@@ -1316,7 +1316,7 @@ jobs:
       - name: Test
         working-directory: multimodal-data-platform/data-processing/pulsar/sticky-telemetry-stream/sticky-telemetry-stream-validate-function
         run: |
-          uv run --locked poe test-coverage
+          uv run --locked uvtask test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
         with:
@@ -1349,7 +1349,7 @@ jobs:
       - name: Test
         working-directory: multimodal-data-platform/data-processing/pulsar/audio-stream/audio-stream-flink-compute
         run: |
-          uv run --locked poe test-coverage
+          uv run --locked uvtask test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
         with:
@@ -1547,7 +1547,7 @@ jobs:
       - name: Test
         working-directory: multimodal-data-platform/data-crawling/hm-crawl4ai
         run: |
-          uv run --locked poe test-coverage
+          uv run --locked uvtask test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
         with:
@@ -1580,7 +1580,7 @@ jobs:
       - name: Test
         working-directory: multimodal-data-platform/data-crawling/hm-firecrawl
         run: |
-          uv run --locked poe test-coverage
+          uv run --locked uvtask test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
         with:
@@ -1613,7 +1613,7 @@ jobs:
       - name: Test
         working-directory: multimodal-data-platform/data-extraction/hm-mineru
         run: |
-          uv run --locked poe test-coverage
+          uv run --locked uvtask test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
         with:
@@ -1646,7 +1646,7 @@ jobs:
       - name: Test
         working-directory: multimodal-data-platform/data-extraction/hm-olmocr
         run: |
-          uv run --locked poe test-coverage
+          uv run --locked uvtask test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
         with:
@@ -1679,7 +1679,7 @@ jobs:
       - name: Test
         working-directory: multimodal-data-platform/data-extraction/hm-docling
         run: |
-          uv run --locked poe test-coverage
+          uv run --locked uvtask test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
         with:

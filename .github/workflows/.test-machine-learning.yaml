@@ -142,7 +142,7 @@ jobs:
       - name: Test
         working-directory: embedding/hm-imagebind
         run: |
-          uv run --locked poe test-coverage
+          uv run --locked uvtask test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
         with:
@@ -175,7 +175,7 @@ jobs:
       - name: Test
         working-directory: embedding/hm-model2vec
         run: |
-          uv run --locked poe test-coverage
+          uv run --locked uvtask test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
         with:
@@ -208,7 +208,7 @@ jobs:
       - name: Test
         working-directory: embedding/open-clip
         run: |
-          uv run --locked poe test-coverage
+          uv run --locked uvtask test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
         with:
@@ -241,7 +241,7 @@ jobs:
       - name: Test
         working-directory: generative-model/flow-matching
         run: |
-          uv run --locked poe test-coverage
+          uv run --locked uvtask test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
         with:
@@ -274,7 +274,7 @@ jobs:
       - name: Test
         working-directory: generative-model/neural-ordinary-differential-equation
         run: |
-          uv run --locked poe test-coverage
+          uv run --locked uvtask test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
         with:
@@ -307,7 +307,7 @@ jobs:
       - name: Test
         working-directory: generative-model/text-to-image
         run: |
-          uv run --locked poe test-coverage
+          uv run --locked uvtask test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
         with:
@@ -340,7 +340,7 @@ jobs:
       - name: Test
         working-directory: generative-model/variational-autoencoder
         run: |
-          uv run --locked poe test-coverage
+          uv run --locked uvtask test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
         with:
@@ -373,7 +373,7 @@ jobs:
       - name: Test
         working-directory: machine-learning/configuration-management/hm-hydra-zen
         run: |
-          uv run --locked poe test-coverage
+          uv run --locked uvtask test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
         with:
@@ -406,7 +406,7 @@ jobs:
       - name: Test
         working-directory: machine-learning/convolutional-neural-network
         run: |
-          uv run --locked poe test-coverage
+          uv run --locked uvtask test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
         with:
@@ -439,7 +439,7 @@ jobs:
       - name: Test
         working-directory: machine-learning/core-ml-tools
         run: |
-          uv run --locked poe test-coverage
+          uv run --locked uvtask test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
         with:
@@ -472,7 +472,7 @@ jobs:
       - name: Test
         working-directory: machine-learning/ensemble-learning/boosting/hm-catboost
         run: |
-          uv run --locked poe test-coverage
+          uv run --locked uvtask test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
         with:
@@ -505,7 +505,7 @@ jobs:
       - name: Test
         working-directory: machine-learning/ensemble-learning/boosting/hm-lightgbm
         run: |
-          uv run --locked poe test-coverage
+          uv run --locked uvtask test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
         with:
@@ -538,7 +538,7 @@ jobs:
       - name: Test
         working-directory: machine-learning/ensemble-learning/boosting/hm-xgboost
         run: |
-          uv run --locked poe test-coverage
+          uv run --locked uvtask test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
         with:
@@ -571,7 +571,7 @@ jobs:
       - name: Test
         working-directory: machine-learning/evolutionary-algorithm/genetic-algorithm
         run: |
-          uv run --locked poe test-coverage
+          uv run --locked uvtask test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
         with:
@@ -604,7 +604,7 @@ jobs:
       - name: Test
         working-directory: machine-learning/gradio/applications/classify-image
         run: |
-          uv run --locked poe test-coverage
+          uv run --locked uvtask test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
         with:
@@ -637,7 +637,7 @@ jobs:
       - name: Test
         working-directory: machine-learning/graph-neural-network
         run: |
-          uv run --locked poe test-coverage
+          uv run --locked uvtask test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
         with:
@@ -672,7 +672,7 @@ jobs:
         env:
           WANDB_API_KEY: ${{ secrets.WANDB_API_KEY }}
         run: |
-          uv run --locked poe dev --dataset=ogbg-molhiv --gnn=gcn --feature=simple --epochs=2
+          uv run --locked uvtask dev --dataset=ogbg-molhiv --gnn=gcn --feature=simple --epochs=2
 
   autogluon-test:
     name: AutoGluon | Test
@@ -698,7 +698,7 @@ jobs:
       - name: Test
         working-directory: machine-learning/hm-autogluon
         run: |
-          uv run --locked poe test-coverage
+          uv run --locked uvtask test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
         with:
@@ -731,7 +731,7 @@ jobs:
       - name: Test
         working-directory: machine-learning/hm-cuml
         run: |
-          uv run --locked poe test-coverage
+          uv run --locked uvtask test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
         with:
@@ -764,7 +764,7 @@ jobs:
       - name: Test
         working-directory: machine-learning/hm-flax
         run: |
-          uv run --locked poe test-coverage
+          uv run --locked uvtask test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
         with:
@@ -797,7 +797,7 @@ jobs:
       - name: Test
         working-directory: machine-learning/hm-scikit-learn
         run: |
-          uv run --locked poe test-coverage
+          uv run --locked uvtask test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
         with:
@@ -830,7 +830,7 @@ jobs:
       - name: Test
         working-directory: machine-learning/hyperparameter-optimization/hm-optuna
         run: |
-          uv run --locked poe test-coverage
+          uv run --locked uvtask test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
         with:
@@ -863,7 +863,7 @@ jobs:
       - name: Test
         working-directory: machine-learning/knowledge-distillation
         run: |
-          uv run --locked poe test-coverage
+          uv run --locked uvtask test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
         with:
@@ -896,7 +896,7 @@ jobs:
       - name: Test
         working-directory: machine-learning/liquid-neural-network
         run: |
-          uv run --locked poe test-coverage
+          uv run --locked uvtask test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
         with:
@@ -929,7 +929,7 @@ jobs:
       - name: Test
         working-directory: machine-learning/named-entity-recognition/bert
         run: |
-          uv run --locked poe test-coverage
+          uv run --locked uvtask test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
         with:
@@ -962,7 +962,7 @@ jobs:
       - name: Test
         working-directory: machine-learning/named-entity-recognition/hm-gliner
         run: |
-          uv run --locked poe test-coverage
+          uv run --locked uvtask test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
         with:
@@ -995,7 +995,7 @@ jobs:
       - name: Test
         working-directory: machine-learning/neural-forecasting/forecast-air-passenger-number
         run: |
-          uv run --locked poe test-coverage
+          uv run --locked uvtask test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
         with:
@@ -1028,7 +1028,7 @@ jobs:
       - name: Test
         working-directory: machine-learning/nvidia-dali
         run: |
-          uv run --locked poe test-coverage
+          uv run --locked uvtask test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
         with:
@@ -1061,7 +1061,7 @@ jobs:
       - name: Test
         working-directory: recommendation-system/movie-recommendation
         run: |
-          uv run --locked poe test-coverage
+          uv run --locked uvtask test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
         with:
@@ -1094,7 +1094,7 @@ jobs:
       - name: Test
         working-directory: reinforcement-learning/actor-critic-algorithm
         run: |
-          uv run --locked poe test-coverage
+          uv run --locked uvtask test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
         with:
@@ -1127,7 +1127,7 @@ jobs:
       - name: Test
         working-directory: reinforcement-learning/q-learning
         run: |
-          uv run --locked poe test-coverage
+          uv run --locked uvtask test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
         with:
@@ -1165,7 +1165,7 @@ jobs:
       - name: Test
         working-directory: reinforcement-learning/rocket-landing
         run: |
-          uv run --locked poe test-coverage
+          uv run --locked uvtask test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
         with:
@@ -1198,7 +1198,7 @@ jobs:
       - name: Test
         working-directory: reinforcement-learning/sampling-versus-gradient
         run: |
-          uv run --locked poe test-coverage
+          uv run --locked uvtask test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
         with:
@@ -1231,7 +1231,7 @@ jobs:
       - name: Test
         working-directory: reinforcement-learning/super-mario-bros
         run: |
-          uv run --locked poe test-coverage
+          uv run --locked uvtask test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
         with:
@@ -1264,7 +1264,7 @@ jobs:
       - name: Test
         working-directory: vision-language-model/qwen-vl
         run: |
-          uv run --locked poe test-coverage
+          uv run --locked uvtask test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
         with:

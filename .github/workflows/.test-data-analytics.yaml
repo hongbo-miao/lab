@@ -71,7 +71,7 @@ jobs:
       - name: Test
         working-directory: multimodal-data-platform/data-analytics/hm-cupy
         run: |
-          uv run --locked poe test-coverage
+          uv run --locked uvtask test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
         with:
@@ -104,7 +104,7 @@ jobs:
       - name: Test
         working-directory: multimodal-data-platform/data-analytics/hm-numba
         run: |
-          uv run --locked poe test-coverage
+          uv run --locked uvtask test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
         with:
@@ -137,7 +137,7 @@ jobs:
       - name: Test
         working-directory: multimodal-data-platform/data-analytics/pandas/analyze-transactions
         run: |
-          uv run --locked poe test-coverage
+          uv run --locked uvtask test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
         with:
@@ -170,7 +170,7 @@ jobs:
       - name: Test
         working-directory: multimodal-data-platform/data-analytics/cudf/analyze-transactions
         run: |
-          uv run --locked poe test-coverage
+          uv run --locked uvtask test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
         with:
@@ -203,7 +203,7 @@ jobs:
       - name: Test
         working-directory: multimodal-data-platform/data-analytics/daft/analyze-transactions
         run: |
-          uv run --locked poe test-coverage
+          uv run --locked uvtask test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
         with:
@@ -236,7 +236,7 @@ jobs:
       - name: Test
         working-directory: multimodal-data-platform/data-analytics/polars/analyze-transactions-cpu
         run: |
-          uv run --locked poe test-coverage
+          uv run --locked uvtask test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
         with:
@@ -269,7 +269,7 @@ jobs:
       - name: Test
         working-directory: multimodal-data-platform/data-analytics/polars/analyze-transactions-gpu
         run: |
-          uv run --locked poe test-coverage
+          uv run --locked uvtask test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
         with:
@@ -302,7 +302,7 @@ jobs:
       - name: Test
         working-directory: multimodal-data-platform/data-analytics/hm-geopandas
         run: |
-          uv run --locked poe test-coverage
+          uv run --locked uvtask test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
         with:
@@ -335,7 +335,7 @@ jobs:
       - name: Test
         working-directory: multimodal-data-platform/data-analytics/hm-narwhals
         run: |
-          uv run --locked poe test-coverage
+          uv run --locked uvtask test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
         with:
@@ -368,7 +368,7 @@ jobs:
       - name: Test
         working-directory: multimodal-data-platform/data-analytics/hm-networkx
         run: |
-          uv run --locked poe test-coverage
+          uv run --locked uvtask test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
         with:
@@ -401,7 +401,7 @@ jobs:
       - name: Test
         working-directory: multimodal-data-platform/data-analytics/hm-marimo
         run: |
-          uv run --locked poe test-coverage
+          uv run --locked uvtask test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
         with:
