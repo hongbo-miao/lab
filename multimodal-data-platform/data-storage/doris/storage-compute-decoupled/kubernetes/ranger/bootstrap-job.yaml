@@ -46,7 +46,7 @@ spec:
             - sh
             - -c
             - |
-              set -eu
+              set -e -u
               RANGER_URL=http://ranger-admin:6080
               AUTH="admin:Passw0rd1"
 
@@ -54,7 +54,7 @@ spec:
               if curl --silent --fail --user "$AUTH" "$RANGER_URL/service/plugins/definitions/name/doris" > /dev/null 2>&1; then
                 echo "Service definition 'doris' already registered"
               else
-                curl --silent --show-error --fail --user "$AUTH" \
+                curl --silent --fail --show-error --user "$AUTH" \
                   --header "Accept: application/json" --header "Content-Type: application/json" \
                   --request POST "$RANGER_URL/service/plugins/definitions" \
                   --data @/etc/ranger/ranger-servicedef-doris.json
@@ -65,7 +65,7 @@ spec:
               if curl --silent --fail --user "$AUTH" "$RANGER_URL/service/public/v2/api/service/name/doris" > /dev/null 2>&1; then
                 echo "Service 'doris' already exists"
               else
-                curl --silent --show-error --fail --user "$AUTH" \
+                curl --silent --fail --show-error --user "$AUTH" \
                   --header "Accept: application/json" --header "Content-Type: application/json" \
                   --request POST "$RANGER_URL/service/public/v2/api/service/" \
                   --data '{
@@ -87,7 +87,7 @@ spec:
                 if curl --silent --fail --user "$AUTH" "$RANGER_URL/service/xusers/users/userName/$doris_user" > /dev/null 2>&1; then
                   echo "Ranger user '$doris_user' already exists"
                 else
-                  curl --silent --show-error --fail --user "$AUTH" \
+                  curl --silent --fail --show-error --user "$AUTH" \
                     --header "Accept: application/json" --header "Content-Type: application/json" \
                     --request POST "$RANGER_URL/service/xusers/secure/users" \
                     --data "{\"name\": \"$doris_user\", \"firstName\": \"$doris_user\", \"password\": \"Passw0rd1\", \"userRoleList\": [\"ROLE_USER\"]}"

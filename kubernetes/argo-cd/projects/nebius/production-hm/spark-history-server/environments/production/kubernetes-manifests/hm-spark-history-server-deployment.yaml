@@ -36,9 +36,9 @@ spec:
             - -c
             - |
               # https://mvnrepository.com/artifact/org.apache.hadoop/hadoop-aws
-              curl --silent --fail --show-error --location --output /jars/hadoop-aws-3.4.2.jar https://repo1.maven.org/maven2/org/apache/hadoop/hadoop-aws/3.4.2/hadoop-aws-3.4.2.jar
+              curl --silent --fail --show-error --location --proto '=https' --output /jars/hadoop-aws-3.4.2.jar https://repo1.maven.org/maven2/org/apache/hadoop/hadoop-aws/3.4.2/hadoop-aws-3.4.2.jar
               # https://mvnrepository.com/artifact/software.amazon.awssdk/bundle
-              curl --silent --fail --show-error --location --output /jars/bundle-2.41.14.jar https://repo1.maven.org/maven2/software/amazon/awssdk/bundle/2.41.14/bundle-2.41.14.jar
+              curl --silent --fail --show-error --location --proto '=https' --output /jars/bundle-2.41.14.jar https://repo1.maven.org/maven2/software/amazon/awssdk/bundle/2.41.14/bundle-2.41.14.jar
           volumeMounts:
             - name: aws-jars
               mountPath: /jars

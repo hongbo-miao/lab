@@ -40,7 +40,7 @@ spec:
             - sh
             - -c
             - >-
-              curl --fail --location
+              curl --silent --fail --show-error --location
               --form 'config_file=@/config/sync-postgres-to-paimon.conf'
               http://seatunnel-master:8080/submit-job/upload
           volumeMounts:

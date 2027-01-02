@@ -13,7 +13,7 @@ services:
       - |
         until curl --silent --fail --location --output /dev/null http://ranger-admin:6080/; do sleep 5; done
         sleep 90
-        curl --silent --show-error --fail --output /dev/null --user admin:Passw0rd1 http://ranger-admin:6080/service/plugins/definitions
+        curl --silent --fail --show-error --output /dev/null --user admin:Passw0rd1 http://ranger-admin:6080/service/plugins/definitions
   ranger-admin:
     build: .
     depends_on:

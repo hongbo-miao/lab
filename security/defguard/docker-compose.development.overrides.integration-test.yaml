@@ -10,7 +10,7 @@ services:
       - sh
       - -c
       - |
-        wizard=$$(curl --silent --show-error --fail --retry 30 --retry-all-errors --retry-delay 2 http://defguard-core:8000/api/v1/wizard)
+        wizard=$$(curl --silent --fail --show-error --retry 30 --retry-all-errors --retry-delay 2 http://defguard-core:8000/api/v1/wizard)
         echo "$$wizard"
         # Core must have connected to both the edge and the gateway
         test "$$(echo "$$wizard" | grep -o '"success":true' | wc -l)" -eq 2

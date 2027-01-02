@@ -38,8 +38,7 @@ spec:
               drop: ["ALL"]
           command:
             - /opt/flink/bin/sql-client.sh
-            - --file
-            - /etc/paimon-seed/seed.sql
+            - --file=/etc/paimon-seed/seed.sql
           volumeMounts:
             - name: seed-sql
               mountPath: /etc/paimon-seed

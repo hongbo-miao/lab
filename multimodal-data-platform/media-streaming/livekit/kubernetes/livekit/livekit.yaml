@@ -49,7 +49,7 @@ spec:
             allowPrivilegeEscalation: false
             capabilities:
               drop: ["ALL"]
-          args: ["--config", "/etc/livekit/livekit.yaml"]
+          args: ["--config=/etc/livekit/livekit.yaml"]
           ports:
             - containerPort: 7880
             - containerPort: 7881

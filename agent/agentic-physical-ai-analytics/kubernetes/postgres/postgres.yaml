@@ -118,7 +118,7 @@ spec:
             - bash
             - -c
             - |
-              set -euo pipefail
+              set -e -u -o pipefail
               until pg_isready; do sleep 2; done
               psql --set=ON_ERROR_STOP=1 \
                 --set=writer_password="$WRITER_PASSWORD" \

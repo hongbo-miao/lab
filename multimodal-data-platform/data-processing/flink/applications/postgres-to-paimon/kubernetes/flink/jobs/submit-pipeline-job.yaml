@@ -42,7 +42,7 @@ spec:
             - /bin/sh
             - -c
             - |
-              set -eu
+              set -e -u
 
               # A retried Job would otherwise submit a second pipeline against the same
               # replication slot, which Postgres refuses because a slot has one consumer.

@@ -28,7 +28,7 @@ services:
           exit 1
         fi
         bin/start-cluster.sh
-        bin/flink run --detach --pyClientExecutable python3 --pyExecutable python3 --python /app/src/main.py && python3 /integration_test.py && exit 0
+        bin/flink run --detach --pyClientExecutable=python3 --pyExecutable=python3 --python=/app/src/main.py && python3 /integration_test.py && exit 0
         cat log/*
         exit 1
 

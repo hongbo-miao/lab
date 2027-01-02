@@ -35,8 +35,7 @@ spec:
             # Points cloudflared to the config file, which configures what
             # cloudflared will actually do. This file is created by the ConfigMap
             # in cloudflared-configmap.yaml.
-            - --config
-            - /etc/cloudflared/config/config.yaml
+            - --config=/etc/cloudflared/config/config.yaml
             - run
           livenessProbe:
             httpGet:

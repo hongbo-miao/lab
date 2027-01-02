@@ -39,8 +39,7 @@ spec:
           imagePullPolicy: IfNotPresent
           command:
             - /opt/flink/bin/sql-client.sh
-            - --file
-            - /etc/telemetry-sink/telemetry-sink.sql
+            - --file=/etc/telemetry-sink/telemetry-sink.sql
           volumeMounts:
             - name: telemetry-sink-sql
               mountPath: /etc/telemetry-sink

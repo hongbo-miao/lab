@@ -54,7 +54,7 @@ log:
   enabled: false
 extraArgs:
   allowedHosts: mlflow.hongbomiao.com
-  uvicornOpts: "--log-level info"
+  uvicornOpts: "--log-level=info"
 postgresql:
   enabled: false
 auth:

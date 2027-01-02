@@ -22,11 +22,11 @@ resources:
 setup: |
   # Install Guest Agent
   # https://docs.lambda.ai/public-cloud/guest-agent
-  curl --silent --fail --show-error --location https://lambdalabs-guest-agent.s3.us-west-2.amazonlambda.com/scripts/install.sh | sudo bash
+  curl --silent --fail --show-error --location --proto '=https' https://lambdalabs-guest-agent.s3.us-west-2.amazonlambda.com/scripts/install.sh | sudo bash
 
   # Install dependencies
   sudo apt-get update
-  sudo apt-get install btop --yes
+  sudo apt-get install --yes --no-install-recommends btop
   sudo snap install nvtop
   sudo snap install astral-uv --classic
   sudo snap install just --classic

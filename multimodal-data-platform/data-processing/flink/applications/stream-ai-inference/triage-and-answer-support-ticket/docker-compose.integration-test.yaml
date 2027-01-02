@@ -50,7 +50,7 @@ services:
         # The SQL client exits with 0 even when a statement fails
         for attempt in $$(seq 12); do
           sleep 5
-          bin/sql-client.sh --jar usrlib/flink-stream-ai-inference-0.1.jar --file /test.sql | tee /tmp/output.txt
+          bin/sql-client.sh --jar=usrlib/flink-stream-ai-inference-0.1.jar --file=/test.sql | tee /tmp/output.txt
           grep --quiet 'urgent' /tmp/output.txt && exit 0
         done
         cat log/*.log
