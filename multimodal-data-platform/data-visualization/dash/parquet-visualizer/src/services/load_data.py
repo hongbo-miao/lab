@@ -14,7 +14,7 @@ cached_data: LRUCache = LRUCache(maxsize=MAX_CACHE_SIZE)
 cached_signal_lists: LRUCache = LRUCache(maxsize=MAX_CACHE_SIZE // 2)
 
 
-def load_data(  # noqa: C901, PLR0912
+def load_data(  # noqa: C901
     data_source: str,
     event_id: str,
     selected_signals: str | list[str] | None = None,
@@ -35,27 +35,17 @@ def load_data(  # noqa: C901, PLR0912
             return None, all_signals
     else:
         # Need to fetch column names from the parquet file
-        try:
-            # Load the metadata to get column names
-            df_daft = daft.read_parquet(
-                f"{S3_BROWSER_URL}/{data_source}_parquet/{event_id}.parquet",
-            )
-            all_signals = df_daft.column_names
+        df_daft = daft.read_parquet(
+            f"{S3_BROWSER_URL}/{data_source}_parquet/{event_id}.parquet",
+        )
+        all_signals = df_daft.column_names
 
-            # Store the column names in cache
-            cached_data[cache_key] = (None, all_signals)
-            cached_signal_lists[cache_key] = all_signals  # Cache the signal list
+        # Store the column names in cache
+        cached_data[cache_key] = (None, all_signals)
+        cached_signal_lists[cache_key] = all_signals  # Cache the signal list
 
-            # If we just need the list of signals (without loading data)
-            if selected_signals is None:
-                return None, all_signals
-        except Exception as e:  # noqa: BLE001
-            logger.info(f"Error getting column names: {e = }")
-
-            # Fallback to empty list if we can't get column names
-            all_signals = []
-            cached_data[cache_key] = (None, all_signals)
-            cached_signal_lists[cache_key] = all_signals  # Cache the empty list
+        # If we just need the list of signals (without loading data)
+        if selected_signals is None:
             return None, all_signals
 
     # Handle single signal passed as string
