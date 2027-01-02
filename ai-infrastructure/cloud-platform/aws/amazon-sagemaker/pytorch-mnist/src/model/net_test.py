@@ -1,5 +1,5 @@
 import torch
-from models.net import Net
+from model.net import Net
 
 
 class TestNet:

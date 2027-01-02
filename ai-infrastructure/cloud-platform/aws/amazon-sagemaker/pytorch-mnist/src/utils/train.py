@@ -6,7 +6,7 @@ from pathlib import Path
 import torch
 import torch.distributed as dist
 import torch.nn.functional as F  # noqa: N812
-from models.net import Net
+from model.net import Net
 from torch import optim
 from torch.nn.parallel import DistributedDataParallel
 from utils.evaluate import evaluate

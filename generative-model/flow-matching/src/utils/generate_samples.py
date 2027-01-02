@@ -1,5 +1,5 @@
 import torch
-from models.flow_matching_model import FlowMatchingModel
+from model.flow_matching_model import FlowMatchingModel
 
 
 @torch.no_grad()

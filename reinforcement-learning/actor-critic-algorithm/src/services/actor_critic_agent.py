@@ -1,6 +1,6 @@
 import torch
-from models.actor_network import ActorNetwork
-from models.critic_network import CriticNetwork
+from model.actor_network import ActorNetwork
+from model.critic_network import CriticNetwork
 from torch import optim
 
 

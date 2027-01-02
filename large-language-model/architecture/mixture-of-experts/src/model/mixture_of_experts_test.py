@@ -1,5 +1,5 @@
 import torch
-from models.mixture_of_experts import MixtureOfExperts
+from model.mixture_of_experts import MixtureOfExperts
 
 
 class TestMixtureOfExperts:

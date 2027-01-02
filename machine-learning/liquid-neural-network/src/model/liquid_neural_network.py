@@ -1,5 +1,5 @@
 import torch
-from models.liquid_time_constant_cell import LiquidTimeConstantCell
+from model.liquid_time_constant_cell import LiquidTimeConstantCell
 from torch import nn
 
 

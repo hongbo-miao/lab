@@ -6,10 +6,10 @@ from shared.agent.services.vla_agent import VLAAgent
 from vision_language_action_lib.language.utils.load_language_model import (
     load_language_model,
 )
-from vision_language_action_lib.policy.models.flow_matching_policy import (
+from vision_language_action_lib.policy.model.flow_matching_policy import (
     FlowMatchingPolicy,
 )
-from vision_language_action_lib.vision.models.vision_projection import (
+from vision_language_action_lib.vision.model.vision_projection import (
     create_vision_projection,
 )
 from vision_language_action_lib.vision.utils.load_vision_model import load_vision_model

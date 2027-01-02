@@ -1,7 +1,7 @@
 from config.constants import INPUT_SIZE, OUTPUT_SIZE
 from hydra_zen import builds, store
-from models.large_net import LargeNet
-from models.small_net import SmallNet
+from model.large_net import LargeNet
+from model.small_net import SmallNet
 
 
 def register_model_config() -> None:

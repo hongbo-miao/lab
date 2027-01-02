@@ -1,7 +1,7 @@
 import logging
 
 import torch
-from models.liquid_neural_network import LiquidNeuralNetwork
+from model.liquid_neural_network import LiquidNeuralNetwork
 from torch import nn
 from utils.generate_sine_wave_data import generate_sine_wave_data
 from utils.train_liquid_neural_network import train_liquid_neural_network

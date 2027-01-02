@@ -1,7 +1,7 @@
 import logging
 
 import torch
-from models.liquid_neural_network import LiquidNeuralNetwork
+from model.liquid_neural_network import LiquidNeuralNetwork
 from torch import nn
 
 logger = logging.getLogger(__name__)

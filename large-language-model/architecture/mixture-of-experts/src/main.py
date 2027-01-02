@@ -2,7 +2,7 @@ import logging
 
 import torch
 import torch.nn.functional as F  # noqa: N812
-from models.mixture_of_experts import MixtureOfExperts
+from model.mixture_of_experts import MixtureOfExperts
 from utils.generate_synthetic_data import generate_synthetic_data
 
 logger = logging.getLogger(__name__)

@@ -1,5 +1,5 @@
 import torch
-from models.simple_mamba2 import SimpleMamba2
+from model.simple_mamba2 import SimpleMamba2
 from torch import nn
 
 

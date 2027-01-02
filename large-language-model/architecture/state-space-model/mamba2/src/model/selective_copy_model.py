@@ -1,5 +1,5 @@
 import torch
-from models.simple_mamba2_block import SimpleMamba2Block
+from model.simple_mamba2_block import SimpleMamba2Block
 from torch import nn
 
 

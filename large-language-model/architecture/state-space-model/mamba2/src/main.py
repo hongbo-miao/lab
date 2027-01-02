@@ -19,7 +19,7 @@ The model must learn to:
 import logging
 
 import torch
-from models.selective_copy_model import SelectiveCopyModel
+from model.selective_copy_model import SelectiveCopyModel
 from torch import nn
 from utils.generate_selective_copy_batch import generate_selective_copy_batch
 from utils.get_device import get_device
