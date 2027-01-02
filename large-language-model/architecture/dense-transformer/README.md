@@ -104,11 +104,11 @@ The implementation supports two learning rate schedules:
 
 ## Example: Copy Task
 
-The `main.py` demonstrates training on a toy copy task where the model learns to reproduce the input sequence:
+The `main.py` demonstrates training on a toy copy task where the model learns to reproduce the input sequence. Every sequence starts with token 1, and token 0 is padding:
 
 ```text
-Input:  [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
-Target: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+Input:  [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+Target: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
 ```
 
 The training runs both pre-norm and post-norm variants to demonstrate their differences.
