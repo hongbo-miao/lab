@@ -916,6 +916,8 @@ jobs:
               - 'physical-ai/robotics/simulation/robot-simulators/shared/**'
             robot-use-agent-fast-rua:
               - 'agent/robot-use-agent/fast-rua/**'
+            robot-use-agent-real-time-robot-use:
+              - 'agent/robot-use-agent/real-time-robot-use/**'
             robot-use-agent-uni-robot-agent:
               - 'agent/robot-use-agent/hm-uni-robot-agent/**'
             rocket-landing:
@@ -1362,6 +1364,7 @@ jobs:
       robot-simulators-report: ${{ steps.other-checks.outputs.robot-simulators-report }}
       robot-simulators-rerun-server: ${{ steps.other-checks.outputs.robot-simulators-rerun-server }}
       robot-use-agent-fast-rua: ${{ steps.other-checks.outputs.robot-use-agent-fast-rua }}
+      robot-use-agent-real-time-robot-use: ${{ steps.other-checks.outputs.robot-use-agent-real-time-robot-use }}
       robot-use-agent-uni-robot-agent: ${{ steps.other-checks.outputs.robot-use-agent-uni-robot-agent }}
       rocket-landing: ${{ steps.other-checks.outputs.rocket-landing }}
       sampling-versus-gradient: ${{ steps.other-checks.outputs.sampling-versus-gradient }}
@@ -2020,6 +2023,7 @@ jobs:
       pydantic-ai-chat-pdf: ${{ needs.detect-changes.outputs.pydantic-ai-chat-pdf == 'true' }}
       real-time-ai-agent: ${{ needs.detect-changes.outputs.real-time-ai-agent == 'true' }}
       robot-use-agent-fast-rua: ${{ needs.detect-changes.outputs.robot-use-agent-fast-rua == 'true' }}
+      robot-use-agent-real-time-robot-use: ${{ needs.detect-changes.outputs.robot-use-agent-real-time-robot-use == 'true' }}
       robot-use-agent-uni-robot-agent: ${{ needs.detect-changes.outputs.robot-use-agent-uni-robot-agent == 'true' }}
       streaming-computer-use: ${{ needs.detect-changes.outputs.streaming-computer-use == 'true' }}
 

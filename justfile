@@ -578,6 +578,7 @@ static-type-check-python:
     uv run poe static-type-check-python --project=agent/prompt-optimization/hm-gepa
     uv run poe static-type-check-python --project=agent/robot-use-agent/fast-rua
     uv run poe static-type-check-python --project=agent/robot-use-agent/hm-uni-robot-agent
+    uv run poe static-type-check-python --project=agent/robot-use-agent/real-time-robot-use
     uv run poe static-type-check-python --project=ai-infrastructure/cloud-platform/aws/amazon-sagemaker/pytorch-mnist
     uv run poe static-type-check-python --project=ai-infrastructure/cloud-platform/aws/aws-parallelcluster/pcluster
     uv run poe static-type-check-python --project=ai-infrastructure/mlops/feature-store
