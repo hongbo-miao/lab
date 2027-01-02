@@ -537,7 +537,7 @@ dev = [
 ]
 
 [package.metadata]
-requires-dist = [{ name = "mineru", extras = ["core"], specifier = "==4.5.7" }]
+requires-dist = [{ name = "mineru", extras = ["core"], specifier = "==4.5.8" }]
 
 [package.metadata.requires-dev]
 dev = [
@@ -885,7 +885,7 @@ wheels = [
 
 [[package]]
 name = "mineru"
-version = "4.5.7"
+version = "4.5.8"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "accelerate", marker = "platform_machine == 'arm64' and sys_platform == 'darwin'" },
@@ -933,7 +933,7 @@ dependencies = [
     { name = "watchfiles" },
 ]
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/cc/3e/d5e0623463b6b2b48cbc89051c0e7778ef28088ac8fadad7fbcb366eb92f/mineru-4.5.7-py3-none-any.whl", hash = "sha256:01240b379ed48f2b85975b3aad93d411c630f2256fee84fb9d7a4f84b58fc6ca", size = 1205097, upload-time = "2026-12-29T17:16:53.269Z" },
+    { url = "https://files.pythonhosted.org/packages/1d/2b/957aaf6f3118b1f48b0ea601dcacebcb27804d77fc345b7e57210cfdabcd/mineru-4.5.8-py3-none-any.whl", hash = "sha256:60f3c1d2ab4ce013dfe5537fd0edea8667c03da7f65338f9b9d62186e8a9a56f", size = 1222751, upload-time = "2026-12-30T12:35:35.851Z" },
 ]
 
 [[package]]
