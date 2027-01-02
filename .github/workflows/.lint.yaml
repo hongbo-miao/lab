@@ -268,7 +268,7 @@ env:
   # renovate: datasource=github-releases depName=open-policy-agent/opa extractVersion=^v(?<version>.+)$
   OPA_VERSION: 1.13.2
   # renovate: datasource=github-releases depName=protocolbuffers/protobuf extractVersion=^v(?<version>.+)$
-  PROTOC_VERSION: '34.1'
+  PROTOC_VERSION: '34.2'
   # renovate: datasource=github-tags depName=qt/qtbase extractVersion=^v(?<version>.+)$
   QT_VERSION: 6.6.3
 
