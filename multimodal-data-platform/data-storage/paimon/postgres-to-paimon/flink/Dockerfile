@@ -13,7 +13,7 @@ ARG MAVEN_REPOSITORY_URL=https://repo1.maven.org/maven2
 # Paimon builds a Hadoop Configuration whenever it opens a catalog, even a filesystem one
 # backed by S3, and the Flink image ships no Hadoop at all.
 RUN set -eu \
-    && curl --silent --show-error --fail --location \
+    && curl --silent --fail --show-error --location --proto '=https' \
         --output "/opt/flink/lib/flink-shaded-hadoop-2-uber-${FLINK_SHADED_HADOOP_VERSION}.jar" \
         "${MAVEN_REPOSITORY_URL}/org/apache/flink/flink-shaded-hadoop-2-uber/${FLINK_SHADED_HADOOP_VERSION}/flink-shaded-hadoop-2-uber-${FLINK_SHADED_HADOOP_VERSION}.jar"
 
@@ -21,28 +21,28 @@ RUN set -eu \
 # Paimon its own s3:// FileIO for the warehouse, and the Postgres CDC connector is the
 # source the action reads from. All three have to be on the cluster classpath.
 RUN set -eu \
-    && curl --silent --show-error --fail --location \
+    && curl --silent --fail --show-error --location --proto '=https' \
         --output "/opt/flink/lib/paimon-flink-${FLINK_MINOR_VERSION}-${PAIMON_VERSION}.jar" \
         "${MAVEN_REPOSITORY_URL}/org/apache/paimon/paimon-flink-${FLINK_MINOR_VERSION}/${PAIMON_VERSION}/paimon-flink-${FLINK_MINOR_VERSION}-${PAIMON_VERSION}.jar" \
-    && curl --silent --show-error --fail --location \
+    && curl --silent --fail --show-error --location --proto '=https' \
         --output "/opt/flink/lib/paimon-s3-${PAIMON_VERSION}.jar" \
         "${MAVEN_REPOSITORY_URL}/org/apache/paimon/paimon-s3/${PAIMON_VERSION}/paimon-s3-${PAIMON_VERSION}.jar" \
-    && curl --silent --show-error --fail --location \
+    && curl --silent --fail --show-error --location --proto '=https' \
         --output "/opt/flink/lib/flink-sql-connector-postgres-cdc-${FLINK_CDC_VERSION}-${FLINK_MINOR_VERSION}.jar" \
         "${MAVEN_REPOSITORY_URL}/org/apache/flink/flink-sql-connector-postgres-cdc/${FLINK_CDC_VERSION}-${FLINK_MINOR_VERSION}/flink-sql-connector-postgres-cdc-${FLINK_CDC_VERSION}-${FLINK_MINOR_VERSION}.jar"
 
 # paimon-flink-action is a thin launcher that only holds the FlinkActions main class, so
 # it stays out of lib and is submitted as the job jar instead.
 RUN set -eu \
-    && mkdir --parents /opt/flink/paimon \
-    && curl --silent --show-error --fail --location \
+    && mkdir -p /opt/flink/paimon \
+    && curl --silent --fail --show-error --location --proto '=https' \
         --output /opt/flink/paimon/paimon-flink-action.jar \
         "${MAVEN_REPOSITORY_URL}/org/apache/paimon/paimon-flink-action/${PAIMON_VERSION}/paimon-flink-action-${PAIMON_VERSION}.jar"
 
 # Flink writes its checkpoints through its own filesystem stack, which paimon-s3 does not
 # plug into, so the bundled S3 plugin has to be enabled separately.
 RUN set -eu \
-    && mkdir --parents /opt/flink/plugins/s3-fs-hadoop \
+    && mkdir -p /opt/flink/plugins/s3-fs-hadoop \
     && cp /opt/flink/opt/flink-s3-fs-hadoop-*.jar /opt/flink/plugins/s3-fs-hadoop/
 
 # Baked into the image rather than passed per pod because the submitter needs the same

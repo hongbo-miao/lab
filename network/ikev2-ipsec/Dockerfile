@@ -13,4 +13,4 @@ RUN apt-get update \
         libstrongswan-standard-plugins \
         strongswan-swanctl \
         tcpdump \
-    && rm --recursive --force /var/lib/apt/lists/*
+    && rm -rf /var/lib/apt/lists/*

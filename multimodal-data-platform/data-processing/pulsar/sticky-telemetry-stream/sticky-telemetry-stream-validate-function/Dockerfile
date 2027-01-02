@@ -9,7 +9,7 @@ COPY proto/ proto/
 RUN mkdir generated && protoc --proto_path=proto --python_out=generated proto/telemetry_record.proto
 COPY sticky-telemetry-stream-schema/ sticky-telemetry-stream-schema/
 COPY ["sticky-telemetry-stream-validate-function/pyproject.toml", "sticky-telemetry-stream-validate-function/uv.lock", "sticky-telemetry-stream-validate-function/.python-version", "sticky-telemetry-stream-validate-function/"]
-RUN uv sync --frozen --no-dev --no-editable --directory sticky-telemetry-stream-validate-function
+RUN uv sync --frozen --no-dev --no-editable --directory=sticky-telemetry-stream-validate-function
 
 FROM docker.io/python:3.14.11-slim-trixie AS release
 WORKDIR /usr/src/app

@@ -16,7 +16,7 @@ ARG APACHE_CDN_URL=https://dlcdn.apache.org/flink
 # classpath rather than beside the connectors, because the shaded Paimon inside the pipeline
 # connector resolves it through its parent classloader.
 RUN set -eu \
-    && curl --silent --show-error --fail --location \
+    && curl --silent --fail --show-error --location --proto '=https' \
         --output "/opt/flink/lib/flink-shaded-hadoop-2-uber-${FLINK_SHADED_HADOOP_VERSION}.jar" \
         "${MAVEN_REPOSITORY_URL}/org/apache/flink/flink-shaded-hadoop-2-uber/${FLINK_SHADED_HADOOP_VERSION}/flink-shaded-hadoop-2-uber-${FLINK_SHADED_HADOOP_VERSION}.jar"
 
@@ -24,11 +24,11 @@ RUN set -eu \
 # bin/flink-cdc.sh builds a classpath, hands the YAML to org.apache.flink.cdc.cli.CliFrontend
 # and submits the result to an existing cluster over REST.
 RUN set -eu \
-    && curl --silent --show-error --fail --location \
+    && curl --silent --fail --show-error --location --proto '=https' \
         --output /tmp/flink-cdc.tar.gz \
         "${APACHE_CDN_URL}/flink-cdc-${FLINK_CDC_VERSION}/flink-cdc-${FLINK_CDC_VERSION}-${FLINK_MINOR_VERSION}-bin.tar.gz" \
-    && mkdir --parents /opt/flink/flink-cdc \
-    && tar --extract --gzip --file /tmp/flink-cdc.tar.gz --directory /opt/flink/flink-cdc --strip-components=1 \
+    && mkdir -p /opt/flink/flink-cdc \
+    && tar --extract --gzip --file=/tmp/flink-cdc.tar.gz --directory=/opt/flink/flink-cdc --strip-components=1 \
     && rm /tmp/flink-cdc.tar.gz
 
 # Pipeline connectors go in the distribution's own lib, not the cluster's: flink-cdc.sh picks
@@ -37,18 +37,18 @@ RUN set -eu \
 # Paimon it belongs to, which the bundled loader list (local and Hadoop only) omits.
 RUN set -eu \
     && for connector in postgres paimon; do \
-        curl --silent --show-error --fail --location \
+        curl --silent --fail --show-error --location --proto '=https' \
             --output "/opt/flink/flink-cdc/lib/flink-cdc-pipeline-connector-${connector}-${FLINK_CDC_VERSION}-${FLINK_MINOR_VERSION}.jar" \
             "${MAVEN_REPOSITORY_URL}/org/apache/flink/flink-cdc-pipeline-connector-${connector}/${FLINK_CDC_VERSION}-${FLINK_MINOR_VERSION}/flink-cdc-pipeline-connector-${connector}-${FLINK_CDC_VERSION}-${FLINK_MINOR_VERSION}.jar"; \
     done \
-    && curl --silent --show-error --fail --location \
+    && curl --silent --fail --show-error --location --proto '=https' \
         --output "/opt/flink/flink-cdc/lib/paimon-s3-${PAIMON_VERSION}.jar" \
         "${MAVEN_REPOSITORY_URL}/org/apache/paimon/paimon-s3/${PAIMON_VERSION}/paimon-s3-${PAIMON_VERSION}.jar"
 
 # Flink writes its checkpoints through its own filesystem stack, which paimon-s3 does not
 # plug into, so the bundled S3 plugin has to be enabled separately.
 RUN set -eu \
-    && mkdir --parents /opt/flink/plugins/s3-fs-hadoop \
+    && mkdir -p /opt/flink/plugins/s3-fs-hadoop \
     && cp /opt/flink/opt/flink-s3-fs-hadoop-*.jar /opt/flink/plugins/s3-fs-hadoop/
 
 # Baked into the image rather than passed per pod because flink-cdc.sh reads this same conf

@@ -8,14 +8,14 @@ ARG MYSQL_CONNECTOR_JAR_URL=https://selectdb-doris-1308700295.cos.ap-beijing.myq
 ARG RANGER_DORIS_PLUGIN_DIRECTORY=/opt/ranger/admin/ews/webapp/WEB-INF/classes/ranger-plugins/doris
 
 RUN set -eu \
-    && mkdir --parents "${RANGER_DORIS_PLUGIN_DIRECTORY}" \
-    && curl --silent --show-error --fail --location \
+    && mkdir -p "${RANGER_DORIS_PLUGIN_DIRECTORY}" \
+    && curl --silent --fail --show-error --location --proto '=https' \
         --output "${RANGER_DORIS_PLUGIN_DIRECTORY}/ranger-doris-plugin.jar" \
         "${RANGER_DORIS_PLUGIN_JAR_URL}" \
-    && curl --silent --show-error --fail --location \
+    && curl --silent --fail --show-error --location --proto '=https' \
         --output "${RANGER_DORIS_PLUGIN_DIRECTORY}/mysql-connector-java.jar" \
         "${MYSQL_CONNECTOR_JAR_URL}"
 
 # The sample services script logs in with the image's default admin password, and after a few
 # failed logins Ranger locks the admin account.
-RUN sed --in-place '/create-ranger-services.py/d' "${RANGER_SCRIPTS}/ranger.sh"
+RUN sed -i '/create-ranger-services.py/d' "${RANGER_SCRIPTS}/ranger.sh"

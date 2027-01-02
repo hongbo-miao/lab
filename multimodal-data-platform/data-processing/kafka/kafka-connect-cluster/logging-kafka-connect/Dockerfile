@@ -7,7 +7,7 @@ RUN mkdir -p /opt/kafka/plugins/ \
     # https://www.confluent.io/hub/confluentinc/kafka-connect-elasticsearch
     && wget --no-verbose --output-document=confluentinc-kafka-connect-elasticsearch.zip "https://d2p6pa21dvn84.cloudfront.net/api/plugins/confluentinc/kafka-connect-elasticsearch/versions/${KAFKA_CONNECT_ELASTICSEARCH_VERSION}/confluentinc-kafka-connect-elasticsearch-${KAFKA_CONNECT_ELASTICSEARCH_VERSION}.zip" \
     && mkdir -p /opt/kafka/plugins/confluentinc-kafka-connect-elasticsearch/ \
-    && unzip confluentinc-kafka-connect-elasticsearch.zip -d /opt/kafka/plugins/confluentinc-kafka-connect-elasticsearch/ \
+    && unzip -q confluentinc-kafka-connect-elasticsearch.zip -d /opt/kafka/plugins/confluentinc-kafka-connect-elasticsearch/ \
     && rm -f confluentinc-kafka-connect-elasticsearch.zip
 USER 1001
 

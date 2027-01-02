@@ -5,7 +5,7 @@ FROM docker.io/rust:1.101.0-trixie AS builder
 # runtime.
 RUN apt-get update \
     && apt-get install --yes --no-install-recommends libprotobuf-dev protobuf-compiler \
-    && rm --recursive --force /var/lib/apt/lists/*
+    && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /build
 COPY Cargo.toml Cargo.lock ./

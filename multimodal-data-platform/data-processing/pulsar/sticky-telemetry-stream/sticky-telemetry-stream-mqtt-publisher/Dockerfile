@@ -4,7 +4,7 @@ RUN apt-get update && apt-get install --yes --no-install-recommends libssl-dev p
 COPY proto/ proto/
 COPY sticky-telemetry-stream-mqtt-publisher/Cargo.toml sticky-telemetry-stream-mqtt-publisher/Cargo.lock sticky-telemetry-stream-mqtt-publisher/build.rs sticky-telemetry-stream-mqtt-publisher/
 COPY sticky-telemetry-stream-mqtt-publisher/src/ sticky-telemetry-stream-mqtt-publisher/src/
-RUN cargo build --locked --release --manifest-path sticky-telemetry-stream-mqtt-publisher/Cargo.toml
+RUN cargo build --locked --release --manifest-path=sticky-telemetry-stream-mqtt-publisher/Cargo.toml
 
 # Minimal image without shell or package manager
 FROM gcr.io/distroless/cc-debian13:nonroot AS release

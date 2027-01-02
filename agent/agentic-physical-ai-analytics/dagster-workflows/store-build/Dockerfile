@@ -9,7 +9,7 @@ ENV PATH=/usr/local/cargo/bin:$PATH \
     CARGO_HOME=/usr/local/cargo \
     RUSTUP_HOME=/usr/local/rustup
 RUN apt-get update \
-    && apt-get install --no-install-recommends --yes gcc libc6-dev \
+    && apt-get install --yes --no-install-recommends gcc libc6-dev \
     && rm -rf /var/lib/apt/lists/*
 ENV UV_COMPILE_BYTECODE=1 \
     UV_LINK_MODE=copy \
@@ -25,7 +25,7 @@ RUN uv sync --frozen --no-dev --no-editable
 FROM docker.io/python:3.14.11-slim-trixie AS release
 # The same image runs Ray head and worker pods; KubeRay's health probes call wget
 RUN apt-get update \
-    && apt-get install --no-install-recommends --yes wget \
+    && apt-get install --yes --no-install-recommends wget \
     && rm -rf /var/lib/apt/lists/*
 WORKDIR /opt/store-build
 COPY --from=builder /usr/local/lib/python3.14/site-packages/ /usr/local/lib/python3.14/site-packages/

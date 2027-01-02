@@ -18,7 +18,7 @@ ENV CXX=clang++-21
 COPY schemas/ schemas/
 COPY audio-stream-transcriber/Cargo.toml audio-stream-transcriber/Cargo.lock audio-stream-transcriber/build.rs audio-stream-transcriber/
 COPY audio-stream-transcriber/src/ audio-stream-transcriber/src/
-RUN cargo build --locked --release --manifest-path audio-stream-transcriber/Cargo.toml
+RUN cargo build --locked --release --manifest-path=audio-stream-transcriber/Cargo.toml
 
 FROM docker.io/debian:trixie-slim AS release
 WORKDIR /app

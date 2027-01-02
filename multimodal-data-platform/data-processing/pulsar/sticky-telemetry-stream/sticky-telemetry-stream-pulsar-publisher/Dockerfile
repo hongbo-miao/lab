@@ -6,7 +6,7 @@ ENV UV_COMPILE_BYTECODE=1 \
     UV_PROJECT_ENVIRONMENT=/venv
 COPY sticky-telemetry-stream-schema/ sticky-telemetry-stream-schema/
 COPY ["sticky-telemetry-stream-pulsar-publisher/pyproject.toml", "sticky-telemetry-stream-pulsar-publisher/uv.lock", "sticky-telemetry-stream-pulsar-publisher/.python-version", "sticky-telemetry-stream-pulsar-publisher/"]
-RUN uv sync --frozen --no-dev --no-editable --directory sticky-telemetry-stream-pulsar-publisher
+RUN uv sync --frozen --no-dev --no-editable --directory=sticky-telemetry-stream-pulsar-publisher
 
 FROM docker.io/python:3.14.11-slim-trixie AS release
 WORKDIR /usr/src/app
