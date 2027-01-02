@@ -14,13 +14,6 @@ tempo:
     server:
       grpc_server_max_recv_msg_size: 67108864
       grpc_server_max_send_msg_size: 67108864
-    storage:
-      trace:
-        # https://grafana.com/docs/tempo/latest/configuration/compression/
-        block:
-          v2_encoding: zstd
-        wal:
-          v2_encoding: zstd
 server:
   logLevel: info
 gateway:
@@ -47,7 +40,12 @@ distributor:
   extraEnvFrom:
     - secretRef:
         name: hm-tempo-secret
-ingester:
+ingest:
+  kafka:
+    address: hm-tempo-kafka-kafka-bootstrap.production-hm-tempo-kafka.svc:9092
+    # Must match the replicas in blockBuilder and liveStore
+    auto_create_topic_default_partitions: 3
+blockBuilder:
   replicas: 3
   nodeSelector:
     environment: production
@@ -59,12 +57,31 @@ ingester:
   extraEnvFrom:
     - secretRef:
         name: hm-tempo-secret
-compactor:
+liveStore:
+  # Per zone
   replicas: 3
+  zoneAwareReplication:
+    enabled: true
+    topologyKey: kubernetes.io/hostname
+    podDisruptionBudget:
+      enabled: false
+  nodeSelector:
+    environment: production
+  tolerations:
+    - key: environment
+      operator: Equal
+      value: production
+      effect: NoSchedule
+  extraEnvFrom:
+    - secretRef:
+        name: hm-tempo-secret
+backendScheduler:
   config:
-    compaction:
-      # 31 days
-      block_retention: 744h
+    provider:
+      compaction:
+        compaction:
+          # 31 days
+          block_retention: 744h
   nodeSelector:
     environment: production
   tolerations:
@@ -75,6 +92,39 @@ compactor:
   extraEnvFrom:
     - secretRef:
         name: hm-tempo-secret
+backendWorker:
+  replicas: 3
+  podDisruptionBudget:
+    enabled: true
+  maxUnavailable: 1
+  nodeSelector:
+    environment: production
+  tolerations:
+    - key: environment
+      operator: Equal
+      value: production
+      effect: NoSchedule
+  extraEnvFrom:
+    - secretRef:
+        name: hm-tempo-secret
+rollout_operator:
+  enabled: true
+  image:
+    registry: harbor.hongbomiao.com/docker-hub-proxy-cache
+  crds:
+    enabled: false
+  webhooks:
+    enabled: false
+  # Mimir already installs the CRDs
+  extraArgs:
+    - -kubernetes.allow-missing-crds=true
+  nodeSelector:
+    environment: production
+  tolerations:
+    - key: environment
+      operator: Equal
+      value: production
+      effect: NoSchedule
 querier:
   replicas: 3
   nodeSelector:
@@ -120,9 +170,6 @@ metricsGenerator:
   enabled: true
   config:
     processor:
-      # https://grafana.com/docs/tempo/latest/operations/traceql-metrics/
-      local_blocks:
-        filter_server_spans: false
       service_graphs:
         max_items: 100000
     storage:
@@ -145,7 +192,6 @@ overrides:
   defaults:
     metrics_generator:
       processors:
-        - local-blocks
         - service-graphs
         - span-metrics
       # https://grafana.com/docs/tempo/latest/configuration/
@@ -159,6 +205,4 @@ storage:
       endpoint: storage.us-central1.nebius.cloud
       region: us-central1
       bucket: production-hm-tempo-trace
-minio:
-  enabled: false
 reportingEnabled: false
