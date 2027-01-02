@@ -113,7 +113,7 @@ def visualize_camera_radar_fusion(
         radar_velocities = radar_data[:, 3]
         radar_cross_sections = radar_data[:, 4]
 
-        image_points = project_radar_to_camera(
+        image_points, is_in_front = project_radar_to_camera(
             radar_points_3d,
             camera_intrinsic,
             radar_to_camera,
@@ -122,9 +122,9 @@ def visualize_camera_radar_fusion(
         # Perform sensor fusion
         fused_tracks, unmatched_camera, unmatched_radar = fuse_camera_radar(
             image=image,
-            radar_points_3d=radar_points_3d,
-            radar_velocities=radar_velocities,
-            radar_cross_sections=radar_cross_sections,
+            radar_points_3d=radar_points_3d[is_in_front],
+            radar_velocities=radar_velocities[is_in_front],
+            radar_cross_sections=radar_cross_sections[is_in_front],
             image_points=image_points,
             yolo_model=yolo_model,
         )

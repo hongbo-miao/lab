@@ -5,7 +5,7 @@ def project_radar_to_camera(
     radar_points: np.ndarray,
     camera_intrinsic: np.ndarray,
     radar_to_camera_transform: np.ndarray,
-) -> np.ndarray:
+) -> tuple[np.ndarray, np.ndarray]:
     """
     Project 3D radar points to 2D camera image coordinates.
 
@@ -15,12 +15,11 @@ def project_radar_to_camera(
         radar_to_camera_transform: 4x4 transformation matrix from radar to camera
 
     Returns:
-        Nx2 array of image coordinates (u, v), or empty if no valid points
+        Tuple of:
+        - Mx2 array of image coordinates (u, v) for the points in front of the camera
+        - N array of booleans, True for the points in front of the camera
 
     """
-    if radar_points.shape[0] == 0:
-        return np.empty((0, 2))
-
     # Convert to homogeneous coordinates
     radar_points_homogeneous = np.hstack(
         [radar_points, np.ones((radar_points.shape[0], 1))],
@@ -30,11 +29,8 @@ def project_radar_to_camera(
     camera_points = (radar_to_camera_transform @ radar_points_homogeneous.T).T
 
     # Filter points behind camera
-    valid_mask = camera_points[:, 2] > 0
-    if not np.any(valid_mask):
-        return np.empty((0, 2))
-
-    camera_points = camera_points[valid_mask]
+    is_in_front = camera_points[:, 2] > 0
+    camera_points = camera_points[is_in_front]
 
     # Project to image plane
     image_points = (camera_intrinsic @ camera_points[:, :3].T).T
@@ -43,4 +39,4 @@ def project_radar_to_camera(
     image_points[:, 0] /= image_points[:, 2]
     image_points[:, 1] /= image_points[:, 2]
 
-    return image_points[:, :2]
+    return image_points[:, :2], is_in_front
