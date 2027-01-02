@@ -38,8 +38,8 @@ jobs:
           filters: |
             editorconfig:
               - '**/*'
-              - '.editorconfig'
               - '.config/.editorconfig-checker.json'
+              - '.editorconfig'
             justfile:
               - '**/justfile'
               - '.python-version'
@@ -47,8 +47,8 @@ jobs:
               - 'uv.lock'
             markdown:
               - '**/*.md'
-              - '.node-version'
               - '.config/.markdownlint-cli2.jsonc'
+              - '.node-version'
               - 'package.json'
               - 'pnpm-lock.yaml'
               - 'pnpm-workspace.yaml'
@@ -116,8 +116,8 @@ jobs:
               - '**/*.xml'
               - '**/*.yaml'
               - '**/*.yml'
-              - '.node-version'
               - '.config/.textlintrc.json'
+              - '.node-version'
               - 'package.json'
               - 'pnpm-lock.yaml'
               - 'pnpm-workspace.yaml'
@@ -152,16 +152,16 @@ jobs:
               - '**/Caddyfile'
             cmake:
               - '**/CMakeLists.txt'
-              - '.python-version'
               - '.config/cmakelintrc'
+              - '.python-version'
               - 'pyproject.toml'
               - 'uv.lock'
             css:
               - '**/*.css'
               - '**/*.svelte'
+              - '.config/stylelintrc.mjs'
               - '.node-version'
               - '.oxfmtrc.json'
-              - '.config/stylelintrc.mjs'
               - 'package.json'
               - 'pnpm-lock.yaml'
               - 'pnpm-workspace.yaml'
@@ -183,8 +183,8 @@ jobs:
               - 'pyproject.toml'
               - 'uv.lock'
             github-actions:
-              - '.github/workflows/*.yaml'
               - '.config/zizmor.yaml'
+              - '.github/workflows/*.yaml'
               - '.python-version'
               - 'pyproject.toml'
               - 'uv.lock'
@@ -227,44 +227,15 @@ jobs:
               - '.python-version'
               - 'pyproject.toml'
               - 'uv.lock'
-            ruby:
-              # https://github.com/rubocop/rubocop/blob/master/config/default.yml
-              - '**/Vagrantfile'
-              - '.config/rubocop/config.yml'
-              - '.ruby-version'
-              - 'Gemfile'
-              - 'Gemfile.lock'
-            python:
-              - '**/*.ipynb'
-              - '**/*.py'
-              - '**/*.pyi'
-              - '.python-version'
-              - '.config/ruff.toml'
-              - 'pyproject.toml'
-              - '.config/ty.toml'
-              - 'uv.lock'
-            qml:
-              - '**/*.qml'
-            shell:
-              - '**/*.sh'
-              - '.config/shellcheckrc'
-            solidity:
-              - '**/*.sol'
-              - '.node-version'
-              - '.config/.solhint.json'
-              - 'package.json'
-              - 'pnpm-lock.yaml'
-              - 'pnpm-workspace.yaml'
-            sql:
-              - '**/*.sql'
-              - '.python-version'
-              - '.config/.sqruff'
-              - 'pyproject.toml'
-              - 'uv.lock'
             nix:
               - 'system-tool/nix/**'
             opa:
               - '**/*.rego'
+            opentofu:
+              - '**/*.tfvars'
+              - '**/*.tofu'
+              - '**/.terraform.lock.hcl'
+              - 'ai-infrastructure/opentofu/**'
             opentofu-doris-storage-compute-decoupled:
               - 'multimodal-data-platform/data-storage/doris/storage-compute-decoupled/opentofu/**'
             opentofu-production-airbyte:
@@ -342,17 +313,46 @@ jobs:
             opentofu-production-zitadel:
               - 'ai-infrastructure/opentofu/environments/production/zitadel/**'
               - 'ai-infrastructure/opentofu/modules/**'
-            opentofu:
-              - '**/*.tfvars'
-              - '**/*.tofu'
-              - '**/.terraform.lock.hcl'
-              - 'ai-infrastructure/opentofu/**'
             packer:
               - 'ai-infrastructure/packer/**'
+            python:
+              - '**/*.ipynb'
+              - '**/*.py'
+              - '**/*.pyi'
+              - '.config/ruff.toml'
+              - '.config/ty.toml'
+              - '.python-version'
+              - 'pyproject.toml'
+              - 'uv.lock'
+            qml:
+              - '**/*.qml'
+            ruby:
+              # https://github.com/rubocop/rubocop/blob/master/config/default.yml
+              - '**/Vagrantfile'
+              - '.config/rubocop/config.yml'
+              - '.ruby-version'
+              - 'Gemfile'
+              - 'Gemfile.lock'
+            shell:
+              - '**/*.sh'
+              - '.config/shellcheckrc'
+            solidity:
+              - '**/*.sol'
+              - '.config/.solhint.json'
+              - '.node-version'
+              - 'package.json'
+              - 'pnpm-lock.yaml'
+              - 'pnpm-workspace.yaml'
+            sql:
+              - '**/*.sql'
+              - '.config/.sqruff'
+              - '.python-version'
+              - 'pyproject.toml'
+              - 'uv.lock'
             toml:
               - '**/*.toml'
-              - '.python-version'
               - '.config/tombi.toml'
+              - '.python-version'
               - 'uv.lock'
             verilog:
               - '**/*.v'
@@ -366,16 +366,16 @@ jobs:
               - 'uv.lock'
             xml:
               - '**/*.xml'
-              - '.node-version'
               - '.config/dprint.json'
+              - '.node-version'
               - 'package.json'
               - 'pnpm-lock.yaml'
               - 'pnpm-workspace.yaml'
             yaml:
               - '**/*.yaml'
               - '**/*.yml'
-              - '.python-version'
               - '.config/.yamllint.yaml'
+              - '.python-version'
               - 'pyproject.toml'
               - 'uv.lock'
             # Applications
@@ -410,9 +410,9 @@ jobs:
             api-go-grpc-server:
               - 'api/api-go/grpc-server/**'
             api-node:
-              - 'api/api-node/**'
-              - '.oxfmtrc.json'
               - '.config/oxlint.config.ts'
+              - '.oxfmtrc.json'
+              - 'api/api-node/**'
             api-python:
               - 'api/api-python/**'
             api-rust:
@@ -757,9 +757,9 @@ jobs:
             list-changed-workflow-inputs:
               - '.github/scripts/list-changed-workflow-inputs/**'
             livekit-web:
-              - 'multimodal-data-platform/media-streaming/livekit/web/**'
-              - '.oxfmtrc.json'
               - '.config/oxlint.config.ts'
+              - '.oxfmtrc.json'
+              - 'multimodal-data-platform/media-streaming/livekit/web/**'
             llama-factory:
               - 'post-training/fine-tuning/llama-factory/**'
             llama-index-chat-pdf:
@@ -777,9 +777,9 @@ jobs:
             mobile-ios:
               - 'mobile/mobile-ios/**'
             mobile-react-native:
-              - 'mobile/mobile-react-native/**'
-              - '.oxfmtrc.json'
               - '.config/oxlint.config.ts'
+              - '.oxfmtrc.json'
+              - 'mobile/mobile-react-native/**'
             model-context-protocol:
               - 'agent/model-context-protocol/**'
             modern-bert:
@@ -873,9 +873,9 @@ jobs:
             pulsar-audio-stream-transcriber:
               - 'multimodal-data-platform/data-processing/pulsar/audio-stream/audio-stream-transcriber/**'
             pulsar-audio-stream-web:
-              - 'multimodal-data-platform/data-processing/pulsar/audio-stream/audio-stream-web/**'
-              - '.oxfmtrc.json'
               - '.config/oxlint.config.ts'
+              - '.oxfmtrc.json'
+              - 'multimodal-data-platform/data-processing/pulsar/audio-stream/audio-stream-web/**'
             pulsar-sticky-telemetry-stream-flink-compute:
               - 'multimodal-data-platform/data-processing/pulsar/sticky-telemetry-stream/sticky-telemetry-stream-flink-compute/**'
             pulsar-sticky-telemetry-stream-integration-test:
@@ -886,11 +886,11 @@ jobs:
               - 'multimodal-data-platform/data-processing/pulsar/sticky-telemetry-stream/sticky-telemetry-stream-pulsar-publisher/**'
               - 'multimodal-data-platform/data-processing/pulsar/sticky-telemetry-stream/sticky-telemetry-stream-schema/**'
             pulsar-sticky-telemetry-stream-subscriber:
+              - 'multimodal-data-platform/data-processing/pulsar/sticky-telemetry-stream/sticky-telemetry-stream-schema/**'
               - 'multimodal-data-platform/data-processing/pulsar/sticky-telemetry-stream/sticky-telemetry-stream-subscriber/**'
-              - 'multimodal-data-platform/data-processing/pulsar/sticky-telemetry-stream/sticky-telemetry-stream-schema/**'
             pulsar-sticky-telemetry-stream-validate-function:
-              - 'multimodal-data-platform/data-processing/pulsar/sticky-telemetry-stream/sticky-telemetry-stream-validate-function/**'
               - 'multimodal-data-platform/data-processing/pulsar/sticky-telemetry-stream/sticky-telemetry-stream-schema/**'
+              - 'multimodal-data-platform/data-processing/pulsar/sticky-telemetry-stream/sticky-telemetry-stream-validate-function/**'
             pydantic-ai-chat-pdf:
               - 'agent/agent-framework/pydantic-ai/applications/chat-pdf/**'
             pyvista-mount-saint-helens:
@@ -1021,17 +1021,17 @@ jobs:
             vision-language-action-train:
               - 'physical-ai/vision-language-action-model/vision-language-action/train/**'
             voice-dictation:
+              - '.config/oxlint.config.ts'
+              - '.oxfmtrc.json'
               - 'voice-ai/voice-dictation/**'
-              - '.oxfmtrc.json'
-              - '.config/oxlint.config.ts'
             web-app:
+              - '.config/oxlint.config.ts'
+              - '.oxfmtrc.json'
               - 'web/app/**'
-              - '.oxfmtrc.json'
-              - '.config/oxlint.config.ts'
             web-playwright:
-              - 'web/playwright/**'
-              - '.oxfmtrc.json'
               - '.config/oxlint.config.ts'
+              - '.oxfmtrc.json'
+              - 'web/playwright/**'
             web-server:
               - 'web/.dockerignore'
               - 'web/server/**'
@@ -1086,6 +1086,7 @@ jobs:
       natural-language: ${{ steps.checks.outputs.natural-language }}
       nix: ${{ steps.checks.outputs.nix }}
       opa: ${{ steps.checks.outputs.opa }}
+      opentofu: ${{ steps.checks.outputs.opentofu }}
       opentofu-doris-storage-compute-decoupled: ${{ steps.checks.outputs.opentofu-doris-storage-compute-decoupled }}
       opentofu-production-airbyte: ${{ steps.checks.outputs.opentofu-production-airbyte }}
       opentofu-production-apicurio-registry: ${{ steps.checks.outputs.opentofu-production-apicurio-registry }}
@@ -1112,7 +1113,6 @@ jobs:
       opentofu-production-snowflake-general: ${{ steps.checks.outputs.opentofu-production-snowflake-general }}
       opentofu-production-trino-gateway: ${{ steps.checks.outputs.opentofu-production-trino-gateway }}
       opentofu-production-zitadel: ${{ steps.checks.outputs.opentofu-production-zitadel }}
-      opentofu: ${{ steps.checks.outputs.opentofu }}
       packer: ${{ steps.checks.outputs.packer }}
       python: ${{ steps.checks.outputs.python }}
       qml: ${{ steps.checks.outputs.qml }}
