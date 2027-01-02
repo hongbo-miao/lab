@@ -89,7 +89,7 @@ services:
       POSTGRES_DB: lakekeeper
     restart: unless-stopped
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready --username=postgres_admin --port=5432 --dbname=lakekeeper"]
+      test: ["CMD-SHELL", "pg_isready --port=5432 --username=postgres_admin --dbname=lakekeeper"]
       interval: 2s
       timeout: 10s
       retries: 5

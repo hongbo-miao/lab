@@ -1,7 +1,7 @@
 slurm-job-submit:
     sbatch --wrap="srun jobs/hello.sh"
-    sbatch --wrap="srun jobs/hello.sh" --nodes=2
-    sbatch --wrap="srun jobs/hello.sh" --nodes=3 --partition=spot-queue --constraint="[c7gn.16xlarge*1&c7gn.metal*2]"
+    sbatch --nodes=2 --wrap="srun jobs/hello.sh"
+    sbatch --nodes=3 --partition=spot-queue --constraint="[c7gn.16xlarge*1&c7gn.metal*2]" --wrap="srun jobs/hello.sh"
 
 slurm-queue-view:
     squeue

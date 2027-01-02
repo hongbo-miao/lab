@@ -49,4 +49,4 @@ train-isaac-lab-lift duration="45m":
     {{ activate }} && cd {{ workspace }}/IsaacLab && timeout --signal=INT {{ duration }} python scripts/reinforcement_learning/train.py --rl_library=rsl_rl --task=Isaac-Lift-Franka || [ $? -eq 124 ]
 
 record-isaac-lab-lift:
-    {{ activate }} && cd {{ workspace }}/IsaacLab && python scripts/reinforcement_learning/play.py --rl_library=rsl_rl --task=Isaac-Lift-Franka --num_envs=1 --checkpoint="$(ls -t "$PWD"/logs/rsl_rl/lift_franka/*/model_*.pt | head --lines=1)" --video --video_length=600
+    {{ activate }} && cd {{ workspace }}/IsaacLab && python scripts/reinforcement_learning/play.py --rl_library=rsl_rl --task=Isaac-Lift-Franka --checkpoint="$(ls -t "$PWD"/logs/rsl_rl/lift_franka/*/model_*.pt | head --lines=1)" --num_envs=1 --video --video_length=600

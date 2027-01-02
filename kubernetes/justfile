@@ -154,10 +154,10 @@ kubectl-get-api-services:
     kubectl get apiservices
 
 kubectl-logs:
-    kubectl logs --follow xxx --namespace=hm
+    kubectl logs xxx --namespace=hm --follow
 
 kubectl-sh:
-    kubectl exec --stdin --tty xxx --namespace=hm -- sh
+    kubectl exec xxx --namespace=hm --stdin --tty -- sh
 
 kubectl-rollout-restart:
     kubectl rollout restart hasura-deployment --namespace=hm-hasura
@@ -522,8 +522,8 @@ cloudflare-tunnel-delete:
 
 cloudflare-k8s-create-secret:
     kubectl create secret generic tunnel-credentials \
-        --from-file=credentials.json=/Users/hongbo-miao/.cloudflared/c9aa4140-fee8-4862-a479-3c1faacbd816.json \
-        --namespace=hm-cloudflared
+        --namespace=hm-cloudflared \
+        --from-file=credentials.json=/Users/hongbo-miao/.cloudflared/c9aa4140-fee8-4862-a479-3c1faacbd816.json
 
 cloudflare-tunnel-dns:
     cloudflared tunnel route dns hm-tunnel prefect.hongbomiao.com

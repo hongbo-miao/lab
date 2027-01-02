@@ -55,8 +55,8 @@ spec:
                 echo "Service definition 'doris' already registered"
               else
                 curl --silent --fail --show-error --user "$AUTH" \
-                  --header "Accept: application/json" --header "Content-Type: application/json" \
                   --request POST "$RANGER_URL/service/plugins/definitions" \
+                  --header "Accept: application/json" --header "Content-Type: application/json" \
                   --data @/etc/ranger/ranger-servicedef-doris.json
               fi
 
@@ -66,8 +66,8 @@ spec:
                 echo "Service 'doris' already exists"
               else
                 curl --silent --fail --show-error --user "$AUTH" \
-                  --header "Accept: application/json" --header "Content-Type: application/json" \
                   --request POST "$RANGER_URL/service/public/v2/api/service/" \
+                  --header "Accept: application/json" --header "Content-Type: application/json" \
                   --data '{
                     "name": "doris",
                     "type": "doris",
@@ -88,8 +88,8 @@ spec:
                   echo "Ranger user '$doris_user' already exists"
                 else
                   curl --silent --fail --show-error --user "$AUTH" \
-                    --header "Accept: application/json" --header "Content-Type: application/json" \
                     --request POST "$RANGER_URL/service/xusers/secure/users" \
+                    --header "Accept: application/json" --header "Content-Type: application/json" \
                     --data "{\"name\": \"$doris_user\", \"firstName\": \"$doris_user\", \"password\": \"Passw0rd1\", \"userRoleList\": [\"ROLE_USER\"]}"
                 fi
               done

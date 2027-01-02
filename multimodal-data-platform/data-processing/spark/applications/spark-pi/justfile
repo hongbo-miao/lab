@@ -1,6 +1,6 @@
 kubectl-set-up-namespace:
     kubectl create namespace hm-spark
-    kubectl create rolebinding spark-edit --clusterrole=edit --serviceaccount=hm-spark:default --namespace=hm-spark
+    kubectl create rolebinding spark-edit --namespace=hm-spark --clusterrole=edit --serviceaccount=hm-spark:default
 
 spark-submit-to-kubernetes-cluster:
     spark-submit \

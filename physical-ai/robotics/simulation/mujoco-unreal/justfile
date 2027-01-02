@@ -45,8 +45,9 @@ dev-livekit: prepare-livekit
     set -e -u -o pipefail
     source "{{ livekit_env }}"
     export LIVEKIT_KEYS="${LIVEKIT_API_KEY}: ${LIVEKIT_API_SECRET}"
-    docker run --rm --name=mujoco-unreal-livekit --env=LIVEKIT_KEYS \
+    docker run --rm --name=mujoco-unreal-livekit \
         --publish={{ host }}:7880:7880 --publish={{ host }}:7881:7881 --publish={{ host }}:7882:7882/udp \
+        --env=LIVEKIT_KEYS \
         docker.io/livekit/livekit-server:{{ livekit_version }} --bind=0.0.0.0 --node-ip={{ host }} --udp-port=7882
 
 dev-viewer:

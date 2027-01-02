@@ -32,9 +32,9 @@ for cluster in "${CLUSTERS[@]}"; do
     traefik \
     --install \
     --repo=https://traefik.github.io/charts \
-    --kube-context="k3d-${cluster}" \
     --namespace=hm-traefik \
     --create-namespace \
+    --kube-context="k3d-${cluster}" \
     --set=providers.kubernetesGateway.enabled=true \
     --set=providers.kubernetesIngress.enabled=false \
     --set=ingressClass.enabled=false \

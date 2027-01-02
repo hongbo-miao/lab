@@ -38,7 +38,7 @@ kafka-consumer-group-describe:
     kafka-consumer-groups --bootstrap-server=localhost:9092 --describe --group=my-group
 
 kafka-consumer-group-reset-offset-to-earliest:
-    kafka-consumer-groups --bootstrap-server=localhost:9092 --group=my-group --topic=my-topic --reset-offsets --to-earliest --execute
+    kafka-consumer-groups --bootstrap-server=localhost:9092 --reset-offsets --group=my-group --topic=my-topic --to-earliest --execute
 
 kafka-consumer-group-reset-offset-shift-by:
-    kafka-consumer-groups --bootstrap-server=localhost:9092 --group=my-group --topic=my-topic --reset-offsets --shift-by=-1 --execute
+    kafka-consumer-groups --bootstrap-server=localhost:9092 --reset-offsets --group=my-group --topic=my-topic --shift-by=-1 --execute

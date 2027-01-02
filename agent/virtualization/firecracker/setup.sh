@@ -18,7 +18,7 @@ curl --silent --fail --show-error --location --proto '=https' --output vmlinux "
 
 curl --silent --fail --show-error --location --proto '=https' --output ubuntu-24.04.squashfs "${ci_artifacts_url}/ubuntu-24.04.squashfs"
 sudo unsquashfs -quiet ubuntu-24.04.squashfs
-ssh-keygen -q -t ed25519 -N "" -f id_ed25519
+ssh-keygen -q -t ed25519 -f id_ed25519 -N ""
 sudo cp id_ed25519.pub squashfs-root/root/.ssh/authorized_keys
 truncate --size=1G ubuntu-24.04.ext4
 sudo mkfs.ext4 -q -F -d squashfs-root ubuntu-24.04.ext4

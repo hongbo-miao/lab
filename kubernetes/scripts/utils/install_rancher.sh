@@ -9,9 +9,9 @@ helm upgrade \
   cert-manager \
   --install \
   --repo=https://charts.jetstack.io \
+  --version=v1.8.0 \
   --namespace=hm-cert-manager \
   --create-namespace \
-  --version=v1.8.0 \
   --set=installCRDs=true
 # helm uninstall cert-manager --namespace=hm-cert-manager
 # kubectl delete namespace hm-cert-manager
