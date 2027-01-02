@@ -343,7 +343,7 @@ wheels = [
 
 [[package]]
 name = "docvortex"
-version = "0.10.1"
+version = "0.11.3"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "beautifulsoup4" },
@@ -376,11 +376,11 @@ dependencies = [
     { name = "ziamath" },
 ]
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/f8/07/6f42f9484a506559ee9a3d6b3e282696969fbd046938571ac1588efde682/docvortex-0.10.1-cp311-abi3-macosx_14_0_arm64.whl", hash = "sha256:2e16f1323962a0ea9d9bc9b614e21a3cf4eba9a4f2af9d9af3f61a76a266bfd2", size = 6142935, upload-time = "2026-12-27T14:40:52.266Z" },
-    { url = "https://files.pythonhosted.org/packages/91/bc/8735c6f6b92b9c83d4a900b49aa4b6070fc918cf6f7a1487f92ec2590e38/docvortex-0.10.1-cp311-abi3-manylinux_2_28_aarch64.whl", hash = "sha256:d402a567db2912dbb0d7ad211fc8f6fef054e0f4f6e4a83339eb760a9e8a01f3", size = 6209371, upload-time = "2026-12-27T14:40:54.054Z" },
-    { url = "https://files.pythonhosted.org/packages/c1/9c/5233455a834bd07ee9ef6c8f77bdc3575bf373c784120a497d010ec8836f/docvortex-0.10.1-cp311-abi3-manylinux_2_28_x86_64.whl", hash = "sha256:40b6aee0923dc823cda030a89d0aeb6b8eee44b3032c4908043519880bffd447", size = 6393271, upload-time = "2026-12-27T14:40:56.143Z" },
-    { url = "https://files.pythonhosted.org/packages/f6/a8/61631ef70afa7dc20ae094470eadb5b03aba8b1033d271379225128852b1/docvortex-0.10.1-cp311-abi3-win_amd64.whl", hash = "sha256:075bcde4319fcc2270fc8391524b67790b60fad287f29606471aae002cd8e207", size = 6282902, upload-time = "2026-12-27T14:40:57.95Z" },
-    { url = "https://files.pythonhosted.org/packages/1d/40/fb7aab3310ea7e956112fd3c38b7906ebe366f8a0535ab6dfada72cc0e1b/docvortex-0.10.1-cp311-abi3-win_arm64.whl", hash = "sha256:e181c74f7666d10027266bebf2c01ba7b107a92657660827a7423e52e8f83519", size = 6046460, upload-time = "2026-12-27T14:40:59.675Z" },
+    { url = "https://files.pythonhosted.org/packages/b6/ed/6824a68008edf146cdc1cf152bf2554ac3b64c639c24a976c4b43599b48a/docvortex-0.11.3-cp311-abi3-macosx_14_0_arm64.whl", hash = "sha256:1f3b15f0477a1b195f972a66397fdb6a05753454c7a0c19cb4cda7d2d2db8dc7", size = 6010291, upload-time = "2026-12-29T18:45:16.414Z" },
+    { url = "https://files.pythonhosted.org/packages/3f/2a/9b8b9f070efc518cd0ac837ee6861d8917416751110cff437e8a1dd93207/docvortex-0.11.3-cp311-abi3-manylinux_2_28_aarch64.whl", hash = "sha256:f14bc99c98d4fe8e0f35f3747cd7d1c5eded6a80ecfe3325060c43063548a29c", size = 6069693, upload-time = "2026-12-29T18:45:18.629Z" },
+    { url = "https://files.pythonhosted.org/packages/ab/40/53d91120b65148618ff9ebb65be81924252df2a8080bb36b1265041f8895/docvortex-0.11.3-cp311-abi3-manylinux_2_28_x86_64.whl", hash = "sha256:f3f2d7abbc0d1f49a0f412cce822b5950c479efe789d3dd452e1da62304cdcda", size = 6244101, upload-time = "2026-12-29T18:45:20.224Z" },
+    { url = "https://files.pythonhosted.org/packages/e8/49/4424c9b2cfe86486a5ffef56b5aa5c4d9428b87abceb1934669dbc69d660/docvortex-0.11.3-cp311-abi3-win_amd64.whl", hash = "sha256:1c3b161ce5df6bd96c45747f6e735ab6d360b85a4a9bbfb7c44b35f31970342e", size = 6132215, upload-time = "2026-12-29T18:45:21.836Z" },
+    { url = "https://files.pythonhosted.org/packages/ef/46/30ba619241c567673b29ee6249ad96ae12cdd50e2a4de60223e5862984a6/docvortex-0.11.3-cp311-abi3-win_arm64.whl", hash = "sha256:0c43355abb2922e02eedb63f0434e5cfa988b0014048302843c93f56f9d72178", size = 5905389, upload-time = "2026-12-29T18:45:24.124Z" },
 ]
 
 [[package]]
@@ -537,7 +537,7 @@ dev = [
 ]
 
 [package.metadata]
-requires-dist = [{ name = "mineru", extras = ["core"], specifier = "==4.5.6" }]
+requires-dist = [{ name = "mineru", extras = ["core"], specifier = "==4.5.7" }]
 
 [package.metadata.requires-dev]
 dev = [
@@ -885,7 +885,7 @@ wheels = [
 
 [[package]]
 name = "mineru"
-version = "4.5.6"
+version = "4.5.7"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "accelerate", marker = "platform_machine == 'arm64' and sys_platform == 'darwin'" },
@@ -933,7 +933,7 @@ dependencies = [
     { name = "watchfiles" },
 ]
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/fb/c2/60cbc435db13f13b7299d5fc41c221474e4a6aef70428f391f9b53cc9150/mineru-4.5.6-py3-none-any.whl", hash = "sha256:9768bd1d5ef42366f2913700a72c4a284a29417e275aa1e27d5498bb28d87615", size = 1179880, upload-time = "2026-12-26T20:15:32.882Z" },
+    { url = "https://files.pythonhosted.org/packages/cc/3e/d5e0623463b6b2b48cbc89051c0e7778ef28088ac8fadad7fbcb366eb92f/mineru-4.5.7-py3-none-any.whl", hash = "sha256:01240b379ed48f2b85975b3aad93d411c630f2256fee84fb9d7a4f84b58fc6ca", size = 1205097, upload-time = "2026-12-29T17:16:53.269Z" },
 ]
 
 [[package]]
