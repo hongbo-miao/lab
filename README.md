@@ -46,10 +46,10 @@ Some experiments go beyond what's practical in production. Take what works for y
 
 ### robot learning
 
-- **Imitation Learning** - Robot learning technique that trains a policy to reproduce demonstrated behavior
-- **Domain Randomization** - Training technique that varies simulator settings so a policy transfers to the real world
-- **Differentiable Simulation** - Simulation whose equations can be differentiated, so a policy can learn from exact gradients
 - **World Model** - Neural network that learns to predict what happens next, so a policy can practice inside it
+- **Imitation Learning** - Robot learning technique that trains a policy to reproduce demonstrated behavior
+- **Differentiable Simulation** - Simulation whose equations can be differentiated, so a policy can learn from exact gradients
+- **Domain Randomization** - Training technique that varies simulator settings so a policy transfers to the real world
 
 ### world foundation models (WFMs)
 
@@ -57,19 +57,19 @@ Some experiments go beyond what's practical in production. Take what works for y
 
 ### robot simulation
 
-- **Genesis World** - GPU multiphysics simulator for robotics and physical AI
-- **MuJoCo** - Physics engine for robotics, biomechanics, and control
 - **Newton** - Warp-based GPU physics engine for robotics
+- **Genesis World** - GPU multiphysics simulator for robotics and physical AI
 - **NVIDIA Omniverse** - OpenUSD platform for physical AI and digital twins
   - **NVIDIA Isaac Sim** - Robotics simulator for robot testing and synthetic data
     - **NVIDIA Isaac Lab** - Robot learning framework for reinforcement and imitation learning
       - **NVIDIA Dex** - Framework for training dexterous robot hands and grippers
+- **MuJoCo** - Physics engine for robotics, biomechanics, and control
 
 ### vision-language-action models (VLAs)
 
-- **OpenVLA** - Vision-language-action model for robotic manipulation that processes visual observations and language instructions to generate robot actions, fine-tuned from prism-dinosiglip-224px (DINOv2 ViT-L/14 and ViT-SO400M-14-SigLIP vision backbones, LLaMA 2 language model)
-- **openpi** - Flow-based and autoregressive vision-language-action models (π₀, π₀-FAST, π₀.₅) pre-trained on 10k+ hours of robot data for robotic manipulation across various platforms including ALOHA, DROID, and custom robots
 - **Alpamayo 1** - Reasoning-based vision-language-action (VLA) model
+- **openpi** - Flow-based and autoregressive vision-language-action models (π₀, π₀-FAST, π₀.₅) pre-trained on 10k+ hours of robot data for robotic manipulation across various platforms including ALOHA, DROID, and custom robots
+- **OpenVLA** - Vision-language-action model for robotic manipulation that processes visual observations and language instructions to generate robot actions, fine-tuned from prism-dinosiglip-224px (DINOv2 ViT-L/14 and ViT-SO400M-14-SigLIP vision backbones, LLaMA 2 language model)
 
 ### robotics
 
@@ -88,17 +88,19 @@ Some experiments go beyond what's practical in production. Take what works for y
 
 ## AI agents
 
+- Robot-Use Agent (RUA)
+  - **Fast-RUA** - Real-time robot-use agent with an open-source SFT and reinforcement learning pipeline
+  - **uni-robot-agent** - Unified harness for robot-use agents across simulators and physical robots
 - Agent Sandbox
   - **Agent Sandbox** - Kubernetes-native controller for managing isolated, stateful workloads for AI agents and reinforcement learning
   - **OpenShell** - Secure runtime for AI agents with sandboxing and policy-enforced access to network and filesystem resources
   - **OpenSandbox** - Sandbox platform for AI agents with a unified API across Docker and Kubernetes, supporting isolated code, browser, and desktop environments
 - Agent Virtualization
   - **Firecracker** - Virtual machine monitor (VMM) for microVMs that isolate serverless functions and AI agent sandboxes
-- Robot-Use Agent (RUA)
-  - **Fast-RUA** - Real-time robot-use agent with an open-source SFT and reinforcement learning pipeline
-  - **uni-robot-agent** - Unified harness for robot-use agents across simulators and physical robots
-- Agent Memory
-  - **Mem0** - Memory layer
+- Agent Communication Protocol
+  - **Model Context Protocol (MCP)**
+  - **Agent2Agent Protocol (A2A)**
+  - **Agent Communication Protocol (ACP)**
 - Agent Framework
   - **Rig** - Large language model (LLM) application framework
   - **PydanticAI** - Large language model (LLM) agent framework
@@ -110,95 +112,83 @@ Some experiments go beyond what's practical in production. Take what works for y
   - **Inspect AI** - Evaluation framework that scores what an AI agent answers, which tools it calls and what it changes
 - Red Teaming
   - **promptfoo** - Security testing tool that attacks an AI agent, for example with prompt injection, and checks what the agent does
-- Agent Communication Protocol
-  - **Model Context Protocol (MCP)**
-  - **Agent Communication Protocol (ACP)**
-  - **Agent2Agent Protocol (A2A)**
+- Agent Memory
+  - **Mem0** - Memory layer
 
 ## AI models
 
 ### large language models (LLMs)
 
-- Tokenization
-  - **Byte-Pair Encoding (BPE)** - Subword tokenization
-- Embedding
-  - **Model2Vec** - Fast static text embeddings distilled from Sentence Transformers
 - Model Architecture
   - Transformer
-    - **Dense Transformer** - Standard transformer where all parameters (attention + FFN layers) are active for every token using full self-attention across the sequence
     - **Mixture of Experts (MoE)** - Sparse transformer that routes each token to top-k expert sub-networks, activating only a fraction of total parameters to scale model capacity efficiently
+    - **Dense Transformer** - Standard transformer where all parameters (attention + FFN layers) are active for every token using full self-attention across the sequence
   - State Space Model (SSM)
     - **Mamba 2** - State space model architecture for efficient sequence modeling with linear-time complexity
+- Embedding
+  - **Model2Vec** - Fast static text embeddings distilled from Sentence Transformers
+- Tokenization
+  - **Byte-Pair Encoding (BPE)** - Subword tokenization
 
 ### pre-training
 
 - Training Paradigm
   - Causal Language Model (CLM)
-    - **Qwen3** - Decoder-only transformer model for autoregressive text generation
     - **MiniMax M2.1** - Decoder-only sparse Mixture-of-Experts (MoE) model for autoregressive text generation
+    - **Qwen3** - Decoder-only transformer model for autoregressive text generation
   - Masked Language Model (MLM)
-    - **ModernBERT** - BERT-style encoder with Rotary Positional Embedding (RoPE), Flash Attention, GeGLU activations, and a context length of 8,192 tokens.
     - **NeoBERT** - BERT-style encoder with Rotary Positional Embedding (RoPE), RMSNorm, SwiGLU activations, and a context length of 4,096 tokens.
+    - **ModernBERT** - BERT-style encoder with Rotary Positional Embedding (RoPE), Flash Attention, GeGLU activations, and a context length of 8,192 tokens.
 - Training Optimization
-  - **Automatic Mixed Precision** - Mixed precision FP16/FP32 training
-  - **Accelerate** - Hugging Face library for distributed training across CPU, multi-GPU, and TPU with mixed precision (FP16/BFloat16/FP8) and DeepSpeed, Fully Sharded Data Parallel (FSDP), Megatron-LM integration
   - **DeepSpeed** - Deep learning optimization library for easy, efficient, and effective distributed training and inference
     - **Zero Redundancy Optimizer (ZeRO)** - Memory optimization through partitioning optimizer states, gradients, and parameters
     - **ZeRO-Infinity** - CPU/Non-Volatile Memory Express (NVMe) offloading for training models beyond GPU memory limits
     - **3D Parallelism** - Combined data, pipeline, and tensor parallelism strategy
     - **Ulysses Sequence Parallelism** - Sequence splitting for efficient long-context processing
     - **DeepSpeed-MoE** - Optimized training and inference for Mixture of Experts (MoE) models
+  - **Accelerate** - Hugging Face library for distributed training across CPU, multi-GPU, and TPU with mixed precision (FP16/BFloat16/FP8) and DeepSpeed, Fully Sharded Data Parallel (FSDP), Megatron-LM integration
+  - **Automatic Mixed Precision** - Mixed precision FP16/FP32 training
 
 ### post-training
 
 - Fine-Tuning
-  - **Supervised Fine-Tuning (SFT)** - Training technique that updates all model parameters using labeled instruction-response pairs
-  - **Direct Preference Optimization (DPO)** - Alignment technique that directly optimizes language models on human preference data without requiring a separate reward model
-  - **Proximal Policy Optimization (PPO)** - Reinforcement learning algorithm that uses a clipped surrogate objective to enable stable policy updates while preventing destructively large parameter changes
   - **Group Relative Policy Optimization (GRPO)** - Reinforcement learning algorithm that estimates baselines from group scores instead of critic models, reducing memory usage while maintaining training effectiveness
   - **REINFORCE Leave-One-Out (RLOO)** - Reinforcement learning algorithm that compares each response with the average reward of the other responses to the same prompt, without a critic model
-  - **Low-Rank Adaptation (LoRA)** - Parameter-efficient fine-tuning method that trains low-rank decomposition matrices instead of full model weights
+  - **Direct Preference Optimization (DPO)** - Alignment technique that directly optimizes language models on human preference data without requiring a separate reward model
+  - **Proximal Policy Optimization (PPO)** - Reinforcement learning algorithm that uses a clipped surrogate objective to enable stable policy updates while preventing destructively large parameter changes
+  - **Supervised Fine-Tuning (SFT)** - Training technique that updates all model parameters using labeled instruction-response pairs
   - **Quantized Low-Rank Adaptation (QLoRA)** - Memory-efficient fine-tuning method that combines 4-bit quantization with Low-Rank Adaptation (LoRA) to enable training large models on limited GPU memory
-  - **PEFT** - Hugging Face library implementing parameter-efficient fine-tuning methods including Low-Rank Adaptation (LoRA), prefix tuning, and adapters
+  - **Low-Rank Adaptation (LoRA)** - Parameter-efficient fine-tuning method that trains low-rank decomposition matrices instead of full model weights
+  - **Tinker** - Managed distributed training API with low-level control
   - **TRL** - Hugging Face library for training large language models with reinforcement learning including Supervised Fine-Tuning (SFT), Proximal Policy Optimization (PPO), and Direct Preference Optimization (DPO)
   - **Unsloth** - Efficient large language model (LLM) fine-tuning on single GPU via custom Triton kernels
   - **Axolotl** - YAML-driven distributed large language model (LLM) fine-tuning
-  - **LLaMA-Factory** - Distributed large language model (LLM) fine-tuning with optional web interface
   - **SWIFT** - Distributed large language model (LLM) fine-tuning with support for multiple algorithms and optimization techniques
-  - **Tinker** - Managed distributed training API with low-level control
+  - **LLaMA-Factory** - Distributed large language model (LLM) fine-tuning with optional web interface
+  - **PEFT** - Hugging Face library implementing parameter-efficient fine-tuning methods including Low-Rank Adaptation (LoRA), prefix tuning, and adapters
 - Quantization
   - **torchao** - PyTorch-native quantization and sparsification
 
 ### inference
 
-- **Ollama** - Local large language model (LLM) inference
-- **LM Studio** - Local large language model (LLM) inference
-- **Transformers** - Model-definition framework for machine learning models
-  - **Optimum** - Hardware-acceleration toolkit for optimizing model training and inference across specific backends (e.g., ONNX Runtime, Intel, AMD, AWS Trainium)
-- **llama.cpp** - High-performance large language model (LLM) inference in C/C++
-- **MLX LM** - Large language model (LLM) inference for Apple silicon
-- **PMetal** - Large language model (LLM) and vision language model (VLM) inference and fine-tuning in Rust for Apple silicon
+- **SGLang** - High-throughput large language model (LLM) and vision language model (VLM) inference
+  - **SpecForge** - Training framework for speculative decoding draft models served by SGLang (e.g., DFlash2)
 - **vLLM** - High-throughput large language model (LLM) inference
   - **vLLM Production Stack** - Kubernetes-native reference system for cluster-wide vLLM deployment, request routing, and observability
   - **LMCache** - Distributed key-value (KV) cache layer that enables cache sharing and offloading across instances to reduce Time to First Token (TTFT)
-- **SGLang** - High-throughput large language model (LLM) and vision language model (VLM) inference
-  - **SpecForge** - Training framework for speculative decoding draft models served by SGLang (e.g., DFlash2)
-- **KV Caching** - Memory optimization technique caching key/value pairs from self-attention to accelerate auto-regressive decoding
+- **MLX LM** - Large language model (LLM) inference for Apple silicon
+- **PMetal** - Large language model (LLM) and vision language model (VLM) inference and fine-tuning in Rust for Apple silicon
+- **llama.cpp** - High-performance large language model (LLM) inference in C/C++
+- **Ollama** - Local large language model (LLM) inference
+- **LM Studio** - Local large language model (LLM) inference
 - **Speculative Decoding** - Acceleration technique using draft models
+- **KV Caching** - Memory optimization technique caching key/value pairs from self-attention to accelerate auto-regressive decoding
+- **Transformers** - Model-definition framework for machine learning models
+  - **Optimum** - Hardware-acceleration toolkit for optimizing model training and inference across specific backends (e.g., ONNX Runtime, Intel, AMD, AWS Trainium)
 
 ### evaluation
 
 - **DeepEval** - Large language model (LLM) evaluation framework
-
-### small language models (SLMs)
-
-- Small Language Model (SLM)
-  - **Gemma 3 270M** - Small language model (SLM)
-
-### vision-language models (VLMs)
-
-- Vision Language Model (VLM)
-  - **Qwen3-VL** - Vision language model (VLM)
 
 ### multimodal models
 
@@ -211,32 +201,42 @@ Some experiments go beyond what's practical in production. Take what works for y
 ### generative models
 
 - **Flow Matching** - Continuous-time generative modeling technique that learns a vector field to transport a simple distribution to a complex data distribution
-- **torchdiffeq** - PyTorch differentiable ordinary differential equation (ODE) solvers
-- **Neural Ordinary Differential Equation (Neural ODE)** - Neural network architecture that models continuous-time dynamics by parameterizing the derivative of hidden states as a neural network, solved using ordinary differential equation (ODE) solvers
-- **Variational Autoencoder (VAE)** - Latent-variable generative modeling technique that learns to map data to a probabilistic distribution and reconstruct it via an encoder-decoder architecture
 - **Diffusion Model** - Continuous-time generative modeling technique that learns to reverse a multi-step noising process to reconstruct data from Gaussian noise
 - **Stable Diffusion** - Latent diffusion model (LDM) architecture designed for high-resolution text-to-image (T2I) generation by performing the diffusion process in a compressed latent space
 - **Diffusers** - Diffusion models for image, video, and audio generation
 - **ComfyUI** - Node-based interface for diffusion model workflows
+- **Neural Ordinary Differential Equation (Neural ODE)** - Neural network architecture that models continuous-time dynamics by parameterizing the derivative of hidden states as a neural network, solved using ordinary differential equation (ODE) solvers
+- **torchdiffeq** - PyTorch differentiable ordinary differential equation (ODE) solvers
+- **Variational Autoencoder (VAE)** - Latent-variable generative modeling technique that learns to map data to a probabilistic distribution and reconstruct it via an encoder-decoder architecture
+
+### small language models (SLMs)
+
+- Small Language Model (SLM)
+  - **Gemma 3 270M** - Small language model (SLM)
+
+### vision-language models (VLMs)
+
+- Vision Language Model (VLM)
+  - **Qwen3-VL** - Vision language model (VLM)
 
 ## AI infrastructure
 
 ### AI workloads
 
-- **Ray** - Distributed computing framework
 - **SkyPilot** - Sky computing
+- **Ray** - Distributed computing framework
 - **Volcano** - Kubernetes batch scheduling system
 - **NVIDIA Triton Inference Server** - Inference server
 
 ### machine learning operations (MLOps)
 
-- **DVC** - Data version control
-- **Feast** - Feature store
-- **Kubeflow** - Machine learning orchestration, experiment tracking, model registry, model serving
-- **Metaflow** - Machine learning orchestration
-- **TensorBoard** - Experiment tracking and visualization
-- **MLflow** - Experiment tracking, model registry, model deployment
 - **Weights & Biases** - Experiment tracking, model registry
+- **MLflow** - Experiment tracking, model registry, model deployment
+- **Kubeflow** - Machine learning orchestration, experiment tracking, model registry, model serving
+- **Feast** - Feature store
+- **Metaflow** - Machine learning orchestration
+- **DVC** - Data version control
+- **TensorBoard** - Experiment tracking and visualization
 
 ### infrastructure as code and automation
 
@@ -244,9 +244,9 @@ Some experiments go beyond what's practical in production. Take what works for y
 - **Pulumi** - Infrastructure as code (IaC)
 - **Atlantis** - OpenTofu and Terraform pull request automation
 - **Ansible** - Configuration management and automation
-- **Vagrant** - Development environments building and distributing
 - **Packer** - Machine image building
 - **Multipass** - Virtual machine management
+- **Vagrant** - Development environments building and distributing
 
 ### cloud platforms
 
@@ -259,6 +259,12 @@ Some experiments go beyond what's practical in production. Take what works for y
   - **DNS** - Domain Name System (DNS) web service
   - **R2** - Object storage
   - **Tunnel** - Tunneling
+- **Google Cloud**
+  - **BigQuery** - Data warehouse
+    - **BigQuery ML** - BigQuery machine learning
+  - **Dataprep** - Data cleaning
+  - **Looker Studio** - Data visualization
+  - **Vertex AI** - Machine learning platform
 - **Amazon Web Services**
   - **Amazon Athena** - Serverless query service
   - **Amazon Bedrock** - Generative AI model service
@@ -294,12 +300,6 @@ Some experiments go beyond what's practical in production. Take what works for y
   - **AWS ParallelCluster** - High performance computing (HPC) cluster management
     - **NICE DCV** - Remote display
   - **AWS Secrets Manager** - Password management
-- **Google Cloud**
-  - **BigQuery** - Data warehouse
-    - **BigQuery ML** - BigQuery machine learning
-  - **Dataprep** - Data cleaning
-  - **Looker Studio** - Data visualization
-  - **Vertex AI** - Machine learning platform
 
 ## AI applications
 
@@ -307,84 +307,6 @@ Some experiments go beyond what's practical in production. Take what works for y
   - **LiteLLM** - Large language model (LLM) gateway
 - AI Chat Interface
   - **Open WebUI** - AI chat interface
-
-## machine learning (ML)
-
-### frameworks and libraries
-
-- **scikit-learn** - Machine learning library
-  - **cuML** - GPU-accelerated machine learning library
-- **PyTorch** - Machine learning
-  - **torchvision** - PyTorch computer vision models and utilities
-  - **TorchAudio** - PyTorch audio and signal processing
-  - **PyTorch Geometric** - PyTorch geometric deep learning extension
-- **Flax** - Neural network for JAX
-  - **Optax** - Gradient processing and optimization for JAX
-- **Lightning** - Deep Learning framework
-- **NeuralForecast** - Neural forecasting
-- **AutoGluon** - Automated machine learning (AutoML) library
-- **OGB** - Open graph benchmark
-- **NVIDIA Data Loading Library (DALI)** - GPU-accelerated data loading and preprocessing pipeline
-- **Optuna** - Hyperparameter optimization framework
-- **hydra-zen** - Pythonic configuration management built on Hydra
-
-### reinforcement learning (RL)
-
-- **Gymnasium** - Reinforcement learning environment toolkit
-- **Q-Learning** - Model-free reinforcement learning algorithm for learning optimal actions
-- **Actor-Critic Algorithm** - Policy gradient method combining actor (policy) and critic (value) networks
-
-### model compression
-
-- **Knowledge Distillation** - Training technique where a small student model learns from the output probabilities of a large teacher model
-
-### recommendation systems
-
-- **SASRec** - Transformer that reads a person's history like a sentence and predicts the next item
-- **Matrix Factorization** - Collaborative filtering technique that learns a vector for each person and each item
-- **Maximal Marginal Relevance (MMR)** - Re-ranking technique that balances relevance and variety
-
-### convolutional neural networks (CNNs)
-
-- **Convolutional Neural Network (CNN)** - A deep learning architecture that uses learnable convolutional filters to automatically detect spatial hierarchies and local patterns in data, primarily used for image recognition, computer vision, and spatial data processing
-
-### graph neural networks (GNNs)
-
-- **Graph Neural Network (GNN)** - A neural network architecture designed to process graph-structured data by iteratively aggregating information from neighboring nodes, enabling learning on non-Euclidean domains like social networks, molecules, and knowledge graphs
-
-### liquid neural networks (LNNs)
-
-- **Liquid Neural Network (LNN)** - A continuous-time recurrent neural architecture with adaptive, dynamic behavior inspired by biological neurons, optimized for robust time-series modeling, control, and robotics
-
-### ensemble learning
-
-- Bagging
-- Boosting
-  - Adaptive boosting
-    - AdaBoost
-  - Gradient boosting
-    - XGBoost
-    - LightGBM
-    - CatBoost
-- Stacking
-
-### regression analysis
-
-- Linear regression
-- Polynomial regression
-- Lasso regression (L1 regularization)
-- Ridge regression (L2 regularization)
-- Elastic net (L1 + L2 regularization)
-- Logistic regression
-- Bayesian regression
-- Stepwise regression
-- Robust regression
-- Ecological regression
-- Quantile regression
-
-### evolutionary algorithms (EAs)
-
-- **Genetic Algorithm (GA)** - Optimization algorithm inspired by natural selection, using mutation, crossover, and selection
 
 ## multimodal data platform
 
@@ -406,8 +328,8 @@ Some experiments go beyond what's practical in production. Take what works for y
   - **Docling** - Document data extraction
   - **pypdf** - PDF manipulation
 - Named Entity Recognition (NER)
-  - **BERT** - General-purpose language model (fine-tuned for named entity recognition)
   - **GLiNER** - Named entity recognition
+  - **BERT** - General-purpose language model (fine-tuned for named entity recognition)
 
 ### data annotation
 
@@ -419,23 +341,23 @@ Some experiments go beyond what's practical in production. Take what works for y
 - **Prefect** - Python-native workflow orchestration platform
 - **DBOS** - Database-backed durable execution framework
 - **Temporal** - Durable execution platform for stateful workflows
-- **Apache Airflow** - DAG-based workflow orchestration platform
 - **Argo Workflows** - Kubernetes-native workflow engine that runs each step in its own container
+- **Apache Airflow** - DAG-based workflow orchestration platform
 
 ### data processing
 
 - **CocoIndex** - AI-native data transformation framework
 - **Pathway** - Real-time data processing framework
+- **Apache Fluss** - Streaming storage for real-time analytics
+- **Apache Flink** - Data processing framework
+  - **flink-streaming-java** - Flink
+  - **flink-model-openai** - Flink OpenAI model provider
+  - **Flink CDC** - Distributed real-time and batch change data capture (CDC) data integration tool
 - **Apache Spark** - Data processing framework
   - **Spark Connect** - Decoupled client-server architecture for remote Spark connectivity
   - **Spark ML** - Spark machine learning
   - **pyspark** - Spark API library
 - **Apache Sedona** - Spatial data processing framework
-- **Apache Flink** - Data processing framework
-  - **flink-streaming-java** - Flink
-  - **flink-model-openai** - Flink OpenAI model provider
-  - **Flink CDC** - Distributed real-time and batch change data capture (CDC) data integration tool
-- **Apache Fluss** - Streaming storage for real-time analytics
 - **NATS** - Edge and cloud native messaging system
   - **nats-py** - NATS Python client
   - **async-nats** - NATS Rust client
@@ -485,84 +407,84 @@ Some experiments go beyond what's practical in production. Take what works for y
 
 ### media streaming
 
-- **Icecast** - Media server primarily optimized for internet radio and live audio broadcasting (MP3, AAC, FLAC, Opus)
-- **MediaMTX** - Zero-dependency, protocol-agnostic media server and proxy used for publishing, routing, recording, and playing back streams across multiple protocols (RTSP, RTMP, HLS, WebRTC, SRT)
 - **LiveKit** - WebRTC Selective Forwarding Unit (SFU) infrastructure designed for highly scalable, sub-second latency audio, video, and data applications (e.g., video calls, voice agents, and live conferencing)
+- **MediaMTX** - Zero-dependency, protocol-agnostic media server and proxy used for publishing, routing, recording, and playing back streams across multiple protocols (RTSP, RTMP, HLS, WebRTC, SRT)
 - **GStreamer** - Pipeline-based multimedia framework
+- **Icecast** - Media server primarily optimized for internet radio and live audio broadcasting (MP3, AAC, FLAC, Opus)
 
 ### data formats
 
+- **Lance** - Columnar file format for machine learning
+- **Vortex** - Arrow-compatible columnar format
+- **LeRobotDataset** - Robot learning dataset format
+- **MCAP** - Multimodal log file format
+- **RRD** - Rerun recording file format
 - **Apache Parquet** - On-disk columnar format
 - **Apache Arrow** - In-memory columnar format
-- **Vortex** - Arrow-compatible columnar format
-- **Lance** - Columnar file format for machine learning
+- **OpenZL** - Format-aware compression framework
 - **ZipNN** - Lossless compression for model weights
+- **Zstandard (zstd)** - General-purpose lossless compression algorithm
 - **Protocol Buffers (Protobuf)** - Data serialization format
-- **BLF** - Binary log format
 - **GeoJSON** - Geospatial data interchange format
 - **HDF5** - Hierarchical data format
 - **MF4** - Measurement data format (MDF)
-- **OpenZL** - Format-aware compression framework
-- **Zstandard (zstd)** - General-purpose lossless compression algorithm
+- **BLF** - Binary log format
 - **TRC** - PEAK-System trace capture
-- **MCAP** - Multimodal log file format
-- **RRD** - Rerun recording file format
-- **LeRobotDataset** - Robot learning dataset format
 
 ### databases, warehouses, and lakehouses
 
-- **SQLite** - Embedded relational SQL database
-  - **Turso** - Edge-hosted distributed database
+- **LanceDB** - Embedded vector database
+- **Qdrant** - Distributed vector database
+- **Chroma** - Embedded and distributed vector database
+- **Faiss** - Vector search and similarity library
+- **Apache Paimon** - Streaming data lakehouse
+- **Apache Iceberg** - Data lakehouse
+- **Delta Lake** - Data lakehouse
+- **Apache Doris** - High-performance analytical database
+- **StarRocks** - High-performance analytical database
+- **Trino** - Distributed SQL query engine
+- **ClickHouse** - Column-oriented SQL database
 - **DuckDB** - Embedded analytical SQL database
+- **Snowflake** - Data warehouse
 - **PostgreSQL** - Object-relational database
   - **Patroni** - PostgreSQL high-availability (HA) template
   - **Postgres Operator** - PostgreSQL cluster provisioning
   - **pgAdmin** - PostgreSQL management tool
   - Extension
     - **pg_graphql** - GraphQL
+- **TimescaleDB** - Time-series SQL database
+- **YugabyteDB** - Distributed SQL database
+- **SQLite** - Embedded relational SQL database
+  - **Turso** - Edge-hosted distributed database
 - **MySQL** - Relational database
   - **MariaDB** - Fork of MySQL
-- **ClickHouse** - Column-oriented SQL database
-- **YugabyteDB** - Distributed SQL database
-- **TimescaleDB** - Time-series SQL database
+- **VictoriaMetrics** - Distributed time-series database
 - **Prometheus** - Time-series database
 - **InfluxDB** - Distributed time-series database
-- **VictoriaMetrics** - Distributed time-series database
 - **Loki** - Log aggregation system
-- **RocksDB** - Embedded key-value store
 - **Valkey** - Distributed in-memory key-value store
+- **RocksDB** - Embedded key-value store
 - **FoundationDB** - Distributed transactional key-value store
-- **Apache Cassandra** - Distributed wide-column NoSQL database
-- **Faiss** - Vector search and similarity library
-- **LanceDB** - Embedded vector database
-- **Relate** - Embedded graph database with vector search
-- **Qdrant** - Distributed vector database
-- **Chroma** - Embedded and distributed vector database
-- **Dgraph** - Distributed graph database
-- **Elasticsearch** - Distributed document-oriented search engine
 - **RustFS** - Distributed, high-performance object storage system
-- **Apache ZooKeeper** - Distributed coordination system
+- **Dgraph** - Distributed graph database
+- **Relate** - Embedded graph database with vector search
+- **Elasticsearch** - Distributed document-oriented search engine
+- **Apache Cassandra** - Distributed wide-column NoSQL database
+- **golang-migrate/migrate** - Database migrations
+- **Apache Hive** - Distributed data warehousing and SQL-like query language system built on top of Apache Hadoop
 - **Apache Hadoop** - Software utility collection
   - **Apache Hadoop HDFS (Distributed File System)** - Distributed file system
   - **Apache Hadoop YARN (Yet Another Resource Negotiator)** - Resource management and job scheduling framework
   - **Apache Hadoop MapReduce** - Data processing framework
-- **Apache Hive** - Distributed data warehousing and SQL-like query language system built on top of Apache Hadoop
-- **Trino** - Distributed SQL query engine
-- **Apache Paimon** - Streaming data lakehouse
-- **Apache Iceberg** - Data lakehouse
-- **Delta Lake** - Data lakehouse
-- **Apache Doris** - High-performance analytical database
-- **StarRocks** - High-performance analytical database
-- **Snowflake** - Data warehouse
-- **golang-migrate/migrate** - Database migrations
+- **Apache ZooKeeper** - Distributed coordination system
 
 ### data catalogs
 
-- **AWS Glue Data Catalog** - Serverless, centralized metadata repository
-- **Nessie** - Apache Iceberg transactional data catalog
-- **Lakekeeper** - Apache Iceberg REST catalog
 - **Apache Polaris** - Apache Iceberg REST catalog
+- **Lakekeeper** - Apache Iceberg REST catalog
 - **Nimtable** - Apache Iceberg observability and control plane (table inspection, compaction, and optimization)
+- **Nessie** - Apache Iceberg transactional data catalog
+- **AWS Glue Data Catalog** - Serverless, centralized metadata repository
 
 ### data quality
 
@@ -595,19 +517,19 @@ Some experiments go beyond what's practical in production. Take what works for y
 
 ### data analytics
 
-- **NumPy** - Array computation library
-  - **Numba** - NumPy-aware Just-in-time (JIT) compiler
-  - **CuPy** - GPU-accelerated array computation library
+- **marimo** - Reactive Python notebook
+- **Narwhals** - Compatibility layer between DataFrame libraries
 - **pandas** - Data analysis library
+  - **Polars** - High-performance DataFrame library
+  - **Daft** - Distributed DataFrame library
+  - **cuDF** - GPU-powered DataFrame library
+  - **Modin** - Distributed DataFrame library
   - **GeoPandas** - Spatial data library
   - **AWS SDK for pandas** - pandas integration with AWS services
-  - **cuDF** - GPU-powered DataFrame library
-  - **Polars** - High-performance DataFrame library
-  - **Modin** - Distributed DataFrame library
-  - **Daft** - Distributed DataFrame library
-- **Narwhals** - Compatibility layer between DataFrame libraries
+- **NumPy** - Array computation library
+  - **CuPy** - GPU-accelerated array computation library
+  - **Numba** - NumPy-aware Just-in-time (JIT) compiler
 - **NetworkX** - Network analysis library
-- **marimo** - Reactive Python notebook
 - **JupyterLab** - Web-based interactive computing platform
   - **nb-clean** - Jupyter notebook cleaning
 - **Databricks** - Data analytics platform
@@ -615,74 +537,152 @@ Some experiments go beyond what's practical in production. Take what works for y
 
 ### data visualization
 
-- **Plotly** - Interactive scientific, engineering, and business data visualization
+- **Rerun** - Multimodal data visualization for computer vision and robotics
 - **Grafana** - Monitoring, observability, and real-time data visualization
 - **Metabase** - Business intelligence (BI) data visualization
 - **Apache Superset** - Business intelligence (BI) data visualization
+- **Plotly** - Interactive scientific, engineering, and business data visualization
 - **Tableau** - Business intelligence (BI) data visualization
 - **IADS** - Flight test data visualization
-- **Rerun** - Multimodal data visualization for computer vision and robotics
 
 ### data applications
 
-- **PyGWalker** - Data exploration
 - **Gradio** - Machine learning application building
 - **Streamlit** - Data application building
 - **Dash** - Data application and dashboard building
+- **PyGWalker** - Data exploration
 - **Odoo** - Enterprise resource planning (ERP) and customer relationship management (CRM)
-
-## computer vision
-
-- **OpenCV** - Computer vision library
-- **supervision** - Computer vision library
-- **Ultralytics YOLOv12** - Object detection model
-- **Open3D** - 3D data processing
-- **3D Gaussian Splatting (3DGS)** - 3D scene reconstruction from photos, using millions of small Gaussians that render in real time
-- **PyVista** - 3D plotting and mesh analysis
-- **Visualization Toolkit (VTK)** - Image processing, 3D graphics, volume rendering and visualization
-- **AnyUp** - Universal feature upsampling
-- Vision Transformer (ViT)
-  - **DINOv3** - Self-supervised vision transformer (ViT) model
 
 ## voice AI
 
-- Noise Suppression / Noise Cancellation
-  - **RNNoise** - Lightweight recurrent neural network (RNN)-based real-time noise suppression system
-- Voice Activity Detection (VAD)
-  - **WebRTC VAD** - Lightweight Gaussian Mixture Model (GMM)-based voice activity detector optimized for ultra-low-latency real-time communication
-  - **RNNoise VAD** - Recurrent Neural Network (RNN)-based noise suppression system with implicit voice activity detection
-  - **Silero VAD** - Pre-trained LSTM-based deep neural network voice activity detector providing high accuracy and robustness across noisy conditions
-  - **TEN VAD** - Lightweight streaming neural VAD optimized for high precision and extremely low latency in real-time conversational systems
+- Automatic Speech Recognition (ASR)
+  - Automatic Speech Recognition (ASR) Models
+    - **Parakeet TDT** - Fast Conformer-based Token-and-Duration Transducer (TDT) automatic speech recognition (ASR) model
+    - **Qwen3-ASR** - Large language model (LLM)-based automatic speech recognition (ASR) model
+    - **Cohere Transcribe** - Conformer encoder + Transformer decoder automatic speech recognition (ASR) model
+    - **Zipformer** - Multi-scale U-Net-like Transformer-based automatic speech recognition (ASR) model
+    - **Whisper** - Transformer-based automatic speech recognition (ASR) model
+  - Automatic Speech Recognition (ASR) Inference
+    - **transcribe.cpp** - High-performance inference for many automatic speech recognition (ASR) models in C/C++
+    - **sherpa-onnx** - Real-time, on-device voice activity detector (VAD), speaker diarization, speech recognition (ASR), and text-to-speech (TTS) using ONNX models
+    - **NVIDIA NeMo** - Conversational AI toolkit for building, training, and fine-tuning speech AI models (automatic speech recognition (ASR), text-to-speech (TTS)) and large language models (LLMs)
+    - **WhisperKit** - On-device Whisper for Apple
+    - **whisper.cpp** - High-performance Whisper inference in C/C++
+    - **Faster Whisper** - Fast Whisper inference using CTranslate2
+    - **WhisperX** - Whisper-based transcription with word-level timestamps and speaker diarization
+  - Automatic Speech Recognition (ASR) Evaluation
+    - **JiWER** - Automatic speech recognition evaluation, including word error rate (WER), match error rate (MER), word information lost (WIL), word information preserved (WIP), and character error rate (CER)
 - Speaker Diarization
   - **Streaming Sortformer Diarizer 4spk** - Real-time speaker diarization model for up to 4 speakers using a streaming Transformer-based architecture
-- Audio Signal Analysis
-  - **Librosa** - Audio signal analysis
+- Voice Activity Detection (VAD)
+  - **TEN VAD** - Lightweight streaming neural VAD optimized for high precision and extremely low latency in real-time conversational systems
+  - **Silero VAD** - Pre-trained LSTM-based deep neural network voice activity detector providing high accuracy and robustness across noisy conditions
+  - **WebRTC VAD** - Lightweight Gaussian Mixture Model (GMM)-based voice activity detector optimized for ultra-low-latency real-time communication
+  - **RNNoise VAD** - Recurrent Neural Network (RNN)-based noise suppression system with implicit voice activity detection
+- Inverse Text Normalization (ITN)
+  - **text-processing-rs** - Inverse text normalization (ITN) and text normalization (TN) library
 - Speech Quality Assessment
   - **Signal-to-Noise Ratio (SNR)** - Reference-free metric comparing speech-frame power against the noise-floor power found in the natural pauses in speech
   - **TorchAudio-Squim** - TorchAudio Speech Quality and Intelligibility Measures (SQUIM) models for reference-free estimation of speech quality metrics
     - **Wideband Perceptual Estimation of Speech Quality (PESQ)** - Reference-free perceptual speech quality metric approximating the mean opinion score (MOS)
     - **Short-Time Objective Intelligibility (STOI)** - Reference-free metric estimating how intelligible the speech is
     - **Scale-Invariant Signal-to-Distortion Ratio (SI-SDR)** - Reference-free metric estimating how much of the signal is clean speech versus distortion
-- Automatic Speech Recognition (ASR)
-  - Automatic Speech Recognition (ASR) Models
-    - **Whisper** - Transformer-based automatic speech recognition (ASR) model
-    - **Zipformer** - Multi-scale U-Net-like Transformer-based automatic speech recognition (ASR) model
-    - **Qwen3-ASR** - Large language model (LLM)-based automatic speech recognition (ASR) model
-    - **Parakeet TDT** - Fast Conformer-based Token-and-Duration Transducer (TDT) automatic speech recognition (ASR) model
-    - **Cohere Transcribe** - Conformer encoder + Transformer decoder automatic speech recognition (ASR) model
-  - Automatic Speech Recognition (ASR) Inference
-    - **Faster Whisper** - Fast Whisper inference using CTranslate2
-    - **WhisperX** - Whisper-based transcription with word-level timestamps and speaker diarization
-    - **WhisperKit** - On-device Whisper for Apple
-    - **whisper.cpp** - High-performance Whisper inference in C/C++
-    - **NVIDIA NeMo** - Conversational AI toolkit for building, training, and fine-tuning speech AI models (automatic speech recognition (ASR), text-to-speech (TTS)) and large language models (LLMs)
-    - **transcribe.cpp** - High-performance inference for many automatic speech recognition (ASR) models in C/C++
-    - **sherpa-onnx** - Real-time, on-device voice activity detector (VAD), speaker diarization, speech recognition (ASR), and text-to-speech (TTS) using ONNX models
-  - Automatic Speech Recognition (ASR) Evaluation
-    - **JiWER** - Automatic speech recognition evaluation, including word error rate (WER), match error rate (MER), word information lost (WIL), word information preserved (WIP), and character error rate (CER)
-- Inverse Text Normalization (ITN)
-  - **text-processing-rs** - Inverse text normalization (ITN) and text normalization (TN) library
+- Noise Suppression / Noise Cancellation
+  - **RNNoise** - Lightweight recurrent neural network (RNN)-based real-time noise suppression system
+- Audio Signal Analysis
+  - **Librosa** - Audio signal analysis
 - **Strudel** - JavaScript port of Tidal Cycles for live coding dynamic music patterns
+
+## computer vision
+
+- **3D Gaussian Splatting (3DGS)** - 3D scene reconstruction from photos, using millions of small Gaussians that render in real time
+- Vision Transformer (ViT)
+  - **DINOv3** - Self-supervised vision transformer (ViT) model
+- **AnyUp** - Universal feature upsampling
+- **Ultralytics YOLOv12** - Object detection model
+- **supervision** - Computer vision library
+- **Open3D** - 3D data processing
+- **PyVista** - 3D plotting and mesh analysis
+- **OpenCV** - Computer vision library
+- **Visualization Toolkit (VTK)** - Image processing, 3D graphics, volume rendering and visualization
+
+## machine learning (ML)
+
+### frameworks and libraries
+
+- **PyTorch** - Machine learning
+  - **torchvision** - PyTorch computer vision models and utilities
+  - **TorchAudio** - PyTorch audio and signal processing
+  - **PyTorch Geometric** - PyTorch geometric deep learning extension
+- **Flax** - Neural network for JAX
+  - **Optax** - Gradient processing and optimization for JAX
+- **Lightning** - Deep Learning framework
+- **NVIDIA Data Loading Library (DALI)** - GPU-accelerated data loading and preprocessing pipeline
+- **Optuna** - Hyperparameter optimization framework
+- **hydra-zen** - Pythonic configuration management built on Hydra
+- **NeuralForecast** - Neural forecasting
+- **AutoGluon** - Automated machine learning (AutoML) library
+- **OGB** - Open graph benchmark
+- **scikit-learn** - Machine learning library
+  - **cuML** - GPU-accelerated machine learning library
+
+### reinforcement learning (RL)
+
+- **Gymnasium** - Reinforcement learning environment toolkit
+- **Actor-Critic Algorithm** - Policy gradient method combining actor (policy) and critic (value) networks
+- **Q-Learning** - Model-free reinforcement learning algorithm for learning optimal actions
+
+### model compression
+
+- **Knowledge Distillation** - Training technique where a small student model learns from the output probabilities of a large teacher model
+
+### recommendation systems
+
+- **SASRec** - Transformer that reads a person's history like a sentence and predicts the next item
+- **Maximal Marginal Relevance (MMR)** - Re-ranking technique that balances relevance and variety
+- **Matrix Factorization** - Collaborative filtering technique that learns a vector for each person and each item
+
+### liquid neural networks (LNNs)
+
+- **Liquid Neural Network (LNN)** - A continuous-time recurrent neural architecture with adaptive, dynamic behavior inspired by biological neurons, optimized for robust time-series modeling, control, and robotics
+
+### graph neural networks (GNNs)
+
+- **Graph Neural Network (GNN)** - A neural network architecture designed to process graph-structured data by iteratively aggregating information from neighboring nodes, enabling learning on non-Euclidean domains like social networks, molecules, and knowledge graphs
+
+### convolutional neural networks (CNNs)
+
+- **Convolutional Neural Network (CNN)** - A deep learning architecture that uses learnable convolutional filters to automatically detect spatial hierarchies and local patterns in data, primarily used for image recognition, computer vision, and spatial data processing
+
+### ensemble learning
+
+- Boosting
+  - Gradient boosting
+    - CatBoost
+    - LightGBM
+    - XGBoost
+  - Adaptive boosting
+    - AdaBoost
+- Stacking
+- Bagging
+
+### regression analysis
+
+- Linear regression
+- Polynomial regression
+- Lasso regression (L1 regularization)
+- Ridge regression (L2 regularization)
+- Elastic net (L1 + L2 regularization)
+- Logistic regression
+- Bayesian regression
+- Stepwise regression
+- Robust regression
+- Ecological regression
+- Quantile regression
+
+### evolutionary algorithms (EAs)
+
+- **Genetic Algorithm (GA)** - Optimization algorithm inspired by natural selection, using mutation, crossover, and selection
 
 ## simulation
 
@@ -690,8 +690,6 @@ Some experiments go beyond what's practical in production. Take what works for y
 - **Renode** - Multi-node embedded systems simulation and virtual development framework
 - **Surrogate Modeling Toolbox (SMT)** - Surrogate modeling
 - **AnyLogic** - Simulation modeling tool
-- **LabVIEW** - Graphical programming environment
-- **VeriStand** - Real-time testing and simulation
 - **MATLAB** - Programming and numeric computing platform
   - Runtime
     - **RunMat** - High-performance MATLAB-compatible runtime with JIT compilation and GPU acceleration
@@ -709,37 +707,39 @@ Some experiments go beyond what's practical in production. Take what works for y
     - **Signal Processing Toolbox** - Signal processing and analysis
     - **Simulink** - Simulation and model-based designing
       - **Simscape** - Multidomain physical systems simulation
+- **VeriStand** - Real-time testing and simulation
+- **LabVIEW** - Graphical programming environment
 
 ## aerospace
 
-- **fr24sdk** - Flightradar24 SDK
+- **PX4** - Flight control software
+- **QGroundControl** - Ground control station (GCS) for unmanned aerial vehicles (UAVs)
+- **BlueSky** - Air traffic simulator
+- **X-Plane** - Flight simulator
 - **AeroSandbox** - Aircraft design and optimization
 - **OpenAeroStruct** - Aerostructural optimization
 - **OpenMDAO** - Multidisciplinary analysis and optimization
 - **OpenFOAM** - Computational fluid dynamics (CFD)
 - **ParaView** - Post-processing visualization
-- **PX4** - Flight control software
 - **CubeSat** - Miniaturized satellite
-- **QGroundControl** - Ground control station (GCS) for unmanned aerial vehicles (UAVs)
-- **X-Plane** - Flight simulator
-- **BlueSky** - Air traffic simulator
+- **fr24sdk** - Flightradar24 SDK
 
 ## embedded systems
 
-- **pySerial** - Serial communication library
-- **cantools** - Controller Area Network (CAN) bus tools
-- **python-can** - Controller Area Network (CAN) bus library
-- **Yocto Project** - Linux distribution creating
-- **Mender** - Over-the-air (OTA) software update and fleet management platform
+- **Embassy** - Asynchronous Rust framework for bare-metal embedded systems
 - **FreeRTOS** - Real-time operating system
+- **Mender** - Over-the-air (OTA) software update and fleet management platform
+- **Yocto Project** - Linux distribution creating
 - **ASTERIOS** - Real-time, safety-critical applications development
-- **Arduino Uno** - Microcontroller board
-- **BeagleBone Black** - Microcontroller board
-- **Raspberry Pi 4 Model B** - Single-board computer (SBC)
+- **RISC-V** - Open standard instruction set architecture (ISA)
 - **Jetson Nano** - Single-board computer (SBC)
 - **Jetson TX2** - Single-board computer (SBC)
-- **RISC-V** - Open standard instruction set architecture (ISA)
-- **Embassy** - Asynchronous Rust framework for bare-metal embedded systems
+- **Raspberry Pi 4 Model B** - Single-board computer (SBC)
+- **BeagleBone Black** - Microcontroller board
+- **Arduino Uno** - Microcontroller board
+- **cantools** - Controller Area Network (CAN) bus tools
+- **python-can** - Controller Area Network (CAN) bus library
+- **pySerial** - Serial communication library
 
 ### digital design
 
@@ -835,15 +835,15 @@ Some experiments go beyond what's practical in production. Take what works for y
 
 ### wireless networking standards
 
-- **1G**
-- **2G**
-- **3G**
-- **3.9G** - Long-Term Evolution (LTE)
-- **4G** - Long-Term Evolution (LTE) Advanced
-- **4.5G** - Long-Term Evolution (LTE) Advanced Pro
-- **5G** - 5G New Radio (NR)
-- **5.5G** - 5G Advanced
 - **6G**
+- **5.5G** - 5G Advanced
+- **5G** - 5G New Radio (NR)
+- **4.5G** - Long-Term Evolution (LTE) Advanced Pro
+- **4G** - Long-Term Evolution (LTE) Advanced
+- **3.9G** - Long-Term Evolution (LTE)
+- **3G**
+- **2G**
+- **1G**
 
 ## computing
 
@@ -854,18 +854,18 @@ Some experiments go beyond what's practical in production. Take what works for y
 ### parallel computing
 
 - **CUDA** - Parallel computing language
-- **Taichi** - Parallel computing language
 - **Triton** - Parallel computing language
+- **Taichi** - Parallel computing language
 
 ### high-performance computing (HPC)
 
-- **Julia** - High-performance dynamic programming language
 - **JAX** - High-performance numerical computing
+- **Slurm** - Workload management
 - **AWS ParallelCluster** - High performance computing (HPC) cluster management
   - **NICE DCV** - Remote display
 - **AWS Batch** - Batch computing
+- **Julia** - High-performance dynamic programming language
 - **Open MPI** - High-performance computing (HPC) library
-- **Slurm** - Workload management
 
 ### cloud computing
 
@@ -873,8 +873,8 @@ Some experiments go beyond what's practical in production. Take what works for y
 
 ### scientific computing
 
-- **SunPy** - Solar physics data analysis
 - **NVIDIA PhysicsNeMo** - Physics-informed machine learning framework
+- **SunPy** - Solar physics data analysis
 
 ### quantum computing
 
@@ -882,33 +882,34 @@ Some experiments go beyond what's practical in production. Take what works for y
 
 ## cloud native
 
-- **CoreDNS** - DNS server
-- **ExternalDNS** - Kubernetes services and Gateway API routes with external DNS providers synchronizing
+- **Talos Linux** - Immutable operating system for Kubernetes
+- **Cilium** - eBPF-based networking, observability, security
+  - **Hubble** - Network and security observability platform
+- **Kubernetes** - Container-orchestration system
+- **containerd** - Container runtime
+- **K3s** - Lightweight Kubernetes
+- **NVIDIA GPU Operator** - Kubernetes operator for GPU driver and device plugin management
+- **Karpenter** - Kubernetes node autoscaler
+- **KEDA** - Kubernetes event-driven autoscaler
+- **Vertical Pod Autoscaler** - Kubernetes vertical pod autoscaler
+- **Tilt** - Local Kubernetes development and live-reload tool
+- **Kustomize** - Template-free customization of Kubernetes manifests
+- **Docker** - Container
+- **Traefik** - Web server, reverse proxy, load balancer
+- **Caddy** - Web server, reverse proxy, load balancer
+- **Cloudflare Tunnel** - Tunneling
 - **cert-manager** - Kubernetes X.509 certificate management
+- **ExternalDNS** - Kubernetes services and Gateway API routes with external DNS providers synchronizing
+- **CoreDNS** - DNS server
 - **Harbor** - Container image registry
 - **Velero** - Kubernetes backup and disaster recovery
 - **CSI for S3** - Container Storage Interface (CSI) driver for S3 and S3-compatible storage
-- **Cilium** - eBPF-based networking, observability, security
-  - **Hubble** - Network and security observability platform
 - **Linkerd** - Service mesh
-- **Caddy** - Web server, reverse proxy, load balancer
-- **Traefik** - Web server, reverse proxy, load balancer
 - **nginx** - Web server, reverse proxy, load balancer
-- **Docker** - Container
-- **Tilt** - Local Kubernetes development and live-reload tool
-- **Kustomize** - Template-free customization of Kubernetes manifests
-- **Cloudflare Tunnel** - Tunneling
-- **Vertical Pod Autoscaler** - Kubernetes vertical pod autoscaler
-- **Karpenter** - Kubernetes node autoscaler
-- **KEDA** - Kubernetes event-driven autoscaler
-- **NVIDIA GPU Operator** - Kubernetes operator for GPU driver and device plugin management
-- **Talos Linux** - Immutable operating system for Kubernetes
-- **K3s** - Lightweight Kubernetes
-- **containerd** - Container runtime
-- **Kubernetes** - Container-orchestration system
 
 ## monitoring
 
+- **OpenTelemetry** - Observability framework
 - **Grafana** - Observability and data visualization
   - **Grafana Alloy** - OpenTelemetry collector
   - **Grafana Beyla** - eBPF-based auto-instrumentation tool
@@ -917,21 +918,20 @@ Some experiments go beyond what's practical in production. Take what works for y
   - **Grafana Mimir** - Prometheus metrics storage
   - **Grafana Tempo** - Distributed tracing backend
   - **Grafana Pyroscope** - Continuous profiling platform
-- **Vector** - Log collector
-- **Fluent Bit** - Log collector
 - **Prometheus** - Time-series database
   - **Thanos** - Long-term storage for Prometheus
   - **Grafana Mimir** - Long-term storage for Prometheus
   - **Prometheus NATS Exporter** - NATS metrics exporter
   - **Prometheus Postgres Exporter** - PostgreSQL metrics exporter
   - **Prometheus Prefect Exporter** - Prefect metrics exporter
-- **OpenTelemetry** - Observability framework
+- **Vector** - Log collector
+- **Fluent Bit** - Log collector
 - **Pixie** - Kubernetes application observability tool
-- **Netdata** - Distributed monitoring platform
 - **Gatus** - Health dashboard
-- **Kibana** - Elasticsearch visualization
-- **Metrics Server** - Kubernetes metrics
+- **Netdata** - Distributed monitoring platform
 - **Telegraf** - Plugin-driven server agent
+- **Metrics Server** - Kubernetes metrics
+- **Kibana** - Elasticsearch visualization
 
 ## operations
 
@@ -1270,18 +1270,18 @@ Some experiments go beyond what's practical in production. Take what works for y
 
 ## system tools
 
+- **Pixi** - Package manager for C and C++ libraries with pinned versions
+- **Nix** - Package manager and reproducible build system
+- **Bazel** - Multi-language build system
+- **Just** - Command runner for managing project-specific tasks
+- **Zellij** - Terminal multiplexer
 - **Ouch!** - Compressing and decompressing program
 - **s5cmd** - S3 and cloud object storage command-line tool
 - **Rclone** - Cloud storage sync program
 - **restic** - Encrypted backup program
-- **Vim** - Terminal-based text editor
-- **Zellij** - Terminal multiplexer
-- **Just** - Command runner for managing project-specific tasks
 - **xxHash** - Hash algorithm
 - **Valgrind** - Memory debugging and profiling
-- **Bazel** - Multi-language build system
-- **Nix** - Package manager and reproducible build system
-- **Pixi** - Package manager for C and C++ libraries with pinned versions
+- **Vim** - Terminal-based text editor
 
 ## reverse engineering
 
