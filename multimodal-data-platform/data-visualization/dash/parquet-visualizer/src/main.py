@@ -211,6 +211,8 @@ def build_signal_index(signals: list[str]) -> dict[str, list[str]]:
 def advanced_search(  # noqa: C901, PLR0912
     signal_list: list[str],
     search_term: str,
+    data_source: str,
+    event_id: str,
     max_results: int = MAX_RESULT_NUMBER,
 ) -> list[str]:
     if not search_term or search_term.strip() == "":
@@ -219,7 +221,7 @@ def advanced_search(  # noqa: C901, PLR0912
     search_term = search_term.strip().lower()
 
     # Create a cache key for filtered signals
-    cache_key: str = f"filter_{search_term}"
+    cache_key: tuple[str, ...] = ("filter", data_source, event_id, search_term)
 
     # Check if we have cached results for this search term
     if cache_key in cached_filtered_signals:
@@ -227,7 +229,7 @@ def advanced_search(  # noqa: C901, PLR0912
         return cached_filtered_signals[cache_key]
 
     # Check if we have an index for these signals
-    index_key: str = f"index_{len(signal_list)}"
+    index_key: tuple[str, ...] = ("index", data_source, event_id)
     if index_key not in cached_filtered_signals:
         # Build index if we don't have one
         logger.info(f"Building search index for {len(signal_list)} signals")
@@ -742,6 +744,8 @@ def update_signal_dropdown(  # noqa: C901
             filtered_signals: list[str] = advanced_search(
                 all_signals,
                 search_term,
+                stored_data["data_source"],
+                stored_data["event_id"],
             )
         # If no search term, show specified signals or none
         elif current_signal_values:
