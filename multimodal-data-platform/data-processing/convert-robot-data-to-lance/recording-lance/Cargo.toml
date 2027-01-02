@@ -1,6 +1,6 @@
 [workspace]
-members = ["rust/core", "rust/python"]
 resolver = "3"
+members = ["rust/core", "rust/python"]
 
 [workspace.package]
 version = "1.0.0"
@@ -16,6 +16,6 @@ arrow-schema = "=59.3.3"
 lance = { version = "=15.0.0", default-features = false }
 
 [profile.release]
+strip = true
 lto = "thin"
 codegen-units = 1
-strip = true

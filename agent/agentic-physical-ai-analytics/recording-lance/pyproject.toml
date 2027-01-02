@@ -13,8 +13,8 @@ dependencies = [
 dev = [
   # Tests encode PNG frames; the library itself decodes images in Rust
   "pillow==13.0.0",
-  "pytest-cov==7.1.0",
   "pytest==9.2.0",
+  "pytest-cov==7.1.0",
   "uvtask==0.13.0",
 ]
 
@@ -26,8 +26,14 @@ build-backend = "maturin"
 # Python package in src/recording_lance; the Rust extension (rust/python, on the schemas in
 # rust/core) built as recording_lance._core
 manifest-path = "rust/python/Cargo.toml"
-python-source = "src"
 module-name = "recording_lance._core"
+python-source = "src"
+
+[tool.run-script]
+test = "uv run pytest --verbose --verbose"
+test-coverage = "uv run pytest --cov=. --cov-report=xml"
+# Run through uv so PyO3 links against the project Python
+test-rust = "uv run cargo test --locked --workspace --all-features"
 
 [tool.uv]
 required-version = ">=0.14.0"
@@ -40,9 +46,3 @@ cache-keys = [
   { file = "rust/**/Cargo.toml" },
   { file = "rust/**/*.rs" },
 ]
-
-[tool.run-script]
-test = "uv run pytest --verbose --verbose"
-# Run through uv so PyO3 links against the project Python
-test-rust = "uv run cargo test --locked --workspace --all-features"
-test-coverage = "uv run pytest --cov=. --cov-report=xml"

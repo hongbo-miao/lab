@@ -4,24 +4,24 @@ version = "1.0.0"
 requires-python = "==3.13.18"
 dependencies = [
   "httpx==0.29.0",
-  "uni-robot-agent==0.2.0",
   "robouse[sim]==0.6.1",
   "scipy==1.18.1",
+  "uni-robot-agent==0.2.0",
 ]
 
 [dependency-groups]
 dev = [
-  "pytest-cov==7.1.0",
   "pytest==9.2.0",
+  "pytest-cov==7.1.0",
   "uvtask==0.13.0",
 ]
-
-[tool.uv]
-package = false
-required-version = ">=0.14.0"
-exclude-newer = "3 days"
 
 [tool.run-script]
 dev = "uv run python src/main.py"
 test = "uv run pytest --verbose --verbose"
 test-coverage = "uv run pytest --cov=. --cov-report=xml"
+
+[tool.uv]
+package = false
+required-version = ">=0.14.0"
+exclude-newer = "3 days"

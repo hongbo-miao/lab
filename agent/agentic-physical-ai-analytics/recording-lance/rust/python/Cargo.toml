@@ -1,13 +1,13 @@
 [package]
 name = "recording-lance-python"
-description = "The recording_lance._core Python extension: schemas from the core, and per-pixel and per-row work"
 version.workspace = true
 edition.workspace = true
+description = "The recording_lance._core Python extension: schemas from the core, and per-pixel and per-row work"
 publish.workspace = true
 
 [lib]
-name = "_core"
 crate-type = ["cdylib"]
+name = "_core"
 
 [dependencies]
 arrow-array = { workspace = true }

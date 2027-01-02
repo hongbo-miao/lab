@@ -12,15 +12,15 @@ dev = [
   "uvtask==0.13.0",
 ]
 
+[tool.run-script]
+ansible-galaxy-install = "uv run ansible-galaxy install --role-file=requirements.yaml"
+ansible-galaxy-upgrade = "uv run ansible-galaxy install --role-file=requirements.yaml --force"
+deploy-hm-macos-group = "uv run ansible-playbook --inventory=inventories/hm_macos_group.yaml playbooks/hm_macos_group.yaml"
+deploy-hm-ubuntu-group = "uv run ansible-playbook --inventory=inventories/hm_ubuntu_group.yaml playbooks/hm_ubuntu_group.yaml"
+deploy-hm-windows-group = "uv run ansible-playbook --inventory=inventories/hm_windows_group.yaml playbooks/hm_windows_group.yaml"
+lint-ansible = "uv run ansible-lint $(git ls-files '**/playbooks/**.yaml')"
+
 [tool.uv]
 package = false
 required-version = ">=0.14.0"
 exclude-newer = "3 days"
-
-[tool.run-script]
-ansible-galaxy-install = "uv run ansible-galaxy install --role-file=requirements.yaml"
-ansible-galaxy-upgrade = "uv run ansible-galaxy install --role-file=requirements.yaml --force"
-lint-ansible = "uv run ansible-lint $(git ls-files '**/playbooks/**.yaml')"
-deploy-hm-macos-group = "uv run ansible-playbook --inventory=inventories/hm_macos_group.yaml playbooks/hm_macos_group.yaml"
-deploy-hm-ubuntu-group = "uv run ansible-playbook --inventory=inventories/hm_ubuntu_group.yaml playbooks/hm_ubuntu_group.yaml"
-deploy-hm-windows-group = "uv run ansible-playbook --inventory=inventories/hm_windows_group.yaml playbooks/hm_windows_group.yaml"

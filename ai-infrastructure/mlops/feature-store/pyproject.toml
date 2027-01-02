@@ -8,25 +8,24 @@ dependencies = [
 
 [dependency-groups]
 dev = [
-  "pytest-cov==7.1.0",
   "pytest==9.2.0",
+  "pytest-cov==7.1.0",
   "uvtask==0.13.0",
 ]
+
+[tool.run-script]
+feast-apply = "cd driver_features && uv run feast apply"
+feast-ui = "cd driver_features && uv run feast ui"
+fetch-features = "uv run python fetch_features.py"
+fetch-features-by-service = "uv run python fetch_features_by_service.py"
+generate-training-data = "uv run python generate_training_data.py"
+inspect-features = "uv run python inspect_materialized_features.py"
+inspect-raw-data = "uv run python inspect_raw_data.py"
+materialize-features = 'cd driver_features && uv run feast materialize-incremental $(date -u +"%Y-%m-%dT%H:%M:%S")'
+test = "uv run pytest --verbose --verbose"
+test-coverage = "uv run pytest --cov=. --cov-report=xml"
 
 [tool.uv]
 package = false
 required-version = ">=0.14.0"
 exclude-newer = "3 days"
-
-[tool.run-script]
-test = "uv run pytest --verbose --verbose"
-test-coverage = "uv run pytest --cov=. --cov-report=xml"
-
-inspect-raw-data = "uv run python inspect_raw_data.py"
-feast-apply = "cd driver_features && uv run feast apply"
-generate-training-data = "uv run python generate_training_data.py"
-materialize-features = 'cd driver_features && uv run feast materialize-incremental $(date -u +"%Y-%m-%dT%H:%M:%S")'
-inspect-features = "uv run python inspect_materialized_features.py"
-fetch-features = "uv run python fetch_features.py"
-fetch-features-by-service = "uv run python fetch_features_by_service.py"
-feast-ui = "cd driver_features && uv run feast ui"

@@ -9,19 +9,19 @@ dependencies = [
 
 [dependency-groups]
 dev = [
-  "pytest-cov==7.1.0",
   "pytest==9.2.0",
+  "pytest-cov==7.1.0",
   "sagemaker==3.34.0",
   "uvtask==0.13.0",
 ]
-
-[tool.uv]
-package = false
-required-version = ">=0.14.0"
-exclude-newer = "3 days"
 
 [tool.run-script]
 dev = "uv run torchrun --standalone --nproc_per_node=2 src/main.py"
 download-data = '''uv run python -c "from torchvision.datasets import MNIST; MNIST('data', download=True)"'''
 test = "uv run pytest --verbose --verbose"
 test-coverage = "uv run pytest --cov=. --cov-report=xml"
+
+[tool.uv]
+package = false
+required-version = ">=0.14.0"
+exclude-newer = "3 days"

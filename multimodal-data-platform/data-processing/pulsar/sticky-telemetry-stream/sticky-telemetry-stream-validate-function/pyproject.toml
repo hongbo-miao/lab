@@ -11,10 +11,15 @@ dependencies = [
 
 [dependency-groups]
 dev = [
-  "pytest-cov==7.1.0",
   "pytest==9.2.0",
+  "pytest-cov==7.1.0",
   "uvtask==0.13.0",
 ]
+
+[tool.run-script]
+dev = "uv run python src/main.py"
+test = "uv run pytest --verbose --verbose"
+test-coverage = "uv run pytest --cov=. --cov-report=xml"
 
 [tool.uv]
 package = false
@@ -23,8 +28,3 @@ exclude-newer = "3 days"
 
 [tool.uv.sources]
 sticky-telemetry-stream-schema = { path = "../sticky-telemetry-stream-schema" }
-
-[tool.run-script]
-dev = "uv run python src/main.py"
-test = "uv run pytest --verbose --verbose"
-test-coverage = "uv run pytest --cov=. --cov-report=xml"

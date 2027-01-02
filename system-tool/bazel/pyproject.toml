@@ -12,6 +12,9 @@ dev = [
   "pytest==9.2.0",
 ]
 
+[tool.pytest.ini_options]
+testpaths = ["apps"]
+
 [tool.uv]
 package = false
 required-version = ">=0.14.0"
@@ -25,6 +28,3 @@ members = [
 
 [tool.uv.sources]
 guest-list = { workspace = true }
-
-[tool.pytest.ini_options]
-testpaths = ["apps"]

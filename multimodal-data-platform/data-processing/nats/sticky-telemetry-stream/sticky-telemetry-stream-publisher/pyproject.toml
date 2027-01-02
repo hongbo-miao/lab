@@ -10,18 +10,18 @@ dependencies = [
 [dependency-groups]
 dev = [
   "capnp-stub-gen==0.1.3",
-  "pytest-cov==7.1.0",
   "pytest==9.2.0",
+  "pytest-cov==7.1.0",
   "uvtask==0.13.0",
 ]
+
+[tool.run-script]
+dev = "uv run uvtask generate-types && PYTHONPATH=.generated uv run python src/main.py"
+generate-types = "uv run capnp-stub-gen batch ../schemas/telemetry.capnp --output=.generated/capnp_types"
+test = "uv run uvtask generate-types && PYTHONPATH=.generated uv run pytest --verbose --verbose"
+test-coverage = "uv run uvtask generate-types && PYTHONPATH=.generated uv run pytest --cov=. --cov-report=xml"
 
 [tool.uv]
 package = false
 required-version = ">=0.14.0"
 exclude-newer = "3 days"
-
-[tool.run-script]
-generate-types = "uv run capnp-stub-gen batch ../schemas/telemetry.capnp --output=.generated/capnp_types"
-dev = "uv run uvtask generate-types && PYTHONPATH=.generated uv run python src/main.py"
-test = "uv run uvtask generate-types && PYTHONPATH=.generated uv run pytest --verbose --verbose"
-test-coverage = "uv run uvtask generate-types && PYTHONPATH=.generated uv run pytest --cov=. --cov-report=xml"
