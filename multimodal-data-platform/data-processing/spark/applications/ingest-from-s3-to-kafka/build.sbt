@@ -18,10 +18,11 @@ libraryDependencies ++= Seq(
 )
 
 ThisBuild / assemblyMergeStrategy := {
-  case PathList("module-info.class") => MergeStrategy.discard
+  case PathList("module-info.class")         => MergeStrategy.discard
   case x if x.endsWith("/module-info.class") => MergeStrategy.discard
-  case PathList("META-INF", "proguard", _*) => MergeStrategy.discard
-  case PathList("org", "apache", "spark", "unused", "UnusedStubClass.class") => MergeStrategy.first
+  case PathList("META-INF", "proguard", _*)  => MergeStrategy.discard
+  case PathList("org", "apache", "spark", "unused", "UnusedStubClass.class") =>
+    MergeStrategy.first
   case x =>
     val oldStrategy = (ThisBuild / assemblyMergeStrategy).value
     oldStrategy(x)

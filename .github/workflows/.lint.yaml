@@ -1930,7 +1930,7 @@ jobs:
       - name: Lint Scala (Scalafmt)
         working-directory: multimodal-data-platform/data-processing/spark/applications/find-retired-people-scala
         run: |
-          sbt scalafmtCheckAll
+          sbt "scalafmtCheckAll; scalafmtSbtCheck"
       - name: Lint Scala (Scalafix)
         working-directory: multimodal-data-platform/data-processing/spark/applications/find-retired-people-scala
         run: |
@@ -1954,7 +1954,7 @@ jobs:
       - name: Lint Scala (Scalafmt)
         working-directory: multimodal-data-platform/data-processing/spark/applications/ingest-from-s3-to-kafka
         run: |
-          sbt scalafmtCheckAll
+          sbt "scalafmtCheckAll; scalafmtSbtCheck"
       - name: Lint Scala (Scalafix)
         working-directory: multimodal-data-platform/data-processing/spark/applications/ingest-from-s3-to-kafka
         run: |

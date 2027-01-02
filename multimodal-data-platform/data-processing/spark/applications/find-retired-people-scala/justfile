@@ -29,10 +29,10 @@ sbt-plugins:
     sbt plugins
 
 lint-scala-scalafmt:
-    sbt scalafmtCheckAll
+    sbt "scalafmtCheckAll; scalafmtSbtCheck"
 
 lint-scala-scalafmt-fix:
-    sbt scalafmtAll
+    sbt "scalafmtAll; scalafmtSbt"
 
 lint-scala-scalafix:
     sbt 'scalafixAll --check'
