@@ -114,6 +114,8 @@ distributor:
       memory: 1Gi
 kafka:
   enabled: true
+  image:
+    registry: harbor.hongbomiao.com/docker-hub-proxy-cache
   nodeSelector:
     environment: production
   tolerations:
@@ -248,6 +250,8 @@ query_scheduler:
       memory: 128Mi
 rollout_operator:
   enabled: true
+  image:
+    registry: harbor.hongbomiao.com/docker-hub-proxy-cache
   resources:
     requests:
       cpu: 10m
@@ -352,6 +356,9 @@ store_gateway:
       memory: 3Gi
 gateway:
   enabled: true
+  nginx:
+    image:
+      registry: harbor.hongbomiao.com/docker-hub-proxy-cache
   replicas: 3
   topologySpreadConstraints:
     - maxSkew: 1

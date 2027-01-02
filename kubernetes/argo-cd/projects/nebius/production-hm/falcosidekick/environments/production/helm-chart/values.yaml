@@ -16,6 +16,9 @@ webui:
       operator: Equal
       value: production
       effect: NoSchedule
+  initContainer:
+    image:
+      registry: harbor.hongbomiao.com/docker-hub-proxy-cache
   redis:
     image:
       registry: harbor.hongbomiao.com/docker-hub-proxy-cache

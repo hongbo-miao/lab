@@ -1,7 +1,8 @@
 # https://github.com/valkey-io/valkey-helm/blob/main/valkey/values.yaml
 ---
-# global:
-#   imageRegistry: harbor.hongbomiao.com/docker-hub-proxy-cache
+image:
+  registry: ghcr.io
+  repository: valkey-io/valkey
 auth:
   enabled: true
   usersExistingSecret: hm-harbor-valkey-secret

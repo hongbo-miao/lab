@@ -6,6 +6,10 @@ image:
 imagePullSecrets:
   - name: hm-harbor-secret
 initImages:
+  dbchecker:
+    repository: harbor.hongbomiao.com/docker-hub-proxy-cache/library/busybox
+  iniFileInitializer:
+    repository: harbor.hongbomiao.com/docker-hub-proxy-cache/library/busybox
   mlflowDbMigration:
     repository: harbor.hongbomiao.com/docker-hub-proxy-cache/burakince/mlflow
     tag: 3.16.0
