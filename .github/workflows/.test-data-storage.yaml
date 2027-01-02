@@ -75,6 +75,9 @@ name: . Test Data Storage
       paimon-postgres-to-paimon-flink:
         required: true
         type: boolean
+      polaris:
+        required: true
+        type: boolean
       prometheus:
         required: true
         type: boolean
@@ -707,6 +710,25 @@ jobs:
         working-directory: multimodal-data-platform/data-storage/paimon/postgres-to-paimon/flink
         run: |
           docker compose --file=docker-compose.integration-test.yaml up --build --exit-code-from=integration-test
+
+  polaris-integration-test:
+    name: Polaris | Integration Test
+    if: ${{ inputs.workflow || inputs.polaris }}
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Integration Test
+        working-directory: multimodal-data-platform/data-catalog/polaris
+        run: |
+          docker compose --file=docker-compose.development.yaml up --detach
+          docker compose --file=docker-compose.development.yaml wait trino-initialize
+      - name: Print logs
+        if: always()
+        working-directory: multimodal-data-platform/data-catalog/polaris
+        run: |
+          docker compose --file=docker-compose.development.yaml logs
 
   prometheus-test:
     name: Prometheus | Test

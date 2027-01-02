@@ -829,6 +829,8 @@ jobs:
               - 'multimodal-data-platform/data-storage/pgbackrest/**'
             plotly-heatmap:
               - 'multimodal-data-platform/data-visualization/plotly/heatmap/**'
+            polaris:
+              - 'multimodal-data-platform/data-catalog/polaris/**'
             polars-analyze-transactions-cpu:
               - 'multimodal-data-platform/data-analytics/polars/analyze-transactions-cpu/**'
             polars-analyze-transactions-gpu:
@@ -1332,6 +1334,7 @@ jobs:
       pathway-aggregate-hourly-events: ${{ steps.other-checks.outputs.pathway-aggregate-hourly-events }}
       pgbackrest: ${{ steps.other-checks.outputs.pgbackrest }}
       plotly-heatmap: ${{ steps.other-checks.outputs.plotly-heatmap }}
+      polaris: ${{ steps.other-checks.outputs.polaris }}
       polars-analyze-transactions-cpu: ${{ steps.other-checks.outputs.polars-analyze-transactions-cpu }}
       polars-analyze-transactions-gpu: ${{ steps.other-checks.outputs.polars-analyze-transactions-gpu }}
       post-training-quantization: ${{ steps.other-checks.outputs.post-training-quantization }}
@@ -1918,6 +1921,7 @@ jobs:
       multi-cloud-data-pipeline-flink: ${{ needs.detect-changes.outputs.multi-cloud-data-pipeline-flink == 'true' }}
       multi-cloud-data-pipeline-foundationdb: ${{ needs.detect-changes.outputs.multi-cloud-data-pipeline-foundationdb == 'true' }}
       paimon-postgres-to-paimon-flink: ${{ needs.detect-changes.outputs.paimon-postgres-to-paimon-flink == 'true' }}
+      polaris: ${{ needs.detect-changes.outputs.polaris == 'true' }}
       prometheus: ${{ needs.detect-changes.outputs.prometheus == 'true' }}
       relate: ${{ needs.detect-changes.outputs.relate == 'true' }}
       turso: ${{ needs.detect-changes.outputs.turso == 'true' }}
