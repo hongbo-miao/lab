@@ -7,6 +7,7 @@ import (
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/backoff"
 	"google.golang.org/grpc/credentials/insecure"
+	"google.golang.org/grpc/keepalive"
 )
 
 func NewGRPCConnection(host string, port string) (*grpc.ClientConn, error) {
@@ -20,5 +21,10 @@ func NewGRPCConnection(host string, port string) (*grpc.ClientConn, error) {
 		grpc.WithConnectParams(grpc.ConnectParams{
 			Backoff:           backoffConfig,
 			MinConnectTimeout: 5 * time.Second,
+		}),
+		// Notice a server that disappeared without closing the connection
+		grpc.WithKeepaliveParams(keepalive.ClientParameters{
+			Time:    30 * time.Second,
+			Timeout: 10 * time.Second,
 		}))
 }
