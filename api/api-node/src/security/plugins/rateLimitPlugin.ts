@@ -1,9 +1,9 @@
 import rateLimit from '@fastify/rate-limit';
 import fastifyPlugin from 'fastify-plugin';
-import type Redis from 'ioredis';
+import type Valkey from 'iovalkey';
 
 type Options = {
-  redis: Redis;
+  valkey: Valkey | null; // Count in memory when null
   max?: number;
   timeWindow?: number;
 };
@@ -11,12 +11,12 @@ type Options = {
 const MAX = 300; // Number of requests
 const TIME_WINDOW = 60e3; // Per 60 seconds
 
-const rateLimitPlugin = fastifyPlugin<Options>(async (app, { redis, max = MAX, timeWindow = TIME_WINDOW }) => {
+const rateLimitPlugin = fastifyPlugin<Options>(async (app, { valkey, max = MAX, timeWindow = TIME_WINDOW }) => {
   await app.register(rateLimit, {
-    redis,
+    redis: valkey,
     max,
     timeWindow,
-    skipOnError: true, // Keep serving when Redis is down
+    skipOnError: true, // Keep serving when Valkey is down
   });
 
   // Unknown routes are not limited by default

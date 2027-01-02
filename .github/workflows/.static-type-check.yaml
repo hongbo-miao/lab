@@ -178,6 +178,7 @@ jobs:
           uv run --locked uvtask static-type-check-python --project=agent/robot-use-agent/fast-rua
           uv run --locked uvtask static-type-check-python --project=agent/robot-use-agent/hm-uni-robot-agent
           uv run --locked uvtask static-type-check-python --project=agent/robot-use-agent/real-time-robot-use
+          uv run --locked uvtask static-type-check-python --project=agent/security/nemo-guardrails
           uv run --locked uvtask static-type-check-python --project=ai-infrastructure/cloud-platform/aws/amazon-sagemaker/pytorch-mnist
           uv run --locked uvtask static-type-check-python --project=ai-infrastructure/cloud-platform/aws/aws-parallelcluster/pcluster
           uv run --locked uvtask static-type-check-python --project=ai-infrastructure/mlops/feature-store
@@ -922,10 +923,10 @@ jobs:
       - name: Set up pnpm
         uses: pnpm/setup@731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1 # v3.2.0
         with:
-          working-directory: agent/red-teaming/hm-promptfoo
+          working-directory: agent/security/hm-promptfoo
           require-lockfile: true
       - name: Static type check TypeScript
-        working-directory: agent/red-teaming/hm-promptfoo
+        working-directory: agent/security/hm-promptfoo
         run: |
           pnpm run static-type-check-typescript
 

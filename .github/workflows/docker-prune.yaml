@@ -45,11 +45,12 @@ jobs:
           web-server,
         ]
     steps:
-      - name: Prune dangling Docker images
-        uses: vlaurin/action-ghcr-prune@0cf7d39f88546edd31965acba78cdcb0be14d641 # v0.6.0
+      - name: Keep the 10 most recent Docker images
+        uses: dataaxiom/ghcr-cleanup-action@ac45a8c04b1eb4b27974ca79a0a74f344c93664b # v1.3.0
         with:
           token: ${{ secrets.GHCR_PRUNE_TOKEN }}
-          user: hongbo-miao
-          container: ${{ matrix.container }}
-          keep-last: 1
-          prune-untagged: true
+          owner: hongbo-miao
+          package: ${{ matrix.container }}
+          exclude-tags: latest*
+          keep-n-tagged: 10
+          delete-untagged: true

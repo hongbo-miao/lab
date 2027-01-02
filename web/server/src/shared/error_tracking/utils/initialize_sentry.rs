@@ -1,11 +1,16 @@
 use sentry::{ClientInitGuard, ClientOptions};
 
 use crate::shared::error_tracking::constants::sentry_dsn::SENTRY_DSN;
+use crate::shared::telemetry::constants::git_commit::GIT_COMMIT;
 
 // Only on Render, so local runs and tests do not report errors
 pub fn initialize_sentry() -> Option<ClientInitGuard> {
-    let commit = std::env::var("RENDER_GIT_COMMIT").ok()?;
-    let guard = sentry::init(ClientOptions::new().dsn(SENTRY_DSN).release(commit));
+    std::env::var_os("RENDER")?;
+    let guard = sentry::init(
+        ClientOptions::new()
+            .dsn(SENTRY_DSN)
+            .maybe_release(GIT_COMMIT),
+    );
     add_panic_location();
     Some(guard)
 }

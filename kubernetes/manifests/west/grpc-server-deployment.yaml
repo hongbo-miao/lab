@@ -21,7 +21,7 @@ spec:
           type: RuntimeDefault
       containers:
         - name: grpc-server
-          image: ghcr.io/hongbo-miao/grpc-server:latest
+          image: ghcr.io/hongbo-miao/grpc-server:1.0.0
           securityContext:
             runAsNonRoot: true
             runAsUser: 65532

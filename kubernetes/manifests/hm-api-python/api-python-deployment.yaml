@@ -21,7 +21,7 @@ spec:
           type: RuntimeDefault
       containers:
         - name: api-python
-          image: ghcr.io/hongbo-miao/api-python:latest
+          image: ghcr.io/hongbo-miao/api-python:1.0.0
           securityContext:
             runAsNonRoot: true
             runAsUser: 65532

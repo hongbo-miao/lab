@@ -1,6 +1,6 @@
 import * as Sentry from '@sentry/node';
 import dotenvFlow from 'dotenv-flow';
-import { RedisOptions } from 'ioredis';
+import { type RedisOptions } from 'iovalkey';
 import { Knex } from 'knex';
 import yargs from 'yargs';
 import { hideBin } from 'yargs/helpers';
@@ -29,14 +29,14 @@ const {
   POSTGRES_PASSWORD,
   POSTGRES_PORT,
   POSTGRES_USER,
-  REDIS_HOST,
-  REDIS_PASSWORD,
-  REDIS_PORT,
   SEED_USER_BIO,
   SEED_USER_EMAIL,
   SEED_USER_FIRST_NAME,
   SEED_USER_LAST_NAME,
   SEED_USER_PASSWORD,
+  VALKEY_HOST,
+  VALKEY_PASSWORD,
+  VALKEY_PORT,
   WEB_SOCKET_PROTOCOL,
 } = process.env;
 
@@ -70,15 +70,6 @@ if (POSTGRES_PORT == null || POSTGRES_PORT === '') {
 if (POSTGRES_USER == null || POSTGRES_USER === '') {
   throw new Error('Failed to read POSTGRES_USER.');
 }
-if (REDIS_HOST == null || REDIS_HOST === '') {
-  throw new Error('Failed to read REDIS_HOST.');
-}
-if (REDIS_PASSWORD == null) {
-  throw new Error('Failed to read REDIS_PASSWORD.');
-}
-if (REDIS_PORT == null || REDIS_PORT === '') {
-  throw new Error('Failed to read REDIS_PORT.');
-}
 if (SEED_USER_BIO == null || SEED_USER_BIO === '') {
   throw new Error('Failed to read SEED_USER_BIO.');
 }
@@ -93,6 +84,15 @@ if (SEED_USER_LAST_NAME == null || SEED_USER_LAST_NAME === '') {
 }
 if (SEED_USER_PASSWORD == null || SEED_USER_PASSWORD === '') {
   throw new Error('Failed to read SEED_USER_PASSWORD.');
+}
+if (VALKEY_HOST == null || VALKEY_HOST === '') {
+  throw new Error('Failed to read VALKEY_HOST.');
+}
+if (VALKEY_PASSWORD == null) {
+  throw new Error('Failed to read VALKEY_PASSWORD.');
+}
+if (VALKEY_PORT == null || VALKEY_PORT === '') {
+  throw new Error('Failed to read VALKEY_PORT.');
 }
 if (WEB_SOCKET_PROTOCOL == null || WEB_SOCKET_PROTOCOL === '') {
   throw new Error('Failed to read WEB_SOCKET_PROTOCOL.');
@@ -121,7 +121,7 @@ type Config = {
     reportToUrl: string;
   };
   jwtSecret: string;
-  redisOptions: RedisOptions;
+  valkeyOptions: RedisOptions;
   postgresConnection: Knex.StaticConnectionConfig;
   seedUser: PostgresInputUser;
   sentryOptions: Sentry.NodeOptions;
@@ -160,10 +160,10 @@ const config: Config = {
     reportToUrl: 'https://hongbomiao.report-uri.com/a/d/g',
   },
   jwtSecret: JWT_SECRET,
-  redisOptions: {
-    host: REDIS_HOST,
-    port: Number(REDIS_PORT),
-    password: REDIS_PASSWORD,
+  valkeyOptions: {
+    host: VALKEY_HOST,
+    port: Number(VALKEY_PORT),
+    password: VALKEY_PASSWORD,
     enableOfflineQueue: false,
   },
   postgresConnection: {
