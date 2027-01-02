@@ -1,0 +1,27 @@
+[project]
+name = "nemo-guardrails"
+version = "1.0.0"
+requires-python = "==3.13.18"
+dependencies = [
+  "mcp==2.4.1",
+  "nemoguardrails==0.25.0",
+  "openai==3.76.1",
+  "pyyaml==6.0.5",
+]
+
+[dependency-groups]
+dev = [
+  "pytest==9.2.0",
+  "pytest-cov==7.1.0",
+  "uvtask==0.13.0",
+]
+
+[tool.run-script]
+dev = "NEMO_GUARDRAILS_NO_USAGE_STATS=true uv run python src/main.py"
+test = "uv run pytest --verbose --verbose"
+test-coverage = "uv run pytest --cov=. --cov-report=xml"
+
+[tool.uv]
+package = false
+required-version = ">=0.14.0"
+exclude-newer = "3 days"

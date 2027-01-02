@@ -111,6 +111,7 @@ Some experiments go beyond what's practical in production. Take what works for y
 - Agent Evaluation
   - **Inspect AI** - Evaluation framework that scores what an AI agent answers, which tools it calls and what it changes
 - Agent Security
+  - **NeMo Guardrails** - Framework that checks an AI agent's tool calls and their results while it runs, and blocks the unsafe ones
   - **promptfoo** - Security testing tool that attacks an AI agent, for example with prompt injection, and checks what the agent does
 - Agent Memory
   - **Mem0** - Memory layer
