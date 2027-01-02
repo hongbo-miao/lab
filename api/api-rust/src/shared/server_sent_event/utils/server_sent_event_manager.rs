@@ -24,9 +24,8 @@ impl ServerSentEventManager {
         payload: &ServerSentEventMessage,
     ) -> Result<(), Box<dyn std::error::Error>> {
         let json_data = serde_json::to_string(payload)?;
-        let line = format!("data: {json_data}\n\n");
 
-        match SERVER_SENT_EVENT_SENDER.send(line) {
+        match SERVER_SENT_EVENT_SENDER.send(json_data) {
             Ok(_) => Ok(()),
             Err(broadcast::error::SendError(_)) => {
                 // No active subscribers, which is fine
@@ -38,3 +37,7 @@ impl ServerSentEventManager {
 
 pub static SERVER_SENT_EVENT_MANAGER: Lazy<ServerSentEventManager> =
     Lazy::new(ServerSentEventManager::new);
+
+#[cfg(test)]
+#[path = "server_sent_event_manager_test.rs"]
+mod tests;
