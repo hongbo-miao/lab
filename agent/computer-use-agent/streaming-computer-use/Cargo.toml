@@ -10,7 +10,7 @@ image = { version = "=0.25.10", default-features = false }
 minifb = "=0.29.1"
 openh264 = "=0.9.10"
 rand = "=0.10.5"
-serde_json = "=1.0.157"
+serde_json = "=1.0.158"
 str0m = { version = "=0.26.0", default-features = false, features = [
   "apple-crypto",
 ] }
