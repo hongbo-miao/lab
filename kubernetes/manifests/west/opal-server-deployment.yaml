@@ -21,7 +21,7 @@ spec:
           type: RuntimeDefault
       containers:
         - name: opal-server
-          image: docker.io/permitio/opal-server:0.3.1
+          image: docker.io/permitio/opal-server:0.10.0
           securityContext:
             runAsNonRoot: true
             runAsUser: 1000
@@ -50,6 +50,11 @@ spec:
                 configMapKeyRef:
                   name: opal-server-configmap
                   key: opal_policy_repo_url
+            - name: OPAL_POLICY_REPO_WEBHOOK_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: hm-opal-server-secret
+                  key: opal_policy_repo_webhook_secret
             - name: UVICORN_NUM_WORKERS
               valueFrom:
                 configMapKeyRef:

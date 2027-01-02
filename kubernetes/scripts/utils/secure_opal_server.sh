@@ -27,7 +27,8 @@ kubectl create secret generic hm-opal-server-secret \
   --from-file="opal_auth_private_key=${OPAL_SERVER_DATA_PATH}/opal_auth_private_key.pem" \
   --from-literal="opal_auth_private_key_passphrase=${OPAL_AUTH_PRIVATE_KEY_PASSPHRASE}" \
   --from-file="opal_auth_public_key=${OPAL_SERVER_DATA_PATH}/opal_auth_public_key.pem" \
-  --from-literal="opal_auth_master_token=${OPAL_AUTH_MASTER_TOKEN}"
+  --from-literal="opal_auth_master_token=${OPAL_AUTH_MASTER_TOKEN}" \
+  --from-literal="opal_policy_repo_webhook_secret=$(openssl rand -hex 32)"
 echo "=================================================="
 
 echo "# Check OPAL server"
