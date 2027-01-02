@@ -8,7 +8,7 @@
     "lint-bazel-fix": "buildifier --lint=fix $(git ls-files '*.bazel')",
     "lint-css": "stylelint --config=.config/stylelintrc.mjs $(git ls-files '*.css' '*.svelte') && oxfmt --check '**/*.css'",
     "lint-css-fix": "stylelint --config=.config/stylelintrc.mjs --fix $(git ls-files '*.css' '*.svelte') && oxfmt '**/*.css'",
-    "lint-docker-compose": "dclint $(git ls-files '**/docker-compose*.yaml')",
+    "lint-docker-compose": "dclint --max-warnings=0 $(git ls-files '**/docker-compose*.yaml')",
     "lint-docker-compose-fix": "dclint --fix $(git ls-files '**/docker-compose*.yaml')",
     "lint-graphql": "oxfmt --check '**/*.graphql'",
     "lint-graphql-fix": "oxfmt '**/*.graphql'",

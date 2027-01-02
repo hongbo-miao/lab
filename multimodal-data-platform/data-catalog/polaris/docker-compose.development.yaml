@@ -2,50 +2,14 @@
 ---
 name: polaris-development
 services:
-  rustfs:
-    image: docker.io/rustfs/rustfs:1.1.0
-    container_name: rustfs
-    volumes:
-      - rustfs-data:/data
-    environment:
-      RUSTFS_ACCESS_KEY: rustfs_admin
-      RUSTFS_SECRET_KEY: rustfs_passw0rd
-      RUSTFS_REGION: us-west-2
-    ports:
-      - '127.0.0.1:9000:9000'
-      - '127.0.0.1:9001:9001'
-    restart: unless-stopped
-    healthcheck:
-      test: ["CMD", "curl", "--fail", "http://localhost:9000/health"]
-      interval: 10s
-      timeout: 5s
-      retries: 5
-
-  rustfs-initialize:
-    image: docker.io/amazon/aws-cli:2.44.10
-    container_name: rustfs-initialize
-    depends_on:
-      rustfs:
-        condition: service_healthy
-    environment:
-      AWS_ACCESS_KEY_ID: rustfs_admin
-      AWS_SECRET_ACCESS_KEY: rustfs_passw0rd
-      AWS_DEFAULT_REGION: us-west-2
-    entrypoint: >
-      /bin/sh -c "
-      aws --endpoint-url=http://rustfs:9000 s3 mb s3://iceberg || true;
-      exit 0;
-      "
-    restart: "no"
-
   polaris:
     image: docker.io/apache/polaris:1.10.0
     container_name: polaris
     depends_on:
-      rustfs:
-        condition: service_healthy
       polaris-bootstrap:
         condition: service_completed_successfully
+      rustfs:
+        condition: service_healthy
     environment:
       AWS_REGION: us-west-2
       AWS_ACCESS_KEY_ID: rustfs_admin
@@ -83,10 +47,10 @@ services:
     image: docker.io/curlimages/curl:8.24.0
     container_name: polaris-initialize
     depends_on:
-      rustfs-initialize:
-        condition: service_completed_successfully
       polaris:
         condition: service_healthy
+      rustfs-initialize:
+        condition: service_completed_successfully
     volumes:
       - ./polaris/scripts/create-polaris-catalog.sh:/create-polaris-catalog.sh:ro
     command: ["/bin/sh", "/create-polaris-catalog.sh"]
@@ -109,6 +73,42 @@ services:
       timeout: 10s
       retries: 5
       start_period: 10s
+
+  rustfs:
+    image: docker.io/rustfs/rustfs:1.1.0
+    container_name: rustfs
+    volumes:
+      - rustfs-data:/data
+    environment:
+      RUSTFS_ACCESS_KEY: rustfs_admin
+      RUSTFS_SECRET_KEY: rustfs_passw0rd
+      RUSTFS_REGION: us-west-2
+    ports:
+      - '127.0.0.1:9000:9000'
+      - '127.0.0.1:9001:9001'
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "--fail", "http://localhost:9000/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  rustfs-initialize:
+    image: docker.io/amazon/aws-cli:2.44.10
+    container_name: rustfs-initialize
+    depends_on:
+      rustfs:
+        condition: service_healthy
+    environment:
+      AWS_ACCESS_KEY_ID: rustfs_admin
+      AWS_SECRET_ACCESS_KEY: rustfs_passw0rd
+      AWS_DEFAULT_REGION: us-west-2
+    entrypoint: >
+      /bin/sh -c "
+      aws --endpoint-url=http://rustfs:9000 s3 mb s3://iceberg || true;
+      exit 0;
+      "
+    restart: "no"
 
   trino:
     image: docker.io/trinodb/trino:484
